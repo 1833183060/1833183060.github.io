@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCP 工作流程图</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #7aa2ff;
+      --border: #2a2f3a;
+      --ok: #3dd68c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    h1 { font-size: 2rem; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 40px 0 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 24px; }
+    .callout {
+      background: #1a2333;
+      border: 1px solid #2c3d5c;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 20px 0 28px;
+    }
+    .callout strong { color: var(--accent); }
+    .diagram {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 8px;
+      margin: 12px 0 16px;
+      overflow-x: auto;
+    }
+    p { margin: 0 0 14px; color: #d3d7de; }
+    ol.steps { padding-left: 1.2rem; }
+    ol.steps li { margin-bottom: 12px; }
+    ol.steps strong { color: var(--text); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 8px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #1c212b; color: var(--muted); font-weight: 600; width: 32%; }
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #222733;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MCP 工作流程图</h1>
+    <p class="lead">大模型只跟宿主交互；宿主内的 MCP Client 再去跟 MCP Server 通信。下面分「谁跟谁说话」、启动发现、一次请求时序三层。</p>
+
+    <div class="callout">
+      <strong>核心边界：</strong>
+      大模型不知道、也不直连 MCP Server。它只看到宿主给的消息和工具描述；要调工具时，只向宿主返回 <code>tool_call</code>，由宿主（里的 MCP Client）去执行再把结果塞回对话。
+    </div>
+
+    <h2>谁跟谁说话（架构边界）</h2>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TB
+  U[用户] -->|输入 / 看回复| H[宿主 Host<br/>UI、权限、会话；内含 MCP Client]
+  H <-->|messages + tools / text 或 tool_call| L[大模型<br/>只看消息 + 工具 schema]
+  H -->|派发工具调用| C[MCP Client<br/>宿主进程内：JSON-RPC]
+  C <-->|MCP 协议 / tools/call 响应| S[MCP Server<br/>tools、resources、prompts]
+  S <-->|真实执行 / 原始结果| E[外部系统<br/>API、数据库、文件、SaaS]
+      </pre>
+    </div>
+    <p>注意：图上没有「大模型 → MCP Server」这条边。所有工具调用都经宿主中转。</p>
+
+    <h2>启动阶段：发现工具（用户还没提问）</h2>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TB
+  A([宿主启动]) --> B[拉起 MCP Client<br/>stdio / SSE / HTTP]
+  B -->|Client → Server| C[initialize<br/>协商协议版本与 capabilities]
+  C --> D[tools/list<br/>及 resources / prompts]
+  D -->|schema 回宿主| E[宿主缓存工具清单<br/>权限过滤、聚合多 Server]
+  E --> F([等待用户对话])
+      </pre>
+    </div>
+    <p>这一步与大模型无关：只有宿主和 MCP Server 在通信。工具清单会在后续请求模型时，作为 <code>tools</code> 字段一起发给大模型。</p>
+
+    <h2>运行时序：一次用户请求（细）</h2>
+    <div class="diagram">
+      <pre class="mermaid">
+flowchart TB
+  U[用户发问] --> H1[宿主组装请求<br/>历史消息 + tools schema]
+  H1 --> H2[宿主 → 大模型]
+  H2 --> M[大模型推理<br/>纯文本或 tool_calls]
+  M -->|响应只回宿主| P[宿主解析模型输出]
+  P --> D{是 tool_call？}
+  D -->|否：纯文本| SHOW[宿主展示最终文本]
+  D -->|是| V[宿主校验与授权]
+  V --> CALL[MCP Client：tools/call]
+  CALL --> RUN[MCP Server 执行]
+  RUN --> RES[结果回宿主<br/>包成 tool 消息]
+  RES --> AGAIN[宿主再次请求大模型]
+  AGAIN -->|可再调工具| M
+  SHOW --> END([用户看到回复])
+      </pre>
+    </div>
+
+    <h2>每一跳的数据长什么样</h2>
+    <table>
+      <thead>
+        <tr><th>方向</th><th>内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>宿主 → 大模型</th><td>messages、tools（name / description / parameters）、系统提示</td></tr>
+        <tr><th>大模型 → 宿主</th><td>assistant 文本，或 tool_calls：[{ id, name, arguments }]</td></tr>
+        <tr><th>宿主 / Client → Server</th><td>JSON-RPC：initialize、tools/list、tools/call、resources/read 等</td></tr>
+        <tr><th>Server → 宿主 / Client</th><td>工具结果 content、错误标记、资源文本、capabilities</td></tr>
+        <tr><th>宿主 → 大模型（第二轮）</th><td>role=tool 的消息：tool_call_id + 执行结果字符串</td></tr>
+      </tbody>
+    </table>
+
+    <h2>按步速览</h2>
+    <ol class="steps">
+      <li><strong>宿主先连 MCP（与模型无关）</strong> — Client 对 Server 做 initialize、tools/list；宿主拿到 schema 后缓存。</li>
+      <li><strong>用户只跟宿主说</strong> — 宿主把对话历史和工具清单一起发给大模型。</li>
+      <li><strong>大模型只回宿主</strong> — 要么直接文本，要么声明想调哪个工具；它不会发起任何 MCP 连接。</li>
+      <li><strong>宿主代为执行</strong> — 校验授权后，MCP Client 向 Server 发 tools/call，结果返回宿主。</li>
+      <li><strong>宿主把结果塞回模型</strong> — 以 tool 消息再请求；可多轮循环，直到最终文本展示给用户。</li>
+    </ol>
+
+    <footer>静态页可直接用于 GitHub Pages。流程图由 Mermaid 渲染。</footer>
+  </main>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "dark",
+      securityLevel: "loose",
+      flowchart: { curve: "basis", htmlLabels: true }
+    });
+  </script>
+</body>
+</html>
