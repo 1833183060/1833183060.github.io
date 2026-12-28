@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>椭圆函数与复环面的模空间 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>曲线与空间专题 · 12 篇</summary><div><a class="item " href="pullback.html"><em>01</em><span>拉回公式里为什么有转置？</span><i>实验</i></a><a class="item " href="loops.html"><em>02</em><span>从绕数到基本群</span></a><a class="item " href="quotients.html"><em>03</em><span>基本域里的点和模空间里的点</span><i>实验</i></a><a class="item " href="projective.html"><em>04</em><span>复射影空间为什么紧？</span></a><a class="item " href="branch.html"><em>05</em><span>投影的分歧点与分歧指数</span></a><a class="item " href="infinity.html"><em>06</em><span>无穷远点附近用哪个坐标？</span></a><a class="item " href="poles.html"><em>07</em><span>从极点算到复环面</span></a><a class="item " href="abel.html"><em>08</em><span>Abel–Jacobi 映射为什么双全纯？</span></a><a class="item " href="periods.html"><em>09</em><span>从周期群到雅可比簇</span></a><a class="item here" href="moduli.html"><em>10</em><span>椭圆函数与复环面的模空间</span></a><a class="item " href="bundle.html"><em>11</em><span>从一根纤维到全局截面</span></a><a class="item " href="divisor.html"><em>12</em><span>用除子 2O 构造线丛</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#geometry">曲线与空间专题</a>　/　10 </div>
+   <h1>椭圆函数与复环面的模空间</h1>
+   <p>本篇续接《黎曼曲面笔记：从极点到复环面》，整理第十三至十五课及随堂讨论。贯穿全文的例子是仿射曲线 <span class="tex">y^2=x(x-1)(x-2)</span> 的射影补全 <span class="tex">E</span>，其无穷远点记为 <span class="tex">O</span>。</p>
+<h2>1. 椭圆曲线、黎曼曲面和复环面</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>对 <span class="tex">E</span> 的描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>复代数曲线</td>
+<td>由多项式方程 <span class="tex">y^2=x(x-1)(x-2)</span> 出发，再补上无穷远点 <span class="tex">O</span>。</td>
+</tr>
+<tr>
+<td>黎曼曲面</td>
+<td>每一点附近可以用一个复数作局部坐标，坐标之间的转换是全纯的。</td>
+</tr>
+<tr>
+<td>复环面</td>
+<td>整张曲面双全纯同构于一个商 <span class="tex">\mathbb C/\Lambda</span>，可由基本平行四边形粘合两对对边得到。</td>
+</tr>
+</tbody></table></div>
+<p>黎曼曲面是<strong>复一维、实二维</strong>的。同一个局部坐标 <span class="tex">z=u+iv</span>，按复坐标数是一个，按实坐标数是两个。复环面的一般定义还允许更高的复维数，本篇只讨论复一维的情形。</p>
+<p>在本例中，上一课算出周期格子 <span class="tex">\Lambda=A\mathbb Z+iA\mathbb Z</span>，其中 <span class="tex">A&gt;0</span>。任意两个复数如果相差格点 <span class="tex">\lambda\in\Lambda</span>，就代表环面上的同一点：</p>
+<div class="tex">[z+\lambda]=[z].</div>
+<p>把基本正方形平铺，所有小正方形的顶点就是格点。从原点指向 <span class="tex">\lambda</span> 的向量可以用来作平移。若 <span class="tex">z</span> 是正方形内的一个点，<span class="tex">z+A</span> 就位于右邻正方形的相同相对位置。</p>
+<p>任取环面上的一点 <span class="tex">[z]</span>，在复平面上选一个以 <span class="tex">z</span> 为中心的足够小的圆盘。圆盘里的点各自代表不同的环面点，所以可以用圆盘里的复数作局部坐标。改选以 <span class="tex">z+\lambda</span> 为中心的圆盘，坐标就整体加上 <span class="tex">\lambda</span>。平移是全纯的，因此这些圆盘给出了黎曼曲面的局部坐标，包括基本正方形粘合边上的点。</p>
+<h2>2. 第十三课：把 <span class="tex">x,y</span> 搬回复平面</h2>
+<h3>从曲线点到复数代表</h3>
+<p>取全纯微分 <span class="tex">\omega=dx/y</span>，固定积分起点 <span class="tex">O</span>。从 <span class="tex">O</span> 到 <span class="tex">P</span> 的积分值随路径而定，两条路径的积分之差是一个周期。取等价类后得到双全纯同构</p>
+<div class="tex">\Phi:E\longrightarrow \mathbb C/\Lambda,\qquad
+P\longmapsto\left[\int_O^P\frac{dx}{y}\right].</div>
+<p>现在沿相反方向走。给定复数 <span class="tex">z</span>，先取环面点 <span class="tex">[z]</span>，再找出曲线点 <span class="tex">P=\Phi^{-1}([z])</span>，最后读取它的坐标：</p>
+<div class="tex">X(z)=x\bigl(\Phi^{-1}([z])\bigr),\qquad
+Y(z)=y\bigl(\Phi^{-1}([z])\bigr).</div>
+<p>因为 <span class="tex">z</span>、<span class="tex">z+A</span> 和 <span class="tex">z+iA</span> 表示同一个曲线点，这三个输入给出相同的 <span class="tex">X</span> 值，也给出相同的 <span class="tex">Y</span> 值。<strong>在复平面上亚纯，并且有两个实线性无关周期的函数，叫作椭圆函数。</strong></p>
+<p><span class="tex">[0]</span> 对应 <span class="tex">O</span>。复平面上的每个格点都代表 <span class="tex">[0]</span>，所以 <span class="tex">x,y</span> 在 <span class="tex">O</span> 的二阶和三阶极点，分别变成 <span class="tex">X,Y</span> 在每个格点的二阶和三阶极点。</p>
+<h3>为什么 <span class="tex">X'(z)=Y(z)</span>？</h3>
+<p>在曲线点 <span class="tex">P_0=(3,\sqrt6)</span> 附近，<span class="tex">x</span> 可以作局部坐标，<span class="tex">y</span> 取在 <span class="tex">x=3</span> 时等于 <span class="tex">\sqrt6</span> 的那一支。设 <span class="tex">z_0</span> 代表 <span class="tex">P_0</span>，积分坐标在这里写成</p>
+<div class="tex">z-z_0=\int_3^x\frac{dt}{\sqrt{t(t-1)(t-2)}}.</div>
+<p>给定 <span class="tex">x</span> 可以用积分求出 <span class="tex">z</span>，且 <span class="tex">dz/dx=1/y</span>。反过来，给定 <span class="tex">z</span>，解出 <span class="tex">x=X(z)</span>，于是</p>
+<div class="tex">\frac{dx}{dz}=\frac{1}{dz/dx}=y.</div>
+<p>例如 <span class="tex">X(z_0)=3</span>，<span class="tex">X'(z_0)=\sqrt6=Y(z_0)</span>。这就是<strong>反解椭圆积分</strong>的局部含义。全局上，把 <span class="tex">dx=y\,\omega</span> 搬到复平面，<span class="tex">\omega</span> 变成 <span class="tex">dz</span>，就得到亚纯函数恒等式 <span class="tex">X'(z)=Y(z)</span>，它也适用于 <span class="tex">y=0</span> 的点。</p>
+<p>同一个曲线点现在可写成 <span class="tex">(X(z),X'(z))</span>。代入原方程得到</p>
+<div class="tex">(X')^2=X(X-1)(X-2).</div>
+<p>令 <span class="tex">X=4U+1</span>，右边变为 <span class="tex">(4U+1)(4U)(4U-1)=64U^3-4U</span>，左边是 <span class="tex">16(U')^2</span>。两边除以 <span class="tex">16</span>，得到魏尔斯特拉斯形式</p>
+<div class="tex">(U')^2=4U^3-\frac14U.</div>
+<h3><span class="tex">dx/y</span> 可以换成别的 <span class="tex">1</span> 形式吗？</h3>
+<p>给整条 <span class="tex">E</span> 建立积分坐标时，可以选任意<strong>非零的全局全纯 <span class="tex">1</span> 形式</strong>。本例的 <span class="tex">\omega=dx/y</span> 处处非零。例如在有限分歧点 <span class="tex">y=0</span> 附近，令 <span class="tex">p(x)=x(x-1)(x-2)</span>，由 <span class="tex">2y\,dy=p'(x)\,dx</span> 可知</p>
+<div class="tex">\omega=\frac{2\,dy}{p'(x)}.</div>
+<p>这里 <span class="tex">y</span> 是局部坐标，且 <span class="tex">p'(x)</span> 在分歧点非零。在 <span class="tex">O</span> 附近，用 <span class="tex">u=y/x^2</span> 作坐标，有 <span class="tex">x\sim u^{-2}</span>、<span class="tex">y\sim u^{-3}</span>，所以 <span class="tex">\omega</span> 在该坐标中的系数延拓到 <span class="tex">u=0</span> 并取值 <span class="tex">-2</span>。</p>
+<p>如果 <span class="tex">\eta</span> 也是全局全纯 <span class="tex">1</span> 形式，在任意局部坐标中写成 <span class="tex">\omega=a(t)\,dt</span>、<span class="tex">\eta=b(t)\,dt</span>，则比值 <span class="tex">\eta/\omega=b(t)/a(t)</span> 与坐标选取无关，并且在整张 <span class="tex">E</span> 上全纯。由于 <span class="tex">E</span> 紧致连通，最大模原理说明这个比值是常数。因此每个非零选择都是 <span class="tex">\eta=c\omega</span>，其中 <span class="tex">c\in\mathbb C^\times</span>。例如 <span class="tex">x\omega</span> 在 <span class="tex">O</span> 有极点，因而超出了全局全纯形式的范围。</p>
+<p>固定同一个起点，沿同一条路径积分，则新坐标 <span class="tex">w=cz</span>，周期格子也变为 <span class="tex">c\Lambda</span>。同一曲线点的两种表示由 <span class="tex">[z]\mapsto[cz]</span> 对应。对新坐标求导时 <span class="tex">dx/dw=y/c</span>，所以选用 <span class="tex">dx/y</span> 恰好把 <span class="tex">X'=Y</span> 中的比例系数定为 <span class="tex">1</span>。</p>
+<h2>3. 第十四课：怎样比较两个复环面？</h2>
+<p>设 <span class="tex">T_1=\mathbb C/\Lambda_1</span>、<span class="tex">T_2=\mathbb C/\Lambda_2</span>。记给定的环面映射为 <span class="tex">f:T_1\to T_2</span>，它在复平面上的提升为 <span class="tex">F:\mathbb C\to\mathbb C</span>。两者的关系是</p>
+<div class="tex">f([z]_1)=[F(z)]_2.</div>
+<p><span class="tex">f</span> 的输入和输出是等价类，<span class="tex">F</span> 的输入和输出是等价类的复数代表。提升存在是因为复平面单连通，而目标复平面到目标环面的投影是覆盖映射。投影在小圆盘上是双全纯的，所以全纯的 <span class="tex">f</span> 提升后仍然全纯。</p>
+<h3>固定 <span class="tex">\lambda</span> 后，为什么可以两边求导？</h3>
+<p>取 <span class="tex">\lambda\in\Lambda_1</span>。由于 <span class="tex">[z+\lambda]_1=[z]_1</span>，两者的像在第二个环面上也相同。因此</p>
+<div class="tex">F(z+\lambda)-F(z)\in\Lambda_2.</div>
+<p>固定 <span class="tex">\lambda</span>，这个差值随 <span class="tex">z</span> 连续变化，却只能取离散格子 <span class="tex">\Lambda_2</span> 中的值。复平面连通，所以这个差值是一个常数 <span class="tex">C_\lambda</span>。对 <span class="tex">z</span> 求导时，<span class="tex">\lambda</span> 和 <span class="tex">C_\lambda</span> 都固定，链式法则给出</p>
+<div class="tex">\frac{d}{dz}F(z+\lambda)=F'(z+\lambda)\cdot 1,\qquad
+F'(z+\lambda)=F'(z).</div>
+<p>从增量看，从 <span class="tex">z</span> 或 <span class="tex">z+\lambda</span> 出发，同样走一小步 <span class="tex">h</span>，<span class="tex">F</span> 的变化量完全一样。两边除以 <span class="tex">h</span> 并取极限，两处导数就相同。因此 <span class="tex">F'</span> 可写成紧致环面上的全纯函数 <span class="tex">[z]_1\mapsto F'(z)</span>，由最大模原理只能是常数。于是 <span class="tex">F(z)=az+b</span>。若 <span class="tex">f</span> 是双全纯映射，则 <span class="tex">a\ne0</span>。</p>
+<h3>为什么必须有 <span class="tex">a\Lambda_1=\Lambda_2</span>？</h3>
+<p>给定 <span class="tex">F(z)=az+b</span>，可以直接检查两个方向：</p>
+<ol>
+<li><strong>定义良好给出 <span class="tex">a\Lambda_1\subseteq\Lambda_2</span>。</strong> 对任意 <span class="tex">\lambda\in\Lambda_1</span>，<span class="tex">z</span> 和 <span class="tex">z+\lambda</span> 在源环面上表示同一点，因此像的代表之差 <span class="tex">F(z+\lambda)-F(z)=a\lambda</span> 属于 <span class="tex">\Lambda_2</span>。</li>
+<li><strong>单射给出 <span class="tex">\Lambda_2\subseteq a\Lambda_1</span>。</strong> 任取 <span class="tex">\mu\in\Lambda_2</span>。<span class="tex">F(0)=b</span> 与 <span class="tex">F(\mu/a)=b+\mu</span> 在目标环面上表示同一点。由于 <span class="tex">f</span> 是单射，<span class="tex">0</span> 和 <span class="tex">\mu/a</span> 在源环面上也表示同一点，所以 <span class="tex">\mu/a\in\Lambda_1</span>。</li>
+</ol>
+<p>反过来，只要有非零复数 <span class="tex">a</span> 满足 <span class="tex">a\Lambda_1=\Lambda_2</span>，乘以 <span class="tex">a</span> 就诱导一个双全纯映射 <span class="tex">[z]_1\mapsto[az]_2</span>，其逆由乘以 <span class="tex">1/a</span> 给出。<strong>所以分类时要看两个格子能否通过整体旋转和等比例缩放互相得到。</strong> 平移量 <span class="tex">b</span> 在取差时消掉了。</p>
+<h2>4. 第十五课：参数 <span class="tex">\tau</span>、换基与基本域</h2>
+<h3>两条基本周期为什么能用一个复参数表示？</h3>
+<p>一个格子需要两条实线性无关的基向量 <span class="tex">\omega_1,\omega_2</span>。把整个格子除以 <span class="tex">\omega_1</span>，两条基向量同时变成</p>
+<div class="tex">(\omega_1,\omega_2)\longmapsto
+\left(1,\frac{\omega_2}{\omega_1}\right)=(1,\tau).</div>
+<p>这一步通过 <span class="tex">[z]\mapsto[z/\omega_1]</span> 给出双全纯同构。一条基向量已经固定为 <span class="tex">1</span>，所以只需写出另一条 <span class="tex">\tau</span>。它的模长记录两条原周期的长度比，辐角记录从第一条到第二条的转角。选正向的基，可令 <span class="tex">\operatorname{Im}\tau&gt;0</span>。</p>
+<p><span class="tex">\tau</span> 确定归一化后的格子 <span class="tex">\Lambda_\tau=\mathbb Z+\tau\mathbb Z</span>。若要恢复原格子在复平面上的具体大小和方向，还需要 <span class="tex">\omega_1</span>。例如 <span class="tex">(A,iA)</span> 归一化成 <span class="tex">(1,i)</span>。</p>
+<h3>为什么 <span class="tex">\tau</span> 和 <span class="tex">\tau+1</span> 生成同一个格子？</h3>
+<p><span class="tex">1</span> 已经是所选的一组格子基中的第一条。第二条可以加上它，得到 <span class="tex">\tau+1</span>，也可以再减去它，恢复 <span class="tex">\tau</span>。两步都用整数系数，因此 <span class="tex">(1,\tau)</span> 和 <span class="tex">(1,\tau+1)</span> 生成同一个格子。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>新选的基</th>
+<th>归一化后的参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第二条加上第一条</td>
+<td><span class="tex">(1,\tau+1)</span></td>
+<td><span class="tex">\tau+1</span></td>
+</tr>
+<tr>
+<td>交换方向并调整符号</td>
+<td><span class="tex">(\tau,-1)</span></td>
+<td><span class="tex">-1/\tau</span></td>
+</tr>
+</tbody></table></div>
+<p>一般地，可取新基 <span class="tex">(c\tau+d,a\tau+b)</span>，其中 <span class="tex">a,b,c,d</span> 是整数，且 <span class="tex">ad-bc=1</span>。这个行列式条件保证换基可用整数系数反过来，并保持取向。把两条向量一起除以 <span class="tex">c\tau+d</span>，得到</p>
+<div class="tex">\tau'=\frac{a\tau+b}{c\tau+d}.</div>
+<p>对 <span class="tex">\tau,\tau'</span> 都在复上半平面的情况，两个参数给出同构的环面，当且仅当存在这样的整数变换。一方面，换基后归一化只对整个格子做复数乘法。另一方面，若某个复数乘法把一个格子送到另一个格子，可以把目标基 <span class="tex">(1,\tau')</span> 拉回原格子，得到一组正向整数基。所有这些参数变换可由 <span class="tex">\tau\mapsto\tau+1</span> 和 <span class="tex">\tau\mapsto-1/\tau</span> 组合得到。</p>
+<h3>基本域怎样给出标准代表？</h3>
+<p>标准基本域是上半平面中夹在两条竖线之间、位于单位半圆上方的区域：</p>
+<div class="tex">\mathcal F=\left\{\tau\in\mathbb H:
+-\tfrac12\le\operatorname{Re}\tau\le\tfrac12,\quad
+|\tau|\ge1\right\}.</div>
+<p>把参数移进竖条，可以加减整数。若模长小于 <span class="tex">1</span>，取负倒数会把模长变成 <span class="tex">1/|\tau|&gt;1</span>。如有需要，可以再调整实部。例如：</p>
+<div class="tex">1+\frac i2
+\xrightarrow{\ \text{减 }1\ }\frac i2
+\xrightarrow{\ \text{取负倒数}\ }2i.</div>
+<p>第一步保留同一个格点集合，第二步把基换成 <span class="tex">(i/2,-1)</span> 后整体除以 <span class="tex">i/2</span>。最终的 <span class="tex">2i</span> 在基本域内部，表示横边为 <span class="tex">1</span>、竖边为 <span class="tex">2</span> 的矩形复环面。</p>
+<p>也可以直接理解为什么每个格子都能有这样的代表。先把一条<strong>最短非零格向量</strong>选作第一条基向量。它的整数坐标互素，否则除以公因数会得到更短的格向量，所以可把它扩充成一组整数基。归一化后最短长度为 <span class="tex">1</span>，再给第二条基向量加减整数，使实部落进竖条，此时它仍是非零格向量，因而模长至少是 <span class="tex">1</span>。</p>
+<p>每张复环面在基本域有代表。如果一个参数在内部，它就是其等价类在基本域中的唯一代表。落在边界时，左右竖边上的参数按 <span class="tex">\tau\mapsto\tau+1</span> 配对，单位圆弧的左右两半按 <span class="tex">\tau\mapsto-1/\tau</span> 配对。例如 <span class="tex">-\tfrac12+2i</span> 和 <span class="tex">\tfrac12+2i</span> 表示同一种环面。参数 <span class="tex">i</span> 位于单位圆弧上，<span class="tex">2i</span> 位于基本域内部，它们表示不同的复环面。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>空间</th>
+<th>把什么认成同一点</th>
+<th>一个点代表什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>复环面 <span class="tex">\mathbb C/\Lambda</span></td>
+<td>相差一个周期的 <span class="tex">z</span></td>
+<td>一张复环面上的一个点</td>
+</tr>
+<tr>
+<td>模空间 <span class="tex">\mathbb H/\mathrm{SL}_2(\mathbb Z)</span></td>
+<td>给出双全纯同构环面的 <span class="tex">\tau</span></td>
+<td>一类复环面</td>
+</tr>
+</tbody></table></div>
+<h2>5. 矩形格子、最短向量与投影</h2>
+<h3>什么情况下只需知道竖边和横边之比？</h3>
+<p>若两条<strong>基向量</strong>是实数 <span class="tex">a&gt;0</span> 和纯虚数 <span class="tex">ib</span>（<span class="tex">b&gt;0</span>），归一化后是 <span class="tex">(1,ib/a)</span>。竖边与横边之比就是 <span class="tex">b/a</span>，其中 <span class="tex">i</span> 表示竖直方向。若规定长宽比是较长边除以较短边，则它是 <span class="tex">\max(a,b)/\min(a,b)</span>。</p>
+<p>上一课的 <span class="tex">(A,iA)</span> 是正方形特例，两条边的长度都是 <span class="tex">A</span>，所以比值是 <span class="tex">1</span>。<span class="tex">(A,2iA)</span> 的竖边与横边之比则是 <span class="tex">2</span>。</p>
+<h3>两个格子能有相同的最短水平和竖直周期吗？</h3>
+<p>可以。考虑</p>
+<div class="tex">\Lambda_1=\mathbb Z+2i\mathbb Z,\qquad
+\Lambda_2=\mathbb Z+\left(\tfrac12+i\right)\mathbb Z.</div>
+<p>两者的最短正实周期都是 <span class="tex">1</span>，最短正纯虚周期都是 <span class="tex">2i</span>。在 <span class="tex">\Lambda_2</span> 中，</p>
+<div class="tex">2\left(\tfrac12+i\right)-1=2i.</div>
+<p><span class="tex">\Lambda_2</span> 还包含 <span class="tex">\tfrac12+i</span>，它是由 <span class="tex">1</span> 和 <span class="tex">2i</span> 围成的长方形的中心。对这个格子，<span class="tex">1</span> 和 <span class="tex">2i</span> 生成的是其中的矩形子格子。完整的格子还包括这个子格子平移 <span class="tex">\tfrac12+i</span> 后的所有点。<strong>比较水平和竖直周期时，要检查这两条周期能否生成整个格子。</strong></p>
+<p>这两个格子的最短非零向量都恰好是 <span class="tex">\pm1</span>。对 <span class="tex">\Lambda_1</span>，任何离开实轴的格点至少有长度 <span class="tex">2</span>。对 <span class="tex">\Lambda_2</span>，一般格点为</p>
+<div class="tex">m+n\left(\tfrac12+i\right)=\left(m+\tfrac n2\right)+ni,\qquad m,n\in\mathbb Z.</div>
+<p>若 <span class="tex">n=0</span>，最短非零格向量是 <span class="tex">\pm1</span>。若 <span class="tex">|n|=1</span>，横坐标与最近整数相差半格，距离原点至少为 <span class="tex">\sqrt{1+1/4}=\sqrt5/2&gt;1</span>。若 <span class="tex">|n|\ge2</span>，单看纵坐标的绝对值就至少是 <span class="tex">2</span>。若某个复数乘法能把一个格子送到另一个，它必须把最短向量对 <span class="tex">\{\pm1\}</span> 送到彼此，因此只能乘 <span class="tex">1</span> 或 <span class="tex">-1</span>。这两种乘法都保留各自的格子，而 <span class="tex">\tfrac12+i</span> 只属于 <span class="tex">\Lambda_2</span>，所以两者属于不同的同构类。</p>
+<h3>为什么实轴投影和实轴交集不同？</h3>
+<p>取 <span class="tex">\Lambda_2</span> 中的 <span class="tex">m=0,n=1</span>，得到格点 <span class="tex">P=\tfrac12+i</span>，也就是平面点 <span class="tex">(\tfrac12,1)</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>对格点做什么</th>
+<th>在 <span class="tex">\Lambda_2</span> 上的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>投影到实轴</td>
+<td>把每个格点的虚部换成 <span class="tex">0</span></td>
+<td>横坐标是 <span class="tex">m+n/2</span>，因此投影是 <span class="tex">\tfrac12\mathbb Z</span>。点 <span class="tex">P</span> 的投影是 <span class="tex">\tfrac12</span>。</td>
+</tr>
+<tr>
+<td>与实轴求交集</td>
+<td>只保留原来就在实轴上的格点</td>
+<td>虚部 <span class="tex">n</span> 必须为 <span class="tex">0</span>，此时横坐标是整数 <span class="tex">m</span>，因此交集是 <span class="tex">\mathbb Z</span>。</td>
+</tr>
+</tbody></table></div>
+<p>点 <span class="tex">\tfrac12+i</span> 投影后落在 <span class="tex">\tfrac12</span>，原点到它的距离仍用横、纵两项一起计算，等于 <span class="tex">\sqrt5/2</span>。这说明了为什么投影中会出现半整数，同时原格子的实轴上只有整数。实轴交集为 <span class="tex">\mathbb Z</span> 是对这个归一化格子而言。比如把整个格子缩小一半，实轴交集就变成 <span class="tex">\tfrac12\mathbb Z</span>。</p>
+<h2>接续阅读</h2>
+<ul>
+<li>前篇笔记涵盖无穷远点、投影的分歧、周期积分与双全纯同构的证明。 <a href="poles.html">从极点算到复环面</a></li>
+<li>第十五课所列参考。 <a href="https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/d0632ecd9e742c01b0fa7f954e19ce2a_MIT18_783S21_PS8.pdf#page=5">MIT 18.783《Elliptic Curves》习题 8</a> · <a href="https://people.math.harvard.edu/~siu/math213a/elliptic_function_weierstrass_approach.pdf#page=43">Yum-Tong Siu《Elliptic Function and the Weierstrass Approach》</a></li>
+</ul>
+
+
+
+   <div class="also">关联阅读　<a href="quotients.html">基本域里的点和模空间里的点</a></div>
+   <nav class="turn"><a href="periods.html"><small>← 上一篇</small>从周期群到雅可比簇</a><a href="bundle.html"><small>下一篇 →</small>从一根纤维到全局截面</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

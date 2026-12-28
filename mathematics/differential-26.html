@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>指数映射与正规坐标 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item here" href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　06 </div>
+   <h1>指数映射与正规坐标</h1>
+   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
+<h2>26　指数映射</h2>
+<h3>26.1. 定义域与定义</h3>
+<p>固定 <span class="tex">p\in M</span>。对每个 <span class="tex">v\in T_pM</span>，记 <span class="tex">\gamma_v</span> 为满足</p>
+<div class="tex">\gamma_v(0)=p,
+\qquad
+\frac{d\gamma_v}{dt}(0)=v</div>
+<p>的最大测地线。</p>
+<p>定义指数映射在 <span class="tex">p</span> 处的自然定义域</p>
+<div class="tex">\boxed{
+\mathcal D_p
+=
+\{v\in T_pM:1\text{ 属于 }\gamma_v\text{ 的最大定义区间}\}.
+}</div>
+<p><span class="tex">\mathcal D_p</span> 是 <span class="tex">T_pM</span> 中含 <span class="tex">0</span> 的开集。定义</p>
+<div class="tex">\boxed{
+\exp_p:\mathcal D_p\to M,
+\qquad
+\exp_p(v)=\gamma_v(1).
+}</div>
+<p>只有当 <span class="tex">M</span> 测地完备时，才有 <span class="tex">\mathcal D_p=T_pM</span> 对所有 <span class="tex">p</span> 成立。</p>
+<h3>26.2. 缩放性质</h3>
+<p>设 <span class="tex">v\in T_pM</span>，并假设下列各式涉及的参数都落在相应最大测地线的定义区间内。由测地线初值问题唯一性可得</p>
+<div class="tex">\boxed{
+\gamma_{av}(t)=\gamma_v(at).
+}</div>
+<p>因此，只要 <span class="tex">av\in\mathcal D_p</span>，就有</p>
+<div class="tex">\boxed{
+\exp_p(av)=\gamma_v(a).
+}</div>
+<p>等价地，只要 <span class="tex">tv\in\mathcal D_p</span>，</p>
+<div class="tex">\boxed{
+\gamma_v(t)=\exp_p(tv).
+}</div>
+<p>这些等式都带有定义域条件，不能在测地线尚未定义到相应时间时无条件使用。</p>
+<h3>26.3. 欧氏空间</h3>
+<div class="tex">\boxed{
+\exp_p(v)=p+v.
+}</div>
+<p>因此指数映射是欧氏加法在一般流形上的推广。</p>
+<h2>27　球面的指数映射</h2>
+<p>设 <span class="tex">R&gt;0</span>，<span class="tex">c\in\mathbb R^3</span>，并定义以 <span class="tex">c</span> 为球心、半径为 <span class="tex">R</span> 的球面</p>
+<div class="tex">\boxed{
+S_R^2(c)
+:=
+\left\{
+x\in\mathbb R^3:
+\|x-c\|_{\mathbb R^3}=R
+\right\}.
+}</div>
+<p>取</p>
+<div class="tex">p\in S_R^2(c)</div>
+<p>以及</p>
+<div class="tex">v\in T_pS_R^2(c).</div>
+<p>若 <span class="tex">v\neq0</span>，则球面上从 <span class="tex">p</span> 出发、初速度为 <span class="tex">v</span> 的测地线在参数 <span class="tex">t</span> 处可写成</p>
+<div class="tex">\gamma_v(t)
+=
+c
++
+\cos\left(
+\frac{t\|v\|_{g,p}}{R}
+\right)(p-c)
++
+R\sin\left(
+\frac{t\|v\|_{g,p}}{R}
+\right)
+\frac{
+\left(
+\iota_{\iota(p)}^{\mathbb R^3}
+\right)^{-1}
+\left(
+d\iota_p(v)
+\right)
+}{
+\|v\|_{g,p}
+},</div>
+<p>其中 <span class="tex">\iota:S_R^2(c)\hookrightarrow\mathbb R^3</span> 是包含映射，<span class="tex">g</span> 是由 <span class="tex">\mathbb R^3</span> 标准欧氏内积诱导的黎曼度量。</p>
+<p>因此指数映射满足</p>
+<div class="tex">\boxed{
+\exp_p(v)
+=
+c
++
+\cos\left(
+\frac{\|v\|_{g,p}}{R}
+\right)(p-c)
++
+R\sin\left(
+\frac{\|v\|_{g,p}}{R}
+\right)
+\frac{
+\left(
+\iota_{\iota(p)}^{\mathbb R^3}
+\right)^{-1}
+\left(
+d\iota_p(v)
+\right)
+}{
+\|v\|_{g,p}
+}.
+}</div>
+<p>零向量的情形单独定义为</p>
+<div class="tex">\boxed{
+\exp_p(0_p)=p,
+}</div>
+<p>其中 <span class="tex">0_p</span> 是向量空间 <span class="tex">T_pS_R^2(c)</span> 的零向量。</p>
+<p>如果</p>
+<div class="tex">\|v\|_{g,p}=\pi R,</div>
+<p>则 <span class="tex">\exp_p(v)</span> 是 <span class="tex">p</span> 关于球心 <span class="tex">c</span> 的对踵点</p>
+<div class="tex">2c-p.</div>
+<p>因此所有满足 <span class="tex">\|v\|_{g,p}=\pi R</span> 的不同方向向量都被 <span class="tex">\exp_p</span> 送到同一个点 <span class="tex">2c-p</span>，所以 <span class="tex">\exp_p</span> 不可能在整个 <span class="tex">T_pS_R^2(c)</span> 上单射。</p>
+<h2>28　指数映射在零向量处的微分</h2>
+<h3>28.1. 精确结论</h3>
+<p>固定 <span class="tex">p\in M</span>。指数映射在零向量处的微分真实地是线性映射</p>
+<div class="tex">\boxed{
+d(\exp_p)_0:T_0(T_pM)\to T_pM.
+}</div>
+<p>第 0.9 节对向量空间 <span class="tex">T_pM</span> 定义了线性同构</p>
+<div class="tex">\iota_0^{T_pM}:T_pM\to T_0(T_pM),</div>
+<p>其中</p>
+<div class="tex">\iota_0^{T_pM}(w)
+=
+\left.\frac{d}{ds}\right|_{s=0}(sw).</div>
+<p>精确结论不是把两个不同定义域的映射直接写成相等，而是</p>
+<div class="tex">\boxed{
+d(\exp_p)_0\circ\iota_0^{T_pM}
+=
+\operatorname{IdentityMap}_{T_pM}.
+}</div>
+<h3>28.2. 证明</h3>
+<p>取 <span class="tex">w\in T_pM</span>。定义曲线</p>
+<div class="tex">c:(-\varepsilon,\varepsilon)\to T_pM,
+\qquad
+c(s)=sw,</div>
+<p>其中 <span class="tex">\varepsilon&gt;0</span> 足够小，使 <span class="tex">sw</span> 落在 <span class="tex">\exp_p</span> 的定义域中。则</p>
+<div class="tex">\frac{dc}{ds}(0)=\iota_0^{T_pM}(w).</div>
+<p>又因为</p>
+<div class="tex">\exp_p(sw)=\gamma_w(s),</div>
+<p>链式法则给出</p>
+<div class="tex">\begin{aligned}
+d(\exp_p)_0\bigl(\iota_0^{T_pM}(w)\bigr)
+&amp;=
+\frac{d}{ds}\bigl(\exp_p(c(s))\bigr)\Big|_{s=0}
+\\
+&amp;=
+\frac{d\gamma_w}{ds}(0)
+\\
+&amp;=w.
+\end{aligned}</div>
+<p>这对每个 <span class="tex">w\in T_pM</span> 成立，因此得到第 28.1 节的复合映射等式。</p>
+<h2>29　正规坐标</h2>
+<p>固定 <span class="tex">p\in M</span>。第 28 节证明</p>
+<div class="tex">d(\exp_p)_0\circ\iota_0^{T_pM}
+=
+\operatorname{IdentityMap}_{T_pM}.</div>
+<p>由于 <span class="tex">\iota_0^{T_pM}:T_pM\to T_0(T_pM)</span> 是线性同构，所以 <span class="tex">d(\exp_p)_0:T_0(T_pM)\to T_pM</span> 也是线性同构。由流形版逆函数定理，存在 <span class="tex">0\in T_pM</span> 的开邻域 <span class="tex">\Omega</span> 和 <span class="tex">p\in M</span> 的开邻域 <span class="tex">U</span>，使</p>
+<div class="tex">\boxed{
+\exp_p|_{\Omega}:\Omega\to U
+}</div>
+<p>是微分同胚。</p>
+<p>取 <span class="tex">T_pM</span> 的一个 <span class="tex">g_p</span>-正交标准基族 <span class="tex">(e_i)_{i=1}^{n}</span>。定义线性同构</p>
+<div class="tex">E:\mathbb R^n\to T_pM,
+\qquad
+E(a^1,\ldots,a^n)
+:=
+\sum_{i=1}^{n}a^ie_i.</div>
+<p>缩小 <span class="tex">\Omega</span> 后，映射</p>
+<div class="tex">\boxed{
+(\exp_p\circ E):E^{-1}(\Omega)\to U
+}</div>
+<p>是坐标参数化，其逆映射给出以 <span class="tex">p</span> 为中心的正规坐标。</p>
+<p>在这组正规坐标的中心 <span class="tex">p</span>，度量矩阵是单位矩阵：对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，</p>
+<div class="tex">\boxed{
+g_p(e_i,e_j)
+=
+\begin{cases}
+1,&amp;i=j,\\
+0,&amp;i\ne j.
+\end{cases}
+}</div>
+<p>并且所有 Christoffel 系数在 <span class="tex">p</span> 处为零：</p>
+<div class="tex">\boxed{
+\Gamma^k_{ij}(p)=0,
+\qquad i,j,k\in\{1,\ldots,n\}.
+}</div>
+<p>相应地，度量分量的一阶偏导在 <span class="tex">p</span> 处全部为零。曲率一般仍不为零，因为曲率包含度量的二阶信息。</p>
+<h2>30　Gauss 引理</h2>
+<h3>30.1. 精确陈述</h3>
+<p>固定 <span class="tex">p\in M</span>。设 <span class="tex">v\in T_pM</span> 属于 <span class="tex">\exp_p</span> 的定义域，并且径向线段 <span class="tex">\{tv:0\le t\le1\}</span> 也包含在该定义域中。对每个 <span class="tex">w\in T_pM</span>，第 0.9 节定义线性同构</p>
+<div class="tex">\iota_v^{T_pM}:T_pM\to T_v(T_pM),</div>
+<p>其中</p>
+<div class="tex">\iota_v^{T_pM}(w)
+=
+\left.\frac{d}{ds}\right|_{s=0}(v+sw).</div>
+<p>指数映射的微分为</p>
+<div class="tex">d(\exp_p)_v:T_v(T_pM)\to T_{\exp_p(v)}M.</div>
+<p>Gauss 引理的精确公式是</p>
+<div class="tex">\boxed{
+g_{\exp_p(v)}
+\left(
+d(\exp_p)_v\bigl(\iota_v^{T_pM}(v)\bigr),
+d(\exp_p)_v\bigl(\iota_v^{T_pM}(w)\bigr)
+\right)
+=
+g_p(v,w).
+}</div>
+<p>特别地，如果 <span class="tex">g_p(v,w)=0</span>，则上述两个像向量在 <span class="tex">T_{\exp_p(v)}M</span> 中正交。</p>
+<h3>30.2. 证明使用的测地线变分</h3>
+<p>定义</p>
+<div class="tex">F(s,t)=\exp_p\bigl(t(v+sw)\bigr)</div>
+<p>在足够小的参数矩形上。对每个固定 <span class="tex">s</span>，曲线 <span class="tex">t\mapsto F(s,t)</span> 是从 <span class="tex">p</span> 出发的测地线。定义沿 <span class="tex">F</span> 的两个偏导向量场</p>
+<div class="tex">T(s,t):=\frac{\partial F}{\partial t}(s,t),
+\qquad
+S(s,t):=\frac{\partial F}{\partial s}(s,t).</div>
+<p>利用 <span class="tex">\nabla_TT=0</span>、Levi-Civita 联络无挠以及度量相容性，可以计算 <span class="tex">t\mapsto g(S,T)</span> 的导数，并结合 <span class="tex">F(s,0)=p</span> 得到第 30.1 节的公式。</p>
+<h3>30.3. 测地极坐标中的正交分解</h3>
+<p>若 <span class="tex">u\in T_pM</span> 满足 <span class="tex">g_p(u,u)=1</span>，并令 <span class="tex">v=ru</span>，则径向曲线 <span class="tex">r\mapsto\exp_p(ru)</span> 的速度与由改变单位方向 <span class="tex">u</span> 产生的角向变分正交。这就是测地极坐标中径向项与角向项没有交叉项的原因。</p>
+<h2>31　测地极坐标</h2>
+<p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，固定 <span class="tex">p\in M</span>。设 <span class="tex">\Omega\subset T_pM</span> 是含零向量 <span class="tex">0_p</span> 的星形开集，并且</p>
+<div class="tex">\exp_p:\Omega\to U</div>
+<p>是到开集 <span class="tex">U\subset M</span> 的微分同胚。这样的 <span class="tex">U</span> 称为 <span class="tex">p</span> 的正规邻域。</p>
+<p>对任意</p>
+<div class="tex">q\in U\setminus\{p\},</div>
+<p>存在唯一的实数 <span class="tex">r&gt;0</span> 和唯一的向量 <span class="tex">u\in T_pM</span>，使</p>
+<div class="tex">\|u\|_{g,p}=1</div>
+<p>以及</p>
+<div class="tex">\boxed{
+q=\exp_p(ru).
+}</div>
+<p>这里 <span class="tex">r</span> 是径向坐标，<span class="tex">u</span> 是单位方向。对于中心点 <span class="tex">p</span>，有 <span class="tex">r=0</span>，但单位方向 <span class="tex">u</span> 不唯一，所以测地极坐标不能在中心点本身构成普通光滑坐标图。</p>
+<p>固定 <span class="tex">q=\exp_p(ru)</span>。若</p>
+<div class="tex">a\in\mathbb R</div>
+<p>并且</p>
+<div class="tex">w\in T_pM,
+\qquad
+g_p(u,w)=0,</div>
+<p>则第 0.9 节给出的线性同构把</p>
+<div class="tex">au+w\in T_pM</div>
+<p>送到</p>
+<div class="tex">\iota_{ru}^{T_pM}(au+w)\in T_{ru}(T_pM).</div>
+<p>指数映射的微分再把它送到</p>
+<div class="tex">d(\exp_p)_{ru}
+\left(
+\iota_{ru}^{T_pM}(au+w)
+\right)
+\in T_qM.</div>
+<p>Gauss 引理给出两个明确结论：</p>
+<div class="tex">\boxed{
+g_q
+\left(
+d(\exp_p)_{ru}
+\left(
+\iota_{ru}^{T_pM}(au)
+\right),
+d(\exp_p)_{ru}
+\left(
+\iota_{ru}^{T_pM}(w)
+\right)
+\right)
+=
+0,
+}</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\left\|
+d(\exp_p)_{ru}
+\left(
+\iota_{ru}^{T_pM}(au)
+\right)
+\right\|_{g,q}
+=
+|a|.
+}</div>
+<p>所以在测地极坐标中，径向方向与所有角向方向正交，并且径向方向的度量系数为 <span class="tex">1</span>。</p>
+<p>若 <span class="tex">\dim M=2</span>，在 <span class="tex">U\setminus\{p\}</span> 的一个局部区域内再选择角坐标 <span class="tex">\theta</span>，则存在唯一的正光滑函数</p>
+<div class="tex">G:(r,\theta)\longmapsto G(r,\theta)&gt;0</div>
+<p>使黎曼度量在该坐标图中写成</p>
+<div class="tex">\boxed{
+g
+=
+dr\otimes dr
++
+G(r,\theta)\,d\theta\otimes d\theta.
+}</div>
+<p>这里没有 <span class="tex">dr\otimes d\theta</span> 或 <span class="tex">d\theta\otimes dr</span> 项，正是因为 Gauss 引理给出的径向—角向正交性。</p>
+<h2>32　径向测地线在正规邻域中的最短性</h2>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，固定 <span class="tex">p\in M</span>，并设</p>
+<div class="tex">\exp_p:\Omega\to U</div>
+<p>是第 31 节中的正规邻域微分同胚。</p>
+<p>取</p>
+<div class="tex">u_0\in T_pM,
+\qquad
+\|u_0\|_{g,p}=1,</div>
+<p>以及 <span class="tex">r_0&gt;0</span>，并假设</p>
+<div class="tex">r_0u_0\in\Omega.</div>
+<p>令</p>
+<div class="tex">q:=\exp_p(r_0u_0)</div>
+<p>并定义径向测地线</p>
+<div class="tex">\gamma:[0,r_0]\to U,
+\qquad
+\gamma(t):=\exp_p(tu_0).</div>
+<p>由指数映射的定义和测地线初值条件，</p>
+<div class="tex">\left\|
+\frac{d\gamma}{dt}(t)
+\right\|_{g,\gamma(t)}
+=
+1</div>
+<p>对每个 <span class="tex">t\in[0,r_0]</span> 成立。因此</p>
+<div class="tex">\boxed{
+\operatorname{CurveLength}_g(\gamma)=r_0.
+}</div>
+<p>现在设</p>
+<div class="tex">\alpha:[a,b]\to U</div>
+<p>是任意分段 <span class="tex">C^1</span> 曲线，并满足</p>
+<div class="tex">\alpha(a)=p,
+\qquad
+\alpha(b)=q.</div>
+<p>在每个满足 <span class="tex">\alpha(s)\neq p</span> 的 <span class="tex">C^1</span> 参数区间上，由第 31 节的唯一表示存在函数</p>
+<div class="tex">r(s)&gt;0</div>
+<p>和单位向量值函数</p>
+<div class="tex">u(s)\in T_pM,
+\qquad
+\|u(s)\|_{g,p}=1,</div>
+<p>使</p>
+<div class="tex">\alpha(s)=\exp_p(r(s)u(s)).</div>
+<p>定义</p>
+<div class="tex">\beta(s):=r(s)u(s)\in T_pM.</div>
+<p>因为 <span class="tex">T_pM</span> 是向量空间，</p>
+<div class="tex">\frac{d\beta}{ds}(s)
+=
+\frac{dr}{ds}(s)u(s)
++
+r(s)\frac{du}{ds}(s).</div>
+<p>由恒等式</p>
+<div class="tex">g_p(u(s),u(s))=1</div>
+<p>对 <span class="tex">s</span> 求导，得到</p>
+<div class="tex">g_p
+\left(
+u(s),
+\frac{du}{ds}(s)
+\right)
+=
+0.</div>
+<p>定义径向速度分量</p>
+<div class="tex">\operatorname{RadialVelocity}(s)
+:=
+d(\exp_p)_{\beta(s)}
+\left(
+\iota_{\beta(s)}^{T_pM}
+\left(
+\frac{dr}{ds}(s)u(s)
+\right)
+\right)
+\in T_{\alpha(s)}M,</div>
+<p>并定义角向速度分量</p>
+<div class="tex">\operatorname{AngularVelocity}(s)
+:=
+d(\exp_p)_{\beta(s)}
+\left(
+\iota_{\beta(s)}^{T_pM}
+\left(
+r(s)\frac{du}{ds}(s)
+\right)
+\right)
+\in T_{\alpha(s)}M.</div>
+<p>链式法则给出</p>
+<div class="tex">\frac{d\alpha}{ds}(s)
+=
+\operatorname{RadialVelocity}(s)
++
+\operatorname{AngularVelocity}(s).</div>
+<p>Gauss 引理给出</p>
+<div class="tex">g_{\alpha(s)}
+\left(
+\operatorname{RadialVelocity}(s),
+\operatorname{AngularVelocity}(s)
+\right)
+=
+0</div>
+<p>以及</p>
+<div class="tex">\left\|
+\operatorname{RadialVelocity}(s)
+\right\|_{g,\alpha(s)}
+=
+\left|
+\frac{dr}{ds}(s)
+\right|.</div>
+<p>因此</p>
+<div class="tex">\begin{aligned}
+g_{\alpha(s)}
+\left(
+\frac{d\alpha}{ds}(s),
+\frac{d\alpha}{ds}(s)
+\right)
+={}&amp;
+\left|
+\frac{dr}{ds}(s)
+\right|^2
+\\
+&amp;+
+g_{\alpha(s)}
+\left(
+\operatorname{AngularVelocity}(s),
+\operatorname{AngularVelocity}(s)
+\right)
+\\
+\ge{}&amp;
+\left|
+\frac{dr}{ds}(s)
+\right|^2.
+\end{aligned}</div>
+<p>所以</p>
+<div class="tex">\left\|
+\frac{d\alpha}{ds}(s)
+\right\|_{g,\alpha(s)}
+\ge
+\left|
+\frac{dr}{ds}(s)
+\right|.</div>
+<p>对所有分段区间积分，并利用 <span class="tex">r</span> 在端点处的连续延拓</p>
+<div class="tex">r(a)=0,
+\qquad
+r(b)=r_0,</div>
+<p>得到</p>
+<div class="tex">\begin{aligned}
+\operatorname{CurveLength}_g(\alpha)
+&amp;\ge
+\int_a^b
+\left|
+\frac{dr}{ds}(s)
+\right|\,ds
+\\
+&amp;\ge
+|r(b)-r(a)|
+\\
+&amp;=
+r_0
+\\
+&amp;=
+\operatorname{CurveLength}_g(\gamma).
+\end{aligned}</div>
+<p>因此 <span class="tex">\gamma</span> 是从 <span class="tex">p</span> 到 <span class="tex">q</span> 的最短曲线。若进一步把 <span class="tex">U</span> 取得足够小而成为强凸正规邻域，则任意两点之间的这条最短测地线还是唯一的。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-21.html"><small>← 上一篇</small>曲线能量与第一变分</a><a href="differential-33.html"><small>下一篇 →</small>距离、完备性和 Jacobi 场</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

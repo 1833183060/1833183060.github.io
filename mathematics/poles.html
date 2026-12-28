@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从极点算到复环面 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>曲线与空间专题 · 12 篇</summary><div><a class="item " href="pullback.html"><em>01</em><span>拉回公式里为什么有转置？</span><i>实验</i></a><a class="item " href="loops.html"><em>02</em><span>从绕数到基本群</span></a><a class="item " href="quotients.html"><em>03</em><span>基本域里的点和模空间里的点</span><i>实验</i></a><a class="item " href="projective.html"><em>04</em><span>复射影空间为什么紧？</span></a><a class="item " href="branch.html"><em>05</em><span>投影的分歧点与分歧指数</span></a><a class="item " href="infinity.html"><em>06</em><span>无穷远点附近用哪个坐标？</span></a><a class="item here" href="poles.html"><em>07</em><span>从极点算到复环面</span></a><a class="item " href="abel.html"><em>08</em><span>Abel–Jacobi 映射为什么双全纯？</span></a><a class="item " href="periods.html"><em>09</em><span>从周期群到雅可比簇</span></a><a class="item " href="moduli.html"><em>10</em><span>椭圆函数与复环面的模空间</span></a><a class="item " href="bundle.html"><em>11</em><span>从一根纤维到全局截面</span></a><a class="item " href="divisor.html"><em>12</em><span>用除子 2O 构造线丛</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#geometry">曲线与空间专题</a>　/　07 </div>
+   <h1>从极点算到复环面</h1>
+   <p>贯穿全篇的例子是复椭圆曲线</p>
+<div class="tex">E_{\mathrm{aff}}:\quad y^2=p(x),\qquad p(x)=x(x-1)(x-2).</div>
+<p>记它的射影补全为 <span class="tex">E</span>，无穷远点为 <span class="tex">O</span>。前半部分研究 <span class="tex">x,y</span> 和允许的极点，后半部分把全纯微分 <span class="tex">\omega=dx/y</span> 积分成复环面上的坐标。</p>
+<h2>1. 仿射曲线、射影补全与局部坐标</h2>
+<p>原方程在 <span class="tex">\mathbb C^2</span> 中定义的是仿射曲线。引入齐次坐标 <span class="tex">[X:Y:Z]</span>，得到射影曲线</p>
+<div class="tex">Y^2Z=X(X-Z)(X-2Z).</div>
+<p>在 <span class="tex">Z\ne0</span> 的区域，令 <span class="tex">x=X/Z,\ y=Y/Z</span>，便回到原方程。令 <span class="tex">Z=0</span>，得到 <span class="tex">X=0</span>，所以唯一补入的点是 <span class="tex">O=[0:1:0]</span>。</p>
+<p>黎曼球面也通过射影补全得到。把 <span class="tex">z\in\mathbb C</span> 嵌入 <span class="tex">\mathbb{CP}^1</span> 作为 <span class="tex">[z:1]</span>，补入唯一一点 <span class="tex">\infty=[1:0]</span>。在这点附近，<span class="tex">w=1/z</span> 是局部坐标，且 <span class="tex">w(\infty)=0</span>。椭圆曲线上的 <span class="tex">O</span> 和球面上的 <span class="tex">\infty</span> 分属投影的源端和目标端。</p>
+<h3>无穷远点附近的坐标</h3>
+<p>在 <span class="tex">Y\ne0</span> 的图中，令 <span class="tex">r=X/Y,\ s=Z/Y</span>。方程化为</p>
+<div class="tex">s=r(r-s)(r-2s),\qquad s(1+3r^2-2rs)=r^3.</div>
+<p>隐函数定理给出 <span class="tex">s</span> 是 <span class="tex">r</span> 的全纯函数，<span class="tex">r</span> 是 <span class="tex">O</span> 附近的局部坐标。在去心邻域中，</p>
+<div class="tex">u=\frac{y}{x^2}=\frac{s}{r^2}
+  =\frac{r}{1+3r^2-2rs},\qquad
+v=\frac1x=\frac{s}{r}.</div>
+<p>因此 <span class="tex">u</span> 延拓到 <span class="tex">O</span>，并满足 <span class="tex">u(O)=0,\ (du/dr)(O)=1</span>，所以也可以用 <span class="tex">u</span> 作局部坐标。写成 <span class="tex">v=v(u)</span> 后，</p>
+<div class="tex">u^2=v(1-v)(1-2v),\qquad v=u^2+O(u^3).</div>
+<h2>2. 极点、零点和投影的分歧</h2>
+<p>设 <span class="tex">f</span> 在黎曼曲面上点 <span class="tex">P</span> 的一个去心邻域全纯，取局部坐标 <span class="tex">u(P)=0</span>。如果</p>
+<div class="tex">f(u)=u^k a(u),\qquad a\text{ 全纯},\quad a(0)\ne0,\quad k\in\mathbb Z,</div>
+<p>就记 <span class="tex">\operatorname{ord}_P(f)=k</span>。当 <span class="tex">k&gt;0</span> 时有 <span class="tex">k</span> 阶零点，当 <span class="tex">k=0</span> 时全纯且非零，当 <span class="tex">k=-m&lt;0</span> 时有 <span class="tex">m</span> 阶极点。此时 <span class="tex">m</span> 是使 <span class="tex">u^m f</span> 能全纯延拓的最小非负整数，且延拓值非零。换用另一个取零的坐标只会给 <span class="tex">u^k</span> 乘上一个全纯非零因子，因此阶数保持不变。</p>
+<p>若 <span class="tex">f</span> 有极点，把目标改成黎曼球面，就可以令 <span class="tex">f(P)=\infty</span>。在目标的局部坐标 <span class="tex">w=1/z</span> 中，映射的表示为 <span class="tex">w\circ f=1/f</span>。因此，<span class="tex">f</span> 的 <span class="tex">m</span> 阶极点对应 <span class="tex">1/f</span> 的 <span class="tex">m</span> 阶零点。</p>
+<p>令 <span class="tex">a(u)=(1-v(u))(1-2v(u))</span>，则 <span class="tex">a(0)=1</span>，而</p>
+<div class="tex">x=\frac{a(u)}{u^2},\qquad y=\frac{a(u)^2}{u^3}.</div>
+<p>因此 <span class="tex">x,y</span> 在 <span class="tex">O</span> 分别有二阶、三阶极点。对投影 <span class="tex">\pi:E\to\mathbb{CP}^1,\ P\mapsto x(P)</span>，有 <span class="tex">\pi(O)=\infty</span>。源端用 <span class="tex">u</span>，目标端用 <span class="tex">w</span>，局部表达式是</p>
+<div class="tex">w\circ\pi=v(u)=\frac{u^2}{a(u)}.</div>
+<p>取 <span class="tex">t=u/\sqrt{a(u)}</span>，其中全纯平方根在 <span class="tex">0</span> 处取 <span class="tex">1</span>，就得到准确的局部模型 <span class="tex">w=t^2</span>。目标端每个足够小的非零 <span class="tex">w</span> 有两个局部原像，到了 <span class="tex">w=0</span> 两个原像合在 <span class="tex">O</span>。所以 <span class="tex">x</span> 的二阶极点也给出了投影在 <span class="tex">O</span> 的分歧指数 <span class="tex">2</span>。</p>
+<p>有限分歧点位于 <span class="tex">(0,0),(1,0),(2,0)</span>。若 <span class="tex">a</span> 是 <span class="tex">p</span> 的一个根，由 <span class="tex">p'(a)\ne0</span> 可用 <span class="tex">y</span> 作局部坐标，且 <span class="tex">x-a</span> 以 <span class="tex">y^2/p'(a)</span> 为首项。这给出同样的二次局部模型。</p>
+<h2>3. 除子与黎曼–罗赫定理</h2>
+<p>除子是曲面上点的有限整数形式和 <span class="tex">D=\sum_P n_P P</span>。对非零亚纯函数 <span class="tex">f</span>，<span class="tex">\operatorname{div}(f)</span>（也写作 <span class="tex">(f)</span>）把各点的阶记录在一起：</p>
+<div class="tex">\operatorname{div}(f)=\sum_P\operatorname{ord}_P(f)\,P.</div>
+<p>在 <span class="tex">\operatorname{div}(f)</span> 中，<span class="tex">+2P</span> 表示二阶零点，<span class="tex">-2P</span> 表示二阶极点。对微分 <span class="tex">\eta=b(u)\,du</span>，它在该点的阶就是系数 <span class="tex">b</span> 的阶。这一定义与局部坐标的选择无关。</p>
+<p>给定 <span class="tex">D</span> 以后，<span class="tex">L(D)</span> 由零函数及所有满足 <span class="tex">\operatorname{div}(f)+D\ge0</span> 的非零亚纯函数组成，不等式逐点检查：</p>
+<div class="tex">\operatorname{ord}_P(f)+n_P\ge0.</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">D</span> 在 <span class="tex">P</span> 的系数</th>
+<th><span class="tex">L(D)</span> 对 <span class="tex">f</span> 在 <span class="tex">P</span> 的要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">+2</span></td>
+<td>允许极点，最多二阶</td>
+</tr>
+<tr>
+<td><span class="tex">0</span></td>
+<td>要求全纯</td>
+</tr>
+<tr>
+<td><span class="tex">-2</span></td>
+<td>要求至少二阶零点</td>
+</tr>
+</tbody></table></div>
+<p>例如 <span class="tex">D=2O</span> 时，在 <span class="tex">O</span> 可以先乘 <span class="tex">u^2</span> 再检查是否全纯。这个 <span class="tex">u^2</span> 的二阶零点恰好能够抵消 <span class="tex">x</span> 的二阶极点，所以 <span class="tex">x\in L(2O)</span>。<span class="tex">y</span> 有三阶极点，乘完还剩一阶极点。</p>
+<h3>公式与典范除子</h3>
+<p>设 <span class="tex">X</span> 是连通的紧黎曼曲面，亏格为 <span class="tex">g</span>，记 <span class="tex">\ell(D)=\dim_{\mathbb C}L(D)</span>。黎曼–罗赫定理给出</p>
+<div class="tex">\boxed{\ell(D)-\ell(K-D)=\deg D+1-g},\qquad
+\deg D=\sum_P n_P.</div>
+<p>这里 <span class="tex">K=\operatorname{div}(\omega_0)</span>，其中 <span class="tex">\omega_0</span> 是任取的非零亚纯微分。通过 <span class="tex">h\mapsto h\omega_0</span>，<span class="tex">L(K-D)</span> 对应于满足 <span class="tex">\operatorname{div}(\eta)\ge D</span> 的微分空间。特别地，<span class="tex">D=nO</span> 且 <span class="tex">n\ge0</span> 时，<span class="tex">\ell(K-D)</span> 数的是在 <span class="tex">O</span> 至少消失 <span class="tex">n</span> 阶的全纯微分的维数。</p>
+<ul>
+<li><strong>黎曼球面。</strong> 取 <span class="tex">\omega_0=dz</span>。在无穷远点，<span class="tex">dz=-dw/w^2</span>，因此 <span class="tex">K=-2\infty</span>。对 <span class="tex">n\ge0</span>，有 <span class="tex">\ell(n\infty)=n+1</span>，一组基是 <span class="tex">1,z,\ldots,z^n</span>。特别是 <span class="tex">z</span> 的唯一极点在 <span class="tex">\infty</span>，恰好一阶。</li>
+<li><strong>本例的椭圆曲线。</strong> 取 <span class="tex">\omega_0=dx/y</span>。当 <span class="tex">y\ne0</span> 时，<span class="tex">x</span> 是局部坐标，这个微分全纯且非零。在有限分歧点，用 <span class="tex">dx/y=2\,dy/p'(x)</span> 检查。在 <span class="tex">O</span>，用 <span class="tex">dx/y=-dv/u=(-2+O(u))\,du</span> 检查。因此 <span class="tex">K=0</span>，即零除子。曲线的亏格是 <span class="tex">1</span>，所以 <span class="tex">\ell(nO)=n</span>（<span class="tex">n\ge1</span>），而 <span class="tex">\ell(0)=1</span>。</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>椭圆曲线上的空间</th>
+<th align="right">维数</th>
+<th>一组基</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">L(0)</span></td>
+<td align="right">1</td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">L(O)</span></td>
+<td align="right">1</td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">L(2O)</span></td>
+<td align="right">2</td>
+<td><span class="tex">1,x</span></td>
+</tr>
+<tr>
+<td><span class="tex">L(3O)</span></td>
+<td align="right">3</td>
+<td><span class="tex">1,x,y</span></td>
+</tr>
+<tr>
+<td><span class="tex">L(4O)</span></td>
+<td align="right">4</td>
+<td><span class="tex">1,x,y,x^2</span></td>
+</tr>
+</tbody></table></div>
+<h3>留数怎样限制极点</h3>
+<p>如果 <span class="tex">f</span> 只在 <span class="tex">O</span> 有一阶极点，写 <span class="tex">f=c/u+\text{全纯项}</span>，其中 <span class="tex">c\ne0</span>。那么 <span class="tex">f\,dx/y</span> 只可能在 <span class="tex">O</span> 有留数，且该留数是 <span class="tex">-2c</span>。紧黎曼曲面上亚纯微分的留数总和为零，所以这样的 <span class="tex">f</span> 无法存在。</p>
+<p>更一般地，对有效除子 <span class="tex">D</span>，各点允许的洛朗主部一共提供 <span class="tex">\deg D</span> 个系数。全局 Mittag–Leffler 判据要求，这些主部乘上任意全纯微分以后，留数总和为零。全纯微分有 <span class="tex">g</span> 维，其中 <span class="tex">\ell(K-D)</span> 维的微分在相应点消失得足够多，对任意允许的主部都给出零留数。因此实际有 <span class="tex">g-\ell(K-D)</span> 个独立约束。具有相同主部的全局函数只差一个常数，再加一维，便得到有效除子情形的黎曼–罗赫公式。</p>
+<h2>4. 闭微分、闭路与周期</h2>
+<p>对路径 <span class="tex">\gamma</span>，积分 <span class="tex">\int_\gamma\omega</span> 取决于 <span class="tex">1</span> 形式和路径。固定同一起点和终点时，两条路径的积分之差等于沿第一条路去、再沿第二条路倒着回来所得的闭路积分：</p>
+<div class="tex">\int_{\gamma_1}\omega-\int_{\gamma_2}\omega
+ =\oint_{\gamma_1\cdot\gamma_2^{-1}}\omega.</div>
+<p>沿闭路得到的积分值叫作<strong>周期</strong>。</p>
+<p>全纯 <span class="tex">1</span> 形式是闭的。斯托克斯定理给出，沿曲面内一块区域的<strong>完整有向边界</strong>积分为零。比如在 <span class="tex">\mathbb C^\times</span> 上，圆环的内外两条边界贡献相消，而沿其中一条圆周逆时针积分 <span class="tex">dz/z</span> 得到 <span class="tex">2\pi i</span>。在足够小的坐标圆盘里，可以求出单值原函数。若整张曲面上有一个单值原函数，所有闭路积分就都为零，反过来也成立。</p>
+<p>固定同一个起点时，连接两条闭路对应积分相加，反向走对应取负，常值路径给出零，因此周期构成加法群。改变闭路的起点时，可以用同一条连接路往返，它的两段积分相消。周期群因此与所选的起点无关。</p>
+<h2>5. 具体算出这条椭圆曲线的周期格子</h2>
+<p>投影 <span class="tex">E\to\mathbb{CP}^1</span> 是二重分歧覆盖，分歧值为 <span class="tex">0,1,2,\infty</span>。由黎曼–赫尔维茨公式，<span class="tex">\chi(E)=2\chi(\mathbb{CP}^1)-4=0</span>，所以 <span class="tex">E</span> 的亏格为 <span class="tex">1</span>。</p>
+<p>取两条闭路：</p>
+<ul>
+<li><span class="tex">\alpha</span> 沿 <span class="tex">[0,1]</span> 往返，去程取 <span class="tex">y=+\sqrt{p(x)}</span>，回程取负号。端点是分歧点，所以两支接得起来。回程的 <span class="tex">dx</span> 和 <span class="tex">y</span> 同时反号，两段积分相加。</li>
+<li><span class="tex">\beta</span> 沿 <span class="tex">[1,2]</span> 往返，去程取 <span class="tex">y=-i\sqrt{-p(x)}</span>，回程取相反的一支。这个方向使周期的虚部为正。</li>
+</ul>
+<p>两条闭路在 <span class="tex">(1,0)</span> 横交一次。在该点用 <span class="tex">y</span> 作局部坐标，两条路径分别沿实轴和虚轴通过。它们的同调类构成环面的一组整数基。积分给出</p>
+<div class="tex">A=\oint_\alpha\frac{dx}{y}
+  =2\int_0^1\frac{dx}{\sqrt{p(x)}}&gt;0,\qquad
+B=\oint_\beta\frac{dx}{y}
+  =2i\int_1^2\frac{dx}{\sqrt{-p(x)}}.</div>
+<p>由 <span class="tex">p(2-x)=-p(x)</span>，第二个积分换元后得到 <span class="tex">B=iA</span>。因为闭微分的积分只依赖闭路的同调类，全部周期构成</p>
+<div class="tex">\Lambda=A\mathbb Z\oplus iA\mathbb Z.</div>
+<p>基本周期 <span class="tex">A,iA</span> 是这个加法群的一组 <span class="tex">\mathbb Z</span>-基。每个周期唯一写成 <span class="tex">mA+niA</span>。<span class="tex">A,A+iA</span> 也是一组基。几何上，同一个 <span class="tex">\Lambda</span> 就是复平面的正方形格子。</p>
+<p>一般的 <span class="tex">1</span> 形式的周期群可以不是离散的。例如在 <span class="tex">\mathbb C\setminus\{0,1\}</span> 上，<span class="tex">\eta=dz/z+\sqrt2\,dz/(z-1)</span> 的周期包括 <span class="tex">2\pi i(m+n\sqrt2)</span>。其中的非零值 <span class="tex">2\pi i(\sqrt2-1)^k</span> 可以任意接近零。</p>
+<h2>6. 积分值、移动的点与环面坐标</h2>
+<p>固定起点 <span class="tex">P_0</span>。沿一条选定的路径到终点 <span class="tex">P</span>，积出一个复数 <span class="tex">z</span>。换路径会加上一个周期，而每个周期都可以通过先绕一条闭路得到。因此，到同一个 <span class="tex">P</span> 的所有积分值恰好组成</p>
+<div class="tex">z+\Lambda=\{z+mA+niA:m,n\in\mathbb Z\}.</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>路径条件</th>
+<th>积分值的集合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>终点等于起点</td>
+<td><span class="tex">\Lambda</span>，即所有闭路周期</td>
+</tr>
+<tr>
+<td>终点固定为 <span class="tex">P</span></td>
+<td><span class="tex">z+\Lambda</span>，即格子的一个平移</td>
+</tr>
+<tr>
+<td>终点和路径都可以变化</td>
+<td><span class="tex">\mathbb C</span>，由下节的一一对应得到</td>
+</tr>
+</tbody></table></div>
+<p>例如从 <span class="tex">(0,0)</span> 沿上支走到 <span class="tex">(1,0)</span>，积分连续增加到 <span class="tex">A/2</span>。继续沿下支走回 <span class="tex">(0,0)</span>，才积到周期 <span class="tex">A</span>。走到上支的 <span class="tex">x=1/2</span> 时，曲线上的点是 <span class="tex">(1/2,\sqrt{3/8})</span>，积分在 <span class="tex">0</span> 和 <span class="tex">A/2</span> 之间。如果先积到 <span class="tex">A/3</span>，在当前位置绕一圈再回来，累计值变成 <span class="tex">4A/3</span>，而这一圈本身的积分是 <span class="tex">A</span>。</p>
+<p>沿实际路径 <span class="tex">P(t)</span> 移动时，累计积分 <span class="tex">I(t)</span> 连续变化。每次把实部折回 <span class="tex">[0,A)</span>，显示值可以从接近 <span class="tex">A</span> 跳回 <span class="tex">0</span>，这对应图上的边界粘合。两个时刻的曲线点相同，当且仅当 <span class="tex">I(t_2)-I(t_1)\in\Lambda</span>。</p>
+<h3>格子怎样变成环面</h3>
+<p>在复平面上把相差一个 <span class="tex">\lambda\in\Lambda</span> 的点认作同一点，所得空间就是 <span class="tex">T=\mathbb C/\Lambda</span>。<span class="tex">[z]</span> 表示整个集合 <span class="tex">z+\Lambda</span>，它是 <span class="tex">T</span> 上的一个点。从正方形看，左右边按平移 <span class="tex">A</span> 粘合成圆筒，再把圆筒的两端按平移 <span class="tex">iA</span> 粘合成环面。四个角都代表 <span class="tex">[0]</span>。</p>
+<p>令 <span class="tex">q:\mathbb C\to T</span> 为 <span class="tex">q(w)=[w]</span>。取足够小的圆盘 <span class="tex">D</span>，使它与非零格子平移后的自己不相交。在 <span class="tex">q(D)</span> 上的局部坐标就是</p>
+<div class="tex">z_D=(q|_D)^{-1},\qquad z_D([w])=w\quad(w\in D).</div>
+<p>所以 <span class="tex">z_D\circ q|_D=\operatorname{id}_D</span>。改用圆盘 <span class="tex">D+\lambda</span>，坐标变为 <span class="tex">z_D+\lambda</span>，微分保持为 <span class="tex">dz_D</span>。于是环面上的各处局部微分拼成一个全局全纯微分 <span class="tex">\theta</span>，满足 <span class="tex">q^*\theta=dz</span>。</p>
+<h2>7. 为什么积分映射是双全纯同构</h2>
+<p>定义</p>
+<div class="tex">\Phi:E\longrightarrow T,\qquad
+\Phi(P)=\left[\int_{P_0}^{P}\omega\right],\qquad \omega=\frac{dx}{y}.</div>
+<p>路径的改变只给积分加上一个周期，所以 <span class="tex">\Phi</span> 单值。换起点为 <span class="tex">Q_0</span>，所有环面坐标一起平移 <span class="tex">-\Phi(Q_0)</span>。</p>
+<ol>
+<li><strong>局部可逆。</strong> 在小坐标圆盘上，积分有全纯原函数。它的微分是 <span class="tex">\omega</span>，处处非零，所以原函数可以作为局部坐标。若源端取积分坐标，目标端取匹配的复数代表，<span class="tex">\Phi</span> 在这两套坐标中就是恒等映射。同时 <span class="tex">\Phi^*\theta=\omega</span>。</li>
+<li><strong>全局是有限层覆盖。</strong> 局部可逆说明像是开集，源曲面紧致说明像是闭集。环面连通，因此 <span class="tex">\Phi</span> 满射。每个目标点的原像离散且紧致，故只有有限个。在这些原像各自取局部逆，再缩小目标邻域，紧致性保证不会在其余地方出现额外的原像。这就得到有限层覆盖。</li>
+<li><strong>只有一层。</strong> 若 <span class="tex">\Phi(Q)=[0]</span>，选路径 <span class="tex">\delta</span> 从 <span class="tex">P_0</span> 到 <span class="tex">Q</span>，其积分为某个 <span class="tex">\lambda\in\Lambda</span>。再选一条从 <span class="tex">P_0</span> 出发又回到 <span class="tex">P_0</span> 的闭路 <span class="tex">\gamma</span>，使它的积分也等于 <span class="tex">\lambda</span>。<span class="tex">\Phi(\delta)</span> 和 <span class="tex">\Phi(\gamma)</span> 都是环面上以 <span class="tex">[0]</span> 为基点的闭路，把积分值沿路记在复平面中，两条提升都从 <span class="tex">0</span> 到 <span class="tex">\lambda</span>。它们在复平面上可以固定端点作直线同伦，投回环面后仍保持端点同伦。用 <span class="tex">\Phi</span> 的覆盖提升性质，从同一个 <span class="tex">P_0</span> 出发提升这两条环面路径，终点相同，故 <span class="tex">Q=P_0</span>。</li>
+</ol>
+<p>因此环面上每点都只有一个原像，且局部逆全纯。<span class="tex">\Phi</span> 是双全纯同构，把两边看作二维实流形时也是微分同胚。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>映射</th>
+<th>一个目标点的原像</th>
+<th>覆盖层数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">q:\mathbb C\to\mathbb C/\Lambda</span></td>
+<td>整组 <span class="tex">z+\Lambda</span></td>
+<td>无限层</td>
+</tr>
+<tr>
+<td><span class="tex">\Phi:E\to\mathbb C/\Lambda</span></td>
+<td>唯一一个 <span class="tex">P</span></td>
+<td>一层</td>
+</tr>
+</tbody></table></div>
+<h3>更换起点或微分</h3>
+<p>换起点对应环面平移。换微分时，由于 <span class="tex">\omega=dx/y</span> 处处非零，任意全纯微分 <span class="tex">\eta</span> 的比值 <span class="tex">\eta/\omega</span> 都是 <span class="tex">E</span> 上的全纯函数，因紧致性而为常数。若 <span class="tex">\eta=c\omega</span> 且 <span class="tex">c\ne0</span>，所有积分与周期都乘上 <span class="tex">c</span>，对应的环面通过 <span class="tex">[z]\mapsto[cz]</span> 与 <span class="tex">\mathbb C/(c\Lambda)</span> 双全纯同构。</p>
+<h3>为什么积分值可以取遍复平面</h3>
+<p>最后，任取 <span class="tex">w\in\mathbb C</span>，先取环面点 <span class="tex">[w]</span> 对应的 <span class="tex">P</span>。从 <span class="tex">P_0</span> 到 <span class="tex">P</span> 的任意路径若积出 <span class="tex">z</span>，则 <span class="tex">w-z\in\Lambda</span>。先绕一条周期为 <span class="tex">w-z</span> 的闭路，再沿原路走到 <span class="tex">P</span>，就恰好积出 <span class="tex">w</span>。这也说明终点与路径都允许变化时，积分值为什么能充满复平面。</p>
+<h3>参考讲义</h3>
+<ul>
+<li>University of Illinois，<a href="https://jpascale.web.illinois.edu/courses/2016/510/notes/lecture38.pdf">Riemann–Roch theorem</a>。</li>
+<li>Universität Wien，<a href="https://www.mat.univie.ac.at/~armin/lect/Riemann_surfaces.pdf">Riemann Surfaces，第 19 节</a>，含亚纯函数的 Mittag–Leffler 判据。</li>
+</ul>
+
+
+
+   <div class="also">关联阅读　<a href="infinity.html">无穷远点附近用哪个坐标？</a>　<a href="branch.html">投影的分歧点与分歧指数</a></div>
+   <nav class="turn"><a href="infinity.html"><small>← 上一篇</small>无穷远点附近用哪个坐标？</a><a href="abel.html"><small>下一篇 →</small>Abel–Jacobi 映射为什么双全纯？</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

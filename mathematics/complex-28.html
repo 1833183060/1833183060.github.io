@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricci 曲率与第一 Chern 类 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item here" href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　28 </div>
+   <h1>Ricci 曲率与第一 Chern 类</h1>
+   <h3>28.1.1 Kähler 度量在复坐标中的点态 Hermitian 矩阵</h3>
+<p>设 <span class="tex">(M,J,g)</span> 是复维数为 <span class="tex">n</span> 的 Kähler 流形，取复坐标图</p>
+<div class="tex">\varphi:U\to V\subseteq\mathbb C^n.</div>
+<p>对每个 <span class="tex">p\in U</span>，定义</p>
+<div class="tex">h_{i\bar j}(p)
+:=
+g_p^{\mathbb C}
+\left(
+\left.\frac{\partial}{\partial z^i}\right|_p,
+\left.\frac{\partial}{\partial\bar z^j}\right|_p
+\right).</div>
+<p>矩阵</p>
+<div class="tex">H(p):=(h_{i\bar j}(p))</div>
+<p>是 Hermitian 正定矩阵，因此</p>
+<div class="tex">\det H(p)&gt;0
+\qquad
+\text{对每个 }p\in U.</div>
+<p>于是得到正的光滑函数</p>
+<div class="tex">\det H:U\to\mathbb R_{&gt;0}.</div>
+<h3>28.2.1 Ricci 形式的局部公式及坐标无关性</h3>
+<p>设 <span class="tex">(M,J,g)</span> 是复维数为 <span class="tex">n</span> 的 Kähler 流形，取复坐标图 <span class="tex">\varphi:U\to V\subseteq\mathbb C^n</span>，并按第 28.1.1 节定义 Hermitian 矩阵函数</p>
+<div class="tex">H_z=(h_{i\bar j}).</div>
+<p>在该坐标邻域上定义</p>
+<div class="tex">\rho_z
+:=
+-i\,\partial\bar\partial
+\log\det H_z.</div>
+<p>现在取另一组复坐标 <span class="tex">w^1,\dots,w^n</span>。定义 Jacobian 矩阵</p>
+<div class="tex">A=(A^i{}_a),
+\qquad
+A^i{}_a
+:=
+\frac{\partial z^i}{\partial w^a}.</div>
+<p>相应局部向量场满足</p>
+<div class="tex">\frac{\partial}{\partial w^a}
+=
+\sum_{i=1}^n
+A^i{}_a
+\frac{\partial}{\partial z^i}.</div>
+<p>所以新坐标中的 Hermitian 矩阵满足</p>
+<div class="tex">\boxed{
+H_w=A^*H_zA.
+}</div>
+<p>取行列式得到</p>
+<div class="tex">\boxed{
+\det H_w
+=
+|\det A|^2\det H_z.
+}</div>
+<p>由于坐标变换双全纯，<span class="tex">\det A</span> 是处处非零的全纯函数。在任意足够小的开邻域上可取全纯对数 <span class="tex">G</span>，使</p>
+<div class="tex">e^G=\det A.</div>
+<p>于是</p>
+<div class="tex">\log|\det A|^2=G+\bar G.</div>
+<p>由 <span class="tex">\bar\partial G=0</span> 和 <span class="tex">\partial\bar G=0</span>，</p>
+<div class="tex">\partial\bar\partial\log|\det A|^2=0.</div>
+<p>因此在坐标重叠区域，</p>
+<div class="tex">\rho_w=\rho_z.</div>
+<p>这些局部形式于是粘合成全局 <span class="tex">(1,1)</span>-形式</p>
+<div class="tex">\boxed{
+\rho\in\Omega^{1,1}(M).
+}</div>
+<p>因为 <span class="tex">\log\det H_z</span> 是实值函数，<span class="tex">\rho</span> 是实 <span class="tex">2</span>-形式。再由</p>
+<div class="tex">\partial^2=0,
+\qquad
+\bar\partial^2=0,
+\qquad
+\partial\bar\partial+\bar\partial\partial=0</div>
+<p>得到</p>
+<div class="tex">d\rho=0.</div>
+<p>这个全局实闭 <span class="tex">(1,1)</span>-形式定义为 Kähler 度量的 Ricci 形式。</p>
+<h3>28.3.0 de Rham 上同调与第一 Chern 类</h3>
+<p>对每个整数 <span class="tex">k\ge0</span>，定义</p>
+<div class="tex">Z^k_{dR}(M)
+:=
+\left\{
+\alpha\in\Omega^k(M):
+d\alpha=0
+\right\}.</div>
+<p>对于 <span class="tex">k\ge1</span>，定义</p>
+<div class="tex">B^k_{dR}(M)
+:=
+\left\{
+d\beta:
+\beta\in\Omega^{k-1}(M)
+\right\},</div>
+<p>并定义 <span class="tex">B^0_{dR}(M):=\{0\}</span>。</p>
+<p>因为 <span class="tex">d^2=0</span>，</p>
+<div class="tex">B^k_{dR}(M)\subseteq Z^k_{dR}(M).</div>
+<p>定义实 de Rham 上同调</p>
+<div class="tex">\boxed{
+H^k_{dR}(M;\mathbb R)
+:=
+Z^k_{dR}(M)/B^k_{dR}(M).
+}</div>
+<p>设 <span class="tex">\pi:E\to M</span> 是秩 <span class="tex">r</span> 的 Hermitian 全纯向量丛，<span class="tex">\nabla</span> 是其 Chern 联络，曲率为</p>
+<div class="tex">F_\nabla
+\in
+\Omega^2
+\left(
+M;\operatorname{End}_{\mathbb C}(E)
+\right).</div>
+<p>对每个 <span class="tex">p\in M</span> 与 <span class="tex">X,Y\in T_pM</span>，</p>
+<div class="tex">(F_\nabla)_p(X,Y)
+\in
+\operatorname{End}_{\mathbb C}(E_p).</div>
+<p>逐点取复线性自同态的迹，定义复值 <span class="tex">2</span>-形式</p>
+<div class="tex">\operatorname{Tr}(F_\nabla)
+\in
+\Omega^2(M;\mathbb C).</div>
+<p>Chern--Weil 定理在这里给出三个结论：</p>
+<ol>
+<li>形式</li>
+</ol>
+<div class="tex">\frac{i}{2\pi}\operatorname{Tr}(F_\nabla)</div>
+<p>   实际上是实值 <span class="tex">2</span>-形式；
+2. 它是闭形式；
+3. 它的实 de Rham 上同调类与所选 Hermitian 度量无关。</p>
+<p>因此定义第一 Chern 类</p>
+<div class="tex">\boxed{
+c_1(E)
+:=
+\left[
+\frac{i}{2\pi}
+\operatorname{Tr}(F_\nabla)
+\right]
+\in
+H^2_{dR}(M;\mathbb R).
+}</div>
+<p>这里方括号表示闭 <span class="tex">2</span>-形式在第 <span class="tex">2</span> 个实 de Rham 上同调中的等价类。</p>
+<h3>28.3.1 Ricci 形式与 <span class="tex">c_1(T^{1,0}M)</span></h3>
+<p>设 <span class="tex">E\to M</span> 是秩 <span class="tex">n</span> 的复向量丛。定义行列式线丛</p>
+<div class="tex">\boxed{
+\det(E)
+:=
+\Lambda_{\mathbb C}^n E
+\to M.
+}</div>
+<p>若 <span class="tex">\nabla</span> 是 <span class="tex">E</span> 上的联络，则它诱导 <span class="tex">\det(E)</span> 上的联络。标准曲率计算给出：诱导行列式联络的曲率等于</p>
+<div class="tex">\operatorname{Tr}(F_\nabla).</div>
+<p>现在令</p>
+<div class="tex">E=T^{1,0}M</div>
+<p>并取其由 Kähler 度量诱导的 Hermitian 度量与 Chern 联络。</p>
+<p>在复坐标邻域 <span class="tex">U</span> 上，第 21.7.3 节定义的局部向量场</p>
+<div class="tex">\frac{\partial}{\partial z^1},
+\dots,
+\frac{\partial}{\partial z^n}</div>
+<p>给出 <span class="tex">T^{1,0}M|_U</span> 的全纯局部框架，因此</p>
+<div class="tex">\frac{\partial}{\partial z^1}
+\wedge\cdots\wedge
+\frac{\partial}{\partial z^n}</div>
+<p>给出 <span class="tex">\det(T^{1,0}M)|_U</span> 的全纯局部框架。</p>
+<p>该框架的 Hermitian 范数平方为</p>
+<div class="tex">\det(h_{i\bar j}).</div>
+<p>由第 27.3.1 节的线丛 Chern 曲率公式，</p>
+<div class="tex">F_{\det}
+=
+-\partial\bar\partial
+\log\det(h_{i\bar j}).</div>
+<p>第 28.2.1 节定义的 Ricci 形式为</p>
+<div class="tex">\rho
+=
+-i\partial\bar\partial
+\log\det(h_{i\bar j})
+=
+iF_{\det}.</div>
+<p>因此第 28.3.0 节的第一 Chern 类定义给出</p>
+<div class="tex">\boxed{
+\left[
+\frac{\rho}{2\pi}
+\right]
+=
+c_1(T^{1,0}M)
+\in
+H^2_{dR}(M;\mathbb R).
+}</div>
+<p>定义</p>
+<div class="tex">\boxed{
+c_1(M)
+:=
+c_1(T^{1,0}M).
+}</div>
+<p>于是</p>
+<div class="tex">\boxed{
+\left[
+\frac{\rho}{2\pi}
+\right]
+=
+c_1(M).
+}</div>
+<h3>28.4.1 Kähler--Einstein 条件</h3>
+<p>若存在实常数 <span class="tex">\lambda</span> 使</p>
+<div class="tex">\boxed{\rho=\lambda\omega,}</div>
+<p>则称 Kähler 度量为 Kähler--Einstein 度量。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-27.html"><small>← 上一篇</small>Chern 联络与 Hermitian 曲率</a><a href="complex-29.html"><small>下一篇 →</small>全纯向量丛与线丛</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

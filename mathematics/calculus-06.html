@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高阶微分、近似与极值 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>多元微积分 · 7 篇</summary><div><a class="item " href="calculus-01.html"><em>01</em><span>欧氏空间和多元极限</span></a><a class="item " href="calculus-04.html"><em>02</em><span>从方向导数到链式法则</span></a><a class="item here" href="calculus-06.html"><em>03</em><span>高阶微分、近似与极值</span></a><a class="item " href="calculus-10.html"><em>04</em><span>逆映射、隐函数与水平集</span></a><a class="item " href="calculus-13.html"><em>05</em><span>重积分与变量替换</span></a><a class="item " href="calculus-16.html"><em>06</em><span>曲线积分与曲面积分</span></a><a class="item " href="calculus-18.html"><em>07</em><span>从 Green 公式到 Stokes 定理</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　03 </div>
+   <h1>高阶微分、近似与极值</h1>
+   <h2>6　高阶导数、Hessian 与多线性形式</h2>
+<h3>6.1 二阶导数的类型</h3>
+<p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，设标量函数</p>
+<div class="tex">f:U\to\mathbb R</div>
+<p>在所讨论邻域内具有二阶 Fréchet 导数。</p>
+<p>一阶导数可视为映射</p>
+<div class="tex">Df:\mathbb R^n\to L(\mathbb R^n,\mathbb R).</div>
+<p>因此二阶导数</p>
+<div class="tex">D^2f(p)=D(Df)(p)</div>
+<p>最初具有类型</p>
+<div class="tex">D^2f(p):
+\mathbb R^n
+\to
+L(\mathbb R^n,\mathbb R).</div>
+<p>通过自然对应，可视为双线性形式：</p>
+<div class="tex">\boxed{
+D^2f(p):
+\mathbb R^n\times\mathbb R^n
+\to\mathbb R.
+}</div>
+<h3>6.2 Hessian 矩阵</h3>
+<p>在标准基下，</p>
+<div class="tex">D^2f(p)</div>
+<p>由 Hessian 矩阵表示：</p>
+<div class="tex">H_f(p)
+=
+\left(
+\frac{\partial^2f}
+{\partial x_i\partial x_j}(p)
+\right)_{i,j}.</div>
+<p>并且</p>
+<div class="tex">D^2f(p)(u,v)
+=
+u^{\mathsf T}H_f(p)v.</div>
+<h3>6.3 混合偏导的对称性</h3>
+<p>若 <span class="tex">f\in C^2</span>，则</p>
+<div class="tex">f_{x_ix_j}(p)=f_{x_jx_i}(p).</div>
+<p>因此</p>
+<div class="tex">D^2f(p)(u,v)=D^2f(p)(v,u),</div>
+<p>并且 Hessian 对称。</p>
+<h3>6.4 三阶导数是三线性形式</h3>
+<p>若 <span class="tex">f</span> 三次可微，则</p>
+<div class="tex">\boxed{
+D^3f(p):
+\mathbb R^n\times\mathbb R^n\times\mathbb R^n
+\to\mathbb R
+}</div>
+<p>是三线性形式。</p>
+<p>三个输入</p>
+<div class="tex">u,v,w\in\mathbb R^n</div>
+<p>都是输入空间中的方向向量，不是原函数的三个坐标变量。</p>
+<p>可写为</p>
+<div class="tex">D^3f(p)(u,v,w)
+=
+\left.
+\frac{\partial^3}
+{\partial r\,\partial s\,\partial t}
+f(p+ru+sv+tw)
+\right|_{r=s=t=0}.</div>
+<p>若 <span class="tex">f\in C^3</span>，则 <span class="tex">D^3f(p)</span> 是对称三线性形式。</p>
+<h3>6.5 一般 <span class="tex">k</span> 阶导数</h3>
+<p>若</p>
+<div class="tex">f:\mathbb R^n\to\mathbb R</div>
+<p>具有足够高阶可微性，则</p>
+<div class="tex">D^kf(p):
+(\mathbb R^n)^k\to\mathbb R</div>
+<p>是 <span class="tex">k</span> 线性形式。</p>
+<p>若 <span class="tex">f\in C^k</span>，则它是对称 <span class="tex">k</span> 线性形式。</p>
+<h2>7　多元 Taylor 公式</h2>
+<h3>7.1 二阶 Taylor 公式</h3>
+<p>若 <span class="tex">f</span> 二阶可微并具有相应余项控制，则</p>
+<div class="tex">f(p+h)
+=
+f(p)
++
+Df(p)(h)
++
+\frac12D^2f(p)(h,h)
++
+o(\|h\|^2).</div>
+<p>在欧氏坐标中：</p>
+<div class="tex">f(p+h)
+=
+f(p)
++
+\nabla f(p)^{\mathsf T}h
++
+\frac12h^{\mathsf T}H_f(p)h
++
+o(\|h\|^2).</div>
+<h3>7.2 三阶项</h3>
+<p>若三阶导数存在并满足相应条件，则</p>
+<div class="tex">f(p+h)
+=
+f(p)
++
+Df(p)(h)
++
+\frac1{2!}D^2f(p)(h,h)
++
+\frac1{3!}D^3f(p)(h,h,h)
++
+o(\|h\|^3).</div>
+<h3>7.3 奇数阶首项与极值</h3>
+<p>若在临界点 <span class="tex">p</span> 处，前 <span class="tex">k-1</span> 阶导数全为零，而第一个非零 Taylor 齐次项的阶数 <span class="tex">k</span> 为奇数，则该点不能是局部极值点。</p>
+<p>因为</p>
+<div class="tex">P_k(-h)=(-1)^kP_k(h)=-P_k(h).</div>
+<h2>8　多元函数的极值</h2>
+<h3>8.1 局部极值</h3>
+<p><span class="tex">p</span> 是局部极小值点，是指存在 <span class="tex">r&gt;0</span>，使得</p>
+<div class="tex">f(x)\ge f(p)</div>
+<p>对所有足够靠近 <span class="tex">p</span> 的 <span class="tex">x</span> 成立。</p>
+<h3>8.2 Fermat 必要条件</h3>
+<p>若 <span class="tex">p</span> 是定义域内部的局部极值点，且 <span class="tex">f</span> 在 <span class="tex">p</span> 可微，则</p>
+<div class="tex">Df(p)=0.</div>
+<p>对标量函数即</p>
+<div class="tex">\nabla f(p)=0.</div>
+<h3>8.3 临界点不一定是极值点</h3>
+<p>例如</p>
+<div class="tex">f(x,y)=x^2-y^2.</div>
+<p>在原点：</p>
+<div class="tex">\nabla f(0,0)=0,</div>
+<p>但沿 <span class="tex">x</span> 轴函数值为正，沿 <span class="tex">y</span> 轴函数值为负，因此原点是鞍点。</p>
+<h3>8.4 Hessian 判别</h3>
+<p>设 <span class="tex">p</span> 是临界点，且 <span class="tex">f\in C^2</span>。</p>
+<p>若 <span class="tex">H_f(p)</span> 正定，则 <span class="tex">p</span> 是严格局部极小值点。</p>
+<p>若 <span class="tex">H_f(p)</span> 负定，则 <span class="tex">p</span> 是严格局部极大值点。</p>
+<p>若 <span class="tex">H_f(p)</span> 不定，则 <span class="tex">p</span> 是鞍点。</p>
+<p>若 Hessian 退化，则二阶判别可能失效。</p>
+<h3>8.5 二维判别式</h3>
+<p>设</p>
+<div class="tex">H_f(p)
+=
+\begin{pmatrix}
+f_{xx}(p)&amp;f_{xy}(p)\\
+f_{xy}(p)&amp;f_{yy}(p)
+\end{pmatrix}.</div>
+<p>定义</p>
+<div class="tex">\Delta
+=
+f_{xx}(p)f_{yy}(p)-f_{xy}(p)^2.</div>
+<p>则：</p>
+<ul>
+<li><span class="tex">\Delta&gt;0,\ f_{xx}&gt;0</span>：严格局部极小；</li>
+<li><span class="tex">\Delta&gt;0,\ f_{xx}&lt;0</span>：严格局部极大；</li>
+<li><span class="tex">\Delta&lt;0</span>：鞍点；</li>
+<li><span class="tex">\Delta=0</span>：二阶判别不能确定。</li>
+</ul>
+<h2>9　约束极值与 Lagrange 乘子</h2>
+<h3>9.1 约束集合</h3>
+<p>设</p>
+<div class="tex">M=\{x\in\mathbb R^n:G(x)=c\}.</div>
+<p>若 <span class="tex">DG(p)\neq0</span>，则在正则情形下 <span class="tex">M</span> 在 <span class="tex">p</span> 附近是一个光滑超曲面。</p>
+<h3>9.2 切向量的曲线刻画</h3>
+<p>若</p>
+<div class="tex">\gamma:(-\varepsilon,\varepsilon)\to M_c,
+\qquad
+\gamma(0)=p,</div>
+<p>则</p>
+<div class="tex">\gamma'(0)\in T_pM.</div>
+<p>反过来，在正则曲面情形下，对每个</p>
+<div class="tex">v\in T_pM</div>
+<p>都可找到这样的曲线，使得</p>
+<div class="tex">\gamma'(0)=v.</div>
+<h3>9.3 为什么约束极值时 <span class="tex">Df(p)</span> 在切空间上为零</h3>
+<p>若 <span class="tex">p</span> 是 <span class="tex">f|_M</span> 的局部极值点，任取</p>
+<div class="tex">v\in T_pM.</div>
+<p>选取曲线 <span class="tex">\gamma\subset M</span>，使得</p>
+<div class="tex">\gamma(0)=p,\qquad \gamma'(0)=v.</div>
+<p>定义</p>
+<div class="tex">\varphi(t)=f(\gamma(t)).</div>
+<p>则 <span class="tex">t=0</span> 是一元函数 <span class="tex">\varphi</span> 的局部极值点，因此</p>
+<div class="tex">\varphi'(0)=0.</div>
+<p>链式法则给出</p>
+<div class="tex">\varphi'(0)
+=
+Df(p)(\gamma'(0))
+=
+Df(p)(v).</div>
+<p>所以</p>
+<div class="tex">\boxed{
+Df(p)(v)=0
+\qquad
+\forall v\in T_pM.
+}</div>
+<h3>9.4 切空间与约束微分</h3>
+<p>因为沿约束曲线恒有</p>
+<div class="tex">G(\gamma(t))=c,</div>
+<p>求导得</p>
+<div class="tex">DG(p)(\gamma'(0))=0.</div>
+<p>因此</p>
+<div class="tex">T_pM\subseteq\ker DG(p).</div>
+<p>在正则水平集情形下实际上有</p>
+<div class="tex">\boxed{
+T_pM=\ker DG(p).
+}</div>
+<h3>9.5 Lagrange 条件</h3>
+<p>若</p>
+<div class="tex">DG(p)\neq0</div>
+<p>且 <span class="tex">p</span> 是约束极值点，则</p>
+<div class="tex">Df(p)</div>
+<p>在 <span class="tex">\ker DG(p)</span> 上为零，因此存在 <span class="tex">\lambda\in\mathbb R</span>，使得</p>
+<div class="tex">\boxed{
+Df(p)=\lambda DG(p).
+}</div>
+<p>借助欧氏内积：</p>
+<div class="tex">\boxed{
+\nabla f(p)=\lambda\nabla G(p).
+}</div>
+
+
+
+
+   <nav class="turn"><a href="calculus-04.html"><small>← 上一篇</small>从方向导数到链式法则</a><a href="calculus-10.html"><small>下一篇 →</small>逆映射、隐函数与水平集</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

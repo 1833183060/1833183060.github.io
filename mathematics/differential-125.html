@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李群与齐性空间 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item here" href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　19 </div>
+   <h1>李群与齐性空间</h1>
+   <h2>125　Lie 群作为微分几何对象</h2>
+<p>一个 Lie 群 <span class="tex">G</span> 是一个光滑流形，同时带有群结构，并要求乘法映射</p>
+<div class="tex">\boxed{
+\operatorname{GroupMultiplication}:G\times G\to G,
+\qquad
+\operatorname{GroupMultiplication}(g,h)=gh
+}</div>
+<p>和逆映射</p>
+<div class="tex">\boxed{
+\operatorname{GroupInverse}:G\to G,
+\qquad
+\operatorname{GroupInverse}(g)=g^{-1}
+}</div>
+<p>都是光滑映射。</p>
+<p>单位元记为</p>
+<div class="tex">e\in G.</div>
+<p>对固定 <span class="tex">g\in G</span>，定义左平移和右平移：</p>
+<div class="tex">\operatorname{LeftTranslation}_g(h):=gh,
+\qquad
+\operatorname{RightTranslation}_g(h):=hg.</div>
+<p>它们都是微分同胚，因为</p>
+<div class="tex">\operatorname{LeftTranslation}_g^{-1}
+=
+\operatorname{LeftTranslation}_{g^{-1}},
+\qquad
+\operatorname{RightTranslation}_g^{-1}
+=
+\operatorname{RightTranslation}_{g^{-1}}.</div>
+<p>因此其微分给出不同点切空间之间的线性同构，例如</p>
+<div class="tex">d(\operatorname{LeftTranslation}_g)_e:T_eG\to T_gG.</div>
+<h2>126　Lie algebra</h2>
+<h3>126.1. 左不变向量场</h3>
+<p>设 <span class="tex">G</span> 是 Lie 群。向量场 <span class="tex">X\in\Gamma(TG)</span> 称为左不变，如果对任意 <span class="tex">g,h\in G</span>，</p>
+<div class="tex">\boxed{
+d(\operatorname{LeftTranslation}_g)_h(X(h))=X(gh).
+}</div>
+<h3>126.2. 单位元切空间与左不变向量场</h3>
+<p>固定 <span class="tex">v\in T_eG</span>。定义向量场 <span class="tex">\operatorname{LeftInvariantField}(v)</span> 为</p>
+<div class="tex">\boxed{
+\operatorname{LeftInvariantField}(v)(g)
+:=
+d(\operatorname{LeftTranslation}_g)_e(v),
+\qquad g\in G.
+}</div>
+<p>它是唯一满足</p>
+<div class="tex">\operatorname{LeftInvariantField}(v)(e)=v</div>
+<p>的左不变向量场。因此映射</p>
+<div class="tex">\boxed{
+T_eG
+\to
+\{X\in\Gamma(TG):X\text{ 是左不变向量场}\},
+\qquad
+v\mapsto\operatorname{LeftInvariantField}(v)
+}</div>
+<p>是线性同构。</p>
+<h3>126.3. Lie bracket</h3>
+<p>左不变向量场对向量场 Lie bracket 封闭。定义 <span class="tex">\mathfrak g:=T_eG</span> 上的 Lie bracket：对 <span class="tex">u,v\in T_eG</span>，</p>
+<div class="tex">\boxed{
+[u,v]_{\mathfrak g}
+:=
+\bigl[
+\operatorname{LeftInvariantField}(u),
+\operatorname{LeftInvariantField}(v)
+\bigr](e).
+}</div>
+<h2>127　左不变黎曼度量</h2>
+<p>设 <span class="tex">G</span> 是 Lie 群，在单位元切空间</p>
+<div class="tex">T_eG</div>
+<p>上给定一个正定内积</p>
+<div class="tex">\langle\cdot,\cdot\rangle_e.</div>
+<p>对每个 <span class="tex">g\in G</span> 和 <span class="tex">u,w\in T_gG</span>，通过左平移拉回到单位元：</p>
+<div class="tex">d(\operatorname{LeftTranslation}_{g^{-1}})_g:T_gG\to T_eG.</div>
+<p>定义</p>
+<div class="tex">\boxed{
+g_g(u,w)
+:=
+\left\langle
+d(\operatorname{LeftTranslation}_{g^{-1}})_g u,
+d(\operatorname{LeftTranslation}_{g^{-1}})_g w
+\right\rangle_e.
+}</div>
+<p>等价地，对 <span class="tex">v,z\in T_eG</span>：</p>
+<div class="tex">\boxed{
+g_g
+\bigl(d(\operatorname{LeftTranslation}_g)_e v,
+d(\operatorname{LeftTranslation}_g)_e z\bigr)
+=
+\langle v,z\rangle_e.
+}</div>
+<p>所得 <span class="tex">g</span> 是光滑黎曼度量，并满足</p>
+<div class="tex">\operatorname{LeftTranslation}_a^*g=g</div>
+<p>对所有 <span class="tex">a\in G</span> 成立，因此称为 left-invariant metric。</p>
+<p>这说明 Lie 群上的左不变黎曼度量与 <span class="tex">T_eG</span> 上的内积一一对应。</p>
+<h2>128　双边不变黎曼度量</h2>
+<p>设 <span class="tex">G</span> 是 Lie 群，<span class="tex">g</span> 是 <span class="tex">G</span> 上的黎曼度量。第 125 节定义了左平移 <span class="tex">\operatorname{LeftTranslation}_a</span> 和右平移 <span class="tex">\operatorname{RightTranslation}_a</span>。</p>
+<p>若对每个 <span class="tex">a\in G</span> 都有</p>
+<div class="tex">\operatorname{LeftTranslation}_a^*g=g</div>
+<p>以及</p>
+<div class="tex">\operatorname{RightTranslation}_a^*g=g,</div>
+<p>则称 <span class="tex">g</span> 为双边不变黎曼度量。</p>
+<p>固定单位元 <span class="tex">e\in G</span>。第 119 节已经定义群的伴随作用</p>
+<div class="tex">\operatorname{AdjointAction}_a:
+T_eG\to T_eG.</div>
+<p>双边不变性等价于：对每个 <span class="tex">a\in G</span> 和每个 <span class="tex">u,v\in T_eG</span>，</p>
+<div class="tex">\boxed{
+g_e
+\left(
+\operatorname{AdjointAction}_a(u),
+\operatorname{AdjointAction}_a(v)
+\right)
+=
+g_e(u,v).
+}</div>
+<p>设 <span class="tex">X,Y</span> 是左不变光滑向量场。Levi-Civita 联络满足</p>
+<div class="tex">\boxed{
+\nabla_XY
+=
+\frac12[X,Y].
+}</div>
+<p>按照第 15.2 节定义的 Riemann 曲率算子，</p>
+<div class="tex">\boxed{
+R(X,Y)Z
+=
+-\frac14[[X,Y],Z]
+}</div>
+<p>对任意左不变向量场 <span class="tex">X,Y,Z</span> 成立。</p>
+<p>现在取</p>
+<div class="tex">u,v\in T_eG</div>
+<p>满足</p>
+<div class="tex">g_e(u,u)=1,
+\qquad
+g_e(v,v)=1,
+\qquad
+g_e(u,v)=0.</div>
+<p>令 <span class="tex">X:=\operatorname{LeftInvariantField}(u)</span>、
+<span class="tex">Y:=\operatorname{LeftInvariantField}(v)</span>。
+二维线性子空间</p>
+<div class="tex">\sigma
+:=
+\operatorname{LinearSpan}\{u,v\}
+\subset T_eG</div>
+<p>的截面曲率满足</p>
+<div class="tex">\boxed{
+\operatorname{SectionalCurvature}_{g,e}(\sigma)
+=
+\frac14
+g_e
+\left(
+[u,v]_{\mathfrak g},
+[u,v]_{\mathfrak g}
+\right)
+\ge0.
+}</div>
+<p>因此具有双边不变黎曼度量的 Lie 群具有非负截面曲率。</p>
+<h2>129　齐性空间</h2>
+<p>设 Lie 群 <span class="tex">G</span> 光滑作用在流形 <span class="tex">M</span> 上，并且作用传递：对任意 <span class="tex">p,q\in M</span>，存在 <span class="tex">g\in G</span> 使 <span class="tex">g\cdot p=q</span>。固定 <span class="tex">p\in M</span>，定义稳定子群</p>
+<div class="tex">\boxed{
+G_p:=\{g\in G:g\cdot p=p\}.
+}</div>
+<p>对于光滑传递作用，<span class="tex">G_p</span> 是闭 Lie 子群。商空间 <span class="tex">G/G_p</span> 因此具有标准光滑流形结构。定义轨道映射</p>
+<div class="tex">\boxed{
+\Phi_p:G/G_p\to M,
+\qquad
+\Phi_p(gG_p):=g\cdot p.
+}</div>
+<p>这个映射良定义，并且是微分同胚。因此齐性空间 <span class="tex">M</span> 可以通过具体微分同胚 <span class="tex">\Phi_p</span> 表示为商流形 <span class="tex">G/G_p</span>。</p>
+<h2>130　Symmetric space</h2>
+<p>一个连通黎曼流形 <span class="tex">(M,g)</span> 称为 Riemannian symmetric space，如果对每个 <span class="tex">p\in M</span>，存在一个全局等距映射</p>
+<div class="tex">s_p:M\to M</div>
+<p>满足</p>
+<div class="tex">s_p(p)=p,</div>
+<p>并且</p>
+<div class="tex">\boxed{
+d(s_p)_p=-\operatorname{IdentityMap}_{T_pM}.
+}</div>
+<p><span class="tex">s_p</span> 称为以 <span class="tex">p</span> 为中心的 geodesic symmetry。</p>
+<p>若只要求每一点附近存在这样的局部等距对称，则称 locally symmetric。对黎曼流形，</p>
+<div class="tex">\boxed{
+\nabla R=0
+}</div>
+<p>等价于局部对称性；它本身不应在没有完备性和全局条件时直接表述成“存在全局 geodesic symmetry”。</p>
+<p>经典模型包括：</p>
+<pre><code class="language-text">Euclidean space
+sphere
+hyperbolic space
+compact/noncompact Lie-theoretic symmetric spaces
+</code></pre>
+
+
+
+
+   <nav class="turn"><a href="differential-118.html"><small>← 上一篇</small>主丛、示性类与曲率</a><a href="differential-131.html"><small>下一篇 →</small>几何结构的分支</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

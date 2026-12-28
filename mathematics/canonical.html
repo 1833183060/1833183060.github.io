@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两个全纯微分怎样给出一张二重覆盖？ · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>问题手记 · 12 篇</summary><div><a class="item " href="identity.html"><em>01</em><span>数学对象系统的起点</span></a><a class="item " href="integral.html"><em>02</em><span>从积分到微分几何</span></a><a class="item " href="frames.html"><em>03</em><span>黎曼曲面中容易混淆的对象</span></a><a class="item " href="samples.html"><em>04</em><span>点列、曲面与测量误差</span></a><a class="item " href="methods.html"><em>05</em><span>教学与算法支线</span></a><a class="item here" href="canonical.html"><em>06</em><span>两个全纯微分怎样给出一张二重覆盖？</span></a><a class="item " href="cubic.html"><em>07</em><span>从抽象的种数 1 曲面到平面三次曲线</span></a><a class="item " href="sixfold.html"><em>08</em><span>沿闭路继续一个函数会发生什么？</span></a><a class="item " href="operators.html"><em>09</em><span>导数算符究竟作用在哪个对象上？</span></a><a class="item " href="sphere.html"><em>10</em><span>三维流形怎样投到屏幕上？</span></a><a class="item " href="fit.html"><em>11</em><span>从 CAD 操作还原几何问题</span></a><a class="item " href="forecast.html"><em>12</em><span>任意距离外推时，精度如何变化？</span><i>实验</i></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　06 </div>
+   <h1>两个全纯微分怎样给出一张二重覆盖？</h1>
+   <p><strong>典范线丛、黎曼–罗赫与超椭圆曲线。</strong> 这里换成五次方程 <span class="tex">y^2=x^5-1</span>，取光滑紧化 <span class="tex">X</span>，无穷远点记作 <span class="tex">O</span>。</p>
+<p>投影 <span class="tex">x:X\to\mathbb P^1</span> 有五个有限分支值和无穷远这个分支值，每处的分歧指数都是 2。黎曼–赫尔维茨公式给出</p>
+<div class="tex">2g-2=2(-2)+6=2,\qquad g=2.</div>
+<p>在有限分歧点用 <span class="tex">y</span> 作坐标，<span class="tex">dx/y=2\,dy/(5x^4)</span>，全纯且不为零。在 <span class="tex">O</span> 附近取 <span class="tex">x=t^{-2}</span>，选择 <span class="tex">t</span> 的符号使 <span class="tex">y=t^{-5}\sqrt{1-t^{10}}</span>，于是</p>
+<div class="tex">\omega_0=\frac{dx}{y}=\frac{-2t^2\,dt}{\sqrt{1-t^{10}}},\qquad
+\omega_1=x\frac{dx}{y}=\frac{-2\,dt}{\sqrt{1-t^{10}}}.</div>
+<p>这说明 <span class="tex">\operatorname{div}(\omega_0)=2O</span>。两个微分的比值是非常数 <span class="tex">x</span>，故线性无关。全纯微分空间的维数是 2，它们构成一组基。</p>
+<p><strong>不同纤维的向量怎样拿来作射影坐标？</strong> 在固定点 <span class="tex">P</span>，两个微分同属余切线 <span class="tex">K_{X,P}</span> 的纤维。写成 <span class="tex">\omega_i=f_i(s)\,ds</span>，用 <span class="tex">[f_0(P):f_1(P)]</span> 定义像。换坐标时两项同时乘以同一非零数，射影点不变。有限点映到 <span class="tex">[1:x]</span>，无穷远点映到 <span class="tex">[0:1]</span>。一般情形下 <span class="tex">(x,y)</span> 与 <span class="tex">(x,-y)</span> 的像重合。</p>
+<h3>怎样判定哪两个点被合并？</h3>
+<p>设 <span class="tex">P\ne Q</span>，<span class="tex">g\ge2</span>，<span class="tex">K</span> 为典范除子，<span class="tex">\ell(D)=\dim H^0(X,\mathcal O(D))</span>。在 <span class="tex">P,Q</span> 分别选择局部标架，考察把全纯微分送到两处系数的线性映射。其核的维数是 <span class="tex">\ell(K-P-Q)</span>。典范系无基点，故两个像重合恰好意味着该映射秩为 1，即核维数为 <span class="tex">g-1</span>。</p>
+<p>对 <span class="tex">P+Q</span> 应用黎曼–罗赫，</p>
+<div class="tex">\ell(K-P-Q)=g-3+\ell(P+Q).</div>
+<p>因此两点被合并当且仅当 <span class="tex">\ell(P+Q)=2</span>。例如 <span class="tex">x(P)=x(Q)=a</span> 的两个不同原像上，<span class="tex">1/(x-a)</span> 恰在这两处有简单极点，和常数函数一起给出所需的两个独立函数。</p>
+<h3>Picard 群在这里做什么？</h3>
+<p>两个除子相差某个亚纯函数的主除子时，给出同构的线丛。除子相加对应线丛张量积，得到 <span class="tex">\mathrm{Pic}(X)=\mathrm{Div}(X)/\mathrm{Prin}(X)</span>。零次数部分 <span class="tex">\mathrm{Pic}^0(X)</span> 同构于雅可比簇。上例直接给出 <span class="tex">K\sim2O</span>。注意种数一椭圆曲线的典范丛是平凡的，同一个符号 <span class="tex">2O</span> 在两条曲线上承担不同角色。</p>
+
+
+
+
+   <nav class="turn"><a href="methods.html"><small>← 上一篇</small>教学与算法支线</a><a href="cubic.html"><small>下一篇 →</small>从抽象的种数 1 曲面到平面三次曲线</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

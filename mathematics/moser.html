@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moser 方法与拉格朗日子流形 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>变分与辛几何 · 5 篇</summary><div><a class="item " href="variation.html"><em>01</em><span>扰动一条曲线，泛函怎样变化？</span></a><a class="item " href="legendre.html"><em>02</em><span>勒让德变换，从切线到对偶空间</span><i>实验</i></a><a class="item " href="hamilton.html"><em>03</em><span>从作用量到哈密顿方程</span><i>实验</i></a><a class="item " href="symplectic.html"><em>04</em><span>从余切丛进入辛几何</span></a><a class="item here" href="moser.html"><em>05</em><span>Moser 方法与拉格朗日子流形</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#mechanics">变分与辛几何</a>　/　05 </div>
+   <h1>Moser 方法与拉格朗日子流形</h1>
+   <h2>1. 辛形式、辛流形与辛同构</h2>
+<p><span class="tex">(M,\omega)</span> 表示流形 <span class="tex">M</span> 配上辛形式 <span class="tex">\omega</span>。可以把 <span class="tex">\omega</span> 理解成一个场：它在每个点 <span class="tex">z\in M</span> 指定一个交替双线性形式</p>
+<div class="tex">\omega_z:T_zM\times T_zM\longrightarrow\mathbb R.</div>
+<p>这些双线性形式随 <span class="tex">z</span> 光滑变化，并满足两个条件：</p>
+<ul>
+<li><strong>非退化</strong>：若 <span class="tex">\omega_z(u,v)=0</span> 对所有 <span class="tex">v\in T_zM</span> 都成立，则 <span class="tex">u=0</span>。</li>
+<li><strong>闭合</strong>：<span class="tex">d\omega=0</span>。</li>
+</ul>
+<p>例如，在 <span class="tex">\mathbb R^2</span> 上，<span class="tex">\omega=dx\wedge dy</span>。对 <span class="tex">u=(a,b)</span> 和 <span class="tex">v=(c,d)</span>，<span class="tex">\omega_z(u,v)=ad-bc</span>，即两个向量张成的平行四边形的带符号面积。</p>
+<p>在一族辛形式 <span class="tex">\omega_t</span> 中，<span class="tex">t</span> 选定整个场，<span class="tex">z</span> 选定场的取值位置。<span class="tex">\omega_0</span> 是初始时刻的整个场，<span class="tex">(\omega_0)_z</span> 是它在 <span class="tex">z</span> 的值。</p>
+<p>辛同构 <span class="tex">\phi:(M,\omega_0)\to(M,\omega_1)</span> 是点到点的微分同胚 <span class="tex">\phi:M\to M</span>，满足 <span class="tex">\phi^*\omega_1=\omega_0</span>。逐点展开就是</p>
+<div class="tex">(\omega_1)_{\phi(z)}\bigl(d\phi_z(u),d\phi_z(v)\bigr)
+=(\omega_0)_z(u,v).</div>
+<p>先把点和切向量送到目标端，再用目标端的辛形式配对，所得数值与在源端直接配对相同。例如，若 <span class="tex">\omega_0=dx\wedge dy</span>、<span class="tex">\omega_1=2\,dx\wedge dy</span>，则 <span class="tex">\phi(x,y)=(x/2,y)</span> 满足</p>
+<div class="tex">\phi^*\omega_1=2\,d(x/2)\wedge dy=dx\wedge dy.</div>
+<h2>2. 内插、李导数和 Cartan 公式</h2>
+<p>设 <span class="tex">X</span> 是向量场，<span class="tex">\phi_s</span> 是它生成的局部流。对 <span class="tex">k</span>-形式 <span class="tex">\eta</span>，内插 <span class="tex">\iota_X\eta</span> 把 <span class="tex">X</span> 放进第一个参数，得到一个 <span class="tex">(k-1)</span>-形式。例如，若 <span class="tex">\omega</span> 是 <span class="tex">2</span>-形式，则</p>
+<div class="tex">(\iota_X\omega)_z(v)=\omega_z(X_z,v).</div>
+<p>而 <span class="tex">d\omega</span> 是 <span class="tex">3</span>-形式，所以 <span class="tex">\iota_Xd\omega</span> 是 <span class="tex">2</span>-形式，满足</p>
+<div class="tex">(\iota_Xd\omega)_z(u,v)=(d\omega)_z(X_z,u,v).</div>
+<p>李导数 <span class="tex">\mathcal L_X\omega</span> 也是 <span class="tex">2</span>-形式。它在固定点 <span class="tex">z</span> 上测量沿流拉回后的瞬时变化：</p>
+<div class="tex">(\mathcal L_X\omega)_z(u,v)
+=\left.\frac{d}{ds}\right|_{s=0}
+\omega_{\phi_s(z)}\bigl(d\phi_{s,z}(u),d\phi_{s,z}(v)\bigr),</div>
+<p>其中 <span class="tex">d\phi_{s,z}</span> 表示映射 <span class="tex">\phi_s</span> 在 <span class="tex">z</span> 处的微分。Cartan 公式给出</p>
+<div class="tex">\boxed{\mathcal L_X\omega=d(\iota_X\omega)+\iota_X(d\omega).}</div>
+<p>对闭形式，第二项为零。比如取 <span class="tex">\omega=x\,dx\wedge dy</span>，<span class="tex">X=\partial_x</span>，有 <span class="tex">\iota_X\omega=x\,dy</span>，因而 <span class="tex">\mathcal L_X\omega=dx\wedge dy</span>。直接用流也能验证：<span class="tex">\phi_s(x,y)=(x+s,y)</span>，故 <span class="tex">\phi_s^*\omega=(x+s)\,dx\wedge dy</span>，对 <span class="tex">s</span> 求导即得同样的结果。</p>
+<h2>3. Moser 方法</h2>
+<p>给定同一个流形上的一族辛形式 <span class="tex">\omega_t</span>，Moser 方法寻找一族微分同胚 <span class="tex">\phi_t</span>，使</p>
+<div class="tex">\phi_0=\mathrm{id},\qquad \phi_t^*\omega_t=\omega_0.</div>
+<p>到 <span class="tex">t=1</span> 时，<span class="tex">\phi_1</span> 就把 <span class="tex">(M,\omega_0)</span> 辛同构地映到 <span class="tex">(M,\omega_1)</span>。</p>
+<p>令 <span class="tex">X_t</span> 生成 <span class="tex">\phi_t</span>，即 <span class="tex">\frac{d}{dt}\phi_t(z)=X_t(\phi_t(z))</span>。对拉回求导，</p>
+<div class="tex">\frac{d}{dt}(\phi_t^*\omega_t)
+=\phi_t^*\bigl(\dot\omega_t+\mathcal L_{X_t}\omega_t\bigr).</div>
+<p><span class="tex">\dot\omega_t</span> 是形式本身的变化，<span class="tex">\mathcal L_{X_t}\omega_t</span> 是沿流移动产生的变化。因为 <span class="tex">d\omega_t=0</span>，Cartan 公式把后者化为 <span class="tex">d(\iota_{X_t}\omega_t)</span>。如果能选取光滑依赖于 <span class="tex">t</span> 的 <span class="tex">1</span>-形式 <span class="tex">\alpha_t</span>，使 <span class="tex">\dot\omega_t=d\alpha_t</span>，就可以令</p>
+<div class="tex">\boxed{\iota_{X_t}\omega_t=-\alpha_t.}</div>
+<p>这是 Moser 方程。非退化性保证在每个点上都能从 <span class="tex">-\alpha_t</span> 唯一解出 <span class="tex">X_t</span>。再积分这个向量场，两项变化恰好抵消，故 <span class="tex">\phi_t^*\omega_t</span> 恒等于其初值 <span class="tex">\omega_0</span>。</p>
+<p>在紧致无边界流形上，如果整个路径由辛形式组成且 de Rham 上同调类 <span class="tex">[\omega_t]</span> 恒定，就可以光滑地选取 <span class="tex">\alpha_t</span>，而紧致性保证流可定义在整个时间区间 <span class="tex">[0,1]</span>。</p>
+<h3>环面上的显式计算</h3>
+<p>在二维环面上取角坐标 <span class="tex">x,y</span>，设 <span class="tex">0&lt;\varepsilon&lt;1</span>，</p>
+<div class="tex">\omega_t=(1+t\varepsilon\cos x)\,dx\wedge dy.</div>
+<p>因为 <span class="tex">\dot\omega_t=d(\varepsilon\sin x\,dy)</span>，可取 <span class="tex">\alpha_t=\varepsilon\sin x\,dy</span>。解 Moser 方程得</p>
+<div class="tex">X_t=-\frac{\varepsilon\sin x}{1+t\varepsilon\cos x}\,\partial_x.</div>
+<p>把流记为 <span class="tex">\phi_t(x,y)=(x_t,y)</span>。沿轨迹对 <span class="tex">x_t+t\varepsilon\sin x_t</span> 求时间导数，结果为零，故</p>
+<div class="tex">x_t+t\varepsilon\sin x_t=x.</div>
+<p>固定 <span class="tex">t</span> 再对初始空间坐标取微分，得到 <span class="tex">(1+t\varepsilon\cos x_t)\,dx_t=dx</span>。因此</p>
+<div class="tex">\phi_t^*\omega_t=(1+t\varepsilon\cos x_t)\,dx_t\wedge dy=dx\wedge dy.</div>
+<p>在辛面积密度较大的目标区域，点映射压缩横向间距，恰好补偿密度的增加。</p>
+<h3>与 Darboux 定理的关系</h3>
+<p>在一点 <span class="tex">z</span> 选坐标，使给定辛形式 <span class="tex">\omega</span> 与常系数标准形式 <span class="tex">\omega_{\mathrm{std}}</span> 在 <span class="tex">z</span> 相等。在足够小的邻域里，两者的线性插值始终非退化。由 Poincaré 引理，可以写成 <span class="tex">\omega-\omega_{\mathrm{std}}=d\alpha</span>，并选 <span class="tex">\alpha_z=0</span>。此时 Moser 向量场在 <span class="tex">z</span> 为零，局部流固定 <span class="tex">z</span>，并给出 <span class="tex">\phi_1^*\omega=\omega_{\mathrm{std}}</span>。这样就把单个切空间里的线性标准形推广到了整个坐标邻域。</p>
+<h2>4. 拉格朗日子流形</h2>
+<p>设 <span class="tex">(M,\omega)</span> 为 <span class="tex">2n</span> 维辛流形，<span class="tex">j:L\hookrightarrow M</span> 为包含映射。<span class="tex">L</span> 是<strong>拉格朗日子流形</strong>，当且仅当</p>
+<div class="tex">\dim L=n,\qquad j^*\omega=0.</div>
+<p>第二个条件说，在每个 <span class="tex">z\in L</span>，沿着 <span class="tex">L</span> 的任意两个切向量 <span class="tex">u,v\in T_zL</span> 都满足 <span class="tex">\omega_z(u,v)=0</span>。</p>
+<p>为什么是半维？记 <span class="tex">W=T_zL</span>，定义辛正交补</p>
+<div class="tex">W^\omega=\{v\in T_zM:\omega_z(v,w)=0\text{ 对所有 }w\in W\}.</div>
+<p>零配对条件给出 <span class="tex">W\subseteq W^\omega</span>。非退化性给出 <span class="tex">\dim W^\omega=2n-\dim W</span>，因此 <span class="tex">\dim W\le n</span>。拉格朗日切空间达到这个上限，此时 <span class="tex">W=W^\omega</span>。特别地，在二维辛流形中，每条一维光滑子流形都是拉格朗日的，因为同一点的两个切向量共线。</p>
+<h2>5. 余切丛的零截面与闭 <span class="tex">1</span>-形式的图像</h2>
+<p>设 <span class="tex">Q</span> 是 <span class="tex">n</span> 维流形。余切丛 <span class="tex">T^*Q</span> 的点写作 <span class="tex">(q,\xi_q)</span>，其中 <span class="tex">q\in Q</span>，<span class="tex">\xi_q\in T_q^*Q</span> 是作用在切向量上的线性函数。余切丛的投影为 <span class="tex">\pi(q,\xi_q)=q</span>。</p>
+<p><strong>零截面</strong>在每根纤维选零余向量 <span class="tex">0_q</span>：</p>
+<div class="tex">s_0(q)=(q,0_q),\qquad \pi\circ s_0=\mathrm{id}_Q.</div>
+<p>通常也把 <span class="tex">s_0</span> 的像叫零截面。例如在 <span class="tex">T^*\mathbb R^2</span> 中，用 <span class="tex">(q_1,q_2,p_1,p_2)</span> 表示点，零截面就是 <span class="tex">\{(q_1,q_2,0,0)\}</span>。</p>
+<p>同样，任意 <span class="tex">1</span>-形式 <span class="tex">\alpha</span> 在每根纤维选出 <span class="tex">\alpha_q</span>，从而给出截面及其图像</p>
+<div class="tex">s_\alpha(q)=(q,\alpha_q),\qquad
+\operatorname{graph}(\alpha)=\{(q,\alpha_q):q\in Q\}.</div>
+<p>用余切坐标写 <span class="tex">\alpha=\sum_i a_i(q)\,dq_i</span>，则图像满足 <span class="tex">p_i=a_i(q)</span>。采用标准辛形式 <span class="tex">\omega_{\mathrm{can}}=\sum_i dq_i\wedge dp_i</span>，有</p>
+<div class="tex">s_\alpha^*\omega_{\mathrm{can}}=\sum_i dq_i\wedge da_i=-d\alpha.</div>
+<p>图像本来就是 <span class="tex">n</span> 维，所以<strong><span class="tex">\alpha</span> 闭合，当且仅当它的图像是拉格朗日子流形</strong>。取 <span class="tex">\alpha=0</span> 得零截面，取 <span class="tex">\alpha=dS</span> 得 <span class="tex">p_i=\partial S/\partial q_i</span> 的图像，此时 <span class="tex">d\alpha=d^2S=0</span>。</p>
+<p>例如在 <span class="tex">\mathbb R^2</span> 上取 <span class="tex">S(x,y)=xy</span>，则 <span class="tex">\alpha=dS=y\,dx+x\,dy</span>。在坐标 <span class="tex">(x,y,p_x,p_y)</span> 下，它的图像由 <span class="tex">(x,y)\mapsto(x,y,y,x)</span> 参数化。把 <span class="tex">p_x=y</span>、<span class="tex">p_y=x</span> 代入拉回公式，得到 <span class="tex">dx\wedge dy+dy\wedge dx=0</span>。</p>
+<h2>6. 哈密顿向量场 <span class="tex">X_H</span></h2>
+<p>给定光滑函数 <span class="tex">H:M\to\mathbb R</span>，采用约定</p>
+<div class="tex">\boxed{\iota_{X_H}\omega=dH.}</div>
+<p>逐点看，就是要求 <span class="tex">\omega_z(X_H(z),v)=dH_z(v)</span> 对所有 <span class="tex">v\in T_zM</span> 成立。和 Moser 方程一样，辛形式的非退化性把给定的余向量变成唯一的切向量。此处给定的余向量是 <span class="tex">dH_z</span>。沿着这个速度场运动，就是哈密顿动力学。</p>
+<p>在标准坐标中，若 <span class="tex">X_H=\sum_i(a_i\partial_{q_i}+b_i\partial_{p_i})</span>，则 <span class="tex">\iota_{X_H}\omega=\sum_i(a_i\,dp_i-b_i\,dq_i)</span>。和 <span class="tex">dH</span> 比较系数，就得到</p>
+<div class="tex">\dot q_i=\frac{\partial H}{\partial p_i},\qquad
+\dot p_i=-\frac{\partial H}{\partial q_i}.</div>
+<p>例如一维简谐振子 <span class="tex">H(q,p)=\tfrac12(p^2+q^2)</span> 给出 <span class="tex">\dot q=p</span>、<span class="tex">\dot p=-q</span>。从 <span class="tex">(1,0)</span> 出发，初始速度为 <span class="tex">(0,-1)</span>，随后沿 <span class="tex">q^2+p^2=1</span> 顺时针运动。</p>
+<p>对不显含时间的 <span class="tex">H</span>，沿轨迹有</p>
+<div class="tex">\frac{d}{dt}H(\phi_t(z))=dH(X_H)\big|_{\phi_t(z)}
+=\omega(X_H,X_H)\big|_{\phi_t(z)}=0.</div>
+<p>流也保持辛形式。Cartan 公式中的第一项是 <span class="tex">d(\iota_{X_H}\omega)=d(dH)=0</span>，第二项是 <span class="tex">\iota_{X_H}(d\omega)=0</span>。因此 <span class="tex">\mathcal L_{X_H}\omega=0</span>，在流的定义域上有 <span class="tex">\phi_t^*\omega=\omega</span>。</p>
+<h2>参考资料</h2>
+<ul>
+<li>Ana Cannas da Silva, <a href="https://math.mit.edu/~vwg/lectures%20on%20symplectic%20geometry%20ana%20cannas.pdf">Lectures on Symplectic Geometry</a>，第 7–8 讲。</li>
+</ul>
+
+
+
+
+   <nav class="turn"><a href="symplectic.html"><small>← 上一篇</small>从余切丛进入辛几何</a><a href="index.html#mechanics">返回系列目录</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

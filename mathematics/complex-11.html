@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辐角原理与 Rouché 定理 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item here" href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　11 </div>
+   <h1>辐角原理与 Rouché 定理</h1>
+   <h3>11.1.1 零点附近的对数导数</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯且非常值。设 <span class="tex">a\in U</span> 是 <span class="tex">f</span> 的 <span class="tex">m</span> 阶零点。</p>
+<p>由第 7.1.2 节，存在 <span class="tex">a</span> 的开邻域 <span class="tex">V\subseteq U</span> 与全纯函数</p>
+<div class="tex">g:V\to\mathbb C</div>
+<p>使</p>
+<div class="tex">f(z)=(z-a)^m g(z)</div>
+<p>且 <span class="tex">g(a)\neq0</span>。</p>
+<p>缩小 <span class="tex">V</span> 后可以假设</p>
+<div class="tex">g(z)\neq0
+\qquad
+(z\in V).</div>
+<p>在 <span class="tex">V\setminus\{a\}</span> 上，</p>
+<div class="tex">\begin{aligned}
+\frac{f'(z)}{f(z)}
+&amp;=
+\frac{
+m(z-a)^{m-1}g(z)
++
+(z-a)^m g'(z)
+}{
+(z-a)^m g(z)
+}\\
+&amp;=
+\frac{m}{z-a}
++
+\frac{g'(z)}{g(z)}.
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\frac{f'}{f}
+=
+\frac{m}{z-a}
++
+\frac{g'}{g}
+}</div>
+<p>在 <span class="tex">V\setminus\{a\}</span> 上成立。</p>
+<p>因为 <span class="tex">g'/g</span> 在 <span class="tex">V</span> 上全纯，对任意足够小的 <span class="tex">\rho&gt;0</span>，</p>
+<div class="tex">\boxed{
+\frac1{2\pi i}
+\oint_{|z-a|=\rho}
+\frac{f'(z)}{f(z)}\,dz
+=
+m.
+}</div>
+<h3>11.2.1 辐角原理（全纯无极点版本）</h3>
+<p>设</p>
+<div class="tex">\gamma:[0,1]\to\mathbb C</div>
+<p>是分段 <span class="tex">C^1</span> 的正向简单闭曲线，即</p>
+<div class="tex">\gamma(0)=\gamma(1)</div>
+<p>并且 <span class="tex">\gamma</span> 在 <span class="tex">[0,1)</span> 上单射。由 Jordan 曲线定理，集合</p>
+<div class="tex">\mathbb C\setminus\gamma([0,1])</div>
+<p>有一个有界连通分支；记这个内部区域为 <span class="tex">D</span>。</p>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是包含 <span class="tex">\overline D</span> 的开集，并设</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯。假设</p>
+<div class="tex">f(z)\neq0
+\qquad
+\text{对所有 }z\in\gamma([0,1]).</div>
+<p>由零点孤立性和 <span class="tex">\overline D</span> 的紧性，<span class="tex">f</span> 在 <span class="tex">D</span> 内只有有限多个零点。设这些不同零点为</p>
+<div class="tex">a_1,\dots,a_N</div>
+<p>并令其零点阶数分别为</p>
+<div class="tex">m_1,\dots,m_N.</div>
+<p>则辐角原理断言</p>
+<div class="tex">\boxed{
+\frac1{2\pi i}
+\int_\gamma
+\frac{f'(z)}{f(z)}\,dz
+=
+\sum_{j=1}^{N}m_j.
+}</div>
+<p>右边称为 <span class="tex">D</span> 内零点的总重数。</p>
+<h3>11.2.2 像闭路的连续辐角与绕数</h3>
+<p>设 <span class="tex">\gamma:[0,1]\to\mathbb C</span> 是第 11.2.1 节所定义的正向简单闭曲线，设 <span class="tex">f</span> 是该节所定义的全纯函数，并定义非零闭路</p>
+<div class="tex">\eta:[0,1]\to\mathbb C^\times,
+\qquad
+\eta(t):=f(\gamma(t)).</div>
+<p>覆盖映射</p>
+<div class="tex">\exp_i:\mathbb R\to S^1,
+\qquad
+\exp_i(\theta):=e^{i\theta}</div>
+<p>具有路径提升性质。因此连续映射</p>
+<div class="tex">t\mapsto\frac{\eta(t)}{|\eta(t)|}</div>
+<p>存在连续提升</p>
+<div class="tex">\theta:[0,1]\to\mathbb R</div>
+<p>满足</p>
+<div class="tex">\frac{\eta(t)}{|\eta(t)|}
+=
+e^{i\theta(t)}.</div>
+<p>定义</p>
+<div class="tex">\rho(t):=|\eta(t)|&gt;0.</div>
+<p>于是</p>
+<div class="tex">\eta(t)=\rho(t)e^{i\theta(t)}.</div>
+<p>在 <span class="tex">\gamma</span> 与 <span class="tex">f\circ\gamma</span> 的每个 <span class="tex">C^1</span> 子区间上，可以取同一个提升 <span class="tex">\theta</span> 为 <span class="tex">C^1</span>，并定义</p>
+<div class="tex">L(t):=\ln\rho(t)+i\theta(t).</div>
+<p>这里 <span class="tex">L</span> 只是沿给定路径定义的复值函数，并不是 <span class="tex">\mathbb C^\times</span> 上的全局复对数。严格有</p>
+<div class="tex">e^{L(t)}=\eta(t).</div>
+<p>在每个 <span class="tex">C^1</span> 子区间上求导：</p>
+<div class="tex">L'(t)
+=
+\frac{\eta'(t)}{\eta(t)}
+=
+\frac{
+f'(\gamma(t))\gamma'(t)
+}{
+f(\gamma(t))
+}.</div>
+<p>由于 <span class="tex">\eta(1)=\eta(0)</span>，</p>
+<div class="tex">e^{i(\theta(1)-\theta(0))}=1.</div>
+<p>因此存在唯一整数 <span class="tex">\nu\in\mathbb Z</span> 使</p>
+<div class="tex">\theta(1)-\theta(0)=2\pi\nu.</div>
+<p>定义这个整数为闭路 <span class="tex">\eta</span> 绕原点的绕数：</p>
+<div class="tex">\boxed{
+\operatorname{wind}(\eta,0):=\nu.
+}</div>
+<p>逐段积分 <span class="tex">L'</span> 得</p>
+<div class="tex">\boxed{
+\frac1{2\pi i}
+\int_\gamma
+\frac{f'(z)}{f(z)}\,dz
+=
+\operatorname{wind}(f\circ\gamma,0).
+}</div>
+<p>结合第 11.2.1 节，</p>
+<div class="tex">\operatorname{wind}(f\circ\gamma,0)
+=
+\sum_{j=1}^N m_j.</div>
+<h3>11.3.1 复对数的多值性与局部分支</h3>
+<p>设</p>
+<div class="tex">z\in\mathbb C^\times.</div>
+<p>若选取一个实数 <span class="tex">\theta</span> 满足</p>
+<div class="tex">z=|z|e^{i\theta},</div>
+<p>则所有满足 <span class="tex">e^w=z</span> 的复数 <span class="tex">w</span> 恰为</p>
+<div class="tex">\boxed{
+w
+=
+\ln|z|
++
+i(\theta+2\pi k),
+\qquad
+k\in\mathbb Z.
+}</div>
+<p>因此在整个 <span class="tex">\mathbb C^\times</span> 上不存在由公式</p>
+<div class="tex">\ln|z|+i\theta</div>
+<p>自动给出的单值连续复对数，因为辐角 <span class="tex">\theta</span> 本身只确定到 <span class="tex">2\pi\mathbb Z</span>。</p>
+<p>只有在以下情形中才能得到单值对象：</p>
+<ol>
+<li>在适当开集上选择一个连续或全纯的辐角分支；</li>
+<li>沿一条给定路径选择连续辐角提升；</li>
+<li>在第 18 讲构造的对数 Riemann 曲面上定义一个真正的单值全纯函数，其值满足指数映射方程。</li>
+</ol>
+<p>第 18 讲将正式构造第三种对象。</p>
+<h3>11.4.1 Rouché 定理</h3>
+<p>设</p>
+<div class="tex">\gamma:[0,1]\to\mathbb C</div>
+<p>是分段 <span class="tex">C^1</span> 的正向简单闭曲线，<span class="tex">D</span> 是其内部区域。</p>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是包含 <span class="tex">\overline D</span> 的开集，并设</p>
+<div class="tex">f,g:U\to\mathbb C</div>
+<p>全纯。</p>
+<p>假设对每个</p>
+<div class="tex">z\in\gamma([0,1])</div>
+<p>都有严格不等式</p>
+<div class="tex">\boxed{
+|g(z)|&lt;|f(z)|.
+}</div>
+<p>则 <span class="tex">f</span> 与 <span class="tex">f+g</span> 在 <span class="tex">D</span> 内的零点总重数相同。</p>
+<p>首先，边界上 <span class="tex">f</span> 不为零。对每个 <span class="tex">t\in[0,1]</span> 定义</p>
+<div class="tex">F_t:=f+t g.</div>
+<p>则对边界上的每个 <span class="tex">z</span>，</p>
+<div class="tex">|F_t(z)|
+\ge
+|f(z)|-t|g(z)|
+\ge
+|f(z)|-|g(z)|
+&gt;0.</div>
+<p>所以整个变形过程中，<span class="tex">F_t</span> 在边界上始终没有零点。</p>
+<h3>11.4.2 Rouché 定理的连续整数证明</h3>
+<p>对 <span class="tex">t\in[0,1]</span>，定义</p>
+<div class="tex">N(t)
+:=
+\frac1{2\pi i}
+\int_\gamma
+\frac{F_t'(z)}{F_t(z)}\,dz.</div>
+<p>由第 11.2.1 节，</p>
+<div class="tex">N(t)</div>
+<p>等于 <span class="tex">F_t</span> 在 <span class="tex">D</span> 内的零点总重数，因此</p>
+<div class="tex">N(t)\in\mathbb Z_{\ge0}.</div>
+<p>定义紧集</p>
+<div class="tex">K:=\gamma([0,1])\times[0,1].</div>
+<p>函数</p>
+<div class="tex">H:K\to\mathbb R,
+\qquad
+H(z,t):=|F_t(z)|</div>
+<p>连续，并且由第 11.4.1 节知 <span class="tex">H&gt;0</span>。所以存在 <span class="tex">c&gt;0</span> 使</p>
+<div class="tex">|F_t(z)|\ge c</div>
+<p>对所有 <span class="tex">(z,t)\in K</span> 成立。</p>
+<p>于是</p>
+<div class="tex">(z,t)\mapsto
+\frac{F_t'(z)}{F_t(z)}</div>
+<p>在 <span class="tex">K</span> 上连续。将 <span class="tex">\gamma</span> 的各个 <span class="tex">C^1</span> 子区间参数化后，参数积分对 <span class="tex">t</span> 连续，因此 <span class="tex">N:[0,1]\to\mathbb C</span> 连续。</p>
+<p>另一方面 <span class="tex">N(t)\in\mathbb Z</span>。因为 <span class="tex">[0,1]</span> 连通而 <span class="tex">\mathbb Z</span> 在 <span class="tex">\mathbb C</span> 的子空间拓扑中是离散集，连续函数 <span class="tex">N</span> 必为常数。</p>
+<p>因此</p>
+<div class="tex">N(0)=N(1),</div>
+<p>即 <span class="tex">f</span> 与 <span class="tex">f+g</span> 在 <span class="tex">D</span> 内的零点总重数相同。</p>
+<h3>11.5.1 局部重数控制附近方程的解数</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯且非常值，并取 <span class="tex">a\in U</span>。</p>
+<p>假设 <span class="tex">f</span> 在 <span class="tex">a</span> 处的局部重数为 <span class="tex">m</span>。于是</p>
+<div class="tex">f(z)-f(a)
+=
+(z-a)^m g(z)</div>
+<p>其中 <span class="tex">g(a)\neq0</span>。</p>
+<p>由零点孤立性，可以取 <span class="tex">r&gt;0</span> 使</p>
+<div class="tex">\overline{D(a,r)}\subseteq U</div>
+<p>且 <span class="tex">a</span> 是 <span class="tex">f(z)-f(a)</span> 在该闭圆盘中的唯一零点。</p>
+<p>定义</p>
+<div class="tex">\delta
+:=
+\min_{|z-a|=r}
+|f(z)-f(a)|.</div>
+<p>边界圆周紧，且边界上 <span class="tex">f(z)-f(a)\neq0</span>，所以 <span class="tex">\delta&gt;0</span>。</p>
+<p>任取</p>
+<div class="tex">w\in D(f(a),\delta).</div>
+<p>在边界上，</p>
+<div class="tex">|f(a)-w|
+&lt;
+|f(z)-f(a)|.</div>
+<p>对两个全纯函数</p>
+<div class="tex">F(z):=f(z)-f(a),
+\qquad
+G(z):=f(a)-w</div>
+<p>应用 Rouché 定理。得到</p>
+<div class="tex">F+G=f-w</div>
+<p>与 <span class="tex">F</span> 在 <span class="tex">D(a,r)</span> 内具有相同的零点总重数 <span class="tex">m</span>。</p>
+<p>因此</p>
+<div class="tex">\boxed{
+f(z)=w
+}</div>
+<p>在固定圆盘 <span class="tex">D(a,r)</span> 内的所有解按重数计算后总数恰为 <span class="tex">m</span>。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-10.html"><small>← 上一篇</small>开映射定理与局部重数</a><a href="complex-12.html"><small>下一篇 →</small>Laurent 级数与孤立奇点</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>弱形式、能量与 Galerkin 方法 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>有限元方法 · 4 篇</summary><div><a class="item " href="fem-01.html"><em>01</em><span>从微分方程到有限维问题</span></a><a class="item here" href="fem-03.html"><em>02</em><span>弱形式、能量与 Galerkin 方法</span></a><a class="item " href="fem-06.html"><em>03</em><span>帽函数与单元矩阵</span></a><a class="item " href="fem-08.html"><em>04</em><span>三单元算例与练习</span><i>实验</i></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　02 </div>
+   <h1>弱形式、能量与 Galerkin 方法</h1>
+   <h2>3　从强形式推导弱形式</h2>
+<h3>3.1 试验函数</h3>
+<p>暂时取任意函数</p>
+<div class="tex">v\in C^1([0,L])</div>
+<p>并要求</p>
+<div class="tex">v(0)=0,
+\qquad
+v(L)=0.</div>
+<p>函数 <span class="tex">v</span> 称为试验函数。将方程</p>
+<div class="tex">-u''(x)=f(x)</div>
+<p>的两边乘以 <span class="tex">v(x)</span>，再在 <span class="tex">(0,L)</span> 上积分，得到</p>
+<div class="tex">\int_0^L -u''(x)v(x)\,dx
+=
+\int_0^L f(x)v(x)\,dx.</div>
+<h3>3.2 分部积分</h3>
+<p>由一维分部积分公式，</p>
+<div class="tex">\int_0^L -u''(x)v(x)\,dx
+=
+-\bigl[u'(x)v(x)\bigr]_{x=0}^{x=L}
++\int_0^L u'(x)v'(x)\,dx.</div>
+<p>边界项为</p>
+<div class="tex">-u'(L)v(L)+u'(0)v(0).</div>
+<p>因为试验函数满足</p>
+<div class="tex">v(0)=v(L)=0,</div>
+<p>所以边界项等于零。于是得到</p>
+<div class="tex">\int_0^L u'(x)v'(x)\,dx
+=
+\int_0^L f(x)v(x)\,dx.</div>
+<p>这一步把未知函数 <span class="tex">u</span> 上的最高导数阶数从二阶降低到一阶。</p>
+<h3>3.3 为什么可以要求试验函数在边界为零</h3>
+<p>原问题规定未知函数在 <span class="tex">x=0</span> 和 <span class="tex">x=L</span> 处取固定值零。允许的未知函数变化不能改变这些固定边界值，因此变化方向 <span class="tex">v</span> 必须满足</p>
+<div class="tex">v(0)=v(L)=0.</div>
+<p>从变分角度看，如果考虑扰动</p>
+<div class="tex">u_\varepsilon=u+\varepsilon v,
+\qquad \varepsilon\in\mathbb R,</div>
+<p>那么</p>
+<div class="tex">u_\varepsilon(0)=u(0)+\varepsilon v(0),
+\qquad
+u_\varepsilon(L)=u(L)+\varepsilon v(L).</div>
+<p>为了让每个 <span class="tex">u_\varepsilon</span> 仍满足齐次 Dirichlet 条件，必须要求 <span class="tex">v(0)=v(L)=0</span>。</p>
+<h3>3.4 正式的弱形式</h3>
+<p>定义 Sobolev 空间</p>
+<div class="tex">H^1(0,L)
+=
+\left\{
+w\in L^2(0,L):
+w\text{ 的一阶弱导数属于 }L^2(0,L)
+\right\}.</div>
+<p>定义</p>
+<div class="tex">H_0^1(0,L)
+=
+\left\{
+w\in H^1(0,L):
+w(0)=0,\ w(L)=0
+\right\}.</div>
+<p>这里端点值由迹算子严格解释。关于弱导数和迹的完整定义将在后续章节给出。</p>
+<p>弱问题是：寻找</p>
+<div class="tex">u\in H_0^1(0,L)</div>
+<p>使得对每一个</p>
+<div class="tex">v\in H_0^1(0,L)</div>
+<p>都有</p>
+<div class="tex">\boxed{
+\int_0^L u'(x)v'(x)\,dx
+=
+\int_0^L f(x)v(x)\,dx.
+}</div>
+<h3>3.5 双线性形式与线性泛函</h3>
+<p>令</p>
+<div class="tex">V=H_0^1(0,L).</div>
+<p>定义映射</p>
+<div class="tex">a:V\times V\longrightarrow\mathbb R</div>
+<p>为</p>
+<div class="tex">a(w,v)
+=
+\int_0^L w'(x)v'(x)\,dx.</div>
+<p>映射 <span class="tex">a</span> 对两个变量分别是线性的，因此称为双线性形式。</p>
+<p>定义映射</p>
+<div class="tex">\ell:V\longrightarrow\mathbb R</div>
+<p>为</p>
+<div class="tex">\ell(v)
+=
+\int_0^L f(x)v(x)\,dx.</div>
+<p>弱问题可以简写为：寻找 <span class="tex">u\in V</span>，使得</p>
+<div class="tex">\boxed{
+a(u,v)=\ell(v)
+\qquad
+\text{对每一个 }v\in V.
+}</div>
+<p>这里的简写是在 <span class="tex">V</span>、<span class="tex">a</span> 和 <span class="tex">\ell</span> 已经完整定义以后使用的。</p>
+<h3>3.6 强解一定是弱解吗</h3>
+<p>假设 <span class="tex">u\in C^2([0,L])</span> 是强解，并且 <span class="tex">u(0)=u(L)=0</span>。对任意 <span class="tex">v\in H_0^1(0,L)</span>，通过分部积分公式的 Sobolev 版本，可以得到</p>
+<div class="tex">a(u,v)=\ell(v).</div>
+<p>因此，在足够正则的条件下，强解是弱解。</p>
+<p>反方向需要额外正则性结论。弱解本身只保证一阶弱导数平方可积，并不由定义直接保证二阶经典导数存在。</p>
+<h2>4　弱问题的能量解释</h2>
+<h3>4.1 能量泛函</h3>
+<p>定义泛函</p>
+<div class="tex">J:V\longrightarrow\mathbb R</div>
+<p>为</p>
+<div class="tex">J(w)
+=
+\frac12 a(w,w)-\ell(w).</div>
+<p>展开后，</p>
+<div class="tex">J(w)
+=
+\frac12\int_0^L |w'(x)|^2\,dx
+-
+\int_0^L f(x)w(x)\,dx.</div>
+<p>第一项可以理解为变形能或平滑代价，第二项可以理解为外力所做的功。</p>
+<h3>4.2 一阶变分</h3>
+<p>固定 <span class="tex">w,v\in V</span>，定义实变量函数</p>
+<div class="tex">g:\mathbb R\longrightarrow\mathbb R,
+\qquad
+g(\varepsilon)=J(w+\varepsilon v).</div>
+<p>由双线性性，</p>
+<div class="tex">\begin{aligned}
+g(\varepsilon)
+&amp;=
+\frac12 a(w+\varepsilon v,w+\varepsilon v)
+-\ell(w+\varepsilon v)\\
+&amp;=
+\frac12 a(w,w)
++\varepsilon a(w,v)
++\frac{\varepsilon^2}{2}a(v,v)
+-\ell(w)-\varepsilon\ell(v).
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">g'(0)=a(w,v)-\ell(v).</div>
+<p>如果 <span class="tex">u\in V</span> 是 <span class="tex">J</span> 的极小点，那么对每一个方向 <span class="tex">v\in V</span>，都有</p>
+<div class="tex">g'(0)=0.</div>
+<p>于是</p>
+<div class="tex">a(u,v)=\ell(v)
+\qquad
+\text{对每一个 }v\in V.</div>
+<p>这正是弱形式。</p>
+<h3>4.3 弱解为什么是唯一极小点</h3>
+<p>假设 <span class="tex">u\in V</span> 满足弱形式。任取 <span class="tex">w\in V</span>，令</p>
+<div class="tex">e=w-u\in V.</div>
+<p>则 <span class="tex">w=u+e</span>。计算得到</p>
+<div class="tex">\begin{aligned}
+J(w)
+&amp;=J(u+e)\\
+&amp;=\frac12a(u+e,u+e)-\ell(u+e)\\
+&amp;=J(u)+a(u,e)-\ell(e)+\frac12a(e,e).
+\end{aligned}</div>
+<p>因为 <span class="tex">u</span> 满足弱形式，</p>
+<div class="tex">a(u,e)=\ell(e).</div>
+<p>所以</p>
+<div class="tex">J(w)-J(u)
+=
+\frac12a(e,e)
+=
+\frac12\int_0^L |e'(x)|^2\,dx
+\geq 0.</div>
+<p>如果等号成立，则 <span class="tex">e'=0</span> 几乎处处成立，所以 <span class="tex">e</span> 几乎处处等于常数。又因为 <span class="tex">e\in H_0^1(0,L)</span>，其两个端点迹为零，因此该常数为零，进而 <span class="tex">w=u</span>。</p>
+<p>所以弱解是 <span class="tex">J</span> 在 <span class="tex">V</span> 上的唯一极小点。</p>
+<h2>5　Galerkin 离散化</h2>
+<h3>5.1 有限维子空间</h3>
+<p>选择有限维线性子空间</p>
+<div class="tex">V_h\subseteq V=H_0^1(0,L).</div>
+<p>离散弱问题是：寻找</p>
+<div class="tex">u_h\in V_h</div>
+<p>使得</p>
+<div class="tex">\boxed{
+a(u_h,v_h)=\ell(v_h)
+\qquad
+\text{对每一个 }v_h\in V_h.
+}</div>
+<p>连续弱问题允许所有 <span class="tex">v\in V</span> 作为试验函数；离散弱问题只允许 <span class="tex">v_h\in V_h</span>。这正是两者的核心差异。</p>
+<h3>5.2 基函数与坐标</h3>
+<p>设</p>
+<div class="tex">\dim V_h=N.</div>
+<p>选择 <span class="tex">V_h</span> 的一组基</p>
+<div class="tex">\{\varphi_1,\ldots,\varphi_N\}.</div>
+<p>因为 <span class="tex">u_h\in V_h</span>，存在唯一的系数向量</p>
+<div class="tex">U=(U_1,\ldots,U_N)^{\mathsf T}\in\mathbb R^N</div>
+<p>使得</p>
+<div class="tex">u_h
+=
+\sum_{j=1}^N U_j\varphi_j.</div>
+<p>函数 <span class="tex">u_h</span> 是 <span class="tex">V_h</span> 的元素；向量 <span class="tex">U</span> 是 <span class="tex">u_h</span> 相对于所选基的坐标。二者不是同一个对象。</p>
+<h3>5.3 从“对所有试验函数”化为有限个方程</h3>
+<p>因为映射</p>
+<div class="tex">v_h\longmapsto a(u_h,v_h)-\ell(v_h)</div>
+<p>是 <span class="tex">V_h</span> 上的线性泛函，所以它在整个 <span class="tex">V_h</span> 上为零，当且仅当它在每个基函数上为零。</p>
+<p>因此，只需令</p>
+<div class="tex">v_h=\varphi_i,
+\qquad i\in\{1,\ldots,N\}.</div>
+<p>代入得到</p>
+<div class="tex">a\left(\sum_{j=1}^N U_j\varphi_j,\varphi_i\right)
+=
+\ell(\varphi_i).</div>
+<p>利用 <span class="tex">a</span> 对第一个变量的线性性，</p>
+<div class="tex">\sum_{j=1}^N U_j a(\varphi_j,\varphi_i)
+=
+\ell(\varphi_i),
+\qquad i\in\{1,\ldots,N\}.</div>
+<h3>5.4 刚度矩阵与载荷向量</h3>
+<p>定义矩阵</p>
+<div class="tex">K\in\mathbb R^{N\times N}</div>
+<p>的元素为</p>
+<div class="tex">K_{ij}=a(\varphi_j,\varphi_i)
+=
+\int_0^L \varphi_j'(x)\varphi_i'(x)\,dx.</div>
+<p>定义向量</p>
+<div class="tex">F\in\mathbb R^N</div>
+<p>的分量为</p>
+<div class="tex">F_i=\ell(\varphi_i)
+=
+\int_0^L f(x)\varphi_i(x)\,dx.</div>
+<p>于是离散弱问题的矩阵表示为</p>
+<div class="tex">\boxed{KU=F.}</div>
+<p>矩阵 <span class="tex">K</span> 是双线性形式 <span class="tex">a</span> 相对于基 <span class="tex">\{\varphi_i\}_{i=1}^N</span> 的矩阵表示。线性方程组不是有限元方法的起点，而是完成弱形式和空间离散以后得到的坐标表示。</p>
+<h3>5.5 矩阵的对称正定性</h3>
+<p>由</p>
+<div class="tex">a(w,v)=a(v,w),</div>
+<p>可得</p>
+<div class="tex">K_{ij}=K_{ji}.</div>
+<p>因此 <span class="tex">K</span> 是对称矩阵。</p>
+<p>任取非零向量</p>
+<div class="tex">Z=(Z_1,\ldots,Z_N)^{\mathsf T}\in\mathbb R^N,</div>
+<p>定义</p>
+<div class="tex">z_h=\sum_{j=1}^N Z_j\varphi_j\in V_h.</div>
+<p>由于基函数线性无关，<span class="tex">Z\neq0</span> 蕴含 <span class="tex">z_h\neq0</span>。于是</p>
+<div class="tex">Z^{\mathsf T}KZ
+=
+a(z_h,z_h)
+=
+\int_0^L |z_h'(x)|^2\,dx
+&gt;0.</div>
+<p>最后一个严格不等式使用了 <span class="tex">z_h\in H_0^1(0,L)</span>：如果导数几乎处处为零，则 <span class="tex">z_h</span> 是常数，而零边界迹迫使该常数为零。</p>
+<p>所以 <span class="tex">K</span> 是对称正定矩阵，线性方程组 <span class="tex">KU=F</span> 有唯一解。</p>
+
+
+
+
+   <nav class="turn"><a href="fem-01.html"><small>← 上一篇</small>从微分方程到有限维问题</a><a href="fem-06.html"><small>下一篇 →</small>帽函数与单元矩阵</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

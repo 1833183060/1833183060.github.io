@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>切丛、流与李导数 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item here" href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　11 </div>
+   <h1>切丛、流与李导数</h1>
+   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
+<h2>61　切丛</h2>
+<h3>61.1. 集合与投影</h3>
+<p>把所有点的切空间作不交并：</p>
+<div class="tex">\boxed{
+TM
+:=
+\bigsqcup_{p\in M}T_pM.
+}</div>
+<p>定义投影</p>
+<div class="tex">\boxed{
+\pi:TM\to M,
+\qquad
+\pi(v)=p\quad(v\in T_pM).
+}</div>
+<p>这里不交并中的元素带有底点信息，所以即使两个切向量在某个坐标表示中具有相同分量，只要底点不同，它们仍是 <span class="tex">TM</span> 中不同的元素。</p>
+<h3>61.2. 切丛的光滑结构</h3>
+<p>设 <span class="tex">(U,x^1,\dots,x^n)</span> 是 <span class="tex">M</span> 的局部坐标。任意 <span class="tex">v\in T_pM</span>、<span class="tex">p\in U</span> 唯一写成</p>
+<div class="tex">v=\sum_{i=1}^{n}v^i\left.\frac{\partial}{\partial x^i}\right|_p.</div>
+<p>定义</p>
+<div class="tex">\widetilde\varphi:\pi^{-1}(U)\to\varphi(U)\times\mathbb R^n</div>
+<p>为</p>
+<div class="tex">\boxed{
+\widetilde\varphi(v)
+=
+(x^1(p),\dots,x^n(p),v^1,\dots,v^n).
+}</div>
+<p>这些坐标图彼此光滑相容，从而赋予 <span class="tex">TM</span> 一个 <span class="tex">2n</span> 维光滑流形结构。于是</p>
+<div class="tex">\boxed{
+\dim TM=2n.
+}</div>
+<h3>61.3. 向量场作为截面</h3>
+<p>光滑向量场等价于光滑映射</p>
+<div class="tex">X:M\to TM</div>
+<p>满足</p>
+<div class="tex">\boxed{
+\pi\circ X=\operatorname{IdentityMap}_M.
+}</div>
+<p>也就是说 <span class="tex">X(p)\in T_pM</span>。这与第 0.4 节的局部分量定义等价。</p>
+<h2>62　积分曲线与 Flow</h2>
+<h3>62.1. 积分曲线</h3>
+<p>设 <span class="tex">X\in\Gamma(TM)</span>，<span class="tex">I\subset\mathbb R</span> 是区间。光滑曲线</p>
+<div class="tex">\gamma:I\to M</div>
+<p>称为 <span class="tex">X</span> 的积分曲线，如果对所有 <span class="tex">t\in I</span>：</p>
+<div class="tex">\boxed{
+\frac{d\gamma}{dt}(t)=X_{\gamma(t)}.
+}</div>
+<p>给定初值 <span class="tex">\gamma(0)=p</span>，这在局部坐标中是一个一阶光滑 常微分方程，因此存在唯一最大积分曲线</p>
+<div class="tex">\gamma_p:I_p\to M,
+\qquad 0\in I_p.</div>
+<h3>62.2. 最大局部流</h3>
+<p>定义</p>
+<div class="tex">\mathcal D
+:=
+\{(t,p)\in\mathbb R\times M:t\in I_p\}.</div>
+<p>可以证明 <span class="tex">\mathcal D</span> 是 <span class="tex">\mathbb R\times M</span> 的开子集。定义最大局部流</p>
+<div class="tex">\boxed{
+\Phi:\mathcal D\to M,
+\qquad
+\Phi(t,p)=\gamma_p(t).
+}</div>
+<p>当固定 <span class="tex">t</span> 时，只在</p>
+<div class="tex">\mathcal D_t:=\{p:(t,p)\in\mathcal D\}</div>
+<p>上定义</p>
+<div class="tex">\Phi_t(p):=\Phi(t,p).</div>
+<p>因此一般的局部流 <span class="tex">\Phi_t</span> <strong>不是</strong>对所有 <span class="tex">p\in M</span> 都有定义。</p>
+<h3>62.3. 局部群性质</h3>
+<p>只要两边都有定义，就有</p>
+<div class="tex">\boxed{
+\Phi_0(p)=p,
+}</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\Phi_{t+s}(p)
+=
+\Phi_t(\Phi_s(p)).
+}</div>
+<p>若 <span class="tex">I_p=\mathbb R</span> 对所有 <span class="tex">p</span> 成立，则称向量场 <span class="tex">X</span> complete；此时每个</p>
+<div class="tex">\Phi_t:M\to M</div>
+<p>都是全局微分同胚，并满足真正的单参数群关系。</p>
+<h2>63　Lie bracket</h2>
+<h3>63.1. 定义</h3>
+<p>对向量场 <span class="tex">X,Y</span>：</p>
+<div class="tex">\boxed{
+[X,Y](f)
+=
+X(Yf)-Y(Xf).
+}</div>
+<h3>63.2. 坐标表达</h3>
+<p>若：</p>
+<div class="tex">X
+=
+\sum_{i=1}^{n}X^i\frac{\partial}{\partial x^i},
+\qquad
+Y
+=
+\sum_{j=1}^{n}Y^j\frac{\partial}{\partial x^j},</div>
+<p>则：</p>
+<div class="tex">\boxed{
+[X,Y]
+=
+\sum_{k=1}^{n}
+\left[
+\sum_{i=1}^{n}
+X^i\frac{\partial Y^k}{\partial x^i}
+-
+\sum_{i=1}^{n}
+Y^i\frac{\partial X^k}{\partial x^i}
+\right]
+\frac{\partial}{\partial x^k}.
+}</div>
+<h3>63.3. 几何意义</h3>
+<p><span class="tex">[X,Y]</span> 测量：</p>
+<blockquote>
+<p>沿 <span class="tex">X</span> 和 <span class="tex">Y</span> 的局部流先后执行时，二者不交换的一阶误差。</p>
+</blockquote>
+<h3>63.4. 与坐标向量场</h3>
+<p>坐标向量场满足：</p>
+<div class="tex">\boxed{
+[\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^j}]=0.
+}</div>
+<p>因此若一组向量场可以成为某套局部坐标的坐标基，则它们必须两两交换。</p>
+<h2>64　Lie 导数</h2>
+<p>设 <span class="tex">X\in\Gamma(TM)</span>，<span class="tex">\Phi_t</span> 是其局部流。Lie 导数通过流把不同底点的几何对象拉回同一点后再求导，因此不需要预先选择联络。</p>
+<h3>64.1. 函数的 Lie 导数</h3>
+<p>对 <span class="tex">f\in C^\infty(M,\mathbb R)</span>：</p>
+<div class="tex">\boxed{
+\operatorname{LieDerivative}_Xf
+:=
+\left.\frac d{dt}\right|_{t=0}
+(f\circ\Phi_t)
+=
+X(f).
+}</div>
+<p>这里等式在 <span class="tex">t=0</span> 附近流有定义的局部区域中理解。</p>
+<h3>64.2. 向量场的 Lie 导数</h3>
+<p>对 <span class="tex">Y\in\Gamma(TM)</span>，用流的 pushforward 把 <span class="tex">Y_{\Phi_{-t}(p)}</span> 运到 <span class="tex">T_pM</span> 后求导，可定义 <span class="tex">\operatorname{LieDerivative}_XY</span>。计算得到</p>
+<div class="tex">\boxed{
+\operatorname{LieDerivative}_XY=[X,Y].
+}</div>
+<h3>64.3. 协变张量和微分形式</h3>
+<p>若 <span class="tex">T</span> 是协变张量场，局部流存在时定义</p>
+<div class="tex">\boxed{
+\operatorname{LieDerivative}_XT
+:=
+\left.\frac d{dt}\right|_{t=0}\Phi_t^*T.
+}</div>
+<p>对含反变指标的一般张量，定义等价地使用 pullback/pushforward 的自然张量作用。</p>
+<p>Lie 导数与协变导数的区别是：</p>
+<pre><code class="language-text">Lie derivative
+    由 flow 定义，不需要 connection
+
+Covariant derivative
+    由 connection 定义
+</code></pre>
+<p>二者一般不是同一个运算。</p>
+<h2>65　余切丛与张量丛</h2>
+<h3>65.1. 余切丛</h3>
+<p>定义</p>
+<div class="tex">\boxed{
+T^*M
+:=
+\bigsqcup_{p\in M}T_p^*M.
+}</div>
+<p>利用坐标余基 <span class="tex">(dx^i)_p</span> 可像第 61.2 节一样赋予 <span class="tex">T^*M</span> 自然的 <span class="tex">2n</span> 维光滑结构。<span class="tex">T^*M</span> 的光滑截面称为 1-形式。</p>
+<h3>65.2. <span class="tex">(r,s)</span> 型张量</h3>
+<p>固定 <span class="tex">p\in M</span>。根据第 0.10 节的张量型别定义，定义</p>
+<div class="tex">\boxed{
+T^r_s(T_pM)
+:=
+(T_pM)^{\otimes r}
+\otimes
+(T_p^*M)^{\otimes s}.
+}</div>
+<p>等价地，一个 <span class="tex">(r,s)</span> 型张量可以视为一个多重线性映射</p>
+<div class="tex">(T_p^*M)^r\times(T_pM)^s\to\mathbb R.</div>
+<p>这里的 <span class="tex">r</span> 和 <span class="tex">s</span> 已经由第 0.10 节的正式定义确定：<span class="tex">r</span> 表示 <span class="tex">T_pM</span> 张量因子的个数，<span class="tex">s</span> 表示 <span class="tex">T_p^*M</span> 张量因子的个数。</p>
+<h3>65.3. 张量丛与张量场</h3>
+<p>把各点的 <span class="tex">T^r_s(T_pM)</span> 组成向量丛</p>
+<div class="tex">T^r_sM
+\to M.</div>
+<p>其光滑截面称为 <span class="tex">(r,s)</span> 型张量场。黎曼度量 <span class="tex">g</span> 是一个对称正定的 <span class="tex">(0,2)</span> 型张量场。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-55.html"><small>← 上一篇</small>光滑流形与映射</a><a href="differential-66.html"><small>下一篇 →</small>微分形式、积分与上同调</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从一根纤维到全局截面 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>曲线与空间专题 · 12 篇</summary><div><a class="item " href="pullback.html"><em>01</em><span>拉回公式里为什么有转置？</span><i>实验</i></a><a class="item " href="loops.html"><em>02</em><span>从绕数到基本群</span></a><a class="item " href="quotients.html"><em>03</em><span>基本域里的点和模空间里的点</span><i>实验</i></a><a class="item " href="projective.html"><em>04</em><span>复射影空间为什么紧？</span></a><a class="item " href="branch.html"><em>05</em><span>投影的分歧点与分歧指数</span></a><a class="item " href="infinity.html"><em>06</em><span>无穷远点附近用哪个坐标？</span></a><a class="item " href="poles.html"><em>07</em><span>从极点算到复环面</span></a><a class="item " href="abel.html"><em>08</em><span>Abel–Jacobi 映射为什么双全纯？</span></a><a class="item " href="periods.html"><em>09</em><span>从周期群到雅可比簇</span></a><a class="item " href="moduli.html"><em>10</em><span>椭圆函数与复环面的模空间</span></a><a class="item here" href="bundle.html"><em>11</em><span>从一根纤维到全局截面</span></a><a class="item " href="divisor.html"><em>12</em><span>用除子 2O 构造线丛</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#geometry">曲线与空间专题</a>　/　11 </div>
+   <h1>从一根纤维到全局截面</h1>
+   <p>一条复直线选定基向量后，整条直线都可以用一个复数坐标描述。那为什么还要说“局部”？</p>
+<p><strong>局部指底空间上的范围。</strong> 在曲面的一块开集 <span class="tex">U</span> 上，我们要同时为每个点上方的复直线选取基向量，并要求这个选择连续。每条复直线都完整保留。能否把这样的选择推广到整个曲面，是另一个问题。</p>
+<h2>1. 从 <span class="tex">e(P)=(P,1)</span> 看懂平凡线丛</h2>
+<p>设 <span class="tex">X</span> 是黎曼曲面。先看最简单的乘积空间及其投影</p>
+<div class="tex">L=X\times\mathbb C,\qquad \pi(P,z)=P.</div>
+<p>固定 <span class="tex">P</span>，投影到 <span class="tex">P</span> 的所有元素组成一条<strong>纤维</strong></p>
+<div class="tex">L_P=\pi^{-1}(\{P\})=\{P\}\times\mathbb C.</div>
+<p>纤维内的运算只作用于第二个分量。</p>
+<div class="tex">(P,z)+(P,w)=(P,z+w),\qquad
+\lambda(P,z)=(P,\lambda z).</div>
+<p>因此零向量是 <span class="tex">0_P=(P,0)</span>。取 <span class="tex">(P,1)</span> 作为基向量，便有</p>
+<div class="tex">(P,z)=z(P,1).</div>
+<p>让 <span class="tex">P</span> 变化，就得到映射</p>
+<div class="tex">e:X\longrightarrow L,\qquad P\longmapsto(P,1).</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">e</span></td>
+<td>给每个点选取一个基向量的映射</td>
+</tr>
+<tr>
+<td><span class="tex">e(P)</span></td>
+<td>在 <span class="tex">P</span> 处选出的向量，属于 <span class="tex">L_P</span></td>
+</tr>
+<tr>
+<td><span class="tex">1</span></td>
+<td>这个向量在乘积表示中的复数坐标</td>
+</tr>
+<tr>
+<td><span class="tex">h(P)e(P)</span></td>
+<td>纤维中的向量 <span class="tex">(P,h(P))</span></td>
+</tr>
+</tbody></table></div>
+<p>这里的 <span class="tex">1</span> 可以换成 <span class="tex">2</span>。若取 <span class="tex">e'(P)=(P,2)</span>，同一个向量就有两种表示</p>
+<div class="tex">(P,6)=6e(P)=3e'(P).</div>
+<p>可见基向量变了，向量的坐标也跟着变。</p>
+<h2>2. 从一族向量空间到总空间</h2>
+<p>对每个 <span class="tex">P\in X</span> 给定一维复向量空间 <span class="tex">L_P</span>，取不交并</p>
+<div class="tex">L=\bigsqcup_{P\in X}L_P,\qquad
+\pi:L\to X,\quad v\in L_P\longmapsto P.</div>
+<p>不交并保留了每个向量所属的点。此时我们知道如何在同一纤维内做加法和数乘，但还不知道当 <span class="tex">P_n\to P</span> 时，怎样判断 <span class="tex">v_n\in L_{P_n}</span> 是否收敛到 <span class="tex">v\in L_P</span>。</p>
+<p>这个问题需要<strong>总空间的拓扑</strong>来回答。</p>
+<p>例如，在集合 <span class="tex">\mathbb R\times\mathbb C</span> 上，考虑点 <span class="tex">(x_0,z_0)</span> 的两种基本邻域，取 <span class="tex">\varepsilon,\delta&gt;0</span>。</p>
+<ul>
+<li>乘积拓扑下，基本邻域可取 <span class="tex">|x-x_0|&lt;\varepsilon</span> 且 <span class="tex">|z-z_0|&lt;\delta</span> 的所有点。</li>
+<li>不交并拓扑下，基本邻域可取 <span class="tex">x=x_0</span> 且 <span class="tex">|z-z_0|&lt;\delta</span> 的所有点。</li>
+</ul>
+<p>两者在每条纤维上诱导相同的拓扑。可是在乘积拓扑中，<span class="tex">(1/n,1)\to(0,1)</span>。在不交并拓扑中，<span class="tex">(0,1)</span> 有一个完全位于第零条纤维内的邻域，序列中没有一项落入其中。后一种拓扑不满足下面的局部平凡性要求。</p>
+<h2>3. 什么是局部平凡化？</h2>
+<p>当 <span class="tex">L</span> 已有拓扑时，要求每个 <span class="tex">P\in X</span> 都有一个开邻域 <span class="tex">U</span>，以及一个同胚</p>
+<div class="tex">\varphi_U:\underbrace{\pi^{-1}(U)}_{L|_U}
+\longrightarrow U\times\mathbb C</div>
+<p>满足以下两个条件。</p>
+<p><strong>保持投影。</strong> 对任意 <span class="tex">v\in L|_U</span>，</p>
+<div class="tex">\operatorname{pr}_1(\varphi_U(v))=\pi(v).</div>
+<p>因此若 <span class="tex">v\in L_Q</span>，则 <span class="tex">\varphi_U(v)</span> 的第一分量必须是 <span class="tex">Q</span>。这里的 <span class="tex">Q</span> 随向量变化，与基本群中预先选定的基点含义不同。</p>
+<p><strong>逐纤维复线性。</strong> 对每个 <span class="tex">Q\in U</span>，取第二分量得到复线性同构</p>
+<div class="tex">c_Q:L_Q\to\mathbb C,\qquad c_Q(v)=\operatorname{pr}_2(\varphi_U(v)).</div>
+<p>合起来就是 <span class="tex">\varphi_U(v)=(Q,c_Q(v))</span>。这样的映射叫作<strong>局部平凡化</strong>。当 <span class="tex">U=X</span> 时，就得到了全局平凡化。</p>
+<p>底空间的坐标图还可以再做一步。若 <span class="tex">w:U\to V\subseteq\mathbb C</span> 是局部坐标，则总空间的坐标为 <span class="tex">(w(Q),c_Q(v))</span>。其中一个复数描述底点，另一个描述纤维中的向量。</p>
+<h2>4. 总空间的拓扑究竟在哪里？</h2>
+<p>也可以反过来构造。先选开覆盖 <span class="tex">X=\bigcup_\alpha U_\alpha</span>，给出保持投影、逐纤维复线性的双射</p>
+<div class="tex">\varphi_\alpha:\pi^{-1}(U_\alpha)\to U_\alpha\times\mathbb C.</div>
+<p>此时还没有给 <span class="tex">L</span> 指定拓扑。先检查重叠区域上的坐标变换。由于一维复向量空间的线性自同构就是乘以非零复数，必有</p>
+<div class="tex">\varphi_\beta\circ\varphi_\alpha^{-1}(P,z)
+=(P,g_{\beta\alpha}(P)z).</div>
+<p>要求转移函数 <span class="tex">g_{\beta\alpha}:U_\alpha\cap U_\beta\to\mathbb C^\times</span> 连续。现在可以明确规定 <span class="tex">L</span> 的开集。</p>
+<div class="tex">\boxed{
+V\in\mathcal T_L
+\iff
+\forall\alpha,\quad
+\varphi_\alpha(V\cap\pi^{-1}(U_\alpha))
+\text{ 在 }U_\alpha\times\mathbb C\text{ 中开}
+}</div>
+<p>右侧使用已知的乘积拓扑。由于各图都是双射，右侧条件对任意并和有限交保持成立，空集和全集也满足条件，因而确实定义了拓扑。</p>
+<p>为什么每张图都成为同胚？取一张图中的开集 <span class="tex">W</span>，把它拉回总空间。在另一张图中看到的就是先把 <span class="tex">W</span> 限制到重叠部分，再做坐标变换。转移函数连续且处处非零，逆变换只需乘以它的倒数，所以变换后仍然是开集。由此，各图对开集的判断一致。</p>
+<p>现在，若 <span class="tex">P_n\to P</span>，在包含 <span class="tex">P</span> 的一张图中写出 <span class="tex">\varphi_U(v_n)=(P_n,z_n)</span> 和 <span class="tex">\varphi_U(v)=(P,z)</span>，则</p>
+<div class="tex">v_n\to v\iff z_n\to z.</div>
+<p>只需考虑充分大的 <span class="tex">n</span>，因为此时 <span class="tex">P_n</span> 已落入 <span class="tex">U</span>。</p>
+<h2>5. 截面、标架与局部平凡化</h2>
+<p>连续局部截面是一个映射 <span class="tex">s:U\to L</span>，满足</p>
+<div class="tex">\pi(s(P))=P,\qquad P\in U.</div>
+<p>即每个点选一个属于自己纤维的向量。截面允许取零。在线丛中，处处非零的截面就是一个<strong>局部标架</strong>，因为一维空间里的任意非零向量都能单独构成一组基。</p>
+<p><strong>从平凡化得到标架。</strong> 在标准纤维中取坐标 <span class="tex">1</span>，再映回原来的纤维。</p>
+<div class="tex">\boxed{e(P)=\varphi_U^{-1}(P,1)}</div>
+<p>开头的乘积例子使用恒等映射作为平凡化，所以公式简化为 <span class="tex">e(P)=(P,1)</span>。</p>
+<p><strong>从标架得到平凡化。</strong> 给定处处非零的连续截面 <span class="tex">e</span>，每个 <span class="tex">v\in L_P</span> 唯一写成 <span class="tex">v=ze(P)</span>。定义</p>
+<div class="tex">\boxed{\varphi_e(ze(P))=(P,z).}</div>
+<p>为什么它是同胚？在已有的局部平凡化中，若 <span class="tex">e(P)</span> 的坐标为 <span class="tex">a(P)\ne0</span>，则换到新标架就是把向量坐标除以 <span class="tex">a(P)</span>，逆变换则乘以 <span class="tex">a(P)</span>。两者都连续。</p>
+<p>任意截面在标架下可写为 <span class="tex">s(P)=h(P)e(P)</span>。若换成 <span class="tex">e'=ae</span>，则</p>
+<div class="tex">s=he=h'e',\qquad h'=\frac{h}{a}.</div>
+<p>因此，标架乘以一个因子，截面的坐标就除以这个因子。</p>
+<h2>6. 为什么全局可能选不到标架？</h2>
+<p>单位球面 <span class="tex">S^2</span> 的每个切平面都可以看成一维复向量空间。对单位法向量 <span class="tex">P</span> 和切向量 <span class="tex">v</span>，定义 <span class="tex">iv=P\times v</span>，即在切平面内旋转九十度。</p>
+<p>取固定单位向量 <span class="tex">k=(0,0,1)</span>，将它正交投影到各切平面，得到连续切向量场</p>
+<div class="tex">e(P)=k-(k\cdot P)P.</div>
+<p>在赤道上，<span class="tex">e(P)=k</span>。在南北两极，<span class="tex">e(P)=0</span>。因此它在去掉两极的开集上给出了一个标架。改用水平方向的固定向量，又能得到覆盖两极的另一张局部标架。</p>
+<p>这个计算只说明当前选法在两极失效。要断言所有选法都会遇到零点，需要用到毛球定理。该定理说明球面上的每个连续切向量场都有零点。因此球面的切丛局部平凡，却没有全局连续标架。</p>
+<p><strong>回到最初的问题。</strong> 每条复直线都能完整地用一个复数坐标描述。线丛的全局平凡性要求这些坐标能在整个底空间上连续地选取。研究全纯线丛时，还要区分连续与全纯。全纯局部平凡化要求转移函数全纯，全纯平凡化对应处处非零的全纯标架。</p>
+
+
+
+
+   <nav class="turn"><a href="moduli.html"><small>← 上一篇</small>椭圆函数与复环面的模空间</a><a href="divisor.html"><small>下一篇 →</small>用除子 2O 构造线丛</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

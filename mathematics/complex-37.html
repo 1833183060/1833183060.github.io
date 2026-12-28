@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hodge 理论与 Kähler 恒等式概览 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item here" href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　37 </div>
+   <h1>Hodge 理论与 Kähler 恒等式概览</h1>
+   <h3>37.1.1 形式伴随、Hodge Laplacian 与调和形式</h3>
+<p>设 <span class="tex">(M,g)</span> 是定向 Riemannian 流形，维数为 <span class="tex">m</span>。令</p>
+<div class="tex">dV_g\in\Omega^m(M)</div>
+<p>为由 <span class="tex">g</span> 和定向确定的 Riemannian 体积形式。</p>
+<p>度量 <span class="tex">g</span> 在每个 <span class="tex">\Lambda^kT_p^*M</span> 上诱导实内积，记为</p>
+<div class="tex">\langle\cdot,\cdot\rangle_{g,p}.</div>
+<p>对紧支撑光滑 <span class="tex">k</span>-形式</p>
+<div class="tex">\alpha,\beta\in\Omega_c^k(M)</div>
+<p>定义</p>
+<div class="tex">(\alpha,\beta)_{L^2}
+:=
+\int_M
+\langle\alpha_p,\beta_p\rangle_{g,p}\,dV_g.</div>
+<p>外微分在次数 <span class="tex">k</span> 上是</p>
+<div class="tex">d_k:\Omega^k(M)\to\Omega^{k+1}(M).</div>
+<p>定义它的形式伴随</p>
+<div class="tex">d_k^*:\Omega^{k+1}(M)\to\Omega^k(M)</div>
+<p>为唯一满足下式的微分算子：对所有</p>
+<div class="tex">\alpha\in\Omega_c^k(M),
+\qquad
+\beta\in\Omega_c^{k+1}(M),</div>
+<p>都有</p>
+<div class="tex">\boxed{
+(d_k\alpha,\beta)_{L^2}
+=
+(\alpha,d_k^*\beta)_{L^2}.
+}</div>
+<p>在 <span class="tex">\Omega^k(M)</span> 上定义 Hodge Laplacian</p>
+<div class="tex">\boxed{
+\Delta_{d,k}
+:=
+d_{k-1}d_{k-1}^*
++
+d_k^*d_k
+:
+\Omega^k(M)\to\Omega^k(M).
+}</div>
+<p>若</p>
+<div class="tex">\alpha\in\Omega^k(M)</div>
+<p>满足</p>
+<div class="tex">\Delta_{d,k}\alpha=0,</div>
+<p>则称 <span class="tex">\alpha</span> 为调和 <span class="tex">k</span>-形式。</p>
+<h3>37.2.1 Hodge 定理</h3>
+<p>设 <span class="tex">(M,g)</span> 是紧、定向、无边界的 Riemannian 流形。</p>
+<p>对每个整数 <span class="tex">k\ge0</span>，定义</p>
+<div class="tex">\boxed{
+\mathcal H^k(M)
+:=
+\left\{
+\alpha\in\Omega^k(M):
+\Delta_{d,k}\alpha=0
+\right\}.
+}</div>
+<p>这里 <span class="tex">\Delta_{d,k}:\Omega^k(M)\to\Omega^k(M)</span> 是第 37.1.1 节定义的 Hodge Laplacian。</p>
+<p>Hodge 定理断言：对每个</p>
+<div class="tex">[\alpha]\in H^k_{dR}(M;\mathbb R)</div>
+<p>存在唯一调和形式</p>
+<div class="tex">\alpha_{\mathrm{harm}}\in\mathcal H^k(M)</div>
+<p>满足</p>
+<div class="tex">[\alpha_{\mathrm{harm}}]=[\alpha].</div>
+<p>因此映射</p>
+<div class="tex">\mathcal H^k(M)
+\to
+H^k_{dR}(M;\mathbb R),
+\qquad
+\alpha_{\mathrm{harm}}
+\mapsto
+[\alpha_{\mathrm{harm}}]</div>
+<p>是实向量空间同构：</p>
+<div class="tex">\boxed{
+\mathcal H^k(M)
+\cong
+H^k_{dR}(M;\mathbb R).
+}</div>
+<h3>37.3.1 紧 Kähler 流形上的复 de Rham 上同调型分解</h3>
+<p>先定义复系数 de Rham 上同调。</p>
+<p>令</p>
+<div class="tex">\Omega^k(M;\mathbb C)
+:=
+\Omega^k(M)\otimes_{\mathbb R}\mathbb C.</div>
+<p>外微分复线性延拓为</p>
+<div class="tex">d:\Omega^k(M;\mathbb C)\to\Omega^{k+1}(M;\mathbb C).</div>
+<p>定义</p>
+<div class="tex">Z^k_{dR}(M;\mathbb C)
+:=
+\{\alpha\in\Omega^k(M;\mathbb C):d\alpha=0\},</div>
+<div class="tex">B^k_{dR}(M;\mathbb C)
+:=
+\{d\beta:\beta\in\Omega^{k-1}(M;\mathbb C)\},</div>
+<p>以及</p>
+<div class="tex">\boxed{
+H^k_{dR}(M;\mathbb C)
+:=
+Z^k_{dR}(M;\mathbb C)
+/B^k_{dR}(M;\mathbb C).
+}</div>
+<p>设 <span class="tex">(M,J,g)</span> 是紧 Kähler 流形。Kähler 恒等式和 Hodge 理论推出：复调和 <span class="tex">k</span>-形式按 <span class="tex">(p,q)</span> 型分解，并且每个型分量仍然调和。由此得到自然复向量空间同构</p>
+<div class="tex">\boxed{
+H^k_{dR}(M;\mathbb C)
+\cong
+\bigoplus_{p+q=k}
+H_{\bar\partial}^{p,q}(M).
+}</div>
+<p>这是紧 Kähler 流形上的 Hodge 分解定理；本节引用该定理。</p>
+<h3>37.4.1 Hodge 对称</h3>
+<p>复共轭给出</p>
+<div class="tex">\boxed{h^{p,q}=h^{q,p}.}</div>
+<p>其中本节定义 Hodge 数</p>
+<div class="tex">h^{p,q}:=\dim_{\mathbb C}H_{\bar\partial}^{p,q}(M).</div>
+<p>这类全局约束是 Kähler 几何强刚性的体现。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-36.html"><small>← 上一篇</small>Riemann--Roch 定理入门</a><a href="complex-38.html"><small>下一篇 →</small>课程总览：从复分析到复几何</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

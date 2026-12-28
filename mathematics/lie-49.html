@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幂零性、分解与导子 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item here" href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　12 </div>
+   <h1>幂零性、分解与导子</h1>
+   <h2>49　Engel 定理与幂零性的线性判据</h2>
+<h3>49.1 <span class="tex">\operatorname{ad}_X</span> 的幂零性</h3>
+<p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
+<p>对每个 <span class="tex">X\in\mathfrak g</span>，</p>
+<div class="tex">\operatorname{ad}_X:\mathfrak g\to\mathfrak g,
+\qquad
+\operatorname{ad}_X(Y)=[X,Y]</div>
+<p>是线性映射。</p>
+<p>称 <span class="tex">\operatorname{ad}_X</span> 为幂零线性算子，如果存在正整数 <span class="tex">m</span> 使</p>
+<div class="tex">(\operatorname{ad}_X)^m=0.</div>
+<h3>49.2 Engel 定理</h3>
+<p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
+<p>若对每个 <span class="tex">X\in\mathfrak g</span>，线性算子 <span class="tex">\operatorname{ad}_X</span> 都是幂零的，则 <span class="tex">\mathfrak g</span> 是幂零李代数。</p>
+<p>反过来，若 <span class="tex">\mathfrak g</span> 是幂零李代数，则每个 <span class="tex">\operatorname{ad}_X</span> 都是幂零线性算子。</p>
+<p>因此：</p>
+<div class="tex">\boxed{
+\mathfrak g\text{ 幂零}
+\iff
+\operatorname{ad}_X\text{ 对所有 }X\in\mathfrak g\text{ 都幂零}.
+}</div>
+<h3>49.3 意义</h3>
+<p>Engel 定理把一个由反复李括号定义的抽象条件，转化成了线性代数中的幂零算子条件。</p>
+<p>这是李代数结构理论中第一次明显体现：</p>
+<div class="tex">\boxed{
+\text{非线性群结构}
+\longrightarrow
+\text{李代数}
+\longrightarrow
+\text{线性算子}.
+}</div>
+<h2>50　李定理与可解李代数的三角化</h2>
+<h3>50.1 适用条件</h3>
+<p>本节中的 李定理通常在以下条件下陈述：</p>
+<ul>
+<li><span class="tex">\mathfrak g</span> 是有限维复可解李代数；</li>
+<li><span class="tex">V</span> 是有限维非零复向量空间；</li>
+<li>给定表示</li>
+</ul>
+<div class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V).</div>
+<h3>50.2 李定理</h3>
+<p>在上述条件下，存在非零向量</p>
+<div class="tex">v\in V</div>
+<p>使得对所有 <span class="tex">X\in\mathfrak g</span>，</p>
+<div class="tex">\rho(X)v=\lambda(X)v</div>
+<p>其中</p>
+<div class="tex">\lambda:\mathfrak g\to\mathbb C</div>
+<p>是某个线性泛函。</p>
+<p>也就是说，所有 <span class="tex">\rho(X)</span> 有一个公共特征向量。</p>
+<h3>50.3 上三角化</h3>
+<p>进一步选择适当基后，可以使所有</p>
+<div class="tex">\rho(X)</div>
+<p>同时表示为上三角矩阵。</p>
+<p>因此复可解李代数的有限维表示具有强烈的三角结构。</p>
+<h2>51　Levi 分解</h2>
+<h3>51.1 可解根基回顾</h3>
+<p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
+<p>第 33.2 节定义了它的最大可解理想</p>
+<div class="tex">\operatorname{rad}(\mathfrak g).</div>
+<p>本章继续直接使用完整符号</p>
+<div class="tex">\operatorname{rad}(\mathfrak g)</div>
+<p>表示这个理想。</p>
+<h3>51.2 Levi 子代数</h3>
+<p>在特征零的有限维情形中，存在半单 李子代数</p>
+<div class="tex">\mathfrak s\subseteq\mathfrak g</div>
+<p>使得作为向量空间</p>
+<div class="tex">\mathfrak g
+=
+\mathfrak s\oplus\operatorname{rad}(\mathfrak g),</div>
+<p>并且 <span class="tex">\operatorname{rad}(\mathfrak g)</span> 是 <span class="tex">\mathfrak g</span> 的理想。</p>
+<p>更准确地，<span class="tex">\mathfrak g</span> 是半直积</p>
+<div class="tex">\boxed{
+\mathfrak g
+\cong
+\mathfrak s\ltimes\operatorname{rad}(\mathfrak g).
+}</div>
+<p>这称为 Levi 分解。</p>
+<h3>51.3 结构意义</h3>
+<p>因此一般有限维特征零李代数可以理解为：</p>
+<div class="tex">\boxed{
+\text{半单部分}
++
+\text{可解部分}.
+}</div>
+<p>半单理论和可解理论由此成为整个有限维李代数结构论的两条主线。</p>
+<h2>52　半直积</h2>
+<h3>52.1 李代数半直积</h3>
+<p>设 <span class="tex">\mathfrak h,\mathfrak n</span> 是李代数，并给定李代数同态</p>
+<div class="tex">\varphi:\mathfrak h\to\operatorname{Der}(\mathfrak n),</div>
+<p>其中 <span class="tex">\operatorname{Der}(\mathfrak n)</span> 表示 <span class="tex">\mathfrak n</span> 的导子李代数。</p>
+<p>在向量空间</p>
+<div class="tex">\mathfrak h\oplus\mathfrak n</div>
+<p>上定义</p>
+<div class="tex">[(X,u),(Y,v)]
+=
+\left(
+[X,Y]_{\mathfrak h},
+\,
+[u,v]_{\mathfrak n}
++\varphi(X)v-\varphi(Y)u
+\right).</div>
+<p>所得李代数记为</p>
+<div class="tex">\mathfrak h\ltimes_\varphi\mathfrak n.</div>
+<h3>52.2 群层面的半直积</h3>
+<p>若李群 <span class="tex">H</span> 通过自同构作用在李群 <span class="tex">N</span> 上，则可构造群</p>
+<div class="tex">H\ltimes N.</div>
+<p>其李代数就是相应的李代数半直积。</p>
+<p>Euclidean 群</p>
+<div class="tex">E(n)=O(n)\ltimes\mathbb R^n</div>
+<p>是重要例子。</p>
+<h2>53　导子与内导子</h2>
+<h3>53.1 导子</h3>
+<p>设 <span class="tex">\mathfrak g</span> 是李代数。</p>
+<p>线性映射</p>
+<div class="tex">D:\mathfrak g\to\mathfrak g</div>
+<p>称为导子，如果</p>
+<div class="tex">D([X,Y])
+=
+[D(X),Y]+[X,D(Y)]</div>
+<p>对所有 <span class="tex">X,Y\in\mathfrak g</span> 成立。</p>
+<p>所有导子组成李代数</p>
+<div class="tex">\operatorname{Der}(\mathfrak g)</div>
+<p>其括号为线性算子交换子。</p>
+<h3>53.2 内导子</h3>
+<p>设 <span class="tex">\mathfrak g</span> 是李代数。</p>
+<p>对每个</p>
+<div class="tex">X\in\mathfrak g,</div>
+<p>定义</p>
+<div class="tex">\operatorname{ad}_X:
+\mathfrak g\to\mathfrak g,
+\qquad
+\operatorname{ad}_X(Y)
+=
+[X,Y]_{\mathfrak g}.</div>
+<p>Jacobi 恒等式给出</p>
+<div class="tex">[X,[Y,Z]_{\mathfrak g}]_{\mathfrak g}
+=
+[[X,Y]_{\mathfrak g},Z]_{\mathfrak g}
++
+[Y,[X,Z]_{\mathfrak g}]_{\mathfrak g}.</div>
+<p>因此</p>
+<div class="tex">\operatorname{ad}_X([Y,Z]_{\mathfrak g})
+=
+[\operatorname{ad}_X(Y),Z]_{\mathfrak g}
++
+[Y,\operatorname{ad}_X(Z)]_{\mathfrak g},</div>
+<p>所以 <span class="tex">\operatorname{ad}_X</span> 是 <span class="tex">\mathfrak g</span> 的导子。</p>
+<p>定义</p>
+<div class="tex">\operatorname{InnDer}(\mathfrak g)
+:=
+\{\operatorname{ad}_X:X\in\mathfrak g\}
+\subseteq
+\operatorname{Der}(\mathfrak g).</div>
+<p><span class="tex">\operatorname{InnDer}(\mathfrak g)</span> 称为内导子组成的李子代数。这里直接给出该集合的完整定义，不再只写一个可能与映射 <span class="tex">\operatorname{ad}</span> 混淆的符号。</p>
+
+
+
+
+   <nav class="turn"><a href="lie-45.html"><small>← 上一篇</small>李群主线与概念表</a><a href="lie-54.html"><small>下一篇 →</small>根空间与三元组</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对数的 Riemann 曲面与覆盖空间 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item here" href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　18 </div>
+   <h1>对数的 Riemann 曲面与覆盖空间</h1>
+   <h3>18.1.1 对数的多值性</h3>
+<p>若</p>
+<div class="tex">z=\rho e^{i\theta},</div>
+<p>则所有对数值为</p>
+<div class="tex">\ln\rho+i(\theta+2\pi k),
+\qquad k\in\mathbb Z.</div>
+<p>绕原点一圈，连续对数值增加 <span class="tex">2\pi i</span>。</p>
+<h3>18.2.1 不存在全局全纯对数</h3>
+<p>若 <span class="tex">L</span> 在 <span class="tex">\mathbb C^\times</span> 上满足 <span class="tex">e^{L(z)}=z</span>，求导得</p>
+<div class="tex">L'(z)=\frac1z.</div>
+<p>这将使 <span class="tex">1/z</span> 有全局原函数，与</p>
+<div class="tex">\oint_{|z|=1}\frac{dz}{z}=2\pi i</div>
+<p>矛盾。</p>
+<h3>18.3.1 对数 Riemann 曲面的显式构造</h3>
+<p>定义集合</p>
+<div class="tex">X_{\log}
+:=
+\left\{
+(z,w)\in
+\mathbb C^\times\times\mathbb C:
+e^w=z
+\right\}</div>
+<p>并赋予 <span class="tex">\mathbb C^\times\times\mathbb C</span> 的子空间拓扑。</p>
+<p>定义</p>
+<div class="tex">\Phi_{\log}:\mathbb C\to X_{\log},
+\qquad
+\Phi_{\log}(w):=(e^w,w).</div>
+<p>定义第二坐标限制</p>
+<div class="tex">G_{\log}:X_{\log}\to\mathbb C,
+\qquad
+G_{\log}(z,w):=w.</div>
+<p>对每个 <span class="tex">w\in\mathbb C</span>，</p>
+<div class="tex">(G_{\log}\circ\Phi_{\log})(w)=w.</div>
+<p>对每个 <span class="tex">(z,w)\in X_{\log}</span>，因为 <span class="tex">z=e^w</span>，</p>
+<div class="tex">(\Phi_{\log}\circ G_{\log})(z,w)
+=
+(e^w,w)
+=
+(z,w).</div>
+<p>所以二者互为逆映射。</p>
+<p><span class="tex">\Phi_{\log}</span> 连续，<span class="tex">G_{\log}</span> 是坐标投影的限制，因此连续。于是</p>
+<div class="tex">\boxed{
+G_{\log}:X_{\log}\to\mathbb C
+}</div>
+<p>是全局同胚。</p>
+<p>按照第 17.3.1 节的定义，单张全局坐标图</p>
+<div class="tex">(X_{\log},G_{\log})</div>
+<p>生成一个极大全纯图册，从而赋予 <span class="tex">X_{\log}</span> Riemann 曲面结构。</p>
+<p>在这个结构下，<span class="tex">G_{\log}</span> 的坐标表示是恒等函数，因此它是全纯映射；其逆映射 <span class="tex">\Phi_{\log}</span> 在全局坐标中的表示也是恒等函数，所以也是全纯映射。故它们构成明确的双全纯同构。</p>
+<p>定义投影</p>
+<div class="tex">\pi_{\log}:X_{\log}\to\mathbb C^\times,
+\qquad
+\pi_{\log}(z,w):=z.</div>
+<p>在全局坐标 <span class="tex">G_{\log}</span> 中，</p>
+<div class="tex">\pi_{\log}\circ\Phi_{\log}
+=
+\exp,</div>
+<p>其中</p>
+<div class="tex">\exp:\mathbb C\to\mathbb C^\times,
+\qquad
+\exp(w):=e^w.</div>
+<h3>18.3.2 指数映射是无限层覆盖映射</h3>
+<p>第 17.2.2 节已经定义覆盖映射。</p>
+<p>考虑</p>
+<div class="tex">\exp:\mathbb C\to\mathbb C^\times,
+\qquad
+\exp(w)=e^w.</div>
+<p>固定</p>
+<div class="tex">z_0\in\mathbb C^\times.</div>
+<p>选择一个复数 <span class="tex">\ell_0\in\mathbb C</span> 满足</p>
+<div class="tex">e^{\ell_0}=z_0.</div>
+<p>取</p>
+<div class="tex">0&lt;r&lt;|z_0|</div>
+<p>并定义</p>
+<div class="tex">U:=D(z_0,r).</div>
+<p>对 <span class="tex">z\in U</span>，定义</p>
+<div class="tex">\xi(z):=\frac{z-z_0}{z_0}.</div>
+<p>则 <span class="tex">|\xi(z)|&lt;1</span>。</p>
+<p>幂级数</p>
+<div class="tex">\operatorname{Log}_1(\xi)
+:=
+\sum_{n=1}^{\infty}
+\frac{(-1)^{n+1}}{n}\xi^n</div>
+<p>在 <span class="tex">|\xi|&lt;1</span> 绝对收敛，并满足</p>
+<div class="tex">\exp(\operatorname{Log}_1(\xi))
+=
+1+\xi.</div>
+<p>定义</p>
+<div class="tex">\boxed{
+L:U\to\mathbb C,
+\qquad
+L(z)
+:=
+\ell_0+\operatorname{Log}_1(\xi(z)).
+}</div>
+<p>于是</p>
+<div class="tex">\begin{aligned}
+e^{L(z)}
+&amp;=
+e^{\ell_0}
+e^{\operatorname{Log}_1(\xi(z))}\\
+&amp;=
+z_0(1+\xi(z))\\
+&amp;=
+z.
+\end{aligned}</div>
+<p>所以 <span class="tex">L</span> 是在 <span class="tex">U</span> 上显式构造的全纯对数分支。</p>
+<p>对每个整数 <span class="tex">k\in\mathbb Z</span>，定义</p>
+<div class="tex">V_k
+:=
+\{L(z)+2\pi i k:z\in U\}.</div>
+<p>若 <span class="tex">k\neq\ell</span>，则 <span class="tex">V_k\cap V_\ell=\varnothing</span>。</p>
+<p>并且</p>
+<div class="tex">\boxed{
+\exp^{-1}(U)
+=
+\bigsqcup_{k\in\mathbb Z}V_k.
+}</div>
+<p>对每个 <span class="tex">k</span>，限制映射</p>
+<div class="tex">\exp|_{V_k}:V_k\to U</div>
+<p>是双全纯映射，其逆映射为</p>
+<div class="tex">z\mapsto L(z)+2\pi i k.</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\exp:\mathbb C\to\mathbb C^\times
+}</div>
+<p>是无限层覆盖映射。</p>
+<p>又因为</p>
+<div class="tex">\exp'(w)=e^w\neq0</div>
+<p>对每个 <span class="tex">w\in\mathbb C</span> 成立，所以在每个点它都是局部双全纯映射，没有平方根映射 <span class="tex">w\mapsto w^2</span> 在 <span class="tex">w=0</span> 那样的分歧点。</p>
+<h3>18.4.1 单连通区域上的全纯对数</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C^\times</span> 是单连通区域。函数 <span class="tex">z\mapsto1/z</span> 在 <span class="tex">U</span> 上全纯，因此存在全纯原函数 <span class="tex">A:U\to\mathbb C</span> 满足</p>
+<div class="tex">A'(z)=\frac1z.</div>
+<p>定义</p>
+<div class="tex">H(z):=ze^{-A(z)}.</div>
+<p>则</p>
+<div class="tex">H'(z)
+=e^{-A(z)}-ze^{-A(z)}A'(z)=0.</div>
+<p>由于 <span class="tex">U</span> 连通，<span class="tex">H</span> 为非零常数。记 <span class="tex">H(z)=C\in\mathbb C^\times</span>。取 <span class="tex">c\in\mathbb C</span> 使 <span class="tex">e^c=C</span>，并令</p>
+<div class="tex">L(z):=A(z)+c.</div>
+<p>于是</p>
+<div class="tex">e^{L(z)}=e^{A(z)}C=z.</div>
+<p>所以 <span class="tex">L</span> 是 <span class="tex">U</span> 上的全纯对数分支。</p>
+<p>若 <span class="tex">L_1,L_2</span> 是同一连通区域上的两个全纯对数分支，则 <span class="tex">e^{L_1-L_2}=1</span>，故 <span class="tex">L_1-L_2</span> 的值落在离散集 <span class="tex">2\pi i\mathbb Z</span> 中。因为 <span class="tex">L_1-L_2</span> 连续而 <span class="tex">U</span> 连通，所以存在固定 <span class="tex">k\in\mathbb Z</span> 使</p>
+<div class="tex">\boxed{L_1-L_2=2\pi i k.}</div>
+
+
+
+   <div class="also">关联阅读　<a href="rs-06.html">对数的无穷多层</a></div>
+   <nav class="turn"><a href="complex-17.html"><small>← 上一篇</small>Riemann 曲面：从多值函数到新的底层空间</a><a href="complex-19.html"><small>下一篇 →</small>解析延拓、函数芽与 Monodromy</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

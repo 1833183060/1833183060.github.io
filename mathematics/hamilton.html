@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从作用量到哈密顿方程 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>变分与辛几何 · 5 篇</summary><div><a class="item " href="variation.html"><em>01</em><span>扰动一条曲线，泛函怎样变化？</span></a><a class="item " href="legendre.html"><em>02</em><span>勒让德变换，从切线到对偶空间</span><i>实验</i></a><a class="item here" href="hamilton.html"><em>03</em><span>从作用量到哈密顿方程</span><i>实验</i></a><a class="item " href="symplectic.html"><em>04</em><span>从余切丛进入辛几何</span></a><a class="item " href="moser.html"><em>05</em><span>Moser 方法与拉格朗日子流形</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#mechanics">变分与辛几何</a>　/　03 <a class="jump" href="#experiment">动手试试 ↓</a></div>
+   <h1>从作用量到哈密顿方程</h1>
+   <p>学习主线是从具体系统写出哈密顿方程，研究方程的守恒量与对称性，再用辛几何理解这些结构为什么成立。第 1 章从相空间作用量接上变分法，第 6 章接上辛几何中的哈密顿向量场与 Darboux 定理。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>章节</th>
+<th>主要内容</th>
+<th>学完应能做到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. 相空间与哈密顿方程</strong></td>
+<td>广义坐标 <span class="tex">q</span>、共轭动量 <span class="tex">p</span>、相空间、哈密顿量 <span class="tex">H</span>。相空间作用量与变分。Legendre 变换可作为从拉格朗日描述过渡的补充</td>
+<td>写出自由粒子、谐振子、单摆的 <span class="tex">H</span> 和运动方程</td>
+</tr>
+<tr>
+<td><strong>2. 相图与守恒量</strong></td>
+<td>相轨道、能量等值线、平衡点、线性稳定性、分离曲线、相空间体积守恒（Liouville 定理）</td>
+<td>从单摆的相图读出振荡、整周转动和两者之间的分离曲线</td>
+</tr>
+<tr>
+<td><strong>3. 泊松括号</strong></td>
+<td>泊松括号的定义与性质、基本括号、观测量的时间演化、守恒量与无穷小变换</td>
+<td>用 <span class="tex">\dot f=\{f,H\}+\partial_t f</span> 判断一个量是否守恒，理解动量如何生成平移</td>
+</tr>
+<tr>
+<td><strong>4. 正则变换</strong></td>
+<td>保持正则结构的坐标变换、生成函数、含时正则变换、哈密顿流</td>
+<td>判断给定变换是否正则，并用坐标变换简化一个系统</td>
+</tr>
+<tr>
+<td><strong>5. Hamilton–Jacobi 理论</strong></td>
+<td>Hamilton–Jacobi 方程、完全积分、可分离变量、特征函数</td>
+<td>把部分运动方程的求解转化为求一个标量函数，从它恢复轨道</td>
+</tr>
+<tr>
+<td><strong>6. 哈密顿力学的辛几何表述</strong></td>
+<td>余切丛 <span class="tex">T^*Q</span>、典范一形式、辛形式、哈密顿向量场、辛流、Darboux 定理、拉格朗日子流形</td>
+<td>从 <span class="tex">\iota_{X_H}\omega=dH</span> 推出坐标形式的哈密顿方程，并解释流为什么保持辛形式</td>
+</tr>
+<tr>
+<td><strong>7. 对称性、动量映射与约化</strong></td>
+<td>辛群作用、哈密顿群作用、动量映射、哈密顿形式的 Noether 定理、辛约化</td>
+<td>从旋转对称性得到角动量守恒，理解如何利用对称性降低相空间维数</td>
+</tr>
+<tr>
+<td><strong>8. 可积系统与作用量–角变量</strong></td>
+<td>对合的守恒量、Liouville–Arnold 定理、不变环面、作用量–角变量</td>
+<td>用谐振子理解运动如何在角变量中化为匀速演化</td>
+</tr>
+<tr>
+<td><strong>9. 微扰、共振与混沌</strong></td>
+<td>哈密顿微扰理论、共振、Poincaré 截面、KAM 定理的基本思想</td>
+<td>读懂截面中的不变曲线、共振岛和混沌区域</td>
+</tr>
+<tr>
+<td><strong>10. 约束系统与辛数值方法</strong></td>
+<td>约束系统包括第一类与第二类约束、Dirac 括号。数值方法包括辛 Euler、Störmer–Verlet、长期能量误差</td>
+<td>按兴趣深入约束系统，或编程比较不同积分法的长期表现</td>
+</tr>
+</tbody></table></div>
+<section id="experiment" class="lab" data-lab="phase" ><noscript>开启 JavaScript 可操作交互图。</noscript></section><h2>把前三章串起来的核心例子</h2>
+<p>取一维谐振子，哈密顿量为</p>
+<div class="tex">H(q,p)=\frac{p^2}{2m}+\frac12 kq^2.</div>
+<p>哈密顿方程给出 <span class="tex">\dot q=p/m</span>、<span class="tex">\dot p=-kq</span>。相图把同一个运动画成正能量等值线 <span class="tex">H=E</span> 上的椭圆。泊松括号则把能量守恒写成 <span class="tex">\dot H=\{H,H\}=0</span>。第 6 章会用 <span class="tex">\omega=dq\wedge dp</span> 和 <span class="tex">\iota_{X_H}\omega=dH</span> 推回这两条运动方程，把坐标计算和几何定义接起来。</p>
+<h2>建议学习顺序</h2>
+<p>先学 <strong>1 → 2 → 3 → 6</strong>。第 1 章可以直接从相空间作用量</p>
+<div class="tex">S[q,p]=\int (p\dot q-H)\,dt</div>
+<p>入手，独立地对 <span class="tex">q</span> 和 <span class="tex">p</span> 作变分，推得两条哈密顿方程。随后，如果想研究<strong>对称性怎样产生守恒量</strong>，接第 7 章。如果想研究<strong>怎样求解具体系统</strong>，接第 4、5、8 章。</p>
+
+
+
+
+   <nav class="turn"><a href="legendre.html"><small>← 上一篇</small>勒让德变换，从切线到对偶空间</a><a href="symplectic.html"><small>下一篇 →</small>从余切丛进入辛几何</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

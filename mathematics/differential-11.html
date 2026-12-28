@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联络、平行移动与曲率 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item here" href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　03 </div>
+   <h1>联络、平行移动与曲率</h1>
+   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
+<h2>11　Levi-Civita 联络</h2>
+<h3>11.1. 为什么需要联络</h3>
+<p>取不同点</p>
+<div class="tex">p,q\in M,
+\qquad
+p\neq q.</div>
+<p>若</p>
+<div class="tex">v_p\in T_pM,
+\qquad
+w_q\in T_qM,</div>
+<p>则 <span class="tex">v_p</span> 和 <span class="tex">w_q</span> 属于两个不同的向量空间。表达式</p>
+<div class="tex">v_p-w_q</div>
+<p>在没有额外识别映射时<strong>没有定义</strong>。</p>
+<p>联络提供的不是一个预先固定的“所有切空间天然相等”关系，而是一套对向量场作方向微分、并进一步沿曲线定义平行移动的规则。</p>
+<h3>11.1.1. 仿射联络的正式定义</h3>
+<p>在光滑流形 <span class="tex">M</span> 上，一个仿射联络是映射</p>
+<div class="tex">\nabla:\Gamma(TM)\times\Gamma(TM)\to\Gamma(TM),</div>
+<p>记作 <span class="tex">(X,Y)\mapsto\nabla_XY</span>，满足对 <span class="tex">X,X_1,X_2,Y,Y_1,Y_2\in\Gamma(TM)</span>、<span class="tex">f,h\in C^\infty(M,\mathbb R)</span>、<span class="tex">a,b\in\mathbb R</span>：</p>
+<div class="tex">\nabla_{aX_1+bX_2}Y
+=
+a\nabla_{X_1}Y+b\nabla_{X_2}Y,</div>
+<div class="tex">\nabla_X(Y_1+Y_2)
+=
+\nabla_XY_1+\nabla_XY_2,</div>
+<div class="tex">\boxed{
+\nabla_X(fY)
+=
+X(f)Y+f\nabla_XY,
+}</div>
+<p>以及</p>
+<div class="tex">\nabla_{fX}Y=f\nabla_XY.</div>
+<p>因此 <span class="tex">\nabla_XY</span> 是一个向量场；在点 <span class="tex">p</span> 的值只依赖 <span class="tex">X_p</span>，但一般依赖 <span class="tex">Y</span> 在 <span class="tex">p</span> 附近的一阶变化。</p>
+<h3>11.1.2. 本节所用 Lie bracket</h3>
+<p>在第 63 节系统讨论之前，这里先给出首次使用所需的正式定义。对光滑向量场 <span class="tex">X,Y</span>，定义</p>
+<div class="tex">\boxed{
+[X,Y](f)
+=
+X(Yf)-Y(Xf),
+\qquad
+f\in C^\infty(M,\mathbb R).
+}</div>
+<p>这个算子仍是导子，因此对应唯一光滑向量场 <span class="tex">[X,Y]</span>。</p>
+<h3>11.2. Levi-Civita 联络的存在唯一性定理</h3>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形。存在唯一仿射联络 <span class="tex">\nabla</span> 同时满足下列两个条件。</p>
+<h4>11.2.1. 度量相容</h4>
+<p>对所有 <span class="tex">X,Y,Z\in\Gamma(TM)</span>：</p>
+<div class="tex">\boxed{
+X(g(Y,Z))
+=
+g(\nabla_XY,Z)
++
+g(Y,\nabla_XZ).
+}</div>
+<p>这里 <span class="tex">g(Y,Z)</span> 表示光滑函数</p>
+<div class="tex">p\mapsto g_p(Y_p,Z_p).</div>
+<h4>11.2.2. 无挠</h4>
+<p>对所有 <span class="tex">X,Y\in\Gamma(TM)</span>：</p>
+<div class="tex">\boxed{
+\nabla_XY-\nabla_YX=[X,Y].
+}</div>
+<p>这个唯一联络称为 <span class="tex">(M,g)</span> 的 Levi-Civita 联络。</p>
+<p>第 82 节的 Koszul 公式会给出其存在性和唯一性的显式表达。</p>
+<h3>11.3. 一般坐标公式</h3>
+<p>在坐标邻域 <span class="tex">U</span> 内设</p>
+<div class="tex">X
+=
+\sum_{i=1}^{n}X^i\frac{\partial}{\partial x^i},
+\qquad
+Y
+=
+\sum_{j=1}^{n}Y^j\frac{\partial}{\partial x^j},</div>
+<p>其中 <span class="tex">X^i,Y^j\in C^\infty(U,\mathbb R)</span>。利用联络的 <span class="tex">C^\infty</span>-线性和 Leibniz 性质，得到</p>
+<div class="tex">\boxed{
+\nabla_XY
+=
+\sum_{k=1}^{n}
+\left[
+\sum_{i=1}^{n}
+X^i\frac{\partial Y^k}{\partial x^i}
++
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+X^i\Gamma^k_{ij}Y^j
+\right]
+\frac{\partial}{\partial x^k}.
+}</div>
+<p>右侧是当前坐标图中的表达；改变坐标后，<span class="tex">Y^j</span> 和 <span class="tex">\Gamma^k_{ij}</span> 都会按各自规律改变，但组合后的几何向量场 <span class="tex">\nabla_XY</span> 不依赖坐标选择。</p>
+<h2>12　沿曲线的协变导数</h2>
+<h3>12.1. 沿曲线的向量场</h3>
+<p>设</p>
+<div class="tex">\gamma:I\to M</div>
+<p>是光滑曲线。一个沿 <span class="tex">\gamma</span> 的光滑向量场是赋值</p>
+<div class="tex">V:t\mapsto V(t)\in T_{\gamma(t)}M</div>
+<p>并要求在任意局部坐标中其分量是光滑函数。它不是 <span class="tex">M</span> 上的普通向量场，因为其定义域是参数区间 <span class="tex">I</span>，不是 <span class="tex">M</span>。</p>
+<h3>12.2. 沿曲线协变导数的定义</h3>
+<p>设曲线的一段包含在坐标邻域 <span class="tex">U</span> 中。写</p>
+<div class="tex">V(t)
+=
+\sum_{k=1}^{n}
+V^k(t)
+\left.\frac{\partial}{\partial x^k}\right|_{\gamma(t)},</div>
+<p>以及</p>
+<div class="tex">\frac{d\gamma}{dt}(t)
+=
+\sum_{i=1}^{n}
+\frac{dx^i}{dt}(t)
+\left.\frac{\partial}{\partial x^i}\right|_{\gamma(t)}.</div>
+<p>定义</p>
+<div class="tex">\boxed{
+\frac{DV}{dt}(t)
+=
+\sum_{k=1}^{n}
+\left[
+\frac{dV^k}{dt}(t)
++
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\Gamma^k_{ij}(\gamma(t))
+\frac{dx^i}{dt}(t)V^j(t)
+\right]
+\left.\frac{\partial}{\partial x^k}\right|_{\gamma(t)}.
+}</div>
+<p>可以证明不同坐标图计算得到同一个 <span class="tex">T_{\gamma(t)}M</span> 中的向量，因此该定义是坐标无关的。</p>
+<p>如果沿曲线向量场来自 <span class="tex">M</span> 上某个局部向量场 <span class="tex">Y</span>，即</p>
+<div class="tex">V(t)=Y_{\gamma(t)},</div>
+<p>则</p>
+<div class="tex">\boxed{
+\frac{DV}{dt}
+=
+\nabla_{\frac{d\gamma}{dt}}Y
+\quad\text{沿 }\gamma.
+}</div>
+<h3>12.3. 嵌入曲面中的环境代表、普通导数与协变导数</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是光滑嵌入曲面，包含映射为</p>
+<div class="tex">\iota:S\hookrightarrow\mathbb R^3.</div>
+<p>设</p>
+<div class="tex">\gamma:I\to S</div>
+<p>是光滑曲线，并设 <span class="tex">V</span> 是沿 <span class="tex">\gamma</span> 的光滑向量场：</p>
+<div class="tex">V(t)\in T_{\gamma(t)}S,
+\qquad
+t\in I.</div>
+<p>第 0.9 节对向量空间 <span class="tex">\mathbb R^3</span> 给出线性同构</p>
+<div class="tex">\iota_{\iota(\gamma(t))}^{\mathbb R^3}:
+\mathbb R^3
+\to
+T_{\iota(\gamma(t))}\mathbb R^3.</div>
+<p>因此定义 <span class="tex">V</span> 的环境 <span class="tex">\mathbb R^3</span>-值代表</p>
+<div class="tex">\boxed{
+\widetilde V(t)
+:=
+\left(
+\iota_{\iota(\gamma(t))}^{\mathbb R^3}
+\right)^{-1}
+\left(
+d\iota_{\gamma(t)}(V(t))
+\right)
+\in\mathbb R^3.
+}</div>
+<p>这里真正可以按普通多元微积分求导的是映射</p>
+<div class="tex">\widetilde V:I\to\mathbb R^3.</div>
+<p>所以其普通导数是</p>
+<div class="tex">\frac{d\widetilde V}{dt}(t)\in\mathbb R^3.</div>
+<p>定义当前切空间在 <span class="tex">\mathbb R^3</span> 中的像</p>
+<div class="tex">\mathcal T_{\gamma(t)}
+:=
+\left(
+\iota_{\iota(\gamma(t))}^{\mathbb R^3}
+\right)^{-1}
+\left(
+d\iota_{\gamma(t)}(T_{\gamma(t)}S)
+\right)
+\subset\mathbb R^3.</div>
+<p>由于 <span class="tex">S</span> 是定向曲面并使用第 6 节定义的单位法向量 <span class="tex">N(\gamma(t))\in\mathbb R^3</span>，有正交直和分解</p>
+<div class="tex">\mathbb R^3
+=
+\mathcal T_{\gamma(t)}
+\oplus
+\{aN(\gamma(t)):a\in\mathbb R\}.</div>
+<p>令</p>
+<div class="tex">\operatorname{TangentialProjection}_{\gamma(t)}:
+\mathbb R^3\to\mathcal T_{\gamma(t)}</div>
+<p>表示这个正交直和分解对应的正交投影。</p>
+<p>对于第 9 节定义的诱导 Levi-Civita 联络，沿曲线协变导数满足严格公式</p>
+<div class="tex">\boxed{
+\left(
+\iota_{\iota(\gamma(t))}^{\mathbb R^3}
+\right)^{-1}
+\left(
+d\iota_{\gamma(t)}
+\left(
+\frac{DV}{dt}(t)
+\right)
+\right)
+=
+\operatorname{TangentialProjection}_{\gamma(t)}
+\left(
+\frac{d\widetilde V}{dt}(t)
+\right).
+}</div>
+<p>因此，“协变导数是环境普通导数的切向部分”这一句话的精确含义就是上面的等式；正文不再使用上标 <span class="tex">\top</span> 来代替这个投影映射。</p>
+<h2>13　平行向量场</h2>
+<h3>13.1. 定义</h3>
+<p>设 <span class="tex">(M,\nabla)</span> 是带仿射联络的光滑流形，<span class="tex">\gamma:I\to M</span> 是光滑曲线，<span class="tex">V</span> 是沿 <span class="tex">\gamma</span> 的光滑向量场。如果</p>
+<div class="tex">\boxed{
+\frac{DV}{dt}(t)=0
+\quad\text{对所有 }t\in I,
+}</div>
+<p>则称 <span class="tex">V</span> 沿 <span class="tex">\gamma</span> 平行。</p>
+<h3>13.2. 嵌入曲面中的几何解释</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是定向光滑嵌入曲面，并使用第 9 节定义的诱导 Levi-Civita 联络。设 <span class="tex">\gamma:I\to S</span> 是光滑曲线，<span class="tex">V</span> 是沿 <span class="tex">\gamma</span> 的光滑向量场，并使用第 12.3 节定义的环境代表 <span class="tex">\widetilde V:I\to\mathbb R^3</span>。</p>
+<p>第 12.3 节的精确公式是</p>
+<div class="tex">\left(
+\iota_{\iota(\gamma(t))}^{\mathbb R^3}
+\right)^{-1}
+\left(
+d\iota_{\gamma(t)}
+\left(
+\frac{DV}{dt}(t)
+\right)
+\right)
+=
+\operatorname{TangentialProjection}_{\gamma(t)}
+\left(
+\frac{d\widetilde V}{dt}(t)
+\right).</div>
+<p>所以 <span class="tex">V</span> 沿 <span class="tex">\gamma</span> 平行，即</p>
+<div class="tex">\frac{DV}{dt}(t)=0
+\qquad
+\text{对每个 }t\in I,</div>
+<p>当且仅当</p>
+<div class="tex">\boxed{
+\operatorname{TangentialProjection}_{\gamma(t)}
+\left(
+\frac{d\widetilde V}{dt}(t)
+\right)
+=
+0
+\qquad
+\text{对每个 }t\in I.
+}</div>
+<p>也就是说，<span class="tex">\widetilde V</span> 在环境欧氏空间中的变化可以非零，但它的变化向量只能位于当前曲面的法向方向；这就是“平行移动时向量在环境空间中可以转动”的精确含义。</p>
+<h2>14　平行移动</h2>
+<h3>14.1. 定义</h3>
+<p>设 <span class="tex">(M,\nabla)</span> 是带仿射联络的光滑流形，设</p>
+<div class="tex">\gamma:[a,b]\to M</div>
+<p>是光滑曲线，且</p>
+<div class="tex">\gamma(a)=p,
+\qquad
+\gamma(b)=q.</div>
+<p>给定初始向量</p>
+<div class="tex">v\in T_pM.</div>
+<p>沿 <span class="tex">\gamma</span> 的平行向量场初值问题为</p>
+<div class="tex">\boxed{
+\frac{DV}{dt}=0,
+\qquad
+V(a)=v.
+}</div>
+<p>这是一个线性一阶常微分方程组，因此在整个紧参数区间 <span class="tex">[a,b]</span> 上存在唯一光滑解 <span class="tex">V</span>。</p>
+<p>定义沿 <span class="tex">\gamma</span> 的平行移动算子</p>
+<div class="tex">\boxed{
+P_\gamma:T_pM\to T_qM,
+\qquad
+P_\gamma(v):=V(b).
+}</div>
+<p>注意 <span class="tex">P_\gamma</span> 的定义依赖整条曲线 <span class="tex">\gamma</span> 和联络 <span class="tex">\nabla</span>；一般不能只写成 <span class="tex">P_{p\to q}</span> 而省略路径。</p>
+<h3>14.2. 坐标常微分方程</h3>
+<div class="tex">\boxed{
+\frac{dV^k}{dt}(t)
++
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\Gamma^k_{ij}(\gamma(t))
+\frac{dx^i}{dt}(t)V^j(t)
+=
+0,
+\qquad
+k\in\{1,\ldots,n\}.
+}</div>
+<h3>14.3. 基本性质</h3>
+<p><span class="tex">P_\gamma</span> 线性。</p>
+<p>对 Levi-Civita 联络：</p>
+<div class="tex">\boxed{
+g_q(P_\gamma v,P_\gamma w)
+=
+g_p(v,w).
+}</div>
+<p>所以平行移动保持长度和夹角。</p>
+<h3>14.4. 路径依赖</h3>
+<p>一般：</p>
+<div class="tex">P_{\gamma_1}
+\neq
+P_{\gamma_2}</div>
+<p>即使：</p>
+<div class="tex">\gamma_1(a)=\gamma_2(a)=p,</div>
+<div class="tex">\gamma_1(b)=\gamma_2(b)=q.</div>
+<p>这正是曲率出现的重要来源之一。</p>
+<h2>15　曲率张量</h2>
+<h3>15.1. 为什么曲率与“绕一圈”有关</h3>
+<p>在平坦空间中，沿一个小闭合回路平行移动向量，向量回到原点时方向不变。</p>
+<p>在弯曲空间中，一般会产生净旋转。</p>
+<p>这个失败由曲率张量刻画。</p>
+<h3>15.2. Riemann 曲率算子的正式定义</h3>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\nabla</span> 是第 11 节定义的 Levi-Civita 联络。对光滑向量场 <span class="tex">X,Y,Z\in\Gamma(TM)</span>，定义</p>
+<div class="tex">\boxed{
+R(X,Y)Z
+=
+\nabla_X\nabla_YZ
+-
+\nabla_Y\nabla_XZ
+-
+\nabla_{[X,Y]}Z.
+}</div>
+<p>对固定 <span class="tex">X,Y</span>，映射 <span class="tex">Z\mapsto R(X,Y)Z</span> 在每一点只依赖 <span class="tex">X_p,Y_p,Z_p</span>，所以 <span class="tex">R</span> 确实定义一个 <span class="tex">(1,3)</span> 型张量场，而不是依赖向量场延拓方式的算子。</p>
+<h3>15.3. 几何意义</h3>
+<p><span class="tex">R(X,Y)Z</span> 衡量：</p>
+<blockquote>
+<p>先沿 <span class="tex">X</span> 再沿 <span class="tex">Y</span> 与先沿 <span class="tex">Y</span> 再沿 <span class="tex">X</span> 做协变变化时产生的差异。</p>
+</blockquote>
+<h3>15.4. 截面曲率</h3>
+<p>固定 <span class="tex">p\in M</span>，设</p>
+<div class="tex">\sigma\subset T_pM</div>
+<p>是二维线性子空间。取任意线性无关的</p>
+<div class="tex">u,v\in\sigma.</div>
+<p>定义 <span class="tex">g</span> 在点 <span class="tex">p</span> 和二维子空间 <span class="tex">\sigma</span> 上的截面曲率为</p>
+<div class="tex">\boxed{
+\operatorname{SectionalCurvature}_{g,p}(\sigma)
+:=
+\frac{
+g_p\!\left(R_p(u,v)v,u\right)
+}{
+g_p(u,u)g_p(v,v)-g_p(u,v)^2
+}.
+}</div>
+<p>分母是由 <span class="tex">g_p</span> 计算的 <span class="tex">u,v</span> 所张成平行四边形面积的平方，因此在线性无关条件下严格为正。可以证明该商只依赖二维线性子空间 <span class="tex">\sigma</span>，与选择哪一组线性无关向量 <span class="tex">u,v</span> 作为 <span class="tex">\sigma</span> 的基无关。</p>
+<p>若 <span class="tex">\dim M=2</span>，则 <span class="tex">T_pM</span> 本身就是 <span class="tex">T_pM</span> 中唯一的二维线性子空间，因此</p>
+<div class="tex">p
+\longmapsto
+\operatorname{SectionalCurvature}_{g,p}(T_pM)</div>
+<p>是一个实值函数。按照第 7.1 节对 Shape Operator 的定义以及第 15.2 节对 Riemann 曲率算子的定义，它与第 7.4 节定义的 Gauss 曲率函数相同。</p>
+
+   <a class="studio" href="https://niaoge.xyz/math-visualizer-web/index.html?feature=parallel-transport" target="_blank" rel="noopener">MathStudio　·　曲面上的平行移动 ↗</a>
+
+
+   <nav class="turn"><a href="differential-06.html"><small>← 上一篇</small>法向量与曲面弯曲</a><a href="differential-16.html"><small>下一篇 →</small>从圆柱到球面的测地线</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

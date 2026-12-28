@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用除子 2O 构造线丛 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>曲线与空间专题 · 12 篇</summary><div><a class="item " href="pullback.html"><em>01</em><span>拉回公式里为什么有转置？</span><i>实验</i></a><a class="item " href="loops.html"><em>02</em><span>从绕数到基本群</span></a><a class="item " href="quotients.html"><em>03</em><span>基本域里的点和模空间里的点</span><i>实验</i></a><a class="item " href="projective.html"><em>04</em><span>复射影空间为什么紧？</span></a><a class="item " href="branch.html"><em>05</em><span>投影的分歧点与分歧指数</span></a><a class="item " href="infinity.html"><em>06</em><span>无穷远点附近用哪个坐标？</span></a><a class="item " href="poles.html"><em>07</em><span>从极点算到复环面</span></a><a class="item " href="abel.html"><em>08</em><span>Abel–Jacobi 映射为什么双全纯？</span></a><a class="item " href="periods.html"><em>09</em><span>从周期群到雅可比簇</span></a><a class="item " href="moduli.html"><em>10</em><span>椭圆函数与复环面的模空间</span></a><a class="item " href="bundle.html"><em>11</em><span>从一根纤维到全局截面</span></a><a class="item here" href="divisor.html"><em>12</em><span>用除子 2O 构造线丛</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#geometry">曲线与空间专题</a>　/　12 </div>
+   <h1>用除子 2O 构造线丛</h1>
+   <p>设 <span class="tex">X</span> 是椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span> 的光滑射影模型，<span class="tex">O</span> 是无穷远点。先看贯穿全文的粘合公式</p>
+<div class="tex">\boxed{(P,z_0)_0\sim(P,z_1)_1,\qquad z_1=t(P)^2z_0.}</div>
+<p>固定 <span class="tex">P</span>，这个公式只做一件事。它把同一个向量在第 0 套标架下的坐标，换算成第 1 套标架下的坐标。底点始终是 <span class="tex">P</span>。</p>
+<h2>1. 为什么需要这个线丛？</h2>
+<p><span class="tex">2O</span> 是一个除子，在点 <span class="tex">O</span> 的系数为 2，在其余各点的系数为 0。我们希望用全纯截面表示这样一类亚纯函数 <span class="tex">f</span>，它们在 <span class="tex">X\setminus\{O\}</span> 上全纯，在 <span class="tex">O</span> 处至多有二阶极点。</p>
+<p>取 <span class="tex">O</span> 附近的局部坐标 <span class="tex">t</span>，使 <span class="tex">t(O)=0</span>。在去心邻域内，这样的函数可以展开为</p>
+<div class="tex">f=\frac{a_{-2}}{t^2}+\frac{a_{-1}}t+a_0+a_1t+\cdots.</div>
+<p>乘以 <span class="tex">t^2</span> 后，</p>
+<div class="tex">t^2f=a_{-2}+a_{-1}t+a_0t^2+\cdots</div>
+<p>就能全纯延拓到 <span class="tex">O</span>。反过来，若 <span class="tex">t^2f</span> 能全纯延拓，除回 <span class="tex">t^2</span> 就知道 <span class="tex">f</span> 至多有二阶极点。</p>
+<p><strong>这就是指数 2 的来历。</strong> 在远离 <span class="tex">O</span> 的地方用 <span class="tex">f</span> 作截面坐标，在 <span class="tex">O</span> 附近改用 <span class="tex">t^2f</span>。为使两种表示描述同一个截面，需要按同样的规则粘合纤维。</p>
+<h2>2. 粘合公式里的字母分别是什么？</h2>
+<p>令 <span class="tex">U_0=X\setminus\{O\}</span>，取 <span class="tex">O</span> 的坐标邻域 <span class="tex">U_1</span>，其中 <span class="tex">t:U_1\to V\subseteq\mathbb C</span> 是双全纯坐标映射。构造两个平凡线丛 <span class="tex">U_i\times\mathbb C</span>，用下标 <span class="tex">i</span> 标明来自哪一份。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学对象</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">P</span></td>
+<td>曲面上的点</td>
+<td>指定在哪条纤维中</td>
+</tr>
+<tr>
+<td><span class="tex">t</span></td>
+<td>局部坐标映射</td>
+<td>给底点赋予复数坐标</td>
+</tr>
+<tr>
+<td><span class="tex">t(P)</span></td>
+<td>复数</td>
+<td>描述 <span class="tex">P</span> 在坐标图中的位置</td>
+</tr>
+<tr>
+<td><span class="tex">z_0,z_1</span></td>
+<td>两个复数</td>
+<td>描述同一向量在两套标架下的坐标</td>
+</tr>
+<tr>
+<td><span class="tex">t(P)^2</span></td>
+<td>非零复数，限于重叠区</td>
+<td>把 <span class="tex">z_0</span> 换算成 <span class="tex">z_1</span></td>
+</tr>
+</tbody></table></div>
+<p>写成 <span class="tex">t(P)^2z_0</span> 时，先算出复数 <span class="tex">t(P)</span>，平方后再与 <span class="tex">z_0</span> 做普通复数乘法。固定 <span class="tex">P</span>，<span class="tex">t(P)</span> 就固定了，<span class="tex">z_0</span> 仍可遍历整个 <span class="tex">\mathbb C</span>。</p>
+<p>例如，取坐标图内满足 <span class="tex">t(P)=i/2</span> 的点，令 <span class="tex">z_0=4+8i</span>。于是</p>
+<div class="tex">z_1=(i/2)^2(4+8i)=-1-2i.</div>
+<p>粘合后，<span class="tex">(P,4+8i)_0</span> 与 <span class="tex">(P,-1-2i)_1</span> 就代表同一个向量。</p>
+<h2>3. 粘合后每条纤维是什么？</h2>
+<p>只在 <span class="tex">U_0\cap U_1=U_1\setminus\{O\}</span> 上规定上述粘合关系。此处 <span class="tex">t(P)\ne0</span>，所以可以反向换算 <span class="tex">z_0=z_1/t(P)^2</span>。两个方向都全纯，且对固定的 <span class="tex">P</span> 都是复线性同构。</p>
+<p>总空间是商集</p>
+<div class="tex">L=\frac{(U_0\times\mathbb C)\sqcup(U_1\times\mathbb C)}{\sim},
+\qquad \pi([(P,z)_i])=P.</div>
+<p>赋予商拓扑，两套局部平凡化 <span class="tex">[(P,z)_i]\mapsto(P,z)</span> 给出全纯线丛结构。这个 <span class="tex">L</span> 就是 <span class="tex">\mathcal O_X(2O)</span> 的一个具体模型。花体 <span class="tex">\mathcal O_X</span> 通常表示全纯函数层，<span class="tex">\mathcal O_X(2O)</span> 也常指该线丛的全纯截面层。</p>
+<p>对每个 <span class="tex">P</span>，纤维 <span class="tex">L_P=\pi^{-1}(\{P\})</span> 都是一维复向量空间。在重叠区，一个向量有两个代表元。在 <span class="tex">O</span> 上方，只有第 1 份提供代表元，</p>
+<div class="tex">L_O=\{[(O,z)_1]\mid z\in\mathbb C\}.</div>
+<p><strong>为什么 <span class="tex">t(O)=0</span> 没有把整条纤维压成零？</strong> 因为 <span class="tex">O\notin U_0</span>，那里没有 <span class="tex">z_0</span>，粘合公式根本不在 <span class="tex">O</span> 处使用。</p>
+<h2>4. 基底是谁的？标架和坐标怎样变换？</h2>
+<p>在每个 <span class="tex">U_i</span> 上定义局部标架</p>
+<div class="tex">e_i:U_i\to L,\qquad e_i(P)=[(P,1)_i].</div>
+<p>固定 <span class="tex">P</span>，<span class="tex">e_i(P)</span> 是基向量，单元素集合 <span class="tex">\{e_i(P)\}</span> 是纤维 <span class="tex">L_P</span> 的一组基底。让 <span class="tex">P</span> 遍历 <span class="tex">U_i</span>，就得到一族基底 <span class="tex">(\{e_i(P)\})_{P\in U_i}</span>。映射 <span class="tex">e_i</span> 表达了这些基向量如何随底点全纯变化。</p>
+<p>在重叠区，令粘合公式中的 <span class="tex">z_0=1</span>，得到</p>
+<div class="tex">e_0(P)=[(P,t(P)^2)_1]=t(P)^2e_1(P).</div>
+<p>因此同一向量 <span class="tex">v</span> 满足</p>
+<div class="tex">v=z_0e_0(P)=z_0t(P)^2e_1(P)=z_1e_1(P).</div>
+<p>从第 0 套换到第 1 套时，基向量除以 <span class="tex">t(P)^2</span>，坐标乘以 <span class="tex">t(P)^2</span>。二者相乘，向量保持不变。</p>
+<h2>5. 截面在 <span class="tex">O</span> 处的值怎么算？</h2>
+<p>全局全纯截面 <span class="tex">s</span> 在两块区域分别写成 <span class="tex">s=f_0e_0</span> 和 <span class="tex">s=f_1e_1</span>，其中 <span class="tex">f_i</span> 在 <span class="tex">U_i</span> 上全纯。两种表示在重叠区相等，当且仅当</p>
+<div class="tex">f_1=t^2f_0.</div>
+<p>因此给定第 1 节中的亚纯函数 <span class="tex">f</span>，取 <span class="tex">f_0=f</span> 在 <span class="tex">U_0</span> 上的限制，取 <span class="tex">f_1</span> 为 <span class="tex">t^2f</span> 在 <span class="tex">U_1</span> 上的全纯延拓，就得到截面 <span class="tex">s_f</span>。由展开式可直接读出</p>
+<div class="tex">\boxed{s_f(O)=a_{-2}e_1(O).}</div>
+<p>这里取的是延拓后的函数值。不能把 <span class="tex">t(O)=0</span> 和 <span class="tex">f</span> 的极点直接相乘。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>亚纯函数</th>
+<th align="right">在 <span class="tex">O</span> 处的阶数</th>
+<th>对应截面的情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">1</span></td>
+<td align="right"><span class="tex">0</span></td>
+<td>局部坐标为 <span class="tex">t^2</span>，截面在 <span class="tex">O</span> 有二阶零点</td>
+</tr>
+<tr>
+<td><span class="tex">x</span></td>
+<td align="right"><span class="tex">-2</span></td>
+<td><span class="tex">t^2x</span> 延拓后取非零值，截面在 <span class="tex">O</span> 非零</td>
+</tr>
+<tr>
+<td><span class="tex">y</span></td>
+<td align="right"><span class="tex">-3</span></td>
+<td><span class="tex">t^2y</span> 仍有一阶极点，无法得到全局全纯截面</td>
+</tr>
+</tbody></table></div>
+<p>还可以具体选取 <span class="tex">t=x/y</span>。因其在 <span class="tex">O</span> 的阶数为 <span class="tex">-2-(-3)=1</span>，它确实是局部坐标。利用曲线方程可算出</p>
+<div class="tex">t^2x=\frac{x^3}{y^2}
+=\frac{1}{(1-1/x)(1-2/x)}\longrightarrow 1
+\quad(P\to O).</div>
+<p>在这套标架下，<span class="tex">s_x(O)=e_1(O)</span>，而 <span class="tex">s_1(O)=0_O</span>。同一条纤维中的这两个值，正好说明了极点如何影响截面的取值。</p>
+<h2>6. 全局截面空间</h2>
+<p>由上述构造，全局全纯截面与满足 <span class="tex">\operatorname{div}(f)+2O\ge0</span> 的非零亚纯函数及零函数一一对应。椭圆曲线的亏格为 1，除子 <span class="tex">2O</span> 的次数为 2。由黎曼–罗赫定理，全局截面空间的复维数为 2。由于 <span class="tex">x</span> 非常数，<span class="tex">s_1,s_x</span> 线性无关，因此</p>
+<div class="tex">H^0(X,\mathcal O_X(2O))
+=\operatorname{span}_{\mathbb C}\{s_1,s_x\}.</div>
+<p>最后区分两种基底。<span class="tex">\{e_1(O)\}</span> 是一维纤维 <span class="tex">L_O</span> 的一组基底，<span class="tex">\{s_1,s_x\}</span> 是二维全局截面空间的一组基底。把全局截面在 <span class="tex">O</span> 处取值，就得到线性映射</p>
+<div class="tex">a s_1+b s_x\longmapsto b\,e_1(O).</div>
+<p>这也解释了为什么一个全局截面可以在某点取零，却仍然是截面空间的基向量。</p>
+
+
+
+
+   <nav class="turn"><a href="bundle.html"><small>← 上一篇</small>从一根纤维到全局截面</a><a href="index.html#geometry">返回系列目录</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

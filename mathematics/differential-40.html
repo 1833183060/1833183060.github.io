@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共轭点与第二变分 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item here" href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　08 </div>
+   <h1>共轭点与第二变分</h1>
+   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
+<h2>40　Jacobi 场与指数映射的微分</h2>
+<p>固定 <span class="tex">p\in M</span>，取 <span class="tex">v,w\in T_pM</span>。假设在所考虑的参数范围内指数映射都有定义。定义测地线变分</p>
+<div class="tex">F(s,t)=\exp_p\bigl(t(v+sw)\bigr).</div>
+<p>定义沿中央测地线 <span class="tex">\gamma_v(t)=\exp_p(tv)</span> 的向量场</p>
+<div class="tex">J(t)
+:=
+\left.\frac{\partial F}{\partial s}\right|_{(0,t)}.</div>
+<p>则 <span class="tex">J</span> 是 Jacobi 场，并满足</p>
+<div class="tex">J(0)=0.</div>
+<p>该 Jacobi 场在 <span class="tex">t=0</span> 处的协变导数满足</p>
+<div class="tex">\boxed{
+\frac{DJ}{dt}(0)=w
+\in T_pM.
+}</div>
+<p>这里等式两边都属于 <span class="tex">T_pM</span>，因此不需要把 <span class="tex">T_pM</span> 与其他切空间作未说明的识别。</p>
+<p>在 <span class="tex">t=1</span>，指数映射的微分真实地是</p>
+<div class="tex">d(\exp_p)_v:T_v(T_pM)\to T_{\exp_p(v)}M.</div>
+<p>第 0.9 节定义</p>
+<div class="tex">\iota_v^{T_pM}(w)
+=
+\left.\frac{d}{ds}\right|_{s=0}(v+sw)
+\in T_v(T_pM).</div>
+<p>因此严格关系为</p>
+<div class="tex">\boxed{
+J(1)
+=
+d(\exp_p)_v\bigl(\iota_v^{T_pM}(w)\bigr).
+}</div>
+<p>所以 <span class="tex">d(\exp_p)_v</span> 是否有非零核，可以通过满足 <span class="tex">J(0)=0</span> 的 Jacobi 场是否在终点再次为零来判断。</p>
+<h2>41　共轭点</h2>
+<h3>41.1. 定义</h3>
+<p>设：</p>
+<div class="tex">\gamma:[0,T]\to M</div>
+<p>是一条测地线。</p>
+<p>若存在非零 Jacobi 场 <span class="tex">J</span> 满足：</p>
+<div class="tex">J(0)=0,</div>
+<div class="tex">J(T)=0,</div>
+<p>则称：</p>
+<div class="tex">\gamma(T)</div>
+<p>与：</p>
+<div class="tex">\gamma(0)</div>
+<p>沿 <span class="tex">\gamma</span> 共轭。</p>
+<h3>41.2. 与指数映射微分的关系</h3>
+<p>设 <span class="tex">p\in M</span>，取 <span class="tex">v\in T_pM</span>，并假设测地线</p>
+<div class="tex">\gamma:[0,1]\to M,
+\qquad
+\gamma(t)=\exp_p(tv)</div>
+<p>在整个区间 <span class="tex">[0,1]</span> 上有定义。</p>
+<p>指数映射在 <span class="tex">v</span> 处的微分是线性映射</p>
+<div class="tex">d(\exp_p)_v:
+T_v(T_pM)\to T_{\exp_p(v)}M.</div>
+<p>第 0.9 节给出线性同构</p>
+<div class="tex">\iota_v^{T_pM}:T_pM\to T_v(T_pM).</div>
+<p>因此复合映射</p>
+<div class="tex">d(\exp_p)_v\circ\iota_v^{T_pM}:
+T_pM\to T_{\exp_p(v)}M</div>
+<p>是两个 <span class="tex">n</span> 维实向量空间之间的线性映射。</p>
+<p>由第 40 节的 Jacobi 场构造，<span class="tex">\gamma(1)=\exp_p(v)</span> 与 <span class="tex">p</span> 沿 <span class="tex">\gamma</span> 共轭，当且仅当存在非零向量 <span class="tex">w\in T_pM</span>，使</p>
+<div class="tex">d(\exp_p)_v
+\left(
+\iota_v^{T_pM}(w)
+\right)
+=
+0.</div>
+<p>也就是说，</p>
+<div class="tex">\boxed{
+\gamma(1)
+\text{ 与 }p\text{ 沿 }\gamma\text{ 共轭}
+\iff
+\ker
+\left(
+d(\exp_p)_v\circ\iota_v^{T_pM}
+\right)
+\neq
+\{0_p\}.
+}</div>
+<p>因为 <span class="tex">\iota_v^{T_pM}</span> 是线性同构，所以这又等价于 <span class="tex">d(\exp_p)_v</span> 不是线性同构。</p>
+<h2>42　球面上的共轭点</h2>
+<p>在单位球面上，从北极出发的所有大圆测地线最终在南极重新汇聚。</p>
+<p>北极到南极的距离为：</p>
+<div class="tex">\pi.</div>
+<p>因此南极是北极沿任意大圆方向的第一个共轭点。</p>
+<p>对于半径 <span class="tex">R</span> 的球面，第一个共轭距离为：</p>
+<div class="tex">\boxed{
+\pi R.
+}</div>
+<h2>43　能量的第二变分</h2>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，设</p>
+<div class="tex">\gamma:[a,b]\to M</div>
+<p>是使用仿射参数的测地线。设</p>
+<div class="tex">F:(-\varepsilon,\varepsilon)\times[a,b]\to M</div>
+<p>是固定端点光滑变分，并定义</p>
+<div class="tex">\gamma_s(t):=F(s,t),
+\qquad
+\gamma_0=\gamma,</div>
+<p>以及沿 <span class="tex">\gamma</span> 的变分向量场</p>
+<div class="tex">V(t)
+:=
+\left.
+\frac{\partial F}{\partial s}
+\right|_{(0,t)}.</div>
+<p>固定端点条件给出</p>
+<div class="tex">V(a)=0_{\gamma(a)},
+\qquad
+V(b)=0_{\gamma(b)}.</div>
+<p>对任意两个沿 <span class="tex">\gamma</span> 的分段光滑向量场 <span class="tex">V,W</span>，若</p>
+<div class="tex">V(a)=V(b)=W(a)=W(b)=0,</div>
+<p>定义沿 <span class="tex">\gamma</span> 的 Index Form 为</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\operatorname{IndexForm}_{\gamma}(V,W)
+:=
+\int_a^b
+\Bigg[
+&amp;
+g_{\gamma(t)}
+\left(
+\frac{DV}{dt}(t),
+\frac{DW}{dt}(t)
+\right)
+\\
+&amp;
+-
+g_{\gamma(t)}
+\left(
+R_{\gamma(t)}
+\left(
+V(t),
+\frac{d\gamma}{dt}(t)
+\right)
+\frac{d\gamma}{dt}(t),
+W(t)
+\right)
+\Bigg]\,dt.
+\end{aligned}
+}</div>
+<p>在上述固定端点变分条件下，曲线能量的第二变分满足</p>
+<div class="tex">\boxed{
+\left.
+\frac{d^2}{ds^2}
+\operatorname{CurveEnergy}_g(\gamma_s)
+\right|_{s=0}
+=
+\operatorname{IndexForm}_{\gamma}(V,V).
+}</div>
+<p>如果变分端点不是固定的，则第二变分公式还包含边界项；因此这里的公式不能直接用于任意端点变化的变分。</p>
+<h2>44　第二变分与曲率项</h2>
+<p>对第 43 节中的固定端点向量场 <span class="tex">V</span>，</p>
+<div class="tex">\begin{aligned}
+\operatorname{IndexForm}_{\gamma}(V,V)
+=
+\int_a^b
+\Bigg[
+&amp;
+g_{\gamma(t)}
+\left(
+\frac{DV}{dt}(t),
+\frac{DV}{dt}(t)
+\right)
+\\
+&amp;
+-
+g_{\gamma(t)}
+\left(
+R_{\gamma(t)}
+\left(
+V(t),
+\frac{d\gamma}{dt}(t)
+\right)
+\frac{d\gamma}{dt}(t),
+V(t)
+\right)
+\Bigg]\,dt.
+\end{aligned}</div>
+<p>第一项</p>
+<div class="tex">g_{\gamma(t)}
+\left(
+\frac{DV}{dt}(t),
+\frac{DV}{dt}(t)
+\right)</div>
+<p>由于黎曼度量正定而总是非负。</p>
+<p>第二项</p>
+<div class="tex">-
+g_{\gamma(t)}
+\left(
+R_{\gamma(t)}
+\left(
+V(t),
+\frac{d\gamma}{dt}(t)
+\right)
+\frac{d\gamma}{dt}(t),
+V(t)
+\right)</div>
+<p>直接含有 Riemann 曲率算子。</p>
+<p>当 <span class="tex">V(t)</span> 与 <span class="tex">\frac{d\gamma}{dt}(t)</span> 线性无关时，这个曲率项可以通过第 15.4 节定义的截面曲率解释。正截面曲率使邻近测地线更容易聚焦，并可能使某些变分方向上的第二变分减小。第 104 至 106 节会把这一联系进一步表述为 Index Form、Jacobi 场和 Rauch 比较定理。</p>
+<h2>45　共轭点与最短性的关系</h2>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:[a,b]\to M</span> 是使用仿射参数的测地线。</p>
+<p>若开区间 <span class="tex">(a,b)</span> 内没有与 <span class="tex">\gamma(a)</span> 沿 <span class="tex">\gamma</span> 共轭的点，则在适当条件下，第 43 节的 Index Form 对非零固定端点变分场保持正性，从而支持 <span class="tex">\gamma</span> 的局部最短性。</p>
+<p>若在 <span class="tex">\gamma</span> 上越过第一个共轭点，则 Morse index theorem 表明 Index Form 出现负方向，因此可以构造固定端点变分，使中央测地线不再保持局部能量最小性。</p>
+<p>但是，测地线失去<strong>全局</strong>最短性还可能有另一种机制：到同一个终点出现另一条不同的最短测地线。这个全局现象由第 46 至 50 节的割点、割迹与单射半径描述。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-33.html"><small>← 上一篇</small>距离、完备性和 Jacobi 场</a><a href="differential-46.html"><small>下一篇 →</small>割迹与最短性</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

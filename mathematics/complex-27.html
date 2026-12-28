@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chern 联络与 Hermitian 曲率 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item here" href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　27 </div>
+   <h1>Chern 联络与 Hermitian 曲率</h1>
+   <h3>27.0.2 本讲所需的全纯向量丛、全纯局部框架与 <span class="tex">\bar\partial_E</span></h3>
+<p>设 <span class="tex">M</span> 是复流形。秩 <span class="tex">r</span> 的全纯向量丛是复向量丛</p>
+<div class="tex">\pi:E\to M</div>
+<p>并具有开覆盖 <span class="tex">\{U_\alpha\}</span> 与纤维复线性的局部平凡化</p>
+<div class="tex">\Phi_\alpha:
+\pi^{-1}(U_\alpha)
+\to
+U_\alpha\times\mathbb C^r</div>
+<p>使过渡函数</p>
+<div class="tex">g_{\alpha\beta}:
+U_\alpha\cap U_\beta
+\to
+GL(r,\mathbb C)</div>
+<p>全纯。</p>
+<p>在 <span class="tex">U_\alpha</span> 上，令 <span class="tex">e_{\alpha,1},\dots,e_{\alpha,r}</span> 为平凡化 <span class="tex">\Phi_\alpha</span> 下对应 <span class="tex">\mathbb C^r</span> 标准基的局部截面。它们称为全纯局部框架。</p>
+<p>任意光滑截面 <span class="tex">s\in\Gamma^\infty(U_\alpha,E)</span> 唯一写成</p>
+<div class="tex">s
+=
+\sum_{a=1}^r
+s_\alpha^a e_{\alpha,a},</div>
+<p>其中 <span class="tex">s_\alpha^a:U_\alpha\to\mathbb C</span> 光滑。定义</p>
+<div class="tex">(\bar\partial_Es)|_{U_\alpha}
+:=
+\sum_{a=1}^r
+(\bar\partial s_\alpha^a)
+\otimes e_{\alpha,a}.</div>
+<p>在重叠区域上，若列向量系数满足</p>
+<div class="tex">s_\alpha=g_{\alpha\beta}s_\beta,</div>
+<p>则由乘积法则以及 <span class="tex">\bar\partial g_{\alpha\beta}=0</span>，</p>
+<div class="tex">\bar\partial s_\alpha
+=
+g_{\alpha\beta}\bar\partial s_\beta.</div>
+<p>所以局部表达在重叠区域一致，定义全局映射</p>
+<div class="tex">\boxed{
+\bar\partial_E:
+\Gamma^\infty(M,E)
+\to
+\Omega^{0,1}(M;E).
+}</div>
+<p>对每个整数 <span class="tex">q\ge0</span>，定义</p>
+<div class="tex">\Omega^{0,q}(M;E)
+:=
+\Gamma^\infty
+\left(
+M,
+\Lambda^{0,q}T^*M
+\otimes_{\mathbb C}E
+\right).</div>
+<p>若在 <span class="tex">U_\alpha</span> 上</p>
+<div class="tex">\eta
+=
+\sum_{a=1}^r
+\eta_\alpha^a\otimes e_{\alpha,a},
+\qquad
+\eta_\alpha^a\in\Omega^{0,q}(U_\alpha),</div>
+<p>定义</p>
+<div class="tex">(\bar\partial_E\eta)|_{U_\alpha}
+:=
+\sum_{a=1}^r
+(\bar\partial\eta_\alpha^a)
+\otimes e_{\alpha,a}.</div>
+<p>同样的过渡矩阵计算说明这个定义与全纯局部框架的选择无关。因此</p>
+<div class="tex">\bar\partial_E:
+\Omega^{0,q}(M;E)
+\to
+\Omega^{0,q+1}(M;E)</div>
+<p>全局良定义。由局部公式和 <span class="tex">\bar\partial^2=0</span>，</p>
+<div class="tex">\boxed{
+\bar\partial_E^2=0.
+}</div>
+<h3>27.1.1 复向量丛联络的定义</h3>
+<p>设 <span class="tex">\pi:E\to M</span> 是复向量丛。</p>
+<p>定义</p>
+<div class="tex">\Omega^1(M;E)
+:=
+\Gamma^\infty
+\left(
+M,
+T^*M^{\mathbb C}\otimes_{\mathbb C}E
+\right).</div>
+<p>复向量丛联络定义为复线性映射</p>
+<div class="tex">\boxed{
+\nabla:
+\Gamma^\infty(M,E)
+\to
+\Omega^1(M;E)
+}</div>
+<p>满足：对每个 <span class="tex">f\in C^\infty(M;\mathbb C)</span> 以及每个 <span class="tex">s\in\Gamma^\infty(M,E)</span>，</p>
+<div class="tex">\boxed{
+\nabla(fs)
+=
+df\otimes s
++
+f\,\nabla s.
+}</div>
+<p>这里 <span class="tex">df</span> 是复值光滑 <span class="tex">1</span>-形式，因此属于复化余切丛的光滑截面。</p>
+<h3>27.2.1 Chern 联络</h3>
+<p>设 <span class="tex">\pi:E\to M</span> 是全纯向量丛，并设 <span class="tex">h</span> 是光滑 Hermitian 度量；对每个 <span class="tex">p\in M</span>，</p>
+<div class="tex">h_p:E_p\times E_p\to\mathbb C</div>
+<p>对第一变量复线性、对第二变量共轭线性。</p>
+<p>Chern 联络定理断言：存在唯一联络</p>
+<div class="tex">\nabla:
+\Gamma^\infty(M,E)
+\to
+\Omega^1(M;E)</div>
+<p>满足以下两条性质。</p>
+<p>第一，联络的 <span class="tex">(0,1)</span> 分量等于第 27.0.2 节定义的 Dolbeault 算子：</p>
+<div class="tex">\boxed{
+\nabla^{0,1}=\bar\partial_E.
+}</div>
+<p>第二，<span class="tex">\nabla</span> 与 <span class="tex">h</span> 相容。为定义这个等式，若局部写成</p>
+<div class="tex">\nabla s=\sum_a\alpha_a\otimes s_a,</div>
+<p>则定义</p>
+<div class="tex">h(\nabla s,t)
+:=
+\sum_a\alpha_a\,h(s_a,t).</div>
+<p>若</p>
+<div class="tex">\nabla t=\sum_b\beta_b\otimes t_b,</div>
+<p>则把复值 <span class="tex">1</span>-形式 <span class="tex">\beta_b</span> 的逐点复共轭记为 <span class="tex">\overline{\beta_b}</span>，并定义</p>
+<div class="tex">h(s,\nabla t)
+:=
+\sum_b
+\overline{\beta_b}\,h(s,t_b).</div>
+<p>要求对所有光滑截面 <span class="tex">s,t</span> 有</p>
+<div class="tex">\boxed{
+d\bigl(h(s,t)\bigr)
+=
+h(\nabla s,t)
++
+h(s,\nabla t).
+}</div>
+<p>满足这两条性质的唯一联络称为 <span class="tex">(E,h)</span> 的 Chern 联络。</p>
+<h3>27.3.1 全纯线丛中 Chern 联络的局部公式</h3>
+<p>设 <span class="tex">L</span> 是全纯线丛，<span class="tex">s</span> 是局部非零全纯框架，并写</p>
+<div class="tex">h_s:=h(s,s)&gt;0.</div>
+<p>在这个局部全纯框架中写</p>
+<div class="tex">\nabla s=\theta\otimes s,
+\qquad
+\boxed{\theta=\partial\log h_s.}</div>
+<p>由于线丛情形 <span class="tex">\theta\wedge\theta=0</span>，曲率为</p>
+<div class="tex">F_\nabla=d\theta
+=
+\bar\partial\partial\log h_s
+=
+-\partial\bar\partial\log h_s.</div>
+<p>因此</p>
+<div class="tex">\boxed{F_\nabla=-\partial\bar\partial\log h_s.}</div>
+<p>第 28 讲涉及同一个 Chern 联络时继续使用这里已经定义的曲率 <span class="tex">F_\nabla=\nabla^2</span>，不另行改变定义。</p>
+<h3>27.4.1 联络在 <span class="tex">E</span> 值形式上的延拓与曲率</h3>
+<p>设 <span class="tex">\pi:E\to M</span> 是复向量丛，并设</p>
+<div class="tex">\nabla:
+\Gamma^\infty(M,E)
+\to
+\Omega^1(M;E)</div>
+<p>是第 27.1.1 节定义的联络。</p>
+<p>对每个 <span class="tex">k\ge0</span>，定义</p>
+<div class="tex">\Omega^k(M;E)
+:=
+\Gamma^\infty
+\left(
+M,
+\Lambda^k(T^*M^{\mathbb C})
+\otimes_{\mathbb C}E
+\right).</div>
+<p>存在唯一的复线性算子</p>
+<div class="tex">\nabla:
+\Omega^k(M;E)
+\to
+\Omega^{k+1}(M;E)</div>
+<p>使它在 <span class="tex">k=0</span> 时等于原联络，并且对局部复值 <span class="tex">k</span>-形式 <span class="tex">\alpha</span> 与局部截面 <span class="tex">s</span> 满足</p>
+<div class="tex">\boxed{
+\nabla(\alpha\otimes s)
+=
+d\alpha\otimes s
++
+(-1)^k
+\alpha\wedge\nabla s.
+}</div>
+<p>定义曲率算子为复合</p>
+<div class="tex">\nabla^2:
+\Gamma^\infty(M,E)
+\to
+\Omega^2(M;E).</div>
+<p>对任意 <span class="tex">f\in C^\infty(M;\mathbb C)</span> 与 <span class="tex">s\in\Gamma^\infty(M,E)</span>，由 Leibniz 法则和 <span class="tex">d^2f=0</span> 计算得到</p>
+<div class="tex">\nabla^2(fs)=f\,\nabla^2s.</div>
+<p>因此 <span class="tex">\nabla^2</span> 在截面变量上是 <span class="tex">C^\infty(M;\mathbb C)</span>-线性的。定义自同态丛</p>
+<div class="tex">\operatorname{End}_{\mathbb C}(E)
+:=
+\bigsqcup_{p\in M}
+\operatorname{End}_{\mathbb C}(E_p)
+\longrightarrow M.</div>
+<p>由向量丛值形式与 <span class="tex">C^\infty</span>-线性束映射之间的标准对应，存在唯一</p>
+<div class="tex">\boxed{
+F_\nabla
+\in
+\Omega^2
+\left(
+M;\operatorname{End}_{\mathbb C}(E)
+\right)
+}</div>
+<p>使对每个截面 <span class="tex">s</span>，</p>
+<div class="tex">\nabla^2s=F_\nabla s.</div>
+<p>这个 <span class="tex">F_\nabla</span> 定义为联络 <span class="tex">\nabla</span> 的曲率。</p>
+<p>若 <span class="tex">\nabla</span> 是全纯 Hermitian 向量丛的 Chern 联络，则 Chern 联络曲率型定理断言</p>
+<div class="tex">\boxed{
+F_\nabla
+\in
+\Omega^{1,1}
+\left(
+M;\operatorname{End}_{\mathbb C}(E)
+\right).
+}</div>
+<p>在线丛局部框架 <span class="tex">s</span> 中，若</p>
+<div class="tex">\nabla s=\theta\otimes s,</div>
+<p>则直接把延拓公式作用两次得到</p>
+<div class="tex">F_\nabla|_U=d\theta+\theta\wedge\theta.</div>
+<p>当 <span class="tex">E</span> 是线丛时，<span class="tex">\theta</span> 是普通复值 <span class="tex">1</span>-形式，所以 <span class="tex">\theta\wedge\theta=0</span>，从而</p>
+<div class="tex">F_\nabla|_U=d\theta.</div>
+
+
+
+
+   <nav class="turn"><a href="complex-26.html"><small>← 上一篇</small>Kähler 几何基础</a><a href="complex-28.html"><small>下一篇 →</small>Ricci 曲率与第一 Chern 类</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最高权与包络代数 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item here" href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　15 </div>
+   <h1>最高权与包络代数</h1>
+   <h2>63　权与权空间</h2>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，<span class="tex">V</span> 为有限维复表示空间，并固定 Cartan 子代数 <span class="tex">\mathfrak h\subseteq\mathfrak g</span>。</p>
+<h3>63.1 表示中的权</h3>
+<p>设</p>
+<div class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V)</div>
+<p>是复半单李代数的有限维表示，并固定 Cartan 子代数 <span class="tex">\mathfrak h</span>。</p>
+<p>若非零向量</p>
+<div class="tex">v\in V</div>
+<p>满足对所有 <span class="tex">H\in\mathfrak h</span>，</p>
+<div class="tex">\rho(H)v=\lambda(H)v</div>
+<p>其中</p>
+<div class="tex">\lambda\in\mathfrak h^*,</div>
+<p>则称 <span class="tex">\lambda</span> 为该表示的一个权。</p>
+<h3>63.2 权空间</h3>
+<p>定义</p>
+<div class="tex">V_\lambda
+=
+\{v\in V:
+\rho(H)v=\lambda(H)v
+\text{ 对所有 }H\in\mathfrak h\}.</div>
+<p>于是有限维表示可分解为</p>
+<div class="tex">V
+=
+\bigoplus_\lambda V_\lambda.</div>
+<h2>64　最高权表示</h2>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，<span class="tex">V</span> 为有限维复表示空间，并在本章明确固定一个正根系统。</p>
+<h3>64.1 选择正根</h3>
+<p>固定正根系统</p>
+<div class="tex">\Phi^+.</div>
+<p>相应根空间</p>
+<div class="tex">\mathfrak g_\alpha,
+\qquad
+\alpha\in\Phi^+</div>
+<p>称为正根方向。</p>
+<h3>64.2 最高权向量</h3>
+<p>若非零向量</p>
+<div class="tex">v_\lambda\in V_\lambda</div>
+<p>满足对所有正根 <span class="tex">\alpha</span>，</p>
+<div class="tex">\mathfrak g_\alpha\cdot v_\lambda=0,</div>
+<p>则称 <span class="tex">v_\lambda</span> 为最高权向量，<span class="tex">\lambda</span> 为最高权。</p>
+<h3>64.3 分类思想</h3>
+<p>对有限维复半单李代数：</p>
+<ul>
+<li>每个有限维不可约表示有唯一最高权；</li>
+<li>允许出现的最高权正是支配整权；</li>
+<li>不同最高权对应不同不可约表示。</li>
+</ul>
+<p>因此有限维不可约表示的分类被转化为权格中的离散组合问题。</p>
+<h2>65　<span class="tex">\mathfrak{sl}_2</span> 的有限维不可约表示</h2>
+<h3>65.1 分类</h3>
+<p>对每个非负整数</p>
+<div class="tex">n\in\mathbb Z_{\ge0},</div>
+<p>存在唯一到同构为止的 <span class="tex">(n+1)</span> 维不可约 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 表示。</p>
+<h3>65.2 权</h3>
+<p>其权为</p>
+<div class="tex">n,\ n-2,\ n-4,\ \dots,\ -n.</div>
+<p>每个权空间都是一维的。</p>
+<h3>65.3 升降算子</h3>
+<p>在标准记号中，</p>
+<div class="tex">E</div>
+<p>把权提高 <span class="tex">2</span>，</p>
+<div class="tex">F</div>
+<p>把权降低 <span class="tex">2</span>。</p>
+<p>这就是“升降算子”结构的代数来源。</p>
+<h2>66　普遍包络代数</h2>
+<h3>66.1 为什么需要包络代数</h3>
+<p>李代数只给出括号</p>
+<div class="tex">[X,Y],</div>
+<p>而没有一般的结合乘法。</p>
+<p>为了把李代数表示转化成结合代数模理论，引入普遍包络代数。</p>
+<h3>66.2 张量代数</h3>
+<p>设 <span class="tex">\mathfrak g</span> 为向量空间。</p>
+<p>其张量代数为</p>
+<div class="tex">T(\mathfrak g)
+=
+\bigoplus_{k=0}^\infty
+\mathfrak g^{\otimes k}.</div>
+<h3>66.3 定义</h3>
+<p>令 <span class="tex">I</span> 为由所有元素</p>
+<div class="tex">X\otimes Y
+-
+Y\otimes X
+-
+[X,Y]</div>
+<p>生成的双边理想。</p>
+<p>定义</p>
+<div class="tex">\boxed{
+U(\mathfrak g)
+=
+T(\mathfrak g)/I.
+}</div>
+<p>称为 <span class="tex">\mathfrak g</span> 的普遍包络代数。</p>
+<h3>66.4 核心关系</h3>
+<p>在 <span class="tex">U(\mathfrak g)</span> 中，</p>
+<div class="tex">XY-YX=[X,Y].</div>
+<p>因此李括号被实现为一个结合代数中的交换子。</p>
+<h2>67　Poincaré--Birkhoff--Witt 定理</h2>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维李代数，并从张量代数 <span class="tex">T(\mathfrak g)</span> 出发讨论 Poincaré--Birkhoff--Witt 定理。</p>
+<h3>67.1 基本形式</h3>
+<p>设</p>
+<div class="tex">X_1,\dots,X_n</div>
+<p>是有限维李代数 <span class="tex">\mathfrak g</span> 的有序基。</p>
+<p>Poincaré--Birkhoff--Witt 定理断言，有序单项式</p>
+<div class="tex">X_1^{k_1}X_2^{k_2}\cdots X_n^{k_n},
+\qquad
+k_i\in\mathbb Z_{\ge0},</div>
+<p>构成 <span class="tex">U(\mathfrak g)</span> 的向量空间基。</p>
+<h3>67.2 意义</h3>
+<p>Poincaré--Birkhoff--Witt 定理保证把 <span class="tex">\mathfrak g</span> 嵌入 <span class="tex">U(\mathfrak g)</span> 时不会因为加入结合乘法而意外产生新的线性关系。</p>
+<p>它是李代数表示论的基础定理之一。</p>
+
+
+
+
+   <nav class="turn"><a href="lie-59.html"><small>← 上一篇</small>反射与 Dynkin 图</a><a href="lie-68.html"><small>下一篇 →</small>从李代数表示回到李群</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

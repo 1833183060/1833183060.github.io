@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>向量丛上的联络 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item here" href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　17 </div>
+   <h1>向量丛上的联络</h1>
+   <h2>111　向量丛</h2>
+<h3>111.1. 光滑实向量丛的定义</h3>
+<p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">E</span> 是光滑流形，<span class="tex">π</span> 是光滑满射</p>
+<div class="tex">\pi:E\to M.</div>
+<p>称 <span class="tex">(E,\pi,M)</span> 为 rank <span class="tex">r</span> 的光滑实向量丛，如果满足：</p>
+<ol>
+<li>对每个 <span class="tex">p\in M</span>，fiber</li>
+</ol>
+<div class="tex">E_p:=\pi^{-1}(p)</div>
+<p>被赋予一个 <span class="tex">r</span> 维实向量空间结构；</p>
+<ol start="2">
+<li>对每个 <span class="tex">p\in M</span>，存在包含 <span class="tex">p</span> 的开邻域 <span class="tex">U\subset M</span> 和一个微分同胚</li>
+</ol>
+<div class="tex">\Phi_U:\pi^{-1}(U)\to U\times\mathbb R^r</div>
+<p>使得</p>
+<div class="tex">\operatorname{FirstProjection}\circ\Phi_U=\pi,</div>
+<p>并且对每个 <span class="tex">q\in U</span>，限制</p>
+<div class="tex">\Phi_U|_{E_q}:E_q\to\{q\}\times\mathbb R^r</div>
+<p>在去掉第一分量后是线性同构。</p>
+<p>这样的 <span class="tex">\Phi_U</span> 称为 local trivialization。</p>
+<p>后文每一次使用向量丛时都说明它是有限秩光滑实向量丛还是光滑复向量丛，不设置默认纤维域。</p>
+<h3>111.2. 基本例子</h3>
+<p>典型例子包括：</p>
+<pre><code class="language-text">trivial bundle M × R^r
+TM
+T*M
+T^r_sM
+normal bundle NM
+</code></pre>
+<p>其中切丛 <span class="tex">TM</span> 和余切丛 <span class="tex">T^*M</span> 已在前文定义。</p>
+<h3>111.3. 截面</h3>
+<p>向量丛 <span class="tex">\pi:E\to M</span> 的光滑截面是光滑映射</p>
+<div class="tex">s:M\to E</div>
+<p>满足</p>
+<div class="tex">\boxed{
+\pi\circ s=\operatorname{IdentityMap}_M.
+}</div>
+<p>因此对每个 <span class="tex">p\in M</span>：</p>
+<div class="tex">s(p)\in E_p.</div>
+<p>所有光滑截面组成实向量空间，记为</p>
+<div class="tex">\boxed{\Gamma(E)}.</div>
+<p>它还是 <span class="tex">C^\infty(M,\mathbb R)</span>-模，因为对 <span class="tex">f\in C^\infty(M,\mathbb R)</span>、<span class="tex">s\in\Gamma(E)</span>，可以逐点定义</p>
+<div class="tex">(fs)(p):=f(p)s(p).</div>
+<h2>112　Transition functions</h2>
+<p>设</p>
+<div class="tex">\Phi_\alpha:\pi^{-1}(U_\alpha)\to U_\alpha\times\mathbb R^r,
+\qquad
+\Phi_\beta:\pi^{-1}(U_\beta)\to U_\beta\times\mathbb R^r</div>
+<p>是两个局部平凡化，并令</p>
+<div class="tex">U_{\alpha\beta}:=U_\alpha\cap U_\beta.</div>
+<p>在重叠区域上，复合</p>
+<div class="tex">\Phi_\alpha\circ\Phi_\beta^{-1}:
+U_{\alpha\beta}\times\mathbb R^r
+\to
+U_{\alpha\beta}\times\mathbb R^r</div>
+<p>保持 base point 不变，而且在每个 fiber 上线性。记</p>
+<div class="tex">\operatorname{GeneralLinearGroup}(r,\mathbb R)
+:=
+\{A\in\operatorname{Matrices}_{r\times r}(\mathbb R):\det A\neq0\},</div>
+<p>即 <span class="tex">\mathbb R^r</span> 的所有可逆线性自同构在标准基下的矩阵组成的群。它是 <span class="tex">\mathbb R^{r^2}</span> 的开子集，因而具有自然光滑流形结构。</p>
+<p>因此存在唯一光滑映射</p>
+<div class="tex">\boxed{
+g_{\alpha\beta}:U_{\alpha\beta}\to \operatorname{GeneralLinearGroup}(r,\mathbb R)
+}</div>
+<p>使</p>
+<div class="tex">\Phi_\alpha\circ\Phi_\beta^{-1}(p,v)
+=
+\bigl(p,g_{\alpha\beta}(p)v\bigr).</div>
+<p><span class="tex">g_{\alpha\beta}</span> 称为 transition function。</p>
+<p>在三重交集上满足 cocycle 条件：</p>
+<div class="tex">\boxed{
+g_{\alpha\beta}(p)g_{\beta\gamma}(p)
+=
+g_{\alpha\gamma}(p).
+}</div>
+<p>并且</p>
+<div class="tex">g_{\alpha\alpha}(p)=\operatorname{IdentityMatrix}_r,
+\qquad
+g_{\beta\alpha}=g_{\alpha\beta}^{-1}.</div>
+<p>向量丛的全局非平凡性可以编码在这些 transition functions 中；局部平凡并不意味着全局同构于 <span class="tex">M\times\mathbb R^r</span>。</p>
+<h2>113　向量丛上的联络</h2>
+<h3>113.1. 定义</h3>
+<p>设 <span class="tex">\pi:E\to M</span> 是光滑向量丛。fiberwise tensor product bundle <span class="tex">T^*M\otimes E</span> 的 fiber 定义为</p>
+<div class="tex">(T^*M\otimes E)_p
+:=
+T_p^*M\otimes E_p;</div>
+<p>利用 <span class="tex">T^*M</span> 与 <span class="tex">E</span> 的局部平凡化，这些 fiber 具有自然的光滑向量丛结构。记</p>
+<div class="tex">\boxed{
+\Omega^1(M;E)
+:=
+\Gamma(T^*M\otimes E)
+}</div>
+<p>为 <span class="tex">E</span>-值 1-形式的空间。等价地，<span class="tex">A\in\Omega^1(M;E)</span> 在每个 <span class="tex">p</span> 给出线性映射</p>
+<div class="tex">A_p:T_pM\to E_p</div>
+<p>并且局部分量光滑。</p>
+<p><span class="tex">E</span> 上的一个 connection（协变导数）是一个 <span class="tex">\mathbb R</span>-线性映射</p>
+<div class="tex">\boxed{
+\nabla:\Gamma(E)\to\Omega^1(M;E)
+}</div>
+<p>满足 Leibniz 法则：对任意</p>
+<div class="tex">f\in C^\infty(M,\mathbb R),
+\qquad
+s\in\Gamma(E),</div>
+<p>有</p>
+<div class="tex">\boxed{
+\nabla(fs)
+=
+df\otimes s+f\nabla s.
+}</div>
+<h3>113.2. 沿向量场的协变导数</h3>
+<p>给定向量场 <span class="tex">X\in\Gamma(TM)</span>，定义</p>
+<div class="tex">\boxed{
+\nabla_Xs
+:=
+(\nabla s)(X)
+\in\Gamma(E).
+}</div>
+<p>于是 <span class="tex">\nabla_Xs</span> 满足：</p>
+<div class="tex">\nabla_{fX+gY}s
+=
+f\nabla_Xs+g\nabla_Ys,</div>
+<div class="tex">\nabla_X(as+bt)
+=
+a\nabla_Xs+b\nabla_Xt,
+\qquad a,b\in\mathbb R,</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\nabla_X(fs)
+=
+X(f)s+f\nabla_Xs.
+}</div>
+<h3>113.3. 与 Levi-Civita 联络的关系</h3>
+<p>当 <span class="tex">E=TM</span> 时，上述定义给出切丛上的一般 affine connection。若 <span class="tex">M</span> 还带黎曼度量 <span class="tex">g</span>，并要求该 connection 同时满足：</p>
+<ol>
+<li>metric compatibility；</li>
+<li>torsion free；</li>
+</ol>
+<p>则由第 11.2 节的唯一性定理得到 Levi-Civita connection。</p>
+<h2>114　局部标架中的联络系数 1-形式</h2>
+<p>设 <span class="tex">\pi:E\to M</span> 是秩为 <span class="tex">r</span> 的光滑实向量丛，<span class="tex">\nabla</span> 是 <span class="tex">E</span> 上的联络。取开集 <span class="tex">U\subset M</span> 和局部标架 <span class="tex">(e_j)_{j=1}^{r}</span>，即对每个 <span class="tex">p\in U</span>，<span class="tex">(e_j(p))_{j=1}^{r}</span> 是 <span class="tex">E_p</span> 的一组基。</p>
+<p>对每个固定 <span class="tex">j\in\{1,\ldots,r\}</span>，存在唯一的一族普通 1-形式</p>
+<div class="tex">(\omega^i{}_j)_{i=1}^{r},
+\qquad
+\omega^i{}_j\in\Omega^1(U),</div>
+<p>使得</p>
+<div class="tex">\boxed{
+\nabla e_j
+=
+\sum_{i=1}^{r}\omega^i{}_j\otimes e_i.
+}</div>
+<p>这些 <span class="tex">r^2</span> 个 1-形式就是联络在当前局部标架中的系数 1-形式。本文件不再把它们额外压缩成一个矩阵符号。</p>
+<p>若截面 <span class="tex">s\in\Gamma(E|_U)</span> 唯一写成</p>
+<div class="tex">s
+=
+\sum_{j=1}^{r}s^j e_j,</div>
+<p>其中 <span class="tex">s^j\in C^\infty(U,\mathbb R)</span>，则</p>
+<div class="tex">\boxed{
+\nabla s
+=
+\sum_{i=1}^{r}
+\left(
+ ds^i
+ +
+ \sum_{j=1}^{r}\omega^i{}_j s^j
+\right)
+\otimes e_i.
+}</div>
+<h2>115　向量丛联络的曲率</h2>
+<h3>115.1. 曲率算子</h3>
+<p>设 <span class="tex">\pi:E\to M</span> 是光滑向量丛，<span class="tex">\nabla</span> 是 <span class="tex">E</span> 上的联络。对 <span class="tex">X,Y\in\Gamma(TM)</span> 和 <span class="tex">s\in\Gamma(E)</span>，定义</p>
+<div class="tex">\boxed{
+\operatorname{ConnectionCurvature}_\nabla(X,Y)s
+:=
+\nabla_X(\nabla_Ys)
+-
+\nabla_Y(\nabla_Xs)
+-
+\nabla_{[X,Y]}s.
+}</div>
+<p>这个对象对 <span class="tex">X,Y,s</span> 在适当意义下都是 <span class="tex">C^\infty(M,\mathbb R)</span>-线性的，因此定义一个 <span class="tex">\operatorname{Endomorphism}(E)</span>-值 2-形式。</p>
+<h3>115.2. Covariant exterior derivative</h3>
+<p>联络唯一延拓为一族线性映射</p>
+<div class="tex">\operatorname{CovariantExteriorDerivative}_\nabla:
+\Omega^k(M;E)
+\to
+\Omega^{k+1}(M;E),</div>
+<p>满足：对 <span class="tex">\alpha\in\Omega^k(M)</span> 和 <span class="tex">s\in\Gamma(E)</span>，</p>
+<div class="tex">\boxed{
+\operatorname{CovariantExteriorDerivative}_\nabla(\alpha\otimes s)
+=
+d\alpha\otimes s
++(-1)^k\alpha\wedge\nabla s.
+}</div>
+<p>对 <span class="tex">s\in\Gamma(E)</span>，复合 <span class="tex">\operatorname{CovariantExteriorDerivative}_\nabla\circ \operatorname{CovariantExteriorDerivative}_\nabla</span> 满足</p>
+<div class="tex">\boxed{
+\bigl((\operatorname{CovariantExteriorDerivative}_\nabla\circ \operatorname{CovariantExteriorDerivative}_\nabla)s\bigr)(X,Y)
+=
+\operatorname{ConnectionCurvature}_\nabla(X,Y)s.
+}</div>
+<p>这里直接写出复合，不使用“<span class="tex">\nabla^2</span>”作为缩写。</p>
+<h3>115.3. 局部曲率系数 2-形式</h3>
+<p>继续使用第 114 节的局部标架和联络系数 1-形式。对每个 <span class="tex">i,j\in\{1,\ldots,r\}</span>，定义 2-形式</p>
+<div class="tex">\boxed{
+\Omega^i{}_j
+:=
+d\omega^i{}_j
++
+\sum_{k=1}^{r}
+\omega^i{}_k\wedge\omega^k{}_j.
+}</div>
+<p>这 <span class="tex">r^2</span> 个 2-形式完整记录当前局部标架中的曲率。本文件不再使用 <span class="tex">d\omega+\omega\wedge\omega</span> 这样的矩阵压缩写法。</p>
+<h2>116　Cartan 第一结构方程</h2>
+<p>设 <span class="tex">(M^n,g)</span> 是黎曼流形，<span class="tex">\nabla</span> 是 Levi-Civita 联络。在开集 <span class="tex">U\subset M</span> 上取局部 <span class="tex">g</span>-正交标准标架 <span class="tex">(e_i)_{i=1}^{n}</span>，并取唯一对偶 1-形式族 <span class="tex">(\theta^i)_{i=1}^{n}</span>，满足对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，</p>
+<div class="tex">\theta^i(e_j)
+=
+\begin{cases}
+1,&amp;i=j,\\
+0,&amp;i\ne j.
+\end{cases}</div>
+<p>定义联络系数 1-形式 <span class="tex">(\omega^i{}_j)_{1\le i,j\le n}</span> 使得</p>
+<div class="tex">\nabla e_j
+=
+\sum_{i=1}^{n}\omega^i{}_j\otimes e_i.</div>
+<p>由于标架正交且 <span class="tex">\nabla</span> 与 <span class="tex">g</span> 相容，对每个 <span class="tex">i,j</span> 有</p>
+<div class="tex">\boxed{
+\omega^i{}_j+\omega^j{}_i=0.
+}</div>
+<p>Levi-Civita 联络无挠等价于：对每个 <span class="tex">i\in\{1,\ldots,n\}</span>，</p>
+<div class="tex">\boxed{
+d\theta^i
++
+\sum_{j=1}^{n}
+\omega^i{}_j\wedge\theta^j
+=0.
+}</div>
+<p>这就是 Cartan 第一结构方程。</p>
+<h2>117　Cartan 第二结构方程</h2>
+<p>继续使用第 116 节的局部正交标准标架和联络系数 1-形式。对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，定义曲率系数 2-形式</p>
+<div class="tex">\boxed{
+\Omega^i{}_j
+=
+d\omega^i{}_j
++
+\sum_{k=1}^{n}
+\omega^i{}_k\wedge\omega^k{}_j.
+}</div>
+<p>这就是 Cartan 第二结构方程。</p>
+<p>对每个 <span class="tex">j,k,l\in\{1,\ldots,n\}</span>，唯一存在实值函数 <span class="tex">(R^i{}_{jkl})_{i=1}^{n}</span>，使得</p>
+<div class="tex">R(e_k,e_l)e_j
+=
+\sum_{i=1}^{n}R^i{}_{jkl}e_i.</div>
+<p>于是对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，</p>
+<div class="tex">\boxed{
+\Omega^i{}_j
+=
+\frac12
+\sum_{k=1}^{n}
+\sum_{l=1}^{n}
+R^i{}_{jkl}\,\theta^k\wedge\theta^l.
+}</div>
+
+
+
+
+   <nav class="turn"><a href="differential-100.html"><small>← 上一篇</small>完备性和比较定理</a><a href="differential-118.html"><small>下一篇 →</small>主丛、示性类与曲率</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

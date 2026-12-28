@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲线能量与第一变分 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item here" href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　05 </div>
+   <h1>曲线能量与第一变分</h1>
+   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
+<h2>21　曲线长度与曲线能量</h2>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:[a,b]\to M</span> 是分段 <span class="tex">C^1</span> 曲线。</p>
+<h3>21.1. 曲线长度</h3>
+<p>定义曲线 <span class="tex">\gamma</span> 的黎曼长度为</p>
+<div class="tex">\boxed{
+\operatorname{CurveLength}_g(\gamma)
+:=
+\int_a^b
+\left\|
+\frac{d\gamma}{dt}(t)
+\right\|_{g,\gamma(t)}
+\,dt.
+}</div>
+<h3>21.2. 曲线能量</h3>
+<p>定义曲线 <span class="tex">\gamma</span> 在给定参数区间 <span class="tex">[a,b]</span> 上的能量为</p>
+<div class="tex">\boxed{
+\operatorname{CurveEnergy}_g(\gamma)
+:=
+\frac12
+\int_a^b
+g_{\gamma(t)}
+\left(
+\frac{d\gamma}{dt}(t),
+\frac{d\gamma}{dt}(t)
+\right)
+\,dt.
+}</div>
+<h3>21.3. 曲线长度与曲线能量的关系</h3>
+<p>对函数</p>
+<div class="tex">t
+\longmapsto
+\left\|
+\frac{d\gamma}{dt}(t)
+\right\|_{g,\gamma(t)}</div>
+<p>应用 Cauchy--Schwarz 不等式，得到</p>
+<div class="tex">\boxed{
+\operatorname{CurveLength}_g(\gamma)^2
+\le
+2(b-a)\operatorname{CurveEnergy}_g(\gamma).
+}</div>
+<p>等号成立，当且仅当速度长度函数</p>
+<div class="tex">t
+\longmapsto
+\left\|
+\frac{d\gamma}{dt}(t)
+\right\|_{g,\gamma(t)}</div>
+<p>在各个 <span class="tex">C^1</span> 光滑分段上几乎处处为同一个常数；若 <span class="tex">\gamma</span> 是光滑正则曲线，则这等价于 <span class="tex">\gamma</span> 具有常数速度。</p>
+<p>曲线能量的被积函数不含平方根，因此其变分计算比长度更直接。固定端点和固定参数区间时，使用仿射参数的测地线是曲线能量泛函的临界点；第 22 节会严格推出这一结论。</p>
+<h2>22　第一变分公式</h2>
+<h3>22.1. 光滑变分与变分向量场</h3>
+<p>设 <span class="tex">\varepsilon&gt;0</span>，一个光滑变分是光滑映射</p>
+<div class="tex">F:(-\varepsilon,\varepsilon)\times[a,b]\to M.</div>
+<p>对固定 <span class="tex">s</span>，定义</p>
+<div class="tex">\gamma_s(t):=F(s,t).</div>
+<p>中央曲线为</p>
+<div class="tex">\gamma(t):=\gamma_0(t)=F(0,t).</div>
+<p>变分向量场是沿 <span class="tex">\gamma</span> 的向量场</p>
+<div class="tex">\boxed{
+V(t)
+:=
+\left.
+\frac{\partial F}{\partial s}
+\right|_{(0,t)}
+\in
+T_{\gamma(t)}M.
+}</div>
+<p>若存在固定点 <span class="tex">p,q\in M</span> 使对所有 <span class="tex">s</span>：</p>
+<div class="tex">F(s,a)=p,
+\qquad
+F(s,b)=q,</div>
+<p>则称为固定端点变分，此时必有</p>
+<div class="tex">V(a)=V(b)=0.</div>
+<h3>22.2. 能量第一变分</h3>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">F:(-\varepsilon,\varepsilon)\times[a,b]\to M</span> 是第 22.1 节定义的光滑变分，<span class="tex">\gamma(t)=F(0,t)</span> 是中央曲线，并令</p>
+<div class="tex">V(t)
+=
+\left.\frac{\partial F}{\partial s}\right|_{(0,t)}.</div>
+<p>能量函数是</p>
+<div class="tex">\operatorname{CurveEnergy}_g(\gamma_s)
+=
+\frac12\int_a^b
+g_{\gamma_s(t)}\left(
+\frac{d\gamma_s}{dt}(t),
+\frac{d\gamma_s}{dt}(t)
+\right)dt.</div>
+<p>Levi-Civita 联络的无挠性和度量相容性给出</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\left.\frac{d}{ds}\operatorname{CurveEnergy}_g(\gamma_s)\right|_{s=0}
+={}&amp;
+g_{\gamma(b)}\left(
+V(b),
+\frac{d\gamma}{dt}(b)
+\right)
+-
+g_{\gamma(a)}\left(
+V(a),
+\frac{d\gamma}{dt}(a)
+\right)
+\\
+&amp;-
+\int_a^b
+g_{\gamma(t)}\left(
+V(t),
+\left(
+\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}
+\right)_{\gamma(t)}
+\right)dt.
+\end{aligned}
+}</div>
+<p>若变分固定端点，则 <span class="tex">V(a)=V(b)=0</span>，所以</p>
+<div class="tex">\boxed{
+\left.\frac{d}{ds}\operatorname{CurveEnergy}_g(\gamma_s)\right|_{s=0}
+=
+-
+\int_a^b
+g_{\gamma(t)}\left(
+V(t),
+\left(
+\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}
+\right)_{\gamma(t)}
+\right)dt.
+}</div>
+<p>每一个满足 <span class="tex">V(a)=V(b)=0</span> 的光滑沿曲线向量场都可以实现为某个固定端点变分的变分场。因此中央曲线 <span class="tex">\gamma</span> 是固定端点能量泛函的临界曲线，当且仅当对每个这样的变分都有</p>
+<div class="tex">\left.\frac{d}{ds}\operatorname{CurveEnergy}_g(\gamma_s)\right|_{s=0}=0.</div>
+<p>由变分法基本引理，这等价于</p>
+<div class="tex">\boxed{
+\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.
+}</div>
+<p>所以固定端点路径空间中的光滑能量临界曲线恰是使用仿射参数的测地线。</p>
+<h2>23　长度第一变分</h2>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，设 <span class="tex">\gamma:[a,b]\to M</span> 是光滑正则曲线，即</p>
+<div class="tex">\frac{d\gamma}{dt}(t)\ne0,
+\qquad
+t\in[a,b].</div>
+<p>定义沿 <span class="tex">\gamma</span> 的单位切向量场 <span class="tex">\operatorname{UnitTangentField}_{\gamma}</span> 为</p>
+<div class="tex">\boxed{
+\operatorname{UnitTangentField}_{\gamma}(t)
+:=
+\frac{
+\frac{d\gamma}{dt}(t)
+}{
+\sqrt{
+g_{\gamma(t)}\left(
+\frac{d\gamma}{dt}(t),
+\frac{d\gamma}{dt}(t)
+\right)
+}
+}.
+}</div>
+<p>设 <span class="tex">F:(-\varepsilon,\varepsilon)\times[a,b]\to M</span> 是光滑变分，<span class="tex">\gamma_s(t)=F(s,t)</span>，并令 <span class="tex">V(t)=\left.\frac{\partial F}{\partial s}\right|_{(0,t)}</span>。则长度第一变分为</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\left.\frac{d}{ds}\operatorname{CurveLength}_g(\gamma_s)\right|_{s=0}
+={}&amp;
+g_{\gamma(b)}(V(b),U(b))
+-
+g_{\gamma(a)}(V(a),U(a))
+\\
+&amp;-
+\int_a^b
+ g_{\gamma(t)}\left(
+ V(t),
+ \left(\nabla_{\frac{d\gamma}{dt}}\operatorname{UnitTangentField}_{\gamma}\right)_{\gamma(t)}
+ \right)dt.
+\end{aligned}
+}</div>
+<p>若变分固定端点，则 <span class="tex">V(a)=V(b)=0</span>，所以</p>
+<div class="tex">\boxed{
+\left.\frac{d}{ds}\operatorname{CurveLength}_g(\gamma_s)\right|_{s=0}
+=
+-
+\int_a^b
+ g_{\gamma(t)}\left(
+ V(t),
+ \left(\nabla_{\frac{d\gamma}{dt}}\operatorname{UnitTangentField}_{\gamma}\right)_{\gamma(t)}
+ \right)dt.
+}</div>
+<p>因此正则曲线是固定端点长度泛函的临界曲线，当且仅当</p>
+<div class="tex">\nabla_{\frac{d\gamma}{dt}}\operatorname{UnitTangentField}_{\gamma}=0.</div>
+<p>如果 <span class="tex">\gamma</span> 进一步具有常数速度 <span class="tex">c&gt;0</span>，也就是对每个 <span class="tex">t\in[a,b]</span> 都有</p>
+<div class="tex">\sqrt{
+g_{\gamma(t)}\left(
+\frac{d\gamma}{dt}(t),
+\frac{d\gamma}{dt}(t)
+\right)
+}
+=c,</div>
+<p>那么</p>
+<div class="tex">\operatorname{UnitTangentField}_{\gamma}(t)=\frac1c\frac{d\gamma}{dt}(t),</div>
+<p>从而</p>
+<div class="tex">\nabla_{\frac{d\gamma}{dt}}\operatorname{UnitTangentField}_{\gamma}=0
+\quad\Longleftrightarrow\quad
+\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.</div>
+<p>所以在常速参数下，长度临界条件与测地线方程等价。</p>
+<h2>24　Euler--Lagrange 方程与测地线方程</h2>
+<p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，设</p>
+<div class="tex">\gamma:[a,b]\to M</div>
+<p>是光滑曲线，并假设 <span class="tex">\gamma([a,b])</span> 包含在一个坐标邻域 <span class="tex">U\subset M</span> 中。取坐标图</p>
+<div class="tex">\varphi:U\to \varphi(U)\subset\mathbb R^n,</div>
+<p>并按照第 0.3 节把坐标函数写成</p>
+<div class="tex">x^i:U\to\mathbb R,
+\qquad
+ i\in\{1,\ldots,n\}.</div>
+<p>对每个 <span class="tex">t\in[a,b]</span> 和每个 <span class="tex">i\in\{1,\ldots,n\}</span>，定义曲线的第 <span class="tex">i</span> 个坐标分量函数</p>
+<div class="tex">\boxed{
+x^i_\gamma(t):=x^i(\gamma(t)).
+}</div>
+<p>为了避免把流形上的点、坐标像和坐标分量混在一起，定义坐标像曲线</p>
+<div class="tex">\boxed{
+\operatorname{CoordinateCurve}_\gamma
+:=
+\varphi\circ\gamma:
+[a,b]\to\varphi(U)\subset\mathbb R^n.
+}</div>
+<p>其第 <span class="tex">i</span> 个实值分量正是 <span class="tex">x^i_\gamma</span>。</p>
+<p>对每个 <span class="tex">\xi\in\varphi(U)</span>，令</p>
+<div class="tex">p_\xi:=\varphi^{-1}(\xi)\in U.</div>
+<p>第 10.3 节定义的度量分量函数在坐标像中可以写成</p>
+<div class="tex">g_{ij}\circ\varphi^{-1}:
+\varphi(U)\to\mathbb R,
+\qquad
+ i,j\in\{1,\ldots,n\}.</div>
+<p>定义当前坐标图中的能量 Lagrangian 为光滑函数</p>
+<div class="tex">\boxed{
+\operatorname{EnergyLagrangian}_g:
+\varphi(U)\times\mathbb R^n\to\mathbb R
+}</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\operatorname{EnergyLagrangian}_g(\xi,\eta)
+:=
+\frac12
+\sum_{i=1}^{n}
+\sum_{j=1}^{n}
+(g_{ij}\circ\varphi^{-1})(\xi)\,\eta^i\eta^j,
+}</div>
+<p>其中</p>
+<div class="tex">\xi=(\xi^i)_{i=1}^{n}\in\varphi(U),
+\qquad
+\eta=(\eta^i)_{i=1}^{n}\in\mathbb R^n.</div>
+<p>于是曲线能量在当前坐标图中写成</p>
+<div class="tex">\operatorname{CurveEnergy}_g(\gamma)
+=
+\int_a^b
+\operatorname{EnergyLagrangian}_g
+\left(
+\operatorname{CoordinateCurve}_\gamma(t),
+\frac{d\operatorname{CoordinateCurve}_\gamma}{dt}(t)
+\right)dt.</div>
+<p>对每个固定自由指标</p>
+<div class="tex">k\in\{1,\ldots,n\},</div>
+<p>Euler--Lagrange 方程完整写成</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;\frac{d}{dt}
+\left[
+\frac{\partial\operatorname{EnergyLagrangian}_g}{\partial\eta^k}
+\left(
+\operatorname{CoordinateCurve}_\gamma(t),
+\frac{d\operatorname{CoordinateCurve}_\gamma}{dt}(t)
+\right)
+\right]
+\\
+&amp;\qquad-
+\frac{\partial\operatorname{EnergyLagrangian}_g}{\partial\xi^k}
+\left(
+\operatorname{CoordinateCurve}_\gamma(t),
+\frac{d\operatorname{CoordinateCurve}_\gamma}{dt}(t)
+\right)
+=0.
+\end{aligned}
+}</div>
+<p>这里 <span class="tex">\xi^k</span> 与 <span class="tex">\eta^k</span> 分别是 <span class="tex">\varphi(U)</span> 和第二个因子 <span class="tex">\mathbb R^n</span> 上的第 <span class="tex">k</span> 个标准坐标变量；它们不是流形 <span class="tex">M</span> 上的坐标函数本身。</p>
+<p>把第 10.3 节的 Christoffel 系数公式代入并逐项整理，可以得到：对每个</p>
+<div class="tex">k\in\{1,\ldots,n\},</div>
+<p>以及每个 <span class="tex">t\in[a,b]</span>，</p>
+<div class="tex">\boxed{
+\frac{d^2x^k_\gamma}{dt^2}(t)
++
+\sum_{i=1}^{n}
+\sum_{j=1}^{n}
+\Gamma^k_{ij}(\gamma(t))
+\frac{dx^i_\gamma}{dt}(t)
+\frac{dx^j_\gamma}{dt}(t)
+=0.
+}</div>
+<p>这正是第 17.1 节的测地线方程。因此能量泛函的 Euler--Lagrange 方程与 Levi-Civita 联络定义的测地线方程一致。</p>
+<h2>25　测地线初值问题</h2>
+<p>固定 <span class="tex">(M,g)</span> 和其 Levi-Civita 联络。给定</p>
+<div class="tex">p\in M,
+\qquad
+v\in T_pM,</div>
+<p>考虑初值问题</p>
+<div class="tex">\boxed{
+\gamma(0)=p,
+\qquad
+\frac{d\gamma}{dt}(0)=v,
+\qquad
+\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.
+}</div>
+<p>在任意局部坐标中，第 17.1 节把它化成一个光滑系数的二阶常微分方程组。将 <span class="tex">x</span> 与 <span class="tex">\frac{dx}{dt}</span> 一起作为一阶系统变量后，普通常微分方程的局部存在唯一性定理给出：存在含 <span class="tex">0</span> 的开区间 <span class="tex">I</span> 和唯一测地线</p>
+<div class="tex">\gamma_{p,v}:I\to M</div>
+<p>满足上述初值。</p>
+<p>进一步，将所有局部解按唯一性拼接，可得到唯一最大测地线</p>
+<div class="tex">\gamma_{p,v}:I_{p,v}\to M,</div>
+<p>其中 <span class="tex">I_{p,v}\subset\mathbb R</span> 是含 <span class="tex">0</span> 的最大开区间。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-16.html"><small>← 上一篇</small>从圆柱到球面的测地线</a><a href="differential-26.html"><small>下一篇 →</small>指数映射与正规坐标</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

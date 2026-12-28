@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>距离、完备性和 Jacobi 场 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item here" href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　07 </div>
+   <h1>距离、完备性和 Jacobi 场</h1>
+   <h2>33　黎曼距离与距离函数</h2>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形。若 <span class="tex">p,q\in M</span> 位于同一道路连通分支中，定义黎曼距离</p>
+<div class="tex">\boxed{
+d_g(p,q)
+:=
+\inf
+\left\{
+\operatorname{CurveLength}_g(\gamma):
+\gamma
+\text{ 是从 }p\text{ 到 }q
+\text{ 的分段 }C^1\text{ 曲线}
+\right\}.
+}</div>
+<p>如果 <span class="tex">M</span> 连通，则任意两点之间存在分段光滑曲线，所以 <span class="tex">d_g(p,q)&lt;\infty</span>。可以证明 <span class="tex">d_g</span> 满足度量的三个公理，并且由 <span class="tex">d_g</span> 诱导的拓扑与 <span class="tex">M</span> 原来的流形拓扑相同。</p>
+<p>固定 <span class="tex">p\in M</span>。若</p>
+<div class="tex">\exp_p:\Omega\to U</div>
+<p>是正规邻域微分同胚，并且</p>
+<div class="tex">q=\exp_p(v),
+\qquad
+v\in\Omega,</div>
+<p>则第 32 节给出</p>
+<div class="tex">\boxed{
+d_g(p,q)=\|v\|_{g,p}.
+}</div>
+<p>在 <span class="tex">U\setminus\{p\}</span> 上定义实值函数</p>
+<div class="tex">r:U\setminus\{p\}\to\mathbb R,
+\qquad
+r(q):=d_g(p,q).</div>
+<p>第 77.2 节定义的黎曼梯度满足</p>
+<div class="tex">\boxed{
+\operatorname{Gradient}_g(r)(q)
+=
+d(\exp_p)_{r(q)u(q)}
+\left(
+\iota_{r(q)u(q)}^{T_pM}(u(q))
+\right),
+}</div>
+<p>其中 <span class="tex">u(q)\in T_pM</span> 是第 31 节唯一确定的单位向量，满足</p>
+<div class="tex">q=\exp_p(r(q)u(q)).</div>
+<p>进一步，</p>
+<div class="tex">\boxed{
+\left\|
+\operatorname{Gradient}_g(r)(q)
+\right\|_{g,q}
+=
+1.
+}</div>
+<p>距离函数在一般全局区域上可能在 <span class="tex">\operatorname{CutLocus}_p</span> 处失去光滑性，所以这些微分公式只能在避开 <span class="tex">p</span> 和割迹、且指数映射仍给出正规坐标的区域中使用。</p>
+<h2>34　局部最短与全局最短</h2>
+<p>测地线满足：</p>
+<div class="tex">\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.</div>
+<p>它一定在足够短的区间内局部最短。</p>
+<p>但不一定全局最短。</p>
+<p>球面上，大圆弧超过半圈以后仍然是测地线，但已经不是两点之间的最短路径。</p>
+<p>因此必须区分：</p>
+<pre><code class="language-text">geodesic
+local minimizer
+global minimizer
+</code></pre>
+<h2>35　完备性与 Hopf–Rinow 定理</h2>
+<h3>35.1. 测地完备</h3>
+<p>若任意初始条件：</p>
+<div class="tex">(p,v)\in TM</div>
+<p>对应的测地线都能定义在：</p>
+<div class="tex">(-\infty,\infty),</div>
+<p>则称 <span class="tex">M</span> 测地完备。</p>
+<h3>35.2. 度量完备</h3>
+<p>若度量空间：</p>
+<div class="tex">(M,d)</div>
+<p>中任意 Cauchy 序列都收敛于 <span class="tex">M</span> 内，则称 <span class="tex">(M,d)</span> 完备。</p>
+<h3>35.3. Hopf–Rinow 定理</h3>
+<p>设 <span class="tex">(M,g)</span> 是<strong>连通、有限维、无边界</strong>的黎曼流形，<span class="tex">d_g</span> 是由 <span class="tex">g</span> 诱导的黎曼距离。则下列条件等价：</p>
+<ol>
+<li>度量空间 <span class="tex">(M,d_g)</span> 完备；</li>
+<li><span class="tex">M</span> 测地完备，即每条最大测地线的定义区间都是 <span class="tex">\mathbb R</span>；</li>
+<li>对每个 <span class="tex">p\in M</span>，指数映射的定义域满足</li>
+</ol>
+<div class="tex">\mathcal D_p=T_pM;</div>
+<ol start="4">
+<li><span class="tex">(M,d_g)</span> 是 proper metric space，即每个闭且有界的子集都是紧集。</li>
+</ol>
+<p>此外，只要这些等价条件成立，则任意 <span class="tex">p,q\in M</span> 之间存在一条长度等于 <span class="tex">d_g(p,q)</span> 的测地线段。</p>
+<p>这里第 4 条中的“闭”指黎曼距离诱导的度量拓扑中的闭子集。</p>
+<h2>36　为什么测地线会失去最短性</h2>
+<p>一条测地线从 <span class="tex">p</span> 出发，在足够短时一定最短。</p>
+<p>继续延长后可能因为两种本质不同的机制失去最短性：</p>
+<h4>机制 A：出现另一条同样短的测地线</h4>
+<p>这对应指数映射开始失去全局单射性。</p>
+<h4>机制 B：指数映射的微分退化</h4>
+<p>即：</p>
+<div class="tex">d(\exp_p)_v</div>
+<p>不再可逆。</p>
+<p>这与共轭点有关。</p>
+<p>理解这两个机制，是进入割点、Jacobi 场和第二变分的关键。</p>
+<h2>37　测地线变分与 Jacobi 场</h2>
+<h3>37.1. 测地线变分</h3>
+<p>设</p>
+<div class="tex">F:(-\varepsilon,\varepsilon)\times I\to M</div>
+<p>是光滑映射，并假设对每个固定 <span class="tex">s</span>，曲线</p>
+<div class="tex">\gamma_s(t):=F(s,t)</div>
+<p>都是仿射参数测地线。称 <span class="tex">F</span> 为 geodesic variation。</p>
+<p>中央测地线为</p>
+<div class="tex">\gamma(t):=F(0,t).</div>
+<p>定义沿 <span class="tex">\gamma</span> 的变分向量场</p>
+<div class="tex">\boxed{
+J(t)
+:=
+\left.
+\frac{\partial F}{\partial s}
+\right|_{(0,t)}
+\in T_{\gamma(t)}M.
+}</div>
+<p>由测地线变分产生的这种向量场称为 Jacobi field。</p>
+<h3>37.2. Jacobi 方程</h3>
+<p>使用第 15.2 节给出的 Riemann 曲率算子定义，对 geodesic variation 的变分场计算得到</p>
+<div class="tex">\boxed{
+\frac{D^2J}{dt^2}
++
+R(J,\frac{d\gamma}{dt})\frac{d\gamma}{dt}
+=0.
+}</div>
+<p>这里</p>
+<div class="tex">\frac{D^2J}{dt^2}
+:=
+\frac D{dt}
+\left(
+\frac{DJ}{dt}
+\right).</div>
+<p>反过来，沿给定测地线的每个 Jacobi field 局部都可以由某个测地线变分产生。</p>
+<h2>38　Jacobi 方程的几何意义</h2>
+<p>在平坦空间：</p>
+<div class="tex">R=0.</div>
+<p>于是：</p>
+<div class="tex">\frac{D^2J}{dt^2}=0.</div>
+<p>所以：</p>
+<div class="tex">J(t)
+=
+A+tB.</div>
+<p>邻近平行直线之间的距离按线性方式变化。</p>
+<p>在正曲率空间中，邻近测地线往往趋向重新汇聚。</p>
+<p>在负曲率空间中，邻近测地线往往更快分离。</p>
+<p>因此 Jacobi 场把：</p>
+<div class="tex">\boxed{
+\text{曲率}
+\longleftrightarrow
+\text{测地线偏离}
+}</div>
+<p>直接联系起来。</p>
+<h2>39　Jacobi 场的初值</h2>
+<p>Jacobi 方程是二阶线性 常微分方程。</p>
+<p>因此给定：</p>
+<div class="tex">J(0),</div>
+<p>以及：</p>
+<div class="tex">\frac{DJ}{dt}(0),</div>
+<p>唯一确定一个 Jacobi 场。</p>
+<p>特别地，若所有测地线从同一点 <span class="tex">p</span> 出发，则：</p>
+<div class="tex">J(0)=0.</div>
+
+
+
+
+   <nav class="turn"><a href="differential-26.html"><small>← 上一篇</small>指数映射与正规坐标</a><a href="differential-40.html"><small>下一篇 →</small>共轭点与第二变分</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

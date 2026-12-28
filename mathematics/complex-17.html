@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemann 曲面：从多值函数到新的底层空间 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item here" href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　17 </div>
+   <h1>Riemann 曲面：从多值函数到新的底层空间</h1>
+   <h3>17.1.1 从多值表达式到新的定义域</h3>
+<p>前面已经出现两个现象：</p>
+<ul>
+<li>在 <span class="tex">\mathbb C^\times</span> 上不存在全局单值全纯平方根；</li>
+<li>在 <span class="tex">\mathbb C^\times</span> 上不存在全局单值全纯对数。</li>
+</ul>
+<p>这并不表示局部平方根或局部对数不存在，而是表示把定义域固定为 <span class="tex">\mathbb C^\times</span> 时，局部分支沿闭路延拓后可能无法回到原来的分支。</p>
+<p>本讲将构造新的拓扑空间 <span class="tex">X</span>，并在这些空间上定义复坐标图，使原来的多值关系变成普通单值函数。</p>
+<p>“Riemann 曲面”这一术语将在第 17.3.1 节正式定义。在定义之前，本节只讨论集合、拓扑空间、连续映射和显式坐标，不提前使用尚未定义的复流形概念。</p>
+<h3>17.2.1 平方根空间及其显式全局坐标</h3>
+<p>定义集合</p>
+<div class="tex">X
+:=
+\left\{
+(z,w)\in\mathbb C^2:
+w^2=z
+\right\}.</div>
+<p>给 <span class="tex">X</span> 赋予 <span class="tex">\mathbb C^2</span> 子空间拓扑。</p>
+<p>定义映射</p>
+<div class="tex">\Phi:\mathbb C\to X,
+\qquad
+\Phi(w):=(w^2,w).</div>
+<p>它确实取值于 <span class="tex">X</span>，因为对每个 <span class="tex">w\in\mathbb C</span>，</p>
+<div class="tex">w^2=w^2.</div>
+<p>定义第二坐标限制映射</p>
+<div class="tex">G:X\to\mathbb C,
+\qquad
+G(z,w):=w.</div>
+<p>对每个 <span class="tex">w\in\mathbb C</span>，</p>
+<div class="tex">(G\circ\Phi)(w)
+=
+G(w^2,w)
+=
+w.</div>
+<p>对每个 <span class="tex">(z,w)\in X</span>，由 <span class="tex">z=w^2</span>，</p>
+<div class="tex">(\Phi\circ G)(z,w)
+=
+\Phi(w)
+=
+(w^2,w)
+=
+(z,w).</div>
+<p>所以 <span class="tex">\Phi</span> 与 <span class="tex">G</span> 互为逆映射。</p>
+<p><span class="tex">\Phi</span> 是从 <span class="tex">\mathbb C</span> 到 <span class="tex">\mathbb C^2</span> 的多项式映射后再限制值域到 <span class="tex">X</span>，因此连续。<span class="tex">G</span> 是 <span class="tex">\mathbb C^2</span> 的第二坐标投影限制到子空间 <span class="tex">X</span>，因此连续。</p>
+<p>所以</p>
+<div class="tex">\boxed{
+G:X\to\mathbb C
+}</div>
+<p>是同胚，其逆映射为 <span class="tex">\Phi</span>。</p>
+<p>第 17.3.1 节将正式定义 Riemann 曲面。按照那个定义，单张全局坐标图 <span class="tex">(X,G)</span> 将直接赋予 <span class="tex">X</span> 一个 Riemann 曲面结构，不需要调用后面才讲的全纯隐函数定理。</p>
+<h3>17.2.2 投影、覆盖映射的定义以及平方根的两层结构</h3>
+<p>在第 17.2.1 节的集合 <span class="tex">X</span> 上定义</p>
+<div class="tex">\pi:X\to\mathbb C,
+\qquad
+\pi(z,w):=z.</div>
+<p>在全局坐标 <span class="tex">G:X\to\mathbb C</span> 中，</p>
+<div class="tex">(\pi\circ\Phi)(w)=w^2.</div>
+<p>因此投影 <span class="tex">\pi</span> 的局部行为完全由普通复函数</p>
+<div class="tex">w\mapsto w^2</div>
+<p>描述。</p>
+<p>先定义本节要用的拓扑概念。</p>
+<p>设 <span class="tex">E</span> 与 <span class="tex">B</span> 是拓扑空间，并设</p>
+<div class="tex">p:E\to B</div>
+<p>连续。称 <span class="tex">p</span> 为<strong>覆盖映射</strong>，如果对每个 <span class="tex">b\in B</span>，存在包含 <span class="tex">b</span> 的开邻域 <span class="tex">U\subseteq B</span>，使</p>
+<div class="tex">p^{-1}(U)
+=
+\bigsqcup_{\alpha\in A}V_\alpha</div>
+<p>是两两不交开集的并，并且对每个 <span class="tex">\alpha</span>，限制</p>
+<div class="tex">p|_{V_\alpha}:V_\alpha\to U</div>
+<p>是同胚。</p>
+<p>这样的 <span class="tex">U</span> 称为被 <span class="tex">p</span> <strong>均匀覆盖</strong>的邻域。</p>
+<p>现在限制投影为</p>
+<div class="tex">\pi^\times:
+X\setminus\{(0,0)\}
+\to
+\mathbb C^\times.</div>
+<p>固定</p>
+<div class="tex">z_0\in\mathbb C^\times.</div>
+<p>选择一个复数 <span class="tex">w_0</span> 满足</p>
+<div class="tex">w_0^2=z_0.</div>
+<p>取实数</p>
+<div class="tex">0&lt;r&lt;|z_0|</div>
+<p>并定义开圆盘</p>
+<div class="tex">U:=D(z_0,r).</div>
+<p>对 <span class="tex">z\in U</span>，定义</p>
+<div class="tex">\xi(z):=\frac{z-z_0}{z_0}.</div>
+<p>则</p>
+<div class="tex">|\xi(z)|&lt;\frac r{|z_0|}&lt;1.</div>
+<p>二项级数</p>
+<div class="tex">B(\xi)
+:=
+\sum_{n=0}^{\infty}
+\binom{1/2}{n}\xi^n</div>
+<p>在 <span class="tex">|\xi|&lt;1</span> 绝对收敛，并满足</p>
+<div class="tex">B(\xi)^2=1+\xi,
+\qquad
+B(0)=1.</div>
+<p>定义</p>
+<div class="tex">\boxed{
+s:U\to\mathbb C,
+\qquad
+s(z):=w_0\,B(\xi(z)).
+}</div>
+<p>于是</p>
+<div class="tex">\begin{aligned}
+s(z)^2
+&amp;=
+w_0^2 B(\xi(z))^2\\
+&amp;=
+z_0(1+\xi(z))\\
+&amp;=
+z.
+\end{aligned}</div>
+<p>因此 <span class="tex">s</span> 是在 <span class="tex">U</span> 上显式构造的平方根分支；由于它由收敛幂级数复合得到，所以它是全纯函数，特别地是连续函数。</p>
+<p>定义</p>
+<div class="tex">V_+
+:=
+\{(z,s(z)):z\in U\},</div>
+<div class="tex">V_-
+:=
+\{(z,-s(z)):z\in U\}.</div>
+<p>因为 <span class="tex">s(z)\neq0</span>，两个集合不相交，并且</p>
+<div class="tex">(\pi^\times)^{-1}(U)
+=
+V_+\sqcup V_-.</div>
+<p>两个限制</p>
+<div class="tex">\pi^\times|_{V_+}:V_+\to U,</div>
+<div class="tex">\pi^\times|_{V_-}:V_-\to U</div>
+<p>都是同胚，其逆映射分别是</p>
+<div class="tex">z\mapsto(z,s(z))</div>
+<p>和</p>
+<div class="tex">z\mapsto(z,-s(z)).</div>
+<p>所以</p>
+<div class="tex">\boxed{
+\pi^\times:
+X\setminus\{(0,0)\}
+\to
+\mathbb C^\times
+}</div>
+<p>是二层覆盖映射。</p>
+<p>但</p>
+<div class="tex">\pi:X\to\mathbb C</div>
+<p>不是覆盖映射，因为纤维</p>
+<div class="tex">\pi^{-1}(z)</div>
+<p>在 <span class="tex">z\neq0</span> 时有两个点，而</p>
+<div class="tex">\pi^{-1}(0)=\{(0,0)\}</div>
+<p>只有一个点；不存在 <span class="tex">0</span> 的均匀覆盖邻域。</p>
+<p>在全局坐标 <span class="tex">w=G(z,w)</span> 中，<span class="tex">\pi</span> 表示为 <span class="tex">w\mapsto w^2</span>，其导数在 <span class="tex">w=0</span> 处为零。定义 <span class="tex">(0,0)\in X</span> 为这个投影的<strong>分歧点</strong>，定义 <span class="tex">0\in\mathbb C</span> 为对应的<strong>分支值</strong>。</p>
+<h3>17.3.1 Riemann 曲面的正式定义</h3>
+<p>设 <span class="tex">X</span> 是连通、Hausdorff、第二可数的拓扑空间。</p>
+<p>一个复坐标图定义为二元组 <span class="tex">(U,\varphi)</span>，其中 <span class="tex">U\subseteq X</span> 是开集，并且存在开集 <span class="tex">V\subseteq\mathbb C</span> 使</p>
+<div class="tex">\varphi:U\to V</div>
+<p>是同胚。</p>
+<p>两个复坐标图 <span class="tex">(U,\varphi)</span> 与 <span class="tex">(W,\psi)</span> 称为全纯兼容，如果 <span class="tex">U\cap W=\varnothing</span>，或者在 <span class="tex">U\cap W\neq\varnothing</span> 时，坐标变换</p>
+<div class="tex">\psi\circ\varphi^{-1}
+:
+\varphi(U\cap W)
+\to
+\psi(U\cap W)</div>
+<p>是全纯函数。</p>
+<p>复图册是覆盖 <span class="tex">X</span> 的两两全纯兼容坐标图族。</p>
+<p>给定一个复图册 <span class="tex">\mathcal A</span>，把所有与 <span class="tex">\mathcal A</span> 中每张坐标图全纯兼容的坐标图加入，得到唯一的极大全纯图册 <span class="tex">\mathcal A_{\max}</span>。</p>
+<p>定义一个 Riemann 曲面为二元组</p>
+<div class="tex">\boxed{
+(X,\mathcal A_{\max}),
+}</div>
+<p>其中 <span class="tex">X</span> 是连通、Hausdorff、第二可数拓扑空间，<span class="tex">\mathcal A_{\max}</span> 是 <span class="tex">X</span> 上的极大全纯图册。</p>
+<p>第 17.2.1 节的空间 <span class="tex">X</span> 已经有一个全局同胚</p>
+<div class="tex">G:X\to\mathbb C.</div>
+<p>因此单张坐标图 <span class="tex">(X,G)</span> 是复图册。它生成的极大全纯图册使该平方根空间成为 Riemann 曲面。</p>
+<h3>17.4.1 Riemann 曲面之间的全纯映射</h3>
+<p>设 <span class="tex">X</span> 与 <span class="tex">Y</span> 是 Riemann 曲面，并设</p>
+<div class="tex">F:X\to Y</div>
+<p>是连续映射。取任意点</p>
+<div class="tex">p\in X.</div>
+<p>选择包含 <span class="tex">p</span> 的源坐标图</p>
+<div class="tex">\varphi:U\to V\subseteq\mathbb C,</div>
+<p>以及包含 <span class="tex">F(p)</span> 的目标坐标图</p>
+<div class="tex">\psi:W\to Z\subseteq\mathbb C.</div>
+<p>由于 <span class="tex">F</span> 连续且 <span class="tex">W</span> 是 <span class="tex">F(p)</span> 的开邻域，集合</p>
+<div class="tex">U':=U\cap F^{-1}(W)</div>
+<p>是 <span class="tex">p</span> 的开邻域。把源坐标图限制为</p>
+<div class="tex">\varphi|_{U'}:U'\to\varphi(U').</div>
+<p>于是坐标表示具有明确的定义域和值域：</p>
+<div class="tex">\boxed{
+\psi\circ F\circ(\varphi|_{U'})^{-1}
+:
+\varphi(U')
+\to
+\psi(W)=Z.
+}</div>
+<p>称 <span class="tex">F</span> 在 <span class="tex">p</span> 处全纯，当且仅当上述坐标表示在 <span class="tex">\varphi(p)</span> 的某个开邻域上全纯。</p>
+<p>若更换源、目标复坐标图，则新坐标表示是在原坐标表示两侧复合全纯坐标变换及其全纯逆映射。由于全纯映射在复合下封闭，这个定义与坐标图选择无关。</p>
+<p>称</p>
+<div class="tex">F:X\to Y</div>
+<p>为全纯映射，当且仅当它在每个 <span class="tex">p\in X</span> 处全纯。</p>
+
+   <a class="studio" href="https://niaoge.xyz/math-visualizer-web/index.html?feature=riemann" target="_blank" rel="noopener">MathStudio　·　观察黎曼曲面 ↗</a>
+
+
+   <nav class="turn"><a href="complex-16.html"><small>← 上一篇</small>Cauchy 主值与实轴极点</a><a href="complex-18.html"><small>下一篇 →</small>对数的 Riemann 曲面与覆盖空间</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

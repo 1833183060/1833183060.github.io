@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主丛、示性类与曲率 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item here" href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　18 </div>
+   <h1>主丛、示性类与曲率</h1>
+   <h2>118　Principal bundle</h2>
+<h3>118.1. Lie 群的前置定义与 principal bundle 定义</h3>
+<p>由于 principal bundle 的定义依赖 Lie 群，而 Lie 群会在第 125 节再系统讨论，这里先给出本节所需的完整前置定义。</p>
+<p>一个 Lie 群 <span class="tex">G</span> 是同时具有群结构和光滑流形结构的集合，并要求乘法</p>
+<div class="tex">\operatorname{GroupMultiplication}:G\times G\to G,
+\qquad
+\operatorname{GroupMultiplication}(g,h)=gh</div>
+<p>以及取逆</p>
+<div class="tex">\operatorname{GroupInverse}:G\to G,
+\qquad
+\operatorname{GroupInverse}(g)=g^{-1}</div>
+<p>都是光滑映射。其单位元记为 <span class="tex">e</span>。</p>
+<p>给定这样的 Lie 群 <span class="tex">G</span>，一个 principal <span class="tex">G</span>-bundle 是光滑满射</p>
+<div class="tex">\pi:P\to M</div>
+<p>连同一个光滑右作用</p>
+<div class="tex">\operatorname{PrincipalRightTranslation}_g:P\to P,
+\qquad
+\operatorname{PrincipalRightTranslation}_g(p)=p\cdot g,</div>
+<p>满足：</p>
+<ol>
+<li><span class="tex">\pi(p\cdot g)=\pi(p)</span>；</li>
+<li><span class="tex">G</span> 在每个 fiber <span class="tex">\pi^{-1}(x)</span> 上自由且传递作用；</li>
+<li>对每个 <span class="tex">x\in M</span>，存在开邻域 <span class="tex">U</span> 和微分同胚</li>
+</ol>
+<div class="tex">\Phi_U:\pi^{-1}(U)\to U\times G</div>
+<p>满足</p>
+<div class="tex">\operatorname{FirstProjection}\circ\Phi_U=\pi,</div>
+<p>并且与右 <span class="tex">G</span>-作用相容：若</p>
+<div class="tex">\Phi_U(p)=(\pi(p),h),</div>
+<p>则对任意 <span class="tex">g\in G</span>：</p>
+<div class="tex">\boxed{
+\Phi_U(p\cdot g)
+=
+(\pi(p),hg).
+}</div>
+<p>因此每个 fiber 与 <span class="tex">G</span> 非典范微分同胚；它不是向量空间，除非额外结构使其如此。</p>
+<h3>118.2. Frame bundle</h3>
+<p>一个 <span class="tex">n</span> 维流形的 frame bundle：</p>
+<div class="tex">\operatorname{FrameBundle}(M)</div>
+<p>是 principal：</p>
+<div class="tex">\operatorname{GeneralLinearGroup}(n,\mathbb R)</div>
+<p>bundle。</p>
+<p>若有黎曼度量，可考虑 orthonormal frame bundle。这里</p>
+<div class="tex">\boxed{
+\operatorname{OrthogonalGroup}(n)
+:=
+\{A\in \operatorname{GeneralLinearGroup}(n,\mathbb R):A^TA=\operatorname{IdentityMatrix}_n\}
+}</div>
+<p>是 orthogonal group。若流形已定向，则使用正向正交 frame，结构群进一步缩小为</p>
+<div class="tex">\boxed{
+\operatorname{SpecialOrthogonalGroup}(n)
+:=
+\{A\in \operatorname{OrthogonalGroup}(n):\det A=1\}.
+}</div>
+<h2>119　Principal connection</h2>
+<p>设</p>
+<div class="tex">\pi:P\to M</div>
+<p>是 principal <span class="tex">G</span>-bundle，<span class="tex">e\in G</span> 是群 <span class="tex">G</span> 的单位元，并定义 Lie algebra 的底层向量空间为</p>
+<div class="tex">\mathfrak g:=T_eG.</div>
+<p>对固定 <span class="tex">p\in P</span>，定义 orbit map</p>
+<div class="tex">\operatorname{OrbitMap}_p:G\to P,
+\qquad
+\operatorname{OrbitMap}_p(g):=p\cdot g.</div>
+<p>对每个 <span class="tex">\xi\in\mathfrak g=T_eG</span>，定义由右作用产生的 fundamental vertical vector field <span class="tex">\operatorname{FundamentalVerticalVectorField}_{\xi}</span>，其在 <span class="tex">p\in P</span> 处的值为</p>
+<div class="tex">\boxed{
+\operatorname{FundamentalVerticalVectorField}_{\xi}(p)
+:=
+d(\operatorname{OrbitMap}_p)_e(\xi)
+\in T_pP.
+}</div>
+<p>因为</p>
+<div class="tex">\pi\circ\operatorname{OrbitMap}_p:G\to M</div>
+<p>是常值映射 <span class="tex">g\mapsto\pi(p)</span>，链式法则给出</p>
+<div class="tex">d\pi_p
+\left(
+\operatorname{FundamentalVerticalVectorField}_{\xi}(p)
+\right)
+=0.</div>
+<p>因此</p>
+<div class="tex">\operatorname{FundamentalVerticalVectorField}_{\xi}(p)
+\in
+\ker d\pi_p.</div>
+<p>对每个 <span class="tex">g\in G</span>，定义 conjugation map</p>
+<div class="tex">\operatorname{Conjugation}_g:G\to G,
+\qquad
+\operatorname{Conjugation}_g(h):=ghg^{-1}.</div>
+<p>因为</p>
+<div class="tex">\operatorname{Conjugation}_g(e)=e,</div>
+<p>所以其在单位元处的微分是线性同构</p>
+<div class="tex">\boxed{
+\operatorname{AdjointAction}_g
+:=
+d(\operatorname{Conjugation}_g)_e:
+\mathfrak g\to\mathfrak g.
+}</div>
+<p>一个 <span class="tex">\mathfrak g</span>-值 1-形式是一个光滑向量丛值 1-形式；具体地，它在每个 <span class="tex">p\in P</span> 处给出线性映射</p>
+<div class="tex">\omega_p:T_pP\to\mathfrak g.</div>
+<p>一个 principal connection 可以由一个 <span class="tex">\mathfrak g</span>-值 1-形式</p>
+<div class="tex">\omega\in\Omega^1(P;\mathfrak g)</div>
+<p>描述，并要求下面两个条件成立。</p>
+<p>第一，对任意 <span class="tex">p\in P</span> 和 <span class="tex">\xi\in\mathfrak g</span>，</p>
+<div class="tex">\boxed{
+\omega_p
+\left(
+\operatorname{FundamentalVerticalVectorField}_{\xi}(p)
+\right)
+=
+\xi.
+}</div>
+<p>第二，对任意 <span class="tex">g\in G</span>，定义由固定群元素 <span class="tex">g</span> 给出的右平移微分同胚</p>
+<div class="tex">\operatorname{PrincipalRightTranslation}_g:P\to P,
+\qquad
+\operatorname{PrincipalRightTranslation}_g(p):=p\cdot g.</div>
+<p>则要求</p>
+<div class="tex">\boxed{
+\operatorname{PrincipalRightTranslation}_g^*\omega
+=
+\operatorname{AdjointAction}_{g^{-1}}\circ\omega.
+}</div>
+<p>这个等式逐点表示为：对任意 <span class="tex">p\in P</span> 和 <span class="tex">v\in T_pP</span>，</p>
+<div class="tex">\boxed{
+\omega_{p\cdot g}
+\left(
+ d(\operatorname{PrincipalRightTranslation}_g)_p(v)
+\right)
+=
+\operatorname{AdjointAction}_{g^{-1}}
+\left(
+\omega_p(v)
+\right).
+}</div>
+<p>对每个 <span class="tex">p\in P</span>，定义垂直子空间</p>
+<div class="tex">\boxed{
+\operatorname{VerticalSubspace}_p(P)
+:=
+\ker d\pi_p
+\subset T_pP,
+}</div>
+<p>以及由 connection form 确定的水平子空间</p>
+<div class="tex">\boxed{
+\operatorname{HorizontalSubspace}_p(P)
+:=
+\ker\omega_p
+\subset T_pP.
+}</div>
+<p>principal connection 的条件保证</p>
+<div class="tex">\boxed{
+T_pP
+=
+\operatorname{HorizontalSubspace}_p(P)
+\oplus
+\operatorname{VerticalSubspace}_p(P).
+}</div>
+<p>给定 base manifold <span class="tex">M</span> 中的光滑曲线，可以要求其 lift 的速度始终属于相应的水平子空间；这样的 lift 称为 horizontal lift。由 horizontal lift 得到的 fiber 间比较就是 principal connection 所定义的平行移动。</p>
+<h2>120　Gauge transformation</h2>
+<p>设</p>
+<div class="tex">\pi:P\to M</div>
+<p>是 principal <span class="tex">G</span>-bundle，<span class="tex">\omega\in\Omega^1(P;\mathfrak g)</span> 是第 119 节定义的 principal connection form。取开集 <span class="tex">U\subset M</span> 和两个局部 section</p>
+<div class="tex">\sigma_{\mathrm{old}}:U\to P,
+\qquad
+\sigma_{\mathrm{new}}:U\to P.</div>
+<p>假设存在光滑映射</p>
+<div class="tex">g:U\to G</div>
+<p>使得对每个 <span class="tex">x\in U</span>，</p>
+<div class="tex">\boxed{
+\sigma_{\mathrm{new}}(x)
+=
+\sigma_{\mathrm{old}}(x)\cdot g(x).
+}</div>
+<p>定义两个局部 connection 1-形式</p>
+<div class="tex">\boxed{
+\operatorname{LocalConnectionForm}_{\mathrm{old}}
+:=
+\sigma_{\mathrm{old}}^*\omega
+\in\Omega^1(U;\mathfrak g),
+}</div>
+<div class="tex">\boxed{
+\operatorname{LocalConnectionForm}_{\mathrm{new}}
+:=
+\sigma_{\mathrm{new}}^*\omega
+\in\Omega^1(U;\mathfrak g).
+}</div>
+<p>定义左 Maurer--Cartan 形式</p>
+<div class="tex">\operatorname{LeftMaurerCartanForm}
+\in
+\Omega^1(G;\mathfrak g)</div>
+<p>为：对每个 <span class="tex">h\in G</span>，</p>
+<div class="tex">\boxed{
+\left(
+\operatorname{LeftMaurerCartanForm}
+\right)_h
+:=
+d(\operatorname{LeftTranslation}_{h^{-1}})_h
+:
+T_hG\to T_eG=\mathfrak g.
+}</div>
+<p>这里 <span class="tex">\operatorname{LeftTranslation}_{h^{-1}}</span> 是第 125 节系统讨论、并已在第 118 节所需的 Lie 群结构中可定义的左平移。于是 gauge transformation law 为</p>
+<div class="tex">\boxed{
+\operatorname{LocalConnectionForm}_{\mathrm{new}}
+=
+\operatorname{AdjointAction}_{g^{-1}}
+\circ
+\operatorname{LocalConnectionForm}_{\mathrm{old}}
++
+g^*\operatorname{LeftMaurerCartanForm}.
+}</div>
+<p>上式的逐点完整含义是：对任意 <span class="tex">x\in U</span> 和 <span class="tex">v\in T_xU</span>，</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\left(
+\operatorname{LocalConnectionForm}_{\mathrm{new}}
+\right)_x(v)
+={}&amp;
+\operatorname{AdjointAction}_{g(x)^{-1}}
+\left(
+\left(
+\operatorname{LocalConnectionForm}_{\mathrm{old}}
+\right)_x(v)
+\right)
+\\
+&amp;+
+ d(\operatorname{LeftTranslation}_{g(x)^{-1}})_{g(x)}
+ \left(
+ dg_x(v)
+ \right).
+\end{aligned}
+}</div>
+<p>因此本文件不使用矩阵 Lie 群文献中常见的压缩写法来代替这个逐点公式。</p>
+<p>为了写局部曲率，先定义：若</p>
+<div class="tex">\mathcal A\in\Omega^1(U;\mathfrak g),</div>
+<p>则由 <span class="tex">\mathcal A</span> 构造的 <span class="tex">\mathfrak g</span>-值 2-形式 <span class="tex">\operatorname{CurvatureFormConstructedFrom}(\mathcal A)</span> 逐点定义为</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;\operatorname{CurvatureFormConstructedFrom}(\mathcal A)_x(v,w)
+\\
+&amp;\qquad:=
+(d\mathcal A)_x(v,w)
++
+[\mathcal A_x(v),\mathcal A_x(w)]_{\mathfrak g},
+\end{aligned}
+}</div>
+<p>其中 <span class="tex">x\in U</span>，<span class="tex">v,w\in T_xU</span>，而 <span class="tex">d\mathcal A</span> 表示在固定 <span class="tex">\mathfrak g</span> 基下对每个实值分量应用外微分后重新组合得到的 <span class="tex">\mathfrak g</span>-值 2-形式。</p>
+<p>于是定义</p>
+<div class="tex">\boxed{
+\operatorname{LocalCurvatureForm}_{\mathrm{old}}
+:=
+\operatorname{CurvatureFormConstructedFrom}
+\left(
+\operatorname{LocalConnectionForm}_{\mathrm{old}}
+\right),
+}</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\operatorname{LocalCurvatureForm}_{\mathrm{new}}
+:=
+\operatorname{CurvatureFormConstructedFrom}
+\left(
+\operatorname{LocalConnectionForm}_{\mathrm{new}}
+\right).
+}</div>
+<p>它们满足：对任意 <span class="tex">x\in U</span> 和 <span class="tex">v,w\in T_xU</span>，</p>
+<div class="tex">\boxed{
+\left(
+\operatorname{LocalCurvatureForm}_{\mathrm{new}}
+\right)_x(v,w)
+=
+\operatorname{AdjointAction}_{g(x)^{-1}}
+\left(
+\left(
+\operatorname{LocalCurvatureForm}_{\mathrm{old}}
+\right)_x(v,w)
+\right).
+}</div>
+<p>所以局部 connection form 的表达依赖局部 section，而曲率在改变局部 section 时按 adjoint action 变换。</p>
+<h2>121　Associated bundle</h2>
+<p>设</p>
+<div class="tex">\pi:P\to M</div>
+<p>是 principal <span class="tex">G</span>-bundle，<span class="tex">V</span> 是有限维实或复向量空间，并给定一个光滑线性表示</p>
+<div class="tex">\rho:G\to \operatorname{GeneralLinearGroup}(V).</div>
+<p>在 <span class="tex">P\times V</span> 上定义等价关系：</p>
+<div class="tex">\boxed{
+(p,v)\sim
+(p\cdot g,\rho(g^{-1})v),
+\qquad g\in G.
+}</div>
+<p>定义商空间</p>
+<div class="tex">\boxed{
+E:=P\times_\rho V
+:=(P\times V)/\sim.
+}</div>
+<p>记等价类为 <span class="tex">[p,v]</span>。投影</p>
+<div class="tex">\pi_E:E\to M,
+\qquad
+\pi_E([p,v])=\pi(p)</div>
+<p>定义了一个 rank <span class="tex">\dim V</span> 的向量丛，称为与 <span class="tex">P</span> 和表示 <span class="tex">\rho</span> associated 的 vector bundle。</p>
+<p>Principal connection 在 <span class="tex">P</span> 上定义 horizontal distribution，因此可以对 associated bundle 的截面定义协变导数；所得 connection 与局部 gauge 表示下的熟悉公式一致。</p>
+<p>这统一了：</p>
+<pre><code class="language-text">principal connection
+vector bundle connection
+frame bundle connection
+gauge field
+</code></pre>
+<p>之间的关系。</p>
+<h2>122　Chern--Weil 理论</h2>
+<h3>122.1. 设定</h3>
+<p>设 <span class="tex">\pi:P\to M</span> 是 principal <span class="tex">G</span>-bundle，<span class="tex">\mathfrak g=T_eG</span> 是 Lie algebra，<span class="tex">\omega</span> 是 principal connection，<span class="tex">\Omega\in\Omega^2(P;\mathfrak g)</span> 是它的曲率 2-形式。固定正整数 <span class="tex">k</span>。设</p>
+<div class="tex">P_k:\underbrace{\mathfrak g\times\cdots\times\mathfrak g}_{k\text{ 个输入}}
+\to\mathbb R</div>
+<p>是对称的 <span class="tex">k</span>-重线性映射，并满足：对每个 <span class="tex">g\in G</span> 和每个有序 <span class="tex">k</span> 元组 <span class="tex">(A_a)_{a=1}^{k}</span>，其中 <span class="tex">A_a\in\mathfrak g</span>，</p>
+<div class="tex">\boxed{
+P_k\bigl(
+\operatorname{AdjointAction}_g(A_1),\ldots,\operatorname{AdjointAction}_g(A_k)
+\bigr)
+=
+P_k(A_1,\ldots,A_k).
+}</div>
+<h3>122.2. 由曲率构造的 <span class="tex">2k</span>-形式</h3>
+<p>在一个局部区域内，取 <span class="tex">\mathfrak g</span> 的一组基 <span class="tex">(E_a)_{a=1}^{r}</span>，把曲率唯一写成</p>
+<div class="tex">\Omega
+=
+\sum_{a=1}^{r}\eta^a\otimes E_a,</div>
+<p>其中每个 <span class="tex">\eta^a</span> 是普通 2-形式。定义局部 <span class="tex">2k</span>-形式</p>
+<div class="tex">\boxed{
+\operatorname{ChernWeilForm}_{P_k,\Omega}
+:=
+\sum_{a_1=1}^{r}
+\sum_{a_2=1}^{r}
+\cdots
+\sum_{a_k=1}^{r}
+P_k(E_{a_1},E_{a_2},\ldots,E_{a_k})
+\eta^{a_1}\wedge\eta^{a_2}\wedge\cdots\wedge\eta^{a_k}.
+}</div>
+<p>虽然上式使用了 <span class="tex">k</span> 个显式有限求和号，但没有依赖重复指标自动求和。可以证明这个局部形式与所选 Lie algebra 基相容，并由于 <span class="tex">P_k</span> 的 Ad-invariance 而下降并拼接成底流形 <span class="tex">M</span> 上的全局 <span class="tex">2k</span>-形式，仍以完整名称 <span class="tex">\operatorname{ChernWeilForm}_{P_k,\Omega}</span> 表示。</p>
+<p>Chern--Weil 定理断言</p>
+<div class="tex">\boxed{
+d\bigl(\operatorname{ChernWeilForm}_{P_k,\Omega}\bigr)=0,
+}</div>
+<p>并且 de Rham 上同调类</p>
+<div class="tex">\boxed{
+\left[
+\operatorname{ChernWeilForm}_{P_k,\Omega}
+\right]
+\in H^{2k}_{\mathrm{dR}}(M)
+}</div>
+<p>与所选择的 principal connection 无关。</p>
+<h3>122.3. 特征类</h3>
+<p>对适当结构群以及经过明确归一化的 invariant polynomial，上述闭形式给出 Chern classes、Pontryagin classes 或 Euler class 在实 de Rham 上同调中的代表。整数系数特征类本身属于整数上同调，不能把一个未经归一化的曲率多项式直接等同于整数特征类。</p>
+<h2>123　Euler class 与二维 Gauss--Bonnet 定理</h2>
+<p>设 <span class="tex">(M,g)</span> 是二维、紧、无边界、连通、定向黎曼流形。对每个 <span class="tex">p\in M</span>，令 <span class="tex">\operatorname{SectionalCurvature}_{g,p}(T_pM)</span> 为第 15.4 节定义的二维截面曲率。令 <span class="tex">\operatorname{RiemannianVolumeForm}_g</span> 为第 78 节定义的黎曼体积形式。令 <span class="tex">\chi(M)</span> 为底层拓扑空间的 Euler characteristic。</p>
+<p>Gauss--Bonnet 定理断言</p>
+<div class="tex">\boxed{
+\int_M
+\bigl[p\mapsto \operatorname{SectionalCurvature}_{g,p}(T_pM)\bigr]
+\operatorname{RiemannianVolumeForm}_g
+=
+2\pi\chi(M).
+}</div>
+<h2>124　高维 Gauss--Bonnet--Chern 定理</h2>
+<p>设 <span class="tex">(M^{2m},g)</span> 是紧、无边界、定向的偶数维黎曼流形，<span class="tex">\nabla</span> 是 Levi-Civita 联络。由第 117 节的曲率 2-形式和 Pfaffian 构造得到一个全局 <span class="tex">2m</span>-形式，称为 Euler form，完整写作</p>
+<div class="tex">\operatorname{EulerForm}(TM,\nabla).</div>
+<p>Gauss--Bonnet--Chern 定理断言</p>
+<div class="tex">\boxed{
+\chi(M)
+=
+\int_M\operatorname{EulerForm}(TM,\nabla).
+}</div>
+<p>这个积分只依赖 <span class="tex">TM</span> 的 Euler class，不依赖为了构造 Levi-Civita 联络而选择的具体黎曼度量。</p>
+<p>当 <span class="tex">m=1</span>，也就是 <span class="tex">\dim M=2</span> 时，Euler form 满足</p>
+<div class="tex">\boxed{
+\operatorname{EulerForm}(TM,\nabla)
+=
+\frac{1}{2\pi}
+\bigl[p\mapsto \operatorname{SectionalCurvature}_{g,p}(T_pM)\bigr]
+\operatorname{RiemannianVolumeForm}_g,
+}</div>
+<p>于是第 124 节退化为第 123 节的二维 Gauss--Bonnet 公式。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-111.html"><small>← 上一篇</small>向量丛上的联络</a><a href="differential-125.html"><small>下一篇 →</small>李群与齐性空间</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

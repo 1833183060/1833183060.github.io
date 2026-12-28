@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从周期群到雅可比簇 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>曲线与空间专题 · 12 篇</summary><div><a class="item " href="pullback.html"><em>01</em><span>拉回公式里为什么有转置？</span><i>实验</i></a><a class="item " href="loops.html"><em>02</em><span>从绕数到基本群</span></a><a class="item " href="quotients.html"><em>03</em><span>基本域里的点和模空间里的点</span><i>实验</i></a><a class="item " href="projective.html"><em>04</em><span>复射影空间为什么紧？</span></a><a class="item " href="branch.html"><em>05</em><span>投影的分歧点与分歧指数</span></a><a class="item " href="infinity.html"><em>06</em><span>无穷远点附近用哪个坐标？</span></a><a class="item " href="poles.html"><em>07</em><span>从极点算到复环面</span></a><a class="item " href="abel.html"><em>08</em><span>Abel–Jacobi 映射为什么双全纯？</span></a><a class="item here" href="periods.html"><em>09</em><span>从周期群到雅可比簇</span></a><a class="item " href="moduli.html"><em>10</em><span>椭圆函数与复环面的模空间</span></a><a class="item " href="bundle.html"><em>11</em><span>从一根纤维到全局截面</span></a><a class="item " href="divisor.html"><em>12</em><span>用除子 2O 构造线丛</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#geometry">曲线与空间专题</a>　/　09 </div>
+   <h1>从周期群到雅可比簇</h1>
+   <p>给定紧致连通黎曼曲面 <span class="tex">X</span> 和基点 <span class="tex">P_0</span>，从 <span class="tex">P_0</span> 走到 <span class="tex">P</span>，沿途对全纯 <span class="tex">1</span>-形式积分。换一条路，积分值可能改变。怎样用这些值给 <span class="tex">P</span> 指定一个与路径无关的像？</p>
+<p><strong>先把换路产生的全部差值收集成群，再证明这个群是格子。</strong> 第一步只用路径积分的性质。第二步需要曲面的拓扑和全纯性。亏格大于一时，选取多少个形式一起积分尤其重要。</p>
+<h2>1. 一个点为什么对应一整组积分值？</h2>
+<p>以下路径均分段光滑，<span class="tex">\gamma*\delta</span> 表示先走 <span class="tex">\gamma</span> 再走 <span class="tex">\delta</span>。固定非零全纯 <span class="tex">1</span>-形式 <span class="tex">\omega</span>，记</p>
+<div class="tex">I(\gamma)=\int_\gamma\omega
+=\int_0^1\omega_{\gamma(t)}(\gamma'(t))\,dt.</div>
+<p>局部写成 <span class="tex">\omega=f(w)\,dw</span>。在坐标圆盘中取全纯原函数 <span class="tex">G</span>，则 <span class="tex">I(\gamma)</span> 等于 <span class="tex">G</span> 的终值减初值。沿整个曲面走，路径可能超出同一个坐标圆盘。</p>
+<p>定义周期群和终点为 <span class="tex">P</span> 的积分值集合</p>
+<div class="tex">\Lambda_\omega=\{I(\alpha)\mid\alpha:P_0\to P_0\},
+\qquad S_P=\{I(\gamma)\mid\gamma:P_0\to P\}.</div>
+<p>常值路径给出零，拼接使积分相加，反向使积分变号。因此 <span class="tex">\Lambda_\omega</span> 是加法子群。换基点时，沿连接路径往返的积分相消，所以周期群与基点无关。</p>
+<p>选定一条 <span class="tex">\gamma_0:P_0\to P</span>，令 <span class="tex">z_0=I(\gamma_0)</span>。证明下式需要两个方向。</p>
+<div class="tex">\boxed{S_P=z_0+\Lambda_\omega}</div>
+<ol>
+<li>任取到达 <span class="tex">P</span> 的路径 <span class="tex">\gamma</span>。沿原路 <span class="tex">\gamma_0</span> 反向返回，就有 <span class="tex">I(\gamma)-z_0=I(\gamma*\gamma_0^{-1})\in\Lambda_\omega</span>。</li>
+<li>任取 <span class="tex">\lambda\in\Lambda_\omega</span>。选闭路 <span class="tex">\alpha</span> 使 <span class="tex">I(\alpha)=\lambda</span>。先绕这条闭路，再走 <span class="tex">\gamma_0</span>，恰好得到 <span class="tex">I(\alpha*\gamma_0)=z_0+\lambda</span>。</li>
+</ol>
+<p>因此有三种不同的关系</p>
+<div class="tex">S_P=[z_0],\qquad [z_0]\in\mathbb C/\Lambda_\omega,
+\qquad \mathbb C/\Lambda_\omega=\{[z]\mid z\in\mathbb C\}.</div>
+<p>这里 <span class="tex">[z_0]</span> 是一个复数集合，也是商空间中的一个点。特别地，<span class="tex">S_{P_0}=[0]=\Lambda_\omega</span>。至此只得到了集合意义下的映射，还没有证明商空间是复环面。</p>
+<h2>2. 周期群什么时候是格子？</h2>
+<p>在 <span class="tex">\mathbb C^g\cong\mathbb R^{2g}</span> 中，一组实基的所有整数线性组合构成满秩格子。它是离散的，因为把标准基送到这组实基的可逆实线性映射，将离散的 <span class="tex">\mathbb Z^{2g}</span> 映到这个群。</p>
+<p>全纯形式满足 <span class="tex">d\omega=0</span>，由斯托克斯定理，闭路积分只依赖同调类。因此周期群是同态</p>
+<div class="tex">H_1(X,\mathbb Z)\longrightarrow\mathbb C,
+\qquad [\gamma]\longmapsto\oint_\gamma\omega</div>
+<p>的像。亏格为 <span class="tex">g</span> 时，<span class="tex">H_1(X,\mathbb Z)\cong\mathbb Z^{2g}</span>，所以有 <span class="tex">2g</span> 个生成元。生成元的个数本身不能保证离散性。</p>
+<h3>核心引理：非零全纯形式的周期不全落在一条过原点的实直线上</h3>
+<p>若所有周期共线，乘以适当的非零复常数后，得到全纯形式 <span class="tex">\eta</span>，其全部周期均为实数。于是</p>
+<div class="tex">u(P)=\operatorname{Im}\int_{P_0}^P\eta</div>
+<p>是全局单值函数，因为换路只给积分加上实数。局部有 <span class="tex">\eta=dG</span>，故 <span class="tex">u</span> 是全纯函数 <span class="tex">G</span> 的虚部加常数，从而调和。</p>
+<p>紧致性保证 <span class="tex">u</span> 取得最大值。曲面无边界且连通，最大值原理说明 <span class="tex">u</span> 为常数。柯西–黎曼方程随即给出 <span class="tex">G</span> 局部为常数，故 <span class="tex">\eta=0</span>，矛盾。证毕。</p>
+<p>此引理对任意亏格都成立。它保证周期的实线性张成空间是整个复平面。</p>
+<h2>3. 椭圆曲线为什么恰好够用一个形式？</h2>
+<p>取 <span class="tex">y^2=x(x-1)(x-2)</span> 的光滑射影闭包 <span class="tex">E</span>。形式 <span class="tex">\omega=dx/y</span> 在分歧点和无穷远点都能全纯延拓，并且处处非零。亏格为一，取整数同调基 <span class="tex">a,b</span>，则</p>
+<div class="tex">\lambda_1=\oint_a\omega,\qquad
+\lambda_2=\oint_b\omega,\qquad
+\Lambda_\omega=\mathbb Z\lambda_1+\mathbb Z\lambda_2.</div>
+<p>引理排除了共线的可能。两个生成元恰好成为复平面的一组实基，所以周期群是二维格子。基本平行四边形的对边按平移粘合，就得到复环面。</p>
+<h3>为什么积分映射还是双全纯同构？</h3>
+<div class="tex">F:E\longrightarrow\mathbb C/\Lambda_\omega,
+\qquad P\longmapsto\left[\int_{P_0}^P\omega\right].</div>
+<ol>
+<li><strong>局部可逆。</strong> 局部把 <span class="tex">F</span> 提升到复平面，得到原函数 <span class="tex">G</span>，满足 <span class="tex">dG=\omega\ne0</span>。全纯逆函数定理给出局部双全纯性。</li>
+<li><strong>满射。</strong> 像是开集，又因 <span class="tex">E</span> 紧致而为闭集。目标连通，故像是整个复环面。紧致源上的满局部同胚是有限层覆盖。</li>
+<li><strong>只有一层。</strong> 对基于 <span class="tex">P_0</span> 的闭路 <span class="tex">\gamma</span>，<span class="tex">F\circ\gamma</span> 从零出发的提升为 <span class="tex">t\mapsto\int_{\gamma|_{[0,t]}}\omega</span>，终点恰是对应周期。将目标基本群按提升终点识别为 <span class="tex">\Lambda_\omega</span>，则 <span class="tex">F_*</span> 的像就是全部周期群。覆盖层数等于该子群的指数，即一。</li>
+</ol>
+<p>因此 <span class="tex">E\cong\mathbb C/\Lambda_\omega</span>。这里的同构由 <span class="tex">F</span> 给出，选定的基点对应 <span class="tex">[0]</span>。</p>
+<p>延伸阅读：<a href="abel.html">Abel–Jacobi 映射</a></p>
+<h2>4. 高亏格时，单个形式会丢掉什么？</h2>
+<p>亏格为二时，四条同调基曲线给出四个复数。即使它们张成整个实二维平面，整数线性组合仍可能任意接近零。例如抽象子群 <span class="tex">\mathbb Z+i\mathbb Z+\sqrt2\mathbb Z</span> 在实轴上稠密。这个例子说明了推理中缺少的条件。</p>
+<p>在曲面上也能直接看到这种现象。取亏格二曲面上两个线性无关的全纯形式 <span class="tex">\omega_1,\omega_2</span>。对每条闭路，同时记下两个积分，得到 <span class="tex">\mathbb C^2</span> 中的向量。下一节证明这些向量组成秩四格子。只保留第一项，相当于把格子投影到一个复平面。投影可能让原本分开的格点彼此任意接近。</p>
+<h2>5. 同时积分怎样恢复格子？</h2>
+<p>设 <span class="tex">g\ge1</span>。由黎曼–罗赫定理，全纯 <span class="tex">1</span>-形式空间的复维数为 <span class="tex">g</span>。取基 <span class="tex">\omega_1,\ldots,\omega_g</span>，定义</p>
+<div class="tex">v_\gamma=\left(\oint_\gamma\omega_1,\ldots,
+\oint_\gamma\omega_g\right)\in\mathbb C^g,
+\qquad \Lambda=\{v_\gamma\mid[\gamma]\in H_1(X,\mathbb Z)\}.</div>
+<p><strong>命题。</strong> 任意整数同调基给出的 <span class="tex">2g</span> 个周期向量，构成 <span class="tex">\mathbb C^g</span> 的一组实基。</p>
+<p><strong>证明。</strong> 如果它们没有张满，就存在非零实线性泛函 <span class="tex">L</span> 在所有周期向量上取零。写 <span class="tex">z_j=x_j+iy_j</span>，则</p>
+<div class="tex">L(z)=\sum_j(a_jx_j+b_jy_j)
+=\operatorname{Re}\sum_j(a_j-ib_j)z_j.</div>
+<p>令 <span class="tex">\eta=\sum_j(a_j-ib_j)\omega_j</span>。基的复线性无关性保证 <span class="tex">\eta\ne0</span>。然而对每条闭路都有</p>
+<div class="tex">\operatorname{Re}\oint_\gamma\eta=L(v_\gamma)=0.</div>
+<p>于是 <span class="tex">\eta</span> 的全部周期落在虚轴上，与核心引理矛盾。故这 <span class="tex">2g</span> 个向量张满实 <span class="tex">2g</span> 维空间，从而线性无关。证毕。</p>
+<p><strong>回看亏格二的例子。</strong> 对每个非零格向量 <span class="tex">(u,v)</span>，方程 <span class="tex">u+cv=0</span> 至多排除一个 <span class="tex">c\in\mathbb C</span>。格向量只有可数多个，选取避开这些值的 <span class="tex">c</span>，投影 <span class="tex">(u,v)\mapsto u+cv</span> 在格子上便是单射。于是单个形式 <span class="tex">\omega_1+c\omega_2</span> 的周期群仍有整数秩四。实平面的离散子群秩至多为二，因此这个周期群确实不离散。</p>
+<h2>6. 雅可比簇与 Abel–Jacobi 映射</h2>
+<div class="tex">\operatorname{Jac}(X)=\mathbb C^g/\Lambda,\qquad
+A(P)=\left[\left(\int_{P_0}^P\omega_1,\ldots,
+\int_{P_0}^P\omega_g\right)\right].</div>
+<p>所有分量沿<strong>同一条路径</strong>积分。换路给整个向量加上同一个闭路产生的周期向量。第 1 节的双向包含证明逐字适用于向量积分，因此 <span class="tex">A(P)</span> 与路径选择无关。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>亏格一</th>
+<th>亏格 <span class="tex">g\ge2</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全纯形式空间的复维数</td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">g</span></td>
+</tr>
+<tr>
+<td>同时积分的目标</td>
+<td><span class="tex">\mathbb C</span></td>
+<td><span class="tex">\mathbb C^g</span></td>
+</tr>
+<tr>
+<td>全部基形式给出的周期格秩</td>
+<td><span class="tex">2</span></td>
+<td><span class="tex">2g</span></td>
+</tr>
+<tr>
+<td>曲线在雅可比簇中的像</td>
+<td>整个复环面</td>
+<td>一条嵌入的复曲线</td>
+</tr>
+</tbody></table></div>
+<p>最后一行的高亏格嵌入结论用到 Abel–Jacobi 嵌入定理，本文只证明了周期格和映射的良定义性。高亏格时曲线仍为复一维，雅可比簇却有复维数 <span class="tex">g</span>，所以嵌入不可能满射。</p>
+<p><strong>要点。</strong> 同调给出 <span class="tex">2g</span> 个生成元，全纯形式空间给出 <span class="tex">g</span> 个复坐标。最大值原理排除了周期向量间的实线性退化。椭圆曲线恰好让这套构造在一个复平面内完整实现。</p>
+
+
+
+
+   <nav class="turn"><a href="abel.html"><small>← 上一篇</small>Abel–Jacobi 映射为什么双全纯？</a><a href="moduli.html"><small>下一篇 →</small>椭圆函数与复环面的模空间</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

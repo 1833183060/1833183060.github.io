@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模空间与基本域 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item " href="rs-01.html"><em>01</em><span>黎曼曲面与局部坐标</span></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与投影的分歧点</span></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item " href="rs-04.html"><em>04</em><span>解析延拓与分支割线</span></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张曲面</span></a><a class="item " href="rs-06.html"><em>06</em><span>对数的无穷多层</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>黎曼–赫尔维茨公式与种数</span></a><a class="item " href="rs-08.html"><em>08</em><span>全纯函数与亚纯函数</span></a><a class="item " href="rs-09.html"><em>09</em><span>零点、极点与除子</span></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理</span></a><a class="item " href="rs-11.html"><em>11</em><span>全纯微分、局部原函数与周期</span></a><a class="item " href="rs-12.html"><em>12</em><span>从两个周期到复环面</span></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数与椭圆积分的反演</span></a><a class="item " href="rs-14.html"><em>14</em><span>同一种数可以有不同复结构</span></a><a class="item here" href="rs-15.html"><em>15</em><span>模空间与基本域</span></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理与万有覆盖</span></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数二的曲面</span></a><a class="item " href="rs-18.html"><em>18</em><span>基本群记录闭路的次序</span></a><a class="item " href="rs-19.html"><em>19</em><span>第一同调群与周期向量</span></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇与阿贝尔–雅可比映射</span></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理与直线交点</span></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演</span></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系与反演的全部解</span></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群</span></a><a class="item " href="rs-25.html"><em>25</em><span>线丛、局部基底与除子 <span class="tex">2O</span></span></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛</span></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射</span></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面与典范嵌入</span></a><a class="item " href="rs-29.html"><em>29</em><span>用更高次数的除子嵌入曲面</span></a><a class="item " href="rs-30.html"><em>30</em><span>正规化与奇点</span></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域</span></a><a class="item " href="rs-32.html"><em>32</em><span>绕行作用与覆盖变换</span></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包</span></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面与中间覆盖</span></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子与分歧指数</span></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界与克莱因四次曲线</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#riemann">黎曼曲面 36 课</a>　/　15 </div>
+   <h1>模空间与基本域</h1>
+   <p>同一格子可换周期基。取新基 <span class="tex">c\tau+d,a\tau+b</span>，其中 <span class="tex">a,b,c,d\in\mathbb Z</span> 且 <span class="tex">ad-bc=1</span>。归一化后</p>
+<div class="tex">\tau'=\frac{a\tau+b}{c\tau+d}.</div>
+<p>两种基本操作为 <span class="tex">T(\tau)=\tau+1</span> 和 <span class="tex">S(\tau)=-1/\tau</span>，分别来自替换第二个周期与交换方向后归一化。例如 <span class="tex">1+i/2\mapsto i/2\mapsto2i</span>。</p>
+<p>模空间 <span class="tex">\mathbb H/\mathrm{SL}_2(\mathbb Z)</span> 的一个点代表一种复环面同构类。标准基本域满足 <span class="tex">|\operatorname{Re}\tau|\le1/2</span> 且 <span class="tex">|\tau|\ge1</span>。两条竖边按平移配对，单位圆弧左右两半按负倒数配对。要区别两个商空间：<span class="tex">\mathbb C/\Lambda</span> 中一个点是曲面上的点，模空间中一个点代表整张曲面。</p>
+
+
+   <section class="quiz"><b>自测</b><p>把 <span class="tex">\tau=2+i</span> 移回标准基本域，可以用什么操作？</p>
+<details><summary>提示与解答</summary><p>连续两次减去 1 得到 <span class="tex">i</span>。两组基生成同一格子。</p>
+</details></section>
+
+   <nav class="turn"><a href="rs-14.html"><small>← 上一篇</small>同一种数可以有不同复结构</a><a href="rs-16.html"><small>下一篇 →</small>一致化定理与万有覆盖</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

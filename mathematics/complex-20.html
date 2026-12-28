@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemann 球面与 \mathbb{CP}^1 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item here" href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　20 </div>
+   <h1>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></h1>
+   <p>这一讲将完成两个明确构造。</p>
+<p>第一，定义复平面的一点紧化</p>
+<div class="tex">\widehat{\mathbb C}
+=
+\mathbb C\sqcup\{\infty_{\widehat{\mathbb C}}\}</div>
+<p>及其拓扑，并构造同胚</p>
+<div class="tex">\Theta:\mathbb{CP}^1\to\widehat{\mathbb C}.</div>
+<p>第二，通过立体投影构造同胚</p>
+<div class="tex">S^2\to\mathbb{CP}^1.</div>
+<p>因此后面得到的是两个明确的拓扑同胚，而不是把 <span class="tex">\mathbb{CP}^1</span>、<span class="tex">\mathbb C</span> 与 <span class="tex">S^2</span> 当作相同集合。</p>
+<h3>20.1.1 复射影直线的集合定义</h3>
+<p>在</p>
+<div class="tex">\mathbb C^2\setminus\{(0,0)\}</div>
+<p>上定义等价关系</p>
+<div class="tex">(z_0,z_1)\sim(w_0,w_1)</div>
+<p>当且仅当存在 <span class="tex">\lambda\in\mathbb C^\times</span> 使</p>
+<div class="tex">(w_0,w_1)=(\lambda z_0,\lambda z_1).</div>
+<p>定义</p>
+<div class="tex">\boxed{
+\mathbb{CP}^1
+:=
+(\mathbb C^2\setminus\{0\})/\!\sim.
+}</div>
+<p>等价类记作</p>
+<div class="tex">[z_0:z_1].</div>
+<h3>20.1.2 商拓扑</h3>
+<p>要把 <span class="tex">\mathbb{CP}^1</span> 变成拓扑空间，不能只给出等价类集合。令</p>
+<div class="tex">q:\mathbb C^2\setminus\{0\}\to\mathbb{CP}^1</div>
+<p>为商映射</p>
+<div class="tex">q(z_0,z_1)=[z_0:z_1].</div>
+<p>本文件在 <span class="tex">\mathbb{CP}^1</span> 上采用<strong>商拓扑</strong>：子集 <span class="tex">A\subseteq\mathbb{CP}^1</span> 定义为开集，当且仅当</p>
+<div class="tex">q^{-1}(A)</div>
+<p>在 <span class="tex">\mathbb C^2\setminus\{0\}</span> 中开。</p>
+<p>后文所谓 <span class="tex">U_0,U_1</span> 是开集，均相对于这个商拓扑。</p>
+<h3>20.1.3 射影点与一维复线性子空间的严格对应</h3>
+<p>定义映射</p>
+<div class="tex">\Lambda:\mathbb{CP}^1\to
+\{\mathbb C^2\text{ 中的一维复线性子空间}\}</div>
+<p>为</p>
+<div class="tex">\Lambda([z_0:z_1])
+=
+\mathbb C(z_0,z_1).</div>
+<p>更换代表元只会乘非零复数，所以得到同一条一维复子空间；反过来，每条一维复子空间由任意非零向量生成，而不同生成向量恰好相差非零复倍数。因此 <span class="tex">\Lambda</span> 是双射。</p>
+<p>所以“<span class="tex">\mathbb{CP}^1</span> 是 <span class="tex">\mathbb C^2</span> 中所有一维复线性子空间的集合”在本文件中的严格含义就是存在上述明确给出的双射 <span class="tex">\Lambda</span>。</p>
+<h3>20.2.1 两个标准开集</h3>
+<p>定义</p>
+<div class="tex">U_0=\{[z_0:z_1]:z_0\ne0\},</div>
+<div class="tex">U_1=\{[z_0:z_1]:z_1\ne0\}.</div>
+<p>例如</p>
+<div class="tex">q^{-1}(U_0)=\{(z_0,z_1):z_0\ne0\},</div>
+<p>这是 <span class="tex">\mathbb C^2\setminus\{0\}</span> 中的开集，因此由商拓扑定义，<span class="tex">U_0</span> 是开集。另一方面，</p>
+<div class="tex">q^{-1}(U_1)=\{(z_0,z_1):z_1\ne0\}</div>
+<p>同样是 <span class="tex">\mathbb C^2\setminus\{0\}</span> 中的开集，所以 <span class="tex">U_1</span> 也是开集。</p>
+<p>由于代表向量不可能两个坐标同时为零，</p>
+<div class="tex">\mathbb{CP}^1=U_0\cup U_1.</div>
+<h3>20.2.2 第一张复坐标图及其同胚性质</h3>
+<p>定义</p>
+<div class="tex">\varphi_0:U_0\to\mathbb C,
+\qquad
+\varphi_0([z_0:z_1])=\frac{z_1}{z_0}.</div>
+<p>它与代表元选择无关，因为同时乘以 <span class="tex">\lambda\ne0</span> 时比值不变。</p>
+<p>其逆映射为</p>
+<div class="tex">\varphi_0^{-1}(z)=[1:z].</div>
+<p>连续性由商拓扑验证。复合映射</p>
+<div class="tex">\varphi_0\circ q:\{(z_0,z_1):z_0\ne0\}\to\mathbb C,
+\qquad
+(z_0,z_1)\mapsto z_1/z_0</div>
+<p>连续，因此由商拓扑的泛性质，<span class="tex">\varphi_0</span> 连续。另一方面，<span class="tex">z\mapsto(1,z)</span> 连续且 <span class="tex">q</span> 连续，所以</p>
+<div class="tex">\varphi_0^{-1}(z)=q(1,z)</div>
+<p>连续。故 <span class="tex">\varphi_0</span> 是同胚，<span class="tex">(U_0,\varphi_0)</span> 是拓扑坐标图。</p>
+<h3>20.2.3 第二张复坐标图</h3>
+<p>定义</p>
+<div class="tex">\varphi_1:U_1\to\mathbb C,
+\qquad
+\varphi_1([z_0:z_1])=\frac{z_0}{z_1},</div>
+<p>其逆映射为</p>
+<div class="tex">\varphi_1^{-1}(w)=[w:1].</div>
+<p>对 <span class="tex">\varphi_1</span> 作相同验证，可得 <span class="tex">\varphi_1</span> 及其逆映射连续，因此 <span class="tex">\varphi_1</span> 是同胚。</p>
+<h3>20.2.4 坐标变换与复结构</h3>
+<p>在重叠区域 <span class="tex">U_0\cap U_1</span> 中，令</p>
+<div class="tex">z=\varphi_0([z_0:z_1])=\frac{z_1}{z_0},</div>
+<div class="tex">w=\varphi_1([z_0:z_1])=\frac{z_0}{z_1}.</div>
+<p>则</p>
+<div class="tex">w=\frac1z.</div>
+<p>因此坐标变换</p>
+<div class="tex">\varphi_1\circ\varphi_0^{-1}:\mathbb C^\times\to\mathbb C^\times</div>
+<p>为</p>
+<div class="tex">z\mapsto\frac1z,</div>
+<p>它和逆映射都全纯。于是这两张坐标图给 <span class="tex">\mathbb{CP}^1</span> 定义了 Riemann 曲面结构。</p>
+<h3>20.3.1 有限射影点与唯一额外射影点</h3>
+<p>在开集</p>
+<div class="tex">U_0=\{[z_0:z_1]\in\mathbb{CP}^1:z_0\neq0\}</div>
+<p>中，每个射影点有唯一表示</p>
+<div class="tex">[1:z],
+\qquad
+z\in\mathbb C.</div>
+<p>因此映射</p>
+<div class="tex">\mathbb C\to U_0,
+\qquad
+z\mapsto[1:z]</div>
+<p>是双射，其逆映射是坐标图</p>
+<div class="tex">\varphi_0:U_0\to\mathbb C.</div>
+<p>不属于 <span class="tex">U_0</span> 的射影点必须满足 <span class="tex">z_0=0</span>。由于齐次坐标代表元不能是 <span class="tex">(0,0)</span>，这样的射影点只有</p>
+<div class="tex">[0:1].</div>
+<p>定义符号</p>
+<div class="tex">\infty_{\mathrm{proj}}
+:=
+[0:1]\in\mathbb{CP}^1.</div>
+<p>于是本节得到的是集合分解</p>
+<div class="tex">\boxed{
+\mathbb{CP}^1
+=
+U_0\sqcup\{\infty_{\mathrm{proj}}\}.
+}</div>
+<p>这里还没有把 <span class="tex">U_0</span> 与复平面 <span class="tex">\mathbb C</span> 当成同一个集合；二者之间只有上面明确给出的双射。下一节将另外定义一点紧化</p>
+<div class="tex">\widehat{\mathbb C}</div>
+<p>并构造从 <span class="tex">\mathbb{CP}^1</span> 到 <span class="tex">\widehat{\mathbb C}</span> 的明确同胚。</p>
+<h3>20.3.1.1 一点紧化 <span class="tex">\widehat{\mathbb C}</span> 及其与 <span class="tex">\mathbb{CP}^1</span> 的同胚</h3>
+<p>定义一个与 <span class="tex">\mathbb C</span> 不相交的新符号 <span class="tex">\infty_{\widehat{\mathbb C}}</span>，并定义集合</p>
+<div class="tex">\widehat{\mathbb C}
+:=
+\mathbb C\sqcup\{\infty_{\widehat{\mathbb C}}\}.</div>
+<p>在这个集合上定义一点紧化拓扑：</p>
+<ul>
+<li>若 <span class="tex">O\subseteq\widehat{\mathbb C}</span> 且 <span class="tex">\infty_{\widehat{\mathbb C}}\notin O</span>，则 <span class="tex">O</span> 开当且仅当 <span class="tex">O</span> 是 <span class="tex">\mathbb C</span> 中的开集；</li>
+<li>若 <span class="tex">\infty_{\widehat{\mathbb C}}\in O</span>，则 <span class="tex">O</span> 开当且仅当</li>
+</ul>
+<div class="tex">\widehat{\mathbb C}\setminus O</div>
+<p>  是 <span class="tex">\mathbb C</span> 中的紧集。</p>
+<p>定义映射</p>
+<div class="tex">\Theta:\mathbb{CP}^1\to\widehat{\mathbb C}</div>
+<p>如下：</p>
+<div class="tex">\Theta([1:z])=z
+\qquad
+(z\in\mathbb C),</div>
+<p>并且</p>
+<div class="tex">\Theta([0:1])=\infty_{\widehat{\mathbb C}}.</div>
+<p>由第 20.3.1 节的唯一表示，这个映射是双射。</p>
+<p>在 <span class="tex">U_0</span> 上，</p>
+<div class="tex">\Theta|_{U_0}=\varphi_0,</div>
+<p>所以有限部分是同胚。</p>
+<p>在射影点</p>
+<div class="tex">\infty_{\mathrm{proj}}=[0:1]</div>
+<p>附近使用第二张坐标图</p>
+<div class="tex">\varphi_1:U_1\to\mathbb C.</div>
+<p>对任意 <span class="tex">\varepsilon&gt;0</span>，定义</p>
+<div class="tex">B_\varepsilon
+:=
+\varphi_1^{-1}(D(0,\varepsilon)).</div>
+<p>则 <span class="tex">B_\varepsilon</span> 是 <span class="tex">\infty_{\mathrm{proj}}</span> 的开邻域，并且</p>
+<div class="tex">\Theta(B_\varepsilon)
+=
+\{\infty_{\widehat{\mathbb C}}\}
+\cup
+\{z\in\mathbb C:|z|&gt;1/\varepsilon\}.</div>
+<p>其补集是闭圆盘</p>
+<div class="tex">\{z\in\mathbb C:|z|\le1/\varepsilon\},</div>
+<p>因此是 <span class="tex">\mathbb C</span> 中的紧集。由一点紧化拓扑定义，<span class="tex">\Theta(B_\varepsilon)</span> 是 <span class="tex">\infty_{\widehat{\mathbb C}}</span> 的开邻域。</p>
+<p>反过来，若 <span class="tex">O\subseteq\widehat{\mathbb C}</span> 是包含 <span class="tex">\infty_{\widehat{\mathbb C}}</span> 的开集，则</p>
+<div class="tex">K:=\widehat{\mathbb C}\setminus O</div>
+<p>是 <span class="tex">\mathbb C</span> 中的紧集。存在 <span class="tex">R&gt;0</span> 使</p>
+<div class="tex">K\subseteq\{z\in\mathbb C:|z|\le R\}.</div>
+<p>取满足</p>
+<div class="tex">0&lt;\varepsilon&lt;1/R</div>
+<p>的 <span class="tex">\varepsilon</span>；若 <span class="tex">K=\varnothing</span>，则任取 <span class="tex">\varepsilon&gt;0</span>。于是</p>
+<div class="tex">\Theta(B_\varepsilon)\subseteq O.</div>
+<p>因此 <span class="tex">\Theta</span> 与 <span class="tex">\Theta^{-1}</span> 都在两个无穷远点处连续。综上，</p>
+<div class="tex">\boxed{
+\Theta:\mathbb{CP}^1\to\widehat{\mathbb C}
+}</div>
+<p>是同胚。</p>
+<p>后文若需要把射影直线与一点紧化联系起来，将明确使用映射 <span class="tex">\Theta</span>，而不把两个原本不同的集合直接写成集合相等。</p>
+<h3>20.3.2 两个无穷远符号的区别</h3>
+<p>射影直线中的特殊点是</p>
+<div class="tex">\infty_{\mathrm{proj}}
+=
+[0:1]
+\in\mathbb{CP}^1.</div>
+<p>一点紧化中的特殊点是</p>
+<div class="tex">\infty_{\widehat{\mathbb C}}
+\in
+\widehat{\mathbb C}.</div>
+<p>它们属于不同的集合，并不是同一个对象。第 20.3.1.1 节定义的同胚 <span class="tex">\Theta</span> 满足</p>
+<div class="tex">\Theta(\infty_{\mathrm{proj}})
+=
+\infty_{\widehat{\mathbb C}}.</div>
+<p>在 <span class="tex">\mathbb{CP}^1</span> 的第二张坐标图中，</p>
+<div class="tex">\varphi_1([z_0:z_1])=\frac{z_0}{z_1},</div>
+<p>所以</p>
+<div class="tex">\varphi_1(\infty_{\mathrm{proj}})
+=
+\varphi_1([0:1])
+=
+0.</div>
+<p>因此射影无穷远点只是复流形 <span class="tex">\mathbb{CP}^1</span> 上的普通点；在适当局部复坐标中，它的坐标值是普通复数 <span class="tex">0</span>。</p>
+<h3>20.3.3 射影无穷远点附近的局部坐标</h3>
+<p>在第一张仿射坐标图</p>
+<div class="tex">\varphi_0:U_0\to\mathbb C</div>
+<p>中，射影点写成</p>
+<div class="tex">[1:z]</div>
+<p>并且</p>
+<div class="tex">\varphi_0([1:z])=z.</div>
+<p>在第二张坐标图</p>
+<div class="tex">\varphi_1:U_1\to\mathbb C</div>
+<p>中，同一个有限射影点满足</p>
+<div class="tex">\varphi_1([1:z])=\frac1z</div>
+<p>只要 <span class="tex">z\neq0</span>。</p>
+<p>定义第二张坐标值</p>
+<div class="tex">w:=\varphi_1([1:z])=\frac1z.</div>
+<p>当</p>
+<div class="tex">|z|\to+\infty</div>
+<p>时，</p>
+<div class="tex">w\to0.</div>
+<p>另一方面，</p>
+<div class="tex">\varphi_1(\infty_{\mathrm{proj}})
+=
+\varphi_1([0:1])
+=
+0.</div>
+<p>因此“有限仿射坐标 <span class="tex">z</span> 的模趋向无穷大”在 <span class="tex">\mathbb{CP}^1</span> 的拓扑中对应“射影点趋向 <span class="tex">\infty_{\mathrm{proj}}</span>”，而第二张局部坐标把这个极限转化为普通复变量极限 <span class="tex">w\to0</span>。</p>
+<h3>20.4.1 立体投影</h3>
+<p>取单位球面</p>
+<div class="tex">S^2=
+\{(X,Y,Z)\in\mathbb R^3:
+X^2+Y^2+Z^2=1\}.</div>
+<p>令北极为</p>
+<div class="tex">N=(0,0,1).</div>
+<p>从北极向平面 <span class="tex">Z=0</span> 作立体投影。</p>
+<p>对于 <span class="tex">P=(X,Y,Z)\neq N</span>，其复坐标为</p>
+<div class="tex">\boxed{
+z=\frac{X+iY}{1-Z}.
+}</div>
+<h3>20.4.2 立体投影的逆映射</h3>
+<p>若</p>
+<div class="tex">z=x+iy,</div>
+<p>则对应球面点满足</p>
+<div class="tex">X=\frac{2x}{|z|^2+1},</div>
+<div class="tex">Y=\frac{2y}{|z|^2+1},</div>
+<div class="tex">Z=\frac{|z|^2-1}{|z|^2+1}.</div>
+<p>令 <span class="tex">r^2:=|z|^2=x^2+y^2</span>。则</p>
+<div class="tex">X^2+Y^2=\frac{4r^2}{(r^2+1)^2},</div>
+<p>而</p>
+<div class="tex">Z^2=\frac{(r^2-1)^2}{(r^2+1)^2}.</div>
+<p>因此</p>
+<div class="tex">\begin{aligned}
+X^2+Y^2+Z^2
+&amp;=\frac{4r^2+(r^2-1)^2}{(r^2+1)^2}\\
+&amp;=\frac{r^4+2r^2+1}{(r^2+1)^2}\\
+&amp;=1.
+\end{aligned}</div>
+<h3>20.4.3 把立体投影扩展到一点紧化</h3>
+<p>第 20.4.2 节的逆立体投影公式给出：当</p>
+<div class="tex">|z|\to+\infty</div>
+<p>时，</p>
+<div class="tex">X(z)\to0,
+\qquad
+Y(z)\to0,
+\qquad
+Z(z)\to1.</div>
+<p>因此球面点趋向北极</p>
+<div class="tex">N=(0,0,1).</div>
+<p>定义映射</p>
+<div class="tex">\sigma:S^2\to\widehat{\mathbb C}</div>
+<p>如下。</p>
+<p>若</p>
+<div class="tex">P=(X,Y,Z)\in S^2\setminus\{N\},</div>
+<p>定义</p>
+<div class="tex">\sigma(P)
+:=
+\frac{X+iY}{1-Z}
+\in\mathbb C\subseteq\widehat{\mathbb C}.</div>
+<p>对北极定义</p>
+<div class="tex">\boxed{
+\sigma(N):=\infty_{\widehat{\mathbb C}}.
+}</div>
+<p>反过来，定义</p>
+<div class="tex">\tau:\widehat{\mathbb C}\to S^2.</div>
+<p>若 <span class="tex">z=x+iy\in\mathbb C</span>，定义</p>
+<div class="tex">\tau(z)
+=
+\left(
+\frac{2x}{|z|^2+1},
+\frac{2y}{|z|^2+1},
+\frac{|z|^2-1}{|z|^2+1}
+\right).</div>
+<p>并定义</p>
+<div class="tex">\boxed{
+\tau(\infty_{\widehat{\mathbb C}}):=N.
+}</div>
+<p>对有限复数直接代入公式得到</p>
+<div class="tex">\tau\circ\sigma
+=
+\operatorname{id}_{S^2\setminus\{N\}},</div>
+<p>以及</p>
+<div class="tex">\sigma\circ\tau
+=
+\operatorname{id}_{\mathbb C}.</div>
+<p>在两个新增点上，上面的定义又给出</p>
+<div class="tex">\tau(\sigma(N))=N,</div>
+<div class="tex">\sigma(\tau(\infty_{\widehat{\mathbb C}}))
+=
+\infty_{\widehat{\mathbb C}}.</div>
+<p>所以 <span class="tex">\sigma</span> 与 <span class="tex">\tau</span> 是互逆双射。</p>
+<h3>20.4.4 立体投影同胚以及 <span class="tex">S^2\to\mathbb{CP}^1</span> 的明确同胚</h3>
+<p>第 20.4.3 节中的 <span class="tex">\sigma</span> 与 <span class="tex">\tau</span> 在有限坐标部分由有理表达式给出，因此在相应开集上连续。</p>
+<p>还需要检查新增点。</p>
+<p>若 <span class="tex">P_n\to N</span> 且 <span class="tex">P_n\neq N</span>，则立体投影公式给出的复数满足</p>
+<div class="tex">|\sigma(P_n)|\to+\infty.</div>
+<p>按照第 20.3.1.1 节的一点紧化拓扑定义，这等价于</p>
+<div class="tex">\sigma(P_n)\to\infty_{\widehat{\mathbb C}}.</div>
+<p>因此 <span class="tex">\sigma</span> 在 <span class="tex">N</span> 连续。</p>
+<p>反过来，若</p>
+<div class="tex">z_n\to\infty_{\widehat{\mathbb C}}</div>
+<p>在一点紧化拓扑中成立，则有限部分最终离开任意紧集，所以</p>
+<div class="tex">|z_n|\to+\infty.</div>
+<p>第 20.4.3 节的显式公式于是给出</p>
+<div class="tex">\tau(z_n)\to N.</div>
+<p>因此 <span class="tex">\tau</span> 在 <span class="tex">\infty_{\widehat{\mathbb C}}</span> 连续。</p>
+<p>所以</p>
+<div class="tex">\boxed{
+\sigma:S^2\to\widehat{\mathbb C}
+}</div>
+<p>是同胚，其逆映射是 <span class="tex">\tau</span>。</p>
+<p>第 20.3.1.1 节已经定义同胚</p>
+<div class="tex">\Theta:\mathbb{CP}^1\to\widehat{\mathbb C}.</div>
+<p>因此复合映射</p>
+<div class="tex">\boxed{
+H
+:=
+\Theta^{-1}\circ\sigma
+:
+S^2\to\mathbb{CP}^1
+}</div>
+<p>是同胚。</p>
+<p>本节以后若说“<span class="tex">\mathbb{CP}^1</span> 与 <span class="tex">S^2</span> 同胚”，具体指的就是这里定义的映射 <span class="tex">H</span> 具有连续逆映射。</p>
+<h3>20.5.1 <span class="tex">\mathbb{CP}^1</span> 的紧性</h3>
+<p>单位球面 <span class="tex">S^2</span> 是 <span class="tex">\mathbb R^3</span> 中的闭有界集合，因此由 Heine--Borel 定理它是紧空间。</p>
+<p>第 20.4.4 节构造了同胚</p>
+<div class="tex">H:S^2\to\mathbb{CP}^1.</div>
+<p>连续映射把紧空间映到紧空间，而 <span class="tex">H(S^2)=\mathbb{CP}^1</span>。所以</p>
+<div class="tex">\boxed{
+\mathbb{CP}^1\text{ 是紧拓扑空间}.
+}</div>
+<p>结合第 20.2 节的复坐标图，<span class="tex">\mathbb{CP}^1</span> 是紧 Riemann 曲面。</p>
+<h3>20.5.2 <span class="tex">\mathbb{CP}^1</span> 上的全局复值全纯函数</h3>
+<p>设</p>
+<div class="tex">f:\mathbb{CP}^1\to\mathbb C</div>
+<p>全纯。</p>
+<p>由第 20.5.1 节，<span class="tex">\mathbb{CP}^1</span> 紧。连续实值函数</p>
+<div class="tex">|f|:\mathbb{CP}^1\to\mathbb R</div>
+<p>因此在某点</p>
+<div class="tex">p\in\mathbb{CP}^1</div>
+<p>取得全局最大值。</p>
+<p>取包含 <span class="tex">p</span> 的复坐标图</p>
+<div class="tex">\varphi:U\to V\subseteq\mathbb C.</div>
+<p>坐标表示</p>
+<div class="tex">f\circ\varphi^{-1}:V\to\mathbb C</div>
+<p>全纯，并且其模在内部点 <span class="tex">\varphi(p)</span> 取得局部最大值。第 8.2.1 节最大模原理给出</p>
+<div class="tex">f\circ\varphi^{-1}</div>
+<p>在 <span class="tex">V</span> 上是常值函数。因此 <span class="tex">f</span> 在非空开集 <span class="tex">U</span> 上为常数。</p>
+<p>单位球面 <span class="tex">S^2</span> 是道路连通空间，第 20.4.4 节的同胚</p>
+<div class="tex">H:S^2\to\mathbb{CP}^1</div>
+<p>因此说明 <span class="tex">\mathbb{CP}^1</span> 也是连通空间。</p>
+<p>设这个常数为 <span class="tex">c\in\mathbb C</span>。全纯函数</p>
+<div class="tex">f-c:\mathbb{CP}^1\to\mathbb C</div>
+<p>在非空开集 <span class="tex">U</span> 上为零。Riemann 曲面版本的恒等定理由局部坐标中的第 7.3.1 节得到，因此</p>
+<div class="tex">f-c=0</div>
+<p>在连通 Riemann 曲面 <span class="tex">\mathbb{CP}^1</span> 上处处成立。</p>
+<p>所以</p>
+<div class="tex">\boxed{
+\text{每个全纯映射 }
+f:\mathbb{CP}^1\to\mathbb C
+\text{ 都是常值映射}.
+}</div>
+<h3>20.6.1 Riemann 曲面上的亚纯函数与到 <span class="tex">\mathbb{CP}^1</span> 的全纯映射</h3>
+<p>设 <span class="tex">X</span> 是 Riemann 曲面。</p>
+<p>定义 <span class="tex">X</span> 上的亚纯函数如下。一个亚纯函数由以下数据给出：</p>
+<ul>
+<li>一个离散子集 <span class="tex">P\subseteq X</span>；</li>
+<li>一个全纯函数</li>
+</ul>
+<div class="tex">f:X\setminus P\to\mathbb C;</div>
+<ul>
+<li>对每个 <span class="tex">p\in P</span>，存在包含 <span class="tex">p</span> 的复坐标图</li>
+</ul>
+<div class="tex">\varphi:U\to V\subseteq\mathbb C</div>
+<p>  满足 <span class="tex">\varphi(p)=0</span>，存在整数 <span class="tex">m\ge1</span> 和全纯函数</p>
+<div class="tex">g:V\to\mathbb C</div>
+<p>  满足</p>
+<div class="tex">g(0)\neq0</div>
+<p>  且</p>
+<div class="tex">(f\circ\varphi^{-1})(z)
+  =
+  z^{-m}g(z)
+  \qquad
+  (z\in V\setminus\{0\}).</div>
+<p>此时称 <span class="tex">p</span> 是 <span class="tex">f</span> 的 <span class="tex">m</span> 阶极点。</p>
+<p>现在从亚纯函数构造球面值全纯映射。定义</p>
+<div class="tex">F_f:X\to\mathbb{CP}^1</div>
+<p>为</p>
+<div class="tex">F_f(p)
+=
+\begin{cases}
+[1:f(p)],&amp;p\in X\setminus P,\\
+[0:1],&amp;p\in P.
+\end{cases}</div>
+<p>若 <span class="tex">p\notin P</span>，目标值位于第一张仿射开集 <span class="tex">U_0</span>，并且</p>
+<div class="tex">(\varphi_0\circ F_f)(q)=f(q)</div>
+<p>在 <span class="tex">p</span> 的邻域全纯，所以 <span class="tex">F_f</span> 在 <span class="tex">p</span> 处全纯。</p>
+<p>若 <span class="tex">p\in P</span> 是 <span class="tex">m</span> 阶极点，在上述源坐标中有</p>
+<div class="tex">f(\varphi^{-1}(z))
+=
+z^{-m}g(z).</div>
+<p>目标使用第二张坐标</p>
+<div class="tex">\varphi_1:U_1\to\mathbb C.</div>
+<p>对 <span class="tex">z\neq0</span>，</p>
+<div class="tex">\begin{aligned}
+(\varphi_1\circ F_f\circ\varphi^{-1})(z)
+&amp;=
+\frac1{f(\varphi^{-1}(z))}\\
+&amp;=
+\frac{z^m}{g(z)}.
+\end{aligned}</div>
+<p>因为 <span class="tex">g(0)\neq0</span>，函数 <span class="tex">1/g</span> 在 <span class="tex">0</span> 附近全纯，所以右边全纯延拓到 <span class="tex">z=0</span>，并在 <span class="tex">0</span> 取值 <span class="tex">0</span>。而</p>
+<div class="tex">\varphi_1([0:1])=0.</div>
+<p>因此 <span class="tex">F_f</span> 在极点 <span class="tex">p</span> 处也全纯。</p>
+<p>反过来，设</p>
+<div class="tex">F:X\to\mathbb{CP}^1</div>
+<p>是全纯映射，并假设 <span class="tex">F</span> 不恒等于常值映射</p>
+<div class="tex">p\mapsto[0:1].</div>
+<p>定义</p>
+<div class="tex">P_F
+:=
+F^{-1}(\{[0:1]\}).</div>
+<p>在开集 <span class="tex">X\setminus P_F</span> 上，<span class="tex">F</span> 的值位于 <span class="tex">U_0</span>，所以定义</p>
+<div class="tex">\boxed{
+f_F
+:=
+\varphi_0\circ F
+:
+X\setminus P_F
+\to
+\mathbb C.
+}</div>
+<p>这是全纯函数。</p>
+<p>取 <span class="tex">p\in P_F</span>。选择包含 <span class="tex">p</span> 的源复坐标图</p>
+<div class="tex">\psi:W\to B\subseteq\mathbb C</div>
+<p>并使</p>
+<div class="tex">\psi(p)=0.</div>
+<p>目标使用第二张坐标 <span class="tex">\varphi_1</span>。定义</p>
+<div class="tex">h
+:=
+\varphi_1\circ F\circ\psi^{-1}
+:
+\psi(W\cap F^{-1}(U_1))
+\to
+\mathbb C.</div>
+<p>缩小 <span class="tex">W</span> 后可以假设 <span class="tex">F(W)\subseteq U_1</span>，于是 <span class="tex">h</span> 在 <span class="tex">B</span> 上全纯，并满足</p>
+<div class="tex">h(0)=0.</div>
+<p>如果 <span class="tex">h</span> 在 <span class="tex">0</span> 的某个邻域恒为零，则 <span class="tex">F</span> 在 <span class="tex">p</span> 的某个非空开邻域恒等于常值 <span class="tex">[0:1]</span>。Riemann 曲面之间全纯映射的恒等定理是第 7.3.1 节在源、目标局部坐标中的直接推广：两个全纯映射若在连通 Riemann 曲面的非空开集上相等，则在整个曲面上相等。因此这会推出 <span class="tex">F</span> 在整个 <span class="tex">X</span> 上恒等于 <span class="tex">[0:1]</span>，与假设矛盾。</p>
+<p>所以 <span class="tex">h</span> 在任何包含 <span class="tex">0</span> 的邻域都不恒为零。由第 7.1.1--7.1.2 节的零点阶数理论，<span class="tex">h</span> 在 <span class="tex">0</span> 有唯一有限阶零点。设该阶数为 <span class="tex">m\ge1</span>。则存在全纯函数 <span class="tex">u</span> 满足</p>
+<div class="tex">h(z)=z^m u(z),
+\qquad
+u(0)\neq0.</div>
+<p>在 <span class="tex">z\neq0</span> 时，</p>
+<div class="tex">f_F(\psi^{-1}(z))
+=
+\frac1{h(z)}
+=
+z^{-m}\frac1{u(z)}.</div>
+<p>所以 <span class="tex">p</span> 是 <span class="tex">f_F</span> 的 <span class="tex">m</span> 阶极点。</p>
+<p>由于 Riemann 曲面 <span class="tex">X</span> 按第 17.3.1 节定义为连通空间，得到</p>
+<div class="tex">\boxed{
+\{\text{$X$ 上的亚纯函数}\}
+\longleftrightarrow
+\left\{
+F:X\to\mathbb{CP}^1:
+F\text{ 全纯且不恒等于 }[0:1]
+\right\}.
+}</div>
+<p>两个方向分别定义为 <span class="tex">f\mapsto F_f</span> 与 <span class="tex">F\mapsto f_F</span>。</p>
+<p>若从亚纯函数 <span class="tex">f</span> 出发，在非极点处有</p>
+<div class="tex">f_{F_f}(p)
+=
+\varphi_0([1:f(p)])
+=
+f(p).</div>
+<p>在极点处，两种构造都把该点编码为 <span class="tex">[0:1]</span>，而第二坐标给出的 <span class="tex">1/f</span> 具有同样的零点阶数。</p>
+<p>反过来，从全纯映射 <span class="tex">F</span> 出发，若 <span class="tex">F(p)\neq[0:1]</span>，则</p>
+<div class="tex">F_{f_F}(p)
+=
+[1:\varphi_0(F(p))]
+=
+F(p)</div>
+<p>因为 <span class="tex">F(p)\in U_0</span> 的齐次坐标唯一写成 <span class="tex">[1:\varphi_0(F(p))]</span>。若 <span class="tex">F(p)=[0:1]</span>，构造直接给出</p>
+<div class="tex">F_{f_F}(p)=[0:1]=F(p).</div>
+<p>所以两个构造互为逆映射。</p>
+<h3>20.6.2 例子：由 <span class="tex">z\mapsto1/z</span> 产生的球面自同构</h3>
+<p>定义映射</p>
+<div class="tex">F:\mathbb{CP}^1\to\mathbb{CP}^1</div>
+<p>为</p>
+<div class="tex">\boxed{
+F([z_0:z_1])
+:=
+[z_1:z_0].
+}</div>
+<p>首先验证它对齐次代表元良定义。若</p>
+<div class="tex">[z_0:z_1]
+=
+[\lambda z_0:\lambda z_1],
+\qquad
+\lambda\in\mathbb C^\times,</div>
+<p>则</p>
+<div class="tex">[\lambda z_1:\lambda z_0]
+=
+[z_1:z_0].</div>
+<p>所以 <span class="tex">F</span> 不依赖代表元。</p>
+<p>在有限仿射点</p>
+<div class="tex">[1:z]\in U_0</div>
+<p>且 <span class="tex">z\neq0</span> 时，</p>
+<div class="tex">F([1:z])
+=
+[z:1]
+=
+[1:1/z].</div>
+<p>因此第一张仿射坐标中的函数确实是</p>
+<div class="tex">z\mapsto\frac1z.</div>
+<p>定义有限零点</p>
+<div class="tex">p_0:=[1:0]\in\mathbb{CP}^1.</div>
+<p>则</p>
+<div class="tex">F(p_0)
+=
+[0:1]
+=
+\infty_{\mathrm{proj}}.</div>
+<p>同时</p>
+<div class="tex">F(\infty_{\mathrm{proj}})
+=
+F([0:1])
+=
+[1:0]
+=
+p_0.</div>
+<p>在源点 <span class="tex">p_0</span> 附近使用源坐标</p>
+<div class="tex">\varphi_0:U_0\to\mathbb C,</div>
+<p>在目标点 <span class="tex">\infty_{\mathrm{proj}}</span> 附近使用目标坐标</p>
+<div class="tex">\varphi_1:U_1\to\mathbb C.</div>
+<p>对 <span class="tex">[1:z]</span>，</p>
+<div class="tex">(\varphi_1\circ F\circ\varphi_0^{-1})(z)
+=
+z.</div>
+<p>因此 <span class="tex">F</span> 在 <span class="tex">p_0</span> 附近的坐标表示是恒等函数。</p>
+<p>在源点 <span class="tex">\infty_{\mathrm{proj}}</span> 附近交换两张坐标作同样计算，仍得到恒等函数。因此</p>
+<div class="tex">\boxed{
+F:\mathbb{CP}^1\to\mathbb{CP}^1
+}</div>
+<p>是全纯映射，并且</p>
+<div class="tex">F\circ F
+=
+\operatorname{id}_{\mathbb{CP}^1}.</div>
+<h3>20.7.1 多项式在射影无穷远点处的极点阶数</h3>
+<p>设</p>
+<div class="tex">P(z)=a_nz^n+a_{n-1}z^{n-1}+\cdots+a_0,
+\qquad
+a_n\neq0,
+\qquad
+n\ge1.</div>
+<p>在有限仿射开集 <span class="tex">U_0</span> 上定义复值函数</p>
+<div class="tex">p\mapsto P(\varphi_0(p)).</div>
+<p>考察射影无穷远点</p>
+<div class="tex">\infty_{\mathrm{proj}}=[0:1].</div>
+<p>在它附近使用第二张坐标</p>
+<div class="tex">w:=\varphi_1(p).</div>
+<p>在重叠区域 <span class="tex">U_0\cap U_1</span> 上，</p>
+<div class="tex">\varphi_0(p)=\frac1{\varphi_1(p)}=\frac1w.</div>
+<p>因此有限仿射部分的多项式在第二张坐标中变成</p>
+<div class="tex">P(1/w)
+=
+a_nw^{-n}
++a_{n-1}w^{-(n-1)}
++\cdots+a_0.</div>
+<p>提取最高负次幂：</p>
+<div class="tex">P(1/w)
+=
+w^{-n}
+\left(
+a_n+a_{n-1}w+\cdots+a_0w^n
+\right).</div>
+<p>括号中的函数在 <span class="tex">w=0</span> 处取值 <span class="tex">a_n\neq0</span>。按照第 12.3.2 节的极点定义，</p>
+<div class="tex">\boxed{
+\text{多项式 }P
+\text{ 在 }
+\infty_{\mathrm{proj}}
+\text{ 处有 }n\text{ 阶极点}.
+}</div>
+<h3>20.7.2 <span class="tex">\mathbb{CP}^1</span> 上的亚纯函数与有理函数</h3>
+<p>先定义“有理函数”。若</p>
+<div class="tex">P,Q\in\mathbb C[z]</div>
+<p>且 <span class="tex">Q</span> 不是零多项式，则</p>
+<div class="tex">R(z):=\frac{P(z)}{Q(z)}</div>
+<p>在</p>
+<div class="tex">\{z\in\mathbb C:Q(z)\neq0\}</div>
+<p>上定义。把 <span class="tex">P</span> 与 <span class="tex">Q</span> 的公共因子约去后，有限极点正是约分后分母的零点。</p>
+<p>在射影无穷远点 <span class="tex">\infty_{\mathrm{proj}}</span> 附近使用坐标 <span class="tex">w=\varphi_1</span>。有限仿射表达变成</p>
+<div class="tex">R(1/w)
+=
+\frac{P(1/w)}{Q(1/w)}.</div>
+<p>把分子分母分别乘以足够高的 <span class="tex">w</span> 次幂后，可以写成两个在 <span class="tex">w=0</span> 附近全纯的函数之商。因此 <span class="tex">R</span> 在 <span class="tex">\infty_{\mathrm{proj}}</span> 处只有可去奇点、零点或有限阶极点。于是每个有理函数都定义一个 <span class="tex">\mathbb{CP}^1</span> 上的亚纯函数。</p>
+<p>反方向，设 <span class="tex">f</span> 是 <span class="tex">\mathbb{CP}^1</span> 上的亚纯函数。</p>
+<p>由于极点集合离散，而 <span class="tex">\mathbb{CP}^1</span> 紧，极点集合必须有限。设有限仿射开集 <span class="tex">U_0</span> 中的极点对应复数</p>
+<div class="tex">a_1,\dots,a_s\in\mathbb C.</div>
+<p>对每个 <span class="tex">a_j</span>，在复平面坐标中取 Laurent 主部</p>
+<div class="tex">P_j^{\mathrm{prin}}(z)
+=
+\sum_{k=1}^{m_j}
+c_{j,-k}(z-a_j)^{-k}.</div>
+<p>定义有理函数</p>
+<div class="tex">R_0(z)
+:=
+\sum_{j=1}^{s}
+P_j^{\mathrm{prin}}(z).</div>
+<p>在有限仿射开集上，从 <span class="tex">f</span> 的复值表达中减去 <span class="tex">R_0</span> 后，每个有限极点的主部都被完全消去。因此由 Riemann 可去奇点定理得到一个整函数</p>
+<div class="tex">g:\mathbb C\to\mathbb C.</div>
+<p>还需考察 <span class="tex">\infty_{\mathrm{proj}}</span>。函数 <span class="tex">f</span> 在该点按照亚纯函数定义至多有有限阶极点，而有理函数 <span class="tex">R_0</span> 在该点也至多有有限阶极点。因此 <span class="tex">g=f-R_0</span> 在 <span class="tex">\infty_{\mathrm{proj}}</span> 处至多有有限阶极点。</p>
+<p>设这个极点阶数至多为 <span class="tex">m\ge0</span>。在局部坐标</p>
+<div class="tex">w=\varphi_1</div>
+<p>中，这意味着存在 <span class="tex">\varepsilon&gt;0</span> 与 <span class="tex">C&gt;0</span> 使</p>
+<div class="tex">|g(1/w)|
+\le
+C|w|^{-m}
+\qquad
+(0&lt;|w|&lt;\varepsilon).</div>
+<p>令 <span class="tex">z=1/w</span>，得到存在 <span class="tex">R&gt;0</span> 使</p>
+<div class="tex">|g(z)|
+\le
+C|z|^m
+\qquad
+(|z|&gt;R).</div>
+<p>在闭圆盘 <span class="tex">|z|\le R</span> 上，连续函数 <span class="tex">|g|</span> 有界。增大常数后存在 <span class="tex">C_1&gt;0</span> 使</p>
+<div class="tex">|g(z)|
+\le
+C_1(1+|z|^m)
+\qquad
+\text{对所有 }z\in\mathbb C.</div>
+<p>第 9.4.1 节于是说明 <span class="tex">g</span> 是多项式。</p>
+<p>因此</p>
+<div class="tex">f=g+R_0</div>
+<p>在有限仿射坐标中是有理函数。</p>
+<p>综上，</p>
+<div class="tex">\boxed{
+\mathbb{CP}^1\text{ 上的亚纯函数与复有理函数一一对应}.
+}</div>
+<p>这里的对应通过第一张仿射坐标 <span class="tex">\varphi_0</span> 取得有限复变量表达，并通过第二张坐标 <span class="tex">\varphi_1</span> 检查射影无穷远点。</p>
+<h3>20.8.1 本讲总结</h3>
+<p>复射影直线定义为商集合</p>
+<div class="tex">\mathbb{CP}^1
+=
+(\mathbb C^2\setminus\{(0,0)\})/\!\sim,</div>
+<p>其中</p>
+<div class="tex">(z_0,z_1)\sim(\lambda z_0,\lambda z_1)
+\qquad
+(\lambda\in\mathbb C^\times).</div>
+<p>两个标准坐标图为</p>
+<div class="tex">\varphi_0:U_0\to\mathbb C,
+\qquad
+\varphi_0([z_0:z_1])=\frac{z_1}{z_0},</div>
+<p>以及</p>
+<div class="tex">\varphi_1:U_1\to\mathbb C,
+\qquad
+\varphi_1([z_0:z_1])=\frac{z_0}{z_1}.</div>
+<p>在重叠区域上，</p>
+<div class="tex">\varphi_1\circ\varphi_0^{-1}(z)=\frac1z.</div>
+<p>第 20.3.1.1 节构造了明确同胚</p>
+<div class="tex">\Theta:\mathbb{CP}^1\to\widehat{\mathbb C},</div>
+<p>其中 <span class="tex">\widehat{\mathbb C}</span> 是复平面的一点紧化；第 20.4.4 节又构造了同胚</p>
+<div class="tex">\Theta^{-1}\circ\sigma:S^2\to\mathbb{CP}^1.</div>
+<p>因此严格地有</p>
+<div class="tex">\boxed{
+\mathbb{CP}^1
+\simeq_{\mathrm{top}}
+\widehat{\mathbb C}
+\simeq_{\mathrm{top}}
+S^2.
+}</div>
+<p>这里两个符号 <span class="tex">\simeq_{\mathrm{top}}</span> 都表示已经明确构造的拓扑同胚，而不是集合相等。</p>
+<h3>20.9.1 下一讲</h3>
+<p>下一讲将从 Riemann 曲面推广到一般复流形：</p>
+<div class="tex">\boxed{
+\mathbb C^n
+}</div>
+<p>并开始引入：</p>
+<div class="tex">T^{1,0}M,\qquad
+T^{0,1}M,
+\qquad
+\frac{\partial}{\partial z^j},
+\qquad
+\frac{\partial}{\partial\bar z^j},</div>
+<p>为后续 <span class="tex">(p,q)</span>-形式、Dolbeault 算子和 Hermitian/Kähler 几何做准备。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-19.html"><small>← 上一篇</small>解析延拓、函数芽与 Monodromy</a><a href="complex-21.html"><small>下一篇 →</small>一般复流形与复切空间</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

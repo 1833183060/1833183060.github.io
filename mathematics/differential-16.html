@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从圆柱到球面的测地线 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item here" href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　04 </div>
+   <h1>从圆柱到球面的测地线</h1>
+   <h2>16　测地线</h2>
+<h3>16.1. 定义</h3>
+<p>曲线：</p>
+<div class="tex">\gamma:I\to M</div>
+<p>称为测地线，如果：</p>
+<div class="tex">\boxed{
+\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.
+}</div>
+<p>也就是：</p>
+<blockquote>
+<p>速度向量沿曲线平行。</p>
+</blockquote>
+<h3>16.2. 嵌入曲面中的精确解释</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是定向光滑嵌入曲面，使用诱导 Levi-Civita 联络。设</p>
+<div class="tex">\gamma:I\to S</div>
+<p>是光滑曲线。</p>
+<p>定义环境位置曲线</p>
+<div class="tex">\widetilde\gamma
+:=
+\iota\circ\gamma
+:
+I\to\mathbb R^3.</div>
+<p>其普通二阶导数</p>
+<div class="tex">\frac{d^2\widetilde\gamma}{dt^2}(t)
+\in\mathbb R^3</div>
+<p>有定义。</p>
+<p>按照第 12.3 节，令</p>
+<div class="tex">\operatorname{TangentialProjection}_{\gamma(t)}:
+\mathbb R^3\to
+\mathcal T_{\gamma(t)}</div>
+<p>表示到当前环境切平面的正交投影。</p>
+<p>曲线 <span class="tex">\gamma</span> 是测地线，当且仅当</p>
+<div class="tex">\boxed{
+\operatorname{TangentialProjection}_{\gamma(t)}
+\left(
+\frac{d^2\widetilde\gamma}{dt^2}(t)
+\right)
+=
+0
+\qquad
+\text{对每个 }t\in I.
+}</div>
+<p>等价地，</p>
+<div class="tex">\frac{d^2\widetilde\gamma}{dt^2}(t)</div>
+<p>属于一维法向子空间</p>
+<div class="tex">\left\{
+aN(\gamma(t)):
+a\in\mathbb R
+\right\}
+\subset\mathbb R^3.</div>
+<p>这就是“嵌入曲面的测地线的环境加速度完全法向”的精确含义。</p>
+<h3>16.3. 仿射参数测地线的速度长度恒定</h3>
+<p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:I\to M</span> 是使用仿射参数 <span class="tex">t</span> 的测地线。由第 11 节的度量相容性，</p>
+<div class="tex">\begin{aligned}
+\frac{d}{dt}
+g_{\gamma(t)}
+\left(
+\frac{d\gamma}{dt}(t),
+\frac{d\gamma}{dt}(t)
+\right)
+={}&amp;
+2g_{\gamma(t)}
+\left(
+\frac{D}{dt}
+\left(
+\frac{d\gamma}{dt}
+\right)(t),
+\frac{d\gamma}{dt}(t)
+\right).
+\end{aligned}</div>
+<p>测地线方程给出</p>
+<div class="tex">\frac{D}{dt}
+\left(
+\frac{d\gamma}{dt}
+\right)(t)
+=
+0.</div>
+<p>所以</p>
+<div class="tex">\frac{d}{dt}
+g_{\gamma(t)}
+\left(
+\frac{d\gamma}{dt}(t),
+\frac{d\gamma}{dt}(t)
+\right)
+=
+0.</div>
+<p>因此存在常数 <span class="tex">c\ge0</span>，使对每个 <span class="tex">t\in I</span> 都有</p>
+<div class="tex">\boxed{
+\left\|
+\frac{d\gamma}{dt}(t)
+\right\|_{g,\gamma(t)}
+=
+c.
+}</div>
+<p>如果 <span class="tex">\gamma</span> 不是常值曲线，则 <span class="tex">c&gt;0</span>。</p>
+<h2>17　测地线方程</h2>
+<h3>17.1. 坐标形式</h3>
+<p>设 <span class="tex">\gamma:I\to M</span> 是光滑曲线，并假设某个参数区间的像包含在坐标邻域 <span class="tex">U</span> 内。设坐标图为</p>
+<div class="tex">\varphi:U\to V\subset\mathbb R^n.</div>
+<p>定义坐标函数沿曲线的分量</p>
+<div class="tex">x^i(t):=x^i(\gamma(t)),</div>
+<p>于是严格地说</p>
+<div class="tex">\boxed{
+\varphi(\gamma(t))
+=
+(x^1(t),\dots,x^n(t)),
+}</div>
+<p>而不是把流形上的点 <span class="tex">\gamma(t)</span> 本身等同于一个 <span class="tex">\mathbb R^n</span> 元组。</p>
+<p>在该坐标邻域中</p>
+<div class="tex">\frac{d\gamma}{dt}(t)
+=
+\sum_{i=1}^{n}
+\frac{dx^i}{dt}(t)\,
+\left.\frac{\partial}{\partial x^i}\right|_{\gamma(t)}.</div>
+<p>由第 10.1 节的 Christoffel 符号定义，</p>
+<div class="tex">\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}
+=
+\sum_{k=1}^{n}
+\left[
+\frac{d^2x^k}{dt^2}
++
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\Gamma^k_{ij}(\gamma(t))
+\frac{dx^i}{dt}\frac{dx^j}{dt}
+\right]
+\left.\frac{\partial}{\partial x^k}\right|_{\gamma(t)}.</div>
+<p>因此在该坐标图中，测地线方程等价于对每个 <span class="tex">k=1,\dots,n</span>：</p>
+<div class="tex">\boxed{
+\frac{d^2x^k}{dt^2}(t)
++
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\Gamma^k_{ij}(\gamma(t))
+\frac{dx^i}{dt}(t)
+\frac{dx^j}{dt}(t)
+=0,
+\qquad
+k\in\{1,\ldots,n\}.
+}</div>
+<h3>17.2. 欧氏空间</h3>
+<p>Cartesian 坐标中：</p>
+<div class="tex">\Gamma^k_{ij}=0.</div>
+<p>于是：</p>
+<div class="tex">\frac{d^2x^k}{dt^2}=0.</div>
+<p>解为：</p>
+<div class="tex">x^k(t)=a^kt+b^k.</div>
+<p>所以欧氏空间测地线是直线。</p>
+<h3>17.3. 极坐标中的欧氏平面</h3>
+<p>度量：</p>
+<div class="tex">g
+=
+dr\otimes dr+r^2d\theta\otimes d\theta.</div>
+<p>测地线方程：</p>
+<div class="tex">\frac{d^2r}{dt^2}-r\frac{d\theta}{dt}^2=0,</div>
+<div class="tex">\frac{d^2\theta}{dt^2}
++
+\frac{2}{r}\frac{dr}{dt}\frac{d\theta}{dt}
+=
+0.</div>
+<p>虽然坐标方程看起来复杂，几何上仍然是直线。</p>
+<p>这说明 Christoffel 符号可以非零，而曲率仍然为零。</p>
+<h2>18　圆柱面的测地线</h2>
+<p>固定 <span class="tex">R&gt;0</span>。考虑开集 <span class="tex">U\subset\mathbb R^2</span> 上的参数化</p>
+<div class="tex">X:U\to\mathbb R^3,
+\qquad
+X(u,v)=(R\cos u,R\sin u,v),</div>
+<p>并把参数 <span class="tex">u,v</span> 作为圆柱面上的局部坐标。诱导黎曼度量完整写成</p>
+<div class="tex">\boxed{
+g
+=
+R^2\,du\otimes du
++
+dv\otimes dv.
+}</div>
+<p>相对于坐标向量场 <span class="tex">\frac{\partial}{\partial u}</span> 和 <span class="tex">\frac{\partial}{\partial v}</span>，度量矩阵是</p>
+<div class="tex">\boxed{
+\begin{pmatrix}
+R^2&amp;0\\
+0&amp;1
+\end{pmatrix}.
+}</div>
+<p>四个度量分量函数都是常数。因此第 10.3 节的 Christoffel 公式给出：对每个</p>
+<div class="tex">i,j,k\in\{1,2\},</div>
+<p>都有</p>
+<div class="tex">\boxed{
+\Gamma^k_{ij}=0.
+}</div>
+<p>所以测地线坐标方程是</p>
+<div class="tex">\boxed{
+\frac{d^2u}{dt^2}(t)=0,
+\qquad
+\frac{d^2v}{dt^2}(t)=0.
+}</div>
+<p>其全部解为</p>
+<div class="tex">\boxed{
+u(t)=at+b,
+\qquad
+v(t)=ct+d,
+}</div>
+<p>其中 <span class="tex">a,b,c,d\in\mathbb R</span>。根据 <span class="tex">a</span> 和 <span class="tex">c</span> 的取值，所得测地线可以表现为圆柱母线、水平圆或螺旋线。</p>
+<h2>19　标准球面的测地线</h2>
+<p>固定 <span class="tex">R&gt;0</span>，定义球心为原点、半径为 <span class="tex">R</span> 的标准球面</p>
+<div class="tex">S_R^2(0)
+:=
+\left\{
+x\in\mathbb R^3:
+\|x\|_{\mathbb R^3}=R
+\right\}.</div>
+<p>取 <span class="tex">\mathbb R^3</span> 中两个满足</p>
+<div class="tex">\langle e_1,e_1\rangle_{\mathbb R^3}=1,
+\qquad
+\langle e_2,e_2\rangle_{\mathbb R^3}=1,
+\qquad
+\langle e_1,e_2\rangle_{\mathbb R^3}=0</div>
+<p>的向量 <span class="tex">e_1,e_2</span>。</p>
+<p>定义曲线</p>
+<div class="tex">\gamma:\mathbb R\to S_R^2(0)</div>
+<p>为</p>
+<div class="tex">\boxed{
+\gamma(t)
+=
+R\cos(t)e_1
++
+R\sin(t)e_2.
+}</div>
+<p>其环境位置曲线就是同一个 <span class="tex">\mathbb R^3</span>-值表达式，因此</p>
+<div class="tex">\frac{d\gamma}{dt}(t)
+=
+-R\sin(t)e_1
++
+R\cos(t)e_2</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\frac{d^2\gamma}{dt^2}(t)
+=
+-\gamma(t).
+}</div>
+<p>因为 <span class="tex">\gamma(t)</span> 是球面在点 <span class="tex">\gamma(t)</span> 处的径向法向方向，所以</p>
+<div class="tex">\operatorname{TangentialProjection}_{\gamma(t)}
+\left(
+\frac{d^2\gamma}{dt^2}(t)
+\right)
+=
+0.</div>
+<p>由第 16.2 节，<span class="tex">\gamma</span> 是测地线。</p>
+<p>因此标准球面上的大圆在适当仿射参数下是测地线。非赤道纬线一般不满足环境加速度完全法向的条件，所以除赤道本身外，一般不是测地线。</p>
+<h2>20　参数化问题</h2>
+<p>设 <span class="tex">\gamma:I\to M</span> 是仿射参数下的测地线：</p>
+<div class="tex">\nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.</div>
+<p>若</p>
+<div class="tex">\phi:J\to I,
+\qquad
+\phi(s)=as+b,
+\qquad
+a\neq0,</div>
+<p>是仿射重参数化，则</p>
+<div class="tex">\widetilde\gamma(s):=\gamma(\phi(s))</div>
+<p>仍满足</p>
+<div class="tex">\nabla_{\frac{d\widetilde\gamma}{ds}}\frac{d\widetilde\gamma}{ds}=0.</div>
+<p>对一般光滑单调重参数 <span class="tex">t=\phi(s)</span>，有</p>
+<div class="tex">\nabla_{\frac{d\widetilde\gamma}{ds}}\frac{d\widetilde\gamma}{ds}
+=
+\frac{\frac{d^2\phi}{ds^2}(s)}{\frac{d\phi}{ds}(s)}\frac{d\widetilde\gamma}{ds}(s)</div>
+<p>在 <span class="tex">\frac{d\phi}{ds}(s)\neq0</span> 的区间上成立。因此几何轨迹可以仍是同一条“无参数测地线”，但只有仿射参数使标准方程的右侧为零。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-11.html"><small>← 上一篇</small>联络、平行移动与曲率</a><a href="differential-21.html"><small>下一篇 →</small>曲线能量与第一变分</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

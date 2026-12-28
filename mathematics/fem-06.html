@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帽函数与单元矩阵 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>有限元方法 · 4 篇</summary><div><a class="item " href="fem-01.html"><em>01</em><span>从微分方程到有限维问题</span></a><a class="item " href="fem-03.html"><em>02</em><span>弱形式、能量与 Galerkin 方法</span></a><a class="item here" href="fem-06.html"><em>03</em><span>帽函数与单元矩阵</span></a><a class="item " href="fem-08.html"><em>04</em><span>三单元算例与练习</span><i>实验</i></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　03 </div>
+   <h1>帽函数与单元矩阵</h1>
+   <h2>6　一维分片线性有限元空间</h2>
+<h3>6.1 网格</h3>
+<p>取整数 <span class="tex">n\geq2</span>，选择节点</p>
+<div class="tex">0=x_0&lt;x_1&lt;\cdots&lt;x_{n-1}&lt;x_n=L.</div>
+<p>对每一个</p>
+<div class="tex">e\in\{1,\ldots,n\},</div>
+<p>定义第 <span class="tex">e</span> 个单元</p>
+<div class="tex">T_e=[x_{e-1},x_e]</div>
+<p>及其长度</p>
+<div class="tex">h_e=x_e-x_{e-1}&gt;0.</div>
+<p>定义全局网格尺度</p>
+<div class="tex">h=\max_{1\leq e\leq n}h_e.</div>
+<h3>6.2 有限元空间</h3>
+<p>记 <span class="tex">\mathbb P_1(T_e)</span> 为单元 <span class="tex">T_e</span> 上次数不超过一的实多项式所成的空间。</p>
+<p>定义</p>
+<div class="tex">V_h
+=
+\left\{
+v_h\in C([0,L]):
+v_h|_{T_e}\in\mathbb P_1(T_e)
+\text{ 对每个 }e\in\{1,\ldots,n\},
+\ v_h(0)=v_h(L)=0
+\right\}.</div>
+<p>这里</p>
+<div class="tex">v_h|_{T_e}:T_e\longrightarrow\mathbb R</div>
+<p>表示 <span class="tex">v_h</span> 在单元 <span class="tex">T_e</span> 上的限制。</p>
+<p>空间 <span class="tex">V_h</span> 中的函数在整个区间上连续，在每个单元内部是一次多项式，但其一阶导数可以在内部节点处跳跃。</p>
+<h3>6.3 帽函数</h3>
+<p>对每个内部节点指标</p>
+<div class="tex">i\in\{1,\ldots,n-1\},</div>
+<p>定义函数</p>
+<div class="tex">\varphi_i:[0,L]\longrightarrow\mathbb R</div>
+<p>使其满足节点条件</p>
+<div class="tex">\varphi_i(x_j)=
+\begin{cases}
+1,&amp;j=i,\\
+0,&amp;j\neq i,
+\end{cases}
+\qquad
+j\in\{0,\ldots,n\},</div>
+<p>并且在每个单元上为一次多项式。</p>
+<p>显式地，</p>
+<div class="tex">\varphi_i(x)=
+\begin{cases}
+\dfrac{x-x_{i-1}}{h_i},&amp;x\in[x_{i-1},x_i],\\[6pt]
+\dfrac{x_{i+1}-x}{h_{i+1}},&amp;x\in[x_i,x_{i+1}],\\[6pt]
+0,&amp;x\notin[x_{i-1},x_{i+1}].
+\end{cases}</div>
+<p>这些函数称为节点基函数或帽函数。它们构成 <span class="tex">V_h</span> 的一组基，因此</p>
+<div class="tex">\dim V_h=n-1.</div>
+<h3>6.4 系数为什么就是节点值</h3>
+<p>设</p>
+<div class="tex">u_h=\sum_{j=1}^{n-1}U_j\varphi_j.</div>
+<p>在内部节点 <span class="tex">x_i</span> 处求值：</p>
+<div class="tex">u_h(x_i)
+=
+\sum_{j=1}^{n-1}U_j\varphi_j(x_i)
+=
+\sum_{j=1}^{n-1}U_j\delta_{ij}
+=U_i.</div>
+<p>因此，对节点基而言，坐标 <span class="tex">U_i</span> 恰好等于有限元函数在第 <span class="tex">i</span> 个内部节点处的值。</p>
+<p>这不是任意基都具有的性质，而是节点基条件造成的。</p>
+<h2>7　单元矩阵与全局装配</h2>
+<h3>7.1 单元上的局部基函数</h3>
+<p>在单元</p>
+<div class="tex">T_e=[x_{e-1},x_e]</div>
+<p>上定义两个局部基函数</p>
+<div class="tex">N_1^{(e)}(x)=\frac{x_e-x}{h_e},
+\qquad
+N_2^{(e)}(x)=\frac{x-x_{e-1}}{h_e}.</div>
+<p>它们满足</p>
+<div class="tex">N_1^{(e)}(x_{e-1})=1,
+\quad
+N_1^{(e)}(x_e)=0,</div>
+<p>以及</p>
+<div class="tex">N_2^{(e)}(x_{e-1})=0,
+\quad
+N_2^{(e)}(x_e)=1.</div>
+<p>其导数为</p>
+<div class="tex">\frac{dN_1^{(e)}}{dx}=-\frac1{h_e},
+\qquad
+\frac{dN_2^{(e)}}{dx}=\frac1{h_e}.</div>
+<h3>7.2 局部刚度矩阵</h3>
+<p>定义局部刚度矩阵</p>
+<div class="tex">K^{(e)}\in\mathbb R^{2\times2}</div>
+<p>的元素为</p>
+<div class="tex">K_{ab}^{(e)}
+=
+\int_{x_{e-1}}^{x_e}
+\frac{dN_b^{(e)}}{dx}(x)
+\frac{dN_a^{(e)}}{dx}(x)\,dx,
+\qquad a,b\in\{1,2\}.</div>
+<p>直接计算得到</p>
+<div class="tex">\boxed{
+K^{(e)}
+=
+\frac1{h_e}
+\begin{pmatrix}
+1&amp;-1\\
+-1&amp;1
+\end{pmatrix}.
+}</div>
+<h3>7.3 局部载荷向量</h3>
+<p>定义局部载荷向量</p>
+<div class="tex">F^{(e)}\in\mathbb R^2</div>
+<p>的分量为</p>
+<div class="tex">F_a^{(e)}
+=
+\int_{x_{e-1}}^{x_e}f(x)N_a^{(e)}(x)\,dx,
+\qquad a\in\{1,2\}.</div>
+<p>如果 <span class="tex">f</span> 在单元上为常数 <span class="tex">f_e</span>，那么</p>
+<div class="tex">F^{(e)}
+=
+\frac{f_eh_e}{2}
+\begin{pmatrix}
+1\\
+1
+\end{pmatrix}.</div>
+<p>若 <span class="tex">f</span> 不是低次多项式，可以精确积分或使用数值求积公式。使用数值求积后，实际求解的是载荷泛函经过数值近似的离散问题。</p>
+<h3>7.4 局部到全局映射</h3>
+<p>单元 <span class="tex">T_e</span> 的两个局部节点分别对应全局节点</p>
+<div class="tex">e-1
+\quad\text{和}\quad
+e.</div>
+<p>定义局部到全局节点映射</p>
+<div class="tex">I_e:\{1,2\}\longrightarrow\{0,1,\ldots,n\}</div>
+<p>为</p>
+<div class="tex">I_e(1)=e-1,
+\qquad
+I_e(2)=e.</div>
+<p>装配的含义是：对每个 <span class="tex">a,b\in\{1,2\}</span>，把局部贡献 <span class="tex">K_{ab}^{(e)}</span> 加到全局节点对</p>
+<div class="tex">\bigl(I_e(a),I_e(b)\bigr)</div>
+<p>所对应的位置；把 <span class="tex">F_a^{(e)}</span> 加到全局节点 <span class="tex">I_e(a)</span> 对应的位置。</p>
+<p>边界节点 <span class="tex">0</span> 和 <span class="tex">n</span> 的值已经由 Dirichlet 条件给定。对于齐次条件，它们的系数等于零，最终未知向量只保留内部节点自由度。</p>
+<h3>7.5 装配为什么是求和</h3>
+<p>全局积分可以按单元分解：</p>
+<div class="tex">\int_0^L u_h'(x)v_h'(x)\,dx
+=
+\sum_{e=1}^n
+\int_{T_e}u_h'(x)v_h'(x)\,dx.</div>
+<p>一个内部节点的全局基函数通常支撑在相邻两个单元上。因此，与该基函数有关的全局矩阵元素等于这些相邻单元贡献的和。装配不是额外规定，而是积分对区域分割的可加性在矩阵层面的表现。</p>
+
+
+
+   <div class="also">关联阅读　<a href="fem-08.html">三单元算例与练习</a></div>
+   <nav class="turn"><a href="fem-03.html"><small>← 上一篇</small>弱形式、能量与 Galerkin 方法</a><a href="fem-08.html"><small>下一篇 →</small>三单元算例与练习</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

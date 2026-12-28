@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kähler 几何基础 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item here" href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　26 </div>
+   <h1>Kähler 几何基础</h1>
+   <h3>26.1.1 Kähler 度量的定义</h3>
+<p>设 <span class="tex">M</span> 是复流形，<span class="tex">J:TM\to TM</span> 是其复结构，<span class="tex">g</span> 是第 25.1.2 节定义的 <span class="tex">J</span>-相容 Riemannian 度量，并令</p>
+<div class="tex">\omega\in\Omega^2(M)</div>
+<p>为第 25.3.1 节定义的基本实二形式。</p>
+<p>如果</p>
+<div class="tex">\boxed{
+d\omega=0,
+}</div>
+<p>则称 <span class="tex">g</span> 是 Kähler 度量，并称</p>
+<div class="tex">(M,J,g)</div>
+<p>为 Kähler 流形。</p>
+<p>对任意 <span class="tex">p\in M</span> 和非零向量 <span class="tex">X\in T_pM</span>，</p>
+<div class="tex">\omega_p(X,J_pX)
+=
+g_p(J_pX,J_pX)
+=
+g_p(X,X)&gt;0.</div>
+<p>因此 <span class="tex">\omega_p</span> 在每个点都非退化。由于还满足 <span class="tex">d\omega=0</span>，<span class="tex">\omega</span> 是辛形式。</p>
+<h3>26.2.1 局部 Kähler 势</h3>
+<p>设 <span class="tex">(M,J,g)</span> 是 Kähler 流形，并令 <span class="tex">\omega\in\Omega^2(M)</span> 为其基本实二形式。取任意 <span class="tex">p\in M</span>。</p>
+<p>局部 <span class="tex">\partial\bar\partial</span> 引理在实闭 <span class="tex">(1,1)</span>-形式上的版本断言：存在包含 <span class="tex">p</span> 的复坐标邻域 <span class="tex">U\subseteq M</span> 和实值光滑函数</p>
+<div class="tex">\varphi:U\to\mathbb R</div>
+<p>使</p>
+<div class="tex">\boxed{
+\omega|_U
+=
+i\,\partial\bar\partial\varphi.
+}</div>
+<p>这是本节引用的局部定理，不是从 <span class="tex">d\omega=0</span> 通过形式代数直接得到的结论。</p>
+<p>取复坐标图</p>
+<div class="tex">\psi:U\to V\subseteq\mathbb C^n</div>
+<p>并写局部坐标函数为 <span class="tex">z^1,\dots,z^n</span>。由第 23 讲，</p>
+<div class="tex">\partial\bar\partial\varphi
+=
+\sum_{i,j=1}^n
+\frac{\partial^2\varphi}
+{\partial z^i\partial\bar z^j}
+\,dz^i\wedge d\bar z^j.</div>
+<p>另一方面，第 25.3.1 节给出</p>
+<div class="tex">\omega|_U
+=
+i\sum_{i,j=1}^n
+h_{i\bar j}\,
+dz^i\wedge d\bar z^j.</div>
+<p>比较同一局部基的系数，得到</p>
+<div class="tex">\boxed{
+h_{i\bar j}
+=
+\frac{\partial^2\varphi}
+{\partial z^i\partial\bar z^j}.
+}</div>
+<p>若 <span class="tex">F:U\to\mathbb C</span> 全纯，则 <span class="tex">\bar\partial F=0</span> 且 <span class="tex">\partial\bar F=0</span>，所以</p>
+<div class="tex">\partial\bar\partial\operatorname{Re}F=0.</div>
+<p>因此 <span class="tex">\varphi+\operatorname{Re}F</span> 产生同一个 <span class="tex">\omega|_U</span>。</p>
+<h3>26.3.1 标准欧氏 Kähler 结构</h3>
+<p>在 <span class="tex">\mathbb C^n</span> 上使用标准实坐标</p>
+<div class="tex">z^j=x^j+i y^j,
+\qquad
+j=1,\dots,n.</div>
+<p>定义实 Riemannian 度量</p>
+<div class="tex">g_0
+=
+\sum_{j=1}^n
+\left(
+dx^j\otimes dx^j
++
+dy^j\otimes dy^j
+\right).</div>
+<p>根据第 25.1.2 节 Hermitian 内积的定义，对每个点 <span class="tex">p\in\mathbb C^n</span>，</p>
+<div class="tex">h_{i\bar j}(p)=\frac12\delta_{ij}.</div>
+<p>第 25.3.1 节定义的基本二形式因此为</p>
+<div class="tex">\boxed{
+\omega_0
+=
+\frac{i}{2}
+\sum_{j=1}^n
+dz^j\wedge d\bar z^j
+=
+\sum_{j=1}^n
+dx^j\wedge dy^j.
+}</div>
+<p>每个 <span class="tex">dx^j</span> 与 <span class="tex">dy^j</span> 都是闭 <span class="tex">1</span>-形式，所以</p>
+<div class="tex">d\omega_0=0.</div>
+<p>定义实值函数</p>
+<div class="tex">\varphi_0:\mathbb C^n\to\mathbb R,
+\qquad
+\varphi_0(z^1,\dots,z^n)
+=
+\frac12
+\sum_{j=1}^n
+|z^j|^2.</div>
+<p>逐坐标计算得到</p>
+<div class="tex">i\,\partial\bar\partial\varphi_0
+=
+\omega_0.</div>
+<p>因此 <span class="tex">\varphi_0</span> 是 <span class="tex">\omega_0</span> 的一个全局 Kähler 势。</p>
+<h3>26.4.1 Kähler 条件与 Levi--Civita 联络</h3>
+<p>设 <span class="tex">(M,J,g)</span> 是 Hermitian 流形。</p>
+<p>Levi--Civita 联络是唯一的实线性联络</p>
+<div class="tex">\nabla^{LC}:
+\Gamma^\infty(TM)\times\Gamma^\infty(TM)
+\to
+\Gamma^\infty(TM),
+\qquad
+(X,Y)\mapsto\nabla^{LC}_X Y,</div>
+<p>满足以下两条性质。</p>
+<p>第一，无挠性：对所有光滑实向量场</p>
+<div class="tex">X,Y\in\Gamma^\infty(TM),</div>
+<p>有</p>
+<div class="tex">\boxed{
+\nabla^{LC}_X Y-\nabla^{LC}_Y X=[X,Y].
+}</div>
+<p>第二，度量相容性：对所有</p>
+<div class="tex">X,Y,Z\in\Gamma^\infty(TM),</div>
+<p>有</p>
+<div class="tex">\boxed{
+X(g(Y,Z))
+=
+g(\nabla^{LC}_X Y,Z)
++
+g(Y,\nabla^{LC}_X Z).
+}</div>
+<p>对光滑向量场 <span class="tex">X,Y</span> 定义</p>
+<div class="tex">(\nabla^{LC}_XJ)(Y)
+:=
+\nabla^{LC}_X(JY)
+-
+J(\nabla^{LC}_X Y),</div>
+<p>其中向量场 <span class="tex">JY</span> 在每一点 <span class="tex">p</span> 的取值为</p>
+<div class="tex">(JY)_p:=J_p(Y_p).</div>
+<p>写</p>
+<div class="tex">\nabla^{LC}J=0</div>
+<p>表示对所有光滑向量场 <span class="tex">X,Y</span> 都有</p>
+<div class="tex">(\nabla^{LC}_XJ)(Y)=0.</div>
+<p>Kähler 几何中的标准定理断言：在已经假设 <span class="tex">(M,J,g)</span> 为 Hermitian 流形的条件下，</p>
+<div class="tex">\boxed{
+d\omega=0
+\iff
+\nabla^{LC}J=0.
+}</div>
+<p>本节引用这个等价定理。其完整证明不由定义本身直接推出。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-25.html"><small>← 上一篇</small>Hermitian 度量</a><a href="complex-27.html"><small>下一篇 →</small>Chern 联络与 Hermitian 曲率</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

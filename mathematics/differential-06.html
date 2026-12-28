@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>法向量与曲面弯曲 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item here" href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　02 </div>
+   <h1>法向量与曲面弯曲</h1>
+   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
+<h2>6　法向量与 Gauss 映射</h2>
+<h3>6.1. 单位法向量</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是可定向的光滑嵌入曲面，包含映射为</p>
+<div class="tex">\iota:S\hookrightarrow\mathbb R^3,</div>
+<p>并固定一个定向。</p>
+<p>定义单位球面</p>
+<div class="tex">S^2
+:=
+\left\{
+y\in\mathbb R^3:
+\langle y,y\rangle_{\mathbb R^3}=1
+\right\}.</div>
+<p>与所选定向相容的全局光滑单位法向量场是一个光滑映射</p>
+<div class="tex">N:S\to S^2</div>
+<p>满足：对每个 <span class="tex">p\in S</span>，</p>
+<div class="tex">\boxed{
+\langle N(p),N(p)\rangle_{\mathbb R^3}=1,
+}</div>
+<p>并且对每个 <span class="tex">v\in T_pS</span>，</p>
+<div class="tex">\boxed{
+\left\langle
+N(p),
+\operatorname{AmbientRepresentative}^{S}_{p}(v)
+\right\rangle_{\mathbb R^3}
+=
+0.
+}</div>
+<p>设</p>
+<div class="tex">X:U\to S,
+\qquad
+U\subset\mathbb R^2</div>
+<p>是与所选定向相容的局部参数化。环境参数化为</p>
+<div class="tex">\iota\circ X:U\to\mathbb R^3.</div>
+<p>对每个 <span class="tex">(u,v)\in U</span>，两个环境偏导向量</p>
+<div class="tex">\frac{\partial(\iota\circ X)}{\partial u}(u,v),
+\qquad
+\frac{\partial(\iota\circ X)}{\partial v}(u,v)</div>
+<p>属于 <span class="tex">\mathbb R^3</span>，并且线性无关。</p>
+<p>于是</p>
+<div class="tex">\boxed{
+N(X(u,v))
+=
+\frac{
+\frac{\partial(\iota\circ X)}{\partial u}(u,v)
+\times
+\frac{\partial(\iota\circ X)}{\partial v}(u,v)
+}{
+\left\|
+\frac{\partial(\iota\circ X)}{\partial u}(u,v)
+\times
+\frac{\partial(\iota\circ X)}{\partial v}(u,v)
+\right\|_{\mathbb R^3}
+}.
+}</div>
+<p>如果该局部参数化诱导的方向与已经固定的全局定向相反，则右侧整体乘以 <span class="tex">-1</span>。</p>
+<h3>6.2. Gauss 映射</h3>
+<p>第 6.1 节已经定义光滑映射</p>
+<div class="tex">\boxed{
+N:S\to S^2.
+}</div>
+<p>它把每个 <span class="tex">p\in S</span> 送到该点与固定定向相容的单位法向量 <span class="tex">N(p)\in S^2</span>。这个映射称为 Gauss 映射。</p>
+<h3>6.3. Gauss 映射微分的定义域、值域与比较映射</h3>
+<p>固定 <span class="tex">p\in S</span>。Gauss 映射的微分是线性映射</p>
+<div class="tex">\boxed{
+dN_p:T_pS\to T_{N(p)}S^2.
+}</div>
+<p>定义单位球面的包含映射</p>
+<div class="tex">\jmath:S^2\hookrightarrow\mathbb R^3.</div>
+<p>按照第 0.7 节同样的方法，定义</p>
+<div class="tex">\operatorname{AmbientRepresentative}^{S^2}_{N(p)}
+:=
+\left(
+\iota_{N(p)}^{\mathbb R^3}
+\right)^{-1}
+\circ
+d\jmath_{N(p)}
+:
+T_{N(p)}S^2
+\to
+\mathbb R^3.</div>
+<p>第 6.1 节的法向条件给出</p>
+<div class="tex">\boxed{
+\operatorname{AmbientRepresentative}^{S}_{p}(T_pS)
+=
+\left\{
+a\in\mathbb R^3:
+\langle a,N(p)\rangle_{\mathbb R^3}=0
+\right\}.
+}</div>
+<p>对单位球面 <span class="tex">S^2</span>，同样有</p>
+<div class="tex">\boxed{
+\operatorname{AmbientRepresentative}^{S^2}_{N(p)}
+\left(
+T_{N(p)}S^2
+\right)
+=
+\left\{
+a\in\mathbb R^3:
+\langle a,N(p)\rangle_{\mathbb R^3}=0
+\right\}.
+}</div>
+<p>因此两个不同切空间并没有被直接写成相等，而是通过各自明确的环境代表映射得到同一个 <span class="tex">\mathbb R^3</span> 线性子空间。</p>
+<p>由此定义线性同构</p>
+<div class="tex">\boxed{
+\operatorname{GaussTangentComparison}_{p}
+:=
+\left(
+\operatorname{AmbientRepresentative}^{S}_{p}
+\right)^{-1}
+\circ
+\operatorname{AmbientRepresentative}^{S^2}_{N(p)}
+:
+T_{N(p)}S^2
+\to
+T_pS.
+}</div>
+<p>后文 Shape Operator 的定义使用的就是这个明确写出的线性同构。</p>
+<h2>7　Shape Operator、主曲率、Gauss 曲率与平均曲率</h2>
+<h3>7.1. Shape Operator 的正式定义</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是第 6 节中的定向光滑嵌入曲面，<span class="tex">N:S\to S^2</span> 是 Gauss 映射。固定 <span class="tex">p\in S</span>。</p>
+<p>第 6.3 节已经定义</p>
+<div class="tex">dN_p:T_pS\to T_{N(p)}S^2</div>
+<p>以及线性同构</p>
+<div class="tex">\operatorname{GaussTangentComparison}_{p}:
+T_{N(p)}S^2\to T_pS.</div>
+<p>定义 Shape Operator</p>
+<div class="tex">\boxed{
+\operatorname{ShapeOperator}_{p}
+:=
+-
+\operatorname{GaussTangentComparison}_{p}
+\circ
+dN_p
+:
+T_pS\to T_pS.
+}</div>
+<p>因此对每个 <span class="tex">v\in T_pS</span>，</p>
+<div class="tex">\operatorname{ShapeOperator}_{p}(v)
+=
+-
+\operatorname{GaussTangentComparison}_{p}
+\left(
+dN_p(v)
+\right).</div>
+<p>这个定义没有把 <span class="tex">T_pS</span> 与 <span class="tex">T_{N(p)}S^2</span> 直接当成同一个向量空间。</p>
+<h3>7.2. 球面例子</h3>
+<p>设</p>
+<div class="tex">S_R^2(c)
+=
+\left\{
+x\in\mathbb R^3:
+\|x-c\|_{\mathbb R^3}=R
+\right\},
+\qquad
+R&gt;0,</div>
+<p>并取外单位法向量场</p>
+<div class="tex">N(p)=\frac{p-c}{R}.</div>
+<p>固定 <span class="tex">p\in S_R^2(c)</span> 和 <span class="tex">v\in T_pS_R^2(c)</span>。把 <span class="tex">v</span> 的环境代表记为完整表达式</p>
+<div class="tex">\operatorname{AmbientRepresentative}^{S_R^2(c)}_{p}(v)
+\in\mathbb R^3.</div>
+<p>直接对 <span class="tex">N</span> 求微分得到</p>
+<div class="tex">\operatorname{AmbientRepresentative}^{S^2}_{N(p)}
+\left(
+dN_p(v)
+\right)
+=
+\frac1R
+\operatorname{AmbientRepresentative}^{S_R^2(c)}_{p}(v).</div>
+<p>所以第 6.3 节的比较映射满足</p>
+<div class="tex">\operatorname{GaussTangentComparison}_{p}
+\left(
+dN_p(v)
+\right)
+=
+\frac1R v.</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\operatorname{ShapeOperator}_{p}(v)
+=
+-\frac1R v.
+}</div>
+<p>所以按照第 7.1 节的定义，两个主曲率都等于 <span class="tex">-1/R</span>。如果某一文献把 Shape Operator 定义为第 7.1 节定义的相反数，那么该文献中的两个主曲率都会整体变号；比较公式时必须先比较定义。</p>
+<h3>7.3. Shape Operator 的自伴性与主曲率</h3>
+<p>固定 <span class="tex">p\in S</span>。取含 <span class="tex">p</span> 的局部参数化</p>
+<div class="tex">X:U\to S</div>
+<p>以及 <span class="tex">(u_0,v_0)\in U</span>，使</p>
+<div class="tex">X(u_0,v_0)=p.</div>
+<p>定义参数域坐标函数</p>
+<div class="tex">x^1(u,v):=u,
+\qquad
+x^2(u,v):=v.</div>
+<p>对每个 <span class="tex">i\in\{1,2\}</span>，定义</p>
+<div class="tex">E_i
+:=
+dX_{(u_0,v_0)}
+\left(
+\left.
+\frac{\partial}{\partial x^i}
+\right|_{(u_0,v_0)}
+\right)
+\in T_pS.</div>
+<p><span class="tex">E_1,E_2</span> 构成 <span class="tex">T_pS</span> 的一组基。</p>
+<p>对每个 <span class="tex">i,j\in\{1,2\}</span>，由第 7.1 节 Shape Operator 的定义以及第 6.3 节的环境代表比较，</p>
+<div class="tex">\begin{aligned}
+&amp;
+g_p
+\left(
+\operatorname{ShapeOperator}_{p}(E_i),
+E_j
+\right)
+\\
+={}&amp;
+-
+\left\langle
+\frac{\partial(N\circ X)}{\partial x^i}(u_0,v_0),
+\frac{\partial(\iota\circ X)}{\partial x^j}(u_0,v_0)
+\right\rangle_{\mathbb R^3}.
+\end{aligned}</div>
+<p>对恒等式</p>
+<div class="tex">\left\langle
+N(X(u,v)),
+\frac{\partial(\iota\circ X)}{\partial x^j}(u,v)
+\right\rangle_{\mathbb R^3}
+=
+0</div>
+<p>关于 <span class="tex">x^i</span> 求偏导，得到</p>
+<div class="tex">\begin{aligned}
+0
+={}&amp;
+\left\langle
+\frac{\partial(N\circ X)}{\partial x^i},
+\frac{\partial(\iota\circ X)}{\partial x^j}
+\right\rangle_{\mathbb R^3}
+\\
+&amp;
++
+\left\langle
+N\circ X,
+\frac{\partial^2(\iota\circ X)}
+{\partial x^i\partial x^j}
+\right\rangle_{\mathbb R^3}.
+\end{aligned}</div>
+<p>因此在 <span class="tex">(u_0,v_0)</span> 处，</p>
+<div class="tex">\boxed{
+g_p
+\left(
+\operatorname{ShapeOperator}_{p}(E_i),
+E_j
+\right)
+=
+\left\langle
+N(p),
+\frac{\partial^2(\iota\circ X)}
+{\partial x^i\partial x^j}(u_0,v_0)
+\right\rangle_{\mathbb R^3}.
+}</div>
+<p>因为 <span class="tex">\iota\circ X</span> 光滑，混合二阶偏导满足</p>
+<div class="tex">\frac{\partial^2(\iota\circ X)}
+{\partial x^i\partial x^j}
+=
+\frac{\partial^2(\iota\circ X)}
+{\partial x^j\partial x^i}.</div>
+<p>所以</p>
+<div class="tex">g_p
+\left(
+\operatorname{ShapeOperator}_{p}(E_i),
+E_j
+\right)
+=
+g_p
+\left(
+E_i,
+\operatorname{ShapeOperator}_{p}(E_j)
+\right).</div>
+<p>由双线性性，这个等式对任意 <span class="tex">v,w\in T_pS</span> 成立：</p>
+<div class="tex">\boxed{
+g_p
+\left(
+\operatorname{ShapeOperator}_{p}(v),
+w
+\right)
+=
+g_p
+\left(
+v,
+\operatorname{ShapeOperator}_{p}(w)
+\right).
+}</div>
+<p>因此 <span class="tex">\operatorname{ShapeOperator}_{p}</span> 是二维实内积空间 <span class="tex">(T_pS,g_p)</span> 上的自伴线性算子。由有限维实内积空间的谱定理，存在 <span class="tex">T_pS</span> 的一个 <span class="tex">g_p</span>-正交标准基，其中每个基向量都是 <span class="tex">\operatorname{ShapeOperator}_{p}</span> 的特征向量。</p>
+<p>因为 <span class="tex">T_pS</span> 是二维实内积空间，<span class="tex">\operatorname{ShapeOperator}_{p}</span> 按代数重数共有两个实特征值。选定一个次序后，把它们分别定义为</p>
+<div class="tex">\operatorname{FirstPrincipalCurvature}(p)\in\mathbb R,</div>
+<div class="tex">\operatorname{SecondPrincipalCurvature}(p)\in\mathbb R.</div>
+<p>这两个数称为 <span class="tex">p</span> 点的两个主曲率。对应特征空间中的非零向量所确定的一维线性子空间称为主方向。这里的“第一”和“第二”只用于区分两个特征值，并不引入大小次序，除非另行明确指定。</p>
+<h3>7.4. Gauss 曲率与标量平均曲率</h3>
+<p>定义 Gauss 曲率函数</p>
+<div class="tex">\operatorname{GaussCurvature}:S\to\mathbb R</div>
+<p>为</p>
+<div class="tex">\boxed{
+\operatorname{GaussCurvature}(p)
+:=
+\operatorname{FirstPrincipalCurvature}(p)\,\operatorname{SecondPrincipalCurvature}(p).
+}</div>
+<p>定义标量平均曲率函数</p>
+<div class="tex">\operatorname{MeanCurvatureScalar}:S\to\mathbb R</div>
+<p>为</p>
+<div class="tex">\boxed{
+\operatorname{MeanCurvatureScalar}(p)
+:=
+\frac{\operatorname{FirstPrincipalCurvature}(p)+\operatorname{SecondPrincipalCurvature}(p)}{2}.
+}</div>
+<p>本文件不另设单个字母作为 Gauss 曲率或标量平均曲率的缩写。第 15.4 节使用完整名称
+<span class="tex">\operatorname{SectionalCurvature}_{g,p}(\sigma)</span>
+表示截面曲率。</p>
+<h2>8　第二基本形式</h2>
+<h3>8.1. 定义</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是定向光滑嵌入曲面，<span class="tex">g</span> 是诱导黎曼度量。固定 <span class="tex">p\in S</span>。</p>
+<p>定义第二基本形式</p>
+<div class="tex">\boxed{
+\operatorname{SecondFundamentalForm}_p:
+T_pS\times T_pS\to\mathbb R
+}</div>
+<p>为</p>
+<div class="tex">\boxed{
+\operatorname{SecondFundamentalForm}_p(v,w)
+:=
+g_p
+\left(
+\operatorname{ShapeOperator}_{p}(v),
+w
+\right).
+}</div>
+<p>由于第 7.3 节的自伴性，</p>
+<div class="tex">\operatorname{SecondFundamentalForm}_p(v,w)
+=
+\operatorname{SecondFundamentalForm}_p(w,v).</div>
+<p>如果把固定定向反转，那么 Gauss 映射变成 <span class="tex">-N</span>，Shape Operator 整体乘以 <span class="tex">-1</span>，因此第二基本形式也整体乘以 <span class="tex">-1</span>。</p>
+<h3>8.2. 坐标表达</h3>
+<p>设</p>
+<div class="tex">X:U\to S,
+\qquad
+U\subset\mathbb R^2</div>
+<p>是局部参数化，并定义参数域坐标函数</p>
+<div class="tex">x^1(u,v):=u,
+\qquad
+x^2(u,v):=v.</div>
+<p>对每个 <span class="tex">i,j\in\{1,2\}</span>，定义实值函数</p>
+<div class="tex">h_{ij}:U\to\mathbb R</div>
+<p>为</p>
+<div class="tex">\boxed{
+h_{ij}(u,v)
+:=
+\left\langle
+\frac{\partial^2(\iota\circ X)}
+{\partial x^i\partial x^j}(u,v),
+N(X(u,v))
+\right\rangle_{\mathbb R^3}.
+}</div>
+<p>这些函数满足</p>
+<div class="tex">\boxed{
+\begin{aligned}
+h_{ij}(u,v)
+={}&amp;
+\operatorname{SecondFundamentalForm}_{X(u,v)}
+\Bigg(
+dX_{(u,v)}
+\left(
+\left.
+\frac{\partial}{\partial x^i}
+\right|_{(u,v)}
+\right),
+\\
+&amp;
+dX_{(u,v)}
+\left(
+\left.
+\frac{\partial}{\partial x^j}
+\right|_{(u,v)}
+\right)
+\Bigg).
+\end{aligned}
+}</div>
+<p>因此第二基本形式拉回到参数域 <span class="tex">U</span> 后为</p>
+<div class="tex">\boxed{
+X^*\operatorname{SecondFundamentalForm}
+=
+\sum_{i=1}^{2}
+\sum_{j=1}^{2}
+h_{ij}\,dx^i\otimes dx^j.
+}</div>
+<p>由于 <span class="tex">x^1=u</span>、<span class="tex">x^2=v</span>，把四个项全部写出得到</p>
+<div class="tex">\boxed{
+\begin{aligned}
+X^*\operatorname{SecondFundamentalForm}
+={}&amp;
+h_{11}\,du\otimes du
++
+h_{12}\,du\otimes dv
+\\
+&amp;
++
+h_{21}\,dv\otimes du
++
+h_{22}\,dv\otimes dv.
+\end{aligned}
+}</div>
+<p>因为第二基本形式对称，所以 <span class="tex">h_{12}=h_{21}</span>；正文仍保留两个不同张量积项，不用普通乘积或对称积缩写它们。</p>
+<h2>9　嵌入曲面上的环境导数、切向投影与 Gauss 公式</h2>
+<h3>9.1. 环境向量表示与环境导数</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是光滑嵌入曲面，包含映射为 <span class="tex">\iota:S\hookrightarrow\mathbb R^3</span>。设 <span class="tex">X,Y\in\Gamma(TS)</span>。</p>
+<p>对每个 <span class="tex">p\in S</span>，第 0.9 节给出线性同构</p>
+<div class="tex">\iota_p^{\mathbb R^3}:\mathbb R^3\to T_p\mathbb R^3,
+\qquad
+\iota_p^{\mathbb R^3}(a)
+=
+\left.\frac{d}{dt}\right|_{t=0}(p+ta).</div>
+<p>定义 <span class="tex">Y</span> 的环境向量表示 <span class="tex">\widetilde Y:S\to\mathbb R^3</span> 为</p>
+<div class="tex">\boxed{
+\widetilde Y(p)
+:=
+\bigl(\iota_p^{\mathbb R^3}\bigr)^{-1}\bigl(d\iota_p(Y(p))\bigr).
+}</div>
+<p>于是 <span class="tex">\widetilde Y(p)</span> 是真正属于固定向量空间 <span class="tex">\mathbb R^3</span> 的向量。</p>
+<p>定义 <span class="tex">Y</span> 沿 <span class="tex">X</span> 的环境导数在 <span class="tex">p</span> 处的环境向量表示为</p>
+<div class="tex">\boxed{
+(D_XY)(p)
+:=
+\bigl(\iota_{\widetilde Y(p)}^{\mathbb R^3}\bigr)^{-1}
+\bigl(d\widetilde Y_p(X(p))\bigr)
+\in\mathbb R^3.
+}</div>
+<p>虽然 <span class="tex">Y(p)</span> 对每个 <span class="tex">p</span> 都是切向量，但 <span class="tex">(D_XY)(p)</span> 一般不属于由 <span class="tex">d\iota_p(T_pS)</span> 表示的切平面，因为这个切平面随 <span class="tex">p</span> 改变。</p>
+<h3>9.2. 切向投影联络与第二基本形式</h3>
+<p>固定 <span class="tex">p\in S</span>。环境空间有正交直和分解</p>
+<div class="tex">\boxed{
+\mathbb R^3
+=
+d\iota_p(T_pS)
+\oplus
+\{aN(p):a\in\mathbb R\}.
+}</div>
+<p>因此 <span class="tex">(D_XY)(p)</span> 唯一写成</p>
+<div class="tex">(D_XY)(p)=A_p+b_pN(p),</div>
+<p>其中 <span class="tex">A_p\in d\iota_p(T_pS)</span> 且 <span class="tex">b_p\in\mathbb R</span>。</p>
+<p>定义</p>
+<div class="tex">\boxed{
+(\nabla_XY)(p)
+:=
+(d\iota_p)^{-1}(A_p)
+\in T_pS.
+}</div>
+<p>可以验证这个联络正是诱导黎曼度量的 Levi-Civita 联络。</p>
+<p>由第 8 节第二基本形式的定义，标量 <span class="tex">b_p</span> 满足</p>
+<div class="tex">\boxed{
+b_p
+=
+\operatorname{SecondFundamentalForm}_p(X(p),Y(p)).
+}</div>
+<p>所以 Gauss 公式的环境向量形式为</p>
+<div class="tex">\boxed{
+(D_XY)(p)
+=
+d\iota_p\bigl((\nabla_XY)(p)\bigr)
++
+\operatorname{SecondFundamentalForm}_p(X(p),Y(p))N(p).
+}</div>
+<h3>9.3. “切向部分”的准确含义</h3>
+<p>上式中的切向部分不是“沿 <span class="tex">X(p)</span> 的分量”，而是 <span class="tex">(D_XY)(p)\in\mathbb R^3</span> 在子空间 <span class="tex">d\iota_p(T_pS)</span> 上的正交投影 <span class="tex">A_p</span>。再通过线性同构</p>
+<div class="tex">d\iota_p:T_pS\to d\iota_p(T_pS)</div>
+<p>的逆映射，把 <span class="tex">A_p</span> 还原成 <span class="tex">T_pS</span> 中的向量 <span class="tex">(\nabla_XY)(p)</span>。</p>
+<h2>10　Christoffel 符号</h2>
+<h3>10.1. 定义</h3>
+<p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，<span class="tex">\nabla</span> 是它的 Levi-Civita 联络。取坐标图</p>
+<div class="tex">\varphi:U\to V\subset\mathbb R^n</div>
+<p>并令 <span class="tex">x^1,\ldots,x^n:U\to\mathbb R</span> 是对应坐标函数。</p>
+<p>对每个 <span class="tex">i\in\{1,\ldots,n\}</span>，坐标向量场完整写成</p>
+<div class="tex">\frac{\partial}{\partial x^i}.</div>
+<p>对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，向量场</p>
+<div class="tex">\nabla_{\frac{\partial}{\partial x^i}}
+\frac{\partial}{\partial x^j}</div>
+<p>可以唯一表示成坐标向量场的线性组合。因此存在唯一光滑函数</p>
+<div class="tex">\Gamma^k_{ij}:U\to\mathbb R,
+\qquad
+k\in\{1,\ldots,n\},</div>
+<p>满足</p>
+<div class="tex">\boxed{
+\nabla_{\frac{\partial}{\partial x^i}}
+\frac{\partial}{\partial x^j}
+=
+\sum_{k=1}^{n}
+\Gamma^k_{ij}
+\frac{\partial}{\partial x^k},
+\qquad
+i,j\in\{1,\ldots,n\}.
+}</div>
+<p>这些函数 <span class="tex">\Gamma^k_{ij}</span> 称为这一个坐标图中的 Christoffel 系数。它们依赖坐标图，并不是某个 <span class="tex">(1,2)</span> 型张量场的坐标分量。</p>
+<h3>10.2. 嵌入曲面中的 Gauss 公式</h3>
+<p>设 <span class="tex">S\subset\mathbb R^3</span> 是定向光滑嵌入曲面，<span class="tex">\iota:S\hookrightarrow\mathbb R^3</span> 是包含映射，并设</p>
+<div class="tex">X:U\to S,
+\qquad
+U\subset\mathbb R^2</div>
+<p>是局部参数化。定义 <span class="tex">x^1(u,v)=u</span>、<span class="tex">x^2(u,v)=v</span>。</p>
+<p>对每个 <span class="tex">i,j\in\{1,2\}</span>，环境二阶偏导向量</p>
+<div class="tex">\frac{\partial^2(\iota\circ X)}{\partial x^i\partial x^j}(u,v)
+\in\mathbb R^3</div>
+<p>可以相对于当前点 <span class="tex">X(u,v)</span> 的切空间和法向方向唯一分解。第 9 节的 Gauss 公式和第 10.1 节 Christoffel 系数的定义给出</p>
+<div class="tex">\boxed{
+\frac{\partial^2(\iota\circ X)}{\partial x^i\partial x^j}(u,v)
+=
+\sum_{k=1}^{2}
+\Gamma^k_{ij}(X(u,v))
+\frac{\partial(\iota\circ X)}{\partial x^k}(u,v)
++
+h_{ij}(u,v)N(X(u,v)),
+}</div>
+<p>其中 <span class="tex">i,j\in\{1,2\}</span>，而 <span class="tex">k</span> 在求和号中从 <span class="tex">1</span> 到 <span class="tex">2</span>。</p>
+<p>这里</p>
+<div class="tex">h_{ij}(u,v)
+=
+\left\langle
+\frac{\partial^2(\iota\circ X)}{\partial x^i\partial x^j}(u,v),
+N(X(u,v))
+\right\rangle_{\mathbb R^3}.</div>
+<p>因此第一项是环境二阶偏导向量在 <span class="tex">d\iota_{X(u,v)}(T_{X(u,v)}S)</span> 中的切向分量，第二项是它在 <span class="tex">\operatorname{LinearSpan}\{N(X(u,v))\}</span> 中的法向分量。</p>
+<h3>10.3. 由度量计算 Christoffel 系数</h3>
+<p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，<span class="tex">\nabla</span> 是 Levi-Civita 联络，并固定坐标图</p>
+<div class="tex">\varphi:U\to V\subset\mathbb R^n.</div>
+<p>对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，定义度量分量函数</p>
+<div class="tex">\boxed{
+g_{ij}(p)
+:=
+g_p\left(
+\left.\frac{\partial}{\partial x^i}\right|_p,
+\left.\frac{\partial}{\partial x^j}\right|_p
+\right),
+\qquad
+p\in U.
+}</div>
+<p>对每个 <span class="tex">p\in U</span>，令实矩阵 <span class="tex">(g^{ij}(p))_{1\le i,j\le n}</span> 是实矩阵 <span class="tex">(g_{ij}(p))_{1\le i,j\le n}</span> 的逆矩阵。这句话完整地意味着：对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，</p>
+<div class="tex">\boxed{
+\sum_{k=1}^{n}g^{ik}(p)g_{kj}(p)
+=
+\begin{cases}
+1,&amp;i=j,\\
+0,&amp;i\ne j.
+\end{cases}
+}</div>
+<p>则对每个 <span class="tex">i,j,k\in\{1,\ldots,n\}</span> 和每个 <span class="tex">p\in U</span>，Christoffel 系数满足</p>
+<div class="tex">\boxed{
+\Gamma^k_{ij}(p)
+=
+\frac12
+\sum_{\ell=1}^{n}
+g^{k\ell}(p)
+\left[
+\frac{\partial g_{j\ell}}{\partial x^i}(p)
++
+\frac{\partial g_{i\ell}}{\partial x^j}(p)
+-
+\frac{\partial g_{ij}}{\partial x^\ell}(p)
+\right].
+}</div>
+<p>这里 <span class="tex">i,j,k</span> 是固定自由指标，只有 <span class="tex">\ell</span> 在明确写出的求和号中从 <span class="tex">1</span> 到 <span class="tex">n</span>。因此给定黎曼度量以后，Levi-Civita 联络在这一坐标图中的全部 Christoffel 系数由度量分量及其一阶偏导唯一确定。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-01.html"><small>← 上一篇</small>切空间与第一基本形式</a><a href="differential-11.html"><small>下一篇 →</small>联络、平行移动与曲率</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

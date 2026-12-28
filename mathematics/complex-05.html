@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cauchy 定理、单连通与原函数 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item here" href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　05 </div>
+   <h1>Cauchy 定理、单连通与原函数</h1>
+   <h3>5.1.1 三角形版本的 Cauchy--Goursat 定理</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集。设 <span class="tex">T\subseteq U</span> 是一个闭三角形，并且三角形内部也包含在 <span class="tex">U</span> 中；等价地，</p>
+<div class="tex">T\subseteq U</div>
+<p>这里的 <span class="tex">T</span> 包含三条边和内部区域。</p>
+<p>设</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯。把三角形边界 <span class="tex">\partial T</span> 按逆时针方向取向，则 Cauchy--Goursat 定理断言</p>
+<div class="tex">\boxed{
+\int_{\partial T}f(z)\,dz=0.
+}</div>
+<p>这里 <span class="tex">\int_{\partial T}</span> 表示三条有向边上的曲线积分之和。</p>
+<p>该定理只假设 <span class="tex">f</span> 全纯，不额外假设导函数 <span class="tex">f'</span> 连续。</p>
+<h3>5.2.1 单连通</h3>
+<p>本节所说“闭路”是连续映射 <span class="tex">\gamma:[0,1]\to U</span> 且 <span class="tex">\gamma(0)=\gamma(1)</span>。区域 <span class="tex">U</span> 称为单连通，如果对每条闭路 <span class="tex">\gamma</span>，存在连续映射</p>
+<div class="tex">H:[0,1]\times[0,1]\to U</div>
+<p>满足</p>
+<div class="tex">H(s,0)=\gamma(s),</div>
+<div class="tex">H(s,1)=p</div>
+<p>对某个固定 <span class="tex">p\in U</span> 和所有 <span class="tex">s</span> 成立，并且</p>
+<div class="tex">H(0,t)=H(1,t)</div>
+<p>对所有 <span class="tex">t</span> 成立。也就是说，闭路在变形过程中始终保持闭合，并最终缩成常值闭路。</p>
+<p>若 <span class="tex">U</span> 是凸开集，固定 <span class="tex">p\in U</span>，则</p>
+<div class="tex">H(s,t)=(1-t)\gamma(s)+tp</div>
+<p>始终落在 <span class="tex">U</span> 中，因此凸开集单连通。</p>
+<h3>5.2.2 穿孔平面不是单连通</h3>
+<p>定义穿孔平面</p>
+<div class="tex">\mathbb C^\times:=\mathbb C\setminus\{0\}.</div>
+<p>定义闭路</p>
+<div class="tex">\gamma:[0,1]\to\mathbb C^\times,
+\qquad
+\gamma(t)=e^{2\pi it}.</div>
+<p>结论是：不存在第 5.2.1 节意义下把 <span class="tex">\gamma</span> 缩成常值闭路的同伦。因此</p>
+<div class="tex">\boxed{
+\mathbb C^\times\text{ 不是单连通区域}.
+}</div>
+<p>严格证明可由绕数的同伦不变性得到。第 11.2.2 节将定义绕数，第 19.5.1 节将从基本群角度再次表述这个结论。本节把“穿孔平面非单连通”作为后续会证明和使用的标准拓扑事实。</p>
+<h3>5.3.1 单连通区域上的 Cauchy 定理</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是单连通区域，并设</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯。则对任意分段 <span class="tex">C^1</span> 闭曲线</p>
+<div class="tex">\gamma:[a,b]\to U,
+\qquad
+\gamma(a)=\gamma(b),</div>
+<p>有</p>
+<div class="tex">\boxed{
+\int_\gamma f(z)\,dz=0.
+}</div>
+<p>这里积分符号中的曲线对象是映射 <span class="tex">\gamma:[a,b]\to U</span>；不使用“<span class="tex">\gamma\subset U</span>”把曲线映射与其像集混写。</p>
+<h3>5.4.1 由路径无关性构造原函数</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯。固定基点</p>
+<div class="tex">z_0\in U.</div>
+<p>假设对任意 <span class="tex">z\in U</span>，任意两条从 <span class="tex">z_0</span> 到 <span class="tex">z</span> 的分段 <span class="tex">C^1</span> 路径具有相同的 <span class="tex">f</span>-积分。</p>
+<p>对每个 <span class="tex">z\in U</span>，选择一条分段 <span class="tex">C^1</span> 路径</p>
+<div class="tex">\gamma_{z_0,z}:[0,1]\to U</div>
+<p>满足</p>
+<div class="tex">\gamma_{z_0,z}(0)=z_0,
+\qquad
+\gamma_{z_0,z}(1)=z,</div>
+<p>并定义</p>
+<div class="tex">F:U\to\mathbb C,
+\qquad
+F(z)
+:=
+\int_{\gamma_{z_0,z}}f(\zeta)\,d\zeta.</div>
+<p>路径无关性保证 <span class="tex">F(z)</span> 不依赖所选 <span class="tex">\gamma_{z_0,z}</span>。</p>
+<p>固定 <span class="tex">z\in U</span>。因为 <span class="tex">U</span> 开，存在 <span class="tex">r&gt;0</span> 使 <span class="tex">D(z,r)\subseteq U</span>。若 <span class="tex">h\in\mathbb C</span> 且 <span class="tex">|h|&lt;r</span>，可把从 <span class="tex">z</span> 到 <span class="tex">z+h</span> 的路径段选为</p>
+<div class="tex">\sigma_h:[0,1]\to U,
+\qquad
+\sigma_h(t)=z+th.</div>
+<p>路径积分的可加性给出</p>
+<div class="tex">F(z+h)-F(z)
+=
+\int_0^1f(z+th)\,h\,dt.</div>
+<p>当 <span class="tex">h\neq0</span> 时，</p>
+<div class="tex">\frac{F(z+h)-F(z)}{h}
+=
+\int_0^1f(z+th)\,dt.</div>
+<p>因为 <span class="tex">f</span> 在 <span class="tex">z</span> 连续，右边在 <span class="tex">h\to0</span> 时趋于 <span class="tex">f(z)</span>。因此</p>
+<div class="tex">F'(z)=f(z).</div>
+<p>由于 <span class="tex">z\in U</span> 任意，</p>
+<div class="tex">\boxed{
+F'=f\text{ 在整个 }U\text{ 上成立}.
+}</div>
+<h3>5.5.1 每个全纯函数都局部有原函数</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，设</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯，并取任意 <span class="tex">p\in U</span>。</p>
+<p>由于 <span class="tex">U</span> 开，存在 <span class="tex">r&gt;0</span> 使</p>
+<div class="tex">D(p,r)\subseteq U.</div>
+<p>圆盘 <span class="tex">D(p,r)</span> 是凸区域，因此是单连通区域。由第 5.3.1 节，<span class="tex">f|_{D(p,r)}</span> 沿闭曲线的积分为零，从而路径积分只依赖端点。第 5.4.1 节于是构造出全纯函数</p>
+<div class="tex">F:D(p,r)\to\mathbb C</div>
+<p>满足</p>
+<div class="tex">F'=f|_{D(p,r)}.</div>
+<p>所以每个全纯函数在每一点附近都有原函数。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-04.html"><small>← 上一篇</small>复曲线积分与原函数</a><a href="complex-06.html"><small>下一篇 →</small>Cauchy 积分公式、导数公式与幂级数</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

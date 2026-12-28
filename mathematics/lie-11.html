@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同态与伴随表示 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item here" href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　04 </div>
+   <h1>同态与伴随表示</h1>
+   <h2>11　李群同态与诱导李代数同态</h2>
+<h3>11.1 李群同态</h3>
+<p>设 <span class="tex">G,H</span> 是李群。</p>
+<p>一个李群同态是光滑群同态</p>
+<div class="tex">\Phi:G\to H</div>
+<p>满足</p>
+<div class="tex">\Phi(gh)=\Phi(g)\Phi(h).</div>
+<p>自动有</p>
+<div class="tex">\Phi(e_G)=e_H.</div>
+<h3>11.2 单位元处的微分</h3>
+<p>因为</p>
+<div class="tex">\Phi(e_G)=e_H,</div>
+<p>所以微分为</p>
+<div class="tex">d\Phi_{e_G}:T_{e_G}G\to T_{e_H}H.</div>
+<p>即</p>
+<div class="tex">d\Phi_{e_G}:\mathfrak g\to\mathfrak h.</div>
+<h3>11.3 单位元处微分是李代数同态</h3>
+<p>设</p>
+<div class="tex">\Phi:G\to H</div>
+<p>是李群同态。</p>
+<p>它在单位元 <span class="tex">e_G\in G</span> 处的微分是</p>
+<div class="tex">d\Phi_{e_G}:
+T_{e_G}G
+\to
+T_{e_H}H.</div>
+<p>对任意</p>
+<div class="tex">X,Y\in T_{e_G}G,</div>
+<p>有</p>
+<div class="tex">\boxed{
+d\Phi_{e_G}
+\left(
+[X,Y]_{\operatorname{Lie}(G)}
+\right)
+=
+\left[
+d\Phi_{e_G}(X),
+d\Phi_{e_G}(Y)
+\right]_{\operatorname{Lie}(H)}.
+}</div>
+<p>因此 <span class="tex">d\Phi_{e_G}</span> 是从 <span class="tex">\operatorname{Lie}(G)</span> 到 <span class="tex">\operatorname{Lie}(H)</span> 的李代数同态。</p>
+<p>若需要把“对李群同态取单位元处微分”视为一个函子层面的操作，可以定义</p>
+<div class="tex">\operatorname{Lie}(\Phi):=d\Phi_{e_G}.</div>
+<p>这里等号本身就是定义，不再把 <span class="tex">\operatorname{Lie}(\Phi)</span> 描述成对 <span class="tex">d\Phi_{e_G}</span> 的省略写法。</p>
+<h3>11.4 指数映射的自然性</h3>
+<p>设</p>
+<div class="tex">\Phi:G\to H</div>
+<p>是李群同态。</p>
+<p>对任意</p>
+<div class="tex">X\in T_{e_G}G,</div>
+<p>有</p>
+<div class="tex">\boxed{
+\Phi(\exp_G(X))
+=
+\exp_H(d\Phi_{e_G}(X)).
+}</div>
+<p>更一般地，对任意 <span class="tex">t\in\mathbb R</span>，</p>
+<div class="tex">\Phi(\exp_G(tX))
+=
+\exp_H\bigl(t\,d\Phi_{e_G}(X)\bigr).</div>
+<h2>12　伴随表示 <span class="tex">\operatorname{Ad}</span></h2>
+<h3>12.1 共轭映射</h3>
+<p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。固定 <span class="tex">g\in G</span>。</p>
+<p>定义由 <span class="tex">g</span> 决定的共轭映射</p>
+<div class="tex">C_g:G\to G</div>
+<p>为</p>
+<div class="tex">C_g(h)=ghg^{-1}.</div>
+<p>映射 <span class="tex">C_g</span> 是李群自同构，并满足</p>
+<div class="tex">C_g(e_G)=e_G.</div>
+<p>因此它在单位元处的微分为</p>
+<div class="tex">d(C_g)_{e_G}:
+T_{e_G}G
+\to
+T_{e_G}G.</div>
+<h3>12.2 伴随表示的定义</h3>
+<p>设 <span class="tex">G</span> 是李群。</p>
+<p>对每个 <span class="tex">g\in G</span>，定义线性自同构</p>
+<div class="tex">\operatorname{Ad}_g:
+T_{e_G}G
+\to
+T_{e_G}G</div>
+<p>为</p>
+<div class="tex">\operatorname{Ad}_g
+:=
+d(C_g)_{e_G}.</div>
+<p>于是得到映射</p>
+<div class="tex">\operatorname{Ad}:
+G
+\to
+GL(T_{e_G}G),
+\qquad
+g\mapsto \operatorname{Ad}_g.</div>
+<p>对任意 <span class="tex">g,h\in G</span>，</p>
+<div class="tex">C_{gh}=C_g\circ C_h,</div>
+<p>所以</p>
+<div class="tex">\operatorname{Ad}_{gh}
+=
+\operatorname{Ad}_g\circ\operatorname{Ad}_h.</div>
+<p>因此 <span class="tex">\operatorname{Ad}</span> 是李群 <span class="tex">G</span> 在线性空间 <span class="tex">T_{e_G}G</span> 上的一个表示，称为<strong>伴随表示</strong>。</p>
+<h3>12.3 矩阵群中的 <span class="tex">\operatorname{Ad}</span></h3>
+<p>若 <span class="tex">G</span> 是矩阵李群，则</p>
+<div class="tex">C_g(h)=ghg^{-1}.</div>
+<p>取</p>
+<div class="tex">h(t)=I+tX+o(t).</div>
+<p>严格通过求导得到</p>
+<div class="tex">\boxed{
+\operatorname{Ad}_g(X)=gXg^{-1}.
+}</div>
+<h2>13　无穷小伴随表示 <span class="tex">\operatorname{ad}</span></h2>
+<h3>13.1 无穷小伴随表示的定义</h3>
+<p>伴随表示是李群同态</p>
+<div class="tex">\operatorname{Ad}:
+G\to GL(T_{e_G}G).</div>
+<p>它在单位元 <span class="tex">e_G\in G</span> 处的微分为</p>
+<div class="tex">d(\operatorname{Ad})_{e_G}:
+T_{e_G}G
+\to
+T_{\operatorname{id}_{T_{e_G}G}}GL(T_{e_G}G).</div>
+<p>利用一般线性群在单位元处的矩阵李代数识别，</p>
+<div class="tex">T_{\operatorname{id}_{T_{e_G}G}}GL(T_{e_G}G)
+\cong
+\operatorname{End}(T_{e_G}G).</div>
+<p>定义</p>
+<div class="tex">\operatorname{ad}
+:=
+d(\operatorname{Ad})_{e_G}.</div>
+<p>因此对每个</p>
+<div class="tex">X\in T_{e_G}G,</div>
+<p>有线性映射</p>
+<div class="tex">\operatorname{ad}_X:
+T_{e_G}G
+\to
+T_{e_G}G.</div>
+<h3>13.2 与李括号的关系</h3>
+<p>核心公式是</p>
+<div class="tex">\boxed{
+\operatorname{ad}_X(Y)=[X,Y].
+}</div>
+<p>也就是说，抽象的李括号本身可以解释成伴随表示的无穷小版本。</p>
+<h3>13.3 Jacobi 恒等式的另一种写法</h3>
+<p>Jacobi 恒等式等价于</p>
+<div class="tex">[\operatorname{ad}_X,\operatorname{ad}_Y]
+=
+\operatorname{ad}_{[X,Y]},</div>
+<p>其中左边是在</p>
+<div class="tex">\operatorname{End}(\mathfrak g)</div>
+<p>中的交换子。</p>
+<h2>14　左不变与右不变向量场</h2>
+<h3>14.1 右不变向量场</h3>
+<p>给定</p>
+<div class="tex">v\in T_{e_G}G,</div>
+<p>可定义右不变向量场</p>
+<div class="tex">X_v^R(g)=d(R_g)_{e_G}(v).</div>
+<p>它满足</p>
+<div class="tex">d(R_a)_g(X_v^R(g))=X_v^R(ga).</div>
+<h3>14.2 左不变构造与右不变构造产生的符号差异</h3>
+<p>设 <span class="tex">G</span> 是矩阵李群。</p>
+<p>若从</p>
+<div class="tex">X\in T_{e_G}G</div>
+<p>出发构造左不变向量场</p>
+<div class="tex">X^L(g)=d(L_g)_{e_G}(X),</div>
+<p>则第 5.4 节得到的李括号矩阵表示为</p>
+<div class="tex">[X,Y]_{\operatorname{Lie}(G)}
+=
+XY-YX.</div>
+<p>若另行使用右不变向量场</p>
+<div class="tex">X^R(g)=d(R_g)_{e_G}(X)</div>
+<p>把 <span class="tex">T_{e_G}G</span> 与右不变向量场空间联系起来，则由右不变向量场括号拉回得到的是相反号。</p>
+<p>因此第 4.3 节对李群李代数的定义本身已经明确采用左不变向量场；这里不再设置一个“以后默认采用左边”的附加规则。</p>
+<h3>14.3 左不变场和右不变场彼此可交换</h3>
+<p>对于任意</p>
+<div class="tex">X,Y\in\mathfrak g,</div>
+<p>有</p>
+<div class="tex">[X^L,Y^R]=0.</div>
+<p>原因是左平移与右平移满足</p>
+<div class="tex">L_g\circ R_h=R_h\circ L_g.</div>
+
+
+
+
+   <nav class="turn"><a href="lie-07.html"><small>← 上一篇</small>一参数子群与矩阵指数</a><a href="lie-15.html"><small>下一篇 →</small>子群、理想与商</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

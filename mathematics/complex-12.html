@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laurent 级数与孤立奇点 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item here" href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　12 </div>
+   <h1>Laurent 级数与孤立奇点</h1>
+   <h3>12.1.1 Laurent 定理与圆环定义域</h3>
+<p>取 <span class="tex">a\in\mathbb C</span> 以及实数</p>
+<div class="tex">0\le r&lt;R\le+\infty.</div>
+<p>定义开圆环</p>
+<div class="tex">A(a;r,R)
+:=
+\{z\in\mathbb C:r&lt;|z-a|&lt;R\}.</div>
+<p>当 <span class="tex">R=+\infty</span> 时，右侧条件 <span class="tex">|z-a|&lt;R</span> 自动成立。</p>
+<p>设</p>
+<div class="tex">f:A(a;r,R)\to\mathbb C</div>
+<p>全纯。</p>
+<p>Laurent 定理断言：存在唯一复数族</p>
+<div class="tex">(a_n)_{n\in\mathbb Z}</div>
+<p>使</p>
+<div class="tex">\boxed{
+f(z)
+=
+\sum_{n=-\infty}^{\infty}
+a_n(z-a)^n
+\qquad
+(z\in A(a;r,R)).
+}</div>
+<p>这里双向级数的含义是</p>
+<div class="tex">\sum_{n=0}^{\infty}a_n(z-a)^n
++
+\sum_{n=1}^{\infty}a_{-n}(z-a)^{-n}.</div>
+<p>这两个级数都在圆环的每个紧子集上一致收敛。负指数部分</p>
+<div class="tex">\sum_{n=1}^{\infty}a_{-n}(z-a)^{-n}</div>
+<p>称为 Laurent 展开的主部。</p>
+<h3>12.1.2 Laurent 系数公式</h3>
+<p>在第 12.1.1 节的条件下，任取</p>
+<div class="tex">\rho\in\mathbb R</div>
+<p>满足</p>
+<div class="tex">r&lt;\rho&lt;R.</div>
+<p>定义逆时针圆周</p>
+<div class="tex">\gamma_\rho:[0,2\pi]\to A(a;r,R),
+\qquad
+\gamma_\rho(t)=a+\rho e^{it}.</div>
+<p>则对每个整数 <span class="tex">n\in\mathbb Z</span>，</p>
+<div class="tex">\boxed{
+a_n
+=
+\frac1{2\pi i}
+\int_{\gamma_\rho}
+\frac{f(\zeta)}
+{(\zeta-a)^{n+1}}
+\,d\zeta.
+}</div>
+<p>Laurent 定理还保证右边与所选半径 <span class="tex">\rho</span> 无关，只要 <span class="tex">r&lt;\rho&lt;R</span>。</p>
+<h3>12.2.1 同一个函数在不同圆环上的 Laurent 展开可以不同</h3>
+<p>考虑函数</p>
+<div class="tex">f:\mathbb C\setminus\{1\}\to\mathbb C,
+\qquad
+f(z)=\frac1{z-1}.</div>
+<p>在圆盘</p>
+<div class="tex">|z|&lt;1</div>
+<p>中，</p>
+<div class="tex">\frac1{z-1}
+=
+-\frac1{1-z}
+=
+-\sum_{n=0}^{\infty}z^n.</div>
+<p>而在外圆环</p>
+<div class="tex">|z|&gt;1</div>
+<p>中，</p>
+<div class="tex">\frac1{z-1}
+=
+\frac1z
+\frac1{1-z^{-1}}
+=
+\sum_{n=1}^{\infty}z^{-n}.</div>
+<p>两个级数都严格等于同一个函数，但它们的收敛区域不同，因此 Laurent 展开必须连同所指定的圆环一起理解。</p>
+<h3>12.3.1 孤立奇点与可去奇点</h3>
+<p>取 <span class="tex">a\in\mathbb C</span> 与 <span class="tex">R&gt;0</span>。设</p>
+<div class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</div>
+<p>全纯。</p>
+<p>在这种情形下，称 <span class="tex">a</span> 是 <span class="tex">f</span> 的一个孤立奇点。</p>
+<p>如果存在全纯函数</p>
+<div class="tex">F:D(a,R)\to\mathbb C</div>
+<p>满足</p>
+<div class="tex">F(z)=f(z)
+\qquad
+\text{对所有 }z\in D(a,R)\setminus\{a\},</div>
+<p>则称 <span class="tex">a</span> 是 <span class="tex">f</span> 的可去奇点，并称 <span class="tex">F</span> 是 <span class="tex">f</span> 穿过 <span class="tex">a</span> 的全纯延拓。</p>
+<p>由恒等定理，这样的全纯延拓若存在则唯一。</p>
+<h3>12.3.2 孤立奇点的 Laurent 分类</h3>
+<p>设 <span class="tex">a\in\mathbb C</span>、<span class="tex">R&gt;0</span>，并设 <span class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</span> 全纯。在这个穿孔圆盘中有唯一 Laurent 展开</p>
+<div class="tex">f(z)
+=
+\sum_{n=-\infty}^{\infty}
+a_n(z-a)^n.</div>
+<p>根据主部得到三个互斥且穷尽的情形：</p>
+<ol>
+<li>若</li>
+</ol>
+<div class="tex">a_{-1}=a_{-2}=\cdots=0,</div>
+<p>   则 <span class="tex">a</span> 是可去奇点。</p>
+<ol start="2">
+<li>若存在整数 <span class="tex">m\ge1</span> 使</li>
+</ol>
+<div class="tex">a_{-m}\neq0</div>
+<p>   而且</p>
+<div class="tex">a_{-n}=0
+   \qquad(n&gt;m),</div>
+<p>   则 <span class="tex">a</span> 是 <span class="tex">m</span> 阶极点。</p>
+<ol start="3">
+<li>若负指数系数中有无限多个非零项，则 <span class="tex">a</span> 是本性奇点。</li>
+</ol>
+<p>例如：</p>
+<div class="tex">\frac{\sin z}{z}</div>
+<p>在 <span class="tex">0</span> 处是可去奇点；</p>
+<div class="tex">\frac1{(z-a)^m}</div>
+<p>在 <span class="tex">a</span> 处是 <span class="tex">m</span> 阶极点；</p>
+<div class="tex">e^{1/z}</div>
+<p>在 <span class="tex">0</span> 处是本性奇点。</p>
+<h3>12.4.1 Riemann 可去奇点定理</h3>
+<p>设</p>
+<div class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</div>
+<p>全纯。</p>
+<p>如果存在 <span class="tex">\rho\in(0,R)</span> 与常数 <span class="tex">M\ge0</span>，使</p>
+<div class="tex">|f(z)|\le M
+\qquad
+\text{对所有 }0&lt;|z-a|&lt;\rho,</div>
+<p>则 <span class="tex">a</span> 是 <span class="tex">f</span> 的可去奇点。</p>
+<p>等价地，存在唯一全纯函数</p>
+<div class="tex">F:D(a,R)\to\mathbb C</div>
+<p>满足</p>
+<div class="tex">F|_{D(a,R)\setminus\{a\}}=f.</div>
+<h3>12.5.1 极点的模增长判别</h3>
+<p>设</p>
+<div class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</div>
+<p>全纯。</p>
+<p>则 <span class="tex">a</span> 是 <span class="tex">f</span> 的极点，当且仅当</p>
+<div class="tex">\boxed{
+\lim_{z\to a}|f(z)|=+\infty.
+}</div>
+<p>这里极限的严格含义是：对每个 <span class="tex">M&gt;0</span>，存在 <span class="tex">\delta&gt;0</span>，使</p>
+<div class="tex">0&lt;|z-a|&lt;\delta</div>
+<p>推出</p>
+<div class="tex">|f(z)|&gt;M.</div>
+<p>若 <span class="tex">a</span> 是 <span class="tex">m</span> 阶极点，则局部分解可写为</p>
+<div class="tex">f(z)=(z-a)^{-m}g(z),</div>
+<p>其中 <span class="tex">g</span> 在 <span class="tex">a</span> 的邻域全纯且 <span class="tex">g(a)\neq0</span>，从而上述模极限成立。</p>
+<p>反方向是孤立奇点分类的一个标准推论：若 <span class="tex">|f(z)|\to+\infty</span>，则 <span class="tex">1/f</span> 在 <span class="tex">a</span> 附近有界并趋于 <span class="tex">0</span>；Riemann 可去奇点定理把 <span class="tex">1/f</span> 延拓为在 <span class="tex">a</span> 取零值的全纯函数，因此 <span class="tex">f</span> 在 <span class="tex">a</span> 是有限阶极点。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-11.html"><small>← 上一篇</small>辐角原理与 Rouché 定理</a><a href="complex-13.html"><small>下一篇 →</small>留数与留数定理</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

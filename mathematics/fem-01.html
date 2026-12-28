@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从微分方程到有限维问题 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>有限元方法 · 4 篇</summary><div><a class="item here" href="fem-01.html"><em>01</em><span>从微分方程到有限维问题</span></a><a class="item " href="fem-03.html"><em>02</em><span>弱形式、能量与 Galerkin 方法</span></a><a class="item " href="fem-06.html"><em>03</em><span>帽函数与单元矩阵</span></a><a class="item " href="fem-08.html"><em>04</em><span>三单元算例与练习</span><i>实验</i></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　01 </div>
+   <h1>从微分方程到有限维问题</h1>
+   <h2>1　有限元方法要解决什么问题</h2>
+<h3>1.1 从连续问题到有限维问题</h3>
+<p>偏微分方程的未知量通常是一个函数。例如，在有界区域 <span class="tex">\Omega\subseteq\mathbb R^d</span> 上求函数</p>
+<div class="tex">u:\overline\Omega\longrightarrow\mathbb R.</div>
+<p>可能要求 <span class="tex">u</span> 满足</p>
+<div class="tex">-\Delta u=f\qquad\text{在 }\Omega\text{ 内},</div>
+<p>以及某种边界条件。</p>
+<p>未知函数属于一个无限维函数空间。计算机不能直接保存该空间中的任意元素，因此必须选择一个有限维空间</p>
+<div class="tex">V_h\subseteq V,</div>
+<p>并在 <span class="tex">V_h</span> 中寻找近似解</p>
+<div class="tex">u_h\in V_h.</div>
+<p>这里下标 <span class="tex">h</span> 通常表示网格尺度。随着网格变细，<span class="tex">h</span> 逐渐减小，有限元空间通常逐渐增大。</p>
+<p>有限元方法不是简单地在若干点上代入偏微分方程。它首先把微分方程改写为弱形式，再在有限维的分片多项式空间中求解该弱形式。</p>
+<h3>1.2 有限元方法的六个核心步骤</h3>
+<p>对一个典型边值问题，有限元方法包含以下步骤：</p>
+<ol>
+<li>选择试验函数并对微分方程积分；</li>
+<li>通过分部积分降低未知函数所需的导数阶数；</li>
+<li>确定弱解所在的函数空间；</li>
+<li>用有限维子空间替代无限维函数空间；</li>
+<li>选取基函数，把离散变分问题写成线性方程组；</li>
+<li>求出系数并重建有限元函数。</li>
+</ol>
+<p>其中最重要的结构是：</p>
+<div class="tex">\boxed{
+\text{强形式}
+\longrightarrow
+\text{弱形式}
+\longrightarrow
+\text{离散弱形式}
+\longrightarrow
+\text{矩阵方程}
+}</div>
+<h3>1.3 为什么称为“有限元”</h3>
+<p>区域 <span class="tex">\Omega</span> 被分割成有限个较小的子区域。这些子区域称为单元。例如：</p>
+<ul>
+<li>一维区间中的小区间；</li>
+<li>二维区域中的三角形或四边形；</li>
+<li>三维区域中的四面体或六面体。</li>
+</ul>
+<p>在每个单元上，近似函数属于一个低次多项式空间；不同单元上的局部多项式按照连续性或其他约束拼接成全局函数。</p>
+<p>“有限”首先指网格中只有有限个单元，也指最终近似空间是有限维的。</p>
+<h2>2　贯穿全课程的一维模型问题</h2>
+<h3>2.1 问题的完整陈述</h3>
+<p>固定实数 <span class="tex">L&gt;0</span>，令</p>
+<div class="tex">\Omega=(0,L).</div>
+<p>给定函数</p>
+<div class="tex">f:[0,L]\longrightarrow\mathbb R.</div>
+<p>考虑边值问题：寻找函数</p>
+<div class="tex">u:[0,L]\longrightarrow\mathbb R</div>
+<p>使得</p>
+<div class="tex">-u''(x)=f(x),\qquad x\in(0,L),</div>
+<p>并满足齐次 Dirichlet 边界条件</p>
+<div class="tex">u(0)=0,
+\qquad
+u(L)=0.</div>
+<p>这里的负号不是装饰。它使与问题对应的能量二次型具有正号：</p>
+<div class="tex">\int_0^L |u'(x)|^2\,dx\geq 0.</div>
+<h3>2.2 强解</h3>
+<p>如果</p>
+<div class="tex">u\in C^2([0,L])</div>
+<p>并且逐点满足微分方程和两个边界条件，那么称 <span class="tex">u</span> 是该边值问题的经典解或强解。</p>
+<p>强解概念要求二阶导数逐点存在并连续。有限元方法所使用的分片线性函数在网格节点处通常没有经典二阶导数，因此它一般不可能成为强解。</p>
+<p>这并不表示分片线性函数不能近似原问题。需要先把原问题改写成只要求一阶导数的形式。</p>
+
+
+
+
+   <nav class="turn"><a href="index.html#fem">返回系列目录</a><a href="fem-03.html"><small>下一篇 →</small>弱形式、能量与 Galerkin 方法</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

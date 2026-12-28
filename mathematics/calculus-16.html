@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲线积分与曲面积分 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>多元微积分 · 7 篇</summary><div><a class="item " href="calculus-01.html"><em>01</em><span>欧氏空间和多元极限</span></a><a class="item " href="calculus-04.html"><em>02</em><span>从方向导数到链式法则</span></a><a class="item " href="calculus-06.html"><em>03</em><span>高阶微分、近似与极值</span></a><a class="item " href="calculus-10.html"><em>04</em><span>逆映射、隐函数与水平集</span></a><a class="item " href="calculus-13.html"><em>05</em><span>重积分与变量替换</span></a><a class="item here" href="calculus-16.html"><em>06</em><span>曲线积分与曲面积分</span></a><a class="item " href="calculus-18.html"><em>07</em><span>从 Green 公式到 Stokes 定理</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　06 </div>
+   <h1>曲线积分与曲面积分</h1>
+   <h2>16　参数曲线与曲线积分</h2>
+<h3>16.1 参数曲线与速度</h3>
+<p>一条 <span class="tex">C^1</span> 曲线是映射</p>
+<div class="tex">\gamma:[a,b]\to\mathbb R^n.</div>
+<p>其速度向量为</p>
+<div class="tex">\gamma'(t)\in\mathbb R^n.</div>
+<p>若 <span class="tex">\gamma'(t)\neq0</span>，称曲线在该点正则。</p>
+<h3>16.2 弧长</h3>
+<p>定义</p>
+<div class="tex">\boxed{
+L(\gamma)=\int_a^b\|\gamma'(t)\|\,dt.
+}</div>
+<h3>16.3 标量场的曲线积分</h3>
+<p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span>，设</p>
+<div class="tex">f:\Omega\to\mathbb R</div>
+<p>是连续函数，并设分段 <span class="tex">C^1</span> 曲线</p>
+<div class="tex">\gamma:[a,b]\to\Omega.</div>
+<p>定义标量场 <span class="tex">f</span> 沿 <span class="tex">\gamma</span> 的弧长型曲线积分为</p>
+<div class="tex">\boxed{
+\int_\gamma f\,ds
+=
+\int_a^b
+f(\gamma(t))\|\gamma'(t)\|\,dt.
+}</div>
+<p>符号</p>
+<div class="tex">\int_\gamma f\,ds</div>
+<p>由上式定义；这里的 <span class="tex">ds</span> 是弧长积分记号的一部分。若希望完全使用参数 <span class="tex">t</span> 表达，则右边</p>
+<div class="tex">\int_a^b f(\gamma(t))\|\gamma'(t)\|\,dt</div>
+<p>就是完整定义，不需要把 <span class="tex">ds</span> 视为一个独立的实数变量。</p>
+<h3>16.4 向量场的功积分</h3>
+<p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span>，设向量场</p>
+<div class="tex">X:\Omega\to\mathbb R^n,</div>
+<p>并设分段 <span class="tex">C^1</span> 曲线</p>
+<div class="tex">\gamma:[a,b]\to\Omega.</div>
+<p>定义 <span class="tex">X</span> 沿 <span class="tex">\gamma</span> 的功积分为</p>
+<div class="tex">\boxed{
+\int_\gamma X\cdot d\mathbf r
+=
+\int_a^b X(\gamma(t))\cdot\gamma'(t)\,dt.
+}</div>
+<h3>16.5 梯度场的基本定理</h3>
+<p>若</p>
+<div class="tex">X=\nabla f,</div>
+<p>则由链式法则</p>
+<div class="tex">\frac{d}{dt}f(\gamma(t))
+=
+\nabla f(\gamma(t))\cdot\gamma'(t).</div>
+<p>积分得到</p>
+<div class="tex">\boxed{
+\int_\gamma\nabla f\cdot d\mathbf r
+=
+f(\gamma(b))-f(\gamma(a)).
+}</div>
+<p>所以保守场的曲线积分只依赖端点。</p>
+<h2>17　参数曲面与曲面积分</h2>
+<h3>17.1 参数曲面</h3>
+<p>设</p>
+<div class="tex">X:U\subseteq\mathbb R^2\to\mathbb R^3,</div>
+<p>写成</p>
+<div class="tex">X(u,v)=(x(u,v),y(u,v),z(u,v)).</div>
+<p>对于每个 <span class="tex">(u,v)\in U</span>，定义两个偏导向量</p>
+<div class="tex">X_u(u,v)
+:=
+\frac{\partial X}{\partial u}(u,v)
+\in\mathbb R^3,</div>
+<div class="tex">X_v(u,v)
+:=
+\frac{\partial X}{\partial v}(u,v)
+\in\mathbb R^3.</div>
+<p>它们是导数</p>
+<div class="tex">DX(u,v):\mathbb R^2\to\mathbb R^3</div>
+<p>作用在标准基向量 <span class="tex">e_1,e_2\in\mathbb R^2</span> 上得到的向量：</p>
+<div class="tex">X_u(u,v)=DX(u,v)(e_1),
+\qquad
+X_v(u,v)=DX(u,v)(e_2).</div>
+<p>若</p>
+<div class="tex">X_u\times X_v\neq0,</div>
+<p>则参数化正则。</p>
+<h3>17.2 切平面</h3>
+<p>在</p>
+<div class="tex">p=X(u_0,v_0)</div>
+<p>处，</p>
+<div class="tex">\boxed{
+T_pS
+=
+\operatorname{span}\{X_u(u_0,v_0),X_v(u_0,v_0)\}.
+}</div>
+<h3>17.3 面积元</h3>
+<p>设参数增量为</p>
+<div class="tex">\Delta u,\Delta v\in\mathbb R.</div>
+<p>导数 <span class="tex">DX(u,v)</span> 分别把参数方向 <span class="tex">(\Delta u,0)</span> 与 <span class="tex">(0,\Delta v)</span> 送到</p>
+<div class="tex">X_u(u,v)\Delta u,
+\qquad
+X_v(u,v)\Delta v.</div>
+<p>由这两个向量张成的平行四边形面积为</p>
+<div class="tex">\|X_u(u,v)\times X_v(u,v)\|\,|\Delta u\,\Delta v|.</div>
+<p>因此参数化诱导的面积积分权重是</p>
+<div class="tex">\|X_u(u,v)\times X_v(u,v)\|.</div>
+<p>符号 <span class="tex">dS</span> 只作为曲面面积积分的标准记号使用；其参数化定义由后面的积分公式给出。</p>
+<h3>17.4 标量曲面积分</h3>
+<div class="tex">\boxed{
+\int_S f\,dS
+=
+\iint_U
+f(X(u,v))
+\|X_u\times X_v\|du\,dv.
+}</div>
+<h3>17.5 定向与通量</h3>
+<p>若选定连续单位法向量场 <span class="tex">N</span>，则曲面被定向。</p>
+<p>若参数化与定向一致，则</p>
+<div class="tex">N
+=
+\frac{X_u\times X_v}{\|X_u\times X_v\|}.</div>
+<p>向量场 <span class="tex">V</span> 通过曲面的通量定义为</p>
+<div class="tex">\boxed{
+\int_S V\cdot N\,dS.
+}</div>
+<p>用参数表示：</p>
+<div class="tex">\boxed{
+\int_S V\cdot N\,dS
+=
+\iint_U
+V(X(u,v))\cdot(X_u\times X_v)\,du\,dv.
+}</div>
+
+
+
+
+   <nav class="turn"><a href="calculus-13.html"><small>← 上一篇</small>重积分与变量替换</a><a href="calculus-18.html"><small>下一篇 →</small>从 Green 公式到 Stokes 定理</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

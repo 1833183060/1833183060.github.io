@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交换子、群作用与齐性空间 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item here" href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　06 </div>
+   <h1>交换子、群作用与齐性空间</h1>
+   <h2>20　Baker--Campbell--Hausdorff 公式</h2>
+<h3>20.1 局部乘积为什么需要 Baker--Campbell--Hausdorff 公式</h3>
+<p>设 <span class="tex">G</span> 是有限维李群，<span class="tex">e_G\in G</span> 是单位元。</p>
+<p>由第 8.3 节，存在 <span class="tex">0\in T_{e_G}G</span> 的开邻域 <span class="tex">U</span> 与 <span class="tex">e_G\in G</span> 的开邻域 <span class="tex">V</span>，使限制映射</p>
+<div class="tex">\left.\exp_G\right|_U:U\to V</div>
+<p>是微分同胚。</p>
+<p>定义其逆映射</p>
+<div class="tex">\log_G:V\to U</div>
+<p>为</p>
+<div class="tex">\log_G
+:=
+\left(\left.\exp_G\right|_U\right)^{-1}.</div>
+<p>取 <span class="tex">X,Y\in U</span>，并进一步要求群乘积</p>
+<div class="tex">\exp_G(X)\exp_G(Y)</div>
+<p>仍属于 <span class="tex">V</span>。这时可以定义</p>
+<div class="tex">\operatorname{BCH}_G(X,Y)
+:=
+\log_G\bigl(\exp_G(X)\exp_G(Y)\bigr)
+\in T_{e_G}G.</div>
+<p>于是</p>
+<div class="tex">\exp_G\bigl(\operatorname{BCH}_G(X,Y)\bigr)
+=
+\exp_G(X)\exp_G(Y).</div>
+<p>这里没有把群元素与切向量放在同一个向量空间中相加；乘法发生在 <span class="tex">G</span> 中，而 <span class="tex">\operatorname{BCH}_G(X,Y)</span> 属于 <span class="tex">T_{e_G}G</span>。</p>
+<h3>20.2 Baker--Campbell--Hausdorff 展开</h3>
+<p>设 <span class="tex">G</span> 是有限维李群，并令</p>
+<div class="tex">\mathfrak g:=\operatorname{Lie}(G)=T_{e_G}G.</div>
+<p>在第 20.1 节给出的局部邻域中，<span class="tex">\operatorname{BCH}_G(X,Y)</span> 可以按 <span class="tex">X,Y\in\mathfrak g</span> 展开为</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\operatorname{BCH}_G(X,Y)
+={}&amp;X+Y
++\frac12[X,Y]_{\mathfrak g}\\
+&amp;+\frac1{12}[X,[X,Y]_{\mathfrak g}]_{\mathfrak g}
++\frac1{12}[Y,[Y,X]_{\mathfrak g}]_{\mathfrak g}
++\cdots.
+\end{aligned}
+}</div>
+<p>每一项都属于同一个向量空间</p>
+<div class="tex">\mathfrak g=T_{e_G}G.</div>
+<p>若 <span class="tex">G</span> 是矩阵李群，第 9 章的矩阵指数给出</p>
+<div class="tex">\exp_G(X)=e^X,</div>
+<p>这时第 20.1 节的抽象公式才可以具体写成矩阵指数和矩阵对数的公式。</p>
+<h3>20.3 李括号在局部群乘法中的位置</h3>
+<p>在第 20.2 节的展开中，一次项为</p>
+<div class="tex">X+Y.</div>
+<p>最先出现的非交换修正项为</p>
+<div class="tex">\frac12[X,Y]_{\mathfrak g}.</div>
+<p>若</p>
+<div class="tex">[X,Y]_{\mathfrak g}=0,</div>
+<p>则这一最低阶非交换修正消失。</p>
+<p>因此李括号不是额外添加到切空间上的任意运算；它出现在李群乘法通过局部指数坐标搬回 <span class="tex">T_{e_G}G</span> 后的最低阶非交换项中。</p>
+<h2>21　交换子与李括号的几何来源</h2>
+<h3>21.1 群交换子曲面</h3>
+<p>设 <span class="tex">G</span> 是有限维李群，并令</p>
+<div class="tex">\mathfrak g:=\operatorname{Lie}(G)=T_{e_G}G.</div>
+<p>取</p>
+<div class="tex">X,Y\in\mathfrak g.</div>
+<p>定义光滑映射</p>
+<div class="tex">c:\mathbb R^2\to G</div>
+<p>在 <span class="tex">(0,0)</span> 附近的表达式为</p>
+<div class="tex">c(s,t)
+=
+\exp_G(sX)
+\exp_G(tY)
+\exp_G(-sX)
+\exp_G(-tY).</div>
+<p>有</p>
+<div class="tex">c(0,0)=e_G.</div>
+<p>若 <span class="tex">G</span> 是交换李群，则对所有足够小的 <span class="tex">s,t</span> 都有</p>
+<div class="tex">c(s,t)=e_G.</div>
+<h3>21.2 李括号作为群交换子的混合二阶变化</h3>
+<p>沿用第 21.1 节的有限维李群 <span class="tex">G</span>、李代数</p>
+<div class="tex">\mathfrak g=T_{e_G}G</div>
+<p>以及映射 <span class="tex">c(s,t)</span>。</p>
+<p>取第 20.1 节定义的局部对数映射</p>
+<div class="tex">\log_G:V\to U\subseteq\mathfrak g,</div>
+<p>并把 <span class="tex">s,t</span> 限制得足够小，使</p>
+<div class="tex">c(s,t)\in V.</div>
+<p>于是复合映射</p>
+<div class="tex">\log_G\circ c</div>
+<p>的值属于向量空间 <span class="tex">\mathfrak g</span>，因此可以在 <span class="tex">\mathfrak g</span> 中求普通偏导数。其混合二阶导数满足</p>
+<div class="tex">\boxed{
+\left.
+\frac{\partial^2}{\partial s\,\partial t}
+\right|_{(s,t)=(0,0)}
+\log_G(c(s,t))
+=
+[X,Y]_{\mathfrak g}.
+}</div>
+<p>这个公式严格表达了“李括号测量群的无穷小非交换性”。</p>
+<p>注意不能在抽象李群中直接写</p>
+<div class="tex">e_G+st[X,Y]_{\mathfrak g},</div>
+<p>因为 <span class="tex">e_G\in G</span> 是流形上的点，而 <span class="tex">[X,Y]_{\mathfrak g}\in T_{e_G}G</span> 是切向量；二者不属于同一个预先给定的向量空间。只有先选定局部坐标或使用 <span class="tex">\log_G</span> 把群元素送回 <span class="tex">T_{e_G}G</span> 后，才可以进行向量加法。</p>
+<h2>22　李群作用</h2>
+<h3>22.1 光滑左作用</h3>
+<p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元，<span class="tex">M</span> 是光滑流形。</p>
+<p>一个光滑左作用是一个光滑映射</p>
+<div class="tex">\Phi:G\times M\to M</div>
+<p>满足：对任意 <span class="tex">p\in M</span>，</p>
+<div class="tex">\Phi(e_G,p)=p,</div>
+<p>并且对任意 <span class="tex">g,h\in G</span> 与 <span class="tex">p\in M</span>，</p>
+<div class="tex">\Phi(g,\Phi(h,p))
+=
+\Phi(gh,p).</div>
+<p>后续讨论这个作用时继续写 <span class="tex">\Phi(g,p)</span>，不把它替换成点号表达式。这样公式中始终可以直接看出正在使用的是哪一个作用映射。</p>
+<h3>22.2 轨道</h3>
+<p>设</p>
+<div class="tex">\Phi:G\times M\to M</div>
+<p>是第 22.1 节定义的光滑左作用，固定 <span class="tex">p\in M</span>。</p>
+<p>定义点 <span class="tex">p</span> 的轨道</p>
+<div class="tex">\operatorname{Orb}_{\Phi}(p)
+:=
+\{\Phi(g,p):g\in G\}
+\subseteq M.</div>
+<h3>22.3 稳定子</h3>
+<p>设</p>
+<div class="tex">\Phi:G\times M\to M</div>
+<p>是光滑左作用，固定 <span class="tex">p\in M</span>。</p>
+<p>定义点 <span class="tex">p</span> 的稳定子</p>
+<div class="tex">\operatorname{Stab}_{\Phi}(p)
+:=
+\{g\in G:\Phi(g,p)=p\}
+\subseteq G.</div>
+<p><span class="tex">\operatorname{Stab}_{\Phi}(p)</span> 是 <span class="tex">G</span> 的子群。</p>
+<p>由于映射</p>
+<div class="tex">G\to M,
+\qquad
+g\mapsto\Phi(g,p)</div>
+<p>连续，而单点集合 <span class="tex">\{p\}\subseteq M</span> 在 Hausdorff 流形中闭，所以 <span class="tex">\operatorname{Stab}_{\Phi}(p)</span> 是 <span class="tex">G</span> 的闭子群。由闭子群定理，它具有唯一的嵌入李子群结构。</p>
+<h3>22.4 轨道映射</h3>
+<p>设</p>
+<div class="tex">\Phi:G\times M\to M</div>
+<p>是光滑左作用，固定 <span class="tex">p\in M</span>。</p>
+<p>定义轨道映射</p>
+<div class="tex">\Phi_p:G\to M,
+\qquad
+\Phi_p(g)=\Phi(g,p).</div>
+<p>因为</p>
+<div class="tex">\Phi_p(e_G)=p,</div>
+<p>所以它在单位元处的微分是</p>
+<div class="tex">d(\Phi_p)_{e_G}:
+T_{e_G}G
+\to
+T_pM.</div>
+<p>这个线性映射描述李群作用在点 <span class="tex">p</span> 处能够产生的无穷小运动方向。</p>
+<h2>23　基本向量场</h2>
+<h3>23.1 基本向量场的定义</h3>
+<p>设</p>
+<div class="tex">\Phi:G\times M\to M</div>
+<p>是光滑左作用。</p>
+<p>对</p>
+<div class="tex">X\in T_{e_G}G,</div>
+<p>定义 <span class="tex">M</span> 上的基本向量场 <span class="tex">X_M</span>，使对每个 <span class="tex">p\in M</span>，</p>
+<div class="tex">X_M(p)
+=
+\left.\frac{d}{dt}\right|_{t=0}
+\Phi(\exp_G(tX),p).</div>
+<p>由于曲线</p>
+<div class="tex">t\mapsto\Phi(\exp_G(tX),p)</div>
+<p>在 <span class="tex">t=0</span> 时经过 <span class="tex">p</span>，所以</p>
+<div class="tex">X_M(p)\in T_pM.</div>
+<h3>23.2 基本向量场与轨道切空间的关系</h3>
+<p>设</p>
+<div class="tex">\operatorname{Orb}_{\Phi}(p)
+=
+\{\Phi(g,p):g\in G\}.</div>
+<p>在轨道具有其标准浸入子流形结构时，轨道在 <span class="tex">p</span> 处的切空间满足</p>
+<div class="tex">T_p\operatorname{Orb}_{\Phi}(p)
+=
+\{X_M(p):X\in T_{e_G}G\}.</div>
+<p>由第 22.4 节的轨道映射</p>
+<div class="tex">\Phi_p:G\to M,
+\qquad
+\Phi_p(g)=\Phi(g,p),</div>
+<p>还可以写成</p>
+<div class="tex">T_p\operatorname{Orb}_{\Phi}(p)
+=
+\operatorname{Im}
+\left(
+d(\Phi_p)_{e_G}
+\right).</div>
+<h2>24　齐性空间</h2>
+<h3>24.1 传递作用</h3>
+<p>设</p>
+<div class="tex">\Phi:G\times M\to M</div>
+<p>是光滑左作用。</p>
+<p>若对任意 <span class="tex">p,q\in M</span>，存在 <span class="tex">g\in G</span> 使</p>
+<div class="tex">\Phi(g,p)=q,</div>
+<p>则称 <span class="tex">\Phi</span> 是传递作用。</p>
+<p>如果存在这样的传递光滑作用，则称 <span class="tex">M</span> 是关于该作用 <span class="tex">\Phi</span> 的齐性空间。</p>
+<h3>24.2 <span class="tex">G/H</span> 模型</h3>
+<p>固定 <span class="tex">p\in M</span>，令</p>
+<div class="tex">H=G_p.</div>
+<p>在适当标准条件下，</p>
+<div class="tex">M\cong G/H.</div>
+<p>因此大量几何空间都可以写成李群对其子群的商。</p>
+<h3>24.3 例子：球面</h3>
+<p><span class="tex">SO(n)</span> 自然作用在</p>
+<div class="tex">S^{n-1}\subseteq\mathbb R^n</div>
+<p>上。</p>
+<p>固定北极</p>
+<div class="tex">p=e_n.</div>
+<p>稳定子同构于</p>
+<div class="tex">SO(n-1).</div>
+<p>因此</p>
+<div class="tex">\boxed{
+S^{n-1}\cong SO(n)/SO(n-1).
+}</div>
+
+
+
+
+   <nav class="turn"><a href="lie-15.html"><small>← 上一篇</small>子群、理想与商</a><a href="lie-25.html"><small>下一篇 →</small>表示与覆盖群</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

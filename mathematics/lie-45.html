@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李群主线与概念表 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item here" href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　11 </div>
+   <h1>李群主线与概念表</h1>
+   <h2>45　课程主线总结</h2>
+<h3>45.1 从李群到李代数</h3>
+<p>核心链条是</p>
+<div class="tex">\boxed{
+G
+\longrightarrow
+T_{e_G}G
+\longrightarrow
+\text{左不变向量场}
+\longrightarrow
+[\cdot,\cdot]
+\longrightarrow
+\mathfrak g.
+}</div>
+<p>具体地：</p>
+<ol>
+<li><span class="tex">G</span> 是带光滑结构的群；</li>
+<li>单位元处有切空间 <span class="tex">T_{e_G}G</span>；</li>
+<li>左平移把 <span class="tex">T_{e_G}G</span> 搬到每个 <span class="tex">T_gG</span>；</li>
+<li>每个 <span class="tex">X\in T_{e_G}G</span> 唯一生成一个左不变向量场；</li>
+<li>向量场的李括号诱导 <span class="tex">T_{e_G}G</span> 上的李括号；</li>
+<li>得到李代数 <span class="tex">\mathfrak g</span>。</li>
+</ol>
+<h3>45.2 从李代数返回李群运动</h3>
+<p>另一条核心链是</p>
+<div class="tex">\boxed{
+X\in\mathfrak g
+\longrightarrow
+X^L
+\longrightarrow
+\gamma_X(t)
+\longrightarrow
+\exp_G(tX).
+}</div>
+<p>所以一个李代数元素同时表示：</p>
+<ul>
+<li>单位元处的切向量；</li>
+<li>左不变向量场；</li>
+<li>一参数子群的初速度；</li>
+<li>一参数群运动的生成元。</li>
+</ul>
+<h3>45.3 非交换性的层层表现</h3>
+<p>群层面：</p>
+<div class="tex">gh\neq hg.</div>
+<p>无穷小层面：</p>
+<div class="tex">[X,Y]\neq0.</div>
+<p>矩阵情形：</p>
+<div class="tex">[X,Y]=XY-YX.</div>
+<p>局部乘法层面：</p>
+<div class="tex">\log(e^Xe^Y)
+=
+X+Y+\frac12[X,Y]+\cdots.</div>
+<p>因此李括号不是额外人为添加的运算，而是群乘法非交换性在线性化层面的精确遗迹。</p>
+<h3>45.4 子结构对应</h3>
+<p>主要对应关系为</p>
+<div class="tex">\boxed{
+\begin{array}{c|c}
+\text{李群层面} &amp; \text{李代数层面}\\
+\hline
+\text{李子群} &amp; \text{李子代数}\\
+\text{正规 李子群} &amp; \text{理想}\\
+G/N &amp; \mathfrak g/\mathfrak n\\
+\text{群同态} &amp; \text{李代数同态}\\
+\operatorname{Ad} &amp; \operatorname{ad}\\
+\text{一参数子群} &amp; X\in\mathfrak g
+\end{array}
+}</div>
+<h3>45.5 局部与全局的最终区分</h3>
+<p>李代数决定连通单连通李群到同构为止。</p>
+<p>但一个给定李代数可以对应多个不同的非单连通李群，它们通常是同一个单连通群除以不同的离散中心子群得到的。</p>
+<p>因此学习李群时必须始终同时保留两层：</p>
+<div class="tex">\boxed{
+\text{局部/无穷小层：李代数}
+}</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\text{全局层：李群拓扑与群结构}.
+}</div>
+<h2>46　后续深入学习路线</h2>
+<p>完成本文件主线后，可以继续进入以下方向。</p>
+<h3>46.1 半单李代数结构理论</h3>
+<ul>
+<li>Cartan 子代数；</li>
+<li>根；</li>
+<li>根空间分解；</li>
+<li>Weyl 群；</li>
+<li>Dynkin 图；</li>
+<li>经典李代数分类；</li>
+<li>Cartan 矩阵；</li>
+<li>最高根与权格。</li>
+</ul>
+<h3>46.2 表示论</h3>
+<ul>
+<li>不可约表示；</li>
+<li>Schur 引理；</li>
+<li>完全可约性；</li>
+<li>权与最高权；</li>
+<li><span class="tex">SU(2)</span> 表示；</li>
+<li>紧李群 Peter--Weyl 理论；</li>
+<li>半单李代数最高权分类。</li>
+</ul>
+<h3>46.3 微分几何方向</h3>
+<ul>
+<li>齐性空间；</li>
+<li>对称空间；</li>
+<li>主丛；</li>
+<li>联络；</li>
+<li>曲率；</li>
+<li>Maurer--Cartan 形式；</li>
+<li>Cartan 几何；</li>
+<li>规范理论。</li>
+</ul>
+<h3>46.4 数学物理方向</h3>
+<ul>
+<li><span class="tex">SO(3)</span> 与角动量；</li>
+<li><span class="tex">SU(2)</span> 与自旋；</li>
+<li>Lorentz 群；</li>
+<li>Poincaré 群；</li>
+<li>李代数表示与量子态；</li>
+<li>规范群与规范场。</li>
+</ul>
+<h2>47　最终概念表</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>严格含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">G</span></td>
+<td>一个李群</td>
+</tr>
+<tr>
+<td><span class="tex">e_G\in G</span></td>
+<td>李群 <span class="tex">G</span> 的单位元</td>
+</tr>
+<tr>
+<td><span class="tex">T_{e_G}G</span></td>
+<td>李群 <span class="tex">G</span> 在单位元 <span class="tex">e_G</span> 处的切空间</td>
+</tr>
+<tr>
+<td><span class="tex">\operatorname{Lie}(G)</span></td>
+<td>向量空间 <span class="tex">T_{e_G}G</span> 连同第 4.3 节定义的李括号</td>
+</tr>
+<tr>
+<td><span class="tex">L_g:G\to G</span></td>
+<td>由 <span class="tex">g\in G</span> 决定的左平移，<span class="tex">L_g(h)=gh</span></td>
+</tr>
+<tr>
+<td><span class="tex">R_g:G\to G</span></td>
+<td>由 <span class="tex">g\in G</span> 决定的右平移，<span class="tex">R_g(h)=hg</span></td>
+</tr>
+<tr>
+<td><span class="tex">X^L(g)=d(L_g)_{e_G}(X)</span></td>
+<td>由 <span class="tex">X\in T_{e_G}G</span> 生成的左不变向量场</td>
+</tr>
+<tr>
+<td><span class="tex">[X,Y]_{\operatorname{Lie}(G)}</span></td>
+<td>李群 <span class="tex">G</span> 的李代数括号；矩阵李群中经矩阵切空间表示后等于 <span class="tex">XY-YX</span></td>
+</tr>
+<tr>
+<td><span class="tex">\exp_G:T_{e_G}G\to G</span></td>
+<td>李群 <span class="tex">G</span> 的指数映射</td>
+</tr>
+<tr>
+<td><span class="tex">\operatorname{Ad}_g=d(C_g)_{e_G}</span></td>
+<td>共轭映射 <span class="tex">C_g:G\to G</span> 在 <span class="tex">e_G</span> 处的微分</td>
+</tr>
+<tr>
+<td><span class="tex">\operatorname{ad}_X</span></td>
+<td>伴随表示 <span class="tex">\operatorname{Ad}:G\to GL(T_{e_G}G)</span> 在 <span class="tex">e_G</span> 处微分后，由 <span class="tex">X\in T_{e_G}G</span> 得到的线性算子</td>
+</tr>
+<tr>
+<td>李子代数 <span class="tex">\mathfrak h\subseteq\mathfrak g</span></td>
+<td>对 <span class="tex">\mathfrak g</span> 的李括号封闭的线性子空间</td>
+</tr>
+<tr>
+<td>理想 <span class="tex">\mathfrak n\triangleleft\mathfrak g</span></td>
+<td>满足 <span class="tex">[X,Y]_{\mathfrak g}\in\mathfrak n</span> 对所有 <span class="tex">X\in\mathfrak g,Y\in\mathfrak n</span> 成立的李子代数</td>
+</tr>
+<tr>
+<td><span class="tex">\Phi:G\times M\to M</span></td>
+<td>李群 <span class="tex">G</span> 在光滑流形 <span class="tex">M</span> 上的光滑左作用</td>
+</tr>
+<tr>
+<td><span class="tex">X_M(p)</span></td>
+<td>由 <span class="tex">X\in T_{e_G}G</span> 和作用映射 <span class="tex">\Phi</span> 定义的基本向量场在 <span class="tex">p\in M</span> 处的值</td>
+</tr>
+<tr>
+<td><span class="tex">\operatorname{rad}(\mathfrak g)</span></td>
+<td>有限维李代数 <span class="tex">\mathfrak g</span> 的最大可解理想</td>
+</tr>
+<tr>
+<td><span class="tex">B(X,Y)=\operatorname{tr}(\operatorname{ad}_X\circ\operatorname{ad}_Y)</span></td>
+<td>有限维李代数的 Killing 型</td>
+</tr>
+</tbody></table></div>
+
+
+
+
+   <nav class="turn"><a href="lie-40.html"><small>← 上一篇</small>紧李群与双覆盖</a><a href="lie-49.html"><small>下一篇 →</small>幂零性、分解与导子</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

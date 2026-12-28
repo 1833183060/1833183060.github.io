@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三单元算例与练习 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>有限元方法 · 4 篇</summary><div><a class="item " href="fem-01.html"><em>01</em><span>从微分方程到有限维问题</span></a><a class="item " href="fem-03.html"><em>02</em><span>弱形式、能量与 Galerkin 方法</span></a><a class="item " href="fem-06.html"><em>03</em><span>帽函数与单元矩阵</span></a><a class="item here" href="fem-08.html"><em>04</em><span>三单元算例与练习</span><i>实验</i></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　04 <a class="jump" href="#experiment">动手试试 ↓</a></div>
+   <h1>三单元算例与练习</h1>
+   <h2>8　一个完整的三单元例子</h2>
+<h3>8.1 网格和数据</h3>
+<p>取</p>
+<div class="tex">L=3,
+\qquad
+f(x)=1.</div>
+<p>选择均匀节点</p>
+<div class="tex">x_0=0,
+\quad
+x_1=1,
+\quad
+x_2=2,
+\quad
+x_3=3.</div>
+<p>因此有三个单元，每个单元长度均为 <span class="tex">1</span>。内部未知节点是 <span class="tex">x_1</span> 和 <span class="tex">x_2</span>，所以</p>
+<div class="tex">\dim V_h=2.</div>
+<h3>8.2 全局刚度矩阵</h3>
+<p>每个单元的局部刚度矩阵都是</p>
+<div class="tex">K^{(e)}=
+\begin{pmatrix}
+1&amp;-1\\
+-1&amp;1
+\end{pmatrix}.</div>
+<p>先把所有节点都保留，装配得到</p>
+<div class="tex">\widetilde K=
+\begin{pmatrix}
+1&amp;-1&amp;0&amp;0\\
+-1&amp;2&amp;-1&amp;0\\
+0&amp;-1&amp;2&amp;-1\\
+0&amp;0&amp;-1&amp;1
+\end{pmatrix}.</div>
+<p>应用边界值</p>
+<div class="tex">U_0=0,
+\qquad
+U_3=0</div>
+<p>以后，内部自由度对应的矩阵为</p>
+<div class="tex">K=
+\begin{pmatrix}
+2&amp;-1\\
+-1&amp;2
+\end{pmatrix}.</div>
+<h3>8.3 全局载荷向量</h3>
+<p>每个单元上，因为 <span class="tex">f=1</span> 且 <span class="tex">h_e=1</span>，</p>
+<div class="tex">F^{(e)}
+=
+\frac12
+\begin{pmatrix}
+1\\
+1
+\end{pmatrix}.</div>
+<p>装配所有节点的载荷向量得到</p>
+<div class="tex">\widetilde F=
+\begin{pmatrix}
+1/2\\
+1\\
+1\\
+1/2
+\end{pmatrix}.</div>
+<p>保留内部自由度后，</p>
+<div class="tex">F=
+\begin{pmatrix}
+1\\
+1
+\end{pmatrix}.</div>
+<h3>8.4 求解</h3>
+<p>线性方程组为</p>
+<div class="tex">\begin{pmatrix}
+2&amp;-1\\
+-1&amp;2
+\end{pmatrix}
+\begin{pmatrix}
+U_1\\
+U_2
+\end{pmatrix}
+=
+\begin{pmatrix}
+1\\
+1
+\end{pmatrix}.</div>
+<p>两式分别为</p>
+<div class="tex">2U_1-U_2=1,
+\qquad
+-U_1+2U_2=1.</div>
+<p>解为</p>
+<div class="tex">U_1=1,
+\qquad
+U_2=1.</div>
+<p>因此有限元解为</p>
+<div class="tex">u_h=\varphi_1+\varphi_2.</div>
+<p>显式写成分段函数：</p>
+<div class="tex">u_h(x)=
+\begin{cases}
+x,&amp;x\in[0,1],\\
+1,&amp;x\in[1,2],\\
+3-x,&amp;x\in[2,3].
+\end{cases}</div>
+<h3>8.5 与精确解比较</h3>
+<p>精确解满足</p>
+<div class="tex">-u''(x)=1,
+\qquad
+u(0)=u(3)=0.</div>
+<p>两次积分得到</p>
+<div class="tex">u(x)=-\frac{x^2}{2}+C_1x+C_2.</div>
+<p>由边界条件可得</p>
+<div class="tex">C_2=0,
+\qquad
+C_1=\frac32.</div>
+<p>所以</p>
+<div class="tex">u(x)=\frac{x(3-x)}2.</div>
+<p>在两个内部节点上，</p>
+<div class="tex">u(1)=1,
+\qquad
+u(2)=1.</div>
+<p>因此本例的分片线性有限元解恰好等于精确解的节点插值函数。不过在单元内部，抛物线 <span class="tex">u</span> 与分片直线 <span class="tex">u_h</span> 并不相等。</p>
+<section id="experiment" class="lab" data-lab="mesh" ><noscript>开启 JavaScript 可操作交互图。</noscript></section><h2>9　目前必须区分的五个对象</h2>
+<h3>9.1 强形式</h3>
+<p>强形式要求微分方程在区域内部逐点成立：</p>
+<div class="tex">-u''=f.</div>
+<h3>9.2 弱形式</h3>
+<p>弱形式要求一个积分恒等式对所有试验函数成立：</p>
+<div class="tex">a(u,v)=\ell(v)
+\qquad
+\text{对每一个 }v\in V.</div>
+<h3>9.3 连续函数空间</h3>
+<p>连续弱问题的解和试验函数属于无限维空间</p>
+<div class="tex">V=H_0^1(0,L).</div>
+<h3>9.4 有限元空间</h3>
+<p>离散解和离散试验函数属于有限维子空间</p>
+<div class="tex">V_h\subseteq V.</div>
+<h3>9.5 函数与坐标向量</h3>
+<p>离散解是函数</p>
+<div class="tex">u_h\in V_h,</div>
+<p>而</p>
+<div class="tex">U\in\mathbb R^N</div>
+<p>只是该函数相对于某一组基的坐标。改变基以后，<span class="tex">u_h</span> 不变，但坐标向量和矩阵都会改变。</p>
+<h2>10　第一阶段练习</h2>
+<h3>10.1 弱形式推导</h3>
+<p>设 <span class="tex">p:[0,L]\to\mathbb R</span> 满足 <span class="tex">p(x)&gt;0</span>，考虑</p>
+<div class="tex">-\frac{d}{dx}\left(p(x)u'(x)\right)=f(x),
+\qquad
+u(0)=u(L)=0.</div>
+<p>推导弱形式，并明确写出双线性形式</p>
+<div class="tex">a:V\times V\to\mathbb R</div>
+<p>和线性泛函</p>
+<div class="tex">\ell:V\to\mathbb R.</div>
+<h3>10.2 非齐次 Dirichlet 条件</h3>
+<p>考虑</p>
+<div class="tex">-u''=f,
+\qquad
+u(0)=\alpha,
+\qquad
+u(L)=\beta.</div>
+<p>说明为什么未知解不属于 <span class="tex">H_0^1(0,L)</span>，而试验函数仍属于 <span class="tex">H_0^1(0,L)</span>。尝试构造一个已知函数 <span class="tex">g\in H^1(0,L)</span>，使得</p>
+<div class="tex">g(0)=\alpha,
+\qquad
+g(L)=\beta,</div>
+<p>并令 <span class="tex">u=g+w</span>，把问题转化为关于 <span class="tex">w\in H_0^1(0,L)</span> 的问题。</p>
+<h3>10.3 两单元计算</h3>
+<p>在区间 <span class="tex">[0,2]</span> 上求解</p>
+<div class="tex">-u''=2,
+\qquad
+u(0)=u(2)=0.</div>
+<p>使用节点 <span class="tex">0,1,2</span> 构成的两个均匀单元，完成：</p>
+<ol>
+<li>写出唯一的内部帽函数；</li>
+<li>计算刚度矩阵；</li>
+<li>计算载荷向量；</li>
+<li>求出有限元解；</li>
+<li>与精确解比较。</li>
+</ol>
+<h3>10.4 局部刚度矩阵的零特征值</h3>
+<p>证明局部矩阵</p>
+<div class="tex">\frac1{h_e}
+\begin{pmatrix}
+1&amp;-1\\
+-1&amp;1
+\end{pmatrix}</div>
+<p>不是正定矩阵，并解释为什么施加 Dirichlet 边界条件以后，全局刚度矩阵仍然可以是正定矩阵。</p>
+
+
+
+
+   <nav class="turn"><a href="fem-06.html"><small>← 上一篇</small>帽函数与单元矩阵</a><a href="index.html#fem">返回系列目录</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

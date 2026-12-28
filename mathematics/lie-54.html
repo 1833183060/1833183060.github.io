@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>根空间与三元组 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item here" href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　13 </div>
+   <h1>根空间与三元组</h1>
+   <h2>54　Cartan 子代数：概念入口</h2>
+<h3>54.1 为什么需要 Cartan 子代数</h3>
+<p>对于半单李代数，希望找到一个尽可能大的、可以同时“对角化”伴随作用的交换方向。</p>
+<p>在复半单李代数中，这会导向 Cartan 子代数。</p>
+<h3>54.2 复半单情形中的 Cartan 子代数</h3>
+<p>本节只讨论如下明确条件：</p>
+<ul>
+<li><span class="tex">\mathfrak g</span> 是有限维复半单李代数；</li>
+<li><span class="tex">\mathfrak h\subseteq\mathfrak g</span> 是一个 Cartan 子代数。</li>
+</ul>
+<p>在有限维复半单李代数中，Cartan 子代数可以等价地刻画为极大环面型子代数；也可以取为极大交换子代数，使其中各元素的伴随线性算子在伴随表示中可同时对角化。</p>
+<p>对于一般有限维李代数，Cartan 子代数的定义需要使用幂零性和自正规化条件。后续每个使用根空间分解的章节都会重新写明“有限维复半单李代数”这一假设，而不把本节条件当作自动延续到后文的全局条件。</p>
+<h3>54.3 秩</h3>
+<p>定义</p>
+<div class="tex">\operatorname{rank}\mathfrak g
+=
+\dim_{\mathbb C}\mathfrak h.</div>
+<p>复半单李代数的所有 Cartan 子代数维数相同。</p>
+<h2>55　根与根空间分解</h2>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并固定 Cartan 子代数 <span class="tex">\mathfrak h\subseteq\mathfrak g</span>。</p>
+<h3>55.1 伴随作用的同时对角化</h3>
+<p>固定 Cartan 子代数</p>
+<div class="tex">\mathfrak h\subseteq\mathfrak g.</div>
+<p>对每个</p>
+<div class="tex">H\in\mathfrak h,</div>
+<p>有线性算子</p>
+<div class="tex">\operatorname{ad}_H:\mathfrak g\to\mathfrak g.</div>
+<p>因为 <span class="tex">\mathfrak h</span> 中元素彼此可交换，</p>
+<div class="tex">[H_1,H_2]=0,</div>
+<p>所以</p>
+<div class="tex">[\operatorname{ad}_{H_1},\operatorname{ad}_{H_2}]
+=
+\operatorname{ad}_{[H_1,H_2]}
+=
+0.</div>
+<p>因此这些算子可以同时进行谱分解。</p>
+<h3>55.2 根</h3>
+<p>非零线性泛函</p>
+<div class="tex">\alpha\in\mathfrak h^*</div>
+<p>称为一个根，如果存在非零</p>
+<div class="tex">X\in\mathfrak g</div>
+<p>满足对所有 <span class="tex">H\in\mathfrak h</span>，</p>
+<div class="tex">[H,X]=\alpha(H)X.</div>
+<h3>55.3 根空间</h3>
+<p>定义</p>
+<div class="tex">\mathfrak g_\alpha
+=
+\{X\in\mathfrak g:
+[H,X]=\alpha(H)X
+\text{ 对所有 }H\in\mathfrak h\}.</div>
+<p>根集合记为</p>
+<div class="tex">\Phi\subseteq\mathfrak h^*.</div>
+<h3>55.4 根空间分解</h3>
+<p>对复半单李代数，</p>
+<div class="tex">\boxed{
+\mathfrak g
+=
+\mathfrak h
+\oplus
+\bigoplus_{\alpha\in\Phi}\mathfrak g_\alpha.
+}</div>
+<p>这是半单李代数结构论的核心分解。</p>
+<h2>56　根空间括号规律</h2>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，<span class="tex">\mathfrak h\subseteq\mathfrak g</span> 为固定的 Cartan 子代数，并使用第 55 章定义的根空间。</p>
+<h3>56.1 根空间之间的括号</h3>
+<p>若</p>
+<div class="tex">X\in\mathfrak g_\alpha,
+\qquad
+Y\in\mathfrak g_\beta,</div>
+<p>则</p>
+<div class="tex">[X,Y]\in\mathfrak g_{\alpha+\beta}</div>
+<p>当 <span class="tex">\alpha+\beta</span> 是根时成立；若 <span class="tex">\alpha+\beta</span> 既不是根也不是 <span class="tex">0</span>，则相应括号为 <span class="tex">0</span>。</p>
+<h3>56.2 推导</h3>
+<p>对任意 <span class="tex">H\in\mathfrak h</span>，Jacobi 恒等式给出</p>
+<div class="tex">\begin{aligned}
+[H,[X,Y]]
+&amp;=
+[[H,X],Y]+[X,[H,Y]]\\
+&amp;=
+\alpha(H)[X,Y]
++
+\beta(H)[X,Y]\\
+&amp;=
+(\alpha+\beta)(H)[X,Y].
+\end{aligned}</div>
+<p>所以若 <span class="tex">[X,Y]\neq0</span>，它属于权 <span class="tex">\alpha+\beta</span> 的公共特征空间。</p>
+<h2>57　<span class="tex">\mathfrak{sl}_2(\mathbb C)</span>：半单理论的基本模型</h2>
+<p>本章专门讨论有限维复半单李代数 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span>。</p>
+<h3>57.1 定义</h3>
+<div class="tex">\mathfrak{sl}_2(\mathbb C)
+=
+\left\{
+\begin{pmatrix}
+a&amp;b\\
+c&amp;-a
+\end{pmatrix}
+:
+a,b,c\in\mathbb C
+\right\}.</div>
+<p>取基</p>
+<div class="tex">H=
+\begin{pmatrix}
+1&amp;0\\
+0&amp;-1
+\end{pmatrix},</div>
+<div class="tex">E=
+\begin{pmatrix}
+0&amp;1\\
+0&amp;0
+\end{pmatrix},</div>
+<div class="tex">F=
+\begin{pmatrix}
+0&amp;0\\
+1&amp;0
+\end{pmatrix}.</div>
+<h3>57.2 括号关系</h3>
+<p>直接计算得到</p>
+<div class="tex">[H,E]=2E,</div>
+<div class="tex">[H,F]=-2F,</div>
+<div class="tex">[E,F]=H.</div>
+<p>这三个关系极其重要。</p>
+<h3>57.3 Cartan 子代数</h3>
+<p>取</p>
+<div class="tex">\mathfrak h=\mathbb C H.</div>
+<p>则存在根 <span class="tex">\alpha</span> 满足</p>
+<div class="tex">\alpha(H)=2.</div>
+<p>对应根空间为</p>
+<div class="tex">\mathfrak g_\alpha=\mathbb CE,</div>
+<div class="tex">\mathfrak g_{-\alpha}=\mathbb CF.</div>
+<p>所以</p>
+<div class="tex">\mathfrak{sl}_2(\mathbb C)
+=
+\mathbb CF
+\oplus
+\mathbb CH
+\oplus
+\mathbb CE.</div>
+<h2>58　<span class="tex">\mathfrak{sl}_2</span> 三元组</h2>
+<p>本章讨论任意李代数中满足 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 括号关系的三元组；使用复半单李代数结构理论时会明确写出额外假设。</p>
+<h3>58.1 定义</h3>
+<p>若李代数中三个元素</p>
+<div class="tex">e,f,h</div>
+<p>满足</p>
+<div class="tex">[h,e]=2e,</div>
+<div class="tex">[h,f]=-2f,</div>
+<div class="tex">[e,f]=h,</div>
+<p>则称它们构成一个 <span class="tex">\mathfrak{sl}_2</span> 三元组。</p>
+<h3>58.2 为什么重要</h3>
+<p>复半单李代数的每个根方向都可以嵌入一个 <span class="tex">\mathfrak{sl}_2</span> 型局部结构。</p>
+<p>因此大量根系性质最终都归结为 <span class="tex">\mathfrak{sl}_2</span> 的表示论。</p>
+
+
+
+
+   <nav class="turn"><a href="lie-49.html"><small>← 上一篇</small>幂零性、分解与导子</a><a href="lie-59.html"><small>下一篇 →</small>反射与 Dynkin 图</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

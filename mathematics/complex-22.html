@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复余切空间与 (p,q)-形式 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item here" href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　22 </div>
+   <h1>复余切空间与 <span class="tex">(p,q)</span>-形式</h1>
+   <h3>22.1.1 点 <span class="tex">p</span> 处的实余切空间、复化及规范嵌入</h3>
+<p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，取 <span class="tex">p\in M</span>。</p>
+<p>实余切空间定义为</p>
+<div class="tex">T_p^*M
+:=
+\operatorname{Hom}_{\mathbb R}(T_pM,\mathbb R).</div>
+<p>若</p>
+<div class="tex">\varphi:U\to V\subseteq\mathbb C^n</div>
+<p>是包含 <span class="tex">p</span> 的复坐标图，并写</p>
+<div class="tex">z^j=x^j+i y^j,</div>
+<p>则坐标函数的微分</p>
+<div class="tex">d(x^j)_p,
+\qquad
+d(y^j)_p</div>
+<p>属于 <span class="tex">T_p^*M</span>，并满足</p>
+<div class="tex">d(x^j)_p
+\left(
+\left.\frac{\partial}{\partial x^k}\right|_p
+\right)
+=
+\delta^j_k,</div>
+<div class="tex">d(x^j)_p
+\left(
+\left.\frac{\partial}{\partial y^k}\right|_p
+\right)
+=
+0,</div>
+<div class="tex">d(y^j)_p
+\left(
+\left.\frac{\partial}{\partial x^k}\right|_p
+\right)
+=
+0,</div>
+<p>以及</p>
+<div class="tex">d(y^j)_p
+\left(
+\left.\frac{\partial}{\partial y^k}\right|_p
+\right)
+=
+\delta^j_k.</div>
+<p>定义复化余切空间</p>
+<div class="tex">\boxed{
+T_p^*M^{\mathbb C}
+:=
+T_p^*M\otimes_{\mathbb R}\mathbb C
+}</div>
+<p>以及规范实线性单射</p>
+<div class="tex">\boxed{
+\jmath_p^*:T_p^*M\to T_p^*M^{\mathbb C},
+\qquad
+\jmath_p^*(\alpha):=\alpha\otimes1.
+}</div>
+<p>定义 <span class="tex">T_p^*M^{\mathbb C}</span> 与 <span class="tex">T_pM^{\mathbb C}</span> 之间的复双线性配对为纯张量上的公式</p>
+<div class="tex">(\alpha\otimes\lambda)(v\otimes\mu)
+:=
+\lambda\mu\,\alpha(v),</div>
+<p>再按复双线性延拓到一般元素。</p>
+<p>因此实余切向量 <span class="tex">\alpha\in T_p^*M</span> 与复化余切向量 <span class="tex">\jmath_p^*(\alpha)\in T_p^*M^{\mathbb C}</span> 不被直接写成相等。</p>
+<h3>22.1.2 点 <span class="tex">p</span> 处的 <span class="tex">(dz^j)_p</span> 与 <span class="tex">(d\bar z^j)_p</span></h3>
+<p>设 <span class="tex">M</span> 是复流形，取 <span class="tex">p\in M</span> 和包含 <span class="tex">p</span> 的复坐标图，并使用第 22.1.1 节定义的规范嵌入 <span class="tex">\jmath_p^*:T_p^*M\to T_p^*M^{\mathbb C}</span>。</p>
+<p>定义</p>
+<div class="tex">\boxed{
+(dz^j)_p
+:=
+\jmath_p^*(d(x^j)_p)
++
+i\,\jmath_p^*(d(y^j)_p)
+\in T_p^*M^{\mathbb C}.
+}</div>
+<p>同时定义</p>
+<div class="tex">\boxed{
+(d\bar z^j)_p
+:=
+\jmath_p^*(d(x^j)_p)
+-
+i\,\jmath_p^*(d(y^j)_p)
+\in T_p^*M^{\mathbb C}.
+}</div>
+<p>使用第 22.1.1 节定义的复双线性配对以及第 21.5.1 节的 Wirtinger 坐标切向量，可逐项计算得到</p>
+<div class="tex">(dz^j)_p
+\left(
+\left.\frac{\partial}{\partial z^k}\right|_p
+\right)
+=
+\delta^j_k,</div>
+<div class="tex">(dz^j)_p
+\left(
+\left.\frac{\partial}{\partial\bar z^k}\right|_p
+\right)
+=
+0,</div>
+<div class="tex">(d\bar z^j)_p
+\left(
+\left.\frac{\partial}{\partial z^k}\right|_p
+\right)
+=
+0,</div>
+<p>以及</p>
+<div class="tex">(d\bar z^j)_p
+\left(
+\left.\frac{\partial}{\partial\bar z^k}\right|_p
+\right)
+=
+\delta^j_k.</div>
+<p>因此</p>
+<div class="tex">\{(dz^1)_p,\dots,(dz^n)_p\}</div>
+<p>是 <span class="tex">T_p^{*1,0}M</span> 的坐标基，而</p>
+<div class="tex">\{(d\bar z^1)_p,\dots,(d\bar z^n)_p\}</div>
+<p>是 <span class="tex">T_p^{*0,1}M</span> 的坐标基。</p>
+<p>在坐标邻域 <span class="tex">U</span> 上，定义局部复值 <span class="tex">1</span>-形式场</p>
+<div class="tex">dz^j:q\mapsto(dz^j)_q,</div>
+<p>以及</p>
+<div class="tex">d\bar z^j:q\mapsto(d\bar z^j)_q.</div>
+<p>因此以后在局部形式公式中出现不带底点的 <span class="tex">dz^j</span> 或 <span class="tex">d\bar z^j</span> 时，它们是这里已经明确定义的<strong>局部 <span class="tex">1</span>-形式场</strong>，而不是省略底点后的单个余切向量。</p>
+<h3>22.2.1 <span class="tex">(1,0)</span> 与 <span class="tex">(0,1)</span> 余切空间的定义及坐标基</h3>
+<p>对每个 <span class="tex">p\in M</span>，定义</p>
+<div class="tex">T_p^{*1,0}M
+:=
+\left\{
+\alpha\in T_p^*M^{\mathbb C}:
+\alpha(V)=0
+\text{ 对所有 }V\in T_p^{0,1}M
+\right\},</div>
+<p>以及</p>
+<div class="tex">T_p^{*0,1}M
+:=
+\left\{
+\alpha\in T_p^*M^{\mathbb C}:
+\alpha(V)=0
+\text{ 对所有 }V\in T_p^{1,0}M
+\right\}.</div>
+<p>这些定义只使用第 21 讲已经定义的点态特征子空间，因此不依赖复坐标图的选择。</p>
+<p>取包含 <span class="tex">p</span> 的复坐标图。由第 22.1.2 节的配对等式，</p>
+<div class="tex">(dz^j)_p\in T_p^{*1,0}M,
+\qquad
+(d\bar z^j)_p\in T_p^{*0,1}M.</div>
+<p>又因为相应的 Wirtinger 坐标切向量分别构成 <span class="tex">T_p^{1,0}M</span> 与 <span class="tex">T_p^{0,1}M</span> 的复基，所以</p>
+<div class="tex">\boxed{
+T_p^{*1,0}M
+=
+\operatorname{span}_{\mathbb C}
+\{(dz^1)_p,\dots,(dz^n)_p\},
+}</div>
+<div class="tex">\boxed{
+T_p^{*0,1}M
+=
+\operatorname{span}_{\mathbb C}
+\{(d\bar z^1)_p,\dots,(d\bar z^n)_p\}.
+}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+T_p^*M^{\mathbb C}
+=
+T_p^{*1,0}M
+\oplus
+T_p^{*0,1}M.
+}</div>
+<p>这些点态子空间随 <span class="tex">p</span> 光滑变化，定义复向量子丛</p>
+<div class="tex">T^{*1,0}M\to M,
+\qquad
+T^{*0,1}M\to M.</div>
+<h3>22.3.1 点 <span class="tex">p</span> 处的 <span class="tex">(p,q)</span> 型外幂子空间</h3>
+<p>设 <span class="tex">0\le p,q\le n</span>。定义</p>
+<div class="tex">\boxed{
+\Lambda^{p,q}T_p^*M
+:=
+\operatorname{span}_{\mathbb C}
+\left\{
+\alpha_1\wedge\cdots\wedge\alpha_p
+\wedge
+\beta_1\wedge\cdots\wedge\beta_q
+:
+\alpha_r\in T_p^{*1,0}M,\
+\beta_s\in T_p^{*0,1}M
+\right\}.
+}</div>
+<p>这是</p>
+<div class="tex">\Lambda^{p+q}(T_p^*M^{\mathbb C})</div>
+<p>的复线性子空间。</p>
+<p>取严格递增多重指标</p>
+<div class="tex">I=(i_1&lt;\cdots&lt;i_p),
+\qquad
+J=(j_1&lt;\cdots&lt;j_q).</div>
+<p>定义点 <span class="tex">p</span> 处的外积基元素</p>
+<div class="tex">(dz^I)_p
+:=
+(dz^{i_1})_p\wedge\cdots\wedge(dz^{i_p})_p,</div>
+<p>以及</p>
+<div class="tex">(d\bar z^J)_p
+:=
+(d\bar z^{j_1})_p\wedge\cdots\wedge(d\bar z^{j_q})_p.</div>
+<p>任意</p>
+<div class="tex">\alpha_p\in\Lambda^{p,q}T_p^*M</div>
+<p>可以唯一写成</p>
+<div class="tex">\boxed{
+\alpha_p
+=
+\sum_{\substack{|I|=p\\|J|=q}}
+a_{I\bar J}(p)\,
+(dz^I)_p\wedge(d\bar z^J)_p,
+}</div>
+<p>其中每个 <span class="tex">a_{I\bar J}(p)\in\mathbb C</span>。</p>
+<h3>22.3.2 光滑 <span class="tex">(p,q)</span>-形式</h3>
+<p>把各点的向量空间</p>
+<div class="tex">\Lambda^{p,q}T_p^*M</div>
+<p>组成复向量丛</p>
+<div class="tex">\Lambda^{p,q}T^*M\to M.</div>
+<p>定义</p>
+<div class="tex">\boxed{
+\Omega^{p,q}(M)
+:=
+\Gamma^\infty(M,\Lambda^{p,q}T^*M).
+}</div>
+<p>因此一个 <span class="tex">(p,q)</span>-形式 <span class="tex">\alpha</span> 是一个光滑截面；对每个 <span class="tex">p\in M</span>，</p>
+<div class="tex">\alpha_p\in\Lambda^{p,q}T_p^*M.</div>
+<p>在复坐标邻域 <span class="tex">U</span> 上，第 22.1.2 节已经定义了局部 <span class="tex">1</span>-形式场 <span class="tex">dz^j</span> 与 <span class="tex">d\bar z^j</span>。因此 <span class="tex">\alpha</span> 在 <span class="tex">U</span> 上唯一写成</p>
+<div class="tex">\boxed{
+\alpha|_U
+=
+\sum_{\substack{|I|=p\\|J|=q}}
+a_{I\bar J}\,
+dz^I\wedge d\bar z^J,
+}</div>
+<p>其中</p>
+<div class="tex">a_{I\bar J}:U\to\mathbb C</div>
+<p>是光滑函数，而 <span class="tex">dz^I</span>、<span class="tex">d\bar z^J</span> 是由局部 <span class="tex">1</span>-形式场外积得到的局部形式场。</p>
+<h3>22.4.1 总次数分解</h3>
+<p>由于复化余切空间在每一点分解为 <span class="tex">(1,0)</span> 与 <span class="tex">(0,1)</span> 两部分，外代数相应分解：</p>
+<div class="tex">\boxed{
+\Omega^k(M;\mathbb C)
+=
+\bigoplus_{p+q=k}\Omega^{p,q}(M).
+}</div>
+<p>这里 <span class="tex">\Omega^k(M;\mathbb C)</span> 表示光滑复值 <span class="tex">k</span>-形式。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-21.html"><small>← 上一篇</small>一般复流形与复切空间</a><a href="complex-23.html"><small>下一篇 →</small>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

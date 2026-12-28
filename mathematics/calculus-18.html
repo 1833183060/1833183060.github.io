@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 Green 公式到 Stokes 定理 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>多元微积分 · 7 篇</summary><div><a class="item " href="calculus-01.html"><em>01</em><span>欧氏空间和多元极限</span></a><a class="item " href="calculus-04.html"><em>02</em><span>从方向导数到链式法则</span></a><a class="item " href="calculus-06.html"><em>03</em><span>高阶微分、近似与极值</span></a><a class="item " href="calculus-10.html"><em>04</em><span>逆映射、隐函数与水平集</span></a><a class="item " href="calculus-13.html"><em>05</em><span>重积分与变量替换</span></a><a class="item " href="calculus-16.html"><em>06</em><span>曲线积分与曲面积分</span></a><a class="item here" href="calculus-18.html"><em>07</em><span>从 Green 公式到 Stokes 定理</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　07 </div>
+   <h1>从 Green 公式到 Stokes 定理</h1>
+   <h2>18　Green、Gauss 与 Stokes 定理</h2>
+<h3>18.1 Green 定理</h3>
+<p>设 <span class="tex">\Omega\subseteq\mathbb R^2</span> 是有界区域，其边界 <span class="tex">\partial\Omega</span> 是分段 <span class="tex">C^1</span> 的简单闭曲线，并按照平面标准定向取正向。设 <span class="tex">U\subseteq\mathbb R^2</span> 是包含 <span class="tex">\overline\Omega</span> 的开集，并设</p>
+<div class="tex">P,Q:U\to\mathbb R</div>
+<p>具有连续的一阶偏导数。则</p>
+<div class="tex">\boxed{
+\oint_{\partial\Omega}P\,dx+Q\,dy
+=
+\iint_\Omega
+\left(
+\frac{\partial Q}{\partial x}
+-
+\frac{\partial P}{\partial y}
+\right)\,dx\,dy.
+}</div>
+<h3>18.2 二维散度形式</h3>
+<p>定义二维向量场</p>
+<div class="tex">V:U\to\mathbb R^2,
+\qquad
+V(x,y)=(P(x,y),Q(x,y)).</div>
+<p>它的散度定义为标量函数</p>
+<div class="tex">\operatorname{div}V:U\to\mathbb R,</div>
+<div class="tex">(\operatorname{div}V)(x,y)
+:=
+\frac{\partial P}{\partial x}(x,y)
++
+\frac{\partial Q}{\partial y}(x,y).</div>
+<p>则 Green 定理也可写成</p>
+<div class="tex">\boxed{
+\oint_{\partial\Omega}V\cdot n\,ds
+=
+\iint_\Omega(\operatorname{div}V)(x,y)\,dx\,dy.
+}</div>
+<h3>18.3 三维散度</h3>
+<p>设 <span class="tex">U\subseteq\mathbb R^3</span> 是开集，并设</p>
+<div class="tex">V:U\to\mathbb R^3,
+\qquad
+V(x,y,z)=(P(x,y,z),Q(x,y,z),R(x,y,z)),</div>
+<p>其中 <span class="tex">P,Q,R:U\to\mathbb R</span> 具有连续的一阶偏导数。定义散度函数</p>
+<div class="tex">\operatorname{div}V:U\to\mathbb R</div>
+<p>为</p>
+<div class="tex">\boxed{
+(\operatorname{div}V)(x,y,z)
+=
+\frac{\partial P}{\partial x}(x,y,z)
++
+\frac{\partial Q}{\partial y}(x,y,z)
++
+\frac{\partial R}{\partial z}(x,y,z).
+}</div>
+<h3>18.4 Gauss 散度定理</h3>
+<p>设 <span class="tex">\Omega\subseteq\mathbb R^3</span> 为适当区域，边界取外法向，则</p>
+<div class="tex">\boxed{
+\int_{\partial\Omega}V\cdot N\,dS
+=
+\iiint_\Omega(\operatorname{div}V)(x,y,z)\,dx\,dy\,dz.
+}</div>
+<p>左边是总流出通量，右边是内部源汇强度的总体积积分。</p>
+<h3>18.5 三维旋度</h3>
+<p>对上一节的 <span class="tex">C^1</span> 向量场</p>
+<div class="tex">V:U\to\mathbb R^3,
+\qquad
+V=(P,Q,R),</div>
+<p>定义旋度向量场</p>
+<div class="tex">\operatorname{curl}V:U\to\mathbb R^3</div>
+<p>为</p>
+<div class="tex">\boxed{
+(\operatorname{curl}V)(x,y,z)
+=
+\left(
+\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z},\;
+\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x},\;
+\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}
+\right)(x,y,z).
+}</div>
+<h3>18.6 Stokes 定理</h3>
+<p>设 <span class="tex">S</span> 是定向曲面，<span class="tex">\partial S</span> 取相容方向，则</p>
+<div class="tex">\boxed{
+\oint_{\partial S}V\cdot d\mathbf r
+=
+\int_S(\operatorname{curl}V)\cdot N\,dS.
+}</div>
+<h3>18.7 三个定理的共同结构</h3>
+<p>Green、Gauss 与 Stokes 都是在表达：</p>
+<div class="tex">\boxed{
+\text{边界上的积分}
+=
+\text{内部导数的积分}.
+}</div>
+<p>这一结构将在微分形式中统一为广义 Stokes 定理。</p>
+<h2>19　微分形式与广义 Stokes 定理</h2>
+<h3>19.1 一形式</h3>
+<p>在 <span class="tex">\mathbb R^n</span> 中，一形式写成</p>
+<div class="tex">\omega=\sum_{i=1}^n a_i(x)\,dx^i.</div>
+<p>在每一点 <span class="tex">p</span>，</p>
+<div class="tex">\omega_p:T_p\mathbb R^n\to\mathbb R</div>
+<p>是一个线性泛函。</p>
+<p>若</p>
+<div class="tex">v=(v^1,\dots,v^n),</div>
+<p>则</p>
+<div class="tex">\omega_p(v)=\sum_i a_i(p)v^i.</div>
+<h3>19.2 外积</h3>
+<p>基本一形式满足</p>
+<div class="tex">dx^i\wedge dx^j=-dx^j\wedge dx^i.</div>
+<p>特别地，</p>
+<div class="tex">dx^i\wedge dx^i=0.</div>
+<p>一般的 <span class="tex">k</span>-形式是逐点给出的反对称 <span class="tex">k</span> 线性形式。</p>
+<h3>19.3 外微分</h3>
+<p>对标量函数 <span class="tex">f</span>：</p>
+<div class="tex">\boxed{
+df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
+}</div>
+<p>对一形式</p>
+<div class="tex">\omega=\sum_i a_i\,dx^i,</div>
+<p>定义</p>
+<div class="tex">d\omega=\sum_i da_i\wedge dx^i.</div>
+<p>外微分满足</p>
+<div class="tex">\boxed{d(d\omega)=0.}</div>
+<h3>19.4 Green 定理的形式表达</h3>
+<p>二维一形式</p>
+<div class="tex">\omega=P\,dx+Q\,dy</div>
+<p>满足</p>
+<div class="tex">d\omega=(Q_x-P_y)\,dx\wedge dy.</div>
+<p>所以 Green 定理变成</p>
+<div class="tex">\boxed{
+\int_{\partial\Omega}\omega
+=
+\int_\Omega d\omega.
+}</div>
+<h3>19.5 广义 Stokes 定理</h3>
+<p>设 <span class="tex">M</span> 是有定向的光滑 <span class="tex">k</span> 维流形，<span class="tex">\partial M</span> 是其定向边界。若 <span class="tex">\omega</span> 是适当的 <span class="tex">(k-1)</span>-形式，则</p>
+<div class="tex">\boxed{
+\int_{\partial M}\omega
+=
+\int_M d\omega.
+}</div>
+<p>它统一了微积分基本定理、Green 定理以及经典 Stokes 定理，并可通过恰当的形式语言联系 Gauss 散度定理。</p>
+<h3>19.6 与 Jacobian 的联系</h3>
+<p>若</p>
+<div class="tex">\Phi:u\mapsto x</div>
+<p>是坐标变换，则最高阶体积形式满足</p>
+<div class="tex">\Phi^*(dx^1\wedge\cdots\wedge dx^n)
+=
+\det D\Phi\,
+ du^1\wedge\cdots\wedge du^n.</div>
+<p>所以 Jacobian 行列式在微分形式语言中自然出现为最高阶形式拉回的系数。</p>
+<h2>20　多元分析核心关系总图</h2>
+<h3>20.1 微分结构</h3>
+<div class="tex">C^1
+\Longrightarrow
+\text{可微}
+\Longrightarrow
+\text{连续}.</div>
+<div class="tex">Df(p)
+\text{ 是线性映射},</div>
+<div class="tex">D^2f(p)
+\text{ 是双线性形式},</div>
+<div class="tex">D^kf(p)
+\text{ 是 }k\text{ 线性形式}.</div>
+<h3>20.2 局部结构</h3>
+<div class="tex">DF(a)\text{ 可逆}
+\Longrightarrow
+F\text{ 局部可逆}.</div>
+<div class="tex">D_yF(a,b)\text{ 可逆}
+\Longrightarrow
+F(x,y)=0
+\text{ 局部可写成 }y=\varphi(x).</div>
+<div class="tex">DF(p):\mathbb R^n\to\mathbb R^m\text{ 满射}
+\Longrightarrow
+\{x\in U:F(x)=F(p)\}
+\text{ 在 }p\text{ 附近为光滑子流形}.</div>
+<h3>20.3 切空间与约束</h3>
+<p>设</p>
+<div class="tex">M:=\{x\in U:F(x)=c\}.</div>
+<p>若 <span class="tex">c\in\mathbb R^m</span> 为正则值，则对每个 <span class="tex">p\in M</span>，</p>
+<div class="tex">\boxed{
+T_pM
+=
+\ker\bigl(DF(p):\mathbb R^n\to\mathbb R^m\bigr).
+}</div>
+<p>约束极值时</p>
+<div class="tex">Df(p)|_{T_pM}=0.</div>
+<p>一个标量约束时：</p>
+<div class="tex">Df(p)=\lambda DG(p).</div>
+<h3>20.4 积分结构</h3>
+<div class="tex">\text{Riemann 和}
+\to
+\text{多重积分}
+\to
+\text{Fubini}
+\to
+\text{变量替换}</div>
+<div class="tex">\to
+\text{曲线积分}
+\to
+\text{曲面积分}
+\to
+\text{Green/Gauss/Stokes}</div>
+<p>最终统一为</p>
+<div class="tex">\boxed{
+\int_{\partial M}\omega
+=
+\int_M d\omega.
+}</div>
+
+
+
+
+   <nav class="turn"><a href="calculus-16.html"><small>← 上一篇</small>曲线积分与曲面积分</a><a href="index.html#calculus">返回系列目录</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>几何结构的分支 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item here" href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　20 </div>
+   <h1>几何结构的分支</h1>
+   <h2>131　Symplectic geometry</h2>
+<p>微分几何的另一个重要分支是 symplectic geometry。</p>
+<h3>131.1. Symplectic form</h3>
+<p>设 <span class="tex">M</span> 是光滑流形。一个 2-形式</p>
+<div class="tex">\omega\in\Omega^2(M)</div>
+<p>称为 nondegenerate，如果对每个 <span class="tex">p\in M</span>，线性映射</p>
+<div class="tex">\boxed{
+T_pM\to T_p^*M,
+\qquad
+v\mapsto\iota_v\omega_p
+}</div>
+<p>是同构；等价地，若</p>
+<div class="tex">\omega_p(v,w)=0
+\quad\text{对所有 }w\in T_pM</div>
+<p>则 <span class="tex">v=0</span>。</p>
+<p>若 <span class="tex">\omega</span> 同时满足</p>
+<div class="tex">\boxed{d\omega=0}</div>
+<p>和非退化性，则称 <span class="tex">\omega</span> 为 symplectic form，<span class="tex">(M,\omega)</span> 为 symplectic manifold。</p>
+<p>非退化的反对称双线性形式只能存在于偶数维向量空间上，因此 symplectic manifold 必为偶数维。</p>
+<h3>131.2. Hamiltonian vector field</h3>
+<p>对函数</p>
+<div class="tex">H\in C^\infty(M,\mathbb R),</div>
+<p>由于 <span class="tex">\omega</span> 非退化，存在唯一向量场 <span class="tex">X_H</span> 使</p>
+<div class="tex">\boxed{
+\iota_{X_H}\omega=dH.
+}</div>
+<p>本节以上面的等式作为 Hamiltonian 向量场的正式定义。</p>
+<p>在 Darboux 坐标</p>
+<div class="tex">(q^1,\dots,q^n,p_1,\dots,p_n)</div>
+<p>且</p>
+<div class="tex">\omega=\sum_{i=1}^{n}dq^i\wedge dp_i</div>
+<p>时，若</p>
+<div class="tex">X_H
+=
+\sum_{i=1}^{n}
+\frac{dq^i}{dt}
+\frac{\partial}{\partial q^i}
++
+\sum_{i=1}^{n}
+\frac{dp_i}{dt}
+\frac{\partial}{\partial p_i},</div>
+<p>则</p>
+<div class="tex">\boxed{
+\frac{dq^i}{dt}
+=
+\frac{\partial H}{\partial p_i},
+\qquad
+\frac{dp_i}{dt}
+=
+-\frac{\partial H}{\partial q^i},
+\qquad
+i\in\{1,\ldots,n\}.
+}</div>
+<h3>131.3. Darboux 定理</h3>
+<p>若 <span class="tex">(M^{2n},\omega)</span> 是 symplectic manifold，则对每个 <span class="tex">p\in M</span>，存在以 <span class="tex">p</span> 为中心的局部坐标</p>
+<div class="tex">(q^1,\dots,q^n,p_1,\dots,p_n)</div>
+<p>使</p>
+<div class="tex">\boxed{
+\omega
+=
+\sum_{i=1}^n dq^i\wedge dp_i.
+}</div>
+<p>因此任意 symplectic form 在每一点附近都具有相同的标准局部形式；symplectic geometry 的主要不变量因而是全局性质，而不是类似 Riemannian sectional curvature 那样的局部曲率函数。</p>
+<h2>132　Contact geometry</h2>
+<p>设 <span class="tex">M^{2n+1}</span> 是奇数维光滑流形。一个 1-形式</p>
+<div class="tex">\alpha\in\Omega^1(M)</div>
+<p>称为 contact form，如果处处有</p>
+<div class="tex">\boxed{
+\alpha\wedge(d\alpha)^n\neq0.
+}</div>
+<p>这里“不等于零”表示它在每一点都是 <span class="tex">\Lambda^{2n+1}T_p^*M</span> 中的非零元素，因此它同时给出一个体积形式。</p>
+<p>定义 rank <span class="tex">2n</span> 的超平面分布</p>
+<div class="tex">\boxed{
+\xi:=\ker\alpha\subset TM.
+}</div>
+<p><span class="tex">\xi</span> 称为由 <span class="tex">\alpha</span> 定义的 cooriented contact structure。</p>
+<p>若将 <span class="tex">\alpha</span> 替换为</p>
+<div class="tex">f\alpha,
+\qquad f\in C^\infty(M,\mathbb R),\ f&gt;0,</div>
+<p>则 <span class="tex">\ker(f\alpha)=\ker\alpha</span>，因此 contact structure 本身是超平面分布 <span class="tex">\xi</span>，contact form 不是唯一的。</p>
+<p>Contact condition 等价于 <span class="tex">d\alpha|_\xi</span> 在每个 fiber <span class="tex">\xi_p</span> 上非退化。</p>
+<h2>133　Complex differential geometry</h2>
+<p>设 <span class="tex">M</span> 是实维数 <span class="tex">2n</span> 的光滑流形。一个 almost complex structure 是一个光滑 bundle endomorphism</p>
+<div class="tex">J:TM\to TM</div>
+<p>满足</p>
+<div class="tex">\boxed{
+J^2=-\operatorname{IdentityMap}_{TM}.
+}</div>
+<p>其 Nijenhuis tensor 定义为</p>
+<div class="tex">\boxed{
+N_J(X,Y)
+=
+[JX,JY]
+-J[JX,Y]
+-J[X,JY]
+-[X,Y].
+}</div>
+<p>若存在复坐标图使 <span class="tex">J</span> 在这些坐标中等于标准复结构，则称 <span class="tex">J</span> 可积，并由这些坐标定义复流形结构。</p>
+<p>Newlander--Nirenberg 定理断言，对光滑 almost complex structure：</p>
+<div class="tex">\boxed{
+J\text{ 可积}
+\Longleftrightarrow
+N_J=0.
+}</div>
+<h2>134　Hermitian geometry</h2>
+<p>设 <span class="tex">(M,J)</span> 是 complex manifold，视其为实维数 <span class="tex">2n</span> 的光滑流形，并以 <span class="tex">J:TM\to TM</span> 表示由复结构诱导的 almost complex structure。</p>
+<p>一个黎曼度量 <span class="tex">g</span> 称为 Hermitian metric，如果对所有实切向量场 <span class="tex">X,Y</span>：</p>
+<div class="tex">\boxed{
+g(JX,JY)=g(X,Y).
+}</div>
+<p>由 <span class="tex">J\circ J=-\operatorname{IdentityMap}_{TM}</span> 和上式可推出</p>
+<div class="tex">g(JX,Y)=-g(X,JY).</div>
+<p>因此定义</p>
+<div class="tex">\boxed{
+\omega(X,Y):=g(JX,Y)
+}</div>
+<p>得到一个实 2-形式</p>
+<div class="tex">\omega\in\Omega^2(M),</div>
+<p>称为 fundamental 2-form 或 Kähler form（即使尚未满足 Kähler 条件，也常沿用后一个名称）。</p>
+<p><span class="tex">\omega</span> 在每一点非退化，因为若 <span class="tex">\omega(X,Y)=0</span> 对所有 <span class="tex">Y</span> 成立，则特别取 <span class="tex">Y=JX</span> 得</p>
+<div class="tex">\omega(X,JX)=g(JX,JX)=g(X,X),</div>
+<p>从而 <span class="tex">X=0</span>。</p>
+<p>但一般 Hermitian manifold 上未必有</p>
+<div class="tex">d\omega=0.</div>
+<h2>135　Kähler geometry</h2>
+<p>设 <span class="tex">(M,J,g)</span> 是 Hermitian manifold，<span class="tex">\omega(X,Y)=g(JX,Y)</span> 是第 134 节的 fundamental 2-form，<span class="tex">\nabla</span> 是 <span class="tex">g</span> 的 Levi-Civita connection。</p>
+<p>称 <span class="tex">(M,J,g)</span> 为 Kähler manifold，如果</p>
+<div class="tex">\boxed{d\omega=0.}</div>
+<p>由于 <span class="tex">J</span> 已假定为可积的 complex structure，在 Hermitian 情形下下列条件等价：</p>
+<div class="tex">\boxed{
+d\omega=0
+\Longleftrightarrow
+\nabla J=0
+\Longleftrightarrow
+\nabla\omega=0.
+}</div>
+<p>因此 Kähler 结构同时给出：</p>
+<pre><code class="language-text">Riemannian metric g
+complex structure J
+symplectic form ω
+</code></pre>
+<p>并且三者通过</p>
+<div class="tex">\omega(X,Y)=g(JX,Y)</div>
+<p>相容。</p>
+<p>需要注意：若只从一个 almost Hermitian manifold 开始而未预先假设 <span class="tex">J</span> 可积，则仅有 <span class="tex">d\omega=0</span> 一般不能推出 Kähler；这时通常称为 almost Kähler。</p>
+<h2>136　Finsler geometry</h2>
+<p>Finsler 几何把黎曼长度结构推广到一个函数</p>
+<div class="tex">F:TM\to[0,\infty).</div>
+<p>本文件采用的标准 Finsler metric 条件为：</p>
+<ol>
+<li><span class="tex">F</span> 在 <span class="tex">TM\setminus\{0\}</span> 上光滑，并满足 <span class="tex">F(v)&gt;0</span> 对所有非零 <span class="tex">v\in TM</span>；同时 <span class="tex">F(0_p)=0</span>；</li>
+<li>正齐次：对 <span class="tex">\lambda&gt;0</span>，</li>
+</ol>
+<div class="tex">F(\lambda v)=\lambda F(v);</div>
+<ol start="3">
+<li>对每个非零 <span class="tex">v\in T_pM</span>，函数 <span class="tex">\frac12F^2</span> 关于纤维变量的 Hessian 正定（strong convexity）。</li>
+</ol>
+<p>曲线长度定义为</p>
+<div class="tex">\boxed{
+\operatorname{CurveLength}_g(\gamma)
+=
+\int F(\frac{d\gamma}{dt}(t))\,dt.
+}</div>
+<p>黎曼度量给出特殊情形</p>
+<div class="tex">F(v)=\sqrt{g(v,v)}.</div>
+<p>一般 Finsler metric 不必满足 <span class="tex">F(-v)=F(v)</span>；若满足则称 reversible。</p>
+<h2>137　Pseudo-Riemannian geometry</h2>
+<p>若 <span class="tex">g</span> 是光滑对称 <span class="tex">(0,2)</span> 型张量场，并且每个 <span class="tex">g_p</span> 非退化，但不要求正定，则称 <span class="tex">(M,g)</span> 为 pseudo-Riemannian manifold。非退化意味着</p>
+<div class="tex">g_p(v,w)=0\ \text{对所有 }w\in T_pM
+\Longrightarrow
+v=0.</div>
+<p>在连通流形上，<span class="tex">g</span> 的 signature 为常数。</p>
+<p>在本节中，Lorentzian metric 被定义为每个切空间上具有一个负特征值和 <span class="tex">n-1</span> 个正特征值的非退化对称双线性型；在正交基下其矩阵写成</p>
+<div class="tex">\boxed{
+(-,+,\dots,+).
+}</div>
+<p>即恰有一个负方向，其余方向为正。</p>
+<h2>138　Lorentzian causal structure</h2>
+<p>设 <span class="tex">g</span> 是第 137 节所定义的 Lorentzian metric。对非零切向量 <span class="tex">v\in T_pM</span>：</p>
+<ul>
+<li>若 <span class="tex">g(v,v)&lt;0</span>，称 <span class="tex">v</span> timelike；</li>
+<li>若 <span class="tex">g(v,v)=0</span>，称 <span class="tex">v</span> null 或 lightlike；</li>
+<li>若 <span class="tex">g(v,v)&gt;0</span>，称 <span class="tex">v</span> spacelike。</li>
+</ul>
+<p>因此每个切空间出现 light cone。进一步可定义：</p>
+<pre><code class="language-text">timelike curve
+causal curve
+time orientation
+chronological/causal future
+global hyperbolicity
+</code></pre>
+<p>这些结构依赖 Lorentzian metric 的非正定性，在正定黎曼几何中不存在。</p>
+<h2>139　Einstein field equation 的几何形式</h2>
+<p>本节只说明 pseudo-Riemannian curvature 与广义相对论的数学联系。设 <span class="tex">(M^4,g)</span> 是四维 Lorentzian manifold，且第 137 节已经直接定义 <span class="tex">g</span> 在每个切空间中有一个负方向和三个正方向。</p>
+<p>在把 Newton gravitational constant 和光速都选为数值 <span class="tex">1</span> 的单位制中，Einstein field equation 可写为</p>
+<div class="tex">\boxed{
+\operatorname{RicciCurvature}_g
+-
+\frac12\operatorname{ScalarCurvature}_g\,g
++
+\Lambda g
+=
+8\pi T.
+}</div>
+<p>这里 <span class="tex">\Lambda\in\mathbb R</span> 是 cosmological constant，<span class="tex">T</span> 是对称 <span class="tex">(0,2)</span> 型 stress--energy tensor。</p>
+<p>不再为</p>
+<div class="tex">\operatorname{RicciCurvature}_g
+-
+\frac12\operatorname{ScalarCurvature}_g\,g</div>
+<p>另设单独缩写。第 84 节的 contracted Bianchi identity 直接说明</p>
+<div class="tex">\boxed{
+\operatorname{DivergenceOfCovariantTwoTensor}_g
+\left(
+\operatorname{RicciCurvature}_g
+-
+\frac12\operatorname{ScalarCurvature}_g\,g
+\right)
+=0.
+}</div>
+<p>再利用 <span class="tex">\nabla g=0</span> 以及 <span class="tex">\Lambda</span> 为常数，可从 Einstein field equation 推出</p>
+<div class="tex">\boxed{
+\operatorname{DivergenceOfCovariantTwoTensor}_g(T)=0.
+}</div>
+<h2>140　微分几何各分支的统一关系</h2>
+<p>现代微分几何可以看成围绕以下基本对象展开：</p>
+<pre><code class="language-text">smooth manifold M
+        |
+        +--&gt; tangent/cotangent bundles
+        |
+        +--&gt; tensors/forms
+        |
+        +--&gt; vector bundles
+        |
+        +--&gt; connections
+        |
+        +--&gt; curvature
+</code></pre>
+<p>在此基础上加入不同结构：</p>
+<pre><code class="language-text">Riemannian metric
+    → Riemannian geometry
+
+nondegenerate indefinite metric
+    → pseudo-Riemannian geometry
+
+closed nondegenerate 2-form
+    → symplectic geometry
+
+contact hyperplane field
+    → contact geometry
+
+complex structure
+    → complex geometry
+
+complex + Hermitian + dω=0
+    → Kähler geometry
+
+norm-like F on TM
+    → Finsler geometry
+</code></pre>
+<h2>141　本课程的完整知识结构</h2>
+<p>经过补全后，本文件覆盖的主干可以整理为：</p>
+<pre><code class="language-text">A. 经典曲线与曲面
+   ├─ 参数曲面
+   ├─ 第一基本形式
+   ├─ Gauss map
+   ├─ shape operator
+   ├─ 第二基本形式
+   └─ Gauss curvature
+
+B. 光滑流形
+   ├─ atlas
+   ├─ smooth map
+   ├─ tangent space
+   ├─ differential
+   ├─ immersion/submersion/embedding
+   ├─ rank theorem
+   └─ submanifold
+
+C. 向量场与流
+   ├─ tangent bundle
+   ├─ vector field
+   ├─ integral curve
+   ├─ flow
+   ├─ Lie bracket
+   └─ Lie derivative
+
+D. 张量与微分形式
+   ├─ tensor bundle
+   ├─ differential forms
+   ├─ wedge product
+   ├─ exterior derivative
+   ├─ pullback
+   ├─ Cartan formula
+   ├─ orientation
+   ├─ integration
+   ├─ Stokes
+   └─ de Rham cohomology
+
+E. 分布
+   ├─ distributions
+   ├─ integrability
+   └─ Frobenius theorem
+
+F. 黎曼几何
+   ├─ metric
+   ├─ Levi-Civita connection
+   ├─ covariant derivative
+   ├─ parallel transport
+   ├─ curvature tensor
+   ├─ sectional curvature
+   ├─ Ricci curvature
+   ├─ scalar curvature
+   └─ Laplace–Beltrami
+
+G. 测地几何
+   ├─ geodesics
+   ├─ first variation
+   ├─ exponential map
+   ├─ normal coordinates
+   ├─ Gauss lemma
+   ├─ distance
+   ├─ Hopf–Rinow
+   ├─ Jacobi fields
+   ├─ conjugate points
+   ├─ second variation
+   ├─ cut locus
+   └─ injectivity radius
+
+H. 子流形
+   ├─ normal bundle
+   ├─ second fundamental form
+   ├─ shape operators
+   ├─ normal connection
+   ├─ Gauss equation
+   ├─ Codazzi equation
+   ├─ Ricci equation
+   └─ minimal submanifolds
+
+I. 比较与全局几何
+   ├─ Rauch
+   ├─ Bonnet–Myers
+   ├─ Cartan–Hadamard
+   ├─ Bishop–Gromov
+   └─ Toponogov
+
+J. Bundle geometry
+   ├─ vector bundles
+   ├─ bundle connections
+   ├─ curvature forms
+   ├─ Cartan structure equations
+   ├─ principal bundles
+   ├─ principal connections
+   ├─ gauge transformations
+   └─ associated bundles
+
+K. 曲率与拓扑
+   ├─ Chern–Weil
+   ├─ Euler class
+   ├─ characteristic classes
+   └─ Gauss–Bonnet–Chern
+
+L. Lie-theoretic geometry
+   ├─ Lie groups
+   ├─ Lie algebras
+   ├─ invariant metrics
+   ├─ homogeneous spaces
+   └─ symmetric spaces
+
+M. 其他主要分支
+   ├─ symplectic geometry
+   ├─ contact geometry
+   ├─ complex differential geometry
+   ├─ Hermitian geometry
+   ├─ Kähler geometry
+   ├─ Finsler geometry
+   └─ pseudo-Riemannian geometry
+</code></pre>
+
+
+
+
+   <nav class="turn"><a href="differential-125.html"><small>← 上一篇</small>李群与齐性空间</a><a href="index.html#differential">返回系列目录</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

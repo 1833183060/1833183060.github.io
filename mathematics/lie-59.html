@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反射与 Dynkin 图 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item here" href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　14 </div>
+   <h1>反射与 Dynkin 图</h1>
+   <h2>59　根的几何与反射</h2>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并固定 Cartan 子代数 <span class="tex">\mathfrak h\subseteq\mathfrak g</span>。</p>
+<h3>59.1 Killing 型在 Cartan 子代数上的限制</h3>
+<p>复半单李代数的 Killing 型在 Cartan 子代数 <span class="tex">\mathfrak h</span> 上非退化。</p>
+<p>因此可以利用 Killing 型把</p>
+<div class="tex">\mathfrak h</div>
+<p>和</p>
+<div class="tex">\mathfrak h^*</div>
+<p>联系起来。</p>
+<h3>59.2 根反射</h3>
+<p>对根 <span class="tex">\alpha</span>，定义对应反射</p>
+<div class="tex">s_\alpha</div>
+<p>作用在实根空间上。</p>
+<p>若使用由 Killing 型诱导的内积记号，则</p>
+<div class="tex">s_\alpha(\lambda)
+=
+\lambda
+-
+2\frac{(\lambda,\alpha)}{(\alpha,\alpha)}\alpha.</div>
+<p>它把 <span class="tex">\alpha</span> 送到 <span class="tex">-\alpha</span>。</p>
+<h2>60　Weyl 群</h2>
+<h3>60.1 定义</h3>
+<p>由所有根反射</p>
+<div class="tex">s_\alpha</div>
+<p>生成的有限群称为 Weyl 群，记为</p>
+<div class="tex">W.</div>
+<h3>60.2 作用对象</h3>
+<p>Weyl 群自然作用在由根张成的实向量空间上，并置换根集合：</p>
+<div class="tex">w(\Phi)=\Phi.</div>
+<h3>60.3 李群层面的来源</h3>
+<p>设 <span class="tex">G</span> 是连通半单李群，<span class="tex">T\subseteq G</span> 是与所讨论根系对应的最大环面。</p>
+<p>定义 <span class="tex">T</span> 在 <span class="tex">G</span> 中的正规化子</p>
+<div class="tex">N_G(T)
+=
+\{g\in G:gTg^{-1}=T\},</div>
+<p>以及中心化子</p>
+<div class="tex">Z_G(T)
+=
+\{g\in G:gt=tg\text{ 对所有 }t\in T\}.</div>
+<p>在相应条件下，Weyl 群可表示为</p>
+<div class="tex">W\cong N_G(T)/Z_G(T).</div>
+<p>若进一步假设 <span class="tex">G</span> 是紧连通李群，且 <span class="tex">T</span> 是最大环面，则有</p>
+<div class="tex">Z_G(T)=T.</div>
+<p>因此在这一额外假设下，上式具体成为</p>
+<div class="tex">W\cong N_G(T)/T.</div>
+<h2>61　正根、简单根与 Dynkin 图</h2>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并固定一个正根系统。</p>
+<h3>61.1 正根</h3>
+<p>在根空间中选择一个超平面分割后，可以把根分成</p>
+<div class="tex">\Phi=\Phi^+\sqcup\Phi^-,</div>
+<p>其中</p>
+<div class="tex">\Phi^-=-\Phi^+.</div>
+<h3>61.2 简单根</h3>
+<p>正根中不能写成两个正根之和的根称为简单根。</p>
+<p>简单根集合记为</p>
+<div class="tex">\Delta=\{\alpha_1,\dots,\alpha_r\}.</div>
+<p>其中</p>
+<div class="tex">r=\operatorname{rank}\mathfrak g.</div>
+<p>每个根都可以唯一写成简单根的整数线性组合，并且其系数要么全非负，要么全非正。</p>
+<h3>61.3 Cartan 整数</h3>
+<p>定义</p>
+<div class="tex">a_{ij}
+=
+2\frac{(\alpha_i,\alpha_j)}{(\alpha_j,\alpha_j)}.</div>
+<p>这些整数构成 Cartan 矩阵。</p>
+<h3>61.4 Dynkin 图</h3>
+<p>Dynkin 图以简单根为顶点，并根据 Cartan 整数或根之间的夹角与长度比连接边。</p>
+<p>它压缩记录了整个不可约根系的组合结构。</p>
+<h2>62　复单李代数的分类</h2>
+<p>本章讨论有限维复单李代数的分类。</p>
+<h3>62.1 经典系列</h3>
+<p>有限维复单李代数包括四个无限系列：</p>
+<div class="tex">A_n,\qquad
+B_n,\qquad
+C_n,\qquad
+D_n.</div>
+<p>对应典型矩阵李代数：</p>
+<div class="tex">A_n:
+\mathfrak{sl}_{n+1}(\mathbb C),</div>
+<div class="tex">B_n:
+\mathfrak{so}_{2n+1}(\mathbb C),</div>
+<div class="tex">C_n:
+\mathfrak{sp}_{2n}(\mathbb C),</div>
+<div class="tex">D_n:
+\mathfrak{so}_{2n}(\mathbb C).</div>
+<h3>62.2 例外型</h3>
+<p>另有五个例外型：</p>
+<div class="tex">G_2,\quad F_4,\quad E_6,\quad E_7,\quad E_8.</div>
+<h3>62.3 分类结论</h3>
+<p>有限维复半单李代数是有限多个复单李代数的直和。</p>
+<p>因此 Dynkin 图给出了有限维复半单李代数的分类编码。</p>
+
+
+
+
+   <nav class="turn"><a href="lie-54.html"><small>← 上一篇</small>根空间与三元组</a><a href="lie-63.html"><small>下一篇 →</small>最高权与包络代数</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

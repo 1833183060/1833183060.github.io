@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复曲线积分与原函数 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item here" href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　04 </div>
+   <h1>复曲线积分与原函数</h1>
+   <h3>4.1.1 分段 <span class="tex">C^1</span> 复曲线</h3>
+<p>设 <span class="tex">a&lt;b</span> 为实数。一条分段 <span class="tex">C^1</span> 复曲线定义为连续映射</p>
+<div class="tex">\gamma:[a,b]\to\mathbb C</div>
+<p>使存在有限分割</p>
+<div class="tex">a=t_0&lt;t_1&lt;\cdots&lt;t_N=b</div>
+<p>并且 <span class="tex">\gamma</span> 在每个闭子区间 <span class="tex">[t_{j-1},t_j]</span> 上是 <span class="tex">C^1</span>。</p>
+<p>定义实值分量函数</p>
+<div class="tex">x:=\operatorname{Re}\circ\gamma:[a,b]\to\mathbb R,</div>
+<div class="tex">y:=\operatorname{Im}\circ\gamma:[a,b]\to\mathbb R.</div>
+<p>于是</p>
+<div class="tex">\gamma(t)=x(t)+iy(t).</div>
+<p>在每个 <span class="tex">C^1</span> 子区间内部，速度为</p>
+<div class="tex">\gamma'(t)=x'(t)+iy'(t).</div>
+<h3>4.1.2 曲线积分定义与 <span class="tex">dz</span> 的含义</h3>
+<p>若 <span class="tex">f</span> 在曲线 <span class="tex">\gamma([a,b])</span> 上连续，定义</p>
+<div class="tex">\boxed{
+\int_\gamma f(z)\,dz
+=
+\int_a^b f(\gamma(t))\gamma'(t)\,dt.
+}</div>
+<p>这里 <span class="tex">dz</span> 严格地说是复值 <span class="tex">1</span>-形式。若 <span class="tex">z=x+iy</span> 是复平面的标准坐标函数，则</p>
+<div class="tex">dz=dx+i\,dy.</div>
+<p>其中 <span class="tex">dx,dy</span> 是实坐标函数 <span class="tex">x,y</span> 的微分，即余切向量场；它们作用在切向量上，而不是“无穷小数值”。</p>
+<p>若 <span class="tex">f=u+iv</span>，则复值 <span class="tex">1</span>-形式 <span class="tex">f\,dz</span> 展开为</p>
+<div class="tex">f\,dz
+=(u\,dx-v\,dy)+i(v\,dx+u\,dy).</div>
+<p>沿曲线的积分由拉回定义：</p>
+<div class="tex">\int_\gamma f\,dz
+:=
+\int_a^b \gamma^*(f\,dz),</div>
+<p>而</p>
+<div class="tex">\gamma^*(f\,dz)
+=f(\gamma(t))\gamma'(t)\,dt,</div>
+<p>所以与开头的参数公式完全一致。</p>
+<h3>4.2.1 保持方向的重参数化与反向曲线</h3>
+<p>设</p>
+<div class="tex">\gamma:[a,b]\to\mathbb C</div>
+<p>是分段 <span class="tex">C^1</span> 曲线，设</p>
+<div class="tex">\phi:[c,d]\to[a,b]</div>
+<p>是分段 <span class="tex">C^1</span>、严格递增、双射，并满足</p>
+<div class="tex">\phi(c)=a,
+\qquad
+\phi(d)=b.</div>
+<p>则重参数化曲线</p>
+<div class="tex">\widetilde\gamma:=\gamma\circ\phi:[c,d]\to\mathbb C</div>
+<p>与 <span class="tex">\gamma</span> 具有相同方向。对所有在曲线像上连续的函数 <span class="tex">f</span>，变量代换定理给出</p>
+<div class="tex">\int_{\widetilde\gamma}f(z)\,dz
+=
+\int_\gamma f(z)\,dz.</div>
+<p>定义反向曲线</p>
+<div class="tex">\gamma^{-}:[a,b]\to\mathbb C,
+\qquad
+\gamma^{-}(t):=\gamma(a+b-t).</div>
+<p>则</p>
+<div class="tex">\boxed{
+\int_{\gamma^{-}}f(z)\,dz
+=
+-
+\int_\gamma f(z)\,dz.
+}</div>
+<h3>4.3.1 单位圆上的两个基本积分</h3>
+<p>定义逆时针单位圆参数化</p>
+<div class="tex">\gamma:[0,2\pi]\to\mathbb C,
+\qquad
+\gamma(t)=e^{it}.</div>
+<p>则</p>
+<div class="tex">\gamma'(t)=ie^{it}.</div>
+<p>对函数 <span class="tex">f(z)=z</span>，</p>
+<div class="tex">\begin{aligned}
+\int_\gamma z\,dz
+&amp;=
+\int_0^{2\pi}
+e^{it}\,ie^{it}\,dt\\
+&amp;=
+i\int_0^{2\pi}e^{2it}\,dt\\
+&amp;=
+0.
+\end{aligned}</div>
+<p>对定义在 <span class="tex">\mathbb C^\times</span> 上的函数 <span class="tex">g(z)=1/z</span>，</p>
+<div class="tex">\begin{aligned}
+\int_\gamma\frac{dz}{z}
+&amp;=
+\int_0^{2\pi}
+\frac{ie^{it}}{e^{it}}\,dt\\
+&amp;=
+i\int_0^{2\pi}dt\\
+&amp;=
+2\pi i.
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\int_\gamma\frac{dz}{z}=2\pi i.
+}</div>
+<h3>4.4.1 原函数与曲线积分基本定理</h3>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，并设</p>
+<div class="tex">f:U\to\mathbb C</div>
+<p>全纯。如果存在全纯函数</p>
+<div class="tex">F:U\to\mathbb C</div>
+<p>满足</p>
+<div class="tex">F'(z)=f(z)
+\qquad
+\text{对每个 }z\in U,</div>
+<p>则称 <span class="tex">F</span> 是 <span class="tex">f</span> 在 <span class="tex">U</span> 上的原函数。</p>
+<p>设</p>
+<div class="tex">\gamma:[a,b]\to U</div>
+<p>是分段 <span class="tex">C^1</span> 曲线。由链式法则，</p>
+<div class="tex">\frac{d}{dt}F(\gamma(t))
+=
+F'(\gamma(t))\gamma'(t)
+=
+f(\gamma(t))\gamma'(t)</div>
+<p>在每个 <span class="tex">C^1</span> 子区间成立。逐段应用实变量微积分基本定理并相加，得到</p>
+<div class="tex">\boxed{
+\int_\gamma f(z)\,dz
+=
+F(\gamma(b))-F(\gamma(a)).
+}</div>
+<p>特别地，如果 <span class="tex">\gamma(a)=\gamma(b)</span>，则</p>
+<div class="tex">\int_\gamma f(z)\,dz=0.</div>
+<h3>4.4.2 <span class="tex">1/z</span> 没有全局原函数</h3>
+<p>若 <span class="tex">1/z</span> 在 <span class="tex">\mathbb C^\times</span> 上有全局原函数，则单位圆积分应为零，但实际为 <span class="tex">2\pi i</span>，矛盾。</p>
+
+
+
+
+   <nav class="turn"><a href="complex-03.html"><small>← 上一篇</small>全纯函数与局部几何</a><a href="complex-05.html"><small>下一篇 →</small>Cauchy 定理、单连通与原函数</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扰动一条曲线，泛函怎样变化？ · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>变分与辛几何 · 5 篇</summary><div><a class="item here" href="variation.html"><em>01</em><span>扰动一条曲线，泛函怎样变化？</span></a><a class="item " href="legendre.html"><em>02</em><span>勒让德变换，从切线到对偶空间</span><i>实验</i></a><a class="item " href="hamilton.html"><em>03</em><span>从作用量到哈密顿方程</span><i>实验</i></a><a class="item " href="symplectic.html"><em>04</em><span>从余切丛进入辛几何</span></a><a class="item " href="moser.html"><em>05</em><span>Moser 方法与拉格朗日子流形</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#mechanics">变分与辛几何</a>　/　01 </div>
+   <h1>扰动一条曲线，泛函怎样变化？</h1>
+   <p>变分法把整个函数、曲线或曲面当作变量，研究在给定约束下，长度、面积、能量等量怎样变化，以及它们何时取得极值。这份笔记从第一变分入手，用固定端点的例题说明如何直接证明全局极小，最后给出学习大纲。</p>
+<h2>一、泛函与扰动</h2>
+<p><strong>泛函</strong>是以函数为输入、以数为输出的映射。例如，在区间 <span class="tex">[0,1]</span> 上定义</p>
+<div class="tex">J[u]=\int_0^1 u(x)^2\,dx.</div>
+<p>输入 <span class="tex">u(x)=x</span> 时，<span class="tex">J[u]=1/3</span>。输入 <span class="tex">u(x)=x^2</span> 时，<span class="tex">J[u]=1/5</span>。每次计算都需要用到一整个函数。</p>
+<p>给定函数 <span class="tex">u</span>，选一个扰动函数 <span class="tex">\eta</span>，构造一族邻近函数</p>
+<div class="tex">u_\varepsilon(x)=u(x)+\varepsilon\eta(x).</div>
+<p><span class="tex">\eta</span> 表示怎样改变图像，<span class="tex">\varepsilon</span> 表示改多少。取 <span class="tex">u(x)=x</span>、<span class="tex">\eta(x)=x(1-x)</span>，就有</p>
+<div class="tex">u_\varepsilon(x)=x+\varepsilon x(1-x).</div>
+<p><span class="tex">\varepsilon&gt;0</span> 时，图像中部上抬。<span class="tex">\varepsilon&lt;0</span> 时，中部下压。因为 <span class="tex">\eta(0)=\eta(1)=0</span>，这族曲线的两端始终固定。也可以选一个只在小区间内非零的 <span class="tex">\eta</span>，这样就只改变曲线的一小段。</p>
+<h2>二、第一变分与驻点</h2>
+<p>固定 <span class="tex">u</span> 和 <span class="tex">\eta</span> 后，<span class="tex">\varepsilon\mapsto J[u_\varepsilon]</span> 是一个普通的单变量函数。它在 <span class="tex">\varepsilon=0</span> 处的导数叫作 <strong>第一变分</strong>：</p>
+<div class="tex">\delta J[u;\eta]
+=\left.\frac{d}{d\varepsilon}J[u+\varepsilon\eta]\right|_{\varepsilon=0}
+=\lim_{\varepsilon\to0}\frac{J[u+\varepsilon\eta]-J[u]}{\varepsilon}.</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记号</th>
+<th>对谁求导</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">u'(x)</span></td>
+<td>自变量 <span class="tex">x</span></td>
+<td>沿原图像移动时，函数值的变化率</td>
+</tr>
+<tr>
+<td><span class="tex">\delta J[u;\eta]</span></td>
+<td>扰动参数 <span class="tex">\varepsilon</span></td>
+<td>从原图像向邻近图像移动时，泛函值的变化率</td>
+</tr>
+</tbody></table></div>
+<p>对 <span class="tex">J[u]=\int_0^1u^2\,dx</span>，直接展开平方：</p>
+<div class="tex">J[u+\varepsilon\eta]
+=J[u]+2\varepsilon\int_0^1u\eta\,dx
++\varepsilon^2\int_0^1\eta^2\,dx.</div>
+<p>因此 <span class="tex">\delta J[u;\eta]=2\int_0^1 u\eta\,dx</span>。代入 <span class="tex">u(x)=x</span> 和 <span class="tex">\eta(x)=x(1-x)</span>，得到</p>
+<div class="tex">\delta J[u;\eta]=2\int_0^1 x^2(1-x)\,dx=\frac16.</div>
+<p>所以沿这个方向走一小步，泛函值的一阶变化是 <span class="tex">\varepsilon/6</span>。取充分小的负 <span class="tex">\varepsilon</span>，泛函值会下降。</p>
+<p>如果 <span class="tex">u</span> 是局部极小点，那么对每个允许双向扰动的方向 <span class="tex">\eta</span>，单变量函数 <span class="tex">\varepsilon\mapsto J[u+\varepsilon\eta]</span> 都必须在 <span class="tex">\varepsilon=0</span> 处有极小值，所以 <span class="tex">\delta J[u;\eta]=0</span>。当所有允许的双向扰动都满足这个条件时，称 <span class="tex">u</span> 为<strong>驻点</strong>。</p>
+<p>比如在 <span class="tex">u(x)\equiv 1</span> 处，选 <span class="tex">\eta(x)=\sin(2\pi x)</span> 得到的第一变分为零，因为积分中两半区间的贡献相互抵消。选 <span class="tex">\eta(x)\equiv-1</span> 时，第一变分为 <span class="tex">-2</span>，就找到了一个下降方向。</p>
+<p>允许哪些扰动，取决于问题的约束。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>约束</th>
+<th>扰动需满足的条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>固定 <span class="tex">u(0)</span> 和 <span class="tex">u(1)</span></td>
+<td><span class="tex">\eta(0)=\eta(1)=0</span></td>
+</tr>
+<tr>
+<td>固定 <span class="tex">\int_0^1u(x)\,dx</span></td>
+<td><span class="tex">\int_0^1\eta(x)\,dx=0</span></td>
+</tr>
+</tbody></table></div>
+<h2>三、第二变分与完整例题</h2>
+<p>第二变分是同一个单变量函数在 <span class="tex">\varepsilon=0</span> 处的二阶导数：</p>
+<div class="tex">\delta^2J[u;\eta]
+=\left.\frac{d^2}{d\varepsilon^2}J[u+\varepsilon\eta]\right|_{\varepsilon=0}.</div>
+<p>在驻点处，如果某个允许的方向有负的第二变分，沿该方向做足够小的扰动便能降低泛函值。如果还存在第二变分为正的方向，就能同时找到使泛函增大的小扰动，由此看出鞍点的特征。</p>
+<h3>固定端点，使能量最小</h3>
+<p>在所有满足 <span class="tex">u(0)=0</span>、<span class="tex">u(1)=1</span> 的光滑函数中，求</p>
+<div class="tex">E[u]=\frac12\int_0^1 u'(x)^2\,dx</div>
+<p>的最小值。选直线 <span class="tex">u_*(x)=x</span> 作为候选。对任意满足 <span class="tex">\eta(0)=\eta(1)=0</span> 的扰动，有</p>
+<div class="tex">\begin{aligned}
+E[u_*+\varepsilon\eta]-E[u_*]
+&amp;=\frac12\int_0^1\left[(1+\varepsilon\eta')^2-1\right]\,dx\\
+&amp;=\varepsilon\int_0^1\eta'(x)\,dx
++\frac{\varepsilon^2}{2}\int_0^1\eta'(x)^2\,dx.
+\end{aligned}</div>
+<p>一次项消失，因为 <span class="tex">\int_0^1\eta'(x)\,dx=\eta(1)-\eta(0)=0</span>。这说明 <span class="tex">u_*</span> 在每个允许方向上的第一变分都为零。剩下的二次项给出精确差值：</p>
+<div class="tex">E[u_*+\varepsilon\eta]-E[u_*]
+=\frac{\varepsilon^2}{2}\int_0^1\eta'(x)^2\,dx\ge 0.</div>
+<p>对任意可行函数 <span class="tex">u</span>，取 <span class="tex">\eta=u-u_*</span>、<span class="tex">\varepsilon=1</span> 即可进行比较。等号要求 <span class="tex">\eta'</span> 恒为零，于是 <span class="tex">\eta</span> 是常数。结合 <span class="tex">\eta(0)=0</span>，可知 <span class="tex">\eta</span> 恒为零。因此 <span class="tex">u_*(x)=x</span> 是<strong>唯一的全局极小解</strong>，最小值为 <span class="tex">1/2</span>。</p>
+<h2>四、学习大纲</h2>
+<h3>基础与极值判别</h3>
+<ol>
+<li><strong>泛函与可行函数</strong><br>学习如何用积分表示长度、面积和能量。理解可行集、局部极小、全局极小和下确界，以及怎样衡量两个函数的接近程度。</li>
+<li><strong>扰动与第一变分</strong><br>构造局部扰动，计算方向导数，寻找下降方向。理解为什么固定端点时要让扰动在端点处消失。</li>
+<li><strong>第二变分与极小值判别</strong><br>用二阶变化辨认下降方向和鞍点。学习凸性如何帮助判断全局极小，以及严格凸性如何帮助证明唯一性。练习上面的固定端点能量问题。</li>
+</ol>
+<h3>约束、存在性与正则性</h3>
+<ol start="4">
+<li><strong>带约束的变分问题</strong><br>比较固定端点、自由端点和端点在指定曲线上滑动的情形。学习固定积分时如何构造扰动，以及怎样用乘子处理等式约束。学习障碍问题一类的不等式约束，例如 <span class="tex">u(x)\geq\psi(x)</span>，理解接触障碍处为什么可能只允许单向扰动。</li>
+<li><strong>函数空间与直接法</strong><br>学习 <span class="tex">L^p</span> 空间、Sobolev 空间、弱导数和弱收敛，理解怎样让有限能量的函数参与比较。从一列能量趋近下确界的函数出发，提取收敛子列，验证极限满足约束，再用下半连续性证明极限取到最小值。</li>
+<li><strong>唯一性与正则性</strong><br>研究极小解是否唯一，以及它具有什么程度的光滑性。理解怎样从只有弱导数的解出发，研究它是否连续、可微或更光滑。</li>
+</ol>
+<h3>几何、偏微分方程与数值方法</h3>
+<ol start="7">
+<li><strong>几何中的典型问题</strong><br>测地线问题研究流形上路径的长度、能量与局部最短性。极小曲面问题研究边界固定时的面积变化与稳定性。等周问题研究固定面积时怎样使周长最小，也可以考虑固定体积时怎样使表面积最小。</li>
+<li><strong>偏微分方程与数值变分法</strong><br>研究区域上的函数 <span class="tex">u(x,y)</span> 和狄利克雷能量，理解弱形式中的测试函数与扰动函数的关系。学习 Ritz 方法，把候选函数限制在有限维空间中，再优化有限个系数，并以此理解有限元方法的变分基础。</li>
+</ol>
+<p>结合微分几何，先学第 1–3 章和第 4 章的端点约束，然后进入第 7 章的测地线。可以按<strong>平面曲线的长度 → 曲面上路径的长度 → 流形上的测地线</strong>来练习，每次都从固定端点和扰动路径入手。</p>
+
+
+
+   <div class="also">关联阅读　<a href="legendre.html">勒让德变换，从切线到对偶空间</a></div>
+   <nav class="turn"><a href="index.html#mechanics">返回系列目录</a><a href="legendre.html"><small>下一篇 →</small>勒让德变换，从切线到对偶空间</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

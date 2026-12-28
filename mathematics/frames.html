@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黎曼曲面中容易混淆的对象 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>问题手记 · 12 篇</summary><div><a class="item " href="identity.html"><em>01</em><span>数学对象系统的起点</span></a><a class="item " href="integral.html"><em>02</em><span>从积分到微分几何</span></a><a class="item here" href="frames.html"><em>03</em><span>黎曼曲面中容易混淆的对象</span></a><a class="item " href="samples.html"><em>04</em><span>点列、曲面与测量误差</span></a><a class="item " href="methods.html"><em>05</em><span>教学与算法支线</span></a><a class="item " href="canonical.html"><em>06</em><span>两个全纯微分怎样给出一张二重覆盖？</span></a><a class="item " href="cubic.html"><em>07</em><span>从抽象的种数 1 曲面到平面三次曲线</span></a><a class="item " href="sixfold.html"><em>08</em><span>沿闭路继续一个函数会发生什么？</span></a><a class="item " href="operators.html"><em>09</em><span>导数算符究竟作用在哪个对象上？</span></a><a class="item " href="sphere.html"><em>10</em><span>三维流形怎样投到屏幕上？</span></a><a class="item " href="fit.html"><em>11</em><span>从 CAD 操作还原几何问题</span></a><a class="item " href="forecast.html"><em>12</em><span>任意距离外推时，精度如何变化？</span><i>实验</i></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　03 </div>
+   <h1>黎曼曲面中容易混淆的对象</h1>
+   <p><strong>割线取正实轴逆时针 30 度时，谁发生跳跃？</strong> 在删去该射线的平面上取 <span class="tex">\pi/6&lt;\theta&lt;13\pi/6</span>，则 <span class="tex">\sqrt z=\sqrt r\,e^{i\theta/2}</span>。从割线两侧趋近同一个非零点，极限相差因子 <span class="tex">-1</span>。底面的 <span class="tex">z</span> 连续，跳跃出现在这个单值分支的边界值。</p>
+<p><strong>芽和茎有什么关系？</strong> 两个局部函数若在点 <span class="tex">P</span> 的某个邻域相等，就代表同一个芽。所有全纯函数芽组成茎 <span class="tex">\mathcal O_{X,P}</span>。若局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 取零，换坐标导数非零，泰勒展开给出 <span class="tex">t=s b(s)</span> 且 <span class="tex">b(0)\ne0</span>，因此零极点阶数与坐标选择无关。</p>
+<p><strong>为什么 <span class="tex">dx/y</span> 能局部求原函数？</strong> 在 <span class="tex">y^2=p(x)</span> 的简单根上用 <span class="tex">t=y</span>，由 <span class="tex">2y\,dy=p'(x)dx</span> 得 <span class="tex">dx/y=2\,dt/p'(x(t))</span>，右端全纯。把系数展开成 <span class="tex">\sum a_nt^n</span>，逐项积分得 <span class="tex">\sum a_nt^{n+1}/(n+1)</span>。全局原函数还要求闭路积分全部为零。</p>
+<p><strong>交点 <span class="tex">P</span> 属于谁？</strong> 在仿射部分 <span class="tex">E_{\rm aff}</span> 上定义 <span class="tex">f(P)=y(P)-mx(P)-b</span>，所以 <span class="tex">f^{-1}(0)=E_{\rm aff}\cap L</span>。若三个交点互异，紧化后函数的除子为 <span class="tex">P+Q+R-3O</span>。以 <span class="tex">O</span> 为基点，阿贝尔定理给出 <span class="tex">A(P)+A(Q)+A(R)=0</span>。相切时按交数计重。</p>
+<p><strong>两个局部基底怎么比较？</strong> 在 <span class="tex">\mathcal O(2O)</span> 中，取含 <span class="tex">O</span> 的坐标邻域 <span class="tex">U</span> 和 <span class="tex">V=X\setminus\{O\}</span>，局部生成元为 <span class="tex">e_U=u^{-2}</span> 和 <span class="tex">e_V=1</span>。在交集的同一点 <span class="tex">P</span>，它们都落在 <span class="tex">L_P</span> 中，且 <span class="tex">e_U(P)=u(P)^{-2}e_V(P)</span>。在 <span class="tex">O</span> 处只有前一标架适用。亚纯函数 <span class="tex">f</span> 所给截面的局部系数是 <span class="tex">u^2 f</span>。因此 <span class="tex">f=1</span> 给出的截面在 <span class="tex">O</span> 有二阶零点，恰有二阶极点的 <span class="tex">f</span> 给出的截面在那里非零。</p>
+
+
+
+
+   <nav class="turn"><a href="integral.html"><small>← 上一篇</small>从积分到微分几何</a><a href="samples.html"><small>下一篇 →</small>点列、曲面与测量误差</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

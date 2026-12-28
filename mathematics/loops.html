@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从绕数到基本群 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>曲线与空间专题 · 12 篇</summary><div><a class="item " href="pullback.html"><em>01</em><span>拉回公式里为什么有转置？</span><i>实验</i></a><a class="item here" href="loops.html"><em>02</em><span>从绕数到基本群</span></a><a class="item " href="quotients.html"><em>03</em><span>基本域里的点和模空间里的点</span><i>实验</i></a><a class="item " href="projective.html"><em>04</em><span>复射影空间为什么紧？</span></a><a class="item " href="branch.html"><em>05</em><span>投影的分歧点与分歧指数</span></a><a class="item " href="infinity.html"><em>06</em><span>无穷远点附近用哪个坐标？</span></a><a class="item " href="poles.html"><em>07</em><span>从极点算到复环面</span></a><a class="item " href="abel.html"><em>08</em><span>Abel–Jacobi 映射为什么双全纯？</span></a><a class="item " href="periods.html"><em>09</em><span>从周期群到雅可比簇</span></a><a class="item " href="moduli.html"><em>10</em><span>椭圆函数与复环面的模空间</span></a><a class="item " href="bundle.html"><em>11</em><span>从一根纤维到全局截面</span></a><a class="item " href="divisor.html"><em>12</em><span>用除子 2O 构造线丛</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#geometry">曲线与空间专题</a>　/　02 </div>
+   <h1>从绕数到基本群</h1>
+   <p><strong>基本群 <span class="tex">\pi_1(X,x_0)</span> 研究的是，从 <span class="tex">x_0</span> 出发又回到 <span class="tex">x_0</span> 的闭路，在空间 <span class="tex">X</span> 里连续变形之后，还有哪些本质不同的走法。</strong> 先看一个例子，再把这个想法写成群的定义。</p>
+<h2>1. 从绕原点走一圈说起</h2>
+<p>设 <span class="tex">X=\mathbb R^2\setminus\{(0,0)\}</span>，取起点 <span class="tex">x_0=(1,0)</span>。考虑沿单位圆逆时针走一圈，再回到 <span class="tex">x_0</span>。</p>
+<p>你可以把这条闭路拉成椭圆，也可以让它中途绕些弯。只要<strong>整个变形都避开原点，并且起点和终点始终固定在 <span class="tex">x_0</span></strong>，得到的闭路就属于同一个<strong>同伦类</strong>。</p>
+<p>这条闭路无法缩成一直停在 <span class="tex">x_0</span> 的闭路。它绕原点的圈数始终是 <span class="tex">1</span>，而一直停在 <span class="tex">x_0</span> 的闭路绕了 <span class="tex">0</span> 圈。如果你先绕原点走一圈，再沿原路退回来，这条闭路就可以缩掉。这个例子已经给出了基本群里的<strong>逆元</strong>。</p>
+<h2>2. 怎样把闭路组成一个群</h2>
+<p>一条以 <span class="tex">x_0</span> 为基点的闭路是连续映射</p>
+<div class="tex">\gamma\colon[0,1]\to X,\qquad \gamma(0)=\gamma(1)=x_0.</div>
+<p>如果两条闭路 <span class="tex">\gamma_0,\gamma_1</span> 可以通过连续变形 <span class="tex">H(t,s)</span> 相互转换，并且每个中间阶段的起点和终点都固定在 <span class="tex">x_0</span>，就称它们<strong>基点保持同伦</strong>。这里 <span class="tex">t</span> 表示沿闭路走到哪里，<span class="tex">s</span> 表示变形进行到哪一步。条件写成</p>
+<div class="tex">H(t,0)=\gamma_0(t),\qquad H(t,1)=\gamma_1(t),\qquad
+H(0,s)=H(1,s)=x_0.</div>
+<p>基本群的元素是闭路的同伦类，记作 <span class="tex">[\gamma]</span>。群运算来自路径拼接。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>群中的概念</th>
+<th>对应的闭路操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乘积 <span class="tex">[\alpha][\beta]</span></td>
+<td>先走 <span class="tex">\alpha</span>，再走 <span class="tex">\beta</span></td>
+</tr>
+<tr>
+<td>单位元</td>
+<td>一直停在 <span class="tex">x_0</span></td>
+</tr>
+<tr>
+<td>逆元 <span class="tex">[\alpha]^{-1}</span></td>
+<td>沿 <span class="tex">\alpha</span> 反向走，即 <span class="tex">t\mapsto\alpha(1-t)</span></td>
+</tr>
+</tbody></table></div>
+<p>取<strong>同伦类</strong>很重要。比如，<span class="tex">(\alpha*\beta)*\gamma</span> 和 <span class="tex">\alpha*(\beta*\gamma)</span> 都按同样的顺序走完三段路，只是分配给各段的时间不同。连续调整走路的时间，就能把一条变成另一条。所以到了同伦类上，乘法满足结合律。</p>
+<h2>3. 为什么圆的基本群是 <span class="tex">\mathbb Z</span></h2>
+<p>取单位圆 <span class="tex">S^1</span>，以 <span class="tex">1=(1,0)</span> 为基点。跟着一条闭路走，可以从角度 <span class="tex">\theta(0)=0</span> 开始，<strong>连续记录角度</strong>。逆时针走过一整圈时，角度继续增长到 <span class="tex">2\pi</span>。回到基点时必有</p>
+<div class="tex">\theta(1)=2\pi n,\qquad n\in\mathbb Z.</div>
+<p>整数 <span class="tex">n</span> 就是<strong>绕数</strong>。连续变形闭路时，角度可以随变形连续选取（这是覆盖映射 <span class="tex">\theta\mapsto e^{i\theta}</span> 的同伦提升性质）。因此，终止角度随变形连续变化，同时只能取 <span class="tex">2\pi</span> 的整数倍，绕数就保持不变。</p>
+<p>反过来，<strong>绕数相同的两条闭路一定同伦</strong>。它们的角度函数都从 <span class="tex">0</span> 开始，在同一个 <span class="tex">2\pi n</span> 结束。把这两个角度函数做线性插值，再把角度映回圆上，就得到一个保持基点的同伦。每个整数 <span class="tex">n</span> 都可以由闭路 <span class="tex">t\mapsto e^{2\pi i nt}</span> 实现。拼接两条闭路时绕数相加，所以</p>
+<div class="tex">\boxed{\pi_1(S^1,1)\cong(\mathbb Z,+).}</div>
+<p>去掉原点的平面可以沿径向变形收缩到单位圆，因此它的基本群也是 <span class="tex">\mathbb Z</span>。</p>
+<h2>4. 基本群能区分什么</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>空间</th>
+<th>基本群</th>
+<th>闭路的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平面 <span class="tex">\mathbb R^2</span></td>
+<td>平凡群 <span class="tex">\{e\}</span></td>
+<td>每条闭路都能缩成一点</td>
+</tr>
+<tr>
+<td>球面 <span class="tex">S^2</span></td>
+<td>平凡群 <span class="tex">\{e\}</span></td>
+<td>每条闭路都能缩成一点，例如赤道可以在一个闭半球内缩到基点</td>
+</tr>
+<tr>
+<td>环面 <span class="tex">S^1\times S^1</span></td>
+<td><span class="tex">\mathbb Z^2</span></td>
+<td>两个圆方向各有一个独立的绕数</td>
+</tr>
+<tr>
+<td>两个圆在一点相接 <span class="tex">S^1\vee S^1</span></td>
+<td>两个生成元的自由群 <span class="tex">F_2</span></td>
+<td>先绕左圈再绕右圈，与先绕右圈再绕左圈，属于不同的同伦类</td>
+</tr>
+</tbody></table></div>
+<p>最后一个例子说明，<strong>基本群可以是非交换群</strong>。在圆上，一个整数就能描述闭路的同伦类。在两个圆相接的空间里，经过各个圆的顺序也可能保留下来。</p>
+<h2>5. 连续映射怎样诱导群同态</h2>
+<p>同一条闭路放在不同空间里，能否缩成一点，答案可能不同。例如，沿圆周走一圈，在圆周上无法收缩，在整个圆盘中却可以。怎样用群来记录空间变化对闭路的影响？</p>
+<p>设 <span class="tex">f:X\to Y</span> 连续，<span class="tex">P\in X</span>，<span class="tex">Q=f(P)</span>。一条闭路 <span class="tex">\gamma:[0,1]\to X</span> 从 <span class="tex">P</span> 出发又回到 <span class="tex">P</span>，逐点取像就得到从 <span class="tex">Q</span> 出发又回到 <span class="tex">Q</span> 的闭路 <span class="tex">f\circ\gamma</span>。这给出了<strong>诱导同态</strong></p>
+<div class="tex">f_*:\pi_1(X,P)\longrightarrow\pi_1(Y,Q),
+\qquad [\gamma]_X\longmapsto[f\circ\gamma]_Y.</div>
+<p>要从闭路走到基本群，需要核对两件事。</p>
+<ol>
+<li><strong>换代表元不影响结果。</strong> 若 <span class="tex">H(s,t)</span> 把 <span class="tex">\gamma_0</span> 连续变为 <span class="tex">\gamma_1</span>，且 <span class="tex">H(0,t)=H(1,t)=P</span>，那么 <span class="tex">f(H(s,t))</span> 就把两条像闭路连续地变到一起，端点始终为 <span class="tex">Q</span>。所以同一同伦类只有一个像。</li>
+<li><strong>保持乘法。</strong> 拼接时，前半段走 <span class="tex">\alpha(2s)</span>，后半段走 <span class="tex">\beta(2s-1)</span>。分别取像，恰好得到两条像路径的拼接。因此</li>
+</ol>
+<div class="tex">f\circ(\alpha*\beta)=(f\circ\alpha)*(f\circ\beta),
+   \qquad f_*([\alpha][\beta])=f_*([\alpha])f_*([\beta]).</div>
+<p>回到圆周包含进圆盘的例子，<span class="tex">j:S^1\hookrightarrow D^2</span> 是单射，但 <span class="tex">j_*:\mathbb Z\to\{e\}</span> 把每个绕数都送到单位元。下标 <span class="tex">[\gamma]_X</span> 提醒我们，允许闭路在哪个空间中变形，会影响同伦类。</p>
+<p>还有三条常用的计算规则。</p>
+<ul>
+<li><span class="tex">(g\circ f)_*=g_*\circ f_*</span>，因为两边都把 <span class="tex">[\gamma]</span> 送到 <span class="tex">[g\circ f\circ\gamma]</span>。</li>
+<li><span class="tex">(\operatorname{id}_X)_*=\operatorname{id}_{\pi_1(X,P)}</span>。这两条规则合起来说明基本群是从带基点空间到群的协变函子。</li>
+<li>若 <span class="tex">f</span> 与 <span class="tex">g</span> 通过保持基点的同伦 <span class="tex">H</span> 相连，则 <span class="tex">f_*=g_*</span>。对任意闭路 <span class="tex">\gamma</span>，取 <span class="tex">K(s,t)=H(\gamma(s),t)</span> 就给出了两条像闭路之间的基点同伦。</li>
+</ul>
+<h2>6. 为什么带两条短分支的圆仍有基本群 <span class="tex">\mathbb Z</span></h2>
+<p>把两个圆各选一点，识别成公共点 <span class="tex">P</span>，得到<strong>楔和</strong> <span class="tex">X=S_a^1\vee S_b^1</span>。记左圆为 <span class="tex">A=S_a^1</span>。从右圆上删掉一个远离 <span class="tex">P</span> 的闭弧，剩下的开集 <span class="tex">U</span> 包含整个左圆和右圆在 <span class="tex">P</span> 两侧的两条短分支。</p>
+<h3><span class="tex">U\simeq A</span> 是什么意思</h3>
+<p>两个空间同伦等价，指存在两个相反方向的连续映射，两个复合分别同伦于相应空间的恒等映射。这里取包含映射 <span class="tex">i:A\to U</span> 和收缩映射 <span class="tex">r:U\to A</span>。令 <span class="tex">i(x)=x</span>，令 <span class="tex">r</span> 保持左圆不动，把两条短分支压到 <span class="tex">P</span>。</p>
+<p>用弧长 <span class="tex">s</span> 参数化短分支，记为 <span class="tex">\gamma_j(s)</span>，其中 <span class="tex">\gamma_j(0)=P</span>，<span class="tex">j=1,2</span>。定义</p>
+<div class="tex">H(x,t)=
+\begin{cases}
+x,&amp;x\in A,\\
+\gamma_j((1-t)s),&amp;x=\gamma_j(s).
+\end{cases}</div>
+<p>两种定义在 <span class="tex">P</span> 一致。时间从 <span class="tex">0</span> 到 <span class="tex">1</span> 时，每个分支上的点沿原路滑回 <span class="tex">P</span>，左圆始终不动。这叫作<strong>强形变收缩</strong>。所以</p>
+<div class="tex">r\circ i=\operatorname{id}_A,\qquad
+i\circ r\simeq\operatorname{id}_U.</div>
+<p><span class="tex">U</span> 与 <span class="tex">A</span> 同伦等价，却不同胚。<span class="tex">P</span> 在 <span class="tex">U</span> 中有四条局部分支，而圆周上每个点只有两条。</p>
+<h3>为什么 <span class="tex">(i_*)^{-1}=r_*</span>，它们的定义域相同吗</h3>
+<p>先看两个方向分别对闭路做了什么。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>映射</th>
+<th>定义域</th>
+<th>陪域</th>
+<th>对同伦类的作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">i_*</span></td>
+<td><span class="tex">\pi_1(A,P)</span></td>
+<td><span class="tex">\pi_1(U,P)</span></td>
+<td><span class="tex">[\alpha]_A\mapsto[\alpha]_U</span></td>
+</tr>
+<tr>
+<td><span class="tex">r_*</span></td>
+<td><span class="tex">\pi_1(U,P)</span></td>
+<td><span class="tex">\pi_1(A,P)</span></td>
+<td><span class="tex">[\beta]_U\mapsto[r\circ\beta]_A</span></td>
+</tr>
+<tr>
+<td><span class="tex">(i_*)^{-1}</span> 若存在</td>
+<td><span class="tex">\pi_1(U,P)</span></td>
+<td><span class="tex">\pi_1(A,P)</span></td>
+<td>将 <span class="tex">i_*</span> 的输出送回原来的输入</td>
+</tr>
+</tbody></table></div>
+<p><span class="tex">i_*</span> 和 <span class="tex">r_*</span> 的方向相反。取逆后，<span class="tex">(i_*)^{-1}</span> 与 <span class="tex">r_*</span> 的定义域和陪域就都相同了。要证明它们作用也相同，可以直接让闭路来回走一遍。</p>
+<ul>
+<li>从 <span class="tex">A</span> 出发，<span class="tex">r_*i_*([\alpha]_A)=[r\circ i\circ\alpha]_A=[\alpha]_A</span>，连路径本身都没有改变。</li>
+<li>从 <span class="tex">U</span> 出发，<span class="tex">i_*r_*([\beta]_U)=[i\circ r\circ\beta]_U=[\beta]_U</span>。路径可能变了，但 <span class="tex">H(\beta(s),t)</span> 给出了保持 <span class="tex">P</span> 不动的同伦。例如，绕左圆两次，中间沿分支往返一次，收缩后那段往返就变成了在 <span class="tex">P</span> 停留。</li>
+</ul>
+<p>因此两个复合分别是各自定义域上的恒等映射，证明了</p>
+<div class="tex">\boxed{(i_*)^{-1}=r_*,\qquad \pi_1(U,P)\cong\pi_1(A,P)\cong\mathbb Z.}</div>
+<p>注意括号的位置。<span class="tex">i</span> 没有覆盖两条分支，所以不存在逆映射 <span class="tex">i^{-1}:U\to A</span>。这里取逆的是群同态 <span class="tex">i_*</span>，写成 <span class="tex">(i^{-1})_*</span> 就没有意义了。</p>
+<h2>7. 自由积怎样记录绕圈顺序</h2>
+<p>在圆周上，绕两圈再反向绕一圈，合起来只绕一圈。换到两个圆的楔和上，走完 <span class="tex">a</span> 后若先走了 <span class="tex">b</span>，还能把前后的 <span class="tex">a</span> 和 <span class="tex">a^{-1}</span> 直接消去吗？</p>
+<h3>自由积与约化字</h3>
+<p>群 <span class="tex">G*H</span> 保留 <span class="tex">G,H</span> 各自的乘法关系，不额外规定两个因子之间的关系。它的元素由<strong>约化字</strong>唯一表示。每个字母是某个因子的非单位元，相邻字母来自不同因子。空字代表单位元。</p>
+<p>乘法先拼接，再把相邻同因子的字母相乘。若乘积为单位元就删掉，继续检查新相邻的字母。求逆时把顺序颠倒，并将各字母取逆。例如在 <span class="tex">\mathbb Z/2\mathbb Z*\mathbb Z/3\mathbb Z</span> 中，设 <span class="tex">a^2=b^3=e</span>，则</p>
+<div class="tex">(ab^2)(ba)=ab^3a=a^2=e.</div>
+<p>而 <span class="tex">(ab)^n</span> 对每个正整数 <span class="tex">n</span> 都是长度 <span class="tex">2n</span> 的约化字，所以这个自由积是无限群。直积中 <span class="tex">(a,e)</span> 与 <span class="tex">(e,b)</span> 总能交换，两个有限群的直积仍然有限。</p>
+<p>自由积也可以用<strong>泛性质</strong>刻画。给定任意同态 <span class="tex">u:G\to K</span>、<span class="tex">v:H\to K</span>，恰有一个同态 <span class="tex">G*H\to K</span> 在两个因子上分别等于 <span class="tex">u,v</span>。例如 <span class="tex">g_1h_1g_2</span> 必须映到 <span class="tex">u(g_1)v(h_1)u(g_2)</span>。约化只用各因子内部的乘法，所以这个定义与约化相容。</p>
+<h3>用 Seifert–van Kampen 定理计算楔和</h3>
+<p>对道路连通开覆盖 <span class="tex">X=U\cup V</span>，假设 <span class="tex">U\cap V</span> 道路连通且含基点 <span class="tex">P</span>。定理告诉我们，先取两边基本群的自由积，再把交集里同一条闭路从两边得到的像识别起来。</p>
+<p>沿用第 6 节的 <span class="tex">U</span>，对称地取 <span class="tex">V</span>，使它包含整个右圆和左圆靠近 <span class="tex">P</span> 的两段。此时 <span class="tex">U\cap V</span> 的四条短分支可以同时缩到 <span class="tex">P</span>，交集的基本群平凡，没有额外关系。于是</p>
+<div class="tex">\pi_1(X,P)\cong\mathbb Z*\mathbb Z=F(a,b).</div>
+<p>每个无限循环因子分别提供 <span class="tex">a</span> 或 <span class="tex">b</span> 的整数次幂。由约化字的唯一性，<span class="tex">ab\ne ba</span>，且 <span class="tex">aba^{-1}b^{-1}\ne e</span>，即使两个圆的净绕数都是零。逐个加入圆周，同样得到</p>
+<div class="tex">\pi_1\left(\bigvee_{j=1}^n S^1,P\right)\cong
+\underbrace{\mathbb Z*\cdots *\mathbb Z}_{n\text{ 个}}\cong F_n.</div>
+<h2>8. 怎样读群的生成元与关系，为什么要取正规闭包</h2>
+<p><span class="tex">\langle a\mid a^2=e\rangle</span> 的竖线左侧列生成元，右侧列定义关系。先由 <span class="tex">a</span> 自由生成所有 <span class="tex">a^n</span>，再要求 <span class="tex">a^2=e</span>，于是偶数次幂归为 <span class="tex">e</span>，奇数次幂归为 <span class="tex">a</span>。这两类确实不同，因为把 <span class="tex">a</span> 送到模 <span class="tex">2</span> 的 <span class="tex">1</span> 满足关系且能区分两类。所以得到 <span class="tex">\mathbb Z/2\mathbb Z</span>。</p>
+<p>一般地，把关系 <span class="tex">u=v</span> 写成 <span class="tex">uv^{-1}=e</span>，把这些需要变成单位元的字组成集合 <span class="tex">R</span>。生成元集合为 <span class="tex">S</span> 的群展示就是</p>
+<div class="tex">\langle S\mid R\rangle=F(S)/\langle\!\langle R\rangle\!\rangle.</div>
+<h3>为什么只消去关系字的幂还不够</h3>
+<p>若商映射 <span class="tex">q:G\to Q</span> 满足 <span class="tex">q(w)=e</span>，则对任意 <span class="tex">g\in G</span>，</p>
+<div class="tex">q(gwg^{-1})=q(g)q(w)q(g)^{-1}=e.</div>
+<p>所以所有共轭及其逆元、有限乘积都属于核。它们组成包含 <span class="tex">R</span> 的最小正规子群，称为<strong>正规闭包</strong>。</p>
+<div class="tex">\langle\!\langle R\rangle\!\rangle_G
+=\langle gwg^{-1}\mid g\in G,\ w\in R\rangle
+=\bigcap_{\substack{N\trianglelefteq G\\R\subseteq N}}N.</div>
+<p>例如在 <span class="tex">S_3</span> 中，<span class="tex">(12)</span> 生成的子群只有两个元素，但它的共轭包含全部对换，正规闭包是整个 <span class="tex">S_3</span>。令 <span class="tex">(12)=e</span> 会迫使整个商群平凡。</p>
+<p><strong>为什么必须正规？</strong> 要让陪集乘法 <span class="tex">(aN)(bN)=abN</span> 与代表元无关，换成 <span class="tex">an_1,bn_2</span> 后必须仍得到 <span class="tex">abN</span>。由</p>
+<div class="tex">(an_1)(bn_2)=ab(b^{-1}n_1b)n_2</div>
+<p>可见正规性足够。反过来，<span class="tex">nN=N</span> 要求 <span class="tex">nbN=bN</span>，即 <span class="tex">b^{-1}nb\in N</span>，所以正规性也必要。</p>
+<p><strong>为什么取最小的？</strong> 在 <span class="tex">F(a,b)</span> 中只要求 <span class="tex">a=e</span>，商群仍由 <span class="tex">b</span> 自由生成，同构于 <span class="tex">\mathbb Z</span>。若还消去 <span class="tex">b^2</span>，就只剩二阶循环群。取最小正规子群可避免额外添加关系。</p>
+<h3>做商时，哪些字被放进同一个等价类？</h3>
+<p>先看加法群。要求 <span class="tex">3</span> 和 <span class="tex">0</span> 在商群中相同，就必须让 <span class="tex">m+3k</span> 与 <span class="tex">m</span> 相同。于是 <span class="tex">\mathbb Z/3\mathbb Z</span> 的三个元素分别是 <span class="tex">3\mathbb Z,1+3\mathbb Z,2+3\mathbb Z</span>。每个元素都是一个集合。</p>
+<p>换成乘法记号，令 <span class="tex">F</span> 为自由群，只加一条关系 <span class="tex">w=e</span>。记</p>
+<div class="tex">N=\langle\!\langle w\rangle\!\rangle
+=\left\{\prod_{j=1}^m g_jw^{\varepsilon_j}g_j^{-1}
+\ \middle|\ m\ge0,\ g_j\in F,\ \varepsilon_j=\pm1\right\}.</div>
+<p>空乘积给出 <span class="tex">e</span>。要判断 <span class="tex">u,v</span> 在商群中是否相等，先在自由群中算 <span class="tex">u^{-1}v</span>。</p>
+<div class="tex">u\sim v\iff u^{-1}v\in N
+\iff v=un\ \text{对某个 }n\in N
+\iff uN=vN.</div>
+<p>商映射 <span class="tex">\rho:F\to F/N</span> 把 <span class="tex">u</span> 送到陪集 <span class="tex">uN</span>。单位元是整个陪集 <span class="tex">N</span>。例如 <span class="tex">ab</span> 与 <span class="tex">awb</span> 的差可以直接算出来：</p>
+<div class="tex">(ab)^{-1}(awb)=b^{-1}wb\in N.</div>
+<p>这解释了为什么在字的<strong>中间</strong>插入 <span class="tex">w</span> 也不改变商群元素。一般地，<span class="tex">(uv)^{-1}(uw^{\pm1}v)=v^{-1}w^{\pm1}v</span>。反过来，每个共轭 <span class="tex">gw^{\pm1}g^{-1}</span> 都可以先插入 <span class="tex">gg^{-1}</span>，再在中间插入关系字得到。因此允许有限次自由约化、逆向插入相邻逆元和插入或删除 <span class="tex">w^{\pm1}</span>，恰好给出上述等价关系。</p>
+<h3>Seifert–van Kampen 定理的商群形式</h3>
+<p>设 <span class="tex">U,V</span> 是 <span class="tex">X</span> 的道路连通开集，<span class="tex">X=U\cup V</span>，且 <span class="tex">W=U\cap V</span> 道路连通，<span class="tex">P\in W</span>。现在可以精确写出第 7 节的粘合规则。设 <span class="tex">i,j</span> 分别是交集到 <span class="tex">U,V</span> 的包含映射，把两个因子视为自由积中的子群，则</p>
+<div class="tex">\pi_1(X,P)\cong
+\frac{\pi_1(U,P)*\pi_1(V,P)}
+{\langle\!\langle i_*(w)j_*(w)^{-1}\mid w\in\pi_1(U\cap V,P)\rangle\!\rangle}.</div>
+<p>分母恰好要求每个 <span class="tex">w</span> 的两个像相等。这种构造称为群的推出。当两边的同态都是单射时，可以理解为沿公共子群作融合自由积。</p>
+<h3>为什么这些关系已经足够？</h3>
+<p>记 <span class="tex">G=\pi_1(U,P)</span>，<span class="tex">H=\pi_1(V,P)</span>，<span class="tex">K=\pi_1(W,P)</span>。再记 <span class="tex">u:U\hookrightarrow X</span>、<span class="tex">v:V\hookrightarrow X</span> 为包含映射。由于 <span class="tex">u\circ i=v\circ j</span>，第 5 节的诱导同态满足</p>
+<div class="tex">\begin{array}{ccc}
+K &amp;\xrightarrow{i_*}&amp;G\\
+\downarrow{j_*}&amp;&amp;\downarrow{u_*}\\
+H&amp;\xrightarrow{v_*}&amp;\pi_1(X,P).
+\end{array}
+\qquad u_*i_*=v_*j_*.</div>
+<p><span class="tex">i_*(k)</span> 和 <span class="tex">j_*(k)</span> 原本属于不同的群。把它们分别放进自由积 <span class="tex">G*H</span> 后，就能写出它们的差异 <span class="tex">i_*(k)j_*(k)^{-1}</span>。由 <span class="tex">u_*,v_*</span> 得到同态 <span class="tex">\Phi:G*H\to\pi_1(X,P)</span>，它把这个差异送到单位元。因此上式分母所记的正规闭包 <span class="tex">N</span> 满足 <span class="tex">N\subseteq\ker\Phi</span>。</p>
+<p><strong>为何 <span class="tex">\Phi</span> 是满射？</strong> 把闭路按开覆盖细分，再合并相邻的同一侧路径。假设其中依次经过 <span class="tex">U,V,U</span>，写成 <span class="tex">\alpha\beta\delta</span>，两个切换点为 <span class="tex">Q,R\in W</span>。在 <span class="tex">W</span> 内选路 <span class="tex">s:P\to Q</span> 和 <span class="tex">t:P\to R</span>。按从左到右的行走顺序，有</p>
+<div class="tex">[\alpha\beta\delta]
+=[\alpha s^{-1}]\,[s\beta t^{-1}]\,[t\delta].</div>
+<p>右边三个因子分别来自 <span class="tex">G,H,G</span>。新插入的 <span class="tex">s^{-1}s</span> 和 <span class="tex">t^{-1}t</span> 都能沿原路缩掉。任意有限次切换都可这样处理，这正是交集道路连通的用处。</p>
+<p><strong>为何 <span class="tex">\ker\Phi\subseteq N</span>？</strong> 下面给出同伦细分的证明思路。若一个字在 <span class="tex">X</span> 中能缩成常值闭路，取实现收缩的同伦 <span class="tex">F:[0,1]^2\to X</span>。利用开覆盖 <span class="tex">F^{-1}(U),F^{-1}(V)</span> 的勒贝格数，把参数正方形分成小矩形，使每格的像落在一侧，并让底边细分包含原字的分段点。</p>
+<p>从 <span class="tex">P</span> 给每个网格顶点的像选一条连接路径。如果相邻小格分属两侧，就在 <span class="tex">W</span> 内选路。其余顶点在所属一侧选路。底边还要考虑原字各段所属的一侧，原字分段点的像为 <span class="tex">P</span>，可选常值路径。像为 <span class="tex">P</span> 的另外三条边也用常值路径。</p>
+<p>这样每条有向边都能加上两端的连接路径变成基于 <span class="tex">P</span> 的闭路。每格的边界在所属一侧可缩，所以沿格子的两条边走到对角顶点，与沿另外两条边走过去给出相同的群元素。若公共边由两侧分别读取，得到的两个元素在 <span class="tex">(G*H)/N</span> 中相等。逐格用另一条路线替换原路线，就能把沿底边再沿右边的走法换成沿左边再沿顶边的走法。后三条外边均为常值，故底边原字在商群中已经等于单位元。这就说明 <span class="tex">\ker\Phi=N</span>。</p>
+<h3>正方形内部怎样使两个生成元交换？</h3>
+<p>把正方形对边按同向箭头配对，得到环面 <span class="tex">T^2</span>。边界的像是两个圆的楔和，公共顶点记作 <span class="tex">P</span>。取中心的像 <span class="tex">p</span>，令 <span class="tex">U=T^2\setminus\{p\}</span>，<span class="tex">V</span> 为 <span class="tex">p</span> 附近的小开圆盘。在从中心指向起始顶点的射线上取 <span class="tex">x_0\in U\cap V</span>，让 <span class="tex">\gamma</span> 从 <span class="tex">x_0</span> 出发绕中心一周，方向与读取边界的方向相同。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>空间</th>
+<th>怎样变形</th>
+<th>基本群</th>
+<th>同一条 <span class="tex">\gamma</span> 的像</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">U\cap V</span></td>
+<td>去心圆盘收缩到圆周</td>
+<td><span class="tex">\mathbb Z</span></td>
+<td>生成元</td>
+</tr>
+<tr>
+<td><span class="tex">U</span></td>
+<td>沿射线推到已配对的边界</td>
+<td><span class="tex">F(a,b)</span></td>
+<td><span class="tex">aba^{-1}b^{-1}</span></td>
+</tr>
+<tr>
+<td><span class="tex">V</span></td>
+<td>圆盘缩到基点</td>
+<td>平凡群</td>
+<td><span class="tex">e</span></td>
+</tr>
+</tbody></table></div>
+<p>表中第二行采用径向收缩诱导的同构，把 <span class="tex">x_0</span> 送到 <span class="tex">P</span>。由于交集的基本群由 <span class="tex">[\gamma]</span> 生成，只需识别这一对像，其余整数次幂的关系自动成立。于是</p>
+<div class="tex">\pi_1(T^2)\cong F(a,b)/\langle\!\langle aba^{-1}b^{-1}\rangle\!\rangle
+\cong\langle a,b\mid ab=ba\rangle\cong\mathbb Z^2.</div>
+<p>最后一个同构把 <span class="tex">a^m b^n</span> 送到 <span class="tex">(m,n)</span>。交换关系使每个字都能整理成这个形式，而两个指数和在整理前后保持不变，因此不同的整数对不会被识别。</p>
+<h2>9. 八边形怎样给出双环面的基本群</h2>
+<h3>第十七课　用双曲八边形粘出种数为 2 的曲面</h3>
+<p><strong>为什么要用双曲几何？</strong> 正方形的四个直角拼成 <span class="tex">2\pi</span>。若按下表粘合欧氏正八边形，八个内角却会拼成 <span class="tex">8\cdot3\pi/4=6\pi</span>。拓扑上仍能得到双环面，但继承的欧氏度量在公共顶点有锥形奇点。要让八个相等的角拼成光滑圆盘，每个角就应为 <span class="tex">\pi/4</span>。</p>
+<p>在庞加莱圆盘 <span class="tex">\mathbb D=\{z:|z|&lt;1\}</span> 中取曲率为 <span class="tex">-1</span> 的度量</p>
+<div class="tex">ds^2=\frac{4|dz|^2}{(1-|z|^2)^2},\qquad
+P_k=2^{-1/4}e^{ik\pi/4},\quad k=0,\ldots,7.</div>
+<p>把相邻点用与单位圆正交的圆弧相连，得到内角为 <span class="tex">\pi/4</span> 的双曲正八边形。这个模型保角，可以直接看相邻圆弧切线的夹角。沿配对边用保向双曲等距变换展开，两侧的半圆盘拼成一个圆盘。顶点处同样能展开，因为八个角总和恰为 <span class="tex">2\pi</span>。这些变换是双全纯的，所以展开得到的局部复坐标彼此相容。</p>
+<h3>第十八课　基本群怎样记录八边形的粘法？</h3>
+<p>设八边形为 <span class="tex">D</span>，顶点按边界顺序记作 <span class="tex">P_0,\ldots,P_7</span>，从 <span class="tex">P_0</span> 出发读到的边界字为</p>
+<div class="tex">w=aba^{-1}b^{-1}cdc^{-1}d^{-1}.</div>
+<p>负指数表示沿边界行走时逆着该边箭头。粘合时按箭头对齐，同一对边上参数相同的点相互识别。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>边对</th>
+<th>按箭头方向列出两条边</th>
+<th>端点识别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">a</span></td>
+<td><span class="tex">P_0\to P_1</span> 与 <span class="tex">P_3\to P_2</span></td>
+<td><span class="tex">P_0\sim P_3,\ P_1\sim P_2</span></td>
+</tr>
+<tr>
+<td><span class="tex">b</span></td>
+<td><span class="tex">P_1\to P_2</span> 与 <span class="tex">P_4\to P_3</span></td>
+<td><span class="tex">P_1\sim P_4,\ P_2\sim P_3</span></td>
+</tr>
+<tr>
+<td><span class="tex">c</span></td>
+<td><span class="tex">P_4\to P_5</span> 与 <span class="tex">P_7\to P_6</span></td>
+<td><span class="tex">P_4\sim P_7,\ P_5\sim P_6</span></td>
+</tr>
+<tr>
+<td><span class="tex">d</span></td>
+<td><span class="tex">P_5\to P_6</span> 与 <span class="tex">P_0\to P_7</span></td>
+<td><span class="tex">P_5\sim P_0,\ P_6\sim P_7</span></td>
+</tr>
+</tbody></table></div>
+<p>顺着表里的等价关系走一遍就能串起八个顶点。</p>
+<div class="tex">P_0\sim P_3\sim P_2\sim P_1\sim P_4\sim P_7\sim P_6\sim P_5\sim P_0.</div>
+<p>它们在商空间中共同对应一个点 <span class="tex">P</span>。</p>
+<p>按 <span class="tex">a,b,c,d</span> 依次粘合，顶点等价类数依次为 <span class="tex">8,6,4,2,1</span>。粘完前两对时，<span class="tex">P_0,\ldots,P_4</span> 已是一类，其余三个顶点各自一类。最后有一个顶点、四条边和一个面，故 <span class="tex">\chi=1-4+1=-2=2-2g</span>，得到 <span class="tex">g=2</span>。双曲面积也能核对：</p>
+<div class="tex">\operatorname{Area}(D)=6\pi-8\cdot\frac{\pi}{4}=4\pi=-2\pi\chi.</div>
+<h3>先只粘边界</h3>
+<p>每对边逐点重合后留下一条区间，两端都落在 <span class="tex">P</span>，于是得到 <span class="tex">[0,1]/(0\sim1)\cong S^1</span>。不同边对的内部互不识别，所以四个圆只在 <span class="tex">P</span> 相交。这就是双环面的 1-骨架</p>
+<div class="tex">B=\partial D/{\sim}\ \cong S_a^1\vee S_b^1\vee S_c^1\vee S_d^1,
+\qquad \pi_1(B,P)\cong F(a,b,c,d).</div>
+<p>此时 <span class="tex">w</span> 是长度为八的非空约化字，不能缩成一点。也可以从双环面去掉八边形中心的像，再沿射线把每个剩余点推到边界。边界始终固定，形变与配对相容，所以去掉一点的双环面也有这个基本群。</p>
+<h3>再贴回二维圆盘</h3>
+<p>整块八边形给出了边界闭路的圆盘填充，因此 <span class="tex">w</span> 现在可以缩成一点。若先走 <span class="tex">g</span>，再走 <span class="tex">w</span>，最后沿 <span class="tex">g</span> 原路返回，也能先缩掉中间的 <span class="tex">w</span>，再消去 <span class="tex">gg^{-1}</span>。这就解释了共轭为何出现。</p>
+<p>为什么消去的恰好是正规闭包？取一个开集为去掉中心的双环面，另一个为中心附近的小开圆盘。交集是去心小圆盘，基本群为 <span class="tex">\mathbb Z</span>。在交集上选基点，并沿径向路径把基点换到边界顶点 <span class="tex">P</span>。交集的生成圈在第一边径向展开为 <span class="tex">w</span>，在第二边缩为单位元。换基点路径至多引入共轭，不影响正规闭包。由第 8 节的公式得到</p>
+<div class="tex">\boxed{
+\pi_1(\Sigma_2,P)
+\cong\frac{F(a,b,c,d)}{\langle\!\langle w\rangle\!\rangle}
+\cong\langle a,b,c,d\mid [a,b][c,d]=e\rangle,
+}</div>
+<p>其中 <span class="tex">[a,b]=aba^{-1}b^{-1}</span> 表示交换子。这里仅有一条关系 <span class="tex">[a,b]=[c,d]^{-1}</span>。例如把 <span class="tex">c</span> 映到 <span class="tex">b</span>、<span class="tex">d</span> 映到 <span class="tex">a</span>，并保留 <span class="tex">a,b</span>，就在自由群 <span class="tex">F(a,b)</span> 中满足了这条关系，因为 <span class="tex">[b,a]=[a,b]^{-1}</span>，但 <span class="tex">[a,b]\ne e</span>。因此不能把两个交换子分别消去。</p>
+<p>对照普通环面，正方形只给出 <span class="tex">[a,b]=e</span>，即 <span class="tex">ab=ba</span>，所以基本群是 <span class="tex">\mathbb Z^2</span>。这两个例子都体现了单顶点 CW 复形的计算方法。每条一维环边提供一个生成元，每个二维胞腔的粘贴边界给出一条关系。</p>
+<h3>对角线粘成的圆周为什么代表交换子？</h3>
+<p>记对角线 <span class="tex">P_0\to P_4</span> 在曲面上的像为 <span class="tex">\ell</span>，以免与第三对边 <span class="tex">c</span> 混淆。左半片沿前四条边走到 <span class="tex">P_4</span>，再逆着对角线回来。右半片从 <span class="tex">P_4</span> 沿后四条边走到 <span class="tex">P_0</span>，再顺着对角线回来。每半都是圆盘，两个边界字都能收缩，故</p>
+<div class="tex">[a,b]\ell^{-1}=e,\qquad [c,d]\ell=e.</div>
+<p>所以 <span class="tex">[a,b]=\ell</span>，<span class="tex">[c,d]=\ell^{-1}</span>。两条路线绕同一条对角线粘成的圆周，方向相反。上面映到自由群的例子还证明了 <span class="tex">\ell\ne e</span>。整圈边界可以缩掉，单独绕对角线粘成的圆周一圈却不行。</p>
+<h3>从商空间到商群，究竟识别了什么？</h3>
+<p>令 <span class="tex">X=\Sigma_2</span>，<span class="tex">q:D\to X</span> 为配边投影。若 <span class="tex">\gamma</span> 是从 <span class="tex">P_0</span> 出发的边界闭路，在圆盘 <span class="tex">D</span> 中取保持基点的收缩同伦 <span class="tex">H</span>，则 <span class="tex">q\circ H</span> 将边界字 <span class="tex">w</span> 缩到 <span class="tex">P</span>。再令 <span class="tex">i:B\hookrightarrow X</span> 为包含映射。第 8 节的定理说明 <span class="tex">i_*</span> 满射，且核恰好是 <span class="tex">N=\langle\!\langle w\rangle\!\rangle</span>。由第一同构定理，</p>
+<div class="tex">F(a,b,c,d)/N\xrightarrow{\ \cong\ }\pi_1(X,P),\qquad uN\longmapsto i_*(u).</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>取商的对象</th>
+<th>哪些对象算作相同</th>
+<th>所得元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>八边形中的点</td>
+<td>由配边及传递性确定的等价点</td>
+<td>曲面上的一个点</td>
+</tr>
+<tr>
+<td>曲面上基于 <span class="tex">P</span> 的闭路</td>
+<td>能保持基点连续变形成彼此</td>
+<td>一个闭路同伦类</td>
+</tr>
+<tr>
+<td>骨架基本群中的字 <span class="tex">u,v</span></td>
+<td><span class="tex">u^{-1}v\in N</span></td>
+<td>一个陪集</td>
+</tr>
+</tbody></table></div>
+<p>后两行给出同一个群的两种描述。比如 <span class="tex">[a,b]</span> 和 <span class="tex">[c,d]^{-1}</span> 在骨架里是不同的约化字，贴上面后却代表同一个陪集。几何上，它们都能变形成沿 <span class="tex">\ell</span> 正向走一圈。</p>
+<h2>10. 推广到亏格为 <span class="tex">g</span> 的闭可定向曲面</h2>
+<p>对 <span class="tex">g\ge 1</span>，标准 <span class="tex">4g</span> 边形的顶点粘成一点，边两两配对后留下 <span class="tex">2g</span> 条环边，内部给出一个二维胞腔。沿边界依次读取每组四条边，得到</p>
+<div class="tex">\boxed{\pi_1(\Sigma_g)\cong
+\left\langle a_1,b_1,\ldots,a_g,b_g\ \middle|\
+\prod_{k=1}^{g}[a_k,b_k]=e\right\rangle.}</div>
+<p>例如三环面用十二边形表示，有六个生成元和一条关系 <span class="tex">[a_1,b_1][a_2,b_2][a_3,b_3]=e</span>。关系条数来自贴上的圆盘数，三个交换子共同组成同一个圆盘的边界字。</p>
+<p>对一般连通 CW 复形，先在 1-骨架中选一棵极大树。每条树外的边配上树内往返基点的路径，给出一个自由生成元。每个二维胞腔沿粘贴映射给出一条关系。维数 <span class="tex">n\ge 3</span> 的胞腔附着时，交叠部分同伦等价于 <span class="tex">S^{n-1}</span>，它是单连通的，因而不改变基本群。</p>
+<h2>11. 粘合八边形时，商映射做了什么？</h2>
+<p>回到第 9 节的闭八边形 <span class="tex">D</span>。按照边上的箭头，把配对边上参数相同的点认作同一点，再补上自反性、对称性和传递性，得到等价关系 <span class="tex">\sim</span>。例如若 <span class="tex">v_1\sim v_2</span> 且 <span class="tex">v_2\sim v_3</span>，就必须有 <span class="tex">v_1\sim v_3</span>。沿着端点的配对关系追下去，八个顶点都落在同一个等价类里。</p>
+<p>记 <span class="tex">[x]=\{y\in D:y\sim x\}</span>。商集由这些等价类组成，自然商映射为</p>
+<div class="tex">q:D\longrightarrow D/{\sim},\qquad x\longmapsto[x].</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">x</span> 在八边形中的位置</th>
+<th>商空间中一点 <span class="tex">[x]</span> 对应的原像 <span class="tex">q^{-1}(\{[x]\})</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内部</td>
+<td>单点 <span class="tex">\{x\}</span></td>
+</tr>
+<tr>
+<td>边上，端点除外</td>
+<td><span class="tex">x</span> 和配对边上的对应点</td>
+</tr>
+<tr>
+<td>顶点</td>
+<td>全部八个顶点</td>
+</tr>
+</tbody></table></div>
+<p>所以问“八个顶点在哪里合并”，答案是它们共同映到商空间中的一点。要看这一点附近的形状，就要把八个角附近的小扇形按配边规则一起拼起来。</p>
+<h3>商拓扑怎样描述粘合处的邻域？</h3>
+<p>一般地，满射 <span class="tex">q:X\to Y</span> 称为<strong>商映射</strong>，如果对任意 <span class="tex">U\subseteq Y</span> 都有</p>
+<div class="tex">U\text{ 在 }Y\text{ 中开}\quad\Longleftrightarrow\quad
+q^{-1}(U)\text{ 在 }X\text{ 中开}.</div>
+<p>从左到右是连续性，从右到左说明可以用完整原像判断开集。对自然投影 <span class="tex">X\to X/{\sim}</span>，这条规则给出的就是<strong>商拓扑</strong>，也是使投影连续的最细拓扑。</p>
+<p>例如把 <span class="tex">[0,1]</span> 的端点粘成一点，记投影为 <span class="tex">q</span>。取 <span class="tex">0&lt;\varepsilon&lt;1/2</span>。若只取左端一小段的像 <span class="tex">V=q([0,\varepsilon))</span>，则</p>
+<div class="tex">q^{-1}(V)=[0,\varepsilon)\cup\{1\}.</div>
+<p>这个集合在 <span class="tex">[0,1]</span> 中不开，因为它包含 <span class="tex">1</span>，却不包含紧靠 <span class="tex">1</span> 的任何一小段。若改取两端小段的像，完整原像就是 <span class="tex">[0,\varepsilon)\cup(1-\varepsilon,1]</span>，在区间的相对拓扑中开。粘合后，这两段恰好组成跨过接缝的一段开圆弧。</p>
+<h3>哪些函数能下降到商空间？</h3>
+<p>给定连续映射 <span class="tex">f:X\to Z</span>，如果 <span class="tex">x\sim y</span> 总能推出 <span class="tex">f(x)=f(y)</span>，就能定义唯一的映射</p>
+<div class="tex">\bar f:X/{\sim}\to Z,\qquad \bar f([x])=f(x),\qquad f=\bar f\circ q.</div>
+<p>条件保证换代表元不改变函数值。对任意开集 <span class="tex">W\subseteq Z</span>，有 <span class="tex">q^{-1}(\bar f^{-1}(W))=f^{-1}(W)</span>，右边开，所以商拓扑保证 <span class="tex">\bar f</span> 连续。这就是商映射的泛性质。例如 <span class="tex">\sin t</span> 可以下降到 <span class="tex">\mathbb R/2\pi\mathbb Z</span>，而 <span class="tex">t\mapsto t</span> 在 <span class="tex">0</span> 和 <span class="tex">2\pi</span> 处取值不同，不能下降。</p>
+<h2>12. 同样得到圆周，为什么只有一种粘法给出万有覆盖？</h2>
+<p>比较两个映射</p>
+<div class="tex">q:[0,1]\to S^1,\quad s\mapsto e^{2\pi i s},
+\qquad
+p:\mathbb R\to S^1,\quad t\mapsto e^{it}.</div>
+<p>两者都是商映射。前者只粘合两个端点，后者把所有相差 <span class="tex">2\pi</span> 整数倍的实数归为一类。区别在于圆周上一小段开弧的原像。</p>
+<p>对连续满射 <span class="tex">p:E\to X</span>，若每个 <span class="tex">x\in X</span> 都有开邻域 <span class="tex">U</span>，使得</p>
+<div class="tex">p^{-1}(U)=\bigsqcup_{\alpha}V_\alpha,\qquad
+p|_{V_\alpha}:V_\alpha\longrightarrow U</div>
+<p>中各 <span class="tex">V_\alpha</span> 是两两不交的开集，且每个限制映射都是同胚，就称 <span class="tex">p</span> 为<strong>覆盖映射</strong>。每个 <span class="tex">V_\alpha</span> 是一张覆盖片，<span class="tex">p^{-1}(\{x\})</span> 称为 <span class="tex">x</span> 上的纤维。</p>
+<p>例如取 <span class="tex">U=\{e^{it}:|t|&lt;\varepsilon\}</span>，其中 <span class="tex">0&lt;\varepsilon&lt;\pi</span>。在实直线上，</p>
+<div class="tex">p^{-1}(U)=\bigsqcup_{k\in\mathbb Z}
+(2k\pi-\varepsilon,2k\pi+\varepsilon).</div>
+<p>每一段都完整映到 <span class="tex">U</span>。在闭区间中，<span class="tex">q^{-1}(U)</span> 的两段各自只映到圆弧的一侧及接缝点。因而 <span class="tex">q</span> 不是覆盖映射。第 11 节八边形的投影同样不满足覆盖条件，接缝附近的纤维大小会变化。</p>
+<p>覆盖映射局部是同胚，因此是开映射。连续的开满射必为商映射，因为若 <span class="tex">p^{-1}(U)</span> 开，则 <span class="tex">U=p(p^{-1}(U))</span> 也开。</p>
+<p>若覆盖空间 <span class="tex">E</span> 道路连通且每条闭路都能收缩到一点，就称这个覆盖为<strong>万有覆盖</strong>。例如 <span class="tex">\mathbb R\to S^1</span> 是万有覆盖，而 <span class="tex">S^1\to S^1,\ z\mapsto z^n</span>（<span class="tex">n\ge1</span>）是 <span class="tex">n</span> 层覆盖，覆盖空间仍有不可缩的闭路。</p>
+<h2>13. 提升的终点为什么能记录基本群？</h2>
+<p>给定路径 <span class="tex">\gamma:[0,1]\to X</span>，选定 <span class="tex">\tilde x_0\in p^{-1}(\{\gamma(0)\})</span>，就有唯一的提升 <span class="tex">\tilde\gamma</span> 满足</p>
+<div class="tex">p\circ\tilde\gamma=\gamma,\qquad \tilde\gamma(0)=\tilde x_0.</div>
+<p>第 3 节连续记录的角度正是这个提升。对于 <span class="tex">\gamma_n(s)=e^{2\pi ins}</span>，从 <span class="tex">0</span> 出发的提升是 <span class="tex">\tilde\gamma_n(s)=2\pi ns</span>。在圆周上所有路径都回到 <span class="tex">1</span>，在实直线上终点却是 <span class="tex">2\pi n</span>。</p>
+<p><strong>在万有覆盖中，从同一点出发的两条提升终点相同，当且仅当底空间的两条路径定端同伦。</strong></p>
+<ul>
+<li>若路径定端同伦，提升同伦后，终点在离散纤维中连续移动，只能保持不变。</li>
+<li>若提升的起点和终点分别相同，由覆盖空间单连通，两条提升定端同伦。把同伦投影下去即可。</li>
+</ul>
+<p>因此，选定 <span class="tex">\tilde x_0</span> 后，基点 <span class="tex">x_0</span> 上的纤维与 <span class="tex">\pi_1(X,x_0)</span> 一一对应。一般覆盖可能丢失部分信息。例如在 <span class="tex">z\mapsto z^3</span> 下，从 <span class="tex">1</span> 出发的提升终点为 <span class="tex">e^{2\pi in/3}</span>，只能分辨绕数除以 <span class="tex">3</span> 的余数。</p>
+<h3>“万有”的含义</h3>
+<p>设 <span class="tex">X</span> 是连通流形，<span class="tex">p:\widetilde X\to X</span> 是万有覆盖，<span class="tex">q:Y\to X</span> 是任意连通覆盖。选好同一基点上方的 <span class="tex">\tilde x_0</span> 和 <span class="tex">y_0</span> 后，存在唯一覆盖映射 <span class="tex">F:\widetilde X\to Y</span> 满足</p>
+<div class="tex">q\circ F=p,\qquad F(\tilde x_0)=y_0.</div>
+<p>例如 <span class="tex">p(t)=e^{it}</span>，<span class="tex">q(z)=z^3</span>，取 <span class="tex">F(0)=1</span>，则 <span class="tex">F(t)=e^{it/3}</span>。直接立方就得到 <span class="tex">p(t)</span>。</p>
+<h3>怎样从路径构造万有覆盖？</h3>
+<p>固定 <span class="tex">x_0</span>，把从它出发的路径按定端同伦分类。记 <span class="tex">c</span> 为停在 <span class="tex">x_0</span> 的常值路径。定义</p>
+<div class="tex">\widetilde X=\{[\gamma]:\gamma(0)=x_0\},\qquad
+p([\gamma])=\gamma(1).</div>
+<p>这里 <span class="tex">[\gamma]</span> 记录到达终点的走法。取 <span class="tex">\gamma(1)</span> 附近的一个开坐标球 <span class="tex">U</span>，允许在 <span class="tex">\gamma</span> 后面接一段完全位于 <span class="tex">U</span> 内的路径 <span class="tex">\eta</span>，得到基本邻域</p>
+<div class="tex">B([\gamma],U)=\{[\gamma*\eta]:\eta(0)=\gamma(1),\ \eta([0,1])\subset U\}.</div>
+<p>这些集合构成拓扑基。由于 <span class="tex">U</span> 单连通，接到同一点的两种走法定端同伦，所以每个邻域都由终点映射同胚地映到 <span class="tex">U</span>。同一个 <span class="tex">U</span> 上的这些邻域若相交就重合，因而给出覆盖片。</p>
+<p>沿 <span class="tex">\gamma</span> 走到时刻 <span class="tex">s</span>，取已走过的路径 <span class="tex">t\mapsto\gamma(st)</span> 的同伦类，就得到从 <span class="tex">[c]</span> 到 <span class="tex">[\gamma]</span> 的提升。这说明空间道路连通。若一条从 <span class="tex">[c]</span> 出发的闭路投影为 <span class="tex">\gamma</span>，由提升唯一性，它的终点就是 <span class="tex">[\gamma]</span>。闭合意味着 <span class="tex">[\gamma]=[c]</span>，所以 <span class="tex">\gamma</span> 可定端收缩。提升这个收缩同伦，原来的闭路也就收缩了。</p>
+<h2>14. 复环面怎样把两个绕数记成一个格点？</h2>
+<p>写 <span class="tex">\tau=a+bi\in\mathbb H</span>，其中 <span class="tex">\mathbb H=\{z\in\mathbb C:\operatorname{Im}z&gt;0\}</span>。把 <span class="tex">1,\tau</span> 看作实平面向量，其行列式为</p>
+<div class="tex">\det\begin{pmatrix}1&amp;a\\0&amp;b\end{pmatrix}=b.</div>
+<p>生成二维格子需要 <span class="tex">b\ne0</span>。若 <span class="tex">b&lt;0</span>，用 <span class="tex">-\tau</span> 代替 <span class="tex">\tau</span> 不改变格子，所以可以统一取 <span class="tex">b&gt;0</span>。基本平行四边形的顶点为 <span class="tex">0,1,1+\tau,\tau</span>。实部 <span class="tex">a</span> 给出上边相对下边的水平偏移，虚部 <span class="tex">b</span> 给出高度。例如 <span class="tex">i</span> 给出单位正方形，<span class="tex">2i</span> 给出高为 <span class="tex">2</span> 的矩形。</p>
+<p>固定 <span class="tex">\tau</span> 后，令</p>
+<div class="tex">\Lambda_\tau=\mathbb Z+\mathbb Z\tau,\quad
+E_\tau=\mathbb C/\Lambda_\tau,\quad
+p_\tau(z)=[z]=z+\Lambda_\tau.</div>
+<p>取半径小于最短非零格向量长度一半的开圆盘 <span class="tex">D</span>。则</p>
+<div class="tex">p_\tau^{-1}(p_\tau(D))=\bigsqcup_{\lambda\in\Lambda_\tau}(D+\lambda).</div>
+<p>投影是开映射，因为开集的全部格平移之并仍开。每个圆盘都同胚地映到 <span class="tex">p_\tau(D)</span>，且 <span class="tex">\mathbb C</span> 单连通，所以这是万有覆盖。</p>
+<p>环面上的两条闭路 <span class="tex">\alpha(t)=[t]</span> 和 <span class="tex">\beta(t)=[t\tau]</span> 从 <span class="tex">[0]</span> 出发。它们在复平面中从 <span class="tex">0</span> 出发的提升分别终止于 <span class="tex">1</span> 和 <span class="tex">\tau</span>。一般闭路的提升终点是 <span class="tex">m+n\tau</span>。拼接时，第二条提升平移到第一条的终点再出发，所以终点向量相加。这就得到群同构</p>
+<div class="tex">\pi_1(E_\tau,[0])\cong\Lambda_\tau\cong\mathbb Z^2.</div>
+<p>同一个格子也控制函数的下降。若亚纯函数满足 <span class="tex">f(z+\lambda)=f(z)</span> 对每个 <span class="tex">\lambda\in\Lambda_\tau</span> 成立，则 <span class="tex">\bar f([z])=f(z)</span> 定义了环面上的亚纯函数。局部取一张覆盖片就能验证亚纯性。</p>
+<p><strong><span class="tex">\tau</span> 决定研究哪个环面，<span class="tex">[z]</span> 表示这个环面上的一点。</strong> 不同的 <span class="tex">\tau</span> 也可能给出同构的环面。参数如何再按模群取商，参见<a href="quotients.html">基本域里的点和模空间里的点</a>第 4–6 节。</p>
+<h2>15. 怎样从万有覆盖恢复曲面？</h2>
+<p>满足 <span class="tex">p\circ g=p</span> 的同胚 <span class="tex">g:\widetilde X\to\widetilde X</span> 称为<strong>甲板变换</strong>。在圆周的万有覆盖中，它们是 <span class="tex">t\mapsto t+2k\pi</span>。在复环面的万有覆盖中，它们是 <span class="tex">z\mapsto z+\lambda</span>。例如后一种情形中，<span class="tex">g(z)-z</span> 连续且取值于离散格子，因而在连通的复平面上为常数。</p>
+<p>对连通流形的万有覆盖，甲板变换群同构于基本群。每条纤维正好是一个轨道，所以</p>
+<div class="tex">\operatorname{Deck}(p)\cong\pi_1(X,x_0),\qquad
+X\cong\widetilde X/\operatorname{Deck}(p).</div>
+<p>由单值化定理，紧连通黎曼曲面的万有覆盖随亏格分为三类。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>亏格</th>
+<th>万有覆盖</th>
+<th>如何得到原曲面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span></td>
+<td>黎曼球面 <span class="tex">\widehat{\mathbb C}</span></td>
+<td>恒等映射</td>
+</tr>
+<tr>
+<td><span class="tex">1</span></td>
+<td>复平面 <span class="tex">\mathbb C</span></td>
+<td>按格子平移取商</td>
+</tr>
+<tr>
+<td><span class="tex">g\ge2</span></td>
+<td>上半平面 <span class="tex">\mathbb H</span>，双全纯等价于单位圆盘</td>
+<td>按甲板变换群取商</td>
+</tr>
+</tbody></table></div>
+<p>这里的 <span class="tex">\mathbb H</span> 在最后一行充当曲面的万有覆盖空间，在第 14 节中则用作复环面的参数空间。</p>
+<p>回到双环面。取一个闭双曲八边形做边配对，得到第 11 节的商映射。把铺满双曲平面的所有八边形一起考虑，再按甲板变换群取商，就得到万有覆盖映射。前一种描述在顶点处需要把八个角拼起来，后一种描述在每个提升顶点周围已经有完整的开圆盘。</p>
+
+   <a class="studio" href="https://niaoge.xyz/math-visualizer-web/index.html?feature=homotopy" target="_blank" rel="noopener">MathStudio　·　比较双环面上的闭路 ↗</a>
+
+
+   <nav class="turn"><a href="pullback.html"><small>← 上一篇</small>拉回公式里为什么有转置？</a><a href="quotients.html"><small>下一篇 →</small>基本域里的点和模空间里的点</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

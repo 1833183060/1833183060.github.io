@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cauchy 主值与实轴极点 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item here" href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　16 </div>
+   <h1>Cauchy 主值与实轴极点</h1>
+   <h3>16.1.1 同时含无穷远端与内部奇点时的对称 Cauchy 主值</h3>
+<p>设</p>
+<div class="tex">f:\mathbb R\setminus\{0\}\to\mathbb C</div>
+<p>在每个紧区间</p>
+<div class="tex">[-R,-\varepsilon]
+\quad\text{和}\quad
+[\varepsilon,R]</div>
+<p>上可积，其中 <span class="tex">R&gt;0</span>、<span class="tex">\varepsilon&gt;0</span>。</p>
+<p>定义二变量函数</p>
+<div class="tex">I_f(R,\varepsilon)
+:=
+\int_{-R}^{-\varepsilon}f(x)\,dx
++
+\int_{\varepsilon}^{R}f(x)\,dx.</div>
+<p>如果存在 <span class="tex">L\in\mathbb C</span>，满足：</p>
+<p>对每个 <span class="tex">\eta&gt;0</span>，存在 <span class="tex">R_0&gt;0</span> 与 <span class="tex">\varepsilon_0&gt;0</span>，使只要</p>
+<div class="tex">R&gt;R_0,
+\qquad
+0&lt;\varepsilon&lt;\varepsilon_0,</div>
+<p>就有</p>
+<div class="tex">|I_f(R,\varepsilon)-L|&lt;\eta,</div>
+<p>则定义</p>
+<div class="tex">\boxed{
+\operatorname{PV}
+\int_{-\infty}^{\infty}f(x)\,dx
+:=
+L.
+}</div>
+<p>这个定义同时要求：</p>
+<ul>
+<li>无穷远处使用对称截断 <span class="tex">[-R,R]</span>；</li>
+<li>内部奇点 <span class="tex">0</span> 两侧使用相同距离 <span class="tex">\varepsilon</span> 排除；</li>
+<li>极限不依赖 <span class="tex">R\to+\infty</span> 与 <span class="tex">\varepsilon\to0^+</span> 的相对速度。</li>
+</ul>
+<p>普通广义积分要求左右各部分分别收敛；Cauchy 主值不要求这一点。因此两者是不同概念。</p>
+<h3>16.2.1 用上半平面小半圆绕开 <span class="tex">e^{iz}/z</span> 的实轴极点</h3>
+<p>考虑</p>
+<div class="tex">F(z):=\frac{e^{iz}}{z}.</div>
+<p>取</p>
+<div class="tex">R&gt;1,
+\qquad
+0&lt;\varepsilon&lt;1.</div>
+<p>定义四段曲线：</p>
+<p>第一段实轴：</p>
+<div class="tex">\ell^-_{R,\varepsilon}:[-R,-\varepsilon]\to\mathbb C,
+\qquad
+\ell^-_{R,\varepsilon}(x)=x.</div>
+<p>第二段是位于原点上方的小半圆，并且从 <span class="tex">-\varepsilon</span> 顺时针走到 <span class="tex">\varepsilon</span>：</p>
+<div class="tex">c_\varepsilon:[0,\pi]\to\mathbb C,
+\qquad
+c_\varepsilon(t)
+=
+\varepsilon e^{i(\pi-t)}.</div>
+<p>第三段实轴：</p>
+<div class="tex">\ell^+_{R,\varepsilon}:[\varepsilon,R]\to\mathbb C,
+\qquad
+\ell^+_{R,\varepsilon}(x)=x.</div>
+<p>第四段是从 <span class="tex">R</span> 逆时针走到 <span class="tex">-R</span> 的大上半圆：</p>
+<div class="tex">C_R:[0,\pi]\to\mathbb C,
+\qquad
+C_R(t)=Re^{it}.</div>
+<p>拼接后得到一个正向围绕“上半圆去掉原点附近半圆凹口”的闭曲线。函数 <span class="tex">F</span> 在该闭曲线及其内部全纯，因为奇点 <span class="tex">0</span> 被凹口排除在区域外。因此 Cauchy 定理给出</p>
+<div class="tex">\int_{\ell^-_{R,\varepsilon}}F(z)\,dz
++
+\int_{c_\varepsilon}F(z)\,dz
++
+\int_{\ell^+_{R,\varepsilon}}F(z)\,dz
++
+\int_{C_R}F(z)\,dz
+=
+0.</div>
+<p>计算小半圆。由</p>
+<div class="tex">c_\varepsilon'(t)
+=
+-i\varepsilon e^{i(\pi-t)},</div>
+<p>得到</p>
+<div class="tex">\begin{aligned}
+\int_{c_\varepsilon}\frac{e^{iz}}z\,dz
+&amp;=
+-i
+\int_0^\pi
+e^{i\varepsilon e^{i(\pi-t)}}\,dt.
+\end{aligned}</div>
+<p>当 <span class="tex">\varepsilon\to0^+</span> 时，被积函数一致趋于 <span class="tex">1</span>，因此</p>
+<div class="tex">\boxed{
+\lim_{\varepsilon\to0^+}
+\int_{c_\varepsilon}\frac{e^{iz}}z\,dz
+=
+-i\pi.
+}</div>
+<p>这里的负号完全来自小半圆的顺时针方向。</p>
+<h3>16.2.2 Cauchy 主值与 Dirichlet 积分</h3>
+<p>取第 16.2.1 节已经逐段定义的四段曲线 <span class="tex">\ell^-_{R,\varepsilon}</span>、<span class="tex">c_\varepsilon</span>、<span class="tex">\ell^+_{R,\varepsilon}</span> 与 <span class="tex">C_R</span>，并使用它们按该节顺序拼接成的闭合轮廓。</p>
+<p>在大上半圆 <span class="tex">C_R(t)=Re^{it}</span> 上，</p>
+<div class="tex">\left|
+\frac{e^{iC_R(t)}}{C_R(t)}
+C_R'(t)
+\right|
+=
+e^{-R\sin t}.</div>
+<p>所以</p>
+<div class="tex">\left|
+\int_{C_R}\frac{e^{iz}}z\,dz
+\right|
+\le
+\int_0^\pi
+e^{-R\sin t}\,dt.</div>
+<p>由第 15.3.1 节在 <span class="tex">a=1</span> 时的估计，</p>
+<div class="tex">\left|
+\int_{C_R}\frac{e^{iz}}z\,dz
+\right|
+\le
+\frac{\pi}{R}
+\longrightarrow0.</div>
+<p>第 16.2.1 节的闭路等式于是给出</p>
+<div class="tex">\begin{aligned}
+&amp;
+\int_{-R}^{-\varepsilon}
+\frac{e^{ix}}x\,dx
++
+\int_{\varepsilon}^{R}
+\frac{e^{ix}}x\,dx\\
+&amp;=
+-
+\int_{c_\varepsilon}\frac{e^{iz}}z\,dz
+-
+\int_{C_R}\frac{e^{iz}}z\,dz.
+\end{aligned}</div>
+<p>右边在</p>
+<div class="tex">R\to+\infty,
+\qquad
+\varepsilon\to0^+</div>
+<p>的二变量极限中趋于 <span class="tex">i\pi</span>。因此按第 16.1.1 节的定义，</p>
+<div class="tex">\boxed{
+\operatorname{PV}
+\int_{-\infty}^{\infty}
+\frac{e^{ix}}x\,dx
+=
+i\pi.
+}</div>
+<p>取实部：</p>
+<div class="tex">\operatorname{PV}
+\int_{-\infty}^{\infty}
+\frac{\cos x}{x}\,dx
+=
+0,</div>
+<p>这也与被积函数 <span class="tex">\cos x/x</span> 的奇函数性一致。</p>
+<p>取虚部得到</p>
+<div class="tex">\lim_{R\to+\infty}
+\lim_{\varepsilon\to0^+}
+\left(
+\int_{-R}^{-\varepsilon}
+\frac{\sin x}{x}\,dx
++
+\int_{\varepsilon}^{R}
+\frac{\sin x}{x}\,dx
+\right)
+=
+\pi.</div>
+<p>函数</p>
+<div class="tex">x\mapsto\frac{\sin x}{x}</div>
+<p>在 <span class="tex">x=0</span> 处有可去奇点，并且是偶函数。因此</p>
+<div class="tex">2\int_0^R\frac{\sin x}{x}\,dx
+\longrightarrow
+\pi.</div>
+<p>所以 Dirichlet 积分为</p>
+<div class="tex">\boxed{
+\int_0^\infty
+\frac{\sin x}{x}\,dx
+=
+\frac\pi2.
+}</div>
+<p>这里右边是普通的条件收敛广义积分；它不是绝对收敛积分。</p>
+<h3>16.3.1 小半圆贡献与“半留数”说法的精确条件</h3>
+<p>设 <span class="tex">a\in\mathbb R</span>。假设函数 <span class="tex">F</span> 在 <span class="tex">a</span> 的穿孔邻域亚纯，并且 <span class="tex">a</span> 是简单极点。于是存在在 <span class="tex">a</span> 邻域全纯的函数 <span class="tex">h</span>，使</p>
+<div class="tex">F(z)
+=
+\frac{c}{z-a}
++
+h(z),</div>
+<p>其中</p>
+<div class="tex">c=\operatorname{Res}(F,a).</div>
+<p>取上方顺时针小半圆</p>
+<div class="tex">c_{\varepsilon,a}:[0,\pi]\to\mathbb C,
+\qquad
+c_{\varepsilon,a}(t)
+=
+a+\varepsilon e^{i(\pi-t)}.</div>
+<p>对主部，</p>
+<div class="tex">\int_{c_{\varepsilon,a}}
+\frac{c}{z-a}\,dz
+=
+-i\pi c.</div>
+<p>对全纯部分 <span class="tex">h</span>，因为 <span class="tex">h</span> 在 <span class="tex">a</span> 附近有界，而小半圆长度为 <span class="tex">\pi\varepsilon</span>，</p>
+<div class="tex">\left|
+\int_{c_{\varepsilon,a}}h(z)\,dz
+\right|
+\le
+\pi\varepsilon
+\max_{|z-a|=\varepsilon,\ \operatorname{Im}z\ge0}
+|h(z)|
+\longrightarrow0.</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\lim_{\varepsilon\to0^+}
+\int_{c_{\varepsilon,a}}F(z)\,dz
+=
+-i\pi\operatorname{Res}(F,a).
+}</div>
+<p>如果改为上方逆时针小半圆，符号变为正；如果从下方绕行，参数化和方向又会改变符号。</p>
+<p>所以“实轴简单极点贡献半个留数”不是一个脱离轮廓方向即可使用的独立规则。必须先明确：</p>
+<ul>
+<li>极点阶数；</li>
+<li>从上方还是下方绕行；</li>
+<li>小圆弧从哪一端走向哪一端；</li>
+<li>整个闭合轮廓的方向。</li>
+</ul>
+
+
+
+
+   <nav class="turn"><a href="complex-15.html"><small>← 上一篇</small>复指数、Jordan 型估计与 Fourier 积分</a><a href="complex-17.html"><small>下一篇 →</small>Riemann 曲面：从多值函数到新的底层空间</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

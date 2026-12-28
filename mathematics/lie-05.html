@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>矩阵李群的具体例子 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item here" href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　02 </div>
+   <h1>矩阵李群的具体例子</h1>
+   <h2>5　矩阵李群与矩阵李代数</h2>
+<h3>5.1 环境矩阵空间与切空间之间的具体线性同构</h3>
+<p><span class="tex">M_n(\mathbb R)</span> 是有限维实向量空间。</p>
+<p>固定</p>
+<div class="tex">A\in M_n(\mathbb R).</div>
+<p>定义线性映射</p>
+<div class="tex">\iota_A:
+M_n(\mathbb R)\to T_A M_n(\mathbb R)</div>
+<p>为</p>
+<div class="tex">\iota_A(H)
+=
+\left.\frac{d}{dt}\right|_{t=0}(A+tH).</div>
+<p>这个映射是线性同构。</p>
+<p>因此，当 <span class="tex">G\subseteq M_n(\mathbb R)</span> 是嵌入矩阵李群时，包含映射</p>
+<div class="tex">j:G\hookrightarrow M_n(\mathbb R)</div>
+<p>在 <span class="tex">A\in G</span> 处的微分为</p>
+<div class="tex">dj_A:T_AG\to T_A M_n(\mathbb R).</div>
+<p>若把 <span class="tex">T_AG</span> 中的切向量写成矩阵 <span class="tex">H\in M_n(\mathbb R)</span>，其严格含义是：先使用 <span class="tex">dj_A</span> 把该切向量送入 <span class="tex">T_A M_n(\mathbb R)</span>，再使用 <span class="tex">\iota_A^{-1}</span> 得到矩阵 <span class="tex">H</span>。</p>
+<p>后文每当需要由矩阵表示切向量时，都应由当前公式附近的包含映射和 <span class="tex">\iota_A</span> 说明这一表示，而不是依赖一个永久生效的省略规则。</p>
+<h3>5.2 <span class="tex">GL(n,\mathbb R)</span> 的李代数</h3>
+<p>因为 <span class="tex">GL(n,\mathbb R)</span> 是 <span class="tex">M_n(\mathbb R)</span> 的开子集，</p>
+<div class="tex">T_I GL(n,\mathbb R)\cong M_n(\mathbb R).</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\mathfrak{gl}(n,\mathbb R)
+=
+M_n(\mathbb R)
+}</div>
+<p>在上述标准识别下成立。</p>
+<h3>5.3 矩阵群的左不变向量场</h3>
+<p>固定</p>
+<div class="tex">X\in T_I G\subseteq M_n(\mathbb R).</div>
+<p>对矩阵李群 <span class="tex">G</span>，</p>
+<div class="tex">L_A(B)=AB.</div>
+<p>于是</p>
+<div class="tex">d(L_A)_I(X)=AX.</div>
+<p>所以对应的左不变向量场为</p>
+<div class="tex">X^L(A)=AX.</div>
+<h3>5.4 矩阵李括号</h3>
+<p>对</p>
+<div class="tex">X,Y\in\mathfrak g\subseteq M_n(\mathbb R),</div>
+<p>相应左不变向量场满足</p>
+<div class="tex">X^L(A)=AX,
+\qquad
+Y^L(A)=AY.</div>
+<p>由于</p>
+<div class="tex">D(Y^L)_A(H)=HY,</div>
+<p>以及</p>
+<div class="tex">D(X^L)_A(H)=HX,</div>
+<p>所以</p>
+<div class="tex">\begin{aligned}
+[X^L,Y^L](A)
+&amp;=
+D(Y^L)_A(X^L(A))
+-
+D(X^L)_A(Y^L(A))\\
+&amp;=
+(AX)Y-(AY)X\\
+&amp;=
+A(XY-YX).
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+[X,Y]=XY-YX
+}</div>
+<p>是矩阵李代数的李括号。</p>
+<h2>6　典型矩阵李群的李代数</h2>
+<h3>6.1 特殊线性群</h3>
+<p>定义</p>
+<div class="tex">SL(n,\mathbb R)
+=
+\{A\in GL(n,\mathbb R):\det A=1\}.</div>
+<p>取光滑曲线</p>
+<div class="tex">\gamma:(-\varepsilon,\varepsilon)\to SL(n,\mathbb R)</div>
+<p>满足</p>
+<div class="tex">\gamma(0)=I,
+\qquad
+\gamma'(0)=X.</div>
+<p>因为</p>
+<div class="tex">\det\gamma(t)=1,</div>
+<p>求导得到</p>
+<div class="tex">D(\det)_I(X)=0.</div>
+<p>而</p>
+<div class="tex">D(\det)_I(X)=\operatorname{tr}(X).</div>
+<p>所以</p>
+<div class="tex">\boxed{
+\mathfrak{sl}(n,\mathbb R)
+=
+\{X\in M_n(\mathbb R):\operatorname{tr}X=0\}.
+}</div>
+<h3>6.2 正交群与特殊正交群</h3>
+<p>定义</p>
+<div class="tex">O(n)
+=
+\{A\in GL(n,\mathbb R):A^TA=I\},</div>
+<p>以及</p>
+<div class="tex">SO(n)
+=
+\{A\in O(n):\det A=1\}.</div>
+<p>取</p>
+<div class="tex">\gamma(0)=I,
+\qquad
+\gamma'(0)=X.</div>
+<p>由</p>
+<div class="tex">\gamma(t)^T\gamma(t)=I</div>
+<p>求导：</p>
+<div class="tex">X^T+X=0.</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\mathfrak{so}(n)
+=
+\{X\in M_n(\mathbb R):X^T=-X\}.
+}</div>
+<h3>6.3 <span class="tex">SO(2)</span></h3>
+<p>所有 <span class="tex">2\times2</span> 反对称矩阵都形如</p>
+<div class="tex">\omega
+\begin{pmatrix}
+0&amp;-1\\
+1&amp;0
+\end{pmatrix}.</div>
+<p>因此 <span class="tex">\mathfrak{so}(2)</span> 是一维实向量空间。</p>
+<p>定义</p>
+<div class="tex">J=
+\begin{pmatrix}
+0&amp;-1\\
+1&amp;0
+\end{pmatrix}.</div>
+<p>则</p>
+<div class="tex">\mathfrak{so}(2)=\mathbb RJ.</div>
+<p>旋转曲线</p>
+<div class="tex">R(t)
+=
+\begin{pmatrix}
+\cos t&amp;-\sin t\\
+\sin t&amp;\cos t
+\end{pmatrix}</div>
+<p>满足</p>
+<div class="tex">R(0)=I,
+\qquad
+R'(0)=J.</div>
+<p>因此 <span class="tex">J</span> 是单位旋转处的一个切向量。</p>
+
+
+
+
+   <nav class="turn"><a href="lie-01.html"><small>← 上一篇</small>从群到左不变场</a><a href="lie-07.html"><small>下一篇 →</small>一参数子群与矩阵指数</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

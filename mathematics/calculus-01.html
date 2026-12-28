@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧氏空间和多元极限 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>多元微积分 · 7 篇</summary><div><a class="item here" href="calculus-01.html"><em>01</em><span>欧氏空间和多元极限</span></a><a class="item " href="calculus-04.html"><em>02</em><span>从方向导数到链式法则</span></a><a class="item " href="calculus-06.html"><em>03</em><span>高阶微分、近似与极值</span></a><a class="item " href="calculus-10.html"><em>04</em><span>逆映射、隐函数与水平集</span></a><a class="item " href="calculus-13.html"><em>05</em><span>重积分与变量替换</span></a><a class="item " href="calculus-16.html"><em>06</em><span>曲线积分与曲面积分</span></a><a class="item " href="calculus-18.html"><em>07</em><span>从 Green 公式到 Stokes 定理</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　01 </div>
+   <h1>欧氏空间和多元极限</h1>
+   <h2>1　课程总路线</h2>
+<h3>1.1 一元分析基础</h3>
+<p>后续多元分析依赖以下一元内容：</p>
+<ol>
+<li>实数完备性；</li>
+<li>数列与函数极限；</li>
+<li>连续与一致连续；</li>
+<li>导数与中值定理；</li>
+<li>Taylor 定理；</li>
+<li>Riemann 积分；</li>
+<li>函数列与一致收敛。</li>
+</ol>
+<h3>1.2 多元微积分主线</h3>
+<p>本课程当前主线为：</p>
+<div class="tex">\mathbb R^n
+\to
+\text{极限与连续}
+\to
+\text{Fréchet 导数}
+\to
+\text{Jacobian}
+\to
+\text{链式法则}
+\to
+\text{高阶导数}
+\to
+\text{Taylor}</div>
+<p>再进入：</p>
+<div class="tex">\text{极值}
+\to
+\text{Lagrange}
+\to
+\text{逆函数定理}
+\to
+\text{隐函数定理}
+\to
+\text{正则值与流形}.</div>
+<p>随后继续：</p>
+<div class="tex">\text{多元积分}
+\to
+\text{变量替换}
+\to
+\text{曲线/曲面积分}
+\to
+\text{Green/Gauss/Stokes}.</div>
+<h2>2　欧氏空间 <span class="tex">\mathbb R^n</span> 的基础结构</h2>
+<h3>2.1 点与向量</h3>
+<p>集合</p>
+<div class="tex">\mathbb R^n
+=
+\{(x_1,\dots,x_n):x_i\in\mathbb R\}</div>
+<p>既可作为点的坐标集合，也可作为向量空间。</p>
+<p>在本课程的欧氏空间模型中，底层点集与平移向量空间都使用 <span class="tex">\mathbb R^n</span>。若</p>
+<div class="tex">p,q\in\mathbb R^n</div>
+<p>在某段论证中被解释为两个点，则</p>
+<div class="tex">q-p\in\mathbb R^n</div>
+<p>表示从点 <span class="tex">p</span> 指向点 <span class="tex">q</span> 的位移向量。</p>
+<p>虽然点与向量在这个模型中都用实数 <span class="tex">n</span> 元组表示，正文仍会在需要处明确当前对象的角色，而不把这种识别当作可任意省略说明的约定。</p>
+<h3>2.2 范数</h3>
+<p>欧氏范数定义为</p>
+<div class="tex">\|x\|
+=
+\sqrt{x_1^2+\cdots+x_n^2}.</div>
+<p>满足：</p>
+<div class="tex">\|x\|\ge0,</div>
+<div class="tex">\|x\|=0\iff x=0,</div>
+<div class="tex">\|\lambda x\|=|\lambda|\|x\|,</div>
+<div class="tex">\|x+y\|\le\|x\|+\|y\|.</div>
+<h3>2.3 距离</h3>
+<p>定义</p>
+<div class="tex">d(p,q)=\|p-q\|.</div>
+<p>于是多元极限中的“趋近”全部由距离表达。</p>
+<h3>2.4 点列收敛</h3>
+<p>点列</p>
+<div class="tex">x_k\in\mathbb R^n</div>
+<p>收敛到 <span class="tex">a\in\mathbb R^n</span>，定义为</p>
+<div class="tex">\|x_k-a\|\to0.</div>
+<p>等价地，对每个坐标 <span class="tex">i</span>，</p>
+<div class="tex">(x_k)_i\to a_i.</div>
+<h2>3　多元极限、开集与连续性</h2>
+<h3>3.1 开球</h3>
+<p>设 <span class="tex">a\in\mathbb R^n</span>，<span class="tex">r&gt;0</span>。定义</p>
+<div class="tex">B(a,r)
+=
+\{x\in\mathbb R^n:\|x-a\|&lt;r\}.</div>
+<h3>3.2 开集</h3>
+<p>集合 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，是指：</p>
+<div class="tex">\forall a\in U,\quad
+\exists r&gt;0,\quad
+B(a,r)\subseteq U.</div>
+<p>任意多个开集的并仍为开集；有限多个开集的交仍为开集。</p>
+<h3>3.3 邻域</h3>
+<p>集合 <span class="tex">N\subseteq\mathbb R^n</span> 是点 <span class="tex">a</span> 的邻域，是指存在 <span class="tex">r&gt;0</span>，使得</p>
+<div class="tex">B(a,r)\subseteq N.</div>
+<p>邻域本身不要求是开集。</p>
+<h3>3.4 多元函数极限</h3>
+<p>设 <span class="tex">U\subseteq\mathbb R^n</span>，取聚点 <span class="tex">a\in\mathbb R^n</span> 满足每个以 <span class="tex">a</span> 为中心的开球都与 <span class="tex">U\setminus\{a\}</span> 相交，并设</p>
+<div class="tex">F:U\to\mathbb R^m</div>
+<p>是一个映射。给定</p>
+<div class="tex">b\in\mathbb R^m,</div>
+<p>定义</p>
+<div class="tex">\lim_{x\to a}F(x)=b</div>
+<p>为：</p>
+<div class="tex">\forall\varepsilon&gt;0,\quad
+\exists\delta&gt;0,</div>
+<p>只要</p>
+<div class="tex">0&lt;\|x-a\|&lt;\delta,</div>
+<p>就有</p>
+<div class="tex">\|F(x)-b\|&lt;\varepsilon.</div>
+<h3>3.5 路径检验的逻辑</h3>
+<p>若沿两条趋近路径得到不同极限，则多元极限不存在。</p>
+<p>但检查有限条路径得到相同结果，不能证明多元极限存在，因为多元极限要求对整个去心邻域中的所有点统一控制。</p>
+<p>例：</p>
+<div class="tex">f(x,y)=\frac{xy}{x^2+y^2}.</div>
+<p>沿 <span class="tex">y=x</span>：</p>
+<div class="tex">f(x,x)=\frac12.</div>
+<p>沿 <span class="tex">y=-x</span>：</p>
+<div class="tex">f(x,-x)=-\frac12.</div>
+<p>因此原点处极限不存在。</p>
+<h3>3.6 连续性</h3>
+<p>设</p>
+<div class="tex">F:U\to\mathbb R^m,\qquad a\in U.</div>
+<p><span class="tex">F</span> 在 <span class="tex">a</span> 连续，定义为：</p>
+<div class="tex">\lim_{x\to a}F(x)=F(a).</div>
+<p>等价地：</p>
+<div class="tex">\forall\varepsilon&gt;0,\quad
+\exists\delta&gt;0,</div>
+<p>若</p>
+<div class="tex">x\in U,\qquad \|x-a\|&lt;\delta,</div>
+<p>则</p>
+<div class="tex">\|F(x)-F(a)\|&lt;\varepsilon.</div>
+<h3>3.7 序列刻画</h3>
+<p>在欧氏空间中，<span class="tex">F</span> 在 <span class="tex">a</span> 连续，当且仅当对任何点列 <span class="tex">x_k\to a</span>，都有</p>
+<div class="tex">F(x_k)\to F(a).</div>
+
+
+
+
+   <nav class="turn"><a href="index.html#calculus">返回系列目录</a><a href="calculus-04.html"><small>下一篇 →</small>从方向导数到链式法则</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勒让德变换，从切线到对偶空间 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>变分与辛几何 · 5 篇</summary><div><a class="item " href="variation.html"><em>01</em><span>扰动一条曲线，泛函怎样变化？</span></a><a class="item here" href="legendre.html"><em>02</em><span>勒让德变换，从切线到对偶空间</span><i>实验</i></a><a class="item " href="hamilton.html"><em>03</em><span>从作用量到哈密顿方程</span><i>实验</i></a><a class="item " href="symplectic.html"><em>04</em><span>从余切丛进入辛几何</span></a><a class="item " href="moser.html"><em>05</em><span>Moser 方法与拉格朗日子流形</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#mechanics">变分与辛几何</a>　/　02 <a class="jump" href="#experiment">动手试试 ↓</a></div>
+   <h1>勒让德变换，从切线到对偶空间</h1>
+   <p><strong>贯穿全文的问题</strong>　给定斜率 <span class="tex">p</span>，怎样找到凸函数图像下方最高的那条斜率为 <span class="tex">p</span> 的直线？它在哪里接触曲线？</p>
+<p>前一个问题决定变换后的函数值 <span class="tex">g(p)</span>，后一个问题解释为什么在适当条件下 <span class="tex">g'(p)</span> 恰好等于切点的横坐标。</p>
+<section id="experiment" class="lab" data-lab="dual" ><noscript>开启 JavaScript 可操作交互图。</noscript></section><h2>1　从切线得到上确界公式</h2>
+<p>把斜率为 <span class="tex">p</span> 的直线写为 <span class="tex">y=px-c</span>。要求它始终位于曲线 <span class="tex">y=f(x)</span> 下方或与曲线接触，就要满足</p>
+<div class="tex">px-c\le f(x)\quad\text{对所有 }x\text{ 成立}.</div>
+<p>也就是说，<span class="tex">c</span> 必须是所有 <span class="tex">px-f(x)</span> 的上界。直线越高，<span class="tex">c</span> 越小，所以应取最小的上界</p>
+<div class="tex">\boxed{g(p)=f^*(p)=\sup_x\{px-f(x)\}}.</div>
+<p>这就是勒让德–芬切尔变换。若上确界有限，直线的纵截距为 <span class="tex">-g(p)</span>。若上确界在 <span class="tex">x_*</span> 处取得且 <span class="tex">f</span> 可微，直线就在这里与曲线相切。</p>
+<h3>例子：抛物线</h3>
+<p>取 <span class="tex">f(x)=x^2</span>，配方得到</p>
+<div class="tex">px-x^2=\frac{p^2}{4}-\left(x-\frac p2\right)^2.</div>
+<p>因此最大值点为 <span class="tex">x_*(p)=p/2</span>，最大值为 <span class="tex">g(p)=p^2/4</span>。例如 <span class="tex">p=4</span> 时，切点为 <span class="tex">(2,4)</span>，切线为 <span class="tex">y=4x-4</span>。</p>
+<p>反过来，固定横坐标 <span class="tex">x</span>，取所有切线在这里的最高值，就能恢复抛物线。</p>
+<div class="tex">\sup_p\left(px-\frac{p^2}{4}\right)
+=\sup_p\left(x^2-\frac{(p-2x)^2}{4}\right)=x^2.</div>
+<p>一般地，有限维空间上的正常、下半连续凸函数满足 <span class="tex">f^{**}=f</span>。这里“正常”指函数不取 <span class="tex">-\infty</span>，且至少在一点取有限值。</p>
+<h2>2　<span class="tex">p</span> 和 <span class="tex">x</span> 都是自变量吗？</h2>
+<p>设 <span class="tex">V</span> 是有限维实向量空间，<span class="tex">V^*=\operatorname{Hom}(V,\mathbb R)</span> 是其对偶空间。取实值函数 <span class="tex">f:V\to\mathbb R</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>自变量</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">f(x)</span></td>
+<td><span class="tex">x\in V</span></td>
+<td>原函数值</td>
+</tr>
+<tr>
+<td><span class="tex">\langle p,x\rangle=p(x)</span></td>
+<td><span class="tex">p\in V^*,\ x\in V</span></td>
+<td>线性函数 <span class="tex">p</span> 在 <span class="tex">x</span> 处的值</td>
+</tr>
+<tr>
+<td><span class="tex">F(p,x)=p(x)-f(x)</span></td>
+<td><span class="tex">p,x</span> 独立</td>
+<td>待优化的量</td>
+</tr>
+<tr>
+<td><span class="tex">F_p(x)=F(p,x)</span></td>
+<td><span class="tex">x</span></td>
+<td>固定 <span class="tex">p</span> 后的函数</td>
+</tr>
+<tr>
+<td><span class="tex">g(p)=\sup_x F_p(x)</span></td>
+<td><span class="tex">p</span></td>
+<td>上确界，可能为 <span class="tex">+\infty</span></td>
+</tr>
+</tbody></table></div>
+<p>一个线性函数 <span class="tex">p</span> 本身可以作为另一个函数 <span class="tex">g</span> 的输入。求上确界时让 <span class="tex">x</span> 遍历整个空间。若存在唯一最大值点，记为 <span class="tex">x_*(p)</span>，于是</p>
+<div class="tex">\boxed{g(p)=\langle p,x_*(p)\rangle-f(x_*(p))}.</div>
+<p><strong>最大值点和最大值要分开。</strong> 前者属于 <span class="tex">V</span>，后者是一个数。把 <span class="tex">x_*(p)</span> 简写为 <span class="tex">x</span> 时，容易忽略它已经由 <span class="tex">p</span> 确定。</p>
+<h2>3　为什么对偶配对能按普通乘法求导？</h2>
+<p>选基 <span class="tex">e_1,\ldots,e_n</span> 及对偶基 <span class="tex">e^1,\ldots,e^n</span>，满足 <span class="tex">e^i(e_j)=\delta^i_j</span>。写成</p>
+<div class="tex">x=\sum_j x^j e_j,\qquad p=\sum_j p_j e^j.</div>
+<p>这里 <span class="tex">x^j</span> 的上标是坐标编号。由于 <span class="tex">p_j=p(e_j)</span> 和 <span class="tex">x^j</span> 都是实数，线性性给出</p>
+<div class="tex">p(x)=p\left(\sum_j x^j e_j\right)
+=\sum_j x^j p(e_j)=\sum_j p_jx^j.</div>
+<p>整个配对是对线性函数求值，展开后每项都是实数乘法。配对天然存在，无须指定内积。</p>
+<p>固定 <span class="tex">p</span> 后，各 <span class="tex">p_j</span> 都是常数。用 <span class="tex">j</span> 表示求和指标，<span class="tex">i</span> 表示求导方向，就有</p>
+<div class="tex">\frac{\partial F_p}{\partial x^i}
+=\sum_j p_j\frac{\partial x^j}{\partial x^i}
+-\frac{\partial f}{\partial x^i}
+=\sum_j p_j\delta_i^j-\frac{\partial f}{\partial x^i}
+=p_i-\frac{\partial f}{\partial x^i}.</div>
+<p>只有 <span class="tex">j=i</span> 的那一项留下来。例如对 <span class="tex">3x^1+5x^2</span> 关于 <span class="tex">x^2</span> 求偏导，就得到 <span class="tex">5</span>。</p>
+<h2>4　不选坐标时，<span class="tex">df_x</span> 属于哪里？</h2>
+<p><span class="tex">df_x</span> 中的 <span class="tex">x</span> 是求微分的基点。按流形记法，<span class="tex">df_x:T_xV\to\mathbb R</span>，所以 <span class="tex">df_x\in T_x^*V</span>。</p>
+<p>取 <span class="tex">x,v\in V</span>。曲线 <span class="tex">t\mapsto x+tv</span> 在 <span class="tex">t=0</span> 经过 <span class="tex">x</span>，其速度定义了自然同构</p>
+<div class="tex">\iota_x:V\to T_xV,\qquad
+v\mapsto\left.\frac{d}{dt}\right|_{0}(x+tv).</div>
+<p>在线性坐标中，这条曲线的速度分量恰好是 <span class="tex">v^1,\ldots,v^n</span>。每个切向量都有唯一一组这样的分量，所以该映射是同构。</p>
+<p>对 <span class="tex">\iota_x</span> 取对偶，得到 <span class="tex">\iota_x^*:T_x^*V\to V^*</span>，它把 <span class="tex">\alpha</span> 送到 <span class="tex">\alpha\circ\iota_x</span>。为明确区分空间，记</p>
+<div class="tex">Df(x)=\iota_x^*(df_x),\qquad
+Df(x)[v]=\left.\frac{d}{dt}\right|_0 f(x+tv).</div>
+<p>固定线性函数 <span class="tex">p</span>，直接计算</p>
+<div class="tex">Dp(x)[v]=\lim_{t\to0}\frac{p(x+tv)-p(x)}t=p(v).</div>
+<p>因此 <span class="tex">DF_p(x)=p-Df(x)</span>。驻点条件就是</p>
+<div class="tex">\boxed{p=Df(x)\in V^*}.</div>
+<p>常见写法 <span class="tex">p=df_x</span> 省略了上述自然同构。若还要把微分表示成梯度向量，则需要指定内积。</p>
+<h2>5　驻点为什么给出上确界？</h2>
+<p>可微凸函数在任一点 <span class="tex">x</span> 都满足支撑不等式</p>
+<div class="tex">f(y)\ge f(x)+Df(x)[y-x]\quad(\forall y\in V).</div>
+<p>取 <span class="tex">p=Df(x)</span>，移项得到 <span class="tex">p(y)-f(y)\le p(x)-f(x)</span>。这直接证明 <span class="tex">x</span> 是全局最大值点。严格凸性进一步保证唯一性。</p>
+<p>根据上确界定义，任意 <span class="tex">p,x</span> 都满足 <strong>Fenchel–Young 不等式</strong></p>
+<div class="tex">f(x)+g(p)\ge\langle p,x\rangle.</div>
+<p>结合驻点条件和上面的证明，对可微凸函数有</p>
+<div class="tex">\boxed{f(x)+g(p)=\langle p,x\rangle\iff p=Df(x)}.</div>
+<p><strong>存在性要单独检查。</strong> 例如 <span class="tex">f(x)=e^x</span> 光滑且严格凸，但 <span class="tex">p=0</span> 时 <span class="tex">\sup_x(-e^x)=0</span>，没有有限的 <span class="tex">x</span> 取得它。若 <span class="tex">p</span> 在 <span class="tex">Df</span> 的像中且 <span class="tex">Df</span> 可逆，就能写 <span class="tex">x_*(p)=(Df)^{-1}(p)</span>。</p>
+<h2>6　为什么两个导数互为反函数？</h2>
+<p>一维情形下，假设 <span class="tex">f'</span> 在所讨论的区间上有光滑逆映射。由 <span class="tex">p=f'(x_*(p))</span> 和链式法则，</p>
+<div class="tex">\begin{aligned}
+g'(p)&amp;=\frac{d}{dp}\big[p\,x_*(p)-f(x_*(p))\big]\\
+&amp;=x_*(p)+\big[p-f'(x_*(p))\big]x_*'(p)\\
+&amp;=x_*(p).
+\end{aligned}</div>
+<p>于是 <span class="tex">g'(f'(x))=x</span>，同时 <span class="tex">f'(g'(p))=p</span>。这正是反函数的定义。</p>
+<div class="tex">\boxed{g'=(f')^{-1}},\qquad
+\boxed{g''(p)=1/f''(x)}.</div>
+<p>第二式由第一式的复合恒等式求导得到，要求对应点上二阶导数存在且 <span class="tex">f''(x)\ne0</span>。一阶导数作为映射互逆，二阶导数在对应点的数值互为倒数。</p>
+<h3>二维验算</h3>
+<p>取 <span class="tex">f(x)=(x^1)^2+2(x^2)^2</span>。驻点方程为 <span class="tex">p_1=2x^1,\ p_2=4x^2</span>。代入得</p>
+<div class="tex">x_*(p)=\left(\frac{p_1}{2},\frac{p_2}{4}\right),\qquad
+g(p)=\frac{p_1^2}{4}+\frac{p_2^2}{8}.</div>
+<p>对 <span class="tex">g</span> 分别求偏导，恰好恢复 <span class="tex">x_*(p)</span> 的两个分量。一般地，在光滑可逆的情形下，通过 <span class="tex">V^{**}\cong V</span> 有 <span class="tex">Dg(p)=x_*(p)</span>，对应点的 Hessian 矩阵互逆。</p>
+<h2>7　部分变量的勒让德变换</h2>
+<p>给定曲面 <span class="tex">z=f(x,y)</span>，固定 <span class="tex">y=y_0</span>，得到截面曲线 <span class="tex">z=f(x,y_0)</span>。若用斜率 <span class="tex">p</span> 标记这条曲线上的切点，怎样同时记住它属于哪个截面？保留 <span class="tex">y_0</span> 即可。让 <span class="tex">y_0</span> 遍历所有截面，就得到以 <span class="tex">(p,y)</span> 为自变量的函数。</p>
+<h3>从截面切线到变换公式</h3>
+<p>沿用第 1 节的符号约定，只对 <span class="tex">x</span> 取上确界，定义部分勒让德变换</p>
+<div class="tex">g(p,y)=\sup_x\{px-f(x,y)\}.</div>
+<p>若每个截面光滑、严格凸，且上确界在内部点 <span class="tex">x_*(p,y)</span> 取得，则</p>
+<div class="tex">p=f_x(x_*,y),\qquad g(p,y)=p x_*-f(x_*,y).</div>
+<p>用 <span class="tex">X</span> 表示切线上的横坐标，切线方程为</p>
+<div class="tex">z=f(x_*,y)+p(X-x_*)=pX-g(p,y).</div>
+<p>所以 <span class="tex">-g(p,y)</span> 是该截面内切线的纵截距。若每个截面都是有限可微凸函数，则每一点都有支撑切线，取这些直线的上包络即可恢复原函数</p>
+<div class="tex">f(x,y)=\sup_p\{px-g(p,y)\}.</div>
+<h3>保留 <span class="tex">y</span>，为什么对 <span class="tex">y</span> 的偏导会变号？</h3>
+<p>假设 <span class="tex">x_*</span> 可光滑反解，以下简写为 <span class="tex">x=x_*(p,y)</span>。在对应点上，</p>
+<div class="tex">\begin{aligned}
+df&amp;=p\,dx+f_y\,dy,\\
+dg&amp;=d(px)-df\\
+  &amp;=x\,dp+p\,dx-p\,dx-f_y\,dy\\
+  &amp;=x\,dp-f_y\,dy.
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{g_p(p,y)=x_*(p,y),\qquad g_y(p,y)=-f_y(x_*(p,y),y).}</div>
+<p>求 <span class="tex">g_y</span> 时固定 <span class="tex">p</span>，求 <span class="tex">f_y</span> 时固定 <span class="tex">x</span>。固定斜率并改变截面时，切点通常会移动。链式法则显示，切点移动带来的两项恰好抵消</p>
+<div class="tex">\left.\frac{\partial g}{\partial y}\right|_p
+=(p-f_x)\left.\frac{\partial x_*}{\partial y}\right|_p-f_y=-f_y.</div>
+<h3>例子　带有耦合项的二次函数</h3>
+<p>取 <span class="tex">f(x,y)=\tfrac12x^2+xy+y^2</span>。由 <span class="tex">p=x+y</span> 得 <span class="tex">x_*=p-y</span>，代入可得</p>
+<div class="tex">\begin{aligned}
+g(p,y)&amp;=p(p-y)-\left[\tfrac12(p-y)^2+(p-y)y+y^2\right]\\
+&amp;=\tfrac12p^2-py-\tfrac12y^2.
+\end{aligned}</div>
+<p>验算得 <span class="tex">g_p=p-y=x_*</span>，而 <span class="tex">g_y=-p-y=-(x_*+2y)=-f_y(x_*,y)</span>。例如固定 <span class="tex">p=3</span>，当 <span class="tex">y</span> 从 <span class="tex">1</span> 增至 <span class="tex">2</span>，切点的横坐标就从 <span class="tex">2</span> 减至 <span class="tex">1</span>。</p>
+<h3>向量空间中的偏微分</h3>
+<p>设 <span class="tex">f:V\times W\to\mathbb R</span> 光滑，<span class="tex">V,W</span> 为有限维实向量空间。利用第 4 节的典范同构，将 <span class="tex">df_{(x,y)}</span> 识别为 <span class="tex">V^*\times W^*</span> 中的一对线性泛函。它们分别作用于 <span class="tex">v\in V</span> 和 <span class="tex">w\in W</span>，</p>
+<div class="tex">\begin{aligned}
+D_1f(x,y)[v]&amp;=\left.\frac{d}{ds}\right|_{s=0}f(x+sv,y),\\
+D_2f(x,y)[w]&amp;=\left.\frac{d}{ds}\right|_{s=0}f(x,y+sw).
+\end{aligned}</div>
+<p>全部变换使用 <span class="tex">(D_1f,D_2f)</span>。部分勒让德映射保留第二个分量 <span class="tex">y</span>，</p>
+<div class="tex">\begin{aligned}
+\mathcal F_1f:V\times W&amp;\longrightarrow V^*\times W,\\
+(x,y)&amp;\longmapsto(D_1f(x,y),y).
+\end{aligned}</div>
+<p>在光滑可逆的范围内，变换后的函数为 <span class="tex">g(p,y)=\langle p,x_*\rangle-f(x_*,y)</span>。通过 <span class="tex">V^{**}\cong V</span>，仍有 <span class="tex">D_1g=x_*</span> 和 <span class="tex">D_2g=-D_2f(x_*,y)</span>。</p>
+<h3>局部反解需要检查哪个矩阵？</h3>
+<p>在坐标中，部分勒让德映射的雅可比矩阵为</p>
+<div class="tex">J=\begin{pmatrix}f_{xx}&amp;f_{xy}\\0&amp;I\end{pmatrix},
+\qquad \det J=\det f_{xx}.</div>
+<p>由逆函数定理，只要 <span class="tex">f_{xx}</span> 在该点可逆，就能在附近光滑地解出 <span class="tex">x_*(p,y)</span>。例如 <span class="tex">f=\tfrac12(x+y)^2</span> 的整个 Hessian 矩阵两行相同，但 <span class="tex">f_{xx}=1</span>，仍有 <span class="tex">x_*=p-y</span> 和 <span class="tex">g=\tfrac12p^2-py</span>。</p>
+<p><strong>局部反解与取上确界是两个问题。</strong> 例如 <span class="tex">f=-x^2/2+y^2</span> 满足 <span class="tex">f_{xx}=-1</span>，可以解出 <span class="tex">x=-p</span>，但此处 <span class="tex">px-f</span> 取极小值，关于 <span class="tex">x</span> 的上确界为 <span class="tex">+\infty</span>。使用驻点公式时，要另行确认驻点给出全局最大值。</p>
+<h2>8　从勒让德变换到哈密顿力学</h2>
+<p>固定构型 <span class="tex">q\in Q</span>，只对速度 <span class="tex">v\in T_qQ</span> 做变换。动量 <span class="tex">p=D_vL(q,v)</span> 属于 <span class="tex">T_q^*Q</span>。若速度方向严格凸且可由动量光滑反解速度，则</p>
+<div class="tex">H(q,p)=\langle p,v(q,p)\rangle-L(q,v(q,p)).</div>
+<p>例如一维质点的质量 <span class="tex">m&gt;0</span>，势能为 <span class="tex">U(q)</span>，则</p>
+<div class="tex">L(q,v)=\tfrac12mv^2-U(q),\quad p=mv,\quad
+H(q,p)=\frac{p^2}{2m}+U(q).</div>
+<p>这里的勒让德映射把 <span class="tex">(q,v)\in TQ</span> 送到 <span class="tex">(q,p)\in T^*Q</span>。每次配对都发生在同一个基点 <span class="tex">q</span> 上。</p>
+<h3>从部分变换推导哈密顿正则方程</h3>
+<p>允许 <span class="tex">L(q,v,t)</span> 显含时间。第 7 节中的 <span class="tex">x</span> 对应速度 <span class="tex">v</span>，保留的变量对应 <span class="tex">(q,t)</span>。由 <span class="tex">p_i=\partial L/\partial v^i</span>，可得</p>
+<div class="tex">dH=\sum_i v^i\,dp_i-\sum_i\frac{\partial L}{\partial q^i}\,dq^i
+-\frac{\partial L}{\partial t}\,dt.</div>
+<p>沿满足欧拉–拉格朗日方程的轨迹，<span class="tex">v^i=\dot q^i</span> 且 <span class="tex">\dot p_i=\partial L/\partial q^i</span>。比较微分系数得到</p>
+<div class="tex">\boxed{\dot q^i=\frac{\partial H}{\partial p_i},\qquad
+\dot p_i=-\frac{\partial H}{\partial q^i}}.</div>
+<p>同时 <span class="tex">\partial H/\partial t=-\partial L/\partial t</span>。对前面的一维质点，<span class="tex">\dot q=p/m</span>，<span class="tex">\dot p=-U'(q)</span>，消去动量就得到 <span class="tex">m\ddot q=-U'(q)</span>。</p>
+<h3>为什么动量属于余切空间？</h3>
+<p>固定时间和基点 <span class="tex">q</span>，取 <span class="tex">v_q,w_q\in T_qQ</span>。在同一切空间内沿 <span class="tex">w_q</span> 改变速度，定义纤维导数</p>
+<div class="tex">\mathbb FL(v_q)[w_q]=
+\left.\frac{d}{ds}\right|_{s=0}L(v_q+s w_q).</div>
+<p>右侧关于 <span class="tex">w_q</span> 线性，因此 <span class="tex">\mathbb FL(v_q)\in T_q^*Q</span>。把各点的映射合起来得到</p>
+<div class="tex">\mathbb FL:TQ\longrightarrow T^*Q,\qquad
+(q^i,v^i)\longmapsto\left(q^i,\frac{\partial L}{\partial v^i}\right).</div>
+<p>记切丛和余切丛的投影分别为 <span class="tex">\tau_Q</span> 和 <span class="tex">\pi_Q</span>，则 <span class="tex">\pi_Q\circ\mathbb FL=\tau_Q</span>。若 <span class="tex">\mathbb FL</span> 是微分同胚，便可在整个余切丛上用反解的速度定义 <span class="tex">H</span>。</p>
+<p>同样的构造适用于任意向量丛 <span class="tex">E\to M</span>。对光滑函数 <span class="tex">F:E\to\mathbb R</span>，逐个限制到纤维 <span class="tex">E_q</span> 上求导，就得到保持基点的映射 <span class="tex">\mathbb FF:E\to E^*</span>。</p>
+<p><strong>与辛几何的联系。</strong> 对光滑 <span class="tex">f</span>，其微分的图像是 <span class="tex">T^*V</span> 中的拉格朗日子流形。令 <span class="tex">s(x)=df_x</span>，典范一形式为 <span class="tex">\theta</span>，取 <span class="tex">\omega=-d\theta</span>。由 <span class="tex">s^*\theta=df</span> 得</p>
+<div class="tex">s^*\omega=-d(df)=0.</div>
+<p>图像的维数又恰好是 <span class="tex">T^*V</span> 维数的一半。这说明前面得到的关系 <span class="tex">p=Df(x)</span> 在余切丛中具有明确的几何意义。</p>
+
+
+
+
+   <nav class="turn"><a href="variation.html"><small>← 上一篇</small>扰动一条曲线，泛函怎样变化？</a><a href="hamilton.html"><small>下一篇 →</small>从作用量到哈密顿方程</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

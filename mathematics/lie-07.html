@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一参数子群与矩阵指数 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item here" href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　03 </div>
+   <h1>一参数子群与矩阵指数</h1>
+   <h2>7　一参数子群</h2>
+<h3>7.1 定义</h3>
+<p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。</p>
+<p>一个一参数子群是一个光滑群同态</p>
+<div class="tex">\gamma:(\mathbb R,+)\to G.</div>
+<p>因此对所有 <span class="tex">s,t\in\mathbb R</span>，</p>
+<div class="tex">\gamma(s+t)=\gamma(s)\gamma(t).</div>
+<p>由于群同态把单位元映到单位元，</p>
+<div class="tex">\gamma(0)=e_G.</div>
+<p>这个结论也可以直接由</p>
+<div class="tex">\gamma(0)=\gamma(0+0)=\gamma(0)^2</div>
+<p>以及群中的消去律得到。</p>
+<h3>7.2 一参数子群由初速度决定</h3>
+<p>设</p>
+<div class="tex">\gamma:(\mathbb R,+)\to G</div>
+<p>是一参数子群，并定义</p>
+<div class="tex">X:=\gamma'(0)\in T_{e_G}G.</div>
+<p>对任意固定 <span class="tex">t\in\mathbb R</span>，</p>
+<div class="tex">\gamma(t+s)=\gamma(t)\gamma(s)
+=
+L_{\gamma(t)}(\gamma(s)).</div>
+<p>对变量 <span class="tex">s</span> 在 <span class="tex">s=0</span> 处求导，得到</p>
+<div class="tex">\gamma'(t)
+=
+d(L_{\gamma(t)})_{e_G}(X).</div>
+<p>定义由 <span class="tex">X</span> 生成的左不变向量场</p>
+<div class="tex">X^L(g):=d(L_g)_{e_G}(X).</div>
+<p>于是</p>
+<div class="tex">\gamma'(t)=X^L(\gamma(t)),
+\qquad
+\gamma(0)=e_G.</div>
+<p>由常微分方程解的唯一性，一参数子群由其初速度</p>
+<div class="tex">\gamma'(0)\in T_{e_G}G</div>
+<p>唯一确定。</p>
+<h2>8　指数映射</h2>
+<h3>8.1 指数映射的定义</h3>
+<p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。</p>
+<p>给定</p>
+<div class="tex">X\in T_{e_G}G.</div>
+<p>存在唯一一参数子群</p>
+<div class="tex">\gamma_X:\mathbb R\to G</div>
+<p>满足</p>
+<div class="tex">\gamma_X'(0)=X.</div>
+<p>定义李群 <span class="tex">G</span> 的指数映射</p>
+<div class="tex">\exp_G:T_{e_G}G\to G</div>
+<p>为</p>
+<div class="tex">\exp_G(X):=\gamma_X(1).</div>
+<p>本文件在涉及李群指数映射时保留群下标 <span class="tex">G</span>；若同时出现另一个李群 <span class="tex">H</span>，它的指数映射写作</p>
+<div class="tex">\exp_H:T_{e_H}H\to H.</div>
+<h3>8.2 一参数子群与指数映射</h3>
+<p>设</p>
+<div class="tex">X\in T_{e_G}G.</div>
+<p>由指数映射定义和一参数子群的唯一性，对任意 <span class="tex">t\in\mathbb R</span>，</p>
+<div class="tex">\boxed{
+\gamma_X(t)=\exp_G(tX).
+}</div>
+<p>并且对任意 <span class="tex">s,t\in\mathbb R</span>，</p>
+<div class="tex">\exp_G((s+t)X)
+=
+\exp_G(sX)\exp_G(tX).</div>
+<p>一般不能由此推出</p>
+<div class="tex">\exp_G(X+Y)
+=
+\exp_G(X)\exp_G(Y)</div>
+<p>对任意 <span class="tex">X,Y\in T_{e_G}G</span> 成立。</p>
+<p>在矩阵李群中，若</p>
+<div class="tex">[X,Y]_{\operatorname{Lie}(G)}=0,</div>
+<p>则 <span class="tex">X</span> 与 <span class="tex">Y</span> 的矩阵表示可交换，并且有</p>
+<div class="tex">\exp_G(X+Y)
+=
+\exp_G(X)\exp_G(Y).</div>
+<h3>8.3 指数映射在原点处的微分</h3>
+<p>指数映射</p>
+<div class="tex">\exp_G:T_{e_G}G\to G</div>
+<p>满足</p>
+<div class="tex">\exp_G(0)=e_G.</div>
+<p>因此它在</p>
+<div class="tex">0\in T_{e_G}G</div>
+<p>处的微分为</p>
+<div class="tex">d(\exp_G)_0:
+T_0(T_{e_G}G)
+\to
+T_{e_G}G.</div>
+<p>由于 <span class="tex">T_{e_G}G</span> 本身是有限维实向量空间，定义线性同构</p>
+<div class="tex">\iota_0:
+T_{e_G}G
+\to
+T_0(T_{e_G}G),
+\qquad
+\iota_0(X)
+=
+\left.\frac{d}{dt}\right|_{t=0}(tX).</div>
+<p>在这个明确的同构下，</p>
+<div class="tex">d(\exp_G)_0\circ\iota_0
+=
+\operatorname{id}_{T_{e_G}G}.</div>
+<p>因此由逆函数定理，存在 <span class="tex">0\in T_{e_G}G</span> 的开邻域 <span class="tex">U</span> 和 <span class="tex">e_G\in G</span> 的开邻域 <span class="tex">V</span>，使限制映射</p>
+<div class="tex">\left.\exp_G\right|_U:U\to V</div>
+<p>是微分同胚。</p>
+<p>这个结论是局部结论，不推出 <span class="tex">\exp_G</span> 在整个 <span class="tex">T_{e_G}G</span> 上是单射或满射。</p>
+<h2>9　矩阵指数</h2>
+<h3>9.1 定义</h3>
+<p>对</p>
+<div class="tex">X\in M_n(\mathbb R),</div>
+<p>定义</p>
+<div class="tex">e^X
+=
+\sum_{k=0}^{\infty}\frac{X^k}{k!}.</div>
+<p>该级数在任意矩阵范数下绝对收敛。</p>
+<h3>9.2 矩阵指数产生一参数子群</h3>
+<p>固定 <span class="tex">X</span>。</p>
+<p>定义</p>
+<div class="tex">\gamma_X(t)=e^{tX}.</div>
+<p>因为 <span class="tex">sX</span> 与 <span class="tex">tX</span> 可交换，</p>
+<div class="tex">e^{(s+t)X}=e^{sX}e^{tX}.</div>
+<p>所以 <span class="tex">\gamma_X</span> 是 <span class="tex">GL(n,\mathbb R)</span> 中的一参数子群。</p>
+<p>并且</p>
+<div class="tex">\left.\frac{d}{dt}\right|_{t=0}e^{tX}=X.</div>
+<p>因此对矩阵李群，</p>
+<div class="tex">\boxed{
+\exp_G(X)=e^X
+}</div>
+<p>只要 <span class="tex">X\in\mathfrak g</span>。</p>
+<h3>9.3 <span class="tex">SO(2)</span> 的指数</h3>
+<p>取</p>
+<div class="tex">J=
+\begin{pmatrix}
+0&amp;-1\\
+1&amp;0
+\end{pmatrix}.</div>
+<p>有</p>
+<div class="tex">J^2=-I.</div>
+<p>于是</p>
+<div class="tex">\begin{aligned}
+e^{tJ}
+&amp;=
+I+tJ+\frac{t^2J^2}{2!}+\frac{t^3J^3}{3!}+\cdots\\
+&amp;=
+\left(
+1-\frac{t^2}{2!}+\frac{t^4}{4!}-\cdots
+\right)I
++
+\left(
+t-\frac{t^3}{3!}+\frac{t^5}{5!}-\cdots
+\right)J\\
+&amp;=
+(\cos t)I+(\sin t)J.
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+e^{tJ}
+=
+\begin{pmatrix}
+\cos t&amp;-\sin t\\
+\sin t&amp;\cos t
+\end{pmatrix}.
+}</div>
+<h2>10　“无穷小方向”和“生成元”的严格含义</h2>
+<h3>10.1 一般切向量也是无穷小方向</h3>
+<p>在任意光滑流形 <span class="tex">M</span> 上，</p>
+<div class="tex">v\in T_pM</div>
+<p>都可以称为点 <span class="tex">p</span> 处的无穷小方向，因为它由经过 <span class="tex">p</span> 的曲线的一阶速度定义。</p>
+<p>因此“无穷小方向”并不是李代数专有的概念。</p>
+<h3>10.2 李代数元素为什么更特殊</h3>
+<p>李代数元素</p>
+<div class="tex">X\in T_{e_G}G</div>
+<p>不仅是一个普通切向量。</p>
+<p>它借助群结构唯一扩展为左不变向量场，并进一步唯一确定一参数子群</p>
+<div class="tex">t\mapsto\exp_G(tX).</div>
+<p>因此它同时编码了：</p>
+<ol>
+<li>单位元处的切向量；</li>
+<li>整个群上的左不变速度场；</li>
+<li>一条全局定义的一参数群运动。</li>
+</ol>
+<p>所以称其为“无穷小生成元”。</p>
+
+
+
+
+   <nav class="turn"><a href="lie-05.html"><small>← 上一篇</small>矩阵李群的具体例子</a><a href="lie-11.html"><small>下一篇 →</small>同态与伴随表示</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

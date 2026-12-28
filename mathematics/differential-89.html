@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>子流形与法丛 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item here" href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　15 </div>
+   <h1>子流形与法丛</h1>
+   <h2>89　一般黎曼子流形几何</h2>
+<p>设 <span class="tex">(\bar M^n,\bar g)</span> 是 <span class="tex">n</span> 维黎曼流形，设 <span class="tex">M^m</span> 是 <span class="tex">m</span> 维光滑流形，并设</p>
+<div class="tex">\iota:M\hookrightarrow\bar M</div>
+<p>是光滑嵌入。给 <span class="tex">M</span> 定义诱导黎曼度量 <span class="tex">g</span>：对每个 <span class="tex">p\in M</span> 和每个 <span class="tex">u,v\in T_pM</span>，</p>
+<div class="tex">\boxed{
+g_p(u,v)
+:=
+\bar g_{\iota(p)}
+\left(
+d\iota_p(u),
+d\iota_p(v)
+\right).
+}</div>
+<h3>89.1. 嵌入切空间的像与法空间</h3>
+<p>因为 <span class="tex">\iota</span> 是 immersion，所以</p>
+<div class="tex">d\iota_p:T_pM\to T_{\iota(p)}\bar M</div>
+<p>是单射线性映射。它的像</p>
+<div class="tex">\boxed{
+d\iota_p(T_pM)
+\subset
+T_{\iota(p)}\bar M
+}</div>
+<p>是 <span class="tex">m</span> 维线性子空间。</p>
+<p>定义 <span class="tex">M</span> 在 <span class="tex">p</span> 处的法空间为</p>
+<div class="tex">\boxed{
+N_pM
+:=
+\left\{
+\xi\in T_{\iota(p)}\bar M:
+\bar g_{\iota(p)}
+\left(
+\xi,d\iota_p(v)
+\right)=0
+\text{ 对每个 }v\in T_pM
+\right\}.
+}</div>
+<p>于是有正交直和</p>
+<div class="tex">\boxed{
+T_{\iota(p)}\bar M
+=
+d\iota_p(T_pM)
+\oplus
+N_pM.
+}</div>
+<p>定义两个正交投影：</p>
+<div class="tex">\operatorname{TangentialProjection}^{\bar M}_{p}:
+T_{\iota(p)}\bar M
+\to
+d\iota_p(T_pM),</div>
+<p>以及</p>
+<div class="tex">\operatorname{NormalProjection}^{\bar M}_{p}:
+T_{\iota(p)}\bar M
+\to
+N_pM.</div>
+<p>它们由上面的正交直和唯一确定。</p>
+<p>所有法空间 <span class="tex">N_pM</span> 拼成一个 rank <span class="tex">n-m</span> 的光滑实向量丛</p>
+<div class="tex">NM\to M,</div>
+<p>称为法丛。</p>
+<h2>90　一般第二基本形式与 Gauss 公式</h2>
+<p>设 <span class="tex">\bar\nabla</span> 是 <span class="tex">(\bar M,\bar g)</span> 的 Levi-Civita 联络，<span class="tex">\nabla</span> 是 <span class="tex">(M,g)</span> 的 Levi-Civita 联络。</p>
+<p>取光滑向量场</p>
+<div class="tex">X,Y\in\Gamma(TM).</div>
+<p>在任意 <span class="tex">p\in M</span> 附近，选择 <span class="tex">\bar M</span> 上的局部光滑向量场 <span class="tex">\widetilde X,\widetilde Y</span>，使对邻域内每个 <span class="tex">q\in M</span> 都有</p>
+<div class="tex">\widetilde X_{\iota(q)}=d\iota_q(X_q),
+\qquad
+\widetilde Y_{\iota(q)}=d\iota_q(Y_q).</div>
+<p>定义环境协变导数在 <span class="tex">p</span> 处的值</p>
+<div class="tex">\boxed{
+\operatorname{AmbientCovariantDerivative}_{p}(X,Y)
+:=
+\left(
+\bar\nabla_{\widetilde X}\widetilde Y
+\right)_{\iota(p)}
+\in
+T_{\iota(p)}\bar M.
+}</div>
+<p>可以证明这个值与所选择的局部环境延拓 <span class="tex">\widetilde X,\widetilde Y</span> 无关。</p>
+<p>定义第二基本形式在 <span class="tex">p</span> 处的值为环境协变导数的法向投影：</p>
+<div class="tex">\boxed{
+\operatorname{SecondFundamentalForm}_{p}(X_p,Y_p)
+:=
+\operatorname{NormalProjection}^{\bar M}_{p}
+\left(
+\operatorname{AmbientCovariantDerivative}_{p}(X,Y)
+\right)
+\in
+N_pM.
+}</div>
+<p>这个定义只依赖 <span class="tex">X_p</span> 和 <span class="tex">Y_p</span>，因此给出双线性映射</p>
+<div class="tex">\boxed{
+\operatorname{SecondFundamentalForm}_{p}:
+T_pM\times T_pM\to N_pM.
+}</div>
+<p>其随 <span class="tex">p</span> 光滑变化，得到法丛值 <span class="tex">(0,2)</span> 型张量场。</p>
+<p>切向投影满足</p>
+<div class="tex">\boxed{
+\operatorname{TangentialProjection}^{\bar M}_{p}
+\left(
+\operatorname{AmbientCovariantDerivative}_{p}(X,Y)
+\right)
+=
+d\iota_p
+\left(
+(\nabla_XY)_p
+\right).
+}</div>
+<p>所以完整 Gauss 公式是</p>
+<div class="tex">\boxed{
+\operatorname{AmbientCovariantDerivative}_{p}(X,Y)
+=
+d\iota_p
+\left(
+(\nabla_XY)_p
+\right)
++
+\operatorname{SecondFundamentalForm}_{p}(X_p,Y_p).
+}</div>
+<p>Levi-Civita 联络无挠以及环境联络无挠推出第二基本形式对称：</p>
+<div class="tex">\boxed{
+\operatorname{SecondFundamentalForm}_{p}(u,v)
+=
+\operatorname{SecondFundamentalForm}_{p}(v,u),
+\qquad
+u,v\in T_pM.
+}</div>
+<h2>91　Shape Operator、法联络与 Weingarten 公式</h2>
+<p>设</p>
+<div class="tex">\xi</div>
+<p>是法丛 <span class="tex">NM\to M</span> 的光滑截面，即</p>
+<div class="tex">\xi(p)\in N_pM</div>
+<p>对每个 <span class="tex">p\in M</span> 成立。取 <span class="tex">X\in\Gamma(TM)</span>。</p>
+<p>在 <span class="tex">p</span> 附近选择 <span class="tex">\bar M</span> 上的局部光滑向量场 <span class="tex">\widetilde\xi</span>，满足</p>
+<div class="tex">\widetilde\xi_{\iota(q)}=\xi(q)</div>
+<p>对邻域内每个 <span class="tex">q\in M</span> 成立，并选择 <span class="tex">\widetilde X</span> 使</p>
+<div class="tex">\widetilde X_{\iota(q)}=d\iota_q(X_q).</div>
+<p>定义</p>
+<div class="tex">\operatorname{AmbientCovariantDerivative}_{p}(X,\xi)
+:=
+\left(
+\bar\nabla_{\widetilde X}\widetilde\xi
+\right)_{\iota(p)}
+\in
+T_{\iota(p)}\bar M.</div>
+<p>该值与环境延拓的选择无关。</p>
+<p>因为</p>
+<div class="tex">d\iota_p:T_pM\to d\iota_p(T_pM)</div>
+<p>是线性同构，所以其逆映射</p>
+<div class="tex">\left(d\iota_p\right)^{-1}:
+d\iota_p(T_pM)\to T_pM</div>
+<p>有定义。</p>
+<p>定义关于法向量 <span class="tex">\xi(p)</span> 的 Shape Operator：</p>
+<div class="tex">\boxed{
+\operatorname{ShapeOperator}_{\xi,p}(X_p)
+:=
+-
+\left(d\iota_p\right)^{-1}
+\left[
+\operatorname{TangentialProjection}^{\bar M}_{p}
+\left(
+\operatorname{AmbientCovariantDerivative}_{p}(X,\xi)
+\right)
+\right].
+}</div>
+<p>定义法联络：</p>
+<div class="tex">\boxed{
+\left(
+\nabla^{\operatorname{Normal}}_X\xi
+\right)(p)
+:=
+\operatorname{NormalProjection}^{\bar M}_{p}
+\left(
+\operatorname{AmbientCovariantDerivative}_{p}(X,\xi)
+\right)
+\in N_pM.
+}</div>
+<p>于是 Weingarten 公式严格写成</p>
+<div class="tex">\boxed{
+\operatorname{AmbientCovariantDerivative}_{p}(X,\xi)
+=
+-
+d\iota_p
+\left(
+\operatorname{ShapeOperator}_{\xi,p}(X_p)
+\right)
++
+\left(
+\nabla^{\operatorname{Normal}}_X\xi
+\right)(p).
+}</div>
+<p>Shape Operator 与第二基本形式满足</p>
+<div class="tex">\boxed{
+g_p
+\left(
+\operatorname{ShapeOperator}_{\xi,p}(u),
+v
+\right)
+=
+\bar g_{\iota(p)}
+\left(
+\operatorname{SecondFundamentalForm}_{p}(u,v),
+\xi(p)
+\right),
+\qquad
+u,v\in T_pM.
+}</div>
+<p>由于第二基本形式对称，<span class="tex">\operatorname{ShapeOperator}_{\xi,p}</span> 关于 <span class="tex">g_p</span> 自伴。</p>
+<h2>92　Gauss 方程</h2>
+<p>继续使用第 89 至 91 节的嵌入</p>
+<div class="tex">\iota:(M,g)\hookrightarrow(\bar M,\bar g).</div>
+<p>令 <span class="tex">R</span> 为 <span class="tex">(M,g)</span> 的 Riemann 曲率算子，令 <span class="tex">\bar R</span> 为 <span class="tex">(\bar M,\bar g)</span> 的 Riemann 曲率算子，并且二者都按照第 15.2 节的符号定义。</p>
+<p>固定 <span class="tex">p\in M</span> 和</p>
+<div class="tex">u,v,z,w\in T_pM.</div>
+<p>Gauss 方程严格写成</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;
+\bar g_{\iota(p)}
+\left(
+\bar R_{\iota(p)}
+\left(
+d\iota_p(u),
+d\iota_p(v)
+\right)
+d\iota_p(z),
+d\iota_p(w)
+\right)
+\\
+={}&amp;
+g_p
+\left(
+R_p(u,v)z,w
+\right)
+\\
+&amp;
+-
+\bar g_{\iota(p)}
+\left(
+\operatorname{SecondFundamentalForm}_{p}(u,w),
+\operatorname{SecondFundamentalForm}_{p}(v,z)
+\right)
+\\
+&amp;
++
+\bar g_{\iota(p)}
+\left(
+\operatorname{SecondFundamentalForm}_{p}(u,z),
+\operatorname{SecondFundamentalForm}_{p}(v,w)
+\right).
+\end{aligned}
+}</div>
+<p>如果环境曲率满足</p>
+<div class="tex">\bar R_{\iota(p)}=0</div>
+<p>对每个 <span class="tex">p\in M</span> 成立，例如 <span class="tex">\bar M</span> 是带标准欧氏度量的欧氏空间，那么 <span class="tex">M</span> 的内蕴曲率完全由第二基本形式的二次组合决定。二维欧氏曲面情形由此得到 Gauss 的 Theorema Egregium。</p>
+<h2>93　Codazzi 方程</h2>
+<p>设 <span class="tex">X,Y,Z\in\Gamma(TM)</span>。定义第二基本形式的协变导数为法丛截面</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;
+\left(
+\nabla_X\operatorname{SecondFundamentalForm}
+\right)(Y,Z)
+\\
+:={}&amp;
+\nabla^{\operatorname{Normal}}_X
+\left(
+\operatorname{SecondFundamentalForm}(Y,Z)
+\right)
+\\
+&amp;
+-
+\operatorname{SecondFundamentalForm}(\nabla_XY,Z)
+-
+\operatorname{SecondFundamentalForm}(Y,\nabla_XZ).
+\end{aligned}
+}</div>
+<p>这里每一项都是法丛 <span class="tex">NM\to M</span> 的光滑截面。</p>
+<p>固定 <span class="tex">p\in M</span>。Codazzi 方程为</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;
+\left[
+\left(
+\nabla_X\operatorname{SecondFundamentalForm}
+\right)(Y,Z)
+-
+\left(
+\nabla_Y\operatorname{SecondFundamentalForm}
+\right)(X,Z)
+\right](p)
+\\
+={}&amp;
+\operatorname{NormalProjection}^{\bar M}_{p}
+\left(
+\bar R_{\iota(p)}
+\left(
+d\iota_p(X_p),
+d\iota_p(Y_p)
+\right)
+d\iota_p(Z_p)
+\right).
+\end{aligned}
+}</div>
+<p>若环境黎曼流形在 <span class="tex">\iota(M)</span> 上平坦，则右侧为零，于是</p>
+<div class="tex">\left(
+\nabla_X\operatorname{SecondFundamentalForm}
+\right)(Y,Z)
+=
+\left(
+\nabla_Y\operatorname{SecondFundamentalForm}
+\right)(X,Z).</div>
+<h2>94　Ricci 方程</h2>
+<p>第 91 节定义了法联络 <span class="tex">\nabla^{\operatorname{Normal}}</span>。对 <span class="tex">X,Y\in\Gamma(TM)</span> 和法向量场 <span class="tex">\xi</span>，定义法联络的曲率为</p>
+<div class="tex">\boxed{
+\begin{aligned}
+R^{\operatorname{Normal}}(X,Y)\xi
+:={}&amp;
+\nabla^{\operatorname{Normal}}_X
+\left(
+\nabla^{\operatorname{Normal}}_Y\xi
+\right)
+-
+\nabla^{\operatorname{Normal}}_Y
+\left(
+\nabla^{\operatorname{Normal}}_X\xi
+\right)
+\\
+&amp;
+-
+\nabla^{\operatorname{Normal}}_{[X,Y]}\xi.
+\end{aligned}
+}</div>
+<p>固定 <span class="tex">p\in M</span>。对 <span class="tex">u,v\in T_pM</span> 和 <span class="tex">\xi_p,\eta_p\in N_pM</span>，取局部向量场与法向量场延拓后，Ricci 方程给出</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;
+\bar g_{\iota(p)}
+\left(
+R^{\operatorname{Normal}}_{p}(u,v)\xi_p,
+\eta_p
+\right)
+\\
+={}&amp;
+\bar g_{\iota(p)}
+\left(
+\bar R_{\iota(p)}
+\left(
+d\iota_p(u),
+d\iota_p(v)
+\right)
+\xi_p,
+\eta_p
+\right)
+\\
+&amp;
++
+g_p
+\left(
+\left[
+\operatorname{ShapeOperator}_{\xi,p},
+\operatorname{ShapeOperator}_{\eta,p}
+\right]u,
+v
+\right),
+\end{aligned}
+}</div>
+<p>其中两个线性算子的交换子在本式中明确表示为</p>
+<div class="tex">\boxed{
+\left[
+\operatorname{ShapeOperator}_{\xi,p},
+\operatorname{ShapeOperator}_{\eta,p}
+\right]
+:=
+\operatorname{ShapeOperator}_{\xi,p}
+\circ
+\operatorname{ShapeOperator}_{\eta,p}
+-
+\operatorname{ShapeOperator}_{\eta,p}
+\circ
+\operatorname{ShapeOperator}_{\xi,p}.
+}</div>
+<p>Gauss 方程、Codazzi 方程和 Ricci 方程共同给出内蕴曲率、第二基本形式、法联络与环境曲率之间的兼容关系。</p>
+<h2>95　平均曲率向量</h2>
+<p>设 <span class="tex">M^m\subset\bar M</span> 是黎曼子流形。固定 <span class="tex">p\in M</span>，取任意 <span class="tex">g_p</span>-正交标准基 <span class="tex">(e_i)_{i=1}^{m}</span>。定义平均曲率向量</p>
+<div class="tex">\boxed{
+\operatorname{MeanCurvatureVector}(p)
+:=
+\frac1m
+\sum_{i=1}^{m}
+\operatorname{SecondFundamentalForm}_p(e_i,e_i)
+\in N_pM.
+}</div>
+<p>这个值与所选正交标准基无关。</p>
+<p>如果 <span class="tex">M</span> 的余维为 <span class="tex">1</span>，并在某个开集上选择单位法向量场 <span class="tex">N</span>，则存在唯一实值函数 <span class="tex">\operatorname{MeanCurvatureScalar}</span>，满足</p>
+<div class="tex">\boxed{
+\operatorname{MeanCurvatureVector}(p)
+=
+\operatorname{MeanCurvatureScalar}(p)N(p).
+}</div>
+<p>如果 <span class="tex">A_{N(p)}:T_pM\to T_pM</span> 是法向量 <span class="tex">N(p)</span> 对应的 Shape Operator，那么</p>
+<div class="tex">\boxed{
+\operatorname{MeanCurvatureScalar}(p)
+=
+\frac1m
+\sum_{i=1}^{m}
+g_p\bigl(A_{N(p)}e_i,e_i\bigr).
+}</div>
+<h2>96　极小子流形</h2>
+<p>黎曼浸入子流形 <span class="tex">M^m\subset\bar M</span> 称为极小子流形，如果对每个 <span class="tex">p\in M</span>，</p>
+<div class="tex">\boxed{
+\operatorname{MeanCurvatureVector}(p)=0\in N_pM.
+}</div>
+<p>在 <span class="tex">M</span> 紧或者变分具有紧支集等足以保证第一变分公式成立的条件下，上述条件等价于：对每一个允许的紧支集法向变分，体积泛函在变分参数 <span class="tex">s=0</span> 处的一阶导数等于零。</p>
+<p>因此“极小”首先表示体积泛函的一阶临界条件，而不是声称该子流形在所有竞争对象中取得全局最小体积。</p>
+<h2>97　余维为 1 的黎曼子流形</h2>
+<p>设 <span class="tex">M^n\subset\bar M^{n+1}</span> 是黎曼子流形。在一个可以选择光滑单位法向量场 <span class="tex">N</span> 的开区域内，对每个切向量场 <span class="tex">X</span> 定义 Shape Operator</p>
+<div class="tex">\boxed{
+A_N(X):=-\bar\nabla_XN.
+}</div>
+<p>因为 <span class="tex">\bar g(N,N)=1</span>，对任意切向量场 <span class="tex">X</span>，</p>
+<div class="tex">\bar g(\bar\nabla_XN,N)=0,</div>
+<p>所以 <span class="tex">\bar\nabla_XN</span> 已经切于 <span class="tex">M</span>。</p>
+<p>固定 <span class="tex">p\in M</span>。设 <span class="tex">\kappa_1(p),\ldots,\kappa_n(p)</span> 是自伴线性算子 <span class="tex">A_{N(p)}:T_pM\to T_pM</span> 的特征值。这些数称为主曲率。</p>
+<p>标量平均曲率函数完整写成</p>
+<div class="tex">\boxed{
+\operatorname{MeanCurvatureScalar}(p)
+=
+\frac1n
+\sum_{i=1}^{n}\kappa_i(p).
+}</div>
+<p>平均曲率向量满足</p>
+<div class="tex">\boxed{
+\operatorname{MeanCurvatureVector}(p)
+=
+\operatorname{MeanCurvatureScalar}(p)N(p).
+}</div>
+<p>Gauss--Kronecker 曲率定义为</p>
+<div class="tex">\boxed{
+\operatorname{GaussKroneckerCurvature}(p)
+:=
+\prod_{i=1}^{n}\kappa_i(p).
+}</div>
+<h2>98　Tubular neighborhood</h2>
+<p>设 <span class="tex">(\bar M,\bar g)</span> 是黎曼流形，设</p>
+<div class="tex">\iota:M\hookrightarrow\bar M</div>
+<p>是光滑嵌入，并使用第 89.1 节定义的法丛</p>
+<div class="tex">NM\to M.</div>
+<p>设环境指数映射在其自然定义域上记为</p>
+<div class="tex">\bar\exp.</div>
+<p>定义法指数映射</p>
+<div class="tex">\operatorname{NormalExponentialMap}</div>
+<p>如下：若 <span class="tex">p\in M</span>、<span class="tex">\xi\in N_pM</span>，并且 <span class="tex">\bar\exp_{\iota(p)}(\xi)</span> 有定义，则</p>
+<div class="tex">\boxed{
+\operatorname{NormalExponentialMap}(p,\xi)
+:=
+\bar\exp_{\iota(p)}(\xi).
+}</div>
+<p>Tubular neighborhood theorem 断言：存在法丛零截面的一个开邻域</p>
+<div class="tex">\mathcal U\subset NM</div>
+<p>和 <span class="tex">\iota(M)</span> 在 <span class="tex">\bar M</span> 中的一个开邻域</p>
+<div class="tex">\mathcal V\subset\bar M,</div>
+<p>使限制映射</p>
+<div class="tex">\boxed{
+\left.
+\operatorname{NormalExponentialMap}
+\right|_{\mathcal U}
+:
+\mathcal U\to\mathcal V
+}</div>
+<p>是微分同胚。</p>
+<p>因此对每个 <span class="tex">q\in\mathcal V</span>，存在唯一的 <span class="tex">(p,\xi)\in\mathcal U</span>，满足</p>
+<div class="tex">\boxed{
+q=
+\operatorname{NormalExponentialMap}(p,\xi).
+}</div>
+<p>这个唯一性只在所选管状邻域 <span class="tex">\mathcal U</span> 中成立；不能据此声称法指数映射在整个法丛上单射。</p>
+<h2>99　Fermi 坐标</h2>
+<p>Fermi coordinates 是利用一个子流形及其 normal exponential map 构造的局部坐标。</p>
+<p>设 <span class="tex">M^m\subset\bar M^n</span>，在 <span class="tex">M</span> 上取局部坐标 <span class="tex">(x^1,\dots,x^m)</span>，并在 normal bundle 上取局部正交 frame</p>
+<div class="tex">\nu_1,\dots,\nu_{n-m}.</div>
+<p>对足够小的法向参数 <span class="tex">y=(y^1,\dots,y^{n-m})</span>，定义</p>
+<div class="tex">\boxed{
+\Phi(x,y)
+=
+\bar\exp_{p(x)}
+\left(
+y^\alpha\nu_\alpha(p(x))
+\right).
+}</div>
+<p>在 tubular neighborhood 足够小时，<span class="tex">\Phi</span> 是局部微分同胚，因此</p>
+<div class="tex">(x^1,\dots,x^m,y^1,\dots,y^{n-m})</div>
+<p>构成环境流形的局部坐标。这些坐标称为相对于 <span class="tex">M</span> 的 Fermi coordinates。</p>
+<p>当 <span class="tex">M</span> 是一条测地线时，这给出常见的“沿测地线方向 + 正交法方向”的 Fermi 坐标。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-82.html"><small>← 上一篇</small>曲率张量与收缩</a><a href="differential-100.html"><small>下一篇 →</small>完备性和比较定理</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>
