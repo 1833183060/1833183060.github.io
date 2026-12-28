@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>分布、梯度与散度 · 鸟哥的数学手记</title>
+<title>75. 光滑分布 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item here" href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item here" href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　13 </div>
-   <h1>分布、梯度与散度</h1>
-   <h2>75　光滑分布</h2>
-<h3>75.1. 定义</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-75"></a>
+<h1>75. 光滑分布</h1>
+   <a class="target" id="sec-75-1"></a>
+<h2>75.1. 定义</h2>
 <p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">k</span> 是满足 <span class="tex">0\le k\le \dim M</span> 的整数。一个秩为 <span class="tex">k</span> 的光滑分布 <span class="tex">\mathcal D</span> 是为每个 <span class="tex">p\in M</span> 指定一个 <span class="tex">k</span> 维线性子空间</p>
 <div class="tex">\mathcal D_p\subset T_pM,</div>
 <p>并要求：对每个 <span class="tex">p\in M</span>，存在包含 <span class="tex">p</span> 的开邻域 <span class="tex">U\subset M</span> 和一个由 <span class="tex">k</span> 个光滑向量场组成的有序族</p>
@@ -44,7 +45,8 @@ X\in\Gamma(TM):
 X(p)\in\mathcal D_p\text{ 对每个 }p\in M\text{ 成立}
 \right\}.
 }</div>
-<h3>75.2. 积分流形</h3>
+<a class="target" id="sec-75-2"></a>
+<h2>75.2. 积分流形</h2>
 <p>设 <span class="tex">S</span> 是 <span class="tex">M</span> 的连通、浸入的 <span class="tex">k</span> 维光滑子流形。若对每个 <span class="tex">p\in S</span>，包含映射 <span class="tex">\iota:S\to M</span> 的微分</p>
 <div class="tex">d\iota_p:T_pS\to T_pM</div>
 <p>满足</p>
@@ -52,15 +54,19 @@ X(p)\in\mathcal D_p\text{ 对每个 }p\in M\text{ 成立}
 d\iota_p(T_pS)=\mathcal D_p,
 }</div>
 <p>则称 <span class="tex">S</span> 是分布 <span class="tex">\mathcal D</span> 的积分流形。这里显式写出 <span class="tex">d\iota_p</span>，因此没有把 <span class="tex">T_pS</span> 与 <span class="tex">T_pM</span> 中的子空间直接当作同一个对象。</p>
-<h2>76　Frobenius 定理</h2>
-<h3>76.1. Involutive</h3>
+<hr>
+<a class="target" id="sec-76"></a>
+<h1>76. Frobenius 定理</h1>
+<a class="target" id="sec-76-1"></a>
+<h2>76.1. Involutive</h2>
 <p>rank <span class="tex">k</span> smooth distribution <span class="tex">\mathcal D</span> 称为 involutive，如果</p>
 <div class="tex">\boxed{
 X,Y\in\Gamma(\mathcal D)
 \Longrightarrow
 [X,Y]\in\Gamma(\mathcal D).
 }</div>
-<h3>76.2. Frobenius 定理</h3>
+<a class="target" id="sec-76-2"></a>
+<h2>76.2. Frobenius 定理</h2>
 <p>对 constant-rank smooth distribution <span class="tex">\mathcal D</span>，下列条件等价：</p>
 <ol>
 <li><span class="tex">\mathcal D</span> involutive；</li>
@@ -77,8 +83,11 @@ X,Y\in\Gamma(\mathcal D)
 }</div>
 <p>这就是 Frobenius theorem。</p>
 <p>因此“允许方向场能否拼成叶片”精确等价于 Lie bracket 对该方向场空间的封闭性。</p>
-<h2>77　黎曼度量诱导的向量与协向量互换，以及梯度</h2>
-<h3>77.1. 由黎曼度量把切向量变成协向量</h3>
+<hr>
+<a class="target" id="sec-77"></a>
+<h1>77. 黎曼度量诱导的向量与协向量互换，以及梯度</h1>
+<a class="target" id="sec-77-1"></a>
+<h2>77.1. 由黎曼度量把切向量变成协向量</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，固定 <span class="tex">p\in M</span>。定义线性映射</p>
 <div class="tex">\boxed{
 \operatorname{MetricToCovector}_{g,p}:T_pM\to T_p^*M
@@ -110,7 +119,8 @@ T_p^*M\to T_pM
 =
 \operatorname{IdentityMap}_{T_p^*M}.</div>
 <p>这里不使用升指标、降指标的音乐符号；每次需要时直接写出上述映射名称。</p>
-<h3>77.2. 梯度的正式定义</h3>
+<a class="target" id="sec-77-2"></a>
+<h2>77.2. 梯度的正式定义</h2>
 <p>设 <span class="tex">f:M\to\mathbb R</span> 是光滑函数。对每个 <span class="tex">p\in M</span>，微分</p>
 <div class="tex">df_p\in T_p^*M.</div>
 <p>定义梯度向量场 <span class="tex">\operatorname{Gradient}_g(f)\in\Gamma(TM)</span> 为</p>
@@ -126,8 +136,11 @@ g_p\bigl(\operatorname{Gradient}_g(f)(p),v\bigr)
 =
 df_p(v).
 }</div>
-<h2>78　黎曼体积形式</h2>
-<h3>78.1. 正式定义与局部表达</h3>
+<hr>
+<a class="target" id="sec-78"></a>
+<h1>78. 黎曼体积形式</h1>
+<a class="target" id="sec-78-1"></a>
+<h2>78.1. 正式定义与局部表达</h2>
 <p>设 <span class="tex">(M^n,g)</span> 是定向黎曼流形。存在唯一的光滑 <span class="tex">n</span>-形式</p>
 <div class="tex">\operatorname{RiemannianVolumeForm}_g\in\Omega^n(M)</div>
 <p>满足：对每个 <span class="tex">p\in M</span> 和每个与给定定向一致的 <span class="tex">g_p</span>-正交标准基 <span class="tex">(e_a)_{a=1}^{n}</span>，</p>
@@ -147,7 +160,8 @@ g_q\left(\left.\frac{\partial}{\partial x^i}\right|_q,
 \;dx^1\wedge\cdots\wedge dx^n.
 }</div>
 <p>若 <span class="tex">M</span> 不可定向，则不存在由定向选出的全局顶维形式，但黎曼度量仍定义一个全局体积密度和相应测度。</p>
-<h3>78.2. 黎曼体积</h3>
+<a class="target" id="sec-78-2"></a>
+<h2>78.2. 黎曼体积</h2>
 <p>若 <span class="tex">\Omega\subset M</span> 是可测集合，则其黎曼体积写成</p>
 <div class="tex">\boxed{
 \operatorname{RiemannianVolume}_g(\Omega)
@@ -155,8 +169,11 @@ g_q\left(\left.\frac{\partial}{\partial x^i}\right|_q,
 \int_\Omega \operatorname{RiemannianVolumeForm}_g
 }</div>
 <p>在定向情形按顶维形式积分理解；不可定向情形使用由 <span class="tex">g</span> 定义的体积测度。</p>
-<h2>79　散度</h2>
-<h3>79.1. 正式定义</h3>
+<hr>
+<a class="target" id="sec-79"></a>
+<h1>79. 散度</h1>
+<a class="target" id="sec-79-1"></a>
+<h2>79.1. 正式定义</h2>
 <p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，<span class="tex">X\in\Gamma(TM)</span>。固定 <span class="tex">p\in M</span>，定义线性映射</p>
 <div class="tex">A_{X,p}:T_pM\to T_pM,
 \qquad
@@ -168,7 +185,8 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \operatorname{Trace}(A_{X,p}),
 \qquad p\in M.
 }</div>
-<h3>79.2. 坐标表达</h3>
+<a class="target" id="sec-79-2"></a>
+<h2>79.2. 坐标表达</h2>
 <p>固定坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>。设</p>
 <div class="tex">X|_U
 =
@@ -184,7 +202,8 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \sqrt{\det((g_{ab})_{1\le a,b\le n})}\,X^i
 \right)(p).
 }</div>
-<h3>79.3. 散度定理</h3>
+<a class="target" id="sec-79-3"></a>
+<h2>79.3. 散度定理</h2>
 <p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维、紧、定向、具有光滑边界的黎曼流形，<span class="tex">X\in\Gamma(TM)</span>。对每个 <span class="tex">p\in\partial M</span>，令 <span class="tex">\nu(p)\in T_pM</span> 为外单位法向量。令 <span class="tex">g_{\partial M}</span> 为边界上的诱导黎曼度量，令</p>
 <div class="tex">\operatorname{RiemannianVolumeForm}_{g_{\partial M}}</div>
 <p>为由边界定向和 <span class="tex">g_{\partial M}</span> 决定的体积形式。则</p>
@@ -197,8 +216,10 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \bigl[p\mapsto g_p(X(p),\nu(p))\bigr]
 \operatorname{RiemannianVolumeForm}_{g_{\partial M}}.
 }</div>
-<h2>80　Laplace--Beltrami 算子</h2>
-<h3>80.1. 正式定义</h3>
+<a class="target" id="sec-80"></a>
+<h1>80. Laplace--Beltrami 算子</h1>
+<a class="target" id="sec-80-1"></a>
+<h2>80.1. 正式定义</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">f:M\to\mathbb R</span> 是光滑函数。定义 Laplace--Beltrami 算子作用于 <span class="tex">f</span> 的结果为</p>
 <div class="tex">\boxed{
 \operatorname{LaplaceBeltrami}_g(f)
@@ -213,7 +234,8 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \frac{\partial^2f}{\partial(x^i)^2}(x),
 \qquad x\in\mathbb R^n.
 }</div>
-<h3>80.2. 坐标表达</h3>
+<a class="target" id="sec-80-2"></a>
+<h2>80.2. 坐标表达</h2>
 <p>固定坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>。对每个 <span class="tex">p\in U</span>，令 <span class="tex">(g_{ab}(p))_{1\le a,b\le n}</span> 为度量矩阵，令 <span class="tex">(g^{ij}(p))_{1\le i,j\le n}</span> 为它的逆矩阵。则</p>
 <div class="tex">\boxed{
 \operatorname{LaplaceBeltrami}_g(f)(p)
@@ -226,8 +248,10 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \sum_{j=1}^{n}g^{ij}\frac{\partial f}{\partial x^j}
 \right)(p).
 }</div>
-<h2>81　Hessian</h2>
-<h3>81.1. 正式定义</h3>
+<a class="target" id="sec-81"></a>
+<h1>81. Hessian</h1>
+<a class="target" id="sec-81-1"></a>
+<h2>81.1. 正式定义</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">f:M\to\mathbb R</span> 是光滑函数。定义 <span class="tex">f</span> 的 Hessian 张量场 <span class="tex">\operatorname{Hessian}_g(f)</span> 为</p>
 <div class="tex">\boxed{
 \operatorname{Hessian}_g(f)(X,Y)
@@ -241,7 +265,8 @@ g\bigl(\nabla_X\operatorname{Gradient}_g(f),Y\bigr),
 =
 X\bigl(Y(f)\bigr)-(\nabla_XY)(f).
 }</div>
-<h3>81.2. 坐标表达</h3>
+<a class="target" id="sec-81-2"></a>
+<h2>81.2. 坐标表达</h2>
 <p>固定坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>。对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，定义 Hessian 的坐标分量函数为</p>
 <div class="tex">\operatorname{HessianCoordinate}_{ij}(f)
 :=
@@ -261,7 +286,8 @@ X\bigl(Y(f)\bigr)-(\nabla_XY)(f).
 \frac{\partial f}{\partial x^k},
 \qquad i,j\in\{1,\ldots,n\}.
 }</div>
-<h3>81.3. 对称性</h3>
+<a class="target" id="sec-81-3"></a>
+<h2>81.3. 对称性</h2>
 <p>Levi-Civita 联络无挠，因此对任意 <span class="tex">X,Y\in\Gamma(TM)</span>，</p>
 <div class="tex">\begin{aligned}
 &amp;\operatorname{Hessian}_g(f)(X,Y)-\operatorname{Hessian}_g(f)(Y,X)
@@ -274,10 +300,11 @@ X\bigl(Y(f)\bigr)-(\nabla_XY)(f).
 <div class="tex">\boxed{
 \operatorname{Hessian}_g(f)(X,Y)=\operatorname{Hessian}_g(f)(Y,X).
 }</div>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-66.html"><small>← 上一篇</small>微分形式、积分与上同调</a><a href="differential-82.html"><small>下一篇 →</small>曲率张量与收缩</a></nav></article></main>
+   <nav class="turn"><a href="differential-66.html"><small>← 上一篇</small>66. 微分形式与外代数</a><a href="differential-82.html"><small>下一篇 →</small>82. Levi-Civita 联络的 Koszul 公式</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

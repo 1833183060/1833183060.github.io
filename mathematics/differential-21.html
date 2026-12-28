@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>曲线能量与第一变分 · 鸟哥的数学手记</title>
+<title>21. 曲线长度与曲线能量 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,14 +11,14 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item here" href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item here" href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　05 </div>
-   <h1>曲线能量与第一变分</h1>
-   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
-<h2>21　曲线长度与曲线能量</h2>
-<p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:[a,b]\to M</span> 是分段 <span class="tex">C^1</span> 曲线。</p>
-<h3>21.1. 曲线长度</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-21"></a>
+<h1>21. 曲线长度与曲线能量</h1>
+   <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:[a,b]\to M</span> 是分段 <span class="tex">C^1</span> 曲线。</p>
+<a class="target" id="sec-21-1"></a>
+<h2>21.1. 曲线长度</h2>
 <p>定义曲线 <span class="tex">\gamma</span> 的黎曼长度为</p>
 <div class="tex">\boxed{
 \operatorname{CurveLength}_g(\gamma)
@@ -29,7 +29,8 @@
 \right\|_{g,\gamma(t)}
 \,dt.
 }</div>
-<h3>21.2. 曲线能量</h3>
+<a class="target" id="sec-21-2"></a>
+<h2>21.2. 曲线能量</h2>
 <p>定义曲线 <span class="tex">\gamma</span> 在给定参数区间 <span class="tex">[a,b]</span> 上的能量为</p>
 <div class="tex">\boxed{
 \operatorname{CurveEnergy}_g(\gamma)
@@ -43,7 +44,8 @@ g_{\gamma(t)}
 \right)
 \,dt.
 }</div>
-<h3>21.3. 曲线长度与曲线能量的关系</h3>
+<a class="target" id="sec-21-3"></a>
+<h2>21.3. 曲线长度与曲线能量的关系</h2>
 <p>对函数</p>
 <div class="tex">t
 \longmapsto
@@ -64,8 +66,10 @@ g_{\gamma(t)}
 \right\|_{g,\gamma(t)}</div>
 <p>在各个 <span class="tex">C^1</span> 光滑分段上几乎处处为同一个常数；若 <span class="tex">\gamma</span> 是光滑正则曲线，则这等价于 <span class="tex">\gamma</span> 具有常数速度。</p>
 <p>曲线能量的被积函数不含平方根，因此其变分计算比长度更直接。固定端点和固定参数区间时，使用仿射参数的测地线是曲线能量泛函的临界点；第 22 节会严格推出这一结论。</p>
-<h2>22　第一变分公式</h2>
-<h3>22.1. 光滑变分与变分向量场</h3>
+<a class="target" id="sec-22"></a>
+<h1>22. 第一变分公式</h1>
+<a class="target" id="sec-22-1"></a>
+<h2>22.1. 光滑变分与变分向量场</h2>
 <p>设 <span class="tex">\varepsilon&gt;0</span>，一个光滑变分是光滑映射</p>
 <div class="tex">F:(-\varepsilon,\varepsilon)\times[a,b]\to M.</div>
 <p>对固定 <span class="tex">s</span>，定义</p>
@@ -88,7 +92,8 @@ T_{\gamma(t)}M.
 F(s,b)=q,</div>
 <p>则称为固定端点变分，此时必有</p>
 <div class="tex">V(a)=V(b)=0.</div>
-<h3>22.2. 能量第一变分</h3>
+<a class="target" id="sec-22-2"></a>
+<h2>22.2. 能量第一变分</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">F:(-\varepsilon,\varepsilon)\times[a,b]\to M</span> 是第 22.1 节定义的光滑变分，<span class="tex">\gamma(t)=F(0,t)</span> 是中央曲线，并令</p>
 <div class="tex">V(t)
 =
@@ -146,7 +151,8 @@ V(t),
 \nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.
 }</div>
 <p>所以固定端点路径空间中的光滑能量临界曲线恰是使用仿射参数的测地线。</p>
-<h2>23　长度第一变分</h2>
+<a class="target" id="sec-23"></a>
+<h1>23. 长度第一变分</h1>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，设 <span class="tex">\gamma:[a,b]\to M</span> 是光滑正则曲线，即</p>
 <div class="tex">\frac{d\gamma}{dt}(t)\ne0,
 \qquad
@@ -211,7 +217,8 @@ g_{\gamma(t)}\left(
 \quad\Longleftrightarrow\quad
 \nabla_{\frac{d\gamma}{dt}}\frac{d\gamma}{dt}=0.</div>
 <p>所以在常速参数下，长度临界条件与测地线方程等价。</p>
-<h2>24　Euler--Lagrange 方程与测地线方程</h2>
+<a class="target" id="sec-24"></a>
+<h1>24. Euler--Lagrange 方程与测地线方程</h1>
 <p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，设</p>
 <div class="tex">\gamma:[a,b]\to M</div>
 <p>是光滑曲线，并假设 <span class="tex">\gamma([a,b])</span> 包含在一个坐标邻域 <span class="tex">U\subset M</span> 中。取坐标图</p>
@@ -304,7 +311,9 @@ x^i_\gamma(t):=x^i(\gamma(t)).
 =0.
 }</div>
 <p>这正是第 17.1 节的测地线方程。因此能量泛函的 Euler--Lagrange 方程与 Levi-Civita 联络定义的测地线方程一致。</p>
-<h2>25　测地线初值问题</h2>
+<hr>
+<a class="target" id="sec-25"></a>
+<h1>25. 测地线初值问题</h1>
 <p>固定 <span class="tex">(M,g)</span> 和其 Levi-Civita 联络。给定</p>
 <div class="tex">p\in M,
 \qquad
@@ -323,10 +332,11 @@ v\in T_pM,</div>
 <p>进一步，将所有局部解按唯一性拼接，可得到唯一最大测地线</p>
 <div class="tex">\gamma_{p,v}:I_{p,v}\to M,</div>
 <p>其中 <span class="tex">I_{p,v}\subset\mathbb R</span> 是含 <span class="tex">0</span> 的最大开区间。</p>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-16.html"><small>← 上一篇</small>从圆柱到球面的测地线</a><a href="differential-26.html"><small>下一篇 →</small>指数映射与正规坐标</a></nav></article></main>
+   <nav class="turn"><a href="differential-16.html"><small>← 上一篇</small>16. 测地线</a><a href="differential-26.html"><small>下一篇 →</small>26. 指数映射</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

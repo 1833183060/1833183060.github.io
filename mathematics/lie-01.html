@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从群到左不变场 · 鸟哥的数学手记</title>
+<title>1. 李群的基本概念 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item here" href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <aside><details open><summary>李群与李代数 · 19 篇</summary><div><a class="item " href="lie-00.html"><span>李群与李代数课程主文档</span></a><a class="item here" href="lie-01.html"><span>1. 李群的基本概念</span></a><a class="item " href="lie-05.html"><span>5. 矩阵李群与矩阵李代数</span></a><a class="item " href="lie-07.html"><span>7. 一参数子群</span></a><a class="item " href="lie-11.html"><span>11. 李群同态与诱导李代数同态</span></a><a class="item " href="lie-15.html"><span>15. 李子群与 李子代数</span></a><a class="item " href="lie-20.html"><span>20. Baker--Campbell--Hausdorff 公式</span></a><a class="item " href="lie-25.html"><span>25. 李群表示</span></a><a class="item " href="lie-30.html"><span>30. 导出代数与可解李代数</span></a><a class="item " href="lie-35.html"><span>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</span></a><a class="item " href="lie-40.html"><span>40. 李代数上同调方向的入口</span></a><a class="item " href="lie-45.html"><span>45. 课程主线总结</span></a><a class="item " href="lie-48.html"><span>48. 当前版本的严谨性检查结果</span></a><a class="item " href="lie-49.html"><span>49. Engel 定理与幂零性的线性判据</span></a><a class="item " href="lie-54.html"><span>54. Cartan 子代数：概念入口</span></a><a class="item " href="lie-59.html"><span>59. 根的几何与反射</span></a><a class="item " href="lie-63.html"><span>63. 权与权空间</span></a><a class="item " href="lie-68.html"><span>68. 群表示与李代数表示之间的关系</span></a><a class="item " href="lie-73.html"><span>73. 当前主文件覆盖范围说明</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　01 </div>
-   <h1>从群到左不变场</h1>
-   <h2>1　李群的基本概念</h2>
-<h3>1.1 群</h3>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　<a href="lie.html">全文</a> </div>
+   <a class="target" id="sec-1"></a>
+<h1>1. 李群的基本概念</h1>
+   <a class="target" id="sec-1-1"></a>
+<h2>1.1 群</h2>
 <p>设 <span class="tex">G</span> 是一个集合，并给定映射</p>
 <div class="tex">m_G:G\times G\to G,
 \qquad
@@ -35,7 +36,8 @@ m_G(g,h)=gh.</div>
 </ol>
 <div class="tex">gg^{-1}=g^{-1}g=e_G,</div>
 <p>则称 <span class="tex">G</span> 连同乘法映射 <span class="tex">m_G</span> 为一个群，称 <span class="tex">e_G</span> 为群 <span class="tex">G</span> 的单位元。</p>
-<h3>1.2 李群</h3>
+<a class="target" id="sec-1-2"></a>
+<h2>1.2 李群</h2>
 <p>一个有限维实李群是一个有限维光滑流形 <span class="tex">G</span>，同时具有群结构，并且下列映射光滑：</p>
 <div class="tex">m:G\times G\to G,
 \qquad
@@ -52,16 +54,20 @@ i(g)=g^{-1}.</div>
 +
 \text{群运算与光滑结构相容}
 }</div>
-<h3>1.3 第一批例子</h3>
-<h4>1.3.1 加法群</h4>
+<a class="target" id="sec-1-3"></a>
+<h2>1.3 第一批例子</h2>
+<a class="target" id="sec-1-3-1"></a>
+<h3>1.3.1 加法群</h3>
 <div class="tex">(\mathbb R^n,+)</div>
 <p>是李群。</p>
 <p>单位元是 <span class="tex">0</span>，逆元映射是 <span class="tex">x\mapsto -x</span>。</p>
-<h4>1.3.2 正实数乘法群</h4>
+<a class="target" id="sec-1-3-2"></a>
+<h3>1.3.2 正实数乘法群</h3>
 <div class="tex">\mathbb R_{&gt;0}=(0,\infty)</div>
 <p>配上普通乘法构成一维李群。</p>
 <p>单位元是 <span class="tex">1</span>。</p>
-<h4>1.3.3 一般线性群</h4>
+<a class="target" id="sec-1-3-3"></a>
+<h3>1.3.3 一般线性群</h3>
 <p>设</p>
 <div class="tex">M_n(\mathbb R)</div>
 <p>为所有 <span class="tex">n\times n</span> 实矩阵组成的实向量空间。</p>
@@ -71,8 +77,11 @@ i(g)=g^{-1}.</div>
 \{A\in M_n(\mathbb R):\det A\neq 0\}.</div>
 <p>因为行列式是连续函数，<span class="tex">\det A\neq0</span> 是开条件，所以 <span class="tex">GL(n,\mathbb R)</span> 是 <span class="tex">M_n(\mathbb R)</span> 的开子集。</p>
 <p>矩阵乘法和求逆在该开集上光滑，因此 <span class="tex">GL(n,\mathbb R)</span> 是李群。</p>
-<h2>2　左平移、右平移与切空间</h2>
-<h3>2.1 左平移</h3>
+<hr>
+<a class="target" id="sec-2"></a>
+<h1>2. 左平移、右平移与切空间</h1>
+<a class="target" id="sec-2-1"></a>
+<h2>2.1 左平移</h2>
 <p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是其单位元。固定 <span class="tex">g\in G</span>。</p>
 <p>定义由 <span class="tex">g</span> 决定的左平移</p>
 <div class="tex">L_g:G\to G,
@@ -86,14 +95,16 @@ L_g(h)=gh.</div>
 <div class="tex">L_g^{-1}=L_{g^{-1}}.</div>
 <p>特别地，</p>
 <div class="tex">L_g(e_G)=g.</div>
-<h3>2.2 右平移</h3>
+<a class="target" id="sec-2-2"></a>
+<h2>2.2 右平移</h2>
 <p>固定 <span class="tex">g\in G</span>。</p>
 <p>定义右平移</p>
 <div class="tex">R_g:G\to G,
 \qquad
 R_g(h)=hg.</div>
 <p>其逆映射是 <span class="tex">R_{g^{-1}}</span>。</p>
-<h3>2.3 左平移的微分</h3>
+<a class="target" id="sec-2-3"></a>
+<h2>2.3 左平移的微分</h2>
 <p>设 <span class="tex">G</span> 是李群，固定 <span class="tex">g,h\in G</span>。</p>
 <p>因为</p>
 <div class="tex">L_g:G\to G</div>
@@ -104,7 +115,8 @@ R_g(h)=hg.</div>
 <p>因为 <span class="tex">L_g</span> 是微分同胚，所以 <span class="tex">d(L_g)_{e_G}</span> 是线性同构，其逆线性映射为</p>
 <div class="tex">d(L_{g^{-1}})_g:T_gG\to T_{e_G}G.</div>
 <p>因此群结构给出了一个明确的线性同构，把单位元处的切向量搬运到点 <span class="tex">g</span> 处。</p>
-<h3>2.4 为什么单位元处特别重要</h3>
+<a class="target" id="sec-2-4"></a>
+<h2>2.4 为什么单位元处特别重要</h2>
 <p>一般光滑流形 <span class="tex">M</span> 中，对两个不同点 <span class="tex">p,q\in M</span>，切空间</p>
 <div class="tex">T_pM
 \qquad\text{与}\qquad
@@ -116,22 +128,26 @@ T_qM</div>
 <div class="tex">d(L_{g^{-1}})_g:T_gG\to T_{e_G}G</div>
 <p>搬回单位元处的切空间。</p>
 <p>这就是李群的李代数从 <span class="tex">T_{e_G}G</span> 构造，而不是任意选择某个没有特殊群论意义的点的原因。</p>
-<h2>3　左不变向量场</h2>
-<h3>3.1 向量场</h3>
+<a class="target" id="sec-3"></a>
+<h1>3. 左不变向量场</h1>
+<a class="target" id="sec-3-1"></a>
+<h2>3.1 向量场</h2>
 <p>设 <span class="tex">M</span> 是光滑流形。</p>
 <p>一个光滑向量场是一个光滑截面</p>
 <div class="tex">X:M\to TM</div>
 <p>满足</p>
 <div class="tex">X(p)\in T_pM</div>
 <p>对所有 <span class="tex">p\in M</span> 成立。</p>
-<h3>3.2 左不变向量场的定义</h3>
+<a class="target" id="sec-3-2"></a>
+<h2>3.2 左不变向量场的定义</h2>
 <p>设 <span class="tex">G</span> 是李群。</p>
 <p>光滑向量场 <span class="tex">X</span> 称为左不变，如果对任意 <span class="tex">a,g\in G</span>，</p>
 <div class="tex">d(L_a)_g(X(g))=X(ag).</div>
 <p>注意两边都属于</p>
 <div class="tex">T_{ag}G.</div>
 <p>因此这个等式在对象类型上是有意义的。</p>
-<h3>3.3 单位元处切向量生成左不变向量场</h3>
+<a class="target" id="sec-3-3"></a>
+<h2>3.3 单位元处切向量生成左不变向量场</h2>
 <p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。取</p>
 <div class="tex">v\in T_{e_G}G.</div>
 <p>对每个 <span class="tex">g\in G</span>，定义</p>
@@ -154,7 +170,8 @@ d(L_{ag})_{e_G}(v)\\
 X_v(ag).
 \end{aligned}</div>
 <p>因此 <span class="tex">X_v</span> 是左不变向量场。</p>
-<h3>3.4 左不变向量场由单位元处的值唯一决定</h3>
+<a class="target" id="sec-3-4"></a>
+<h2>3.4 左不变向量场由单位元处的值唯一决定</h2>
 <p>设 <span class="tex">G</span> 是李群，<span class="tex">X:G\to TG</span> 是左不变光滑向量场。</p>
 <p>在左不变条件</p>
 <div class="tex">d(L_a)_g(X(g))=X(ag)</div>
@@ -177,8 +194,10 @@ X_v(ag).
 <div class="tex">\mathcal L^{-1}(X)=X(e_G).</div>
 <p>因此 <span class="tex">\mathcal L</span> 是线性同构。</p>
 <p>这里 <span class="tex">v</span> 与 <span class="tex">X_v</span> 是不同类型的对象：<span class="tex">v</span> 是单个切向量，<span class="tex">X_v</span> 是定义在整个 <span class="tex">G</span> 上的向量场。</p>
-<h2>4　李代数的定义</h2>
-<h3>4.1 向量场的李括号</h3>
+<a class="target" id="sec-4"></a>
+<h1>4. 李代数的定义</h1>
+<a class="target" id="sec-4-1"></a>
+<h2>4.1 向量场的李括号</h2>
 <p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">X,Y</span> 是光滑向量场。</p>
 <p>对任意</p>
 <div class="tex">f\in C^\infty(M),</div>
@@ -187,10 +206,12 @@ X_v(ag).
 =
 X(Y(f))-Y(X(f)).</div>
 <p>可以证明 <span class="tex">[X,Y]</span> 仍是光滑向量场。</p>
-<h3>4.2 左不变向量场对李括号封闭</h3>
+<a class="target" id="sec-4-2"></a>
+<h2>4.2 左不变向量场对李括号封闭</h2>
 <p>若 <span class="tex">X,Y</span> 都是 <span class="tex">G</span> 上的左不变向量场，则 <span class="tex">[X,Y]</span> 也是左不变向量场。</p>
 <p>因此左不变向量场构成一个对李括号封闭的向量空间。</p>
-<h3>4.3 李群的李代数</h3>
+<a class="target" id="sec-4-3"></a>
+<h2>4.3 李群的李代数</h2>
 <p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。</p>
 <p>定义李群 <span class="tex">G</span> 的李代数的底层向量空间为</p>
 <div class="tex">\operatorname{Lie}(G):=T_{e_G}G.</div>
@@ -218,16 +239,19 @@ X_v(g)=d(L_g)_{e_G}(v)</div>
 <p>当某一章只讨论一个已经明确给出的李代数时，可以在该章开头直接定义一个局部符号，例如</p>
 <div class="tex">\mathfrak g:=\operatorname{Lie}(G).</div>
 <p>这个符号只在已经明确写出该等式的范围内使用；若同时出现两个李群 <span class="tex">G,H</span>，则直接写 <span class="tex">\operatorname{Lie}(G)</span> 与 <span class="tex">\operatorname{Lie}(H)</span>，避免仅用两个没有所属群信息的单字母符号。</p>
-<h3>4.4 抽象李代数</h3>
+<a class="target" id="sec-4-4"></a>
+<h2>4.4 抽象李代数</h2>
 <p>更一般地，一个实李代数是一个实向量空间 <span class="tex">\mathfrak g</span>，配有双线性映射</p>
 <div class="tex">[\cdot,\cdot]:
 \mathfrak g\times\mathfrak g\to\mathfrak g</div>
 <p>满足：</p>
-<h4>4.4.1 反对称性</h4>
+<a class="target" id="sec-4-4-1"></a>
+<h3>4.4.1 反对称性</h3>
 <div class="tex">[X,Y]=-[Y,X].</div>
 <p>特别地，</p>
 <div class="tex">[X,X]=0.</div>
-<h4>4.4.2 Jacobi 恒等式</h4>
+<a class="target" id="sec-4-4-2"></a>
+<h3>4.4.2 Jacobi 恒等式</h3>
 <div class="tex">[X,[Y,Z]]
 +
 [Y,[Z,X]]
@@ -235,10 +259,11 @@ X_v(g)=d(L_g)_{e_G}(v)</div>
 [Z,[X,Y]]
 =
 0.</div>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="index.html#lie">返回系列目录</a><a href="lie-05.html"><small>下一篇 →</small>矩阵李群的具体例子</a></nav></article></main>
+   <nav class="turn"><a href="lie-00.html"><small>← 上一篇</small>李群与李代数课程主文档</a><a href="lie-05.html"><small>下一篇 →</small>5. 矩阵李群与矩阵李代数</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

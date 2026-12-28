@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>数学对象系统的起点 · 鸟哥的数学手记</title>
+<title>1　数学对象系统的起点 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,18 +11,20 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>问题手记 · 12 篇</summary><div><a class="item here" href="identity.html"><em>01</em><span>数学对象系统的起点</span></a><a class="item " href="integral.html"><em>02</em><span>从积分到微分几何</span></a><a class="item " href="frames.html"><em>03</em><span>黎曼曲面中容易混淆的对象</span></a><a class="item " href="samples.html"><em>04</em><span>点列、曲面与测量误差</span></a><a class="item " href="methods.html"><em>05</em><span>教学与算法支线</span></a><a class="item " href="canonical.html"><em>06</em><span>两个全纯微分怎样给出一张二重覆盖？</span></a><a class="item " href="cubic.html"><em>07</em><span>从抽象的种数 1 曲面到平面三次曲线</span></a><a class="item " href="sixfold.html"><em>08</em><span>沿闭路继续一个函数会发生什么？</span></a><a class="item " href="operators.html"><em>09</em><span>导数算符究竟作用在哪个对象上？</span></a><a class="item " href="sphere.html"><em>10</em><span>三维流形怎样投到屏幕上？</span></a><a class="item " href="fit.html"><em>11</em><span>从 CAD 操作还原几何问题</span></a><a class="item " href="forecast.html"><em>12</em><span>任意距离外推时，精度如何变化？</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>问题手记 · 13 篇</summary><div><a class="item here" href="identity.html"><span>1　数学对象系统的起点</span></a><a class="item " href="integral.html"><span>2　从积分到微分几何</span></a><a class="item " href="frames.html"><span>3　黎曼曲面中容易混淆的对象</span></a><a class="item " href="samples.html"><span>4　点列、曲面与测量误差</span></a><a class="item " href="methods.html"><span>5　教学与算法支线</span></a><a class="item " href="canonical.html"><span>1　两个全纯微分怎样给出一张二重覆盖？</span></a><a class="item " href="cubic.html"><span>2　从抽象的种数 1 曲面到平面三次曲线</span></a><a class="item " href="sixfold.html"><span>3　沿闭路继续一个函数会发生什么？</span></a><a class="item " href="operators.html"><span>4　导数算符究竟作用在哪个对象上？</span></a><a class="item " href="sphere.html"><span>5　三维流形怎样投到屏幕上？</span></a><a class="item " href="fit.html"><span>6　从 CAD 操作还原几何问题</span></a><a class="item " href="forecast.html"><span>7　任意距离外推时，精度如何变化？</span><i>实验</i></a><a class="item " href="problems-08.html"><span>8　把旧问题接回前四卷</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　01 </div>
-   <h1>数学对象系统的起点</h1>
-   <p><strong>相等能否像其他命题一样处理？</strong> 一种设想是让比较关系由具体对象和用途决定。以整数表达式 <span class="tex">2+3</span> 和 <span class="tex">5</span> 为例，语法树不同，求值结果相等。若要在上下文 <span class="tex">C</span> 内替换，还需证明</p>
+   <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="supplement.html">全文</a> </div>
+   <h1>数学对话补编</h1>
+   <p>依据可检索的提问、对话摘要和学习记录重写。公式推导与例子含本次补充，未决的设计选择单独注明。</p>
+<h2>1　数学对象系统的起点</h2>
+<p><strong>相等能否像其他命题一样处理？</strong> 你的设想是让比较关系由具体对象和用途决定。以整数表达式 <span class="tex">2+3</span> 和 <span class="tex">5</span> 为例，语法树不同，求值结果相等。若要在上下文 <span class="tex">C</span> 内替换，还需证明</p>
 <div class="tex">a\sim b\Longrightarrow C(a)\sim C(b).</div>
 <p>求值保持数值相等，计算语法树深度却不保持。系统可以将“允许在什么操作中替换”作为关系的性质。定义展开、可证明的相等、结构同构也要分别记录。</p>
 <p><strong>关系、映射、命题，谁放在最底层？</strong> 取关系为起点时，<span class="tex">R\subseteq A\times B</span> 定义全映射的条件是 <span class="tex">\forall a\in A,\exists!b\in B,\ R(a,b)</span>。这里的唯一性已依赖对 <span class="tex">B</span> 中元素的比较。若用自定义等价关系，就要决定输出究竟是代表元还是等价类。取谓词为起点时，<span class="tex">P:A\to\mathrm{Prop}</span> 代入 <span class="tex">a</span> 得到命题 <span class="tex">P(a)</span>。计算布尔值还需要判定程序。</p>
 <p>仍待决定的是关系能否独立成为对象、如何表达变量绑定，以及验证内核接受哪些原始推理规则。可先用同一例子检验两种方案能否描述声明、应用、断言和证明。Lean 中策略生成证明项，内核检查证明项，检查的结论依赖声明的前提。</p>
 <h3>从泛型表达式到群</h3>
-<p>给定集合 <span class="tex">S</span> 及运算 <span class="tex">S\times S\to S</span>，结合律给出半群，再指定双侧单位元得到幺半群，再要求每个元素有双侧逆元得到群。交换律须另证。把交换律双向反复应用会循环，可以按固定次序排列项。</p>
-<p>有限集合可以遍历三元组验证结合律。无限集合上抽样只能发现反例。数学可数性只要求存在相应的枚举或单射，<code>IEnumerable&lt;T&gt;</code> 接口本身不保证遍历完备、无重复或每一步终止。</p>
+<p>早期的 IExpr&lt;T&gt;、IBinaryOp&lt;T&gt; 和 IRewriteRule&lt;T&gt; 分别处理表达式、二元运算与重写。给定集合 <span class="tex">S</span> 及运算 <span class="tex">S\times S\to S</span>，结合律给出半群，再指定双侧单位元得到幺半群，再要求每个元素有双侧逆元得到群。交换律须另证。把交换律双向反复应用会循环，可以按固定次序排列项。</p>
+<p>构造 SemiGroup 时先保存运算再创建 AssociativeProp，避免属性初始化时捕获空值。有限集合可以遍历三元组验证结合律。无限集合上抽样只能发现反例。数学可数性只要求存在相应的枚举或单射，IEnumerable&lt;T&gt; 接口本身不保证遍历完备、无重复或每一步终止。</p>
 <h3>多项式和群表示</h3>
 <p><span class="tex">R^{\mathbb N}</span> 是所有从自然数到 <span class="tex">R</span> 的映射。普通多项式要求系数序列只有有限个非零项，乘法为 <span class="tex">(ab)_n=\sum_{k=0}^na_kb_{n-k}</span>。在 <span class="tex">\mathbb F_2</span> 上 <span class="tex">X^2-X</span> 在每个元素上取零，却有非零系数。这又给出了两种相等关系。</p>
 <p>群表示是同态 <span class="tex">\rho:G\to GL(V)</span>。例如循环群 <span class="tex">\mathbb Z/4</span> 的生成元可以作用为平面旋转 <span class="tex">90^\circ</span>，四次复合回到恒等。表示允许不同群元素作用相同，单射表示称为忠实表示。</p>
@@ -30,6 +32,6 @@
 
 
 
-   <nav class="turn"><a href="index.html#problems">返回系列目录</a><a href="integral.html"><small>下一篇 →</small>从积分到微分几何</a></nav></article></main>
+   <nav class="turn"><a href="index.html#problems">返回系列目录</a><a href="integral.html"><small>下一篇 →</small>2　从积分到微分几何</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

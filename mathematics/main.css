@@ -163,3 +163,13 @@ article figure{margin:26px 0;text-align:center}
 article figure img{max-width:100%;height:auto}
 article figcaption{color:var(--muted);font-size:15px}
 .group>p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+
+.diagram{overflow:auto;margin:1.5em 0}
+.diagram img{display:block;margin:auto;width:auto;max-width:100%;min-width:350px}
+.diagram pre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+.target{display:block;scroll-margin-top:20px}
+.item span,.turn a{min-width:0;overflow-wrap:anywhere}
+.item span .tex,.turn .tex{max-width:100%}
+.group>p{overflow-wrap:anywhere}
+.book h1:not(:first-child){margin-top:1.5em}
+article h1,article h2,article h3{overflow-wrap:anywhere}

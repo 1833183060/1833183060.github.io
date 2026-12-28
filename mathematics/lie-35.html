@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>旋转、流与 Maurer–Cartan 形式 · 鸟哥的数学手记</title>
+<title>35. \mathfrak{so}(3) 与三维叉积 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item here" href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <aside><details open><summary>李群与李代数 · 19 篇</summary><div><a class="item " href="lie-00.html"><span>李群与李代数课程主文档</span></a><a class="item " href="lie-01.html"><span>1. 李群的基本概念</span></a><a class="item " href="lie-05.html"><span>5. 矩阵李群与矩阵李代数</span></a><a class="item " href="lie-07.html"><span>7. 一参数子群</span></a><a class="item " href="lie-11.html"><span>11. 李群同态与诱导李代数同态</span></a><a class="item " href="lie-15.html"><span>15. 李子群与 李子代数</span></a><a class="item " href="lie-20.html"><span>20. Baker--Campbell--Hausdorff 公式</span></a><a class="item " href="lie-25.html"><span>25. 李群表示</span></a><a class="item " href="lie-30.html"><span>30. 导出代数与可解李代数</span></a><a class="item here" href="lie-35.html"><span>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</span></a><a class="item " href="lie-40.html"><span>40. 李代数上同调方向的入口</span></a><a class="item " href="lie-45.html"><span>45. 课程主线总结</span></a><a class="item " href="lie-48.html"><span>48. 当前版本的严谨性检查结果</span></a><a class="item " href="lie-49.html"><span>49. Engel 定理与幂零性的线性判据</span></a><a class="item " href="lie-54.html"><span>54. Cartan 子代数：概念入口</span></a><a class="item " href="lie-59.html"><span>59. 根的几何与反射</span></a><a class="item " href="lie-63.html"><span>63. 权与权空间</span></a><a class="item " href="lie-68.html"><span>68. 群表示与李代数表示之间的关系</span></a><a class="item " href="lie-73.html"><span>73. 当前主文件覆盖范围说明</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　09 </div>
-   <h1>旋转、流与 Maurer–Cartan 形式</h1>
-   <h2>35　<span class="tex">\mathfrak{so}(3)</span> 与三维叉积</h2>
-<h3>35.1 反对称矩阵与向量</h3>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　<a href="lie.html">全文</a> </div>
+   <a class="target" id="sec-35"></a>
+<h1>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</h1>
+   <a class="target" id="sec-35-1"></a>
+<h2>35.1 反对称矩阵与向量</h2>
 <p>对</p>
 <div class="tex">\omega=
 \begin{pmatrix}
@@ -42,7 +43,8 @@
 <p>是</p>
 <div class="tex">\mathbb R^3\to\mathfrak{so}(3)</div>
 <p>的线性同构。</p>
-<h3>35.2 李括号</h3>
+<a class="target" id="sec-35-2"></a>
+<h2>35.2 李括号</h2>
 <p>可以验证</p>
 <div class="tex">[\widehat{\omega},\widehat{\eta}]
 =
@@ -54,8 +56,11 @@
 (\mathbb R^3,\times).
 }</div>
 <p>注意右边不是把叉积当成普通乘法，而是把叉积作为李括号。</p>
-<h2>36　<span class="tex">SO(3)</span> 中的指数映射与 Rodrigues 公式</h2>
-<h3>36.1 角速度矩阵</h3>
+<hr>
+<a class="target" id="sec-36"></a>
+<h1>36. <span class="tex">SO(3)</span> 中的指数映射与 Rodrigues 公式</h1>
+<a class="target" id="sec-36-1"></a>
+<h2>36.1 角速度矩阵</h2>
 <p>令</p>
 <div class="tex">X=\widehat{\omega}\in\mathfrak{so}(3).</div>
 <p>若</p>
@@ -66,7 +71,8 @@
 u=\frac{\omega}{\|\omega\|}.</div>
 <p>则</p>
 <div class="tex">X=\theta\widehat u.</div>
-<h3>36.2 Rodrigues 公式</h3>
+<a class="target" id="sec-36-2"></a>
+<h2>36.2 Rodrigues 公式</h2>
 <p>有</p>
 <div class="tex">\boxed{
 e^{\theta\widehat u}
@@ -79,8 +85,11 @@ I
 }</div>
 <p>这给出了绕单位轴 <span class="tex">u</span> 旋转角度 <span class="tex">\theta</span> 的旋转矩阵。</p>
 <p>因此 <span class="tex">\mathfrak{so}(3)</span> 中的向量可以具体解释为瞬时角速度。</p>
-<h2>37　积分曲线、流与李群结构</h2>
-<h3>37.1 一般向量场的流</h3>
+<hr>
+<a class="target" id="sec-37"></a>
+<h1>37. 积分曲线、流与李群结构</h1>
+<a class="target" id="sec-37-1"></a>
+<h2>37.1 一般向量场的流</h2>
 <p>设 <span class="tex">X</span> 是流形 <span class="tex">M</span> 上的光滑向量场。</p>
 <p>局部流是一族局部微分同胚</p>
 <div class="tex">\Phi_t</div>
@@ -88,7 +97,8 @@ I
 <div class="tex">\frac{d}{dt}\Phi_t(p)
 =
 X(\Phi_t(p)).</div>
-<h3>37.2 左不变向量场是完备的</h3>
+<a class="target" id="sec-37-2"></a>
+<h2>37.2 左不变向量场是完备的</h2>
 <p>李群上的任意左不变向量场 <span class="tex">X^L</span> 都是完备向量场，其积分曲线可以对所有</p>
 <div class="tex">t\in\mathbb R</div>
 <p>定义。</p>
@@ -96,31 +106,40 @@ X(\Phi_t(p)).</div>
 <div class="tex">t\mapsto\exp_G(tX).</div>
 <p>经过一般点 <span class="tex">g</span> 的积分曲线是</p>
 <div class="tex">t\mapsto g\exp_G(tX).</div>
-<h2>38　指数映射的常见误区</h2>
-<h3>38.1 误区：<span class="tex">\exp</span> 总是全局双射</h3>
+<hr>
+<a class="target" id="sec-38"></a>
+<h1>38. 指数映射的常见误区</h1>
+<a class="target" id="sec-38-1"></a>
+<h2>38.1 误区：<span class="tex">\exp</span> 总是全局双射</h2>
 <p>错误。</p>
 <p>正确结论是：</p>
 <div class="tex">d(\exp_G)_0=\operatorname{id},</div>
 <p>所以 <span class="tex">\exp</span> 在 <span class="tex">0</span> 附近是局部微分同胚。</p>
 <p>全局是否单射、满射取决于具体群。</p>
-<h3>38.2 误区：<span class="tex">\exp_G(X+Y)=\exp_G(X)\exp_G(Y)</span> 总成立</h3>
+<a class="target" id="sec-38-2"></a>
+<h2>38.2 误区：<span class="tex">\exp_G(X+Y)=\exp_G(X)\exp_G(Y)</span> 总成立</h2>
 <p>错误。</p>
 <p>若</p>
 <div class="tex">[X,Y]=0,</div>
 <p>则成立。</p>
 <p>一般情况由 Baker--Campbell--Hausdorff 公式控制。</p>
-<h3>38.3 误区：每个群元素都唯一写成 <span class="tex">e^X</span></h3>
+<a class="target" id="sec-38-3"></a>
+<h2>38.3 误区：每个群元素都唯一写成 <span class="tex">e^X</span></h2>
 <p>错误。</p>
 <p>例如 <span class="tex">S^1</span> 中，</p>
 <div class="tex">e^{i(\theta+2\pi k)}=e^{i\theta}</div>
 <p>对所有 <span class="tex">k\in\mathbb Z</span> 成立，所以指数映射不是单射。</p>
-<h3>38.4 误区：李代数就是“群元素很小时的集合”</h3>
+<a class="target" id="sec-38-4"></a>
+<h2>38.4 误区：李代数就是“群元素很小时的集合”</h2>
 <p>错误。</p>
 <p>李代数严格地是</p>
 <div class="tex">T_{e_G}G</div>
 <p>加上李括号结构，不是 <span class="tex">G</span> 中某个所谓“很小”的子集。</p>
-<h2>39　Maurer--Cartan 形式</h2>
-<h3>39.1 左 Maurer--Cartan 形式</h3>
+<hr>
+<a class="target" id="sec-39"></a>
+<h1>39. Maurer--Cartan 形式</h1>
+<a class="target" id="sec-39-1"></a>
+<h2>39.1 左 Maurer--Cartan 形式</h2>
 <p>对每个 <span class="tex">g\in G</span>，定义</p>
 <div class="tex">\omega_g:T_gG\to\mathfrak g</div>
 <p>为</p>
@@ -130,13 +149,15 @@ d(L_{g^{-1}})_g.</div>
 <p>于是得到一个 <span class="tex">\mathfrak g</span> 值 <span class="tex">1</span>-形式</p>
 <div class="tex">\omega\in\Omega^1(G;\mathfrak g).</div>
 <p>它把 <span class="tex">g</span> 点的切向量左平移回单位元。</p>
-<h3>39.2 对左不变向量场的作用</h3>
+<a class="target" id="sec-39-2"></a>
+<h2>39.2 对左不变向量场的作用</h2>
 <p>若 <span class="tex">X^L</span> 是由 <span class="tex">X\in\mathfrak g</span> 生成的左不变向量场，则</p>
 <div class="tex">\omega_g(X^L(g))
 =
 X.</div>
 <p>所以 Maurer--Cartan 形式正好把“全群上的左不变向量场”还原为“单位元处的固定向量”。</p>
-<h3>39.3 Maurer--Cartan 方程</h3>
+<a class="target" id="sec-39-3"></a>
+<h2>39.3 Maurer--Cartan 方程</h2>
 <p>设 <span class="tex">G</span> 是李群，</p>
 <div class="tex">\omega\in\Omega^1(G;T_{e_G}G)</div>
 <p>是第 39.1 节定义的左 Maurer--Cartan 形式。</p>
@@ -165,6 +186,6 @@ d\omega+\frac12[\omega,\omega]=0.
 
 
 
-   <nav class="turn"><a href="lie-30.html"><small>← 上一篇</small>从可解性到 Killing 型</a><a href="lie-40.html"><small>下一篇 →</small>紧李群与双覆盖</a></nav></article></main>
+   <nav class="turn"><a href="lie-30.html"><small>← 上一篇</small>30. 导出代数与可解李代数</a><a href="lie-40.html"><small>下一篇 →</small>40. 李代数上同调方向的入口</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

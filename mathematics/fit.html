@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从 CAD 操作还原几何问题 · 鸟哥的数学手记</title>
+<title>6　从 CAD 操作还原几何问题 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,18 +11,18 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>问题手记 · 12 篇</summary><div><a class="item " href="identity.html"><em>01</em><span>数学对象系统的起点</span></a><a class="item " href="integral.html"><em>02</em><span>从积分到微分几何</span></a><a class="item " href="frames.html"><em>03</em><span>黎曼曲面中容易混淆的对象</span></a><a class="item " href="samples.html"><em>04</em><span>点列、曲面与测量误差</span></a><a class="item " href="methods.html"><em>05</em><span>教学与算法支线</span></a><a class="item " href="canonical.html"><em>06</em><span>两个全纯微分怎样给出一张二重覆盖？</span></a><a class="item " href="cubic.html"><em>07</em><span>从抽象的种数 1 曲面到平面三次曲线</span></a><a class="item " href="sixfold.html"><em>08</em><span>沿闭路继续一个函数会发生什么？</span></a><a class="item " href="operators.html"><em>09</em><span>导数算符究竟作用在哪个对象上？</span></a><a class="item " href="sphere.html"><em>10</em><span>三维流形怎样投到屏幕上？</span></a><a class="item here" href="fit.html"><em>11</em><span>从 CAD 操作还原几何问题</span></a><a class="item " href="forecast.html"><em>12</em><span>任意距离外推时，精度如何变化？</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>问题手记 · 13 篇</summary><div><a class="item " href="identity.html"><span>1　数学对象系统的起点</span></a><a class="item " href="integral.html"><span>2　从积分到微分几何</span></a><a class="item " href="frames.html"><span>3　黎曼曲面中容易混淆的对象</span></a><a class="item " href="samples.html"><span>4　点列、曲面与测量误差</span></a><a class="item " href="methods.html"><span>5　教学与算法支线</span></a><a class="item " href="canonical.html"><span>1　两个全纯微分怎样给出一张二重覆盖？</span></a><a class="item " href="cubic.html"><span>2　从抽象的种数 1 曲面到平面三次曲线</span></a><a class="item " href="sixfold.html"><span>3　沿闭路继续一个函数会发生什么？</span></a><a class="item " href="operators.html"><span>4　导数算符究竟作用在哪个对象上？</span></a><a class="item " href="sphere.html"><span>5　三维流形怎样投到屏幕上？</span></a><a class="item here" href="fit.html"><span>6　从 CAD 操作还原几何问题</span></a><a class="item " href="forecast.html"><span>7　任意距离外推时，精度如何变化？</span><i>实验</i></a><a class="item " href="problems-08.html"><span>8　把旧问题接回前四卷</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　11 </div>
-   <h1>从 CAD 操作还原几何问题</h1>
-   <p><strong>多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
-<p><strong>鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
-<p><strong>T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
-<p><strong>很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
+   <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> </div>
+   <h2>6　从 CAD 操作还原几何问题</h2>
+<p><strong>5 月 7 日 · 多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
+<p><strong>9 月 24 日 · 鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
+<p><strong>9 月 16 日 · T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
+<p><strong>11 月 1 日、9 日、13 日 · 很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
 
 
 
 
-   <nav class="turn"><a href="sphere.html"><small>← 上一篇</small>三维流形怎样投到屏幕上？</a><a href="forecast.html"><small>下一篇 →</small>任意距离外推时，精度如何变化？</a></nav></article></main>
+   <nav class="turn"><a href="sphere.html"><small>← 上一篇</small>5　三维流形怎样投到屏幕上？</a><a href="forecast.html"><small>下一篇 →</small>7　任意距离外推时，精度如何变化？</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

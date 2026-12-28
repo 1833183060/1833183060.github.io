@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>紧李群与双覆盖 · 鸟哥的数学手记</title>
+<title>40. 李代数上同调方向的入口 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,12 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item " href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item here" href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <aside><details open><summary>李群与李代数 · 19 篇</summary><div><a class="item " href="lie-00.html"><span>李群与李代数课程主文档</span></a><a class="item " href="lie-01.html"><span>1. 李群的基本概念</span></a><a class="item " href="lie-05.html"><span>5. 矩阵李群与矩阵李代数</span></a><a class="item " href="lie-07.html"><span>7. 一参数子群</span></a><a class="item " href="lie-11.html"><span>11. 李群同态与诱导李代数同态</span></a><a class="item " href="lie-15.html"><span>15. 李子群与 李子代数</span></a><a class="item " href="lie-20.html"><span>20. Baker--Campbell--Hausdorff 公式</span></a><a class="item " href="lie-25.html"><span>25. 李群表示</span></a><a class="item " href="lie-30.html"><span>30. 导出代数与可解李代数</span></a><a class="item " href="lie-35.html"><span>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</span></a><a class="item here" href="lie-40.html"><span>40. 李代数上同调方向的入口</span></a><a class="item " href="lie-45.html"><span>45. 课程主线总结</span></a><a class="item " href="lie-48.html"><span>48. 当前版本的严谨性检查结果</span></a><a class="item " href="lie-49.html"><span>49. Engel 定理与幂零性的线性判据</span></a><a class="item " href="lie-54.html"><span>54. Cartan 子代数：概念入口</span></a><a class="item " href="lie-59.html"><span>59. 根的几何与反射</span></a><a class="item " href="lie-63.html"><span>63. 权与权空间</span></a><a class="item " href="lie-68.html"><span>68. 群表示与李代数表示之间的关系</span></a><a class="item " href="lie-73.html"><span>73. 当前主文件覆盖范围说明</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　10 </div>
-   <h1>紧李群与双覆盖</h1>
-   <h2>40　李代数上同调方向的入口</h2>
-<p>本章设 <span class="tex">\mathfrak g</span> 为李代数，<span class="tex">V</span> 为向量空间，并在出现表示时直接写出表示映射及其定义域和值域。</p>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　<a href="lie.html">全文</a> </div>
+   <a class="target" id="sec-40"></a>
+<h1>40. 李代数上同调方向的入口</h1>
+   <p>本章设 <span class="tex">\mathfrak g</span> 为李代数，<span class="tex">V</span> 为向量空间，并在出现表示时直接写出表示映射及其定义域和值域。</p>
 <p>本课程暂不系统展开 李代数上同调，但先指出后续结构。</p>
 <p>给定 李代数表示</p>
 <div class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V),</div>
@@ -34,16 +34,21 @@
 <li>几何与物理中的规范结构。</li>
 </ul>
 <p>本节只作为后续路线入口，不在当前第一阶段展开证明。</p>
-<h2>41　紧李群的初步结构</h2>
-<h3>41.1 紧李群</h3>
+<hr>
+<a class="target" id="sec-41"></a>
+<h1>41. 紧李群的初步结构</h1>
+<a class="target" id="sec-41-1"></a>
+<h2>41.1 紧李群</h2>
 <p>若李群 <span class="tex">G</span> 作为拓扑空间是紧的，则称 <span class="tex">G</span> 为紧李群。</p>
 <p>典型例子包括</p>
 <div class="tex">SO(n),\qquad U(n),\qquad SU(n).</div>
-<h3>41.2 Haar 测度的存在</h3>
+<a class="target" id="sec-41-2"></a>
+<h2>41.2 Haar 测度的存在</h2>
 <p>每个局部紧群存在左 Haar 测度。</p>
 <p>对紧李群，可以归一化为总质量 <span class="tex">1</span> 的概率测度。</p>
 <p>这允许对群上的函数进行群平均。</p>
-<h3>41.3 平均构造不变内积</h3>
+<a class="target" id="sec-41-3"></a>
+<h2>41.3 平均构造不变内积</h2>
 <p>设</p>
 <div class="tex">\rho:G\to GL(V)</div>
 <p>是紧李群的有限维表示。</p>
@@ -55,13 +60,17 @@
 \,dg.</div>
 <p>得到 <span class="tex">G</span>-不变内积。</p>
 <p>因此紧群的有限维表示可以选择为正交或酉表示。</p>
-<h2>42　复矩阵李群</h2>
-<h3>42.1 一般线性复群</h3>
+<hr>
+<a class="target" id="sec-42"></a>
+<h1>42. 复矩阵李群</h1>
+<a class="target" id="sec-42-1"></a>
+<h2>42.1 一般线性复群</h2>
 <div class="tex">GL(n,\mathbb C)</div>
 <p>既可以看成复李群，也可以忘掉复结构而看成实维数 <span class="tex">2n^2</span> 的实李群。</p>
 <p>其复李代数为</p>
 <div class="tex">\mathfrak{gl}(n,\mathbb C)=M_n(\mathbb C).</div>
-<h3>42.2 酉群</h3>
+<a class="target" id="sec-42-2"></a>
+<h2>42.2 酉群</h2>
 <p>定义</p>
 <div class="tex">U(n)
 =
@@ -75,7 +84,8 @@
 =
 \{X\in M_n(\mathbb C):X^*=-X\}.
 }</div>
-<h3>42.3 特殊酉群</h3>
+<a class="target" id="sec-42-3"></a>
+<h2>42.3 特殊酉群</h2>
 <p>定义</p>
 <div class="tex">SU(n)
 =
@@ -90,12 +100,16 @@ X^*=-X,\&#32;
 \}.
 }</div>
 <p>这里 <span class="tex">\mathfrak{su}(n)</span> 通常视为实李代数。</p>
-<h2>43　<span class="tex">SU(2)</span>、<span class="tex">SO(3)</span> 与双覆盖</h2>
-<h3>43.1 局部李代数关系</h3>
+<hr>
+<a class="target" id="sec-43"></a>
+<h1>43. <span class="tex">SU(2)</span>、<span class="tex">SO(3)</span> 与双覆盖</h1>
+<a class="target" id="sec-43-1"></a>
+<h2>43.1 局部李代数关系</h2>
 <p>有李代数同构</p>
 <div class="tex">\mathfrak{su}(2)\cong\mathfrak{so}(3).</div>
 <p>所以 <span class="tex">SU(2)</span> 与 <span class="tex">SO(3)</span> 在单位元附近具有相同的无穷小李代数结构。</p>
-<h3>43.2 全局群却不同</h3>
+<a class="target" id="sec-43-2"></a>
+<h2>43.2 全局群却不同</h2>
 <p><span class="tex">SU(2)</span> 是单连通的，并且作为流形同胚于</p>
 <div class="tex">S^3.</div>
 <p><span class="tex">SO(3)</span> 不是单连通的。</p>
@@ -106,8 +120,11 @@ X^*=-X,\&#32;
 <p>因此</p>
 <div class="tex">SO(3)\cong SU(2)/\{\pm I\}.</div>
 <p>这是“同一个李代数可以对应不同全局李群”的经典例子。</p>
-<h2>44　李代数与局部李群结构</h2>
-<h3>44.1 李代数保留什么</h3>
+<hr>
+<a class="target" id="sec-44"></a>
+<h1>44. 李代数与局部李群结构</h1>
+<a class="target" id="sec-44-1"></a>
+<h2>44.1 李代数保留什么</h2>
 <p>李代数记录：</p>
 <ul>
 <li>维数；</li>
@@ -117,7 +134,8 @@ X^*=-X,\&#32;
 <li>局部群乘法的 Baker--Campbell--Hausdorff 展开；</li>
 <li>连通单连通覆盖群的局部结构。</li>
 </ul>
-<h3>44.2 李代数不直接保留什么</h3>
+<a class="target" id="sec-44-2"></a>
+<h2>44.2 李代数不直接保留什么</h2>
 <p>仅凭李代数通常不能直接恢复：</p>
 <ul>
 <li>基本群；</li>
@@ -132,10 +150,11 @@ X^*=-X,\&#32;
 \quad
 \text{李群还包含全局拓扑信息。}
 }</div>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="lie-35.html"><small>← 上一篇</small>旋转、流与 Maurer–Cartan 形式</a><a href="lie-45.html"><small>下一篇 →</small>李群主线与概念表</a></nav></article></main>
+   <nav class="turn"><a href="lie-35.html"><small>← 上一篇</small>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</a><a href="lie-45.html"><small>下一篇 →</small>45. 课程主线总结</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从可解性到 Killing 型 · 鸟哥的数学手记</title>
+<title>30. 导出代数与可解李代数 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,74 +11,91 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>李群与李代数 · 16 篇</summary><div><a class="item " href="lie-01.html"><em>01</em><span>从群到左不变场</span></a><a class="item " href="lie-05.html"><em>02</em><span>矩阵李群的具体例子</span></a><a class="item " href="lie-07.html"><em>03</em><span>一参数子群与矩阵指数</span></a><a class="item " href="lie-11.html"><em>04</em><span>同态与伴随表示</span></a><a class="item " href="lie-15.html"><em>05</em><span>子群、理想与商</span></a><a class="item " href="lie-20.html"><em>06</em><span>交换子、群作用与齐性空间</span></a><a class="item " href="lie-25.html"><em>07</em><span>表示与覆盖群</span></a><a class="item here" href="lie-30.html"><em>08</em><span>从可解性到 Killing 型</span></a><a class="item " href="lie-35.html"><em>09</em><span>旋转、流与 Maurer–Cartan 形式</span></a><a class="item " href="lie-40.html"><em>10</em><span>紧李群与双覆盖</span></a><a class="item " href="lie-45.html"><em>11</em><span>李群主线与概念表</span></a><a class="item " href="lie-49.html"><em>12</em><span>幂零性、分解与导子</span></a><a class="item " href="lie-54.html"><em>13</em><span>根空间与三元组</span></a><a class="item " href="lie-59.html"><em>14</em><span>反射与 Dynkin 图</span></a><a class="item " href="lie-63.html"><em>15</em><span>最高权与包络代数</span></a><a class="item " href="lie-68.html"><em>16</em><span>从李代数表示回到李群</span></a></div></details></aside>
+   <aside><details open><summary>李群与李代数 · 19 篇</summary><div><a class="item " href="lie-00.html"><span>李群与李代数课程主文档</span></a><a class="item " href="lie-01.html"><span>1. 李群的基本概念</span></a><a class="item " href="lie-05.html"><span>5. 矩阵李群与矩阵李代数</span></a><a class="item " href="lie-07.html"><span>7. 一参数子群</span></a><a class="item " href="lie-11.html"><span>11. 李群同态与诱导李代数同态</span></a><a class="item " href="lie-15.html"><span>15. 李子群与 李子代数</span></a><a class="item " href="lie-20.html"><span>20. Baker--Campbell--Hausdorff 公式</span></a><a class="item " href="lie-25.html"><span>25. 李群表示</span></a><a class="item here" href="lie-30.html"><span>30. 导出代数与可解李代数</span></a><a class="item " href="lie-35.html"><span>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</span></a><a class="item " href="lie-40.html"><span>40. 李代数上同调方向的入口</span></a><a class="item " href="lie-45.html"><span>45. 课程主线总结</span></a><a class="item " href="lie-48.html"><span>48. 当前版本的严谨性检查结果</span></a><a class="item " href="lie-49.html"><span>49. Engel 定理与幂零性的线性判据</span></a><a class="item " href="lie-54.html"><span>54. Cartan 子代数：概念入口</span></a><a class="item " href="lie-59.html"><span>59. 根的几何与反射</span></a><a class="item " href="lie-63.html"><span>63. 权与权空间</span></a><a class="item " href="lie-68.html"><span>68. 群表示与李代数表示之间的关系</span></a><a class="item " href="lie-73.html"><span>73. 当前主文件覆盖范围说明</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　08 </div>
-   <h1>从可解性到 Killing 型</h1>
-   <h2>30　导出代数与可解李代数</h2>
-<p>本章设 <span class="tex">\mathfrak g</span> 为一个李代数；若某个结论还需要有限维条件，会在相应小节单独写出。</p>
-<h3>30.1 导出代数</h3>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　<a href="lie.html">全文</a> </div>
+   <a class="target" id="sec-30"></a>
+<h1>30. 导出代数与可解李代数</h1>
+   <p>本章设 <span class="tex">\mathfrak g</span> 为一个李代数；若某个结论还需要有限维条件，会在相应小节单独写出。</p>
+<a class="target" id="sec-30-1"></a>
+<h2>30.1 导出代数</h2>
 <p>定义</p>
 <div class="tex">[\mathfrak g,\mathfrak g]</div>
 <p>为所有括号</p>
 <div class="tex">[X,Y]</div>
 <p>张成的线性子空间。</p>
 <p>它是 <span class="tex">\mathfrak g</span> 的理想。</p>
-<h3>30.2 导出列</h3>
+<a class="target" id="sec-30-2"></a>
+<h2>30.2 导出列</h2>
 <p>定义</p>
 <div class="tex">\mathfrak g^{(0)}=\mathfrak g,</div>
 <p>递归地</p>
 <div class="tex">\mathfrak g^{(k+1)}
 =
 [\mathfrak g^{(k)},\mathfrak g^{(k)}].</div>
-<h3>30.3 可解李代数</h3>
+<a class="target" id="sec-30-3"></a>
+<h2>30.3 可解李代数</h2>
 <p>若存在 <span class="tex">m</span> 使</p>
 <div class="tex">\mathfrak g^{(m)}=0,</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为可解李代数。</p>
 <p>阿贝尔李代数显然可解，因为第一步就有</p>
 <div class="tex">[\mathfrak g,\mathfrak g]=0.</div>
-<h2>31　下中心列与幂零李代数</h2>
-<h3>31.1 下中心列</h3>
+<hr>
+<a class="target" id="sec-31"></a>
+<h1>31. 下中心列与幂零李代数</h1>
+<a class="target" id="sec-31-1"></a>
+<h2>31.1 下中心列</h2>
 <p>定义</p>
 <div class="tex">\mathfrak g_1=\mathfrak g,</div>
 <p>递归地</p>
 <div class="tex">\mathfrak g_{k+1}
 =
 [\mathfrak g,\mathfrak g_k].</div>
-<h3>31.2 幂零李代数</h3>
+<a class="target" id="sec-31-2"></a>
+<h2>31.2 幂零李代数</h2>
 <p>若存在 <span class="tex">m</span> 使</p>
 <div class="tex">\mathfrak g_m=0,</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为幂零李代数。</p>
-<h3>31.3 幂零与可解的关系</h3>
+<a class="target" id="sec-31-3"></a>
+<h2>31.3 幂零与可解的关系</h2>
 <p>每个幂零李代数都是可解李代数，但反过来不成立。</p>
-<h2>32　Heisenberg 李代数</h2>
+<hr>
+<a class="target" id="sec-32"></a>
+<h1>32. Heisenberg 李代数</h1>
 <p>本章定义一个具体的三维李代数，并在本章内部写出它的基和全部非零基本括号。</p>
-<h3>32.1 定义</h3>
+<a class="target" id="sec-32-1"></a>
+<h2>32.1 定义</h2>
 <p>三维 Heisenberg 李代数有基</p>
 <div class="tex">X,Y,Z</div>
 <p>并定义</p>
 <div class="tex">[X,Y]=Z,</div>
 <div class="tex">[X,Z]=[Y,Z]=0.</div>
 <p>其余括号由双线性和反对称性决定。</p>
-<h3>32.2 中心</h3>
+<a class="target" id="sec-32-2"></a>
+<h2>32.2 中心</h2>
 <p>定义李代数的中心</p>
 <div class="tex">Z(\mathfrak g)
 =
 \{X\in\mathfrak g:[X,Y]=0\text{ 对所有 }Y\in\mathfrak g\}.</div>
 <p>Heisenberg 李代数中，</p>
 <div class="tex">Z(\mathfrak g)=\mathbb R Z.</div>
-<h3>32.3 幂零性</h3>
+<a class="target" id="sec-32-3"></a>
+<h2>32.3 幂零性</h2>
 <p>有</p>
 <div class="tex">[\mathfrak g,\mathfrak g]=\mathbb R Z</div>
 <p>并且</p>
 <div class="tex">[\mathfrak g,\mathbb R Z]=0.</div>
 <p>因此它是二步幂零李代数。</p>
-<h2>33　单李代数与半单李代数</h2>
-<h3>33.1 单李代数</h3>
+<hr>
+<a class="target" id="sec-33"></a>
+<h1>33. 单李代数与半单李代数</h1>
+<a class="target" id="sec-33-1"></a>
+<h2>33.1 单李代数</h2>
 <p>一个非阿贝尔李代数 <span class="tex">\mathfrak g</span> 称为单的，如果它没有除</p>
 <div class="tex">0,\qquad \mathfrak g</div>
 <p>以外的理想。</p>
-<h3>33.2 可解根基</h3>
+<a class="target" id="sec-33-2"></a>
+<h2>33.2 可解根基</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
 <p>在 <span class="tex">\mathfrak g</span> 的所有可解理想中存在唯一最大的可解理想。定义</p>
 <div class="tex">\operatorname{rad}(\mathfrak g)</div>
@@ -86,14 +103,18 @@
 <p>后续涉及可解根基时直接写</p>
 <div class="tex">\operatorname{rad}(\mathfrak g),</div>
 <p>不再引入另一个单字母符号替代它。</p>
-<h3>33.3 半单李代数</h3>
+<a class="target" id="sec-33-3"></a>
+<h2>33.3 半单李代数</h2>
 <p>若</p>
 <div class="tex">\operatorname{rad}(\mathfrak g)=0,</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为半单李代数。</p>
 <p>有限维特征零情形中，半单李代数可以分解成单理想的直和。</p>
-<h2>34　Killing 型</h2>
+<hr>
+<a class="target" id="sec-34"></a>
+<h1>34. Killing 型</h1>
 <p>本章设 <span class="tex">\mathfrak g</span> 为有限维李代数，因为 Killing 型的定义使用有限维线性算子的迹。</p>
-<h3>34.1 定义</h3>
+<a class="target" id="sec-34-1"></a>
+<h2>34.1 定义</h2>
 <p>对有限维李代数 <span class="tex">\mathfrak g</span>，定义双线性型</p>
 <div class="tex">B:\mathfrak g\times\mathfrak g\to\mathbb R</div>
 <p>为</p>
@@ -106,17 +127,20 @@ B(X,Y)
 \bigr).
 }</div>
 <p>称为 Killing 型。</p>
-<h3>34.2 对称性</h3>
+<a class="target" id="sec-34-2"></a>
+<h2>34.2 对称性</h2>
 <p>因为有限维线性算子满足</p>
 <div class="tex">\operatorname{tr}(AB)=\operatorname{tr}(BA),</div>
 <p>所以</p>
 <div class="tex">B(X,Y)=B(Y,X).</div>
-<h3>34.3 不变性</h3>
+<a class="target" id="sec-34-3"></a>
+<h2>34.3 不变性</h2>
 <p>Killing 型满足</p>
 <div class="tex">B([X,Y],Z)
 =
 B(X,[Y,Z]).</div>
-<h3>34.4 Cartan 判据的一部分</h3>
+<a class="target" id="sec-34-4"></a>
+<h2>34.4 Cartan 判据的一部分</h2>
 <p>在有限维实或复特征零情形中，</p>
 <div class="tex">\boxed{
 \mathfrak g\text{ 半单}
@@ -124,10 +148,11 @@ B(X,[Y,Z]).</div>
 B\text{ 非退化}.
 }</div>
 <p>这是研究半单李代数的核心工具之一。</p>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="lie-25.html"><small>← 上一篇</small>表示与覆盖群</a><a href="lie-35.html"><small>下一篇 →</small>旋转、流与 Maurer–Cartan 形式</a></nav></article></main>
+   <nav class="turn"><a href="lie-25.html"><small>← 上一篇</small>25. 李群表示</a><a href="lie-35.html"><small>下一篇 →</small>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

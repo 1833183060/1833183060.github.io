@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学对话补编 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap"><article class="book"><h1>数学对话补编</h1>
+<p>依据可检索的提问、对话摘要和学习记录重写。公式推导与例子含本次补充，未决的设计选择单独注明。</p>
+<h2>1　数学对象系统的起点</h2>
+<p><strong>相等能否像其他命题一样处理？</strong> 你的设想是让比较关系由具体对象和用途决定。以整数表达式 <span class="tex">2+3</span> 和 <span class="tex">5</span> 为例，语法树不同，求值结果相等。若要在上下文 <span class="tex">C</span> 内替换，还需证明</p>
+<div class="tex">a\sim b\Longrightarrow C(a)\sim C(b).</div>
+<p>求值保持数值相等，计算语法树深度却不保持。系统可以将“允许在什么操作中替换”作为关系的性质。定义展开、可证明的相等、结构同构也要分别记录。</p>
+<p><strong>关系、映射、命题，谁放在最底层？</strong> 取关系为起点时，<span class="tex">R\subseteq A\times B</span> 定义全映射的条件是 <span class="tex">\forall a\in A,\exists!b\in B,\ R(a,b)</span>。这里的唯一性已依赖对 <span class="tex">B</span> 中元素的比较。若用自定义等价关系，就要决定输出究竟是代表元还是等价类。取谓词为起点时，<span class="tex">P:A\to\mathrm{Prop}</span> 代入 <span class="tex">a</span> 得到命题 <span class="tex">P(a)</span>。计算布尔值还需要判定程序。</p>
+<p>仍待决定的是关系能否独立成为对象、如何表达变量绑定，以及验证内核接受哪些原始推理规则。可先用同一例子检验两种方案能否描述声明、应用、断言和证明。Lean 中策略生成证明项，内核检查证明项，检查的结论依赖声明的前提。</p>
+<h3>从泛型表达式到群</h3>
+<p>早期的 IExpr&lt;T&gt;、IBinaryOp&lt;T&gt; 和 IRewriteRule&lt;T&gt; 分别处理表达式、二元运算与重写。给定集合 <span class="tex">S</span> 及运算 <span class="tex">S\times S\to S</span>，结合律给出半群，再指定双侧单位元得到幺半群，再要求每个元素有双侧逆元得到群。交换律须另证。把交换律双向反复应用会循环，可以按固定次序排列项。</p>
+<p>构造 SemiGroup 时先保存运算再创建 AssociativeProp，避免属性初始化时捕获空值。有限集合可以遍历三元组验证结合律。无限集合上抽样只能发现反例。数学可数性只要求存在相应的枚举或单射，IEnumerable&lt;T&gt; 接口本身不保证遍历完备、无重复或每一步终止。</p>
+<h3>多项式和群表示</h3>
+<p><span class="tex">R^{\mathbb N}</span> 是所有从自然数到 <span class="tex">R</span> 的映射。普通多项式要求系数序列只有有限个非零项，乘法为 <span class="tex">(ab)_n=\sum_{k=0}^na_kb_{n-k}</span>。在 <span class="tex">\mathbb F_2</span> 上 <span class="tex">X^2-X</span> 在每个元素上取零，却有非零系数。这又给出了两种相等关系。</p>
+<p>群表示是同态 <span class="tex">\rho:G\to GL(V)</span>。例如循环群 <span class="tex">\mathbb Z/4</span> 的生成元可以作用为平面旋转 <span class="tex">90^\circ</span>，四次复合回到恒等。表示允许不同群元素作用相同，单射表示称为忠实表示。</p>
+<h2>2　从积分到微分几何</h2>
+<p><strong>为什么变上限积分求导会还原被积函数？</strong> 设 <span class="tex">f</span> 连续，<span class="tex">F(x)=\int_a^x f(t)\,dt</span>。记 <span class="tex">I_h</span> 为 <span class="tex">x</span> 与 <span class="tex">x+h</span> 之间的闭区间，则</p>
+<div class="tex">\left|\frac{F(x+h)-F(x)}h-f(x)\right|
+\leq\sup_{t\in I_h}|f(t)-f(x)|\to0.</div>
+<p>若 <span class="tex">G'=f</span>，则 <span class="tex">G-F</span> 为常数，故积分等于 <span class="tex">G(b)-G(a)</span>。对乘积 <span class="tex">uv</span> 应用此式便得到分部积分 <span class="tex">\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du</span>。</p>
+<p><strong>不用近似，怎样理解一形式的积分？</strong> 曲线 <span class="tex">\gamma:[a,b]\to M</span> 把一形式拉回参数区间。精确等式为</p>
+<div class="tex">\gamma^*\omega=\omega_{\gamma(t)}(\gamma'(t))\,dt,\qquad
+\int_\gamma\omega=\int_a^b\omega_{\gamma(t)}(\gamma'(t))\,dt.</div>
+<p>在同一点，<span class="tex">\omega_p(v\Delta t)=\omega_p(v)\Delta t</span> 来自线性性。换成保向参数时速度和参数微分的变化由换元公式抵消。若 <span class="tex">\omega=df</span>，链式法则给出端点差。若 <span class="tex">f:M\to\mathbb R^m</span>，则 <span class="tex">df_p(v)</span> 有 <span class="tex">m</span> 个分量，各自为 <span class="tex">df^i_p(v)</span>。</p>
+<p><strong>左不变向量场怎么由一个向量确定？</strong> 设 <span class="tex">L_g(h)=gh</span>，选 <span class="tex">v\in T_eG</span>，令 <span class="tex">X_g=(dL_g)_ev</span>。由 <span class="tex">L_h\circ L_g=L_{hg}</span> 得 <span class="tex">(dL_h)_gX_g=X_{hg}</span>。矩阵群上写作 <span class="tex">X_g=gv</span>。这里跨点比较向量的依据是左平移的微分。</p>
+<p><strong>三维流形如何画？</strong> 例子 <span class="tex">S^3\subset\mathbb R^4</span> 满足 <span class="tex">\sum x_i^2=1</span>。固定第四坐标 <span class="tex">t</span> 得半径 <span class="tex">\sqrt{1-t^2}</span> 的二维球面，端点退化为点。连续浏览切片时，第三个自由度由滑块表示。另一种教学演示可在 Mathematica 中让球面上的曲线和切向量同步变化，比较普通导数与切向投影给出的协变导数。</p>
+<h2>3　黎曼曲面中容易混淆的对象</h2>
+<p><strong>割线取正实轴逆时针 30 度时，谁发生跳跃？</strong> 在删去该射线的平面上取 <span class="tex">\pi/6&lt;\theta&lt;13\pi/6</span>，则 <span class="tex">\sqrt z=\sqrt r\,e^{i\theta/2}</span>。从割线两侧趋近同一个非零点，极限相差因子 <span class="tex">-1</span>。底面的 <span class="tex">z</span> 连续，跳跃出现在这个单值分支的边界值。</p>
+<p><strong>芽和茎有什么关系？</strong> 两个局部函数若在点 <span class="tex">P</span> 的某个邻域相等，就代表同一个芽。所有全纯函数芽组成茎 <span class="tex">\mathcal O_{X,P}</span>。若局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 取零，换坐标导数非零，泰勒展开给出 <span class="tex">t=s b(s)</span> 且 <span class="tex">b(0)\ne0</span>，因此零极点阶数与坐标选择无关。</p>
+<p><strong>为什么 <span class="tex">dx/y</span> 能局部求原函数？</strong> 在 <span class="tex">y^2=p(x)</span> 的简单根上用 <span class="tex">t=y</span>，由 <span class="tex">2y\,dy=p'(x)dx</span> 得 <span class="tex">dx/y=2\,dt/p'(x(t))</span>，右端全纯。把系数展开成 <span class="tex">\sum a_nt^n</span>，逐项积分得 <span class="tex">\sum a_nt^{n+1}/(n+1)</span>。全局原函数还要求闭路积分全部为零。</p>
+<p><strong>交点 <span class="tex">P</span> 属于谁？</strong> 在仿射部分 <span class="tex">E_{\rm aff}</span> 上定义 <span class="tex">f(P)=y(P)-mx(P)-b</span>，所以 <span class="tex">f^{-1}(0)=E_{\rm aff}\cap L</span>。若三个交点互异，紧化后函数的除子为 <span class="tex">P+Q+R-3O</span>。以 <span class="tex">O</span> 为基点，阿贝尔定理给出 <span class="tex">A(P)+A(Q)+A(R)=0</span>。相切时按交数计重。</p>
+<p><strong>两个局部基底怎么比较？</strong> 在 <span class="tex">\mathcal O(2O)</span> 中，取含 <span class="tex">O</span> 的坐标邻域 <span class="tex">U</span> 和 <span class="tex">V=X\setminus\{O\}</span>，局部生成元为 <span class="tex">e_U=u^{-2}</span> 和 <span class="tex">e_V=1</span>。在交集的同一点 <span class="tex">P</span>，它们都落在 <span class="tex">L_P</span> 中，且 <span class="tex">e_U(P)=u(P)^{-2}e_V(P)</span>。在 <span class="tex">O</span> 处只有前一标架适用。亚纯函数 <span class="tex">f</span> 所给截面的局部系数是 <span class="tex">u^2 f</span>。因此 <span class="tex">f=1</span> 给出的截面在 <span class="tex">O</span> 有二阶零点，恰有二阶极点的 <span class="tex">f</span> 给出的截面在那里非零。</p>
+<h2>4　点列、曲面与测量误差</h2>
+<p><strong>两点连线向外延伸半个间距。</strong> 设每点每个坐标独立同精度，标准差 <span class="tex">\sigma</span>，目标为 <span class="tex">1.5P_2-0.5P_1</span>，每坐标标准差是 <span class="tex">\sqrt{2.5}\sigma</span>。若误差 1 指每点误差长度的上界，最坏情形上界为 2。两种问题采用不同的误差定义。</p>
+<p><strong>等间距的 <span class="tex">N</span> 点拟合。</strong> 令 <span class="tex">P_i=a+bi+\varepsilon_i</span>，<span class="tex">i=0,\ldots,N-1</span>，按已知序号对坐标分别作最小二乘拟合。预测位置 <span class="tex">i_*=N-1/2</span>，离序号均值 <span class="tex">N/2</span>。由截距与斜率在中心化设计下不相关，</p>
+<div class="tex">\operatorname{Var}(\hat P_*)=\sigma^2\left(\frac1N+\frac{(N/2)^2}{N(N^2-1)/12}\right)
+=\sigma^2\frac{4N^2-1}{N(N^2-1)}</div>
+<p>上式针对单个坐标。取 <span class="tex">N=2</span> 可核对前式。强制 <span class="tex">|b|=d</span>、按正交距离拟合或存在测量相关性时，须另算协方差。</p>
+<p><strong>如何避免 RDP 把长直段中部选为折点？</strong> 可以把候选分割与最终拟合分开。滑窗估计方向和曲率，在变化处保留候选区间。用垂距拟合直线，用径向残差拟合圆弧。以残差平方和加段数惩罚选分段，再联合优化公共端点和相切条件。相邻共线直段合并。短弧的弓高若与噪声同量级，应标注直线与大半径圆弧难以区分。</p>
+<p><strong>凹域或带孔域的 T 样条插值。</strong> 先选择裁剪表示或贴合边界的多片参数域，再确定基函数和参数点。固定权重时解 <span class="tex">\sum_j R_j(u_i,v_i)P_j=Q_i</span>。检查秩、边界误差和跨片连续性。裁剪决定显示范围，边界插值仍需额外约束。</p>
+<h2>5　教学与算法支线</h2>
+<p>数学游戏构想包括黎曼曲面迷宫、拓扑世界、群论机关、表达式炼金术、测地线探险和复函数机器。前两项可分别用绕原点一周后所在的平方根分支、穿过基本域边界后的位置来检验理解。</p>
+<p>相关算法讨论可按数学操作归类。Beam Search 在每一步保留有限个高分前缀，可能丢掉全局最优解。LightGBM 用树的加法模型拟合，MLP 复合仿射映射和非线性激活。PointNet 用对称聚合使整体特征对点的排列不变。扩散模型学习逆向去噪。比较两种方案时，固定测试集上的配对评估与在线随机分流的 A/B 实验需要分开记录。</p>
+</article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

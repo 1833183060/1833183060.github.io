@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>光滑流形与映射 · 鸟哥的数学手记</title>
+<title>55. 光滑流形基础的系统展开 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,14 +11,14 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item here" href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item here" href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　10 </div>
-   <h1>光滑流形与映射</h1>
-   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
-<h2>55　光滑流形基础的系统展开</h2>
-<p>第 0.2–0.4 节已经给出全文首次使用所需的正式定义。本章不重新改变这些定义，而是系统展开光滑流形、坐标图、光滑结构及其后续性质。</p>
-<h3>55.1. 拓扑流形</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-55"></a>
+<h1>55. 光滑流形基础的系统展开</h1>
+   <p>第 0.2–0.4 节已经给出全文首次使用所需的正式定义。本章不重新改变这些定义，而是系统展开光滑流形、坐标图、光滑结构及其后续性质。</p>
+<a class="target" id="sec-55-1"></a>
+<h2>55.1. 拓扑流形</h2>
 <p>一个 <span class="tex">n</span> 维拓扑流形 <span class="tex">M</span> 是一个拓扑空间，满足：</p>
 <ol>
 <li><span class="tex">M</span> 是 Hausdorff；</li>
@@ -29,7 +29,8 @@
 <div class="tex">\varphi:U\to \varphi(U)\subset\mathbb R^n</div>
 <p>为同胚。</p>
 <p><span class="tex">(U,\varphi)</span> 称为坐标图。</p>
-<h3>55.2. 坐标函数</h3>
+<a class="target" id="sec-55-2"></a>
+<h2>55.2. 坐标函数</h2>
 <p>若：</p>
 <div class="tex">\varphi(p)
 =
@@ -38,7 +39,8 @@
 <div class="tex">x^1,\dots,x^n</div>
 <p>称为局部坐标函数。</p>
 <p>因此坐标不是流形上的额外几何结构，而只是局部描述流形的工具。</p>
-<h3>55.3. 坐标变换</h3>
+<a class="target" id="sec-55-3"></a>
+<h2>55.3. 坐标变换</h2>
 <p>若两个坐标图：</p>
 <div class="tex">(U,\varphi),
 \qquad
@@ -53,11 +55,13 @@
 \psi(U\cap V).
 }</div>
 <p>它是在欧氏空间开集之间定义的映射。</p>
-<h3>55.4. 光滑结构</h3>
+<a class="target" id="sec-55-4"></a>
+<h2>55.4. 光滑结构</h2>
 <p>若任意两个坐标图的坐标变换都是 <span class="tex">C^\infty</span> 的，则称这些坐标图相容。</p>
 <p>一个极大光滑图册定义了 <span class="tex">M</span> 的光滑结构。</p>
 <p>带有光滑结构的拓扑流形称为光滑流形。</p>
-<h3>55.5. 为什么光滑结构是必要的</h3>
+<a class="target" id="sec-55-5"></a>
+<h2>55.5. 为什么光滑结构是必要的</h2>
 <p>拓扑结构只能谈：</p>
 <pre><code class="language-text">开集
 连续性
@@ -73,17 +77,25 @@
 曲率
 </code></pre>
 <p>这些都需要不同坐标之间的微分运算彼此相容。</p>
-<h2>56　光滑映射与微分同胚</h2>
-<h3>56.1. 光滑映射</h3>
+<hr>
+<a class="target" id="sec-56"></a>
+<h1>56. 光滑映射与微分同胚</h1>
+<a class="target" id="sec-56-1"></a>
+<h2>56.1. 光滑映射</h2>
 <p>设 <span class="tex">M,N</span> 是光滑流形，<span class="tex">F:M\to N</span>。若对任意坐标图 <span class="tex">\varphi:U\to\varphi(U)\subset\mathbb R^m</span> 和 <span class="tex">\psi:V\to\psi(V)\subset\mathbb R^n</span>，只要 <span class="tex">F(U)\subset V</span>，欧氏空间之间的坐标表示</p>
 <div class="tex">\psi\circ F\circ\varphi^{-1}</div>
 <p>是光滑映射，则称 <span class="tex">F</span> 光滑。</p>
-<h3>56.2. 坐标无关性</h3>
+<a class="target" id="sec-56-2"></a>
+<h2>56.2. 坐标无关性</h2>
 <p>若换用其他光滑坐标图，新的坐标表示由旧坐标表示与光滑坐标变换及其逆映射复合得到。因此光滑性与所选坐标图无关。</p>
-<h3>56.3. 微分同胚</h3>
+<a class="target" id="sec-56-3"></a>
+<h2>56.3. 微分同胚</h2>
 <p>若 <span class="tex">F:M\to N</span> 是双射，<span class="tex">F</span> 光滑，并且逆映射 <span class="tex">F^{-1}:N\to M</span> 也光滑，则称 <span class="tex">F</span> 为微分同胚。此时不另设一个“约等于”或“同构”符号来代替这三个条件；需要说明两个流形微分同胚时，直接给出相应微分同胚或指出其存在。</p>
-<h2>57　一般流形上的切空间</h2>
-<h3>57.1. 曲线等价类定义</h3>
+<hr>
+<a class="target" id="sec-57"></a>
+<h1>57. 一般流形上的切空间</h1>
+<a class="target" id="sec-57-1"></a>
+<h2>57.1. 曲线等价类定义</h2>
 <p>设：</p>
 <div class="tex">\gamma_1,\gamma_2:(-\varepsilon,\varepsilon)\to M,</div>
 <p>且：</p>
@@ -100,19 +112,21 @@
 (\varphi\circ\gamma_2)(t),</div>
 <p>则称两条曲线在 <span class="tex">p</span> 处具有相同切向量。</p>
 <p>这个等价类构成 <span class="tex">T_pM</span>。</p>
-<h3>57.2. 导子定义</h3>
+<a class="target" id="sec-57-2"></a>
+<h2>57.2. 导子定义</h2>
 <p>另一个等价定义是：</p>
 <div class="tex">v:C^\infty(M,\mathbb R)\to\mathbb R</div>
 <p>满足：</p>
-<h4>线性</h4>
+<h3>线性</h3>
 <div class="tex">v(af+bg)=av(f)+bv(g).</div>
-<h4>Leibniz 法则</h4>
+<h3>Leibniz 法则</h3>
 <div class="tex">v(fg)
 =
 v(f)g(p)+f(p)v(g).</div>
 <p>所有这样的导子构成：</p>
 <div class="tex">T_pM.</div>
-<h3>57.3. 坐标表达</h3>
+<a class="target" id="sec-57-3"></a>
+<h2>57.3. 坐标表达</h2>
 <p>在坐标：</p>
 <div class="tex">(x^1,\dots,x^n)</div>
 <p>中：</p>
@@ -127,8 +141,11 @@ v^i
 <div class="tex">v^i
 =
 v(x^i).</div>
-<h2>58　映射的微分与链式法则</h2>
-<h3>58.1. 微分</h3>
+<hr>
+<a class="target" id="sec-58"></a>
+<h1>58. 映射的微分与链式法则</h1>
+<a class="target" id="sec-58-1"></a>
+<h2>58.1. 微分</h2>
 <p>设：</p>
 <div class="tex">F:M\to N.</div>
 <p>定义：</p>
@@ -139,7 +156,8 @@ dF_p:T_pM\to T_{F(p)}N
 <div class="tex">dF_p(v)(f)
 =
 v(f\circ F).</div>
-<h3>58.2. 曲线解释</h3>
+<a class="target" id="sec-58-2"></a>
+<h2>58.2. 曲线解释</h2>
 <p>若：</p>
 <div class="tex">v=\left.\frac{d\gamma}{dt}\right|_{t=0},</div>
 <p>则：</p>
@@ -148,7 +166,8 @@ dF_p(v)
 =
 \left.\frac{d(F\circ\gamma)}{dt}\right|_{t=0}.
 }</div>
-<h3>58.3. 链式法则</h3>
+<a class="target" id="sec-58-3"></a>
+<h2>58.3. 链式法则</h2>
 <p>若：</p>
 <div class="tex">F:M\to N,
 \qquad
@@ -159,16 +178,21 @@ d(G\circ F)_p
 =
 dG_{F(p)}\circ dF_p.
 }</div>
-<h2>59　Immersion、Submersion 与 Embedding</h2>
-<h3>59.1. Immersion</h3>
+<hr>
+<a class="target" id="sec-59"></a>
+<h1>59. Immersion、Submersion 与 Embedding</h1>
+<a class="target" id="sec-59-1"></a>
+<h2>59.1. Immersion</h2>
 <p>若：</p>
 <div class="tex">dF_p:T_pM\to T_{F(p)}N</div>
 <p>在每一点都单射，则称：</p>
 <div class="tex">F:M\to N</div>
 <p>为 immersion。</p>
-<h3>59.2. Submersion</h3>
+<a class="target" id="sec-59-2"></a>
+<h2>59.2. Submersion</h2>
 <p>若 <span class="tex">dF_p</span> 在每一点都满射，则称 <span class="tex">F</span> 为 submersion。</p>
-<h3>59.3. Embedding</h3>
+<a class="target" id="sec-59-3"></a>
+<h2>59.3. Embedding</h2>
 <p>若 <span class="tex">F</span>：</p>
 <ol>
 <li>是 immersion；</li>
@@ -176,14 +200,18 @@ dG_{F(p)}\circ dF_p.
 </ol>
 <p>则称 <span class="tex">F</span> 为 embedding。</p>
 <p>Embedding 使 <span class="tex">M</span> 真正作为子流形坐落在 <span class="tex">N</span> 中。</p>
-<h3>59.4. Immersion 与 embedding 的区别</h3>
+<a class="target" id="sec-59-4"></a>
+<h2>59.4. Immersion 与 embedding 的区别</h2>
 <p>Immersion 只要求局部微分不退化。</p>
 <p>它允许全局自交。</p>
 <p>例如圆的参数化可以出现覆盖或自交现象。</p>
 <p>Embedding 则要求像在拓扑和光滑意义上都真正复制原流形。</p>
-<h2>60　逆函数定理、常秩定理与正则值定理</h2>
+<hr>
+<a class="target" id="sec-60"></a>
+<h1>60. 逆函数定理、常秩定理与正则值定理</h1>
 <p>本节所有映射均为光滑映射。</p>
-<h3>60.1. 流形版逆函数定理</h3>
+<a class="target" id="sec-60-1"></a>
+<h2>60.1. 流形版逆函数定理</h2>
 <p>设</p>
 <div class="tex">F:M^n\to N^n,
 \qquad
@@ -197,7 +225,8 @@ dF_p:T_pM\to T_{F(p)}N
 F|_U:U\to V
 }</div>
 <p>是微分同胚。</p>
-<h3>60.2. 常秩定理</h3>
+<a class="target" id="sec-60-2"></a>
+<h2>60.2. 常秩定理</h2>
 <p>设</p>
 <div class="tex">F:M^m\to N^n,</div>
 <p>并假设存在 <span class="tex">p\in M</span> 的邻域，在该邻域内</p>
@@ -209,7 +238,8 @@ F|_U:U\to V
 (x^1,\dots,x^r,0,\dots,0).
 }</div>
 <p>这里的等式是<strong>选定这些局部坐标之后的坐标表示</strong>，不是说抽象流形上的 <span class="tex">F</span> 本身等于一个欧氏坐标公式。</p>
-<h3>60.3. 正则值定理</h3>
+<a class="target" id="sec-60-3"></a>
+<h2>60.3. 正则值定理</h2>
 <p>设</p>
 <div class="tex">F:M^m\to N^n</div>
 <p>且 <span class="tex">q\in N</span>。若对每个</p>
@@ -229,7 +259,8 @@ F^{-1}(q)
 <div class="tex">\boxed{
 T_pF^{-1}(q)=\ker dF_p.
 }</div>
-<h3>60.4. 例子：单位球面</h3>
+<a class="target" id="sec-60-4"></a>
+<h2>60.4. 例子：单位球面</h2>
 <p>定义光滑映射</p>
 <div class="tex">F:\mathbb R^{n+1}\to\mathbb R</div>
 <p>为</p>
@@ -291,6 +322,6 @@ v\in\mathbb R^{n+1},
 
 
 
-   <nav class="turn"><a href="differential-46.html"><small>← 上一篇</small>割迹与最短性</a><a href="differential-61.html"><small>下一篇 →</small>切丛、流与李导数</a></nav></article></main>
+   <nav class="turn"><a href="differential-54.html"><small>← 上一篇</small>54. 当前课程状态</a><a href="differential-61.html"><small>下一篇 →</small>61. 切丛</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>几何结构的分支 · 鸟哥的数学手记</title>
+<title>131. Symplectic geometry · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,13 +11,14 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item here" href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item here" href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　20 </div>
-   <h1>几何结构的分支</h1>
-   <h2>131　Symplectic geometry</h2>
-<p>微分几何的另一个重要分支是 symplectic geometry。</p>
-<h3>131.1. Symplectic form</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-131"></a>
+<h1>131. Symplectic geometry</h1>
+   <p>微分几何的另一个重要分支是 symplectic geometry。</p>
+<a class="target" id="sec-131-1"></a>
+<h2>131.1. Symplectic form</h2>
 <p>设 <span class="tex">M</span> 是光滑流形。一个 2-形式</p>
 <div class="tex">\omega\in\Omega^2(M)</div>
 <p>称为 nondegenerate，如果对每个 <span class="tex">p\in M</span>，线性映射</p>
@@ -34,7 +35,8 @@ v\mapsto\iota_v\omega_p
 <div class="tex">\boxed{d\omega=0}</div>
 <p>和非退化性，则称 <span class="tex">\omega</span> 为 symplectic form，<span class="tex">(M,\omega)</span> 为 symplectic manifold。</p>
 <p>非退化的反对称双线性形式只能存在于偶数维向量空间上，因此 symplectic manifold 必为偶数维。</p>
-<h3>131.2. Hamiltonian vector field</h3>
+<a class="target" id="sec-131-2"></a>
+<h2>131.2. Hamiltonian vector field</h2>
 <p>对函数</p>
 <div class="tex">H\in C^\infty(M,\mathbb R),</div>
 <p>由于 <span class="tex">\omega</span> 非退化，存在唯一向量场 <span class="tex">X_H</span> 使</p>
@@ -68,7 +70,8 @@ v\mapsto\iota_v\omega_p
 \qquad
 i\in\{1,\ldots,n\}.
 }</div>
-<h3>131.3. Darboux 定理</h3>
+<a class="target" id="sec-131-3"></a>
+<h2>131.3. Darboux 定理</h2>
 <p>若 <span class="tex">(M^{2n},\omega)</span> 是 symplectic manifold，则对每个 <span class="tex">p\in M</span>，存在以 <span class="tex">p</span> 为中心的局部坐标</p>
 <div class="tex">(q^1,\dots,q^n,p_1,\dots,p_n)</div>
 <p>使</p>
@@ -78,7 +81,9 @@ i\in\{1,\ldots,n\}.
 \sum_{i=1}^n dq^i\wedge dp_i.
 }</div>
 <p>因此任意 symplectic form 在每一点附近都具有相同的标准局部形式；symplectic geometry 的主要不变量因而是全局性质，而不是类似 Riemannian sectional curvature 那样的局部曲率函数。</p>
-<h2>132　Contact geometry</h2>
+<hr>
+<a class="target" id="sec-132"></a>
+<h1>132. Contact geometry</h1>
 <p>设 <span class="tex">M^{2n+1}</span> 是奇数维光滑流形。一个 1-形式</p>
 <div class="tex">\alpha\in\Omega^1(M)</div>
 <p>称为 contact form，如果处处有</p>
@@ -96,7 +101,9 @@ i\in\{1,\ldots,n\}.
 \qquad f\in C^\infty(M,\mathbb R),\ f&gt;0,</div>
 <p>则 <span class="tex">\ker(f\alpha)=\ker\alpha</span>，因此 contact structure 本身是超平面分布 <span class="tex">\xi</span>，contact form 不是唯一的。</p>
 <p>Contact condition 等价于 <span class="tex">d\alpha|_\xi</span> 在每个 fiber <span class="tex">\xi_p</span> 上非退化。</p>
-<h2>133　Complex differential geometry</h2>
+<hr>
+<a class="target" id="sec-133"></a>
+<h1>133. Complex differential geometry</h1>
 <p>设 <span class="tex">M</span> 是实维数 <span class="tex">2n</span> 的光滑流形。一个 almost complex structure 是一个光滑 bundle endomorphism</p>
 <div class="tex">J:TM\to TM</div>
 <p>满足</p>
@@ -119,7 +126,9 @@ J\text{ 可积}
 \Longleftrightarrow
 N_J=0.
 }</div>
-<h2>134　Hermitian geometry</h2>
+<hr>
+<a class="target" id="sec-134"></a>
+<h1>134. Hermitian geometry</h1>
 <p>设 <span class="tex">(M,J)</span> 是 complex manifold，视其为实维数 <span class="tex">2n</span> 的光滑流形，并以 <span class="tex">J:TM\to TM</span> 表示由复结构诱导的 almost complex structure。</p>
 <p>一个黎曼度量 <span class="tex">g</span> 称为 Hermitian metric，如果对所有实切向量场 <span class="tex">X,Y</span>：</p>
 <div class="tex">\boxed{
@@ -139,7 +148,9 @@ g(JX,JY)=g(X,Y).
 <p>从而 <span class="tex">X=0</span>。</p>
 <p>但一般 Hermitian manifold 上未必有</p>
 <div class="tex">d\omega=0.</div>
-<h2>135　Kähler geometry</h2>
+<hr>
+<a class="target" id="sec-135"></a>
+<h1>135. Kähler geometry</h1>
 <p>设 <span class="tex">(M,J,g)</span> 是 Hermitian manifold，<span class="tex">\omega(X,Y)=g(JX,Y)</span> 是第 134 节的 fundamental 2-form，<span class="tex">\nabla</span> 是 <span class="tex">g</span> 的 Levi-Civita connection。</p>
 <p>称 <span class="tex">(M,J,g)</span> 为 Kähler manifold，如果</p>
 <div class="tex">\boxed{d\omega=0.}</div>
@@ -160,7 +171,9 @@ symplectic form ω
 <div class="tex">\omega(X,Y)=g(JX,Y)</div>
 <p>相容。</p>
 <p>需要注意：若只从一个 almost Hermitian manifold 开始而未预先假设 <span class="tex">J</span> 可积，则仅有 <span class="tex">d\omega=0</span> 一般不能推出 Kähler；这时通常称为 almost Kähler。</p>
-<h2>136　Finsler geometry</h2>
+<hr>
+<a class="target" id="sec-136"></a>
+<h1>136. Finsler geometry</h1>
 <p>Finsler 几何把黎曼长度结构推广到一个函数</p>
 <div class="tex">F:TM\to[0,\infty).</div>
 <p>本文件采用的标准 Finsler metric 条件为：</p>
@@ -181,7 +194,9 @@ symplectic form ω
 <p>黎曼度量给出特殊情形</p>
 <div class="tex">F(v)=\sqrt{g(v,v)}.</div>
 <p>一般 Finsler metric 不必满足 <span class="tex">F(-v)=F(v)</span>；若满足则称 reversible。</p>
-<h2>137　Pseudo-Riemannian geometry</h2>
+<hr>
+<a class="target" id="sec-137"></a>
+<h1>137. Pseudo-Riemannian geometry</h1>
 <p>若 <span class="tex">g</span> 是光滑对称 <span class="tex">(0,2)</span> 型张量场，并且每个 <span class="tex">g_p</span> 非退化，但不要求正定，则称 <span class="tex">(M,g)</span> 为 pseudo-Riemannian manifold。非退化意味着</p>
 <div class="tex">g_p(v,w)=0\ \text{对所有 }w\in T_pM
 \Longrightarrow
@@ -192,7 +207,9 @@ v=0.</div>
 (-,+,\dots,+).
 }</div>
 <p>即恰有一个负方向，其余方向为正。</p>
-<h2>138　Lorentzian causal structure</h2>
+<hr>
+<a class="target" id="sec-138"></a>
+<h1>138. Lorentzian causal structure</h1>
 <p>设 <span class="tex">g</span> 是第 137 节所定义的 Lorentzian metric。对非零切向量 <span class="tex">v\in T_pM</span>：</p>
 <ul>
 <li>若 <span class="tex">g(v,v)&lt;0</span>，称 <span class="tex">v</span> timelike；</li>
@@ -207,7 +224,9 @@ chronological/causal future
 global hyperbolicity
 </code></pre>
 <p>这些结构依赖 Lorentzian metric 的非正定性，在正定黎曼几何中不存在。</p>
-<h2>139　Einstein field equation 的几何形式</h2>
+<hr>
+<a class="target" id="sec-139"></a>
+<h1>139. Einstein field equation 的几何形式</h1>
 <p>本节只说明 pseudo-Riemannian curvature 与广义相对论的数学联系。设 <span class="tex">(M^4,g)</span> 是四维 Lorentzian manifold，且第 137 节已经直接定义 <span class="tex">g</span> 在每个切空间中有一个负方向和三个正方向。</p>
 <p>在把 Newton gravitational constant 和光速都选为数值 <span class="tex">1</span> 的单位制中，Einstein field equation 可写为</p>
 <div class="tex">\boxed{
@@ -238,7 +257,9 @@ global hyperbolicity
 <div class="tex">\boxed{
 \operatorname{DivergenceOfCovariantTwoTensor}_g(T)=0.
 }</div>
-<h2>140　微分几何各分支的统一关系</h2>
+<hr>
+<a class="target" id="sec-140"></a>
+<h1>140. 微分几何各分支的统一关系</h1>
 <p>现代微分几何可以看成围绕以下基本对象展开：</p>
 <pre><code class="language-text">smooth manifold M
         |
@@ -274,7 +295,9 @@ complex + Hermitian + dω=0
 norm-like F on TM
     → Finsler geometry
 </code></pre>
-<h2>141　本课程的完整知识结构</h2>
+<hr>
+<a class="target" id="sec-141"></a>
+<h1>141. 本课程的完整知识结构</h1>
 <p>经过补全后，本文件覆盖的主干可以整理为：</p>
 <pre><code class="language-text">A. 经典曲线与曲面
    ├─ 参数曲面
@@ -392,10 +415,11 @@ M. 其他主要分支
    ├─ Finsler geometry
    └─ pseudo-Riemannian geometry
 </code></pre>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-125.html"><small>← 上一篇</small>李群与齐性空间</a><a href="index.html#differential">返回系列目录</a></nav></article></main>
+   <nav class="turn"><a href="differential-125.html"><small>← 上一篇</small>125. Lie 群作为微分几何对象</a><a href="differential-142.html"><small>下一篇 →</small>142. 什么叫“完整版”</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

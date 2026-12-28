@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微分几何课程主文件 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item here" href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <h1>微分几何课程主文件</h1>
+   <blockquote>
+<p>本文件只保存微分几何课程内容。</p>
+<p>编号层级长度不限，例如 <code>7</code>、<code>7.3</code>、<code>7.3.2</code>、<code>7.3.2.1</code>。以后修订时保持编号稳定、唯一、可引用。</p>
+<p>数学公式统一使用 <code>$...$</code> 和 <code>$$...$$</code>。</p>
+</blockquote>
+<h1>目录</h1>
+<blockquote>
+<p>本目录的链接只依赖稳定章节编号。例如章节 <code>30.2</code> 的锚点恒为 <code>#sec-30-2</code>；以后修改章节标题文字时，只要编号不变，链接就不会改变。</p>
+</blockquote>
+<ul>
+<li><a href="differential.html#sec-0">0 全文严谨性规则与显式记法</a><ul>
+<li><a href="differential.html#sec-0-1">0.1 写作与推导的严谨性要求</a></li>
+<li><a href="differential.html#sec-0-2">0.2 每一节显式陈述对象与假设</a></li>
+<li><a href="differential.html#sec-0-3">0.3 坐标图与坐标函数</a></li>
+<li><a href="differential.html#sec-0-4">0.4 点、切向量、余切向量、坐标基与分量</a></li>
+<li><a href="differential.html#sec-0-5">0.5 禁止隐式求和</a></li>
+<li><a href="differential.html#sec-0-6">0.6 坐标向量场和底点全部显式书写</a></li>
+<li><a href="differential.html#sec-0-7">0.7 黎曼度量、黎曼范数与环境欧氏结构分别书写</a></li>
+<li><a href="differential.html#sec-0-8">0.8 几何对象采用正式定义</a></li>
+<li><a href="differential.html#sec-0-8-1">0.8.1 联络与 Lie bracket 的前置定义</a></li>
+<li><a href="differential.html#sec-0-9">0.9 向量空间切空间的标准同构</a></li>
+<li><a href="differential.html#sec-0-10">0.10 张量积与张量型别</a></li>
+<li><a href="differential.html#sec-0-11">0.11 曲线的正则性和完整导数记法</a></li>
+<li><a href="differential.html#sec-0-12">0.12 局部坐标公式必须显式声明坐标图</a></li>
+<li><a href="differential.html#sec-0-13">0.13 正式符号与缩写的区别</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-1">1 从曲面开始</a><ul>
+<li><a href="differential.html#sec-1-1">1.1 参数曲面</a></li>
+<li><a href="differential.html#sec-1-2">1.2 为什么要求两个参数偏导向量线性无关</a></li>
+<li><a href="differential.html#sec-1-3">1.3 一个非平凡例子：圆柱面</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-2">2 切向量与切空间</a><ul>
+<li><a href="differential.html#sec-2-1">2.1 嵌入曲面的切空间与曲线速度</a></li>
+<li><a href="differential.html#sec-2-2">2.2 参数曲面中的切空间</a></li>
+<li><a href="differential.html#sec-2-3">2.3 参数域坐标基与曲面切向量的区别</a></li>
+<li><a href="differential.html#sec-2-4">2.4 一般切向量</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-3">3 切空间的抽象定义</a><ul>
+<li><a href="differential.html#sec-3-1">3.1 切向量作为导子</a></li>
+<li><a href="differential.html#sec-3-2">3.2 坐标基</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-4">4 余切空间与微分</a><ul>
+<li><a href="differential.html#sec-4-1">4.1 余切空间</a></li>
+<li><a href="differential.html#sec-4-2">4.2 坐标余基</a></li>
+<li><a href="differential.html#sec-4-3">4.3 实值光滑函数的微分</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-5">5 第一基本形式与黎曼度量</a><ul>
+<li><a href="differential.html#sec-5-1">5.1 第一基本形式</a></li>
+<li><a href="differential.html#sec-5-2">5.2 坐标表达</a></li>
+<li><a href="differential.html#sec-5-3">5.3 长度</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-6">6 法向量与 Gauss 映射</a><ul>
+<li><a href="differential.html#sec-6-1">6.1 单位法向量</a></li>
+<li><a href="differential.html#sec-6-2">6.2 Gauss 映射</a></li>
+<li><a href="differential.html#sec-6-3">6.3 Gauss 映射微分的定义域、值域与比较映射</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-7">7 Shape Operator、主曲率、Gauss 曲率与平均曲率</a><ul>
+<li><a href="differential.html#sec-7-1">7.1 Shape Operator 的正式定义</a></li>
+<li><a href="differential.html#sec-7-2">7.2 球面例子</a></li>
+<li><a href="differential.html#sec-7-3">7.3 Shape Operator 的自伴性与主曲率</a></li>
+<li><a href="differential.html#sec-7-4">7.4 Gauss 曲率与标量平均曲率</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-8">8 第二基本形式</a><ul>
+<li><a href="differential.html#sec-8-1">8.1 定义</a></li>
+<li><a href="differential.html#sec-8-2">8.2 坐标表达</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-9">9 嵌入曲面上的环境导数、切向投影与 Gauss 公式</a><ul>
+<li><a href="differential.html#sec-9-1">9.1 环境向量表示与环境导数</a></li>
+<li><a href="differential.html#sec-9-2">9.2 切向投影联络与第二基本形式</a></li>
+<li><a href="differential.html#sec-9-3">9.3 “切向部分”的准确含义</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-10">10 Christoffel 符号</a><ul>
+<li><a href="differential.html#sec-10-1">10.1 定义</a></li>
+<li><a href="differential.html#sec-10-2">10.2 嵌入曲面中的 Gauss 公式</a></li>
+<li><a href="differential.html#sec-10-3">10.3 由度量计算 Christoffel 系数</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-11">11 Levi-Civita 联络</a><ul>
+<li><a href="differential.html#sec-11-1">11.1 为什么需要联络</a></li>
+<li><a href="differential.html#sec-11-1-1">11.1.1 仿射联络的正式定义</a></li>
+<li><a href="differential.html#sec-11-1-2">11.1.2 本节所用 Lie bracket</a></li>
+<li><a href="differential.html#sec-11-2">11.2 Levi-Civita 联络的存在唯一性定理</a><ul>
+<li><a href="differential.html#sec-11-2-1">11.2.1 度量相容</a></li>
+<li><a href="differential.html#sec-11-2-2">11.2.2 无挠</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-11-3">11.3 一般坐标公式</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-12">12 沿曲线的协变导数</a><ul>
+<li><a href="differential.html#sec-12-1">12.1 沿曲线的向量场</a></li>
+<li><a href="differential.html#sec-12-2">12.2 沿曲线协变导数的定义</a></li>
+<li><a href="differential.html#sec-12-3">12.3 嵌入曲面中的环境代表、普通导数与协变导数</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-13">13 平行向量场</a><ul>
+<li><a href="differential.html#sec-13-1">13.1 定义</a></li>
+<li><a href="differential.html#sec-13-2">13.2 嵌入曲面中的几何解释</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-14">14 平行移动</a><ul>
+<li><a href="differential.html#sec-14-1">14.1 定义</a></li>
+<li><a href="differential.html#sec-14-2">14.2 坐标常微分方程</a></li>
+<li><a href="differential.html#sec-14-3">14.3 基本性质</a></li>
+<li><a href="differential.html#sec-14-4">14.4 路径依赖</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-15">15 曲率张量</a><ul>
+<li><a href="differential.html#sec-15-1">15.1 为什么曲率与“绕一圈”有关</a></li>
+<li><a href="differential.html#sec-15-2">15.2 Riemann 曲率算子的正式定义</a></li>
+<li><a href="differential.html#sec-15-3">15.3 几何意义</a></li>
+<li><a href="differential.html#sec-15-4">15.4 截面曲率</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-16">16 测地线</a><ul>
+<li><a href="differential.html#sec-16-1">16.1 定义</a></li>
+<li><a href="differential.html#sec-16-2">16.2 嵌入曲面中的精确解释</a></li>
+<li><a href="differential.html#sec-16-3">16.3 仿射参数测地线的速度长度恒定</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-17">17 测地线方程</a><ul>
+<li><a href="differential.html#sec-17-1">17.1 坐标形式</a></li>
+<li><a href="differential.html#sec-17-2">17.2 欧氏空间</a></li>
+<li><a href="differential.html#sec-17-3">17.3 极坐标中的欧氏平面</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-18">18 圆柱面的测地线</a></li>
+<li><a href="differential.html#sec-19">19 标准球面的测地线</a></li>
+<li><a href="differential.html#sec-20">20 参数化问题</a></li>
+<li><a href="differential.html#sec-21">21 曲线长度与曲线能量</a><ul>
+<li><a href="differential.html#sec-21-1">21.1 曲线长度</a></li>
+<li><a href="differential.html#sec-21-2">21.2 曲线能量</a></li>
+<li><a href="differential.html#sec-21-3">21.3 曲线长度与曲线能量的关系</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-22">22 第一变分公式</a><ul>
+<li><a href="differential.html#sec-22-1">22.1 光滑变分与变分向量场</a></li>
+<li><a href="differential.html#sec-22-2">22.2 能量第一变分</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-23">23 长度第一变分</a></li>
+<li><a href="differential.html#sec-24">24 Euler--Lagrange 方程与测地线方程</a></li>
+<li><a href="differential.html#sec-25">25 测地线初值问题</a></li>
+<li><a href="differential.html#sec-26">26 指数映射</a><ul>
+<li><a href="differential.html#sec-26-1">26.1 定义域与定义</a></li>
+<li><a href="differential.html#sec-26-2">26.2 缩放性质</a></li>
+<li><a href="differential.html#sec-26-3">26.3 欧氏空间</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-27">27 球面的指数映射</a></li>
+<li><a href="differential.html#sec-28">28 指数映射在零向量处的微分</a><ul>
+<li><a href="differential.html#sec-28-1">28.1 精确结论</a></li>
+<li><a href="differential.html#sec-28-2">28.2 证明</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-29">29 正规坐标</a></li>
+<li><a href="differential.html#sec-30">30 Gauss 引理</a><ul>
+<li><a href="differential.html#sec-30-1">30.1 精确陈述</a></li>
+<li><a href="differential.html#sec-30-2">30.2 证明使用的测地线变分</a></li>
+<li><a href="differential.html#sec-30-3">30.3 测地极坐标中的正交分解</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-31">31 测地极坐标</a></li>
+<li><a href="differential.html#sec-32">32 径向测地线在正规邻域中的最短性</a></li>
+<li><a href="differential.html#sec-33">33 黎曼距离与距离函数</a></li>
+<li><a href="differential.html#sec-34">34 局部最短与全局最短</a></li>
+<li><a href="differential.html#sec-35">35 完备性与 Hopf–Rinow 定理</a><ul>
+<li><a href="differential.html#sec-35-1">35.1 测地完备</a></li>
+<li><a href="differential.html#sec-35-2">35.2 度量完备</a></li>
+<li><a href="differential.html#sec-35-3">35.3 Hopf–Rinow 定理</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-36">36 为什么测地线会失去最短性</a></li>
+<li><a href="differential.html#sec-37">37 测地线变分与 Jacobi 场</a><ul>
+<li><a href="differential.html#sec-37-1">37.1 测地线变分</a></li>
+<li><a href="differential.html#sec-37-2">37.2 Jacobi 方程</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-38">38 Jacobi 方程的几何意义</a></li>
+<li><a href="differential.html#sec-39">39 Jacobi 场的初值</a></li>
+<li><a href="differential.html#sec-40">40 Jacobi 场与指数映射的微分</a></li>
+<li><a href="differential.html#sec-41">41 共轭点</a><ul>
+<li><a href="differential.html#sec-41-1">41.1 定义</a></li>
+<li><a href="differential.html#sec-41-2">41.2 与指数映射微分的关系</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-42">42 球面上的共轭点</a></li>
+<li><a href="differential.html#sec-43">43 能量的第二变分</a></li>
+<li><a href="differential.html#sec-44">44 第二变分与曲率项</a></li>
+<li><a href="differential.html#sec-45">45 共轭点与最短性的关系</a></li>
+<li><a href="differential.html#sec-46">46 沿单位方向的割时间与割点</a></li>
+<li><a href="differential.html#sec-47">47 割迹</a></li>
+<li><a href="differential.html#sec-48">48 标准球面的割迹</a></li>
+<li><a href="differential.html#sec-49">49 割点与共轭点的区别</a><ul>
+<li><a href="differential.html#sec-49-1">49.1 共轭点是指数映射微分的局部退化</a></li>
+<li><a href="differential.html#sec-49-2">49.2 割点是全局最短性的失效</a></li>
+<li><a href="differential.html#sec-49-3">49.3 两种机制</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-50">50 单射半径</a></li>
+<li><a href="differential.html#sec-51">51 曲率、Jacobi 场、共轭点与割迹的统一图景</a></li>
+<li><a href="differential.html#sec-52">52 一个完整的测地几何主线</a></li>
+<li><a href="differential.html#sec-53">53 后续进一步学习方向</a><ul>
+<li><a href="differential.html#sec-53-1">53.1 Ricci 曲率</a></li>
+<li><a href="differential.html#sec-53-2">53.2 标量曲率</a></li>
+<li><a href="differential.html#sec-53-3">53.3 常截面曲率空间</a></li>
+<li><a href="differential.html#sec-53-4">53.4 比较几何</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-54">54 当前课程状态</a></li>
+<li><a href="differential.html#sec-55">55 光滑流形基础的系统展开</a><ul>
+<li><a href="differential.html#sec-55-1">55.1 拓扑流形</a></li>
+<li><a href="differential.html#sec-55-2">55.2 坐标函数</a></li>
+<li><a href="differential.html#sec-55-3">55.3 坐标变换</a></li>
+<li><a href="differential.html#sec-55-4">55.4 光滑结构</a></li>
+<li><a href="differential.html#sec-55-5">55.5 为什么光滑结构是必要的</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-56">56 光滑映射与微分同胚</a><ul>
+<li><a href="differential.html#sec-56-1">56.1 光滑映射</a></li>
+<li><a href="differential.html#sec-56-2">56.2 坐标无关性</a></li>
+<li><a href="differential.html#sec-56-3">56.3 微分同胚</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-57">57 一般流形上的切空间</a><ul>
+<li><a href="differential.html#sec-57-1">57.1 曲线等价类定义</a></li>
+<li><a href="differential.html#sec-57-2">57.2 导子定义</a></li>
+<li><a href="differential.html#sec-57-3">57.3 坐标表达</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-58">58 映射的微分与链式法则</a><ul>
+<li><a href="differential.html#sec-58-1">58.1 微分</a></li>
+<li><a href="differential.html#sec-58-2">58.2 曲线解释</a></li>
+<li><a href="differential.html#sec-58-3">58.3 链式法则</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-59">59 Immersion、Submersion 与 Embedding</a><ul>
+<li><a href="differential.html#sec-59-1">59.1 Immersion</a></li>
+<li><a href="differential.html#sec-59-2">59.2 Submersion</a></li>
+<li><a href="differential.html#sec-59-3">59.3 Embedding</a></li>
+<li><a href="differential.html#sec-59-4">59.4 Immersion 与 embedding 的区别</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-60">60 逆函数定理、常秩定理与正则值定理</a><ul>
+<li><a href="differential.html#sec-60-1">60.1 流形版逆函数定理</a></li>
+<li><a href="differential.html#sec-60-2">60.2 常秩定理</a></li>
+<li><a href="differential.html#sec-60-3">60.3 正则值定理</a></li>
+<li><a href="differential.html#sec-60-4">60.4 例子：单位球面</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-61">61 切丛</a><ul>
+<li><a href="differential.html#sec-61-1">61.1 集合与投影</a></li>
+<li><a href="differential.html#sec-61-2">61.2 切丛的光滑结构</a></li>
+<li><a href="differential.html#sec-61-3">61.3 向量场作为截面</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-62">62 积分曲线与 Flow</a><ul>
+<li><a href="differential.html#sec-62-1">62.1 积分曲线</a></li>
+<li><a href="differential.html#sec-62-2">62.2 最大局部流</a></li>
+<li><a href="differential.html#sec-62-3">62.3 局部群性质</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-63">63 Lie bracket</a><ul>
+<li><a href="differential.html#sec-63-1">63.1 定义</a></li>
+<li><a href="differential.html#sec-63-2">63.2 坐标表达</a></li>
+<li><a href="differential.html#sec-63-3">63.3 几何意义</a></li>
+<li><a href="differential.html#sec-63-4">63.4 与坐标向量场</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-64">64 Lie 导数</a><ul>
+<li><a href="differential.html#sec-64-1">64.1 函数的 Lie 导数</a></li>
+<li><a href="differential.html#sec-64-2">64.2 向量场的 Lie 导数</a></li>
+<li><a href="differential.html#sec-64-3">64.3 协变张量和微分形式</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-65">65 余切丛与张量丛</a><ul>
+<li><a href="differential.html#sec-65-1">65.1 余切丛</a></li>
+<li><a href="differential.html#sec-65-2">65.2 <span class="tex">(r,s)</span> 型张量</a></li>
+<li><a href="differential.html#sec-65-3">65.3 张量丛与张量场</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-66">66 微分形式与外代数</a><ul>
+<li><a href="differential.html#sec-66-1">66.1 <span class="tex">k</span>-形式</a></li>
+<li><a href="differential.html#sec-66-2">66.2 楔积</a></li>
+<li><a href="differential.html#sec-66-3">66.3 坐标表达</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-67">67 外微分</a><ul>
+<li><a href="differential.html#sec-67-1">67.1 定义与唯一性</a></li>
+<li><a href="differential.html#sec-67-2">67.2 坐标公式</a></li>
+<li><a href="differential.html#sec-67-3">67.3 Closed 与 exact</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-68">68 Pullback、内乘与 Cartan 公式</a><ul>
+<li><a href="differential.html#sec-68-1">68.1 微分形式的 pullback</a></li>
+<li><a href="differential.html#sec-68-2">68.2 Pullback 与外微分交换</a></li>
+<li><a href="differential.html#sec-68-3">68.3 内乘</a></li>
+<li><a href="differential.html#sec-68-4">68.4 Cartan 魔术公式</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-69">69 Orientation</a><ul>
+<li><a href="differential.html#sec-69-1">69.1 定向图册</a></li>
+<li><a href="differential.html#sec-69-2">69.2 非零顶维形式判据</a></li>
+<li><a href="differential.html#sec-69-3">69.3 边界定向</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-70">70 流形上的积分与 Partition of Unity</a><ul>
+<li><a href="differential.html#sec-70-1">70.1 顶维形式积分</a></li>
+<li><a href="differential.html#sec-70-2">70.2 坐标无关性</a></li>
+<li><a href="differential.html#sec-70-3">70.3 Partition of Unity</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-71">71 Stokes 定理</a><ul>
+<li><a href="differential.html#sec-71-1">71.1 定理</a></li>
+<li><a href="differential.html#sec-71-2">71.2 统一的经典定理</a></li>
+<li><a href="differential.html#sec-71-3">71.3 一维情形</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-72">72 de Rham 上同调</a><ul>
+<li><a href="differential.html#sec-72-1">72.1 定义</a></li>
+<li><a href="differential.html#sec-72-2">72.2 几何意义</a></li>
+<li><a href="differential.html#sec-72-3">72.3 Poincaré 引理</a></li>
+<li><a href="differential.html#sec-72-4">72.4 圆周的第一 de Rham 上同调</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-73">73 de Rham 定理</a></li>
+<li><a href="differential.html#sec-74">74 Sard 定理与横截性</a><ul>
+<li><a href="differential.html#sec-74-1">74.1 临界点、正则点与临界值</a></li>
+<li><a href="differential.html#sec-74-2">74.2 Sard 定理</a></li>
+<li><a href="differential.html#sec-74-3">74.3 子流形的横截</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-75">75 光滑分布</a><ul>
+<li><a href="differential.html#sec-75-1">75.1 定义</a></li>
+<li><a href="differential.html#sec-75-2">75.2 积分流形</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-76">76 Frobenius 定理</a><ul>
+<li><a href="differential.html#sec-76-1">76.1 Involutive</a></li>
+<li><a href="differential.html#sec-76-2">76.2 Frobenius 定理</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-77">77 黎曼度量诱导的向量与协向量互换，以及梯度</a><ul>
+<li><a href="differential.html#sec-77-1">77.1 由黎曼度量把切向量变成协向量</a></li>
+<li><a href="differential.html#sec-77-2">77.2 梯度的正式定义</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-78">78 黎曼体积形式</a><ul>
+<li><a href="differential.html#sec-78-1">78.1 正式定义与局部表达</a></li>
+<li><a href="differential.html#sec-78-2">78.2 黎曼体积</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-79">79 散度</a><ul>
+<li><a href="differential.html#sec-79-1">79.1 正式定义</a></li>
+<li><a href="differential.html#sec-79-2">79.2 坐标表达</a></li>
+<li><a href="differential.html#sec-79-3">79.3 散度定理</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-80">80 Laplace--Beltrami 算子</a><ul>
+<li><a href="differential.html#sec-80-1">80.1 正式定义</a></li>
+<li><a href="differential.html#sec-80-2">80.2 坐标表达</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-81">81 Hessian</a><ul>
+<li><a href="differential.html#sec-81-1">81.1 正式定义</a></li>
+<li><a href="differential.html#sec-81-2">81.2 坐标表达</a></li>
+<li><a href="differential.html#sec-81-3">81.3 对称性</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-82">82 Levi-Civita 联络的 Koszul 公式</a></li>
+<li><a href="differential.html#sec-83">83 四阶 Riemann 曲率张量的完整对称性</a><ul>
+<li><a href="differential.html#sec-83-1">83.1 前两槽反对称</a></li>
+<li><a href="differential.html#sec-83-2">83.2 后两槽反对称</a></li>
+<li><a href="differential.html#sec-83-3">83.3 成对交换对称</a></li>
+<li><a href="differential.html#sec-83-4">83.4 第一 Bianchi 恒等式</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-84">84 第二 Bianchi 恒等式</a></li>
+<li><a href="differential.html#sec-85">85 Ricci 曲率</a><ul>
+<li><a href="differential.html#sec-85-1">85.1 Ricci 曲率张量的正式定义</a></li>
+<li><a href="differential.html#sec-85-2">85.2 与截面曲率的关系</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-86">86 标量曲率</a></li>
+<li><a href="differential.html#sec-87">87 Einstein 流形</a></li>
+<li><a href="differential.html#sec-88">88 低维曲率的特殊性</a><ul>
+<li><a href="differential.html#sec-88-1">88.1 二维</a></li>
+<li><a href="differential.html#sec-88-2">88.2 三维</a></li>
+<li><a href="differential.html#sec-88-3">88.3 四维及以上</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-89">89 一般黎曼子流形几何</a><ul>
+<li><a href="differential.html#sec-89-1">89.1 嵌入切空间的像与法空间</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-90">90 一般第二基本形式与 Gauss 公式</a></li>
+<li><a href="differential.html#sec-91">91 Shape Operator、法联络与 Weingarten 公式</a></li>
+<li><a href="differential.html#sec-92">92 Gauss 方程</a></li>
+<li><a href="differential.html#sec-93">93 Codazzi 方程</a></li>
+<li><a href="differential.html#sec-94">94 Ricci 方程</a></li>
+<li><a href="differential.html#sec-95">95 平均曲率向量</a></li>
+<li><a href="differential.html#sec-96">96 极小子流形</a></li>
+<li><a href="differential.html#sec-97">97 余维为 1 的黎曼子流形</a></li>
+<li><a href="differential.html#sec-98">98 Tubular neighborhood</a></li>
+<li><a href="differential.html#sec-99">99 Fermi 坐标</a></li>
+<li><a href="differential.html#sec-100">100 测地完备性的进一步讨论</a><ul>
+<li><a href="differential.html#sec-100-1">100.1 最大测地线</a></li>
+<li><a href="differential.html#sec-100-2">100.2 紧黎曼流形完备</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-101">101 Convex normal neighborhood</a></li>
+<li><a href="differential.html#sec-102">102 Convexity radius</a></li>
+<li><a href="differential.html#sec-103">103 Jacobi 场的进一步结构</a></li>
+<li><a href="differential.html#sec-104">104 Index Form 的完整定义</a></li>
+<li><a href="differential.html#sec-105">105 Morse index theorem</a></li>
+<li><a href="differential.html#sec-106">106 Rauch 比较定理</a></li>
+<li><a href="differential.html#sec-107">107 Bonnet--Myers 定理</a></li>
+<li><a href="differential.html#sec-108">108 Cartan--Hadamard 定理</a></li>
+<li><a href="differential.html#sec-109">109 Bishop--Gromov 体积比较定理</a></li>
+<li><a href="differential.html#sec-110">110 Toponogov 比较定理</a></li>
+<li><a href="differential.html#sec-111">111 向量丛</a><ul>
+<li><a href="differential.html#sec-111-1">111.1 光滑实向量丛的定义</a></li>
+<li><a href="differential.html#sec-111-2">111.2 基本例子</a></li>
+<li><a href="differential.html#sec-111-3">111.3 截面</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-112">112 Transition functions</a></li>
+<li><a href="differential.html#sec-113">113 向量丛上的联络</a><ul>
+<li><a href="differential.html#sec-113-1">113.1 定义</a></li>
+<li><a href="differential.html#sec-113-2">113.2 沿向量场的协变导数</a></li>
+<li><a href="differential.html#sec-113-3">113.3 与 Levi-Civita 联络的关系</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-114">114 局部标架中的联络系数 1-形式</a></li>
+<li><a href="differential.html#sec-115">115 向量丛联络的曲率</a><ul>
+<li><a href="differential.html#sec-115-1">115.1 曲率算子</a></li>
+<li><a href="differential.html#sec-115-2">115.2 Covariant exterior derivative</a></li>
+<li><a href="differential.html#sec-115-3">115.3 局部曲率系数 2-形式</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-116">116 Cartan 第一结构方程</a></li>
+<li><a href="differential.html#sec-117">117 Cartan 第二结构方程</a></li>
+<li><a href="differential.html#sec-118">118 Principal bundle</a><ul>
+<li><a href="differential.html#sec-118-1">118.1 Lie 群的前置定义与 principal bundle 定义</a></li>
+<li><a href="differential.html#sec-118-2">118.2 Frame bundle</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-119">119 Principal connection</a></li>
+<li><a href="differential.html#sec-120">120 Gauge transformation</a></li>
+<li><a href="differential.html#sec-121">121 Associated bundle</a></li>
+<li><a href="differential.html#sec-122">122 Chern--Weil 理论</a><ul>
+<li><a href="differential.html#sec-122-1">122.1 设定</a></li>
+<li><a href="differential.html#sec-122-2">122.2 由曲率构造的 <span class="tex">2k</span>-形式</a></li>
+<li><a href="differential.html#sec-122-3">122.3 特征类</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-123">123 Euler class 与二维 Gauss--Bonnet 定理</a></li>
+<li><a href="differential.html#sec-124">124 高维 Gauss--Bonnet--Chern 定理</a></li>
+<li><a href="differential.html#sec-125">125 Lie 群作为微分几何对象</a></li>
+<li><a href="differential.html#sec-126">126 Lie algebra</a><ul>
+<li><a href="differential.html#sec-126-1">126.1 左不变向量场</a></li>
+<li><a href="differential.html#sec-126-2">126.2 单位元切空间与左不变向量场</a></li>
+<li><a href="differential.html#sec-126-3">126.3 Lie bracket</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-127">127 左不变黎曼度量</a></li>
+<li><a href="differential.html#sec-128">128 双边不变黎曼度量</a></li>
+<li><a href="differential.html#sec-129">129 齐性空间</a></li>
+<li><a href="differential.html#sec-130">130 Symmetric space</a></li>
+<li><a href="differential.html#sec-131">131 Symplectic geometry</a><ul>
+<li><a href="differential.html#sec-131-1">131.1 Symplectic form</a></li>
+<li><a href="differential.html#sec-131-2">131.2 Hamiltonian vector field</a></li>
+<li><a href="differential.html#sec-131-3">131.3 Darboux 定理</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-132">132 Contact geometry</a></li>
+<li><a href="differential.html#sec-133">133 Complex differential geometry</a></li>
+<li><a href="differential.html#sec-134">134 Hermitian geometry</a></li>
+<li><a href="differential.html#sec-135">135 Kähler geometry</a></li>
+<li><a href="differential.html#sec-136">136 Finsler geometry</a></li>
+<li><a href="differential.html#sec-137">137 Pseudo-Riemannian geometry</a></li>
+<li><a href="differential.html#sec-138">138 Lorentzian causal structure</a></li>
+<li><a href="differential.html#sec-139">139 Einstein field equation 的几何形式</a></li>
+<li><a href="differential.html#sec-140">140 微分几何各分支的统一关系</a></li>
+<li><a href="differential.html#sec-141">141 本课程的完整知识结构</a></li>
+<li><a href="differential.html#sec-142">142 什么叫“完整版”</a></li>
+<li><a href="differential.html#sec-143">143 建议学习顺序</a></li>
+<li><a href="differential.html#sec-144">144 后续维护原则</a><ul>
+<li><a href="differential.html#sec-144-1">144.1 编号</a></li>
+<li><a href="differential.html#sec-144-2">144.2 内容深度</a></li>
+<li><a href="differential.html#sec-144-3">144.3 与其他课程的边界</a></li>
+<li><a href="differential.html#sec-144-4">144.4 严谨性审计规则的持续执行</a></li>
+</ul>
+</li>
+<li><a href="differential.html#sec-145">145 总结</a></li>
+</ul>
+<a class="target" id="sec-0"></a>
+<h1>0. 全文严谨性规则与显式记法</h1>
+<p>本节规定全文的写作方法。全文不使用依赖读者自行还原的求和约定、坐标向量场缩写、导数点号、导数撇号、张量幂记号或省略的底点。一个符号只有在它本身被正式定义为一个数学对象时才继续使用；它不能仅仅作为另一串表达式的缩写。</p>
+<a class="target" id="sec-0-1"></a>
+<h2>0.1. 写作与推导的严谨性要求</h2>
+<p>全文遵守以下规则。</p>
+<ol>
+<li><strong>新对象先定义后使用。</strong> 一个符号第一次出现时，必须说明它表示什么对象；需要时同时说明定义域、值域、所属空间和正则性。</li>
+<li><strong>点、坐标像、向量、协向量和分量严格区分。</strong> 例如 <span class="tex">p\in M</span> 是流形上的点，<span class="tex">\varphi(p)\in\mathbb R^n</span> 是该点在坐标图下的坐标像，<span class="tex">v\in T_pM</span> 是切向量，而 <span class="tex">v^i\in\mathbb R</span> 是切向量在某个明确坐标基下的第 <span class="tex">i</span> 个实数分量。这些对象不得写成彼此相等。</li>
+<li><strong>流形与坐标空间严格区分。</strong> 局部坐标公式必须写出所使用的坐标图。不能因为两个空间维数相同，就把 <span class="tex">M</span> 与 <span class="tex">\mathbb R^n</span> 或把 <span class="tex">T_pM</span> 与 <span class="tex">\mathbb R^n</span> 视为同一个对象。</li>
+<li><strong>同构或嵌入后的集合相等必须写出具体映射或理由。</strong> 如果两个空间通过某个标准映射同构，正文必须写出该映射；如果两个切空间在同一环境向量空间中作为集合相等，正文必须写出二者的集合描述并证明它们相等。</li>
+<li><strong>不使用 Einstein 求和约定。</strong> 每一次有限求和都写出 <span class="tex">\sum</span>，每一个自由指标和求和指标的范围都在公式附近说明。</li>
+<li><strong>不使用坐标向量场的单字符缩写。</strong> 不把坐标向量场另记成带下标的单字符算子。始终写 <span class="tex">\frac{\partial}{\partial x^i}</span>；在讨论具体切空间 <span class="tex">T_pM</span> 中的向量时写 <span class="tex">\left.\frac{\partial}{\partial x^i}\right|_p</span>。</li>
+<li><strong>不使用导数点号或撇号。</strong> 不写速度的点号形式、二阶导数的双点号形式、<span class="tex">\gamma'</span> 或 <span class="tex">r'</span>。始终写 <span class="tex">\frac{d\gamma}{dt}</span>、<span class="tex">\frac{d^2x^k}{dt^2}</span>、<span class="tex">\frac{dr}{ds}</span> 等完整导数。</li>
+<li><strong>不使用张量幂或对称积缩写。</strong> 不用平方记号表示 <span class="tex">du\otimes du</span> 或 <span class="tex">dv\otimes dv</span>，也不用普通乘积记号表示对称张量积。始终写 <span class="tex">du\otimes du</span>、<span class="tex">dv\otimes dv</span>、<span class="tex">du\otimes dv+dv\otimes du</span> 等完整表达式。</li>
+<li><strong>不省略映射的限制、包含映射或 pullback。</strong> 如果一个表达式实际是 <span class="tex">i^*\omega</span>，就写 <span class="tex">i^*\omega</span>；如果一个环境向量来自 <span class="tex">d\iota_p(v)</span>，就写出 <span class="tex">d\iota_p(v)</span>，除非当前对象已经正式定义在同一个空间中。</li>
+<li><strong>定理和公式写出成立条件。</strong> 包括维数、开集、连通性、紧性、边界、正则性、非零条件、线性无关条件、定向、完备性以及相关映射是否定义。</li>
+<li><strong>局部公式不得冒充全局定义。</strong> 坐标表达、局部标架表达和嵌入表达必须与坐标无关定义分开陈述。</li>
+<li><strong>不以“显然”“自然地看成”“形式上一样”等词替代映射或论证。</strong> 若存在标准同构，写出同构；若存在集合相等，写出两边集合并说明为何相等。</li>
+<li><strong>不以“近似”替代精确数学陈述。</strong> 如果需要渐近关系、误差或局部展开，分别使用极限、误差界、<span class="tex">O(\cdot)</span> 或 <span class="tex">o(\cdot)</span> 并定义其含义。</li>
+<li><strong>一个正式定义的数学对象可以有一个固定符号。</strong> 例如黎曼度量可以命名为 <span class="tex">g</span>，Levi-Civita 联络可以命名为 <span class="tex">\nabla</span>，Riemann 曲率算子可以命名为 <span class="tex">R</span>。这些符号是对象的名称，不是省略表达式的简写；首次出现时必须给出完整定义。</li>
+</ol>
+<a class="target" id="sec-0-2"></a>
+<h2>0.2. 每一节显式陈述对象与假设</h2>
+<p>全文不设置“除非另行说明”的隐含流形假设。每一个需要流形类别的定义、定理或证明都在该处写明所需条件。</p>
+<p>为了让第 1 节以前出现的符号有明确含义，这里先定义最基本对象。一个 <span class="tex">n</span> 维光滑流形 <span class="tex">M</span> 指一个 Hausdorff、第二可数的拓扑空间，并装备一个极大 <span class="tex">C^\infty</span> 光滑图册；除非某个具体陈述明确允许边界，该陈述中的流形均在该陈述处写明是否有边界。</p>
+<p>若正文需要“紧且无边界”这一性质，就直接写“紧且无边界的光滑流形”，不使用“闭流形”作为缩略名称。若正文需要有限维条件，也直接写出维数。</p>
+<p>记号 <span class="tex">C^\infty(M,\mathbb R)</span> 表示所有从光滑流形 <span class="tex">M</span> 到 <span class="tex">\mathbb R</span> 的光滑映射组成的集合。正文不把它缩写为另一个未说明值域的符号。</p>
+<a class="target" id="sec-0-3"></a>
+<h2>0.3. 坐标图与坐标函数</h2>
+<p>设 <span class="tex">M</span> 是 <span class="tex">n</span> 维光滑流形，<span class="tex">p\in M</span>。一个含 <span class="tex">p</span> 的坐标图写成</p>
+<div class="tex">\varphi:U\to V,</div>
+<p>其中 <span class="tex">U\subset M</span> 是含 <span class="tex">p</span> 的开集，<span class="tex">V\subset\mathbb R^n</span> 是开集，<span class="tex">\varphi</span> 是从 <span class="tex">U</span> 到 <span class="tex">V</span> 的微分同胚。</p>
+<p>对每个 <span class="tex">i\in\{1,\ldots,n\}</span>，令</p>
+<div class="tex">\pi_i:\mathbb R^n\to\mathbb R</div>
+<p>为第 <span class="tex">i</span> 个坐标投影，并定义坐标函数</p>
+<div class="tex">\boxed{
+x^i:=\pi_i\circ\varphi:U\to\mathbb R.
+}</div>
+<p>因此</p>
+<div class="tex">\varphi(q)=\bigl(x^1(q),\ldots,x^n(q)\bigr),
+\qquad q\in U.</div>
+<p>只有坐标图 <span class="tex">\varphi</span> 具有逆映射 <span class="tex">\varphi^{-1}:V\to U</span>；单独的坐标函数 <span class="tex">x^i</span> 一般没有逆映射。</p>
+<a class="target" id="sec-0-4"></a>
+<h2>0.4. 点、切向量、余切向量、坐标基与分量</h2>
+<p>固定 <span class="tex">p\in M</span>。定义 <span class="tex">T_pM</span> 为所有满足 Leibniz 法则的 <span class="tex">\mathbb R</span>-线性导子</p>
+<div class="tex">v:C^\infty(M,\mathbb R)\to\mathbb R</div>
+<p>组成的实向量空间，其中 Leibniz 法则为</p>
+<div class="tex">v(fh)=v(f)h(p)+f(p)v(h),
+\qquad
+f,h\in C^\infty(M,\mathbb R).</div>
+<p>余切空间定义为</p>
+<div class="tex">\boxed{
+T_p^*M:=\operatorname{LinearMaps}_{\mathbb R}(T_pM,\mathbb R).
+}</div>
+<p>在第 0.3 节给定的坐标图中，对每个 <span class="tex">i\in\{1,\ldots,n\}</span> 定义坐标基向量</p>
+<div class="tex">\left.\frac{\partial}{\partial x^i}\right|_p\in T_pM.</div>
+<p>任意 <span class="tex">v\in T_pM</span> 唯一表示为</p>
+<div class="tex">\boxed{
+v
+=
+\sum_{i=1}^{n}
+v^i
+\left.\frac{\partial}{\partial x^i}\right|_p,
+}</div>
+<p>其中每个 <span class="tex">v^i\in\mathbb R</span>。向量 <span class="tex">v</span> 与有序数组 <span class="tex">(v^1,\ldots,v^n)\in\mathbb R^n</span> 不是同一个对象。</p>
+<p>对每个 <span class="tex">i\in\{1,\ldots,n\}</span>，定义坐标 1-形式在点 <span class="tex">p</span> 的值 <span class="tex">(dx^i)_p\in T_p^*M</span>，要求对所有 <span class="tex">j\in\{1,\ldots,n\}</span>：</p>
+<div class="tex">\boxed{
+(dx^i)_p
+\left(
+\left.\frac{\partial}{\partial x^j}\right|_p
+\right)
+=
+\begin{cases}
+1,&amp;i=j,\\
+0,&amp;i\ne j.
+\end{cases}
+}</div>
+<p>全文不使用 Kronecker delta 来缩写这个分段定义，除非某节专门定义并研究 Kronecker delta 本身。</p>
+<a class="target" id="sec-0-5"></a>
+<h2>0.5. 禁止隐式求和</h2>
+<p>全文不使用 Einstein 求和约定。</p>
+<p>例如，若 <span class="tex">v\in T_pM</span> 的坐标分量为 <span class="tex">v^1,\ldots,v^n</span>，则只写</p>
+<div class="tex">v
+=
+\sum_{i=1}^{n}
+v^i
+\left.\frac{\partial}{\partial x^i}\right|_p,</div>
+<p>不写任何省略 <span class="tex">\sum_{i=1}^{n}</span> 的形式。</p>
+<p>若一个公式包含多个求和指标，例如 <span class="tex">i</span> 和 <span class="tex">j</span>，则写出两个求和号：</p>
+<div class="tex">\sum_{i=1}^{n}\sum_{j=1}^{n}(\cdots).</div>
+<p>如果 <span class="tex">k\in\{1,\ldots,n\}</span> 是自由指标，则在公式后明确写“对每个 <span class="tex">k\in\{1,\ldots,n\}</span>”。</p>
+<a class="target" id="sec-0-6"></a>
+<h2>0.6. 坐标向量场和底点全部显式书写</h2>
+<p>设 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span> 是坐标图。全文不为坐标向量场另设单字符或下标算子作为缩写。</p>
+<p>坐标向量场写成</p>
+<div class="tex">\frac{\partial}{\partial x^i},</div>
+<p>其在具体点 <span class="tex">p\in U</span> 的值写成</p>
+<div class="tex">\left.\frac{\partial}{\partial x^i}\right|_p.</div>
+<p>如果等式是向量场等式，可以不写一个不存在的固定底点；如果等式是 <span class="tex">T_pM</span> 中的向量等式，则必须写出 <span class="tex">p</span> 或等价地在每一个出现的向量上显示其底点。</p>
+<a class="target" id="sec-0-7"></a>
+<h2>0.7. 黎曼度量、黎曼范数与环境欧氏结构分别书写</h2>
+<p>设 <span class="tex">M</span> 是光滑流形。黎曼度量是一个光滑的对称正定 <span class="tex">(0,2)</span> 型张量场 <span class="tex">g</span>，其在每个 <span class="tex">p\in M</span> 的点值为</p>
+<div class="tex">\boxed{
+g_p:T_pM\times T_pM\to\mathbb R.
+}</div>
+<p>对每个 <span class="tex">p\in M</span> 和每个 <span class="tex">v\in T_pM</span>，定义由 <span class="tex">g_p</span> 诱导的范数</p>
+<div class="tex">\boxed{
+\|v\|_{g,p}
+:=
+\sqrt{g_p(v,v)}.
+}</div>
+<p>因此后文如果一个向量属于 <span class="tex">T_pM</span>，就写 <span class="tex">\|v\|_{g,p}</span>；不写没有说明所用内积和底点的 <span class="tex">\|v\|</span>。</p>
+<p>对每个正整数 <span class="tex">m</span>，<span class="tex">\mathbb R^m</span> 上的标准欧氏内积写成</p>
+<div class="tex">\langle a,b\rangle_{\mathbb R^m}
+:=
+\sum_{i=1}^{m}a^ib^i,
+\qquad
+a=(a^1,\ldots,a^m),\;
+b=(b^1,\ldots,b^m)\in\mathbb R^m,</div>
+<p>并定义标准欧氏范数</p>
+<div class="tex">\boxed{
+\|a\|_{\mathbb R^m}
+:=
+\sqrt{\langle a,a\rangle_{\mathbb R^m}}.
+}</div>
+<p>若 <span class="tex">S\subset\mathbb R^3</span> 是嵌入曲面，包含映射记为</p>
+<div class="tex">\iota:S\hookrightarrow\mathbb R^3.</div>
+<p>诱导黎曼度量严格写成</p>
+<div class="tex">\boxed{
+g_p(v,w)
+=
+\left\langle d\iota_p(v),d\iota_p(w)\right\rangle_{T_{\iota(p)}\mathbb R^3},
+\qquad
+v,w\in T_pS,
+}</div>
+<p>其中 <span class="tex">T_{\iota(p)}\mathbb R^3</span> 上的内积由第 0.9 节的线性同构
+<span class="tex">\iota_{\iota(p)}^{\mathbb R^3}:\mathbb R^3\to T_{\iota(p)}\mathbb R^3</span>
+从 <span class="tex">\mathbb R^3</span> 的标准欧氏内积传递而来，即</p>
+<div class="tex">\left\langle
+\iota_{\iota(p)}^{\mathbb R^3}(a),
+\iota_{\iota(p)}^{\mathbb R^3}(b)
+\right\rangle_{T_{\iota(p)}\mathbb R^3}
+:=
+\langle a,b\rangle_{\mathbb R^3}.</div>
+<p>如果正文把嵌入切向量通过
+<span class="tex">\bigl(\iota_{\iota(p)}^{\mathbb R^3}\bigr)^{-1}\circ d\iota_p</span>
+表示成 <span class="tex">\mathbb R^3</span> 中的向量，就会明确写出这个映射；不把 <span class="tex">T_pS</span>、<span class="tex">T_{\iota(p)}\mathbb R^3</span> 与 <span class="tex">\mathbb R^3</span> 直接写成相等。</p>
+<p>对于嵌入曲面 <span class="tex">S\subset\mathbb R^3</span>，进一步定义每个 <span class="tex">p\in S</span> 处的环境向量代表映射</p>
+<div class="tex">\boxed{
+\operatorname{AmbientRepresentative}^{S}_{p}
+:=
+\left(
+\iota_{\iota(p)}^{\mathbb R^3}
+\right)^{-1}
+\circ
+d\iota_p
+:
+T_pS\to\mathbb R^3.
+}</div>
+<p>这个映射是从 <span class="tex">T_pS</span> 到 <span class="tex">\mathbb R^3</span> 中一个二维线性子空间的线性同构。后文凡是需要把抽象切向量表示为环境 <span class="tex">\mathbb R^3</span> 向量时，都显式写
+<span class="tex">\operatorname{AmbientRepresentative}^{S}_{p}</span>，而不直接把 <span class="tex">T_pS</span> 的元素写成 <span class="tex">\mathbb R^3</span> 中的向量。</p>
+<a class="target" id="sec-0-8"></a>
+<h2>0.8. 几何对象采用正式定义</h2>
+<p>全文不通过“符号约定”选择一个未说明的公式。每个几何对象在第一次出现时直接给出正式定义，并在后文引用该定义。</p>
+<p>例如，对定向嵌入曲面 <span class="tex">S\subset\mathbb R^3</span>，第 7 节把 Shape Operator 定义为具体复合映射</p>
+<div class="tex">\operatorname{ShapeOperator}_p
+:=
+-\operatorname{GaussTangentComparison}_p\circ dN_p
+:
+T_pS\to T_pS.</div>
+<p>其中第 6.3 节先构造并定义线性同构</p>
+<div class="tex">\operatorname{GaussTangentComparison}_p:
+T_{N(p)}S^2\to T_pS,</div>
+<p>因此定义中没有把 <span class="tex">T_{N(p)}S^2</span> 与 <span class="tex">T_pS</span> 未经说明地视为同一个向量空间。</p>
+<p>Riemann 曲率算子、Ricci 曲率张量、Laplace--Beltrami 算子和 Hamiltonian 向量场也都在各自章节通过一个完整公式直接定义。若其他文献使用不同符号或相反号，正文只说明差异，不把它称为本文的隐含约定。</p>
+<a class="target" id="sec-0-8-1"></a>
+<h2>0.8.1. 联络与 Lie bracket 的前置定义</h2>
+<p>为了让第 10 节以前出现的联络符号有定义，这里先给出正式定义。</p>
+<p>设 <span class="tex">M</span> 是光滑流形。一个仿射联络是映射</p>
+<div class="tex">\nabla:\Gamma(TM)\times\Gamma(TM)\to\Gamma(TM)</div>
+<p>满足：对任意 <span class="tex">X,Y,Z\in\Gamma(TM)</span>、任意 <span class="tex">f,h\in C^\infty(M,\mathbb R)</span> 和任意 <span class="tex">a,b\in\mathbb R</span>，</p>
+<div class="tex">\nabla_{fX+hZ}Y
+=
+f\nabla_XY+h\nabla_ZY,</div>
+<div class="tex">\nabla_X(aY+bZ)
+=
+a\nabla_XY+b\nabla_XZ,</div>
+<p>以及</p>
+<div class="tex">\boxed{
+\nabla_X(fY)=X(f)Y+f\nabla_XY.
+}</div>
+<p>向量场 <span class="tex">X,Y\in\Gamma(TM)</span> 的 Lie bracket 是唯一由下式定义的向量场 <span class="tex">[X,Y]</span>：对每个 <span class="tex">f\in C^\infty(M,\mathbb R)</span>，</p>
+<div class="tex">\boxed{
+[X,Y](f)=X(Y(f))-Y(X(f)).
+}</div>
+<p>给定黎曼度量 <span class="tex">g</span>，Levi-Civita 联络是在第 11 节证明存在且唯一的仿射联络；它满足度量相容和无挠两个条件。第 11 节会完整写出这两个条件。</p>
+<a class="target" id="sec-0-9"></a>
+<h2>0.9. 向量空间切空间的标准同构</h2>
+<p>设 <span class="tex">V</span> 是有限维实向量空间，并把 <span class="tex">V</span> 作为光滑流形。对任意 <span class="tex">v\in V</span>，定义线性映射</p>
+<div class="tex">\iota_v:V\to T_vV</div>
+<p>为</p>
+<div class="tex">\boxed{
+\iota_v(w)
+=
+\left.\frac{d}{dt}\right|_{t=0}(v+tw),
+\qquad
+w\in V.
+}</div>
+<p>这个映射是线性同构。后文如果需要把 <span class="tex">w\in V</span> 与 <span class="tex">T_vV</span> 中的一个切向量联系起来，就显式写 <span class="tex">\iota_v(w)</span>，而不是把 <span class="tex">V</span> 与 <span class="tex">T_vV</span> 直接写成相等。</p>
+<a class="target" id="sec-0-10"></a>
+<h2>0.10. 张量积与张量型别</h2>
+<p>设 <span class="tex">V,W</span> 是有限维实向量空间。张量积 <span class="tex">V\otimes W</span> 是一个实向量空间，并配有双线性映射</p>
+<div class="tex">\tau:V\times W\to V\otimes W,
+\qquad
+\tau(v,w)=v\otimes w,</div>
+<p>满足以下 universal property：对任意实向量空间 <span class="tex">Z</span> 和任意双线性映射 <span class="tex">B:V\times W\to Z</span>，存在唯一线性映射 <span class="tex">\widetilde B:V\otimes W\to Z</span> 使</p>
+<div class="tex">B=\widetilde B\circ\tau.</div>
+<p>若 <span class="tex">\alpha,\beta\in V^*</span>，则纯协变二阶张量 <span class="tex">\alpha\otimes\beta</span> 定义为</p>
+<div class="tex">\boxed{
+(\alpha\otimes\beta)(v,w)=\alpha(v)\beta(w),
+\qquad
+v,w\in V.
+}</div>
+<p>对光滑流形 <span class="tex">M</span> 和点 <span class="tex">p\in M</span>，<span class="tex">(r,s)</span> 型张量在本文件中指元素</p>
+<div class="tex">T^r_s(T_pM)
+:=
+(T_pM)^{\otimes r}\otimes(T_p^*M)^{\otimes s}.</div>
+<p>这里 <span class="tex">r</span> 与 <span class="tex">s</span> 的含义在定义式中已经固定，不再依赖额外的上下标约定。</p>
+<a class="target" id="sec-0-11"></a>
+<h2>0.11. 曲线的正则性和完整导数记法</h2>
+<p>若某节讨论曲线</p>
+<div class="tex">\gamma:I\to M,</div>
+<p>该节会明确说明 <span class="tex">\gamma</span> 是光滑、<span class="tex">C^1</span>、分段 <span class="tex">C^1</span> 或其他正则性。</p>
+<p>曲线在参数 <span class="tex">t</span> 处的速度始终写成</p>
+<div class="tex">\frac{d\gamma}{dt}(t)\in T_{\gamma(t)}M.</div>
+<p>若 <span class="tex">(M,g)</span> 是黎曼流形并且需要单位速度方向，则必须先假设</p>
+<div class="tex">\frac{d\gamma}{dt}(t)\ne0_{\gamma(t)},</div>
+<p>然后写</p>
+<div class="tex">\boxed{
+\frac{
+\frac{d\gamma}{dt}(t)
+}{
+\left\|
+\frac{d\gamma}{dt}(t)
+\right\|_{g,\gamma(t)}
+}.
+}</div>
+<p>若曲线取值于 <span class="tex">\mathbb R^m</span>，则使用第 0.7 节定义的标准欧氏范数
+<span class="tex">\|\cdot\|_{\mathbb R^m}</span>。</p>
+<a class="target" id="sec-0-12"></a>
+<h2>0.12. 局部坐标公式必须显式声明坐标图</h2>
+<p>任何使用坐标函数 <span class="tex">x^1,\ldots,x^n</span>、坐标向量场 <span class="tex">\frac{\partial}{\partial x^i}</span>、坐标 1-形式 <span class="tex">dx^i</span>、度量分量 <span class="tex">g_{ij}</span> 或 Christoffel 系数 <span class="tex">\Gamma^k_{ij}</span> 的公式，都必须在该公式附近给出坐标图</p>
+<div class="tex">\varphi:U\to V\subset\mathbb R^n</div>
+<p>以及指标范围。</p>
+<p>全文不采用“后面所有坐标公式默认在某个坐标邻域中成立”这一类全局省略规则。</p>
+<a class="target" id="sec-0-13"></a>
+<h2>0.13. 正式符号与缩写的区别</h2>
+<p>全文仍然使用数学对象的正式名称符号，例如 <span class="tex">g</span>、<span class="tex">\nabla</span>、<span class="tex">R</span>、<span class="tex">\exp_p</span>、<span class="tex">T_pM</span>。这些符号在第一次出现时都有定义，并且以后始终表示同一个已定义对象。</p>
+<p>禁止的是把一个已经有完整表达式的对象仅为了少写字符而另设缩略记号。例如全文始终写 <span class="tex">\frac{\partial}{\partial x^i}</span>，不另设一个单字符下标算子；始终写 <span class="tex">du\otimes du</span>，不使用平方记号表示张量积；始终写 <span class="tex">\frac{d\gamma}{dt}</span>，不使用点号；所有有限求和都写出 <span class="tex">\sum</span>。</p>
+
+
+
+
+   <nav class="turn"><a href="index.html#differential">返回系列目录</a><a href="differential-01.html"><small>下一篇 →</small>1. 从曲面开始</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

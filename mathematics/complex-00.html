@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复几何课程主文档 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>复分析与复几何 · 39 篇</summary><div><a class="item here" href="complex-00.html"><span>复几何课程主文档</span></a><a class="item " href="complex-01.html"><span>1.0.1 第1讲：复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><span>2.0.1 第2讲：Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><span>3.0.1 第3讲：全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><span>4.0.1 第4讲：复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><span>5.0.1 第5讲：Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><span>6.0.1 第6讲：Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><span>7.0.1 第7讲：零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><span>8.0.1 第8讲：平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><span>9.0.1 第9讲：Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><span>10.0.1 第10讲：开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><span>11.0.1 第11讲：辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><span>12.0.1 第12讲：Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><span>13.0.1 第13讲：留数与留数定理</span></a><a class="item " href="complex-14.html"><span>14.0.1 第14讲：留数法计算实积分</span></a><a class="item " href="complex-15.html"><span>15.0.1 第15讲：复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><span>16.0.1 第16讲：Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><span>17.0.1 第17讲：Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><span>18.0.1 第18讲：对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><span>19.0.1 第19讲：解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><span>20.0.1 第二十讲：Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item " href="complex-21.html"><span>21.0.1 第二十一讲：一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><span>22.0.1 第22讲：复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><span>23.0.1 第23讲：Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><span>24.0.1 第24讲：Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><span>25.0.1 第25讲：Hermitian 度量</span></a><a class="item " href="complex-26.html"><span>26.0.1 第26讲：Kähler 几何基础</span></a><a class="item " href="complex-27.html"><span>27.0.1 第27讲：Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><span>28.0.1 第28讲：Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><span>29.0.1 第29讲：全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><span>30.0.1 第30讲：除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><span>31.0.1 第31讲：层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><span>32.0.1 第32讲：复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><span>33.0.1 第33讲：Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><span>34.0.1 第34讲：复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><span>35.0.1 第35讲：紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><span>36.0.1 第36讲：Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><span>37.0.1 第37讲：Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><span>38.0.1 第38讲：课程总览：从复分析到复几何</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> </div>
+   <h1>复几何课程主文档</h1>
+   <blockquote>
+<p>用途：长期学习、反复审核、持续修订。<br>本文件是本课程的唯一主文档；后续解释、纠错与扩充原则上直接修订到本文件中。<br>当前版本：2026-09-03 全课程无隐含简写与定义顺序审计修订版。</p>
+</blockquote>
+<a class="target" id="sec-0-1"></a>
+<h1>目录</h1>
+<blockquote>
+<p>每个目录链接只依赖章节编号生成的稳定锚点。标题文字以后可以修订；只要编号不变，链接仍然有效。</p>
+</blockquote>
+<ul>
+<li><a href="complex.html#sec-0-1">0.1 编号规则</a></li>
+<li><a href="complex.html#sec-0-2">0.2 数学表达规则</a></li>
+<li><a href="complex.html#sec-0-3">0.3 严谨性规则</a></li>
+<li><a href="complex.html#sec-0-4">0.4 修订原则</a></li>
+<li><a href="complex.html#sec-0-5">0.5 全文严谨性审计说明</a></li>
+<li><a href="complex.html#sec-0-5-1">0.5.1 2026-09-02 全文审计后的主要修订</a></li>
+<li><a href="complex.html#sec-0-1-3">0.1.3 课程目录</a></li>
+<li><a href="complex.html#sec-0-5-2">0.5.2 2026-09-03 全课程无隐含简写审计</a></li>
+<li><a href="complex.html#sec-1-0-1">1.0.1 第1讲：复数、复平面与复线性结构</a><ul>
+<li><a href="complex.html#sec-1-1-1">1.1.1 复数与复平面：集合层面的坐标识别</a></li>
+<li><a href="complex.html#sec-1-1-2">1.1.2 <span class="tex">\mathbb C</span> 的实向量空间结构与复向量空间结构</a></li>
+<li><a href="complex.html#sec-1-2-1">1.2.1 复数乘以 <span class="tex">i</span> 的实线性代数模型</a></li>
+<li><a href="complex.html#sec-1-3-1">1.3.1 复函数与对应的实二维坐标表示</a></li>
+<li><a href="complex.html#sec-1-4-1">1.4.1 实可微的严格定义</a></li>
+<li><a href="complex.html#sec-1-4-2">1.4.2 复可微的严格定义</a></li>
+<li><a href="complex.html#sec-1-5-1">1.5.1 实微分何时是复线性的</a></li>
+<li><a href="complex.html#sec-1-6-1">1.6.1 例子：<span class="tex">f(z)=z^2</span></a></li>
+<li><a href="complex.html#sec-1-6-2">1.6.2 反例：<span class="tex">f(z)=\bar z</span></a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-2-0-1">2.0.1 第2讲：Cauchy--Riemann 方程</a><ul>
+<li><a href="complex.html#sec-2-1-1">2.1.1 Jacobian 矩阵与欧氏切空间之间的明确坐标映射</a></li>
+<li><a href="complex.html#sec-2-1-2">2.1.2 复数乘法的实矩阵</a></li>
+<li><a href="complex.html#sec-2-2-1">2.2.1 Cauchy--Riemann 方程</a></li>
+<li><a href="complex.html#sec-2-2-2">2.2.2 从两个标准实向量方向推导 Cauchy--Riemann 方程</a></li>
+<li><a href="complex.html#sec-2-3-1">2.3.1 复导数的具体公式</a></li>
+<li><a href="complex.html#sec-2-3-2">2.3.2 两个方向的差商</a></li>
+<li><a href="complex.html#sec-2-4-1">2.4.1 Cauchy--Riemann 条件何时充分</a></li>
+<li><a href="complex.html#sec-2-5-1">2.5.1 Cauchy--Riemann 方程推出实部和虚部调和</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-3-0-1">3.0.1 第3讲：全纯函数与局部几何</a><ul>
+<li><a href="complex.html#sec-3-1-1">3.1.1 开集与区域</a></li>
+<li><a href="complex.html#sec-3-1-2">3.1.2 全纯函数与整函数</a></li>
+<li><a href="complex.html#sec-3-2-1">3.2.1 复可微推出连续</a></li>
+<li><a href="complex.html#sec-3-3-1">3.3.1 全纯函数的运算规则</a></li>
+<li><a href="complex.html#sec-3-4-1">3.4.1 非零复微分的局部线性几何</a></li>
+<li><a href="complex.html#sec-3-5-1">3.5.1 典型例子</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-4-0-1">4.0.1 第4讲：复曲线积分与原函数</a><ul>
+<li><a href="complex.html#sec-4-1-1">4.1.1 分段 <span class="tex">C^1</span> 复曲线</a></li>
+<li><a href="complex.html#sec-4-1-2">4.1.2 曲线积分定义与 <span class="tex">dz</span> 的含义</a></li>
+<li><a href="complex.html#sec-4-2-1">4.2.1 保持方向的重参数化与反向曲线</a></li>
+<li><a href="complex.html#sec-4-3-1">4.3.1 单位圆上的两个基本积分</a></li>
+<li><a href="complex.html#sec-4-4-1">4.4.1 原函数与曲线积分基本定理</a></li>
+<li><a href="complex.html#sec-4-4-2">4.4.2 <span class="tex">1/z</span> 没有全局原函数</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-5-0-1">5.0.1 第5讲：Cauchy 定理、单连通与原函数</a><ul>
+<li><a href="complex.html#sec-5-1-1">5.1.1 三角形版本的 Cauchy--Goursat 定理</a></li>
+<li><a href="complex.html#sec-5-2-1">5.2.1 单连通</a></li>
+<li><a href="complex.html#sec-5-2-2">5.2.2 穿孔平面不是单连通</a></li>
+<li><a href="complex.html#sec-5-3-1">5.3.1 单连通区域上的 Cauchy 定理</a></li>
+<li><a href="complex.html#sec-5-4-1">5.4.1 由路径无关性构造原函数</a></li>
+<li><a href="complex.html#sec-5-5-1">5.5.1 每个全纯函数都局部有原函数</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-6-0-1">6.0.1 第6讲：Cauchy 积分公式、导数公式与幂级数</a><ul>
+<li><a href="complex.html#sec-6-1-1">6.1.1 Cauchy 积分公式</a></li>
+<li><a href="complex.html#sec-6-2-1">6.2.1 Cauchy 导数公式</a></li>
+<li><a href="complex.html#sec-6-3-1">6.3.1 Cauchy 估计</a></li>
+<li><a href="complex.html#sec-6-4-1">6.4.1 Taylor 展开及逐项积分的依据</a></li>
+<li><a href="complex.html#sec-6-5-1">6.5.1 解析函数的定义以及“全纯当且仅当解析”</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-7-0-1">7.0.1 第7讲：零点、零点阶数与恒等定理</a><ul>
+<li><a href="complex.html#sec-7-1-1">7.1.1 零点及零点阶数</a></li>
+<li><a href="complex.html#sec-7-1-2">7.1.2 零点附近的因子分解</a></li>
+<li><a href="complex.html#sec-7-2-1">7.2.1 非恒零全纯函数的零点是孤立的</a></li>
+<li><a href="complex.html#sec-7-3-1">7.3.1 恒等定理</a></li>
+<li><a href="complex.html#sec-7-4-1">7.4.1 一点处所有阶导数都为零的情形</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-8-0-1">8.0.1 第8讲：平均值公式与最大模原理</a><ul>
+<li><a href="complex.html#sec-8-1-1">8.1.1 圆周平均值公式</a></li>
+<li><a href="complex.html#sec-8-1-2">8.1.2 模的平均估计</a></li>
+<li><a href="complex.html#sec-8-1-3">8.1.3 连续复值函数积分三角不等式的等号条件</a></li>
+<li><a href="complex.html#sec-8-2-1">8.2.1 最大模原理</a></li>
+<li><a href="complex.html#sec-8-3-1">8.3.1 有界区域上的边界最大值原理</a></li>
+<li><a href="complex.html#sec-8-4-1">8.4.1 无零点全纯函数的最小模原理</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-9-0-1">9.0.1 第9讲：Liouville 定理与代数学基本定理</a><ul>
+<li><a href="complex.html#sec-9-1-1">9.1.1 Liouville 定理</a></li>
+<li><a href="complex.html#sec-9-1-2">9.1.2 证明</a></li>
+<li><a href="complex.html#sec-9-2-1">9.2.1 代数学基本定理及有界性证明</a></li>
+<li><a href="complex.html#sec-9-3-1">9.3.1 复数域的代数闭性</a></li>
+<li><a href="complex.html#sec-9-4-1">9.4.1 整函数的多项式增长判别</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-10-0-1">10.0.1 第10讲：开映射定理与局部重数</a><ul>
+<li><a href="complex.html#sec-10-1-1">10.1.1 开映射的定义</a></li>
+<li><a href="complex.html#sec-10-2-1">10.2.1 开映射定理</a></li>
+<li><a href="complex.html#sec-10-2-2">10.2.2 开映射定理中需要证明的局部命题</a></li>
+<li><a href="complex.html#sec-10-3-1">10.3.1 边界距离证明</a></li>
+<li><a href="complex.html#sec-10-4-1">10.4.1 连通区域上的实值全纯函数必为常数</a></li>
+<li><a href="complex.html#sec-10-5-1">10.5.1 全纯映射在一点的局部重数</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-11-0-1">11.0.1 第11讲：辐角原理与 Rouché 定理</a><ul>
+<li><a href="complex.html#sec-11-1-1">11.1.1 零点附近的对数导数</a></li>
+<li><a href="complex.html#sec-11-2-1">11.2.1 辐角原理（全纯无极点版本）</a></li>
+<li><a href="complex.html#sec-11-2-2">11.2.2 像闭路的连续辐角与绕数</a></li>
+<li><a href="complex.html#sec-11-3-1">11.3.1 复对数的多值性与局部分支</a></li>
+<li><a href="complex.html#sec-11-4-1">11.4.1 Rouché 定理</a></li>
+<li><a href="complex.html#sec-11-4-2">11.4.2 Rouché 定理的连续整数证明</a></li>
+<li><a href="complex.html#sec-11-5-1">11.5.1 局部重数控制附近方程的解数</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-12-0-1">12.0.1 第12讲：Laurent 级数与孤立奇点</a><ul>
+<li><a href="complex.html#sec-12-1-1">12.1.1 Laurent 定理与圆环定义域</a></li>
+<li><a href="complex.html#sec-12-1-2">12.1.2 Laurent 系数公式</a></li>
+<li><a href="complex.html#sec-12-2-1">12.2.1 同一个函数在不同圆环上的 Laurent 展开可以不同</a></li>
+<li><a href="complex.html#sec-12-3-1">12.3.1 孤立奇点与可去奇点</a></li>
+<li><a href="complex.html#sec-12-3-2">12.3.2 孤立奇点的 Laurent 分类</a></li>
+<li><a href="complex.html#sec-12-4-1">12.4.1 Riemann 可去奇点定理</a></li>
+<li><a href="complex.html#sec-12-5-1">12.5.1 极点的模增长判别</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-13-0-1">13.0.1 第13讲：留数与留数定理</a><ul>
+<li><a href="complex.html#sec-13-1-1">13.1.1 留数的定义</a></li>
+<li><a href="complex.html#sec-13-1-2">13.1.2 留数与小圆积分</a></li>
+<li><a href="complex.html#sec-13-2-1">13.2.1 留数定理</a></li>
+<li><a href="complex.html#sec-13-3-1">13.3.1 简单极点的留数公式</a></li>
+<li><a href="complex.html#sec-13-3-2">13.3.2 高阶极点的留数公式</a></li>
+<li><a href="complex.html#sec-13-4-1">13.4.1 本性奇点的留数仍然有定义</a></li>
+<li><a href="complex.html#sec-13-5-1">13.5.1 亚纯函数版本的辐角原理</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-14-0-1">14.0.1 第14讲：留数法计算实积分</a><ul>
+<li><a href="complex.html#sec-14-1-1">14.1.1 上半圆轮廓计算 <span class="tex">\int_{-\infty}^{\infty}(x^2+1)^{-1}\,dx</span></a></li>
+<li><a href="complex.html#sec-14-1-2">14.1.2 大半圆弧积分趋于零</a></li>
+<li><a href="complex.html#sec-14-2-1">14.2.1 二阶极点例子：<span class="tex">\int_{-\infty}^{\infty}(x^2+1)^{-2}\,dx</span></a></li>
+<li><a href="complex.html#sec-14-3-1">14.3.1 留数法计算实积分时必须逐项检查的条件</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-15-0-1">15.0.1 第15讲：复指数、Jordan 型估计与 Fourier 积分</a><ul>
+<li><a href="complex.html#sec-15-1-1">15.1.1 复指数在上、下半平面的模</a></li>
+<li><a href="complex.html#sec-15-2-1">15.2.1 经典 Fourier 型积分</a></li>
+<li><a href="complex.html#sec-15-2-2">15.2.2 带实参数 <span class="tex">a</span> 的 Fourier 型积分</a></li>
+<li><a href="complex.html#sec-15-3-1">15.3.1 <span class="tex">a&gt;0</span> 时的上半圆指数衰减估计</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-16-0-1">16.0.1 第16讲：Cauchy 主值与实轴极点</a><ul>
+<li><a href="complex.html#sec-16-1-1">16.1.1 同时含无穷远端与内部奇点时的对称 Cauchy 主值</a></li>
+<li><a href="complex.html#sec-16-2-1">16.2.1 用上半平面小半圆绕开 <span class="tex">e^{iz}/z</span> 的实轴极点</a></li>
+<li><a href="complex.html#sec-16-2-2">16.2.2 Cauchy 主值与 Dirichlet 积分</a></li>
+<li><a href="complex.html#sec-16-3-1">16.3.1 小半圆贡献与“半留数”说法的精确条件</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-17-0-1">17.0.1 第17讲：Riemann 曲面：从多值函数到新的底层空间</a><ul>
+<li><a href="complex.html#sec-17-1-1">17.1.1 从多值表达式到新的定义域</a></li>
+<li><a href="complex.html#sec-17-2-1">17.2.1 平方根空间及其显式全局坐标</a></li>
+<li><a href="complex.html#sec-17-2-2">17.2.2 投影、覆盖映射的定义以及平方根的两层结构</a></li>
+<li><a href="complex.html#sec-17-3-1">17.3.1 Riemann 曲面的正式定义</a></li>
+<li><a href="complex.html#sec-17-4-1">17.4.1 Riemann 曲面之间的全纯映射</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-18-0-1">18.0.1 第18讲：对数的 Riemann 曲面与覆盖空间</a><ul>
+<li><a href="complex.html#sec-18-1-1">18.1.1 对数的多值性</a></li>
+<li><a href="complex.html#sec-18-2-1">18.2.1 不存在全局全纯对数</a></li>
+<li><a href="complex.html#sec-18-3-1">18.3.1 对数 Riemann 曲面的显式构造</a></li>
+<li><a href="complex.html#sec-18-3-2">18.3.2 指数映射是无限层覆盖映射</a></li>
+<li><a href="complex.html#sec-18-4-1">18.4.1 单连通区域上的全纯对数</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-19-0-1">19.0.1 第19讲：解析延拓、函数芽与 Monodromy</a><ul>
+<li><a href="complex.html#sec-19-1-1">19.1.1 解析延拓</a></li>
+<li><a href="complex.html#sec-19-2-1">19.2.1 点 <span class="tex">a</span> 处的全纯函数芽</a></li>
+<li><a href="complex.html#sec-19-3-1">19.3.1 沿路径解析延拓</a></li>
+<li><a href="complex.html#sec-19-4-1">19.4.1 沿闭路解析延拓产生的 monodromy</a></li>
+<li><a href="complex.html#sec-19-5-1">19.5.1 基本群与穿孔平面的绕数同构</a></li>
+<li><a href="complex.html#sec-19-6-1">19.6.1 Monodromy 定理</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-20-0-1">20.0.1 第二十讲：Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></a><ul>
+<li><a href="complex.html#sec-20-1-1">20.1.1 复射影直线的集合定义</a></li>
+<li><a href="complex.html#sec-20-1-2">20.1.2 商拓扑</a></li>
+<li><a href="complex.html#sec-20-1-3">20.1.3 射影点与一维复线性子空间的严格对应</a></li>
+<li><a href="complex.html#sec-20-2-1">20.2.1 两个标准开集</a></li>
+<li><a href="complex.html#sec-20-2-2">20.2.2 第一张复坐标图及其同胚性质</a></li>
+<li><a href="complex.html#sec-20-2-3">20.2.3 第二张复坐标图</a></li>
+<li><a href="complex.html#sec-20-2-4">20.2.4 坐标变换与复结构</a></li>
+<li><a href="complex.html#sec-20-3-1">20.3.1 有限射影点与唯一额外射影点</a></li>
+<li><a href="complex.html#sec-20-3-1-1">20.3.1.1 一点紧化 <span class="tex">\widehat{\mathbb C}</span> 及其与 <span class="tex">\mathbb{CP}^1</span> 的同胚</a></li>
+<li><a href="complex.html#sec-20-3-2">20.3.2 两个无穷远符号的区别</a></li>
+<li><a href="complex.html#sec-20-3-3">20.3.3 射影无穷远点附近的局部坐标</a></li>
+<li><a href="complex.html#sec-20-4-1">20.4.1 立体投影</a></li>
+<li><a href="complex.html#sec-20-4-2">20.4.2 立体投影的逆映射</a></li>
+<li><a href="complex.html#sec-20-4-3">20.4.3 把立体投影扩展到一点紧化</a></li>
+<li><a href="complex.html#sec-20-4-4">20.4.4 立体投影同胚以及 <span class="tex">S^2\to\mathbb{CP}^1</span> 的明确同胚</a></li>
+<li><a href="complex.html#sec-20-5-1">20.5.1 <span class="tex">\mathbb{CP}^1</span> 的紧性</a></li>
+<li><a href="complex.html#sec-20-5-2">20.5.2 <span class="tex">\mathbb{CP}^1</span> 上的全局复值全纯函数</a></li>
+<li><a href="complex.html#sec-20-6-1">20.6.1 Riemann 曲面上的亚纯函数与到 <span class="tex">\mathbb{CP}^1</span> 的全纯映射</a></li>
+<li><a href="complex.html#sec-20-6-2">20.6.2 例子：由 <span class="tex">z\mapsto1/z</span> 产生的球面自同构</a></li>
+<li><a href="complex.html#sec-20-7-1">20.7.1 多项式在射影无穷远点处的极点阶数</a></li>
+<li><a href="complex.html#sec-20-7-2">20.7.2 <span class="tex">\mathbb{CP}^1</span> 上的亚纯函数与有理函数</a></li>
+<li><a href="complex.html#sec-20-8-1">20.8.1 本讲总结</a></li>
+<li><a href="complex.html#sec-20-9-1">20.9.1 下一讲</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-21-0-1">21.0.1 第二十一讲：一般复流形与复切空间</a><ul>
+<li><a href="complex.html#sec-21-1-1">21.1.1 复向量空间 <span class="tex">\mathbb C^n</span> 及其实坐标映射</a></li>
+<li><a href="complex.html#sec-21-1-1-1">21.1.1.1 标准切空间复结构与多复变量全纯映射</a></li>
+<li><a href="complex.html#sec-21-1-2">21.1.2 复流形的正式定义</a></li>
+<li><a href="complex.html#sec-21-1-3">21.1.3 Riemann 曲面只是 <span class="tex">n=1</span> 的情形</a></li>
+<li><a href="complex.html#sec-21-2-1">21.2.1 复流形首先也是一个实流形</a></li>
+<li><a href="complex.html#sec-21-2-2">21.2.2 坐标函数 <span class="tex">x^j</span> 与 <span class="tex">y^j</span></a></li>
+<li><a href="complex.html#sec-21-2-3">21.2.3 坐标切向量：先区分坐标空间向量与切向量</a></li>
+<li><a href="complex.html#sec-21-2-4">21.2.4 流形上的坐标切向量</a></li>
+<li><a href="complex.html#sec-21-2-5">21.2.5 从曲线切向量到导子的规范映射</a></li>
+<li><a href="complex.html#sec-21-2-6">21.2.6 坐标切向量对应导子作用在坐标函数上的结果</a></li>
+<li><a href="complex.html#sec-21-3-1">21.3.1 <span class="tex">(J_0^{(n)})_q</span> 在实坐标切向量基上的公式</a></li>
+<li><a href="complex.html#sec-21-3-2">21.3.2 <span class="tex">(J_0^{(n)})_q</span> 与模型向量乘以 <span class="tex">i</span> 的交换关系</a></li>
+<li><a href="complex.html#sec-21-3-3">21.3.3 <span class="tex">\left((J_0^{(n)})_q\right)^2=-I</span></a></li>
+<li><a href="complex.html#sec-21-3-4">21.3.4 一般复流形上的复结构 <span class="tex">J_p</span></a></li>
+<li><a href="complex.html#sec-21-3-5">21.3.5 <span class="tex">J_p</span> 的逐步作用</a></li>
+<li><a href="complex.html#sec-21-3-6">21.3.6 为什么局部坐标中有 <span class="tex">J_p(\partial/\partial x^j)=\partial/\partial y^j</span></a></li>
+<li><a href="complex.html#sec-21-3-7">21.3.7 整个复结构 <span class="tex">J</span> 作为切丛映射</a></li>
+<li><a href="complex.html#sec-21-3-8">21.3.8 一般复流形上的 <span class="tex">J_p</span> 与标准空间上的 <span class="tex">(J_0^{(n)})_q</span> 的区别</a></li>
+<li><a href="complex.html#sec-21-3-9">21.3.9 为什么必须证明坐标无关性</a></li>
+<li><a href="complex.html#sec-21-3-10">21.3.10 <span class="tex">J_p</span> 的坐标无关性证明</a></li>
+<li><a href="complex.html#sec-21-4-1">21.4.1 切空间复化与规范嵌入映射</a></li>
+<li><a href="complex.html#sec-21-4-2">21.4.2 复化的目的：使 <span class="tex">J_p</span> 的特征值存在于标量域中</a></li>
+<li><a href="complex.html#sec-21-5-1">21.5.1 Wirtinger 坐标切向量的点态定义</a></li>
+<li><a href="complex.html#sec-21-5-2">21.5.2 复化切向量作用在复值函数上的明确定义，以及系数 <span class="tex">1/2</span> 的来源</a></li>
+<li><a href="complex.html#sec-21-5-3">21.5.3 复化导子作用在共轭坐标函数上的结果</a></li>
+<li><a href="complex.html#sec-21-5-4">21.5.4 Wirtinger 导数与 Cauchy--Riemann 方程</a></li>
+<li><a href="complex.html#sec-21-6-1">21.6.1 <span class="tex">J_p^{\mathbb C}</span> 与规范嵌入 <span class="tex">\jmath_p</span> 的交换关系</a></li>
+<li><a href="complex.html#sec-21-6-2">21.6.2 <span class="tex">J_p^{\mathbb C}</span> 作用在 <span class="tex">\left.\partial/\partial z^j\right|_p</span> 上</a></li>
+<li><a href="complex.html#sec-21-6-3">21.6.3 <span class="tex">J_p^{\mathbb C}</span> 作用在 <span class="tex">\left.\partial/\partial\bar z^j\right|_p</span> 上</a></li>
+<li><a href="complex.html#sec-21-7-1">21.7.1 定义 <span class="tex">T_p^{1,0}M</span></a></li>
+<li><a href="complex.html#sec-21-7-2">21.7.2 定义 <span class="tex">T_p^{0,1}M</span></a></li>
+<li><a href="complex.html#sec-21-7-3">21.7.3 复化切空间的直接分解、投影与对应子丛</a></li>
+<li><a href="complex.html#sec-21-7-4">21.7.4 规范嵌入后的实坐标基向量如何恢复</a></li>
+<li><a href="complex.html#sec-21-8-1">21.8.1 具体例子：<span class="tex">\mathbb C^2</span> 在一个非零点处的切空间分解</a></li>
+<li><a href="complex.html#sec-21-9-1">21.9.1 <span class="tex">(1,0)</span> 与 <span class="tex">(0,1)</span> 名称将在余切空间中继续解释</a></li>
+<li><a href="complex.html#sec-21-10-1">21.10.1 本讲总结</a></li>
+<li><a href="complex.html#sec-21-11-1">21.11.1 下一讲</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-22-0-1">22.0.1 第22讲：复余切空间与 <span class="tex">(p,q)</span>-形式</a><ul>
+<li><a href="complex.html#sec-22-1-1">22.1.1 点 <span class="tex">p</span> 处的实余切空间、复化及规范嵌入</a></li>
+<li><a href="complex.html#sec-22-1-2">22.1.2 点 <span class="tex">p</span> 处的 <span class="tex">(dz^j)_p</span> 与 <span class="tex">(d\bar z^j)_p</span></a></li>
+<li><a href="complex.html#sec-22-2-1">22.2.1 <span class="tex">(1,0)</span> 与 <span class="tex">(0,1)</span> 余切空间的定义及坐标基</a></li>
+<li><a href="complex.html#sec-22-3-1">22.3.1 点 <span class="tex">p</span> 处的 <span class="tex">(p,q)</span> 型外幂子空间</a></li>
+<li><a href="complex.html#sec-22-3-2">22.3.2 光滑 <span class="tex">(p,q)</span>-形式</a></li>
+<li><a href="complex.html#sec-22-4-1">22.4.1 总次数分解</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-23-0-1">23.0.1 第23讲：Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></a><ul>
+<li><a href="complex.html#sec-23-1-1">23.1.1 复值光滑函数的外微分及其型分解</a></li>
+<li><a href="complex.html#sec-23-2-1">23.2.1 对一般 <span class="tex">(p,q)</span>-形式定义 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></a></li>
+<li><a href="complex.html#sec-23-2-2">23.2.2 由 <span class="tex">d^2=0</span> 得到的恒等式</a></li>
+<li><a href="complex.html#sec-23-3-1">23.3.1 全纯函数的 Dolbeault 判别</a></li>
+<li><a href="complex.html#sec-23-4-1">23.4.1 <span class="tex">\bar\partial</span>-复形与 Dolbeault 上同调预告</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-24-0-1">24.0.1 第24讲：Almost Complex Structure 与可积性</a><ul>
+<li><a href="complex.html#sec-24-1-1">24.1.1 几乎复结构</a></li>
+<li><a href="complex.html#sec-24-1-2">24.1.2 复流形诱导几乎复结构</a></li>
+<li><a href="complex.html#sec-24-2-1">24.2.1 Nijenhuis 张量</a></li>
+<li><a href="complex.html#sec-24-2-2">24.2.2 可积性的定义与 Newlander--Nirenberg 定理</a></li>
+<li><a href="complex.html#sec-24-3-1">24.3.1 <span class="tex">T^{0,1}</span> 的闭合条件</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-25-0-1">25.0.1 第25讲：Hermitian 度量</a><ul>
+<li><a href="complex.html#sec-25-1-1">25.1.1 Hermitian 内积的定义</a></li>
+<li><a href="complex.html#sec-25-1-2">25.1.2 <span class="tex">J</span>-相容 Riemannian 度量与 <span class="tex">T^{1,0}M</span> 上的 Hermitian 度量</a></li>
+<li><a href="complex.html#sec-25-2-1">25.2.1 Hermitian 度量的局部系数</a></li>
+<li><a href="complex.html#sec-25-3-1">25.3.1 Hermitian 度量对应的基本实二形式</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-26-0-1">26.0.1 第26讲：Kähler 几何基础</a><ul>
+<li><a href="complex.html#sec-26-1-1">26.1.1 Kähler 度量的定义</a></li>
+<li><a href="complex.html#sec-26-2-1">26.2.1 局部 Kähler 势</a></li>
+<li><a href="complex.html#sec-26-3-1">26.3.1 标准欧氏 Kähler 结构</a></li>
+<li><a href="complex.html#sec-26-4-1">26.4.1 Kähler 条件与 Levi--Civita 联络</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-27-0-1">27.0.1 第27讲：Chern 联络与 Hermitian 曲率</a><ul>
+<li><a href="complex.html#sec-27-0-2">27.0.2 本讲所需的全纯向量丛、全纯局部框架与 <span class="tex">\bar\partial_E</span></a></li>
+<li><a href="complex.html#sec-27-1-1">27.1.1 复向量丛联络的定义</a></li>
+<li><a href="complex.html#sec-27-2-1">27.2.1 Chern 联络</a></li>
+<li><a href="complex.html#sec-27-3-1">27.3.1 全纯线丛中 Chern 联络的局部公式</a></li>
+<li><a href="complex.html#sec-27-4-1">27.4.1 联络在 <span class="tex">E</span> 值形式上的延拓与曲率</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-28-0-1">28.0.1 第28讲：Ricci 曲率与第一 Chern 类</a><ul>
+<li><a href="complex.html#sec-28-1-1">28.1.1 Kähler 度量在复坐标中的点态 Hermitian 矩阵</a></li>
+<li><a href="complex.html#sec-28-2-1">28.2.1 Ricci 形式的局部公式及坐标无关性</a></li>
+<li><a href="complex.html#sec-28-3-0">28.3.0 de Rham 上同调与第一 Chern 类</a></li>
+<li><a href="complex.html#sec-28-3-1">28.3.1 Ricci 形式与 <span class="tex">c_1(T^{1,0}M)</span></a></li>
+<li><a href="complex.html#sec-28-4-1">28.4.1 Kähler--Einstein 条件</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-29-0-1">29.0.1 第29讲：全纯向量丛与线丛</a><ul>
+<li><a href="complex.html#sec-29-1-1">29.1.1 全纯向量丛</a></li>
+<li><a href="complex.html#sec-29-1-2">29.1.2 全纯线丛</a></li>
+<li><a href="complex.html#sec-29-2-1">29.2.1 全纯切丛、全纯余切丛与 canonical line bundle</a></li>
+<li><a href="complex.html#sec-29-3-1">29.3.1 全纯截面的局部系数及重叠关系</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-30-0-1">30.0.1 第30讲：除子、亚纯函数与线丛</a><ul>
+<li><a href="complex.html#sec-30-1-1">30.1.1 Riemann 曲面上的除子</a></li>
+<li><a href="complex.html#sec-30-1-2">30.1.2 有效除子、次数与线性等价</a></li>
+<li><a href="complex.html#sec-30-2-1">30.2.1 亚纯函数在一点的阶与主除子</a></li>
+<li><a href="complex.html#sec-30-3-1">30.3.1 紧 Riemann 曲面上零点数等于极点数</a></li>
+<li><a href="complex.html#sec-30-4-1">30.4.1 由除子直接构造全纯线丛</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-31-0-1">31.0.1 第31讲：层、Dolbeault 上同调与全局障碍</a><ul>
+<li><a href="complex.html#sec-31-1-1">31.1.1 预层</a></li>
+<li><a href="complex.html#sec-31-1-2">31.1.2 层的局部唯一性与粘合公理</a></li>
+<li><a href="complex.html#sec-31-2-1">31.2.1 结构层与全纯 <span class="tex">p</span>-形式层</a></li>
+<li><a href="complex.html#sec-31-3-1">31.3.1 Dolbeault 上同调</a></li>
+<li><a href="complex.html#sec-31-4-1">31.4.1 层上同调的定义与 Dolbeault 定理</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-32-0-1">32.0.1 第32讲：复射影空间 <span class="tex">\mathbb{CP}^n</span></a><ul>
+<li><a href="complex.html#sec-32-1-1">32.1.1 集合定义与商拓扑</a></li>
+<li><a href="complex.html#sec-32-1-2">32.1.2 几何意义</a></li>
+<li><a href="complex.html#sec-32-2-1">32.2.1 标准坐标图及其逆映射</a></li>
+<li><a href="complex.html#sec-32-2-2">32.2.2 标准坐标图之间的坐标变换</a></li>
+<li><a href="complex.html#sec-32-3-1">32.3.1 紧性、Hausdorff 性与第二可数性</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-33-0-1">33.0.1 第33讲：Fubini--Study 度量</a><ul>
+<li><a href="complex.html#sec-33-1-1">33.1.1 Fubini--Study 局部势函数</a></li>
+<li><a href="complex.html#sec-33-2-1">33.2.1 局部 Fubini--Study 形式的粘合</a></li>
+<li><a href="complex.html#sec-33-3-1">33.3.1 Fubini--Study 形式对应的局部 Hermitian 矩阵</a></li>
+<li><a href="complex.html#sec-33-4-1">33.4.1 <span class="tex">\mathbb{CP}^1</span> 中与单位球面标准度量的比较</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-34-0-1">34.0.1 第34讲：复子流形与全纯嵌入</a><ul>
+<li><a href="complex.html#sec-34-1-1">34.1.1 复子流形</a></li>
+<li><a href="complex.html#sec-34-1-2">34.1.2 全纯浸入与全纯嵌入</a></li>
+<li><a href="complex.html#sec-34-2-1">34.2.1 全纯隐函数定理</a></li>
+<li><a href="complex.html#sec-34-3-1">34.3.1 射影超曲面</a></li>
+<li><a href="complex.html#sec-34-4-1">34.4.1 复维与实维</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-35-0-1">35.0.1 第35讲：紧 Riemann 曲面、亏格与全纯微分</a><ul>
+<li><a href="complex.html#sec-35-1-1">35.1.1 紧连通 Riemann 曲面的底层拓扑与亏格</a></li>
+<li><a href="complex.html#sec-35-2-1">35.2.1 Riemann 曲面上的全纯 <span class="tex">1</span>-形式</a></li>
+<li><a href="complex.html#sec-35-3-1">35.3.1 紧 Riemann 曲面上全纯 <span class="tex">1</span>-形式空间的维数</a></li>
+<li><a href="complex.html#sec-35-4-1">35.4.1 复环面上的全局全纯 <span class="tex">1</span>-形式</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-36-0-1">36.0.1 第36讲：Riemann--Roch 定理入门</a><ul>
+<li><a href="complex.html#sec-36-1-1">36.1.1 除子 <span class="tex">D</span> 对应的亚纯函数向量空间 <span class="tex">L(D)</span></a></li>
+<li><a href="complex.html#sec-36-2-1">36.2.1 Riemann--Roch 定理</a></li>
+<li><a href="complex.html#sec-36-3-1">36.3.1 它在说什么</a></li>
+<li><a href="complex.html#sec-36-4-1">36.4.1 球面的特殊情况</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-37-0-1">37.0.1 第37讲：Hodge 理论与 Kähler 恒等式概览</a><ul>
+<li><a href="complex.html#sec-37-1-1">37.1.1 形式伴随、Hodge Laplacian 与调和形式</a></li>
+<li><a href="complex.html#sec-37-2-1">37.2.1 Hodge 定理</a></li>
+<li><a href="complex.html#sec-37-3-1">37.3.1 紧 Kähler 流形上的复 de Rham 上同调型分解</a></li>
+<li><a href="complex.html#sec-37-4-1">37.4.1 Hodge 对称</a></li>
+</ul>
+</li>
+<li><a href="complex.html#sec-38-0-1">38.0.1 第38讲：课程总览：从复分析到复几何</a><ul>
+<li><a href="complex.html#sec-38-1-1">38.1.1 第一阶段：一复变量分析</a></li>
+<li><a href="complex.html#sec-38-1-2">38.1.2 第二阶段：Riemann 曲面与全局单值化</a></li>
+<li><a href="complex.html#sec-38-1-3">38.1.3 第三阶段：高维复流形</a></li>
+<li><a href="complex.html#sec-38-1-4">38.1.4 第四阶段：Hermitian 与 Kähler 几何</a></li>
+<li><a href="complex.html#sec-38-1-5">38.1.5 第五阶段：全局复几何</a></li>
+<li><a href="complex.html#sec-38-2-1">38.2.1 后续修订规则</a></li>
+<li><a href="complex.html#sec-38-2-2">38.2.2 当前文档定位</a></li>
+</ul>
+</li>
+</ul>
+<h2>0.1 编号规则</h2>
+<ul>
+<li>章节编号层级不固定，可根据实际结构使用 <code>x</code>、<code>x.x</code>、<code>x.x.x</code>、<code>x.x.x.x</code> 等形式。</li>
+<li>每个正式章节编号必须唯一。</li>
+<li>已发布编号原则上保持稳定，不得仅为了排版整齐而整体重排。</li>
+<li>若删除某节，优先保留其编号并标记“已废弃”或“已合并”，避免历史引用失效。</li>
+<li>若要在已有内容之间插入新内容，可以增加更深层级编号，而不是强制改动已有编号。</li>
+</ul>
+<a class="target" id="sec-0-2"></a>
+<h2>0.2 数学表达规则</h2>
+<ul>
+<li>行内公式统一使用 <code>$...$</code>。</li>
+<li>独立公式统一使用 <code>$$...$$</code>。</li>
+<li>不使用 <code>\(...\)</code> 或 <code>\[...\]</code> 作为数学分隔符。</li>
+<li>任何新符号在第一次出现时必须说明其定义域、值域、所属空间或对象类型。</li>
+<li>本文件不以省略底点、限制符号、坐标图名称或映射信息来缩短公式；若这些信息影响对象类型或公式含义，应直接写出完整形式。</li>
+</ul>
+<a class="target" id="sec-0-3"></a>
+<h2>0.3 严谨性规则</h2>
+<p>本文件采用与微分几何课程主文件一致的严格写作方式。</p>
+<ol>
+<li><p><strong>不依赖简写维持论述。</strong><br>不使用“下文省略底点”“上下文明确时省略限制”“以后默认坐标固定”等约定来代替完整表达。若完整写法能够帮助判断对象类型，则直接写完整。</p>
+</li>
+<li><p><strong>点与向量严格区分。</strong><br>若</p>
+</li>
+</ol>
+<div class="tex">p\in M,</div>
+<p>   则 <span class="tex">p</span> 是流形上的点；若</p>
+<div class="tex">v\in T_pM,</div>
+<p>   则 <span class="tex">v</span> 是点 <span class="tex">p</span> 处的切向量。不得把点、坐标、切向量、坐标向量互相混写。</p>
+<ol start="3">
+<li><strong>切向量写明底点。</strong><br>例如写</li>
+</ol>
+<div class="tex">\left.\frac{\partial}{\partial x^j}\right|_p</div>
+<p>   而不是只写</p>
+<div class="tex">\frac{\partial}{\partial x^j}.</div>
+<ol start="4">
+<li><strong>映射必须写明定义域和值域。</strong><br>例如写</li>
+</ol>
+<div class="tex">J_p:T_pM\to T_pM,</div>
+<p>   以及</p>
+<div class="tex">d\varphi_p:T_pM\to T_{\varphi(p)}\mathbb C^n.</div>
+<ol start="5">
+<li><strong>抽象流形与坐标空间严格区分。</strong><br>若</li>
+</ol>
+<div class="tex">\varphi:U\to V\subseteq\mathbb C^n</div>
+<p>   是坐标图，则</p>
+<div class="tex">p\in U\subseteq M</div>
+<p>   与</p>
+<div class="tex">\varphi(p)\in V\subseteq\mathbb C^n</div>
+<p>   是不同空间中的点。</p>
+<ol start="6">
+<li><strong>不把天然同构直接当成对象相等。</strong><br>若使用</li>
+</ol>
+<div class="tex">T_q\mathbb R^m\cong\mathbb R^m</div>
+<p>   或</p>
+<div class="tex">T_q\mathbb C^n\cong\mathbb C^n,</div>
+<p>   必须说明这是同构以及为何存在，不把两边元素直接视为同一对象。</p>
+<ol start="7">
+<li><p><strong>定义必须先于使用。</strong><br>新对象、新符号、新算子、新空间在第一次使用前必须先定义。若某个定理依赖尚未定义的对象，应调整内容顺序。</p>
+</li>
+<li><p><strong>条件必须完整写出。</strong><br>定理、命题和公式应明确写出所需条件，例如开集、光滑性、全纯性、紧性、连通性、非零条件、维数条件等。</p>
+</li>
+<li><p><strong>局部公式必须说明所在坐标图和底点。</strong><br>若一个公式只在某张坐标图中成立，应明确指出所使用的坐标图、坐标函数以及相关点。</p>
+</li>
+<li><p><strong>不用“显然”“类似地”“同理”“形式上”代替关键论证。</strong><br>若结论由已知定理直接推出，应指出所用定理和代入方式。</p>
+</li>
+<li><p><strong>不使用约定代替完整表达。</strong><br>本文件不采用“以后均省略某个下标”“默认所有向量都在同一点”“默认使用某张坐标图”等全局简写约定。需要的信息应在公式或相邻文字中直接给出。</p>
+</li>
+<li><p><strong>符号的所属空间必须可追踪。</strong><br>对任意重要符号，应能从相邻文字中确定它属于哪个集合、向量空间、切空间、余切空间、张量空间或函数空间。</p>
+</li>
+<li><p><strong>复结构的点态版本与整体版本严格区分。</strong><br>点态复结构写为</p>
+</li>
+</ol>
+<div class="tex">J_p:T_pM\to T_pM,</div>
+<pre><code>整体切丛映射写为
+</code></pre>
+<div class="tex">J:TM\to TM.</div>
+<ol start="14">
+<li><strong>复化前后的对象严格区分。</strong><br>若</li>
+</ol>
+<div class="tex">T_pM</div>
+<pre><code>是实切空间，则
+</code></pre>
+<div class="tex">T_pM\otimes_{\mathbb R}\mathbb C</div>
+<pre><code>是其复化。两者中的向量不在未说明包含映射或识别方式时混写。
+</code></pre>
+<ol start="15">
+<li><strong>等式必须具有明确的类型意义。</strong><br>写出</li>
+</ol>
+<div class="tex">A=B</div>
+<pre><code>时，必须保证两边属于同一空间，或者已经明确给出用于比较它们的同构、拉回、推前或包含映射。
+</code></pre>
+<a class="target" id="sec-0-4"></a>
+<h2>0.4 修订原则</h2>
+<ul>
+<li>若后续发现某一节存在歧义、隐含假设或简写导致误解，应直接修订原编号内容。</li>
+<li>修订优先补充定义、对象类型、映射方向、成立条件和所使用的明确定义。</li>
+<li>同一数学对象在全文件中尽量保持统一符号。</li>
+<li>若符号定义发生改变，必须在修改处明确说明。</li>
+</ul>
+<a class="target" id="sec-0-5"></a>
+<h2>0.5 全文严谨性审计说明</h2>
+<p>2026-09-02 对全文进行系统审计。审计重点包括：</p>
+<ul>
+<li>点、向量、切向量、坐标向量、函数值等对象类型是否混淆；</li>
+<li>同构、自然识别、复化、坐标表示等操作是否在使用前声明；</li>
+<li>定理的开集、连通性、紧性、边界光滑性、非零条件等假设是否写全；</li>
+<li>局部坐标公式是否被误写成无坐标依赖的全局定义；</li>
+<li>Hermitian/Kähler/Chern/Ricci 等公式的符号定义与归一化是否统一；</li>
+<li>层、除子、上同调等后续概念是否先定义再使用。</li>
+</ul>
+<p>本次审计后，后文若使用“识别”“对应”“局部表达”等措辞，都明确说明所依赖的映射、坐标或具体定义。</p>
+<a class="target" id="sec-0-5-1"></a>
+<h2>0.5.1 2026-09-02 全文审计后的主要修订</h2>
+<p>本轮审计不是只检查文字措辞，而是检查“一个公式中的每个对象究竟属于哪个空间、一个定理究竟用了哪些尚未声明的结构”。主要修订包括：</p>
+<ul>
+<li>第 1--6 讲：补充导数定义所需的内点条件、多变量/坐标识别的类型说明、Cauchy--Riemann 充分条件和路径积分构造原函数的差商证明；</li>
+<li>第 10--19 讲：补充局部重数的固定圆盘表述、Riemann 曲面的图册定义、平方根投影“覆盖”与“分支覆盖”的区别、函数芽和沿路径解析延拓的正式定义；</li>
+<li>第 20 讲：先定义 <span class="tex">\widehat{\mathbb C}=\mathbb C\cup\{\infty\}</span> 的一点紧化拓扑，再建立与 <span class="tex">\mathbb{CP}^1</span> 的同胚；补充 <span class="tex">\mathbb{CP}^1</span> 上亚纯函数为有理函数的证明框架；</li>
+<li>第 21--24 讲：严格区分模型空间向量、流形点、坐标空间切向量和 <span class="tex">T_pM</span> 中的切向量；补充多复变量全纯映射定义、<span class="tex">J_0</span> 与 <span class="tex">J_p</span> 的类型、坐标无关性、复化与 Nijenhuis 张量所用 Lie bracket；</li>
+<li>第 25--28 讲：明确采用 Hermitian 内积“第一变量复线性、第二变量共轭线性”的定义；把 Hermitian 度量写成 <span class="tex">T^{*1,0}M\otimes\overline{T^{*1,0}M}</span> 型的 sesquilinear 对象，而不与 <span class="tex">(0,1)</span>-形式 <span class="tex">d\bar z</span> 混淆；补充 Levi--Civita、全纯向量丛、<span class="tex">\bar\partial_E</span>、曲率、de Rham 上同调和第一 Chern 类首次使用前的定义；</li>
+<li>第 30--37 讲：修正非紧 Riemann 曲面上除子的局部有限条件；明确除子--线丛对应在本课程中的定理地位；补充 <span class="tex">\mathbb{CP}^n</span> 图坐标的拓扑证明、Fubini--Study 正定性、全纯隐函数定理的定义域/值域、复环面晶格、Hodge 形式伴随和调和形式空间等定义。</li>
+</ul>
+<p>高级结果如 Newlander--Nirenberg、局部 <span class="tex">\partial\bar\partial</span> 引理、Chern--Weil、Dolbeault、Riemann--Roch、Hodge 定理等，在尚未给出完整证明的地方均应被理解为<strong>明确列出假设后引用的定理</strong>，而不是已经由前文自动推出的结论。后续若进入这些章节精讲，将在原编号下继续补充证明。</p>
+<a class="target" id="sec-0-1-3"></a>
+<h2>0.1.3 课程目录</h2>
+<ul>
+<li><code>1.0.1</code> 第1讲：复数、复平面与复线性结构</li>
+<li><code>2.0.1</code> 第2讲：Cauchy--Riemann 方程</li>
+<li><code>3.0.1</code> 第3讲：全纯函数与局部几何</li>
+<li><code>4.0.1</code> 第4讲：复曲线积分与原函数</li>
+<li><code>5.0.1</code> 第5讲：Cauchy 定理、单连通与原函数</li>
+<li><code>6.0.1</code> 第6讲：Cauchy 积分公式、导数公式与幂级数</li>
+<li><code>7.0.1</code> 第7讲：零点、零点阶数与恒等定理</li>
+<li><code>8.0.1</code> 第8讲：平均值公式与最大模原理</li>
+<li><code>9.0.1</code> 第9讲：Liouville 定理与代数学基本定理</li>
+<li><code>10.0.1</code> 第10讲：开映射定理与局部重数</li>
+<li><code>11.0.1</code> 第11讲：辐角原理与 Rouché 定理</li>
+<li><code>12.0.1</code> 第12讲：Laurent 级数与孤立奇点</li>
+<li><code>13.0.1</code> 第13讲：留数与留数定理</li>
+<li><code>14.0.1</code> 第14讲：留数法计算实积分</li>
+<li><code>15.0.1</code> 第15讲：复指数、Jordan 型估计与 Fourier 积分</li>
+<li><code>16.0.1</code> 第16讲：Cauchy 主值与实轴极点</li>
+<li><code>17.0.1</code> 第17讲：Riemann 曲面：从多值函数到新的底层空间</li>
+<li><code>18.0.1</code> 第18讲：对数的 Riemann 曲面与覆盖空间</li>
+<li><code>19.0.1</code> 第19讲：解析延拓、函数芽与 Monodromy</li>
+<li><code>20.0.1</code> 第20讲：Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></li>
+<li><code>21.0.1</code> 第21讲：一般复流形与复切空间</li>
+<li><code>22.0.1</code> 第22讲：复余切空间与 <span class="tex">(p,q)</span>-形式</li>
+<li><code>23.0.1</code> 第23讲：Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></li>
+<li><code>24.0.1</code> 第24讲：Almost Complex Structure 与可积性</li>
+<li><code>25.0.1</code> 第25讲：Hermitian 度量</li>
+<li><code>26.0.1</code> 第26讲：Kähler 几何基础</li>
+<li><code>27.0.1</code> 第27讲：Chern 联络与 Hermitian 曲率</li>
+<li><code>28.0.1</code> 第28讲：Ricci 曲率与第一 Chern 类</li>
+<li><code>29.0.1</code> 第29讲：全纯向量丛与线丛</li>
+<li><code>30.0.1</code> 第30讲：除子、亚纯函数与线丛</li>
+<li><code>31.0.1</code> 第31讲：层、Dolbeault 上同调与全局障碍</li>
+<li><code>32.0.1</code> 第32讲：复射影空间 <span class="tex">\mathbb{CP}^n</span></li>
+<li><code>33.0.1</code> 第33讲：Fubini--Study 度量</li>
+<li><code>34.0.1</code> 第34讲：复子流形与全纯嵌入</li>
+<li><code>35.0.1</code> 第35讲：紧 Riemann 曲面、亏格与全纯微分</li>
+<li><code>36.0.1</code> 第36讲：Riemann--Roch 定理入门</li>
+<li><code>37.0.1</code> 第37讲：Hodge 理论与 Kähler 恒等式概览</li>
+<li><code>38.0.1</code> 第38讲：课程总览：从复分析到复几何</li>
+</ul>
+<a class="target" id="sec-0-5-2"></a>
+<h2>0.5.2 2026-09-03 全课程无隐含简写审计</h2>
+<p>本轮审计把第 1--38 讲统一按照第 0.3 节的规则重新检查。检查重点是数学对象的类型、映射方向、底点、定义顺序和公式成立条件。</p>
+<p>本轮修改包括：</p>
+<ul>
+<li>区分复平面中的点、模型向量、欧氏切空间中的切向量及其平移同构；</li>
+<li>区分流形点 <span class="tex">p\in M</span>、实切向量 <span class="tex">v\in T_pM</span>、复化切向量，并明确使用规范嵌入 <span class="tex">\jmath_p:T_pM\to T_pM^{\mathbb C}</span>；</li>
+<li>区分实余切向量与复化余切向量，并明确使用规范嵌入 <span class="tex">\jmath_p^*</span>；</li>
+<li>分别定义局部坐标向量场与单个底点处的坐标切向量；</li>
+<li>把 <span class="tex">\mathbb{CP}^1</span> 与复平面一点紧化之间的关系写成明确同胚，而不是集合等式；</li>
+<li>补充全纯映射、亚纯函数、除子到线丛、层上同调等对象在使用前缺失的定义；</li>
+<li>把 Kähler、Chern 联络、Ricci 形式、Hodge Laplacian 等公式的定义域、值域和点态对象写明；</li>
+<li>把“可验证”“只差某个 Jacobian”等跳步改成明确公式或明确引用的定理。</li>
+</ul>
+<h2>本轮修订保留既有章节编号。章节标题文字可以修正，但稳定锚点仍只由编号生成。</h2>
+
+
+
+
+   <nav class="turn"><a href="index.html#complex">返回系列目录</a><a href="complex-01.html"><small>下一篇 →</small>1.0.1 第1讲：复数、复平面与复线性结构</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

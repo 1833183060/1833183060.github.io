@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学分析：多元微积分主课程 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>多元微积分 · 9 篇</summary><div><a class="item here" href="calculus-00.html"><span>数学分析：多元微积分主课程</span></a><a class="item " href="calculus-01.html"><span>1. 课程总路线</span></a><a class="item " href="calculus-04.html"><span>4. 偏导数、方向导数与全微分</span></a><a class="item " href="calculus-06.html"><span>6. 高阶导数、Hessian 与多线性形式</span></a><a class="item " href="calculus-10.html"><span>10. 逆函数定理</span></a><a class="item " href="calculus-13.html"><span>13. 多重 Riemann 积分</span></a><a class="item " href="calculus-16.html"><span>16. 参数曲线与曲线积分</span></a><a class="item " href="calculus-18.html"><span>18. Green、Gauss 与 Stokes 定理</span></a><a class="item " href="calculus-21.html"><span>21. 后续可继续扩展的数学分析主线</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　<a href="calculus.html">全文</a> </div>
+   <h1>数学分析：多元微积分主课程</h1>
+   <blockquote>
+<p>本文件作为长期维护的数学分析 / 多元微积分主文件。<br>课程目标不是只会计算，而是严格理解多元极限、连续、Fréchet 导数、Jacobian、链式法则、高阶微分、Taylor 展开、极值、Lagrange 乘子、逆函数定理、隐函数定理以及后续多元积分与向量分析的统一结构。</p>
+</blockquote>
+<hr>
+<a class="target" id="sec-0"></a>
+<h1>0. 写作与严谨性规范</h1>
+<a class="target" id="sec-0-1"></a>
+<h2>0.1 对象类型必须明确</h2>
+<p>本文中出现任何数学对象时，必须在首次出现以及容易发生歧义的位置明确其所属空间与类型。例如：</p>
+<div class="tex">p\in\mathbb R^n,\qquad
+v\in\mathbb R^n,</div>
+<div class="tex">Df(p):\mathbb R^n\to\mathbb R^m,</div>
+<div class="tex">D^2f(p):\mathbb R^n\times\mathbb R^n\to\mathbb R</div>
+<p>等。</p>
+<p>不得把点、向量、线性映射、矩阵、协向量、函数值混为同一类对象。</p>
+<p>特别地，不采用“上下文明确时省略类型”的统一约定来代替正文说明。若某一步的正确性依赖对象类型，则应在该步附近重新写明。</p>
+<a class="target" id="sec-0-2"></a>
+<h2>0.2 定义必须先于使用</h2>
+<p>任何符号必须在第一次使用前定义。本文原则上不依赖未声明的简写或隐含约定。</p>
+<p>例如：</p>
+<ul>
+<li><span class="tex">Df(p)</span>：Fréchet 导数；</li>
+<li><span class="tex">J_f(p)</span>：导数在标准基下的 Jacobian 矩阵；</li>
+<li><span class="tex">\nabla f(p)</span>：借助欧氏内积与 <span class="tex">Df(p)</span> 对应的梯度向量；</li>
+<li><span class="tex">H_f(p)</span>：二阶导数在标准基下的 Hessian 矩阵；</li>
+<li><span class="tex">T_pM</span>：集合 <span class="tex">M</span> 在点 <span class="tex">p</span> 处的切空间。</li>
+</ul>
+<a class="target" id="sec-0-3"></a>
+<h2>0.3 不使用“显然”“近似”等词替代关键论证</h2>
+<p>例如可微性不写成模糊的</p>
+<div class="tex">f(p+h)\approx f(p)+Df(p)(h),</div>
+<p>而写成严格形式</p>
+<div class="tex">f(p+h)-f(p)=Df(p)(h)+R(h),</div>
+<p>并要求</p>
+<div class="tex">\lim_{h\to0}\frac{\|R(h)\|}{\|h\|}=0.</div>
+<a class="target" id="sec-0-4"></a>
+<h2>0.4 区分等式在一点成立与函数恒等</h2>
+<p>从</p>
+<div class="tex">g(a)=h(a)</div>
+<p>不能推出</p>
+<div class="tex">g'(a)=h'(a).</div>
+<p>只有当存在 <span class="tex">a</span> 的一个邻域 <span class="tex">I</span>，满足</p>
+<div class="tex">g(x)=h(x)\qquad \forall x\in I,</div>
+<p>并且两边可微时，才能推出</p>
+<div class="tex">g'(x)=h'(x)\qquad \forall x\in I.</div>
+<a class="target" id="sec-0-5"></a>
+<h2>0.5 坐标表示与本质对象必须区分</h2>
+<p>例如：</p>
+<div class="tex">Df(p):\mathbb R^n\to\mathbb R^m</div>
+<p>是线性映射。</p>
+<p>而</p>
+<div class="tex">J_f(p)</div>
+<p>只是这个线性映射在标准基下的矩阵表示。</p>
+<p>类似地，</p>
+<div class="tex">Df(p)\in (\mathbb R^n)^*</div>
+<p>与</p>
+<div class="tex">\nabla f(p)\in\mathbb R^n</div>
+<p>不是同一类型的对象；二者通过欧氏内积对应。</p>
+<a class="target" id="sec-0-5-1"></a>
+<h3>0.5.1 不使用省略式记法掩盖映射结构</h3>
+<p>若某个表达式本质上是映射复合、限制映射、坐标表示或线性映射作用，则优先写出完整结构。</p>
+<p>例如，在反函数定理中先记局部限制映射</p>
+<div class="tex">F_0:=F|_{U_0}:U_0\to V_0</div>
+<p>的逆映射为</p>
+<div class="tex">G:=F_0^{-1}:V_0\to U_0.</div>
+<p>此时写</p>
+<div class="tex">DG(F(a))
+=
+\bigl(DF(a)\bigr)^{-1}</div>
+<p>时，应明确</p>
+<div class="tex">DF(a):\mathbb R^n\to\mathbb R^n</div>
+<p>是可逆线性映射，而</p>
+<div class="tex">\bigl(DF(a)\bigr)^{-1}:\mathbb R^n\to\mathbb R^n</div>
+<p>是它在线性映射意义下的逆映射。</p>
+<p>若把它写成矩阵形式，则另行说明这是在选定标准基以后得到的矩阵表示。</p>
+<a class="target" id="sec-0-5-2"></a>
+<h3>0.5.2 不把点与位移变量混写</h3>
+<p>若</p>
+<div class="tex">p\in\mathbb R^n</div>
+<p>是固定底点，</p>
+<div class="tex">h\in\mathbb R^n</div>
+<p>是趋于零的位移向量，则写成</p>
+<div class="tex">p+h</div>
+<p>并明确极限</p>
+<div class="tex">h\to0\quad\text{于 }\mathbb R^n.</div>
+<p>不把同一个符号在同一论证中一会儿解释为点、一会儿解释为位移向量。</p>
+<a class="target" id="sec-0-5-3"></a>
+<h3>0.5.3 不把导数矩阵与导数视为同一对象</h3>
+<p>对于</p>
+<div class="tex">F:U\subseteq\mathbb R^n\to\mathbb R^m,</div>
+<p>在</p>
+<div class="tex">p\in U</div>
+<p>处的导数是线性映射</p>
+<div class="tex">DF(p):\mathbb R^n\to\mathbb R^m.</div>
+<p>只有在选定标准基以后，才把该线性映射表示为 Jacobian 矩阵</p>
+<div class="tex">J_F(p)\in M_{m\times n}(\mathbb R).</div>
+<p>后文若使用矩阵乘法，都会说明它对应于线性映射的复合。</p>
+<a class="target" id="sec-0-5-4"></a>
+<h3>0.5.4 不把协向量与梯度向量混同</h3>
+<p>对于</p>
+<div class="tex">f:U\subseteq\mathbb R^n\to\mathbb R,</div>
+<p>微分</p>
+<div class="tex">Df(p):\mathbb R^n\to\mathbb R</div>
+<p>是协向量。</p>
+<p>梯度</p>
+<div class="tex">\nabla f(p)\in\mathbb R^n</div>
+<p>是在标准欧氏内积</p>
+<div class="tex">\langle\cdot,\cdot\rangle:
+\mathbb R^n\times\mathbb R^n\to\mathbb R</div>
+<p>给定以后，由条件</p>
+<div class="tex">Df(p)(v)
+=
+\langle\nabla f(p),v\rangle
+\qquad
+\forall v\in\mathbb R^n</div>
+<p>唯一确定的向量。</p>
+<p>因此正文不使用“<span class="tex">Df(p)=\nabla f(p)</span>”之类类型不正确的简写。</p>
+<a class="target" id="sec-0-5-5"></a>
+<h3>0.5.5 切空间与导数核保持“定义—定理”分离</h3>
+<p>对由方程</p>
+<div class="tex">F(x)=c</div>
+<p>定义的正则水平集</p>
+<div class="tex">M:=\{x\in U:F(x)=c\}</div>
+<p>不在定义阶段直接把</p>
+<div class="tex">T_pM</div>
+<p>约定为</p>
+<div class="tex">\ker DF(p).</div>
+<p>先用位于 <span class="tex">M</span> 内的曲线速度定义切向量，再在正则值定理中证明</p>
+<div class="tex">T_pM=\ker DF(p).</div>
+<a class="target" id="sec-0-6"></a>
+<h2>0.6 编号规则</h2>
+<p>章节编号稳定且唯一。允许层级深度根据内容需要变化，例如：</p>
+<ul>
+<li><code>4.2</code></li>
+<li><code>4.2.1</code></li>
+<li><code>4.2.1.1</code></li>
+</ul>
+<p>以后修改标题时尽量保持编号不变，以便长期引用。</p>
+<a class="target" id="sec-0-7"></a>
+<h2>0.7 本轮严格性修订说明</h2>
+<p>本轮按照微分几何主文件的写作方式，重点取消依赖简写与隐含约定的表达。修订原则包括：</p>
+<ul>
+<li>在需要处重新写明映射的定义域和值域；</li>
+<li>明确固定底点与趋零位移向量的区别；</li>
+<li>明确线性映射复合与矩阵乘法不是同一层次的对象；</li>
+<li>明确逆映射 <span class="tex">A^{-1}</span> 的定义域和值域；</li>
+<li>明确 <span class="tex">Df(p)</span> 是协向量，而 <span class="tex">\nabla f(p)</span> 是通过欧氏内积对应得到的向量；</li>
+<li>不把 <span class="tex">T_pM=\ker DF(p)</span> 当作预先约定，而作为正则水平集定理证明；</li>
+<li>对变量替换、反函数、隐函数等章节补充局部邻域与限制映射的作用范围。</li>
+</ul>
+<hr>
+<a class="target" id="sec-toc"></a>
+<h1>目录</h1>
+<ul>
+<li><a href="calculus.html#sec-0">0. 写作与严谨性规范</a></li>
+<li><a href="calculus.html#sec-1">1. 课程总路线</a></li>
+<li><a href="calculus.html#sec-2">2. 欧氏空间 <span class="tex">\mathbb R^n</span> 的基础结构</a></li>
+<li><a href="calculus.html#sec-3">3. 多元极限、开集与连续性</a></li>
+<li><a href="calculus.html#sec-4">4. 偏导数、方向导数与全微分</a></li>
+<li><a href="calculus.html#sec-5">5. Jacobian、梯度与链式法则</a></li>
+<li><a href="calculus.html#sec-6">6. 高阶导数、Hessian 与多线性形式</a></li>
+<li><a href="calculus.html#sec-7">7. 多元 Taylor 公式</a></li>
+<li><a href="calculus.html#sec-8">8. 多元函数的极值</a></li>
+<li><a href="calculus.html#sec-9">9. 约束极值与 Lagrange 乘子</a></li>
+<li><a href="calculus.html#sec-10">10. 逆函数定理</a></li>
+<li><a href="calculus.html#sec-11">11. 隐函数定理</a></li>
+<li><a href="calculus.html#sec-12">12. 正则值定理与水平集</a></li>
+<li><a href="calculus.html#sec-13">13. 多重 Riemann 积分</a></li>
+<li><a href="calculus.html#sec-14">14. Fubini 定理与累次积分</a></li>
+<li><a href="calculus.html#sec-15">15. 变量替换与 Jacobian 行列式</a></li>
+<li><a href="calculus.html#sec-16">16. 参数曲线与曲线积分</a></li>
+<li><a href="calculus.html#sec-17">17. 参数曲面与曲面积分</a></li>
+<li><a href="calculus.html#sec-18">18. Green、Gauss 与 Stokes 定理</a></li>
+<li><a href="calculus.html#sec-19">19. 微分形式与广义 Stokes 定理</a></li>
+<li><a href="calculus.html#sec-20">20. 多元分析核心关系总图</a></li>
+<li><a href="calculus.html#sec-21">21. 后续可继续扩展的数学分析主线</a></li>
+</ul>
+<hr>
+
+
+
+
+   <nav class="turn"><a href="index.html#calculus">返回系列目录</a><a href="calculus-01.html"><small>下一篇 →</small>1. 课程总路线</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

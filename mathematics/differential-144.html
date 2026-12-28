@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>144. 后续维护原则 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item here" href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-144"></a>
+<h1>144. 后续维护原则</h1>
+   <a class="target" id="sec-144-1"></a>
+<h2>144.1. 编号</h2>
+<p>现有主体编号 <code>1–145</code> 保持稳定；本次严谨性审计新增的全局显式写作规则使用 <code>0.x</code> 编号，不改变原有主体编号。</p>
+<p>以后需要细化某一主题时使用：</p>
+<pre><code class="language-text">83.1
+83.2
+83.2.1
+83.2.1.1
+</code></pre>
+<p>继续向下扩展。</p>
+<a class="target" id="sec-144-2"></a>
+<h2>144.2. 内容深度</h2>
+<p>当前后半部分建立的是完整主干。</p>
+<p>后续真正学习到某一节时，再把该节扩成：</p>
+<pre><code class="language-text">定义
+动机
+严格推导
+例子
+反例
+定理
+证明
+几何解释
+习题
+</code></pre>
+<p>而不另建新的编号体系。</p>
+<a class="target" id="sec-144-3"></a>
+<h2>144.3. 与其他课程的边界</h2>
+<p>以下主题虽然与本课程相交，但可独立维护专门课程：</p>
+<pre><code class="language-text">Lie groups / Lie algebras
+complex geometry
+symplectic geometry
+algebraic topology
+PDE / geometric analysis
+general relativity
+</code></pre>
+<p>本文件保留足够内容建立联系，但不要求在这里穷尽各自完整理论。</p>
+<hr>
+<a class="target" id="sec-144-4"></a>
+<h2>144.4. 严谨性审计规则的持续执行</h2>
+<p>从本次修订开始，后续新增或改写任何章节都必须再次检查：</p>
+<pre><code class="language-text">对象属于哪个空间？
+映射的定义域和值域是什么？
+点和向量是否混写？
+是否偷偷使用了未声明的识别或同构？
+定义是否早于首次使用？
+局部坐标公式是否说明坐标依赖？
+定理是否缺少成立条件？
+每个符号是否已经通过正式定义确定，而不是依赖未写出的选择？
+是否仍存在可以展开但尚未展开的缩略记法？
+</code></pre>
+<p>如果某个公式只有在嵌入情形、定向情形、正规邻域、非零向量、线性无关向量或完备性假设下成立，必须在公式之前明确写出这些条件，而不能依靠读者自行补足。</p>
+
+
+
+
+   <nav class="turn"><a href="differential-143.html"><small>← 上一篇</small>143. 建议学习顺序</a><a href="differential-145.html"><small>下一篇 →</small>145. 总结</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

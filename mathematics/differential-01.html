@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>切空间与第一基本形式 · 鸟哥的数学手记</title>
+<title>1. 从曲面开始 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,20 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item here" href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item here" href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　01 </div>
-   <h1>切空间与第一基本形式</h1>
-   <p>一个圆柱面既可以看成三维空间中的点集，也可以用两张实坐标来描写。读这一篇时可以先从第 1 节的曲面开始，在需要时回看下面的记号。</p>
-<h2>0　从坐标到向量的记号</h2>
-<p><strong>0.2　光滑流形。</strong> 本系列中的光滑流形是 Hausdorff、第二可数、局部同胚于欧氏开集，且带有光滑相容坐标图册的空间。默认无边界。坐标变换在重叠区域上光滑且逆也光滑。</p>
-<p><strong>0.3　坐标函数。</strong> 对坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>，令 <span class="tex">x^i=\operatorname{pr}_i\circ\varphi</span>。点 <span class="tex">p</span> 与坐标值 <span class="tex">\varphi(p)</span> 分属不同空间。</p>
-<p><strong>0.4　切向量。</strong> 在 <span class="tex">p</span> 的切向量可以定义为作用于实值光滑函数芽的实线性导子 <span class="tex">v</span>，满足 <span class="tex">v(fh)=f(p)v(h)+h(p)v(f)</span>。记所有导子构成的空间为 <span class="tex">T_pM</span>，其对偶为 <span class="tex">T_p^*M</span>。坐标基向量将 <span class="tex">f</span> 送到 <span class="tex">f\circ\varphi^{-1}</span> 在 <span class="tex">\varphi(p)</span> 的第 <span class="tex">i</span> 个偏导数，对偶基为 <span class="tex">dx^i|_p</span>。</p>
-<p><strong>0.7　度量。</strong> 黎曼度量 <span class="tex">g</span> 光滑地为每个切空间指定一个内积 <span class="tex">g_p</span>。向量的长度是 <span class="tex">\sqrt{g_p(v,v)}</span>。对嵌入曲面，可以把切向量送入环境空间，用欧氏内积得到诱导度量。</p>
-<p><strong>0.9　向量空间的切空间。</strong> 若 <span class="tex">V</span> 是有限维实向量空间，标准同构 <span class="tex">V\to T_aV</span> 送 <span class="tex">w</span> 到曲线 <span class="tex">t\mapsto a+tw</span> 在零时刻的速度。逆映射把这个速度还原为位移方向 <span class="tex">w</span>。这里用到了向量空间的加法。</p>
-<p><strong>0.10　张量型别。</strong> 在 <span class="tex">p</span> 处，<span class="tex">(r,s)</span> 型张量由 <span class="tex">r</span> 个 <span class="tex">T_pM</span> 因子与 <span class="tex">s</span> 个 <span class="tex">T_p^*M</span> 因子的张量积给出。它接收 <span class="tex">r</span> 个余向量和 <span class="tex">s</span> 个向量。例如内积是 <span class="tex">(0,2)</span> 型。</p>
-<h2>1　从曲面开始</h2>
-<h3>1.1. 参数曲面</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-1"></a>
+<h1>1. 从曲面开始</h1>
+   <a class="target" id="sec-1-1"></a>
+<h2>1.1. 参数曲面</h2>
 <p>设 <span class="tex">U\subset\mathbb R^2</span> 是开集，并设</p>
 <div class="tex">X:U\to\mathbb R^3</div>
 <p>是光滑映射。把 <span class="tex">X</span> 的三个实值分量函数写成</p>
@@ -56,7 +49,8 @@
 <p>若对每个 <span class="tex">(u,v)\in U</span>，这两个向量线性无关，则微分</p>
 <div class="tex">dX_{(u,v)}:T_{(u,v)}U\to T_{X(u,v)}\mathbb R^3</div>
 <p>的秩等于 <span class="tex">2</span>，因此 <span class="tex">X</span> 是 immersion。由常秩定理，对每个 <span class="tex">(u,v)\in U</span> 都存在一个邻域 <span class="tex">U_0\subset U</span>，使 <span class="tex">X|_{U_0}</span> 的像是 <span class="tex">\mathbb R^3</span> 中的二维嵌入子流形，并且 <span class="tex">X|_{U_0}</span> 给出这个局部曲面的参数化。</p>
-<h3>1.2. 为什么要求两个参数偏导向量线性无关</h3>
+<a class="target" id="sec-1-2"></a>
+<h2>1.2. 为什么要求两个参数偏导向量线性无关</h2>
 <p>固定 <span class="tex">(u,v)\in U</span>。微分的定义域和值域是</p>
 <div class="tex">dX_{(u,v)}:
 T_{(u,v)}U
@@ -93,7 +87,8 @@ dX_{(u,v)}
 <div class="tex">\iota_{X(u,v)}:\mathbb R^3\to T_{X(u,v)}\mathbb R^3</div>
 <p>是第 0.9 节明确定义的标准线性同构。</p>
 <p>因为 <span class="tex">\left.\frac{\partial}{\partial u}\right|_{(u,v)}</span> 与 <span class="tex">\left.\frac{\partial}{\partial v}\right|_{(u,v)}</span> 构成 <span class="tex">T_{(u,v)}U</span> 的一组基，所以 <span class="tex">dX_{(u,v)}</span> 的秩等于 <span class="tex">2</span>，当且仅当 <span class="tex">\frac{\partial X}{\partial u}(u,v)</span> 与 <span class="tex">\frac{\partial X}{\partial v}(u,v)</span> 在 <span class="tex">\mathbb R^3</span> 中线性无关。</p>
-<h3>1.3. 一个非平凡例子：圆柱面</h3>
+<a class="target" id="sec-1-3"></a>
+<h2>1.3. 一个非平凡例子：圆柱面</h2>
 <p>固定 <span class="tex">R&gt;0</span>，令</p>
 <div class="tex">U=(0,2\pi)\times\mathbb R,</div>
 <p>并定义</p>
@@ -110,8 +105,11 @@ X(u,v)
 =
 (0,0,1).</div>
 <p>因为 <span class="tex">R&gt;0</span>，这两个向量在每个 <span class="tex">(u,v)\in U</span> 都线性无关，所以 <span class="tex">X</span> 是 immersion。它给出半径为 <span class="tex">R</span> 的圆柱面去掉一条母线后的一个正则坐标参数化；圆柱面整体需要使用多个坐标图覆盖。</p>
-<h2>2　切向量与切空间</h2>
-<h3>2.1. 嵌入曲面的切空间与曲线速度</h3>
+<hr>
+<a class="target" id="sec-2"></a>
+<h1>2. 切向量与切空间</h1>
+<a class="target" id="sec-2-1"></a>
+<h2>2.1. 嵌入曲面的切空间与曲线速度</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是二维光滑嵌入子流形，<span class="tex">\iota:S\hookrightarrow\mathbb R^3</span> 是包含映射，固定 <span class="tex">p\in S</span>。</p>
 <p>切空间 <span class="tex">T_pS</span> 已经在第 0.4 节通过导子定义。因为 <span class="tex">\iota</span> 是 embedding，它的微分</p>
 <div class="tex">d\iota_p:T_pS\to T_{\iota(p)}\mathbb R^3</div>
@@ -143,7 +141,8 @@ d\iota_p(T_pS)
 \right\}.
 }</div>
 <p>右边是 <span class="tex">T_{\iota(p)}\mathbb R^3</span> 的二维线性子空间。</p>
-<h3>2.2. 参数曲面中的切空间</h3>
+<a class="target" id="sec-2-2"></a>
+<h2>2.2. 参数曲面中的切空间</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是二维光滑嵌入子流形，并设</p>
 <div class="tex">X:U\to S</div>
 <p>是 <span class="tex">p\in S</span> 附近的正则局部参数化。设</p>
@@ -179,7 +178,8 @@ dX_{(u_0,v_0)}\left(\left.\frac{\partial}{\partial u}\right|_{(u_0,v_0)}\right),
 dX_{(u_0,v_0)}\left(\left.\frac{\partial}{\partial v}\right|_{(u_0,v_0)}\right)
 \right\}.
 }</div>
-<h3>2.3. 参数域坐标基与曲面切向量的区别</h3>
+<a class="target" id="sec-2-3"></a>
+<h2>2.3. 参数域坐标基与曲面切向量的区别</h2>
 <p>设 <span class="tex">X:U\to S</span> 是第 2.2 节的局部参数化。对 <span class="tex">(u,v)\in U</span>，参数域中的向量</p>
 <div class="tex">\left.\frac{\partial}{\partial u}\right|_{(u,v)}
 \in T_{(u,v)}U</div>
@@ -200,7 +200,8 @@ dX_{(u_0,v_0)}\left(\left.\frac{\partial}{\partial v}\right|_{(u_0,v_0)}\right)
 \right)
 \in T_{X(u,v)}S.</div>
 <p>全文不再为这两个曲面切向量另设 <span class="tex">X_u</span> 或 <span class="tex">X_v</span> 之类的符号。</p>
-<h3>2.4. 一般切向量</h3>
+<a class="target" id="sec-2-4"></a>
+<h2>2.4. 一般切向量</h2>
 <p>沿用第 2.2 节的局部参数化，并令 <span class="tex">p=X(u_0,v_0)</span>。任意 <span class="tex">v\in T_pS</span> 都唯一存在实数 <span class="tex">a,b\in\mathbb R</span> 使</p>
 <div class="tex">\boxed{
 \begin{aligned}
@@ -221,16 +222,18 @@ dX_{(u_0,v_0)}
 \end{aligned}
 }</div>
 <p>实数 <span class="tex">a,b</span> 是相对于这一组明确写出的基向量的分量。改变局部参数化以后，基向量和分量都会改变，但切向量 <span class="tex">v</span> 本身不改变。</p>
-<h2>3　切空间的抽象定义</h2>
-<h3>3.1. 切向量作为导子</h3>
+<a class="target" id="sec-3"></a>
+<h1>3. 切空间的抽象定义</h1>
+<a class="target" id="sec-3-1"></a>
+<h2>3.1. 切向量作为导子</h2>
 <p>现在回到第 0.2 节所定义的一般光滑流形 <span class="tex">M</span>。固定 <span class="tex">p\in M</span>。</p>
 <p>定义 <span class="tex">p</span> 点的一个切向量为一个映射</p>
 <div class="tex">v:C^\infty(M,\mathbb R)\to\mathbb R</div>
 <p>满足：</p>
-<h4>线性</h4>
+<h3>线性</h3>
 <div class="tex">v(af+bg)=av(f)+bv(g)</div>
 <p>对所有 <span class="tex">a,b\in\mathbb R</span>、<span class="tex">f,g\in C^\infty(M,\mathbb R)</span> 成立；</p>
-<h4>Leibniz 法则</h4>
+<h3>Leibniz 法则</h3>
 <div class="tex">\boxed{
 v(fg)
 =
@@ -245,7 +248,8 @@ f\longmapsto
 \left.\frac d{dt}\right|_{t=0}f(\gamma(t))
 \right).</div>
 <p>可以证明这是线性同构；第 57 节会系统展开其良定义性和坐标无关性。</p>
-<h3>3.2. 坐标基</h3>
+<a class="target" id="sec-3-2"></a>
+<h2>3.2. 坐标基</h2>
 <p>取含 <span class="tex">p</span> 的坐标图</p>
 <div class="tex">\varphi:U\to V\subset\mathbb R^n,</div>
 <p>坐标函数为 <span class="tex">x^1,\dots,x^n</span>，如第 0.3 节所定义。</p>
@@ -269,14 +273,18 @@ v
 v^i
 \left.\frac{\partial}{\partial x^i}\right|_p.
 }</div>
-<h2>4　余切空间与微分</h2>
-<h3>4.1. 余切空间</h3>
+<hr>
+<a class="target" id="sec-4"></a>
+<h1>4. 余切空间与微分</h1>
+<a class="target" id="sec-4-1"></a>
+<h2>4.1. 余切空间</h2>
 <p>切空间的对偶空间：</p>
 <div class="tex">T_p^*M
 =
 \operatorname{LinearMaps}(T_pM,\mathbb R)</div>
 <p>称为余切空间。</p>
-<h3>4.2. 坐标余基</h3>
+<a class="target" id="sec-4-2"></a>
+<h2>4.2. 坐标余基</h2>
 <p>设 <span class="tex">M</span> 是 <span class="tex">n</span> 维光滑流形，固定 <span class="tex">p\in M</span>，并取含 <span class="tex">p</span> 的坐标图</p>
 <div class="tex">\varphi:U\to V\subset\mathbb R^n</div>
 <p>及坐标函数 <span class="tex">x^1,\ldots,x^n</span>。</p>
@@ -306,7 +314,8 @@ dx^i(q):=(dx^i)_q,
 q\in U.
 }</div>
 <p>这里 <span class="tex">dx^i</span> 是正式定义的局部 1-形式场。</p>
-<h3>4.3. 实值光滑函数的微分</h3>
+<a class="target" id="sec-4-3"></a>
+<h2>4.3. 实值光滑函数的微分</h2>
 <p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">f:M\to\mathbb R</span> 是光滑映射，固定 <span class="tex">p\in M</span>。微分是线性映射</p>
 <div class="tex">\boxed{
 df_p:T_pM\to T_{f(p)}\mathbb R.
@@ -333,8 +342,10 @@ df_p:T_pM\to T_{f(p)}\mathbb R.
 \,(dx^i)_q,
 }</div>
 <p>其中 <span class="tex">\xi^1,\ldots,\xi^n</span> 是 <span class="tex">\mathbb R^n</span> 的标准坐标变量。这里所有求和和评价点都已经写出。</p>
-<h2>5　第一基本形式与黎曼度量</h2>
-<h3>5.1. 第一基本形式</h3>
+<a class="target" id="sec-5"></a>
+<h1>5. 第一基本形式与黎曼度量</h1>
+<a class="target" id="sec-5-1"></a>
+<h2>5.1. 第一基本形式</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是光滑嵌入曲面。包含映射记为</p>
 <div class="tex">\iota:S\hookrightarrow\mathbb R^3.</div>
 <p><span class="tex">\mathbb R^3</span> 的标准欧氏内积限制到每个 <span class="tex">T_pS</span> 后定义</p>
@@ -351,7 +362,8 @@ v,w\in T_pS.
 \left\langle d\iota_p(v),d\iota_p(w)\right\rangle_{\mathbb R^3}.</div>
 <p>这个 <span class="tex">g</span> 称为 <span class="tex">S</span> 的诱导黎曼度量；在经典曲面论中也称第一基本形式。</p>
 <p>更一般地，黎曼流形 <span class="tex">(M,g)</span> 的度量 <span class="tex">g</span> 不要求来自某个欧氏空间嵌入。</p>
-<h3>5.2. 坐标表达</h3>
+<a class="target" id="sec-5-2"></a>
+<h2>5.2. 坐标表达</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是光滑嵌入曲面，<span class="tex">\iota:S\hookrightarrow\mathbb R^3</span> 是包含映射。设</p>
 <div class="tex">X:U\to S</div>
 <p>是局部参数化，其中 <span class="tex">U\subset\mathbb R^2</span> 是开集。定义参数域上的两个坐标函数</p>
@@ -395,7 +407,8 @@ g_{21}\,dv\otimes du
 g_{22}\,dv\otimes dv.
 }</div>
 <p>因为黎曼度量对称，<span class="tex">g_{12}=g_{21}</span>，但这里仍保留两个张量积项，不把它们合并成对称积记号。</p>
-<h3>5.3. 长度</h3>
+<a class="target" id="sec-5-3"></a>
+<h2>5.3. 长度</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:[a,b]\to M</span> 是分段 <span class="tex">C^1</span> 曲线。其长度定义为</p>
 <div class="tex">\boxed{
 \operatorname{CurveLength}_g(\gamma)
@@ -409,10 +422,11 @@ g_{\gamma(t)}
 <p>其中</p>
 <div class="tex">\frac{d\gamma}{dt}(t)\in T_{\gamma(t)}M.</div>
 <p>该定义与保持方向的 <span class="tex">C^1</span> 重参数化无关。</p>
+<hr>
 
    <a class="studio" href="https://niaoge.xyz/math-visualizer-web/index.html?feature=pullback" target="_blank" rel="noopener">MathStudio　·　曲面的拉回度量 ↗</a>
 
 
-   <nav class="turn"><a href="index.html#differential">返回系列目录</a><a href="differential-06.html"><small>下一篇 →</small>法向量与曲面弯曲</a></nav></article></main>
+   <nav class="turn"><a href="differential-00.html"><small>← 上一篇</small>微分几何课程主文件</a><a href="differential-06.html"><small>下一篇 →</small>6. 法向量与 Gauss 映射</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李群与李代数课程主文档 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>李群与李代数 · 19 篇</summary><div><a class="item here" href="lie-00.html"><span>李群与李代数课程主文档</span></a><a class="item " href="lie-01.html"><span>1. 李群的基本概念</span></a><a class="item " href="lie-05.html"><span>5. 矩阵李群与矩阵李代数</span></a><a class="item " href="lie-07.html"><span>7. 一参数子群</span></a><a class="item " href="lie-11.html"><span>11. 李群同态与诱导李代数同态</span></a><a class="item " href="lie-15.html"><span>15. 李子群与 李子代数</span></a><a class="item " href="lie-20.html"><span>20. Baker--Campbell--Hausdorff 公式</span></a><a class="item " href="lie-25.html"><span>25. 李群表示</span></a><a class="item " href="lie-30.html"><span>30. 导出代数与可解李代数</span></a><a class="item " href="lie-35.html"><span>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</span></a><a class="item " href="lie-40.html"><span>40. 李代数上同调方向的入口</span></a><a class="item " href="lie-45.html"><span>45. 课程主线总结</span></a><a class="item " href="lie-48.html"><span>48. 当前版本的严谨性检查结果</span></a><a class="item " href="lie-49.html"><span>49. Engel 定理与幂零性的线性判据</span></a><a class="item " href="lie-54.html"><span>54. Cartan 子代数：概念入口</span></a><a class="item " href="lie-59.html"><span>59. 根的几何与反射</span></a><a class="item " href="lie-63.html"><span>63. 权与权空间</span></a><a class="item " href="lie-68.html"><span>68. 群表示与李代数表示之间的关系</span></a><a class="item " href="lie-73.html"><span>73. 当前主文件覆盖范围说明</span></a></div></details></aside>
+   <article>
+   <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　<a href="lie.html">全文</a> </div>
+   <h1>李群与李代数课程主文档</h1>
+   <blockquote>
+<p>用途：长期学习、反复审核、持续修订。<br>本文件是本课程的长期主文档；后续解释、纠错与扩充原则上直接修订到本文件中。<br>当前版本：2026-09-03 去简写、去隐含约定与显式对象审计修订版。
+本文件从当前会话中已经讲解的内容出发，重新按统一的严谨性标准组织，并补全一门第一阶段李群与李代数课程的核心主线。</p>
+</blockquote>
+<h2>目录</h2>
+<blockquote>
+<p>本目录按正式章节编号生成。链接使用稳定的编号锚点；后续修改标题文字时，只要章节编号保持不变，目录链接保持有效。</p>
+</blockquote>
+<ul>
+<li><a href="lie.html#sec-0">0 全文写作规范、严谨性规则与对象书写规则</a><ul>
+<li><a href="lie.html#sec-0-1">0.1 编号规则</a></li>
+<li><a href="lie.html#sec-0-2">0.2 数学表达与 Markdown 书写规则</a></li>
+<li><a href="lie.html#sec-0-3">0.3 全文严谨性规则</a></li>
+<li><a href="lie.html#sec-0-4">0.4 修订原则</a></li>
+<li><a href="lie.html#sec-0-5">0.5 全文持续严谨性审计清单</a></li>
+<li><a href="lie.html#sec-0-6">0.6 2026-09-03 去简写与显式对象审计</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-1">1 李群的基本概念</a><ul>
+<li><a href="lie.html#sec-1-1">1.1 群</a></li>
+<li><a href="lie.html#sec-1-2">1.2 李群</a></li>
+<li><a href="lie.html#sec-1-3">1.3 第一批例子</a><ul>
+<li><a href="lie.html#sec-1-3-1">1.3.1 加法群</a></li>
+<li><a href="lie.html#sec-1-3-2">1.3.2 正实数乘法群</a></li>
+<li><a href="lie.html#sec-1-3-3">1.3.3 一般线性群</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="lie.html#sec-2">2 左平移、右平移与切空间</a><ul>
+<li><a href="lie.html#sec-2-1">2.1 左平移</a></li>
+<li><a href="lie.html#sec-2-2">2.2 右平移</a></li>
+<li><a href="lie.html#sec-2-3">2.3 左平移的微分</a></li>
+<li><a href="lie.html#sec-2-4">2.4 为什么单位元处特别重要</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-3">3 左不变向量场</a><ul>
+<li><a href="lie.html#sec-3-1">3.1 向量场</a></li>
+<li><a href="lie.html#sec-3-2">3.2 左不变向量场的定义</a></li>
+<li><a href="lie.html#sec-3-3">3.3 单位元处切向量生成左不变向量场</a></li>
+<li><a href="lie.html#sec-3-4">3.4 左不变向量场由单位元处的值唯一决定</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-4">4 李代数的定义</a><ul>
+<li><a href="lie.html#sec-4-1">4.1 向量场的李括号</a></li>
+<li><a href="lie.html#sec-4-2">4.2 左不变向量场对李括号封闭</a></li>
+<li><a href="lie.html#sec-4-3">4.3 李群的李代数</a></li>
+<li><a href="lie.html#sec-4-4">4.4 抽象李代数</a><ul>
+<li><a href="lie.html#sec-4-4-1">4.4.1 反对称性</a></li>
+<li><a href="lie.html#sec-4-4-2">4.4.2 Jacobi 恒等式</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="lie.html#sec-5">5 矩阵李群与矩阵李代数</a><ul>
+<li><a href="lie.html#sec-5-1">5.1 环境矩阵空间与切空间之间的具体线性同构</a></li>
+<li><a href="lie.html#sec-5-2">5.2 <span class="tex">GL(n,\mathbb R)</span> 的李代数</a></li>
+<li><a href="lie.html#sec-5-3">5.3 矩阵群的左不变向量场</a></li>
+<li><a href="lie.html#sec-5-4">5.4 矩阵李括号</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-6">6 典型矩阵李群的李代数</a><ul>
+<li><a href="lie.html#sec-6-1">6.1 特殊线性群</a></li>
+<li><a href="lie.html#sec-6-2">6.2 正交群与特殊正交群</a></li>
+<li><a href="lie.html#sec-6-3">6.3 <span class="tex">SO(2)</span></a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-7">7 一参数子群</a><ul>
+<li><a href="lie.html#sec-7-1">7.1 定义</a></li>
+<li><a href="lie.html#sec-7-2">7.2 一参数子群由初速度决定</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-8">8 指数映射</a><ul>
+<li><a href="lie.html#sec-8-1">8.1 指数映射的定义</a></li>
+<li><a href="lie.html#sec-8-2">8.2 一参数子群与指数映射</a></li>
+<li><a href="lie.html#sec-8-3">8.3 指数映射在原点处的微分</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-9">9 矩阵指数</a><ul>
+<li><a href="lie.html#sec-9-1">9.1 定义</a></li>
+<li><a href="lie.html#sec-9-2">9.2 矩阵指数产生一参数子群</a></li>
+<li><a href="lie.html#sec-9-3">9.3 <span class="tex">SO(2)</span> 的指数</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-10">10 “无穷小方向”和“生成元”的严格含义</a><ul>
+<li><a href="lie.html#sec-10-1">10.1 一般切向量也是无穷小方向</a></li>
+<li><a href="lie.html#sec-10-2">10.2 李代数元素为什么更特殊</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-11">11 李群同态与诱导李代数同态</a><ul>
+<li><a href="lie.html#sec-11-1">11.1 李群同态</a></li>
+<li><a href="lie.html#sec-11-2">11.2 单位元处的微分</a></li>
+<li><a href="lie.html#sec-11-3">11.3 单位元处微分是李代数同态</a></li>
+<li><a href="lie.html#sec-11-4">11.4 指数映射的自然性</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-12">12 伴随表示 <span class="tex">\operatorname{Ad}</span></a><ul>
+<li><a href="lie.html#sec-12-1">12.1 共轭映射</a></li>
+<li><a href="lie.html#sec-12-2">12.2 伴随表示的定义</a></li>
+<li><a href="lie.html#sec-12-3">12.3 矩阵群中的 <span class="tex">\operatorname{Ad}</span></a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-13">13 无穷小伴随表示 <span class="tex">\operatorname{ad}</span></a><ul>
+<li><a href="lie.html#sec-13-1">13.1 无穷小伴随表示的定义</a></li>
+<li><a href="lie.html#sec-13-2">13.2 与李括号的关系</a></li>
+<li><a href="lie.html#sec-13-3">13.3 Jacobi 恒等式的另一种写法</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-14">14 左不变与右不变向量场</a><ul>
+<li><a href="lie.html#sec-14-1">14.1 右不变向量场</a></li>
+<li><a href="lie.html#sec-14-2">14.2 左不变构造与右不变构造产生的符号差异</a></li>
+<li><a href="lie.html#sec-14-3">14.3 左不变场和右不变场彼此可交换</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-15">15 李子群与 李子代数</a><ul>
+<li><a href="lie.html#sec-15-1">15.1 嵌入李子群与浸入李子群</a></li>
+<li><a href="lie.html#sec-15-2">15.2 李子代数</a></li>
+<li><a href="lie.html#sec-15-3">15.3 子群诱导子代数</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-16">16 闭子群定理</a><ul>
+<li><a href="lie.html#sec-16-1">16.1 定理</a></li>
+<li><a href="lie.html#sec-16-2">16.2 意义</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-17">17 从 李子代数积分出 李子群</a><ul>
+<li><a href="lie.html#sec-17-1">17.1 存在性</a></li>
+<li><a href="lie.html#sec-17-2">17.2 为什么只保证浸入而不一定闭嵌入</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-18">18 正规子群与理想</a><ul>
+<li><a href="lie.html#sec-18-1">18.1 正规 李子群</a></li>
+<li><a href="lie.html#sec-18-2">18.2 李代数中的理想</a></li>
+<li><a href="lie.html#sec-18-3">18.3 正规子群诱导理想</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-19">19 商李群与商 李代数</a><ul>
+<li><a href="lie.html#sec-19-1">19.1 商群</a></li>
+<li><a href="lie.html#sec-19-2">19.2 商 李代数</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-20">20 Baker--Campbell--Hausdorff 公式</a><ul>
+<li><a href="lie.html#sec-20-1">20.1 局部乘积为什么需要 Baker--Campbell--Hausdorff 公式</a></li>
+<li><a href="lie.html#sec-20-2">20.2 Baker--Campbell--Hausdorff 展开</a></li>
+<li><a href="lie.html#sec-20-3">20.3 李括号在局部群乘法中的位置</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-21">21 交换子与李括号的几何来源</a><ul>
+<li><a href="lie.html#sec-21-1">21.1 群交换子曲面</a></li>
+<li><a href="lie.html#sec-21-2">21.2 李括号作为群交换子的混合二阶变化</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-22">22 李群作用</a><ul>
+<li><a href="lie.html#sec-22-1">22.1 光滑左作用</a></li>
+<li><a href="lie.html#sec-22-2">22.2 轨道</a></li>
+<li><a href="lie.html#sec-22-3">22.3 稳定子</a></li>
+<li><a href="lie.html#sec-22-4">22.4 轨道映射</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-23">23 基本向量场</a><ul>
+<li><a href="lie.html#sec-23-1">23.1 基本向量场的定义</a></li>
+<li><a href="lie.html#sec-23-2">23.2 基本向量场与轨道切空间的关系</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-24">24 齐性空间</a><ul>
+<li><a href="lie.html#sec-24-1">24.1 传递作用</a></li>
+<li><a href="lie.html#sec-24-2">24.2 <span class="tex">G/H</span> 模型</a></li>
+<li><a href="lie.html#sec-24-3">24.3 例子：球面</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-25">25 李群表示</a><ul>
+<li><a href="lie.html#sec-25-1">25.1 定义</a></li>
+<li><a href="lie.html#sec-25-2">25.2 李代数表示</a></li>
+<li><a href="lie.html#sec-25-3">25.3 伴随表示是一个特殊表示</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-26">26 核、像与第一同构现象</a><ul>
+<li><a href="lie.html#sec-26-1">26.1 群同态的核</a></li>
+<li><a href="lie.html#sec-26-2">26.2 微分的核</a></li>
+<li><a href="lie.html#sec-26-3">26.3 连通群上的局部信息</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-27">27 覆盖李群与单连通李群</a><ul>
+<li><a href="lie.html#sec-27-1">27.1 覆盖映射</a></li>
+<li><a href="lie.html#sec-27-2">27.2 覆盖映射在李代数层面</a></li>
+<li><a href="lie.html#sec-27-3">27.3 例子</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-28">28 李第三定理与单连通积分</a><ul>
+<li><a href="lie.html#sec-28-1">28.1 李第三定理</a></li>
+<li><a href="lie.html#sec-28-2">28.2 单连通积分的唯一性</a></li>
+<li><a href="lie.html#sec-28-3">28.3 李代数同态的积分</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-29">29 阿贝尔李群与阿贝尔李代数</a><ul>
+<li><a href="lie.html#sec-29-1">29.1 阿贝尔李代数</a></li>
+<li><a href="lie.html#sec-29-2">29.2 连通阿贝尔李群</a></li>
+<li><a href="lie.html#sec-29-3">29.3 典型结构</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-30">30 导出代数与可解李代数</a><ul>
+<li><a href="lie.html#sec-30-1">30.1 导出代数</a></li>
+<li><a href="lie.html#sec-30-2">30.2 导出列</a></li>
+<li><a href="lie.html#sec-30-3">30.3 可解李代数</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-31">31 下中心列与幂零李代数</a><ul>
+<li><a href="lie.html#sec-31-1">31.1 下中心列</a></li>
+<li><a href="lie.html#sec-31-2">31.2 幂零李代数</a></li>
+<li><a href="lie.html#sec-31-3">31.3 幂零与可解的关系</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-32">32 Heisenberg 李代数</a><ul>
+<li><a href="lie.html#sec-32-1">32.1 定义</a></li>
+<li><a href="lie.html#sec-32-2">32.2 中心</a></li>
+<li><a href="lie.html#sec-32-3">32.3 幂零性</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-33">33 单李代数与半单李代数</a><ul>
+<li><a href="lie.html#sec-33-1">33.1 单李代数</a></li>
+<li><a href="lie.html#sec-33-2">33.2 可解根基</a></li>
+<li><a href="lie.html#sec-33-3">33.3 半单李代数</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-34">34 Killing 型</a><ul>
+<li><a href="lie.html#sec-34-1">34.1 定义</a></li>
+<li><a href="lie.html#sec-34-2">34.2 对称性</a></li>
+<li><a href="lie.html#sec-34-3">34.3 不变性</a></li>
+<li><a href="lie.html#sec-34-4">34.4 Cartan 判据的一部分</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-35">35 <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</a><ul>
+<li><a href="lie.html#sec-35-1">35.1 反对称矩阵与向量</a></li>
+<li><a href="lie.html#sec-35-2">35.2 李括号</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-36">36 <span class="tex">SO(3)</span> 中的指数映射与 Rodrigues 公式</a><ul>
+<li><a href="lie.html#sec-36-1">36.1 角速度矩阵</a></li>
+<li><a href="lie.html#sec-36-2">36.2 Rodrigues 公式</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-37">37 积分曲线、流与李群结构</a><ul>
+<li><a href="lie.html#sec-37-1">37.1 一般向量场的流</a></li>
+<li><a href="lie.html#sec-37-2">37.2 左不变向量场是完备的</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-38">38 指数映射的常见误区</a><ul>
+<li><a href="lie.html#sec-38-1">38.1 误区：<span class="tex">\exp</span> 总是全局双射</a></li>
+<li><a href="lie.html#sec-38-2">38.2 误区：<span class="tex">\exp_G(X+Y)=\exp_G(X)\exp_G(Y)</span> 总成立</a></li>
+<li><a href="lie.html#sec-38-3">38.3 误区：每个群元素都唯一写成 <span class="tex">e^X</span></a></li>
+<li><a href="lie.html#sec-38-4">38.4 误区：李代数就是“群元素很小时的集合”</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-39">39 Maurer--Cartan 形式</a><ul>
+<li><a href="lie.html#sec-39-1">39.1 左 Maurer--Cartan 形式</a></li>
+<li><a href="lie.html#sec-39-2">39.2 对左不变向量场的作用</a></li>
+<li><a href="lie.html#sec-39-3">39.3 Maurer--Cartan 方程</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-40">40 李代数上同调方向的入口</a></li>
+<li><a href="lie.html#sec-41">41 紧李群的初步结构</a><ul>
+<li><a href="lie.html#sec-41-1">41.1 紧李群</a></li>
+<li><a href="lie.html#sec-41-2">41.2 Haar 测度的存在</a></li>
+<li><a href="lie.html#sec-41-3">41.3 平均构造不变内积</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-42">42 复矩阵李群</a><ul>
+<li><a href="lie.html#sec-42-1">42.1 一般线性复群</a></li>
+<li><a href="lie.html#sec-42-2">42.2 酉群</a></li>
+<li><a href="lie.html#sec-42-3">42.3 特殊酉群</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-43">43 <span class="tex">SU(2)</span>、<span class="tex">SO(3)</span> 与双覆盖</a><ul>
+<li><a href="lie.html#sec-43-1">43.1 局部李代数关系</a></li>
+<li><a href="lie.html#sec-43-2">43.2 全局群却不同</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-44">44 李代数与局部李群结构</a><ul>
+<li><a href="lie.html#sec-44-1">44.1 李代数保留什么</a></li>
+<li><a href="lie.html#sec-44-2">44.2 李代数不直接保留什么</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-45">45 课程主线总结</a><ul>
+<li><a href="lie.html#sec-45-1">45.1 从李群到李代数</a></li>
+<li><a href="lie.html#sec-45-2">45.2 从李代数返回李群运动</a></li>
+<li><a href="lie.html#sec-45-3">45.3 非交换性的层层表现</a></li>
+<li><a href="lie.html#sec-45-4">45.4 子结构对应</a></li>
+<li><a href="lie.html#sec-45-5">45.5 局部与全局的最终区分</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-46">46 后续深入学习路线</a><ul>
+<li><a href="lie.html#sec-46-1">46.1 半单李代数结构理论</a></li>
+<li><a href="lie.html#sec-46-2">46.2 表示论</a></li>
+<li><a href="lie.html#sec-46-3">46.3 微分几何方向</a></li>
+<li><a href="lie.html#sec-46-4">46.4 数学物理方向</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-47">47 最终概念表</a></li>
+<li><a href="lie.html#sec-48">48 当前版本的严谨性检查结果</a></li>
+<li><a href="lie.html#sec-49">49 Engel 定理与幂零性的线性判据</a><ul>
+<li><a href="lie.html#sec-49-1">49.1 <span class="tex">\operatorname{ad}_X</span> 的幂零性</a></li>
+<li><a href="lie.html#sec-49-2">49.2 Engel 定理</a></li>
+<li><a href="lie.html#sec-49-3">49.3 意义</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-50">50 李定理与可解李代数的三角化</a><ul>
+<li><a href="lie.html#sec-50-1">50.1 适用条件</a></li>
+<li><a href="lie.html#sec-50-2">50.2 李定理</a></li>
+<li><a href="lie.html#sec-50-3">50.3 上三角化</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-51">51 Levi 分解</a><ul>
+<li><a href="lie.html#sec-51-1">51.1 可解根基回顾</a></li>
+<li><a href="lie.html#sec-51-2">51.2 Levi 子代数</a></li>
+<li><a href="lie.html#sec-51-3">51.3 结构意义</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-52">52 半直积</a><ul>
+<li><a href="lie.html#sec-52-1">52.1 李代数半直积</a></li>
+<li><a href="lie.html#sec-52-2">52.2 群层面的半直积</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-53">53 导子与内导子</a><ul>
+<li><a href="lie.html#sec-53-1">53.1 导子</a></li>
+<li><a href="lie.html#sec-53-2">53.2 内导子</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-54">54 Cartan 子代数：概念入口</a><ul>
+<li><a href="lie.html#sec-54-1">54.1 为什么需要 Cartan 子代数</a></li>
+<li><a href="lie.html#sec-54-2">54.2 复半单情形中的 Cartan 子代数</a></li>
+<li><a href="lie.html#sec-54-3">54.3 秩</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-55">55 根与根空间分解</a><ul>
+<li><a href="lie.html#sec-55-1">55.1 伴随作用的同时对角化</a></li>
+<li><a href="lie.html#sec-55-2">55.2 根</a></li>
+<li><a href="lie.html#sec-55-3">55.3 根空间</a></li>
+<li><a href="lie.html#sec-55-4">55.4 根空间分解</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-56">56 根空间括号规律</a><ul>
+<li><a href="lie.html#sec-56-1">56.1 根空间之间的括号</a></li>
+<li><a href="lie.html#sec-56-2">56.2 推导</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-57">57 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span>：半单理论的基本模型</a><ul>
+<li><a href="lie.html#sec-57-1">57.1 定义</a></li>
+<li><a href="lie.html#sec-57-2">57.2 括号关系</a></li>
+<li><a href="lie.html#sec-57-3">57.3 Cartan 子代数</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-58">58 <span class="tex">\mathfrak{sl}_2</span> 三元组</a><ul>
+<li><a href="lie.html#sec-58-1">58.1 定义</a></li>
+<li><a href="lie.html#sec-58-2">58.2 为什么重要</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-59">59 根的几何与反射</a><ul>
+<li><a href="lie.html#sec-59-1">59.1 Killing 型在 Cartan 子代数上的限制</a></li>
+<li><a href="lie.html#sec-59-2">59.2 根反射</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-60">60 Weyl 群</a><ul>
+<li><a href="lie.html#sec-60-1">60.1 定义</a></li>
+<li><a href="lie.html#sec-60-2">60.2 作用对象</a></li>
+<li><a href="lie.html#sec-60-3">60.3 李群层面的来源</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-61">61 正根、简单根与 Dynkin 图</a><ul>
+<li><a href="lie.html#sec-61-1">61.1 正根</a></li>
+<li><a href="lie.html#sec-61-2">61.2 简单根</a></li>
+<li><a href="lie.html#sec-61-3">61.3 Cartan 整数</a></li>
+<li><a href="lie.html#sec-61-4">61.4 Dynkin 图</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-62">62 复单李代数的分类</a><ul>
+<li><a href="lie.html#sec-62-1">62.1 经典系列</a></li>
+<li><a href="lie.html#sec-62-2">62.2 例外型</a></li>
+<li><a href="lie.html#sec-62-3">62.3 分类结论</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-63">63 权与权空间</a><ul>
+<li><a href="lie.html#sec-63-1">63.1 表示中的权</a></li>
+<li><a href="lie.html#sec-63-2">63.2 权空间</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-64">64 最高权表示</a><ul>
+<li><a href="lie.html#sec-64-1">64.1 选择正根</a></li>
+<li><a href="lie.html#sec-64-2">64.2 最高权向量</a></li>
+<li><a href="lie.html#sec-64-3">64.3 分类思想</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-65">65 <span class="tex">\mathfrak{sl}_2</span> 的有限维不可约表示</a><ul>
+<li><a href="lie.html#sec-65-1">65.1 分类</a></li>
+<li><a href="lie.html#sec-65-2">65.2 权</a></li>
+<li><a href="lie.html#sec-65-3">65.3 升降算子</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-66">66 普遍包络代数</a><ul>
+<li><a href="lie.html#sec-66-1">66.1 为什么需要包络代数</a></li>
+<li><a href="lie.html#sec-66-2">66.2 张量代数</a></li>
+<li><a href="lie.html#sec-66-3">66.3 定义</a></li>
+<li><a href="lie.html#sec-66-4">66.4 核心关系</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-67">67 Poincaré--Birkhoff--Witt 定理</a><ul>
+<li><a href="lie.html#sec-67-1">67.1 基本形式</a></li>
+<li><a href="lie.html#sec-67-2">67.2 意义</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-68">68 群表示与李代数表示之间的关系</a><ul>
+<li><a href="lie.html#sec-68-1">68.1 从群表示到代数表示</a></li>
+<li><a href="lie.html#sec-68-2">68.2 从李代数表示积分到群表示</a></li>
+<li><a href="lie.html#sec-68-3">68.3 非单连通情形的障碍</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-69">69 最大环面</a><ul>
+<li><a href="lie.html#sec-69-1">69.1 环面</a></li>
+<li><a href="lie.html#sec-69-2">69.2 最大环面</a></li>
+<li><a href="lie.html#sec-69-3">69.3 共轭性</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-70">70 Peter--Weyl 理论入口</a><ul>
+<li><a href="lie.html#sec-70-1">70.1 有限维酉表示的矩阵系数</a></li>
+<li><a href="lie.html#sec-70-2">70.2 Peter--Weyl 定理的核心信息</a></li>
+<li><a href="lie.html#sec-70-3">70.3 与圆周 Fourier 级数的关系</a></li>
+</ul>
+</li>
+<li><a href="lie.html#sec-71">71 从本课程继续到根系与表示论时的对象层级</a></li>
+<li><a href="lie.html#sec-72">72 完整课程逻辑图</a></li>
+<li><a href="lie.html#sec-73">73 当前主文件覆盖范围说明</a></li>
+</ul>
+<a class="target" id="sec-0"></a>
+<h1>0. 全文写作规范、严谨性规则与对象书写规则</h1>
+<a class="target" id="sec-0-1"></a>
+<h2>0.1 编号规则</h2>
+<ul>
+<li>章节编号层级不固定，可根据实际结构使用 <code>x</code>、<code>x.x</code>、<code>x.x.x</code>、<code>x.x.x.x</code> 等形式。</li>
+<li>每个正式章节编号必须唯一。</li>
+<li>已发布编号原则上保持稳定，不得仅为了排版整齐而整体重排。</li>
+<li>若删除某节，优先保留其编号并标记“已废弃”或“已合并”，避免历史引用失效。</li>
+<li>若要在已有内容之间插入新内容，可以增加更深层级编号，而不是强制改动已有编号。</li>
+<li>后续修改本文件时，应优先在原编号下修订；确需增加内容时，使用新的稳定子编号。</li>
+</ul>
+<a class="target" id="sec-0-2"></a>
+<h2>0.2 数学表达与 Markdown 书写规则</h2>
+<ul>
+<li>行内公式统一使用 <code>$...$</code>。</li>
+<li>独立公式统一使用 <code>$$...$$</code>。</li>
+<li>不使用 <code>\(...\)</code> 或 <code>\[...\]</code> 作为数学分隔符。</li>
+<li>一个数学符号第一次出现时，直接写明它表示的对象以及该对象所属的空间；若该符号表示映射，同时写明定义域和值域。</li>
+<li>不以“上下文已经明确”为理由省略决定对象类型的信息。特别是：单位元所属的群、微分的底点、限制映射、包含映射、商映射、作用映射及其定义域和值域，在需要判断公式类型时直接写出。</li>
+<li>不设置跨章节自动生效的省略规则，也不把某个识别只声明一次后永久隐去。</li>
+<li>标准数学符号可以使用，但必须在首次出现处给出完整定义。例如 <span class="tex">\operatorname{Ad}_g</span>、<span class="tex">\operatorname{ad}_X</span>、<span class="tex">\operatorname{rad}(\mathfrak g)</span> 都必须先定义，再使用。</li>
+<li>同一数学对象在全文件中保持同一符号；不同对象不能仅因为在某处同构就使用同一个符号。</li>
+<li>若需要使用自然同构或标准识别，必须在使用该识别的具体位置给出相应映射，而不是只在文件开头声明一次后永久省略。</li>
+</ul>
+<a class="target" id="sec-0-3"></a>
+<h2>0.3 全文严谨性规则</h2>
+<p>本文件后续所有内容遵守以下规则。</p>
+<ol>
+<li><p><strong>新对象先定义后使用。</strong><br>一个符号第一次出现时，必须说明它表示什么对象；需要时同时说明定义域、值域、所属空间、光滑性或线性。</p>
+</li>
+<li><p><strong>群元素、流形上的点、切向量、向量场、矩阵表示严格区分。</strong><br>例如 <span class="tex">g\in G</span> 是李群 <span class="tex">G</span> 中的点，而 <span class="tex">X\in T_{e_G}G</span> 是单位元 <span class="tex">e_G</span> 处的切向量。即使 <span class="tex">G</span> 是矩阵李群，也只有在明确写出环境向量空间的切空间识别之后，才能把切向量用矩阵表示。</p>
+</li>
+<li><p><strong>每个李群的单位元带所属群。</strong><br>若同时出现李群 <span class="tex">G</span> 与李群 <span class="tex">H</span>，分别写作</p>
+</li>
+</ol>
+<div class="tex">e_G\in G,
+   \qquad
+   e_H\in H.</div>
+<p>   不用一个无下标的 <span class="tex">e</span> 让读者自行判断它属于哪个群。</p>
+<ol start="4">
+<li><p><strong>流形与坐标空间严格区分。</strong><br>不能因为 <span class="tex">G</span> 是 <span class="tex">n</span> 维流形，就把 <span class="tex">G</span> 与 <span class="tex">\mathbb R^n</span> 当成同一个对象。任何局部坐标公式都必须说明所用坐标图。</p>
+</li>
+<li><p><strong>切空间与环境向量空间的识别在使用处写出。</strong><br>对有限维实向量空间 <span class="tex">V</span> 和点 <span class="tex">v\in V</span>，若使用</p>
+</li>
+</ol>
+<div class="tex">T_vV\cong V,</div>
+<p>   必须同时说明这个同构把 <span class="tex">w\in V</span> 送到曲线 <span class="tex">t\mapsto v+tw</span> 在 <span class="tex">t=0</span> 的速度。不能只写“采用标准识别”后在后文永久省略。</p>
+<ol start="6">
+<li><strong>映射的定义域和值域写完整。</strong><br>例如对 <span class="tex">g\in G</span>，左平移写成</li>
+</ol>
+<div class="tex">L_g:G\to G,
+   \qquad
+   L_g(h)=gh,</div>
+<p>   而它在 <span class="tex">h\in G</span> 处的微分写成</p>
+<div class="tex">d(L_g)_h:T_hG\to T_{gh}G.</div>
+<ol start="7">
+<li><strong>微分的底点不得以“显然”或“上下文明确”为理由删除。</strong><br>对李群同态</li>
+</ol>
+<div class="tex">\Phi:G\to H,</div>
+<p>   单位元处微分写成</p>
+<div class="tex">d\Phi_{e_G}:T_{e_G}G\to T_{e_H}H.</div>
+<ol start="8">
+<li><strong>不同点的切空间不能偷偷当成同一个向量空间。</strong><br>若 <span class="tex">X</span> 是向量场，则</li>
+</ol>
+<div class="tex">X(g)\in T_gG.</div>
+<p>   比较 <span class="tex">X(g)</span> 与 <span class="tex">X(h)</span> 时必须给出将二者搬运到同一空间的具体映射。</p>
+<ol start="9">
+<li><p><strong>定义先于定理，定理先于使用。</strong><br>不得在尚未定义一参数子群、指数映射、伴随表示、根、权等对象时提前使用它们。</p>
+</li>
+<li><p><strong>定理和公式写明成立条件。</strong><br>包括有限维、实或复、连通、单连通、闭性、正规性、紧性、半单性、矩阵群假设等。</p>
+</li>
+<li><p><strong>局部结论不得写成全局结论。</strong><br>例如</p>
+</li>
+</ol>
+<div class="tex">\exp_G:T_{e_G}G\to G</div>
+<pre><code>在 <span class="tex">0\in T_{e_G}G</span> 附近是局部微分同胚，并不意味着它在整个 <span class="tex">T_{e_G}G</span> 上是双射。
+</code></pre>
+<ol start="12">
+<li><p><strong>不使用“近似”代替定义。</strong><br>“一阶线性化”必须通过微分、切向量、Taylor 公式及其余项条件等严格对象表达。</p>
+</li>
+<li><p><strong>“无穷小生成元”只是对已定义对象的解释性名称。</strong><br>对一参数子群</p>
+</li>
+</ol>
+<div class="tex">\gamma:\mathbb R\to G,</div>
+<pre><code>其生成元严格是
+</code></pre>
+<div class="tex">\gamma'(0)\in T_{e_G}G.</div>
+<ol start="14">
+<li><strong>矩阵交换子公式不能代替抽象李括号的定义。</strong><br>抽象李代数首先具有双线性映射</li>
+</ol>
+<div class="tex">[\cdot,\cdot]_{\mathfrak g}:
+    \mathfrak g\times\mathfrak g\to\mathfrak g.</div>
+<pre><code>只有在矩阵李代数中，经过明确的矩阵切空间表示后，才得到
+</code></pre>
+<div class="tex">[X,Y]_{\mathfrak g}=XY-YX.</div>
+<ol start="15">
+<li><p><strong>左不变构造与右不变构造分别定义，不设置“默认采用哪一边”的省略规则。</strong><br>李群的李代数在第 4.3 节中直接通过左不变向量场定义；第 14 章讨论右不变向量场时重新写出其定义以及由此产生的符号差异。</p>
+</li>
+<li><p><strong>向量场李括号直接按定义使用。</strong><br>对光滑流形 <span class="tex">M</span> 上的光滑向量场 <span class="tex">X,Y</span>，李括号定义为满足</p>
+</li>
+</ol>
+<div class="tex">[X,Y](f)=X(Y(f))-Y(X(f))</div>
+<pre><code>的光滑向量场，其中 <span class="tex">f\in C^\infty(M)</span>。以后涉及此李括号时引用该定义，不再依赖“符号约定”一词。
+</code></pre>
+<ol start="17">
+<li><strong>不以新记号隐藏已经存在的映射。</strong><br>例如若群作用已经写成</li>
+</ol>
+<div class="tex">\Phi:G\times M\to M,</div>
+<pre><code>后文优先继续写 <span class="tex">\Phi(g,p)</span>，而不是改写成 <span class="tex">\Phi(g,p)</span> 后把作用映射 <span class="tex">\Phi</span> 隐去。
+</code></pre>
+<a class="target" id="sec-0-4"></a>
+<h2>0.4 修订原则</h2>
+<ul>
+<li>若后续发现某一节存在歧义、隐含假设、底点遗漏或对象类型不清，应直接修订原编号内容。</li>
+<li>修订时优先补充定义、对象所属空间、映射方向、微分底点、限制映射和成立条件。</li>
+<li>若某个结论只在矩阵李群中成立，必须在结论之前写出矩阵李群假设。</li>
+<li>若某个结论需要连通、单连通、闭子群、正规子群、紧性或半单性，必须在结论之前写出这些条件。</li>
+<li>不为了缩短公式而删除决定对象类型的下标、底点或映射。</li>
+<li>不新增跨章节自动生效的省略规则、默认条件或永久识别。</li>
+</ul>
+<a class="target" id="sec-0-5"></a>
+<h2>0.5 全文持续严谨性审计清单</h2>
+<p>后续每次修改都检查：</p>
+<pre><code class="language-text">对象属于哪个空间？
+若对象是映射，定义域和值域是什么？
+群元素和切向量是否混写？
+单位元是否写明所属群？
+微分是否写明底点？
+不同点的切空间是否被偷偷当成同一个空间？
+是否使用了未写出的识别、同构、包含映射或商映射？
+定义是否早于首次使用？
+矩阵公式是否被错误推广到抽象李群或抽象李代数？
+局部结论是否被错误写成全局结论？
+定理是否缺少连通、单连通、闭性、正规性、紧性或半单性等条件？
+是否出现跨章节自动生效、但没有在当前公式附近重新写明的信息？
+群作用是否把原作用映射隐藏成未说明的点号记法？
+</code></pre>
+<p>若任何一项不能直接从当前公式附近读出，应补写所需信息，而不是要求读者根据上下文猜测。</p>
+<a class="target" id="sec-0-6"></a>
+<h2>0.6 2026-09-03 去简写与显式对象审计</h2>
+<p>本轮修订把本文件从“先声明若干全局简写规则，再在后文省略信息”的写法改成“在使用处直接写出决定对象类型的信息”。</p>
+<p>本轮重点修改包括：</p>
+<ul>
+<li>李群 <span class="tex">G</span> 的单位元写为 <span class="tex">e_G</span>；同时出现 <span class="tex">G,H</span> 时分别写 <span class="tex">e_G,e_H</span>；</li>
+<li>李群指数映射保留群下标，写为 <span class="tex">\exp_G</span> 或 <span class="tex">\exp_H</span>，不再把 <span class="tex">\exp_G</span> 省略成 <span class="tex">\exp</span>；</li>
+<li>李群同态、表示、轨道映射等在单位元处的微分保留底点，例如 <span class="tex">d\Phi_{e_G}</span>、<span class="tex">d\rho_{e_G}</span>；</li>
+<li>删除跨章节自动生效的简写、默认条件和永久识别规则；</li>
+<li>群作用继续保留原作用映射 <span class="tex">\Phi(g,p)</span>，不再把它改写成 <span class="tex">\Phi(g,p)</span>；</li>
+<li>矩阵切空间与环境矩阵空间之间的识别改为在第 5.1 节给出具体线性同构；</li>
+<li>Maurer--Cartan 方程补写 <span class="tex">T_{e_G}G</span> 值形式括号的具体定义；</li>
+<li>“Baker--Campbell--Hausdorff”“Poincaré--Birkhoff--Witt”等名称在标题与正文中使用完整名称。</li>
+</ul>
+
+
+
+
+   <nav class="turn"><a href="index.html#lie">返回系列目录</a><a href="lie-01.html"><small>下一篇 →</small>1. 李群的基本概念</a></nav></article></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

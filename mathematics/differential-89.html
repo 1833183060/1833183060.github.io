@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>子流形与法丛 · 鸟哥的数学手记</title>
+<title>89. 一般黎曼子流形几何 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,12 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item here" href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item here" href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　15 </div>
-   <h1>子流形与法丛</h1>
-   <h2>89　一般黎曼子流形几何</h2>
-<p>设 <span class="tex">(\bar M^n,\bar g)</span> 是 <span class="tex">n</span> 维黎曼流形，设 <span class="tex">M^m</span> 是 <span class="tex">m</span> 维光滑流形，并设</p>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-89"></a>
+<h1>89. 一般黎曼子流形几何</h1>
+   <p>设 <span class="tex">(\bar M^n,\bar g)</span> 是 <span class="tex">n</span> 维黎曼流形，设 <span class="tex">M^m</span> 是 <span class="tex">m</span> 维光滑流形，并设</p>
 <div class="tex">\iota:M\hookrightarrow\bar M</div>
 <p>是光滑嵌入。给 <span class="tex">M</span> 定义诱导黎曼度量 <span class="tex">g</span>：对每个 <span class="tex">p\in M</span> 和每个 <span class="tex">u,v\in T_pM</span>，</p>
 <div class="tex">\boxed{
@@ -28,7 +28,8 @@ d\iota_p(u),
 d\iota_p(v)
 \right).
 }</div>
-<h3>89.1. 嵌入切空间的像与法空间</h3>
+<a class="target" id="sec-89-1"></a>
+<h2>89.1. 嵌入切空间的像与法空间</h2>
 <p>因为 <span class="tex">\iota</span> 是 immersion，所以</p>
 <div class="tex">d\iota_p:T_pM\to T_{\iota(p)}\bar M</div>
 <p>是单射线性映射。它的像</p>
@@ -73,7 +74,9 @@ N_pM.</div>
 <p>所有法空间 <span class="tex">N_pM</span> 拼成一个 rank <span class="tex">n-m</span> 的光滑实向量丛</p>
 <div class="tex">NM\to M,</div>
 <p>称为法丛。</p>
-<h2>90　一般第二基本形式与 Gauss 公式</h2>
+<hr>
+<a class="target" id="sec-90"></a>
+<h1>90. 一般第二基本形式与 Gauss 公式</h1>
 <p>设 <span class="tex">\bar\nabla</span> 是 <span class="tex">(\bar M,\bar g)</span> 的 Levi-Civita 联络，<span class="tex">\nabla</span> 是 <span class="tex">(M,g)</span> 的 Levi-Civita 联络。</p>
 <p>取光滑向量场</p>
 <div class="tex">X,Y\in\Gamma(TM).</div>
@@ -140,7 +143,9 @@ d\iota_p
 \qquad
 u,v\in T_pM.
 }</div>
-<h2>91　Shape Operator、法联络与 Weingarten 公式</h2>
+<hr>
+<a class="target" id="sec-91"></a>
+<h1>91. Shape Operator、法联络与 Weingarten 公式</h1>
 <p>设</p>
 <div class="tex">\xi</div>
 <p>是法丛 <span class="tex">NM\to M</span> 的光滑截面，即</p>
@@ -221,7 +226,9 @@ v
 u,v\in T_pM.
 }</div>
 <p>由于第二基本形式对称，<span class="tex">\operatorname{ShapeOperator}_{\xi,p}</span> 关于 <span class="tex">g_p</span> 自伴。</p>
-<h2>92　Gauss 方程</h2>
+<hr>
+<a class="target" id="sec-92"></a>
+<h1>92. Gauss 方程</h1>
 <p>继续使用第 89 至 91 节的嵌入</p>
 <div class="tex">\iota:(M,g)\hookrightarrow(\bar M,\bar g).</div>
 <p>令 <span class="tex">R</span> 为 <span class="tex">(M,g)</span> 的 Riemann 曲率算子，令 <span class="tex">\bar R</span> 为 <span class="tex">(\bar M,\bar g)</span> 的 Riemann 曲率算子，并且二者都按照第 15.2 节的符号定义。</p>
@@ -268,7 +275,9 @@ R_p(u,v)z,w
 <p>如果环境曲率满足</p>
 <div class="tex">\bar R_{\iota(p)}=0</div>
 <p>对每个 <span class="tex">p\in M</span> 成立，例如 <span class="tex">\bar M</span> 是带标准欧氏度量的欧氏空间，那么 <span class="tex">M</span> 的内蕴曲率完全由第二基本形式的二次组合决定。二维欧氏曲面情形由此得到 Gauss 的 Theorema Egregium。</p>
-<h2>93　Codazzi 方程</h2>
+<hr>
+<a class="target" id="sec-93"></a>
+<h1>93. Codazzi 方程</h1>
 <p>设 <span class="tex">X,Y,Z\in\Gamma(TM)</span>。定义第二基本形式的协变导数为法丛截面</p>
 <div class="tex">\boxed{
 \begin{aligned}
@@ -325,7 +334,9 @@ d\iota_p(Z_p)
 \left(
 \nabla_Y\operatorname{SecondFundamentalForm}
 \right)(X,Z).</div>
-<h2>94　Ricci 方程</h2>
+<hr>
+<a class="target" id="sec-94"></a>
+<h1>94. Ricci 方程</h1>
 <p>第 91 节定义了法联络 <span class="tex">\nabla^{\operatorname{Normal}}</span>。对 <span class="tex">X,Y\in\Gamma(TM)</span> 和法向量场 <span class="tex">\xi</span>，定义法联络的曲率为</p>
 <div class="tex">\boxed{
 \begin{aligned}
@@ -396,7 +407,8 @@ v
 \operatorname{ShapeOperator}_{\xi,p}.
 }</div>
 <p>Gauss 方程、Codazzi 方程和 Ricci 方程共同给出内蕴曲率、第二基本形式、法联络与环境曲率之间的兼容关系。</p>
-<h2>95　平均曲率向量</h2>
+<a class="target" id="sec-95"></a>
+<h1>95. 平均曲率向量</h1>
 <p>设 <span class="tex">M^m\subset\bar M</span> 是黎曼子流形。固定 <span class="tex">p\in M</span>，取任意 <span class="tex">g_p</span>-正交标准基 <span class="tex">(e_i)_{i=1}^{m}</span>。定义平均曲率向量</p>
 <div class="tex">\boxed{
 \operatorname{MeanCurvatureVector}(p)
@@ -421,14 +433,18 @@ v
 \sum_{i=1}^{m}
 g_p\bigl(A_{N(p)}e_i,e_i\bigr).
 }</div>
-<h2>96　极小子流形</h2>
+<hr>
+<a class="target" id="sec-96"></a>
+<h1>96. 极小子流形</h1>
 <p>黎曼浸入子流形 <span class="tex">M^m\subset\bar M</span> 称为极小子流形，如果对每个 <span class="tex">p\in M</span>，</p>
 <div class="tex">\boxed{
 \operatorname{MeanCurvatureVector}(p)=0\in N_pM.
 }</div>
 <p>在 <span class="tex">M</span> 紧或者变分具有紧支集等足以保证第一变分公式成立的条件下，上述条件等价于：对每一个允许的紧支集法向变分，体积泛函在变分参数 <span class="tex">s=0</span> 处的一阶导数等于零。</p>
 <p>因此“极小”首先表示体积泛函的一阶临界条件，而不是声称该子流形在所有竞争对象中取得全局最小体积。</p>
-<h2>97　余维为 1 的黎曼子流形</h2>
+<hr>
+<a class="target" id="sec-97"></a>
+<h1>97. 余维为 1 的黎曼子流形</h1>
 <p>设 <span class="tex">M^n\subset\bar M^{n+1}</span> 是黎曼子流形。在一个可以选择光滑单位法向量场 <span class="tex">N</span> 的开区域内，对每个切向量场 <span class="tex">X</span> 定义 Shape Operator</p>
 <div class="tex">\boxed{
 A_N(X):=-\bar\nabla_XN.
@@ -456,7 +472,9 @@ A_N(X):=-\bar\nabla_XN.
 :=
 \prod_{i=1}^{n}\kappa_i(p).
 }</div>
-<h2>98　Tubular neighborhood</h2>
+<hr>
+<a class="target" id="sec-98"></a>
+<h1>98. Tubular neighborhood</h1>
 <p>设 <span class="tex">(\bar M,\bar g)</span> 是黎曼流形，设</p>
 <div class="tex">\iota:M\hookrightarrow\bar M</div>
 <p>是光滑嵌入，并使用第 89.1 节定义的法丛</p>
@@ -490,7 +508,8 @@ q=
 \operatorname{NormalExponentialMap}(p,\xi).
 }</div>
 <p>这个唯一性只在所选管状邻域 <span class="tex">\mathcal U</span> 中成立；不能据此声称法指数映射在整个法丛上单射。</p>
-<h2>99　Fermi 坐标</h2>
+<a class="target" id="sec-99"></a>
+<h1>99. Fermi 坐标</h1>
 <p>Fermi coordinates 是利用一个子流形及其 normal exponential map 构造的局部坐标。</p>
 <p>设 <span class="tex">M^m\subset\bar M^n</span>，在 <span class="tex">M</span> 上取局部坐标 <span class="tex">(x^1,\dots,x^m)</span>，并在 normal bundle 上取局部正交 frame</p>
 <div class="tex">\nu_1,\dots,\nu_{n-m}.</div>
@@ -507,10 +526,11 @@ y^\alpha\nu_\alpha(p(x))
 <div class="tex">(x^1,\dots,x^m,y^1,\dots,y^{n-m})</div>
 <p>构成环境流形的局部坐标。这些坐标称为相对于 <span class="tex">M</span> 的 Fermi coordinates。</p>
 <p>当 <span class="tex">M</span> 是一条测地线时，这给出常见的“沿测地线方向 + 正交法方向”的 Fermi 坐标。</p>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-82.html"><small>← 上一篇</small>曲率张量与收缩</a><a href="differential-100.html"><small>下一篇 →</small>完备性和比较定理</a></nav></article></main>
+   <nav class="turn"><a href="differential-82.html"><small>← 上一篇</small>82. Levi-Civita 联络的 Koszul 公式</a><a href="differential-100.html"><small>下一篇 →</small>100. 测地完备性的进一步讨论</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

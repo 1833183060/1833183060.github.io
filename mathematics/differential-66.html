@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>微分形式、积分与上同调 · 鸟哥的数学手记</title>
+<title>66. 微分形式与外代数 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,13 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item here" href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item here" href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　12 </div>
-   <h1>微分形式、积分与上同调</h1>
-   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
-<h2>66　微分形式与外代数</h2>
-<h3>66.1. <span class="tex">k</span>-形式</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-66"></a>
+<h1>66. 微分形式与外代数</h1>
+   <a class="target" id="sec-66-1"></a>
+<h2>66.1. <span class="tex">k</span>-形式</h2>
 <p>固定 <span class="tex">p\in M</span>。一个 <span class="tex">k</span>-covector 是多重线性映射</p>
 <div class="tex">\omega_p:(T_pM)^k\to\mathbb R.</div>
 <p>若它对任意两个输入交换都变号，则称为 alternating。所有 alternating <span class="tex">k</span>-covectors 组成</p>
@@ -30,7 +30,8 @@
 }</div>
 <p>定义零阶微分形式空间为</p>
 <div class="tex">\boxed{\Omega^0(M):=C^\infty(M,\mathbb R).}</div>
-<h3>66.2. 楔积</h3>
+<a class="target" id="sec-66-2"></a>
+<h2>66.2. 楔积</h2>
 <p>若</p>
 <div class="tex">\alpha\in\Omega^k(M),
 \qquad
@@ -65,7 +66,8 @@
 }</div>
 <p>特别地，对任意 1-形式 <span class="tex">\alpha</span>：</p>
 <div class="tex">\alpha\wedge\alpha=0.</div>
-<h3>66.3. 坐标表达</h3>
+<a class="target" id="sec-66-3"></a>
+<h2>66.3. 坐标表达</h2>
 <p>在坐标邻域中，任意 <span class="tex">k</span>-形式唯一写成</p>
 <div class="tex">\boxed{
 \omega
@@ -75,8 +77,11 @@
 \,dx^{i_1}\wedge\cdots\wedge dx^{i_k}.
 }</div>
 <p>这里求和范围已经明确限制为所有满足 <span class="tex">1\le i_1&lt;\cdots&lt;i_k\le n</span> 的整数指标组，因此没有省略任何求和，也不需要额外的 <span class="tex">1/k!</span> 因子。</p>
-<h2>67　外微分</h2>
-<h3>67.1. 定义与唯一性</h3>
+<hr>
+<a class="target" id="sec-67"></a>
+<h1>67. 外微分</h1>
+<a class="target" id="sec-67-1"></a>
+<h2>67.1. 定义与唯一性</h2>
 <p>存在唯一的一族 <span class="tex">\mathbb R</span>-线性算子</p>
 <div class="tex">\boxed{
 d:\Omega^k(M)\to\Omega^{k+1}(M),
@@ -101,7 +106,8 @@ d\alpha\wedge\beta
 d\circ d=0.
 }</div>
 <p>这个算子称为 exterior derivative（外微分）。</p>
-<h3>67.2. 坐标公式</h3>
+<a class="target" id="sec-67-2"></a>
+<h2>67.2. 坐标公式</h2>
 <p>设 <span class="tex">M</span> 是 <span class="tex">n</span> 维光滑流形，<span class="tex">\varphi:U\to V\subset\mathbb R^n</span> 是坐标图，坐标函数为 <span class="tex">x^1,\ldots,x^n</span>。设 <span class="tex">\omega\in\Omega^k(U)</span>。</p>
 <p>按照第 66.3 节的完整展开，存在唯一光滑系数函数 <span class="tex">\omega_{i_1\cdots i_k}:U\to\mathbb R</span>，使</p>
 <div class="tex">\omega
@@ -119,7 +125,8 @@ d\omega
  dx^{i_1}\wedge\cdots\wedge dx^{i_k}.
 }</div>
 <p>这里没有使用多重指标符号，也没有省略求和范围。</p>
-<h3>67.3. Closed 与 exact</h3>
+<a class="target" id="sec-67-3"></a>
+<h2>67.3. Closed 与 exact</h2>
 <p>若 <span class="tex">d\omega=0</span>，称 <span class="tex">\omega</span> closed（闭形式）。</p>
 <p>若存在 <span class="tex">\eta\in\Omega^{k-1}(M)</span> 使</p>
 <div class="tex">\omega=d\eta,</div>
@@ -129,8 +136,11 @@ d\omega
 \text{exact}\Longrightarrow\text{closed}.
 }</div>
 <p>逆命题一般只局部成立，而不必全局成立。</p>
-<h2>68　Pullback、内乘与 Cartan 公式</h2>
-<h3>68.1. 微分形式的 pullback</h3>
+<hr>
+<a class="target" id="sec-68"></a>
+<h1>68. Pullback、内乘与 Cartan 公式</h1>
+<a class="target" id="sec-68-1"></a>
+<h2>68.1. 微分形式的 pullback</h2>
 <p>设</p>
 <div class="tex">F:M\to N</div>
 <p>是光滑映射，<span class="tex">\omega\in\Omega^k(N)</span>。定义 pullback <span class="tex">F^*\omega\in\Omega^k(M)</span>：对 <span class="tex">p\in M</span> 和 <span class="tex">v_1,\dots,v_k\in T_pM</span>，</p>
@@ -149,7 +159,8 @@ dF_p(v_1),\dots,dF_p(v_k)
 F^*:\Omega^k(N)\to\Omega^k(M),
 }</div>
 <p>即微分形式沿映射反方向拉回。</p>
-<h3>68.2. Pullback 与外微分交换</h3>
+<a class="target" id="sec-68-2"></a>
+<h2>68.2. Pullback 与外微分交换</h2>
 <p>对任意 <span class="tex">\omega\in\Omega^k(N)</span>：</p>
 <div class="tex">\boxed{
 d(F^*\omega)
@@ -162,7 +173,8 @@ F^*(\alpha\wedge\beta)
 =
 F^*\alpha\wedge F^*\beta.
 }</div>
-<h3>68.3. 内乘</h3>
+<a class="target" id="sec-68-3"></a>
+<h2>68.3. 内乘</h2>
 <p>设 <span class="tex">X\in\Gamma(TM)</span>。对 <span class="tex">k\ge1</span>，定义 interior product</p>
 <div class="tex">\boxed{
 \iota_X:\Omega^k(M)\to\Omega^{k-1}(M)
@@ -177,7 +189,8 @@ F^*\alpha\wedge F^*\beta.
 <div class="tex">\boxed{
 \iota_Xf:=0.
 }</div>
-<h3>68.4. Cartan 魔术公式</h3>
+<a class="target" id="sec-68-4"></a>
+<h2>68.4. Cartan 魔术公式</h2>
 <p>对任意微分形式 <span class="tex">\omega\in\Omega^k(M)</span>，Lie 导数满足</p>
 <div class="tex">\boxed{
 \operatorname{LieDerivative}_X\omega
@@ -187,29 +200,39 @@ d(\iota_X\omega)
 \iota_X(d\omega).
 }</div>
 <p>这里 <span class="tex">\operatorname{LieDerivative}_X\omega</span> 是第 64.3 节通过 <span class="tex">X</span> 的局部流定义的 Lie derivative。这个恒等式称为 Cartan formula。</p>
-<h2>69　Orientation</h2>
-<h3>69.1. 定向图册</h3>
+<hr>
+<a class="target" id="sec-69"></a>
+<h1>69. Orientation</h1>
+<a class="target" id="sec-69-1"></a>
+<h2>69.1. 定向图册</h2>
 <p>设 <span class="tex">M</span> 是 <span class="tex">n</span> 维光滑流形。两个重叠坐标图 <span class="tex">(U,\varphi)</span>、<span class="tex">(V,\psi)</span> 称为同向，如果坐标变换</p>
 <div class="tex">\psi\circ\varphi^{-1}</div>
 <p>在 <span class="tex">\varphi(U\cap V)</span> 上的 Jacobian determinant 处处为正。</p>
 <p>如果 <span class="tex">M</span> 存在一个覆盖 <span class="tex">M</span> 的图册，其中所有重叠坐标图都同向，则称 <span class="tex">M</span> orientable（可定向）。这样一类相容的定向图册的等价类称为一个 orientation（定向）。</p>
-<h3>69.2. 非零顶维形式判据</h3>
+<a class="target" id="sec-69-2"></a>
+<h2>69.2. 非零顶维形式判据</h2>
 <p><span class="tex">M</span> 可定向，当且仅当存在全局光滑 <span class="tex">n</span>-形式</p>
 <div class="tex">\omega\in\Omega^n(M)</div>
 <p>满足</p>
 <div class="tex">\omega_p\neq0
 \quad\text{对所有 }p\in M.</div>
 <p>在连通流形上，这样的 <span class="tex">\omega</span> 选择了两个可能定向中的一个。</p>
-<h3>69.3. 边界定向</h3>
+<a class="target" id="sec-69-3"></a>
+<h2>69.3. 边界定向</h2>
 <p>设 <span class="tex">M</span> 是已定向的有边界 <span class="tex">n</span> 维光滑流形。定义边界 <span class="tex">\partial M</span> 的定向如下：若 <span class="tex">\nu</span> 是在 <span class="tex">p\in\partial M</span> 处指向流形外侧的横截向量，则 <span class="tex">(v_1,\ldots,v_{n-1})</span> 被定义为 <span class="tex">T_p\partial M</span> 的正向基，当且仅当</p>
 <div class="tex">(\nu,v_1,\dots,v_{n-1})</div>
 <p>是 <span class="tex">T_pM</span> 的正向基。</p>
-<h2>70　流形上的积分与 Partition of Unity</h2>
-<h3>70.1. 顶维形式积分</h3>
+<hr>
+<a class="target" id="sec-70"></a>
+<h1>70. 流形上的积分与 Partition of Unity</h1>
+<a class="target" id="sec-70-1"></a>
+<h2>70.1. 顶维形式积分</h2>
 <p>设 <span class="tex">M</span> 是定向 <span class="tex">n</span> 维流形，<span class="tex">\omega\in\Omega_c^n(M)</span> 是紧支集顶维形式。利用与定向相容的局部坐标图，可把 <span class="tex">\omega</span> 拉回为欧氏空间上的函数乘标准体积形式，并用通常的多重积分定义局部积分。</p>
-<h3>70.2. 坐标无关性</h3>
+<a class="target" id="sec-70-2"></a>
+<h2>70.2. 坐标无关性</h2>
 <p>若改用另一个同向坐标图，顶维形式的变换因子与换元公式中的 Jacobian determinant 精确配合，因此积分值不依赖所选正向坐标图。</p>
-<h3>70.3. Partition of Unity</h3>
+<a class="target" id="sec-70-3"></a>
+<h2>70.3. Partition of Unity</h2>
 <p>由于第 0.2 节的流形假设蕴含 paracompactness，对任意开覆盖</p>
 <div class="tex">\{U_\alpha\}_{\alpha\in A}</div>
 <p>存在一个 subordinate smooth partition of unity，即一族光滑函数</p>
@@ -232,8 +255,11 @@ d(\iota_X\omega)
 \sum_\alpha
 \int_M\rho_\alpha\omega,</div>
 <p>右侧由于局部有限性在相关紧集上只有有限贡献，并且最终值与 partition of unity 的选择无关。</p>
-<h2>71　Stokes 定理</h2>
-<h3>71.1. 定理</h3>
+<hr>
+<a class="target" id="sec-71"></a>
+<h1>71. Stokes 定理</h1>
+<a class="target" id="sec-71-1"></a>
+<h2>71.1. 定理</h2>
 <p>设 <span class="tex">M</span> 是定向的有边界 <span class="tex">n</span> 维光滑流形，边界使用第 69.3 节的 induced orientation。设</p>
 <div class="tex">\omega\in\Omega_c^{n-1}(M).</div>
 <p>则</p>
@@ -246,14 +272,16 @@ d(\iota_X\omega)
 <div class="tex">i:\partial M\hookrightarrow M</div>
 <p>是包含映射。全文始终保留 pullback <span class="tex">i^*\omega</span>；不把它写成限制符号，也不从边界积分中省略 <span class="tex">i^*</span>。</p>
 <p>若 <span class="tex">M</span> 本身紧，则对 <span class="tex">\omega</span> 不需要额外要求紧支集。</p>
-<h3>71.2. 统一的经典定理</h3>
+<a class="target" id="sec-71-2"></a>
+<h2>71.2. 统一的经典定理</h2>
 <p>Stokes 定理的特殊情形包括：</p>
 <pre><code class="language-text">微积分基本定理
 Green 定理
 R^3 中经典 Stokes 定理
 Gauss 散度定理
 </code></pre>
-<h3>71.3. 一维情形</h3>
+<a class="target" id="sec-71-3"></a>
+<h2>71.3. 一维情形</h2>
 <p>取带标准定向的区间</p>
 <div class="tex">M=[a,b].</div>
 <p>区间 <span class="tex">[a,b]</span> 的边界是两个点组成的 0 维流形。由第 69.3 节的边界定向规则，右端点 <span class="tex">b</span> 取正定向，左端点 <span class="tex">a</span> 取负定向。因此，对任意定义在边界上的 0-形式 <span class="tex">h</span>，边界积分按照定义为</p>
@@ -265,8 +293,11 @@ h(b)-h(a).</div>
 \int_a^b df=f(b)-f(a),
 }</div>
 <p>即微积分基本定理。</p>
-<h2>72　de Rham 上同调</h2>
-<h3>72.1. 定义</h3>
+<hr>
+<a class="target" id="sec-72"></a>
+<h1>72. de Rham 上同调</h1>
+<a class="target" id="sec-72-1"></a>
+<h2>72.1. 定义</h2>
 <p>对每个非负整数 <span class="tex">k</span>，定义闭 <span class="tex">k</span>-形式集合</p>
 <div class="tex">\operatorname{ClosedForms}^k(M)
 :=
@@ -287,11 +318,14 @@ H^k_{\mathrm{dR}}(M)
 /
 \operatorname{ExactForms}^k(M).
 }</div>
-<h3>72.2. 几何意义</h3>
+<a class="target" id="sec-72-2"></a>
+<h2>72.2. 几何意义</h2>
 <p>de Rham 上同调测量闭形式不能全局写成某个低一阶形式的外微分的障碍。</p>
-<h3>72.3. Poincaré 引理</h3>
+<a class="target" id="sec-72-3"></a>
+<h2>72.3. Poincaré 引理</h2>
 <p>若 <span class="tex">U\subset\mathbb R^n</span> 是星形开集，<span class="tex">k\ge1</span>，并且 <span class="tex">\omega\in\Omega^k(U)</span> 满足 <span class="tex">d\omega=0</span>，则存在 <span class="tex">\eta\in\Omega^{k-1}(U)</span> 满足 <span class="tex">d\eta=\omega</span>。</p>
-<h3>72.4. 圆周的第一 de Rham 上同调</h3>
+<a class="target" id="sec-72-4"></a>
+<h2>72.4. 圆周的第一 de Rham 上同调</h2>
 <p>给 <span class="tex">S^1</span> 选择一个定向。定义线性映射</p>
 <div class="tex">\boxed{
 \operatorname{deRhamIntegrationMap}:
@@ -316,7 +350,8 @@ H^1_{\mathrm{dR}}(S^1)\to\mathbb R
 H^1_{\mathrm{dR}}(S^1)\to\mathbb R
 }</div>
 <p>本身就是一个明确的线性同构。</p>
-<h2>73　de Rham 定理</h2>
+<a class="target" id="sec-73"></a>
+<h1>73. de Rham 定理</h1>
 <p>设 <span class="tex">M</span> 是光滑流形。对每个 <span class="tex">k</span>，一个光滑奇异 <span class="tex">k</span>-单形是光滑映射 <span class="tex">c:\Delta^k\to M</span>。给定闭 <span class="tex">k</span>-形式 <span class="tex">\omega</span>，定义实值奇异上链</p>
 <div class="tex">\boxed{
 c\longmapsto\int_{\Delta^k}c^*\omega.
@@ -329,18 +364,23 @@ H^k_{\mathrm{dR}}(M)
 H^k_{\mathrm{sing}}(M;\mathbb R).
 }</div>
 <p>de Rham 定理断言：对每个非负整数 <span class="tex">k</span>，<span class="tex">\operatorname{deRhamIntegrationMap}_k</span> 是线性同构。这里直接给出实现该同构的具体自然映射，而不只写一个抽象同构符号。</p>
-<h2>74　Sard 定理与横截性</h2>
-<h3>74.1. 临界点、正则点与临界值</h3>
+<hr>
+<a class="target" id="sec-74"></a>
+<h1>74. Sard 定理与横截性</h1>
+<a class="target" id="sec-74-1"></a>
+<h2>74.1. 临界点、正则点与临界值</h2>
 <p>设</p>
 <div class="tex">F:M^m\to N^n</div>
 <p>光滑。点 <span class="tex">p\in M</span> 称为 regular point，如果</p>
 <div class="tex">dF_p:T_pM\to T_{F(p)}N</div>
 <p>满射；否则称为 critical point。特别地，当 <span class="tex">m&lt;n</span> 时不存在 regular point。</p>
 <p>若 <span class="tex">q\in N</span> 满足 <span class="tex">F^{-1}(q)</span> 中没有临界点，则 <span class="tex">q</span> 称为 regular value；否则称为 critical value。</p>
-<h3>74.2. Sard 定理</h3>
+<a class="target" id="sec-74-2"></a>
+<h2>74.2. Sard 定理</h2>
 <p>Sard 定理断言：光滑映射 <span class="tex">F:M^m\to N^n</span> 的 critical values 集合在 <span class="tex">N</span> 的任意坐标图中都是 Lebesgue measure zero 集合。因此在测度意义下，几乎每个 <span class="tex">q\in N</span> 都是 regular value。</p>
 <p>这里“测度为零”是通过坐标图定义的性质，并且与光滑坐标选择无关。</p>
-<h3>74.3. 子流形的横截</h3>
+<a class="target" id="sec-74-3"></a>
+<h2>74.3. 子流形的横截</h2>
 <p>设 <span class="tex">A,B\subset M</span> 是嵌入子流形。若对每个 <span class="tex">p\in A\cap B</span>：</p>
 <div class="tex">\boxed{
 T_pA+T_pB=T_pM,
@@ -353,10 +393,11 @@ T_pA+T_pB=T_pM,
 =
 \dim A+\dim B-\dim M.
 }</div>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-61.html"><small>← 上一篇</small>切丛、流与李导数</a><a href="differential-75.html"><small>下一篇 →</small>分布、梯度与散度</a></nav></article></main>
+   <nav class="turn"><a href="differential-61.html"><small>← 上一篇</small>61. 切丛</a><a href="differential-75.html"><small>下一篇 →</small>75. 光滑分布</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

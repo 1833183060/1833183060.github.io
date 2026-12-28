@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>指数映射与正规坐标 · 鸟哥的数学手记</title>
+<title>26. 指数映射 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,13 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item here" href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item here" href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　06 </div>
-   <h1>指数映射与正规坐标</h1>
-   <p>涉及第 0 节的记号可查阅<a href="differential-01.html">本系列首篇</a>。</p>
-<h2>26　指数映射</h2>
-<h3>26.1. 定义域与定义</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-26"></a>
+<h1>26. 指数映射</h1>
+   <a class="target" id="sec-26-1"></a>
+<h2>26.1. 定义域与定义</h2>
 <p>固定 <span class="tex">p\in M</span>。对每个 <span class="tex">v\in T_pM</span>，记 <span class="tex">\gamma_v</span> 为满足</p>
 <div class="tex">\gamma_v(0)=p,
 \qquad
@@ -36,7 +36,8 @@
 \exp_p(v)=\gamma_v(1).
 }</div>
 <p>只有当 <span class="tex">M</span> 测地完备时，才有 <span class="tex">\mathcal D_p=T_pM</span> 对所有 <span class="tex">p</span> 成立。</p>
-<h3>26.2. 缩放性质</h3>
+<a class="target" id="sec-26-2"></a>
+<h2>26.2. 缩放性质</h2>
 <p>设 <span class="tex">v\in T_pM</span>，并假设下列各式涉及的参数都落在相应最大测地线的定义区间内。由测地线初值问题唯一性可得</p>
 <div class="tex">\boxed{
 \gamma_{av}(t)=\gamma_v(at).
@@ -50,12 +51,15 @@
 \gamma_v(t)=\exp_p(tv).
 }</div>
 <p>这些等式都带有定义域条件，不能在测地线尚未定义到相应时间时无条件使用。</p>
-<h3>26.3. 欧氏空间</h3>
+<a class="target" id="sec-26-3"></a>
+<h2>26.3. 欧氏空间</h2>
 <div class="tex">\boxed{
 \exp_p(v)=p+v.
 }</div>
 <p>因此指数映射是欧氏加法在一般流形上的推广。</p>
-<h2>27　球面的指数映射</h2>
+<hr>
+<a class="target" id="sec-27"></a>
+<h1>27. 球面的指数映射</h1>
 <p>设 <span class="tex">R&gt;0</span>，<span class="tex">c\in\mathbb R^3</span>，并定义以 <span class="tex">c</span> 为球心、半径为 <span class="tex">R</span> 的球面</p>
 <div class="tex">\boxed{
 S_R^2(c)
@@ -126,8 +130,10 @@ d\iota_p(v)
 <p>则 <span class="tex">\exp_p(v)</span> 是 <span class="tex">p</span> 关于球心 <span class="tex">c</span> 的对踵点</p>
 <div class="tex">2c-p.</div>
 <p>因此所有满足 <span class="tex">\|v\|_{g,p}=\pi R</span> 的不同方向向量都被 <span class="tex">\exp_p</span> 送到同一个点 <span class="tex">2c-p</span>，所以 <span class="tex">\exp_p</span> 不可能在整个 <span class="tex">T_pS_R^2(c)</span> 上单射。</p>
-<h2>28　指数映射在零向量处的微分</h2>
-<h3>28.1. 精确结论</h3>
+<a class="target" id="sec-28"></a>
+<h1>28. 指数映射在零向量处的微分</h1>
+<a class="target" id="sec-28-1"></a>
+<h2>28.1. 精确结论</h2>
 <p>固定 <span class="tex">p\in M</span>。指数映射在零向量处的微分真实地是线性映射</p>
 <div class="tex">\boxed{
 d(\exp_p)_0:T_0(T_pM)\to T_pM.
@@ -144,7 +150,8 @@ d(\exp_p)_0\circ\iota_0^{T_pM}
 =
 \operatorname{IdentityMap}_{T_pM}.
 }</div>
-<h3>28.2. 证明</h3>
+<a class="target" id="sec-28-2"></a>
+<h2>28.2. 证明</h2>
 <p>取 <span class="tex">w\in T_pM</span>。定义曲线</p>
 <div class="tex">c:(-\varepsilon,\varepsilon)\to T_pM,
 \qquad
@@ -165,7 +172,9 @@ d(\exp_p)_0\bigl(\iota_0^{T_pM}(w)\bigr)
 &amp;=w.
 \end{aligned}</div>
 <p>这对每个 <span class="tex">w\in T_pM</span> 成立，因此得到第 28.1 节的复合映射等式。</p>
-<h2>29　正规坐标</h2>
+<hr>
+<a class="target" id="sec-29"></a>
+<h1>29. 正规坐标</h1>
 <p>固定 <span class="tex">p\in M</span>。第 28 节证明</p>
 <div class="tex">d(\exp_p)_0\circ\iota_0^{T_pM}
 =
@@ -201,8 +210,11 @@ g_p(e_i,e_j)
 \qquad i,j,k\in\{1,\ldots,n\}.
 }</div>
 <p>相应地，度量分量的一阶偏导在 <span class="tex">p</span> 处全部为零。曲率一般仍不为零，因为曲率包含度量的二阶信息。</p>
-<h2>30　Gauss 引理</h2>
-<h3>30.1. 精确陈述</h3>
+<hr>
+<a class="target" id="sec-30"></a>
+<h1>30. Gauss 引理</h1>
+<a class="target" id="sec-30-1"></a>
+<h2>30.1. 精确陈述</h2>
 <p>固定 <span class="tex">p\in M</span>。设 <span class="tex">v\in T_pM</span> 属于 <span class="tex">\exp_p</span> 的定义域，并且径向线段 <span class="tex">\{tv:0\le t\le1\}</span> 也包含在该定义域中。对每个 <span class="tex">w\in T_pM</span>，第 0.9 节定义线性同构</p>
 <div class="tex">\iota_v^{T_pM}:T_pM\to T_v(T_pM),</div>
 <p>其中</p>
@@ -222,7 +234,8 @@ d(\exp_p)_v\bigl(\iota_v^{T_pM}(w)\bigr)
 g_p(v,w).
 }</div>
 <p>特别地，如果 <span class="tex">g_p(v,w)=0</span>，则上述两个像向量在 <span class="tex">T_{\exp_p(v)}M</span> 中正交。</p>
-<h3>30.2. 证明使用的测地线变分</h3>
+<a class="target" id="sec-30-2"></a>
+<h2>30.2. 证明使用的测地线变分</h2>
 <p>定义</p>
 <div class="tex">F(s,t)=\exp_p\bigl(t(v+sw)\bigr)</div>
 <p>在足够小的参数矩形上。对每个固定 <span class="tex">s</span>，曲线 <span class="tex">t\mapsto F(s,t)</span> 是从 <span class="tex">p</span> 出发的测地线。定义沿 <span class="tex">F</span> 的两个偏导向量场</p>
@@ -230,9 +243,12 @@ g_p(v,w).
 \qquad
 S(s,t):=\frac{\partial F}{\partial s}(s,t).</div>
 <p>利用 <span class="tex">\nabla_TT=0</span>、Levi-Civita 联络无挠以及度量相容性，可以计算 <span class="tex">t\mapsto g(S,T)</span> 的导数，并结合 <span class="tex">F(s,0)=p</span> 得到第 30.1 节的公式。</p>
-<h3>30.3. 测地极坐标中的正交分解</h3>
+<a class="target" id="sec-30-3"></a>
+<h2>30.3. 测地极坐标中的正交分解</h2>
 <p>若 <span class="tex">u\in T_pM</span> 满足 <span class="tex">g_p(u,u)=1</span>，并令 <span class="tex">v=ru</span>，则径向曲线 <span class="tex">r\mapsto\exp_p(ru)</span> 的速度与由改变单位方向 <span class="tex">u</span> 产生的角向变分正交。这就是测地极坐标中径向项与角向项没有交叉项的原因。</p>
-<h2>31　测地极坐标</h2>
+<hr>
+<a class="target" id="sec-31"></a>
+<h1>31. 测地极坐标</h1>
 <p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，固定 <span class="tex">p\in M</span>。设 <span class="tex">\Omega\subset T_pM</span> 是含零向量 <span class="tex">0_p</span> 的星形开集，并且</p>
 <div class="tex">\exp_p:\Omega\to U</div>
 <p>是到开集 <span class="tex">U\subset M</span> 的微分同胚。这样的 <span class="tex">U</span> 称为 <span class="tex">p</span> 的正规邻域。</p>
@@ -300,7 +316,8 @@ dr\otimes dr
 G(r,\theta)\,d\theta\otimes d\theta.
 }</div>
 <p>这里没有 <span class="tex">dr\otimes d\theta</span> 或 <span class="tex">d\theta\otimes dr</span> 项，正是因为 Gauss 引理给出的径向—角向正交性。</p>
-<h2>32　径向测地线在正规邻域中的最短性</h2>
+<a class="target" id="sec-32"></a>
+<h1>32. 径向测地线在正规邻域中的最短性</h1>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，固定 <span class="tex">p\in M</span>，并设</p>
 <div class="tex">\exp_p:\Omega\to U</div>
 <p>是第 31 节中的正规邻域微分同胚。</p>
@@ -461,6 +478,6 @@ r_0
 
 
 
-   <nav class="turn"><a href="differential-21.html"><small>← 上一篇</small>曲线能量与第一变分</a><a href="differential-33.html"><small>下一篇 →</small>距离、完备性和 Jacobi 场</a></nav></article></main>
+   <nav class="turn"><a href="differential-21.html"><small>← 上一篇</small>21. 曲线长度与曲线能量</a><a href="differential-33.html"><small>下一篇 →</small>33. 黎曼距离与距离函数</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

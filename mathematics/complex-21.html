@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一般复流形与复切空间 · 鸟哥的数学手记</title>
+<title>21.0.1 第二十一讲：一般复流形与复切空间 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,10 +11,11 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>复分析与复几何 · 38 篇</summary><div><a class="item " href="complex-01.html"><em>01</em><span>复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><em>02</em><span>Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><em>03</em><span>全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><em>04</em><span>复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><em>05</em><span>Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><em>06</em><span>Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><em>07</em><span>零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><em>08</em><span>平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><em>09</em><span>Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><em>10</em><span>开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><em>11</em><span>辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><em>12</em><span>Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><em>13</em><span>留数与留数定理</span></a><a class="item " href="complex-14.html"><em>14</em><span>留数法计算实积分</span></a><a class="item " href="complex-15.html"><em>15</em><span>复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><em>16</em><span>Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><em>17</em><span>Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><em>18</em><span>对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><em>19</em><span>解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><em>20</em><span>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item here" href="complex-21.html"><em>21</em><span>一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><em>22</em><span>复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><em>23</em><span>Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><em>24</em><span>Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><em>25</em><span>Hermitian 度量</span></a><a class="item " href="complex-26.html"><em>26</em><span>Kähler 几何基础</span></a><a class="item " href="complex-27.html"><em>27</em><span>Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><em>28</em><span>Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><em>29</em><span>全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><em>30</em><span>除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><em>31</em><span>层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><em>32</em><span>复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><em>33</em><span>Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><em>34</em><span>复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><em>35</em><span>紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><em>36</em><span>Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><em>37</em><span>Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><em>38</em><span>课程总览：从复分析到复几何</span></a></div></details></aside>
+   <aside><details open><summary>复分析与复几何 · 39 篇</summary><div><a class="item " href="complex-00.html"><span>复几何课程主文档</span></a><a class="item " href="complex-01.html"><span>1.0.1 第1讲：复数、复平面与复线性结构</span></a><a class="item " href="complex-02.html"><span>2.0.1 第2讲：Cauchy--Riemann 方程</span></a><a class="item " href="complex-03.html"><span>3.0.1 第3讲：全纯函数与局部几何</span></a><a class="item " href="complex-04.html"><span>4.0.1 第4讲：复曲线积分与原函数</span></a><a class="item " href="complex-05.html"><span>5.0.1 第5讲：Cauchy 定理、单连通与原函数</span></a><a class="item " href="complex-06.html"><span>6.0.1 第6讲：Cauchy 积分公式、导数公式与幂级数</span></a><a class="item " href="complex-07.html"><span>7.0.1 第7讲：零点、零点阶数与恒等定理</span></a><a class="item " href="complex-08.html"><span>8.0.1 第8讲：平均值公式与最大模原理</span></a><a class="item " href="complex-09.html"><span>9.0.1 第9讲：Liouville 定理与代数学基本定理</span></a><a class="item " href="complex-10.html"><span>10.0.1 第10讲：开映射定理与局部重数</span></a><a class="item " href="complex-11.html"><span>11.0.1 第11讲：辐角原理与 Rouché 定理</span></a><a class="item " href="complex-12.html"><span>12.0.1 第12讲：Laurent 级数与孤立奇点</span></a><a class="item " href="complex-13.html"><span>13.0.1 第13讲：留数与留数定理</span></a><a class="item " href="complex-14.html"><span>14.0.1 第14讲：留数法计算实积分</span></a><a class="item " href="complex-15.html"><span>15.0.1 第15讲：复指数、Jordan 型估计与 Fourier 积分</span></a><a class="item " href="complex-16.html"><span>16.0.1 第16讲：Cauchy 主值与实轴极点</span></a><a class="item " href="complex-17.html"><span>17.0.1 第17讲：Riemann 曲面：从多值函数到新的底层空间</span></a><a class="item " href="complex-18.html"><span>18.0.1 第18讲：对数的 Riemann 曲面与覆盖空间</span></a><a class="item " href="complex-19.html"><span>19.0.1 第19讲：解析延拓、函数芽与 Monodromy</span></a><a class="item " href="complex-20.html"><span>20.0.1 第二十讲：Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></span></a><a class="item here" href="complex-21.html"><span>21.0.1 第二十一讲：一般复流形与复切空间</span></a><a class="item " href="complex-22.html"><span>22.0.1 第22讲：复余切空间与 <span class="tex">(p,q)</span>-形式</span></a><a class="item " href="complex-23.html"><span>23.0.1 第23讲：Dolbeault 算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></span></a><a class="item " href="complex-24.html"><span>24.0.1 第24讲：Almost Complex Structure 与可积性</span></a><a class="item " href="complex-25.html"><span>25.0.1 第25讲：Hermitian 度量</span></a><a class="item " href="complex-26.html"><span>26.0.1 第26讲：Kähler 几何基础</span></a><a class="item " href="complex-27.html"><span>27.0.1 第27讲：Chern 联络与 Hermitian 曲率</span></a><a class="item " href="complex-28.html"><span>28.0.1 第28讲：Ricci 曲率与第一 Chern 类</span></a><a class="item " href="complex-29.html"><span>29.0.1 第29讲：全纯向量丛与线丛</span></a><a class="item " href="complex-30.html"><span>30.0.1 第30讲：除子、亚纯函数与线丛</span></a><a class="item " href="complex-31.html"><span>31.0.1 第31讲：层、Dolbeault 上同调与全局障碍</span></a><a class="item " href="complex-32.html"><span>32.0.1 第32讲：复射影空间 <span class="tex">\mathbb{CP}^n</span></span></a><a class="item " href="complex-33.html"><span>33.0.1 第33讲：Fubini--Study 度量</span></a><a class="item " href="complex-34.html"><span>34.0.1 第34讲：复子流形与全纯嵌入</span></a><a class="item " href="complex-35.html"><span>35.0.1 第35讲：紧 Riemann 曲面、亏格与全纯微分</span></a><a class="item " href="complex-36.html"><span>36.0.1 第36讲：Riemann--Roch 定理入门</span></a><a class="item " href="complex-37.html"><span>37.0.1 第37讲：Hodge 理论与 Kähler 恒等式概览</span></a><a class="item " href="complex-38.html"><span>38.0.1 第38讲：课程总览：从复分析到复几何</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　21 </div>
-   <h1>一般复流形与复切空间</h1>
+   <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> </div>
+   <a class="target" id="sec-21-0-1"></a>
+<h1>21.0.1 第二十一讲：一般复流形与复切空间</h1>
    <p>这一讲开始从一维复流形，也就是 Riemann 曲面，推广到一般复维数。</p>
 <p>Riemann 曲面的局部模型是</p>
 <div class="tex">\mathbb C.</div>
@@ -34,7 +35,8 @@ T^{0,1}M,
 \frac{\partial}{\partial z^j},
 \qquad
 \frac{\partial}{\partial \bar z^j}.</div>
-<h3>21.1.1 复向量空间 <span class="tex">\mathbb C^n</span> 及其实坐标映射</h3>
+<a class="target" id="sec-21-1-1"></a>
+<h2>21.1.1 复向量空间 <span class="tex">\mathbb C^n</span> 及其实坐标映射</h2>
 <p>定义</p>
 <div class="tex">\mathbb C^n
 =
@@ -79,7 +81,8 @@ x^j,y^j\in\mathbb R.</div>
 \qquad
 \dim_{\mathbb R}\mathbb C^n=2n.
 }</div>
-<h3>21.1.1.1 标准切空间复结构与多复变量全纯映射</h3>
+<a class="target" id="sec-21-1-1-1"></a>
+<h2>21.1.1.1 标准切空间复结构与多复变量全纯映射</h2>
 <p>先对任意正整数 <span class="tex">d</span> 和任意点</p>
 <div class="tex">q\in\mathbb C^d</div>
 <p>定义模型向量空间与切空间之间的实线性同构。</p>
@@ -152,7 +155,8 @@ dF_q\circ(J_0^{(n)})_q
 <p>到</p>
 <div class="tex">T_{F(q)}\mathbb C^m</div>
 <p>的实线性映射，因此类型完全一致。</p>
-<h3>21.1.2 复流形的正式定义</h3>
+<a class="target" id="sec-21-1-2"></a>
+<h2>21.1.2 复流形的正式定义</h2>
 <p>设 <span class="tex">M</span> 是 Hausdorff、第二可数的拓扑空间。</p>
 <p>一个复维数 <span class="tex">n</span> 的坐标图是二元组 <span class="tex">(U,\varphi)</span>，其中 <span class="tex">U\subseteq M</span> 是开集，并且存在开集 <span class="tex">V\subseteq\mathbb C^n</span> 使</p>
 <div class="tex">\varphi:U\to V</div>
@@ -181,7 +185,8 @@ dF_q\circ(J_0^{(n)})_q
 <div class="tex">\boxed{
 \dim_{\mathbb R}M=2n.
 }</div>
-<h3>21.1.3 Riemann 曲面只是 <span class="tex">n=1</span> 的情形</h3>
+<a class="target" id="sec-21-1-3"></a>
+<h2>21.1.3 Riemann 曲面只是 <span class="tex">n=1</span> 的情形</h2>
 <p>如果</p>
 <div class="tex">n=1,</div>
 <p>那么局部坐标值域是</p>
@@ -203,7 +208,8 @@ dF_q\circ(J_0^{(n)})_q
 <p>而</p>
 <div class="tex">\mathbb C^2</div>
 <p>是复维数 <span class="tex">2</span>、实维数 <span class="tex">4</span> 的复流形。</p>
-<h3>21.2.1 复流形首先也是一个实流形</h3>
+<a class="target" id="sec-21-2-1"></a>
+<h2>21.2.1 复流形首先也是一个实流形</h2>
 <p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，并取一点</p>
 <div class="tex">p\in M.</div>
 <p>选择一个包含 <span class="tex">p</span> 的复坐标图</p>
@@ -218,7 +224,8 @@ dF_q\circ(J_0^{(n)})_q
 <p>并且</p>
 <div class="tex">\boxed{\dim_{\mathbb R}T_pM=2n.}</div>
 <p>这里必须严格区分：<span class="tex">p\in M</span> 是流形上的点，而 <span class="tex">v\in T_pM</span> 是点 <span class="tex">p</span> 处的切向量；二者属于不同集合。</p>
-<h3>21.2.2 坐标函数 <span class="tex">x^j</span> 与 <span class="tex">y^j</span></h3>
+<a class="target" id="sec-21-2-2"></a>
+<h2>21.2.2 坐标函数 <span class="tex">x^j</span> 与 <span class="tex">y^j</span></h2>
 <p>对任意 <span class="tex">q\in U</span>，写</p>
 <div class="tex">\varphi(q)=\bigl(z^1(q),\dots,z^n(q)\bigr),</div>
 <p>并令</p>
@@ -233,7 +240,8 @@ y^j:U\to\mathbb R</div>
 \qquad
 \left.\frac{\partial}{\partial y^j}\right|_p</div>
 <p>始终表示 <span class="tex">T_pM</span> 中的切向量。本文件在涉及切向量底点时直接写出竖线与底点，例如 <span class="tex">\left.\frac{\partial}{\partial x^j}\right|_p</span>。</p>
-<h3>21.2.3 坐标切向量：先区分坐标空间向量与切向量</h3>
+<a class="target" id="sec-21-2-3"></a>
+<h2>21.2.3 坐标切向量：先区分坐标空间向量与切向量</h2>
 <p>令</p>
 <div class="tex">q=\varphi(p)\in V\subseteq\mathbb R^{2n}.</div>
 <p>先在向量空间 <span class="tex">\mathbb R^{2n}</span> 中定义标准坐标向量</p>
@@ -253,7 +261,8 @@ y^j:U\to\mathbb R</div>
 :=\dot c_{y^j}(0)
 =\left.\frac{d}{dt}\right|_{t=0}(q+t\mathbf e_{y^j}).</div>
 <p>这一步明确区分了“<span class="tex">\mathbb R^{2n}</span> 中可与点相加的向量”与“<span class="tex">T_q\mathbb R^{2n}</span> 中的切向量”。二者存在标准的平移识别，但本文件不在未声明时直接混写。</p>
-<h3>21.2.4 流形上的坐标切向量</h3>
+<a class="target" id="sec-21-2-4"></a>
+<h2>21.2.4 流形上的坐标切向量</h2>
 <p>坐标图逆映射</p>
 <div class="tex">\varphi^{-1}:V\to U</div>
 <p>在 <span class="tex">q</span> 处的微分为</p>
@@ -289,7 +298,8 @@ d(\varphi^{-1})_q
 <p>则由链式法则</p>
 <div class="tex">\left.\frac{\partial}{\partial y^j}\right|_p
 =\gamma_{y^j}'(0).</div>
-<h3>21.2.5 从曲线切向量到导子的规范映射</h3>
+<a class="target" id="sec-21-2-5"></a>
+<h2>21.2.5 从曲线切向量到导子的规范映射</h2>
 <p>设 <span class="tex">M</span> 是实光滑流形，取 <span class="tex">p\in M</span>。令</p>
 <div class="tex">C_p^\infty(M)</div>
 <p>表示所有在 <span class="tex">p</span> 的某个开邻域定义的光滑实值函数芽组成的实代数。</p>
@@ -348,7 +358,8 @@ T_pM\to\operatorname{Der}_p(M)
 (f\circ\varphi^{-1})(u)
 \right|_{u=q}.
 }</div>
-<h3>21.2.6 坐标切向量对应导子作用在坐标函数上的结果</h3>
+<a class="target" id="sec-21-2-6"></a>
+<h2>21.2.6 坐标切向量对应导子作用在坐标函数上的结果</h2>
 <p>使用第 21.2.5 节的同构</p>
 <div class="tex">\mathscr D_p:T_pM\to\operatorname{Der}_p(M).</div>
 <p>对坐标函数 <span class="tex">x^k</span> 与 <span class="tex">y^k</span>，</p>
@@ -401,7 +412,8 @@ T_pM\to\operatorname{Der}_p(M)
 \left.\frac{\partial}{\partial y^n}\right|_p
 \right\}</div>
 <p>构成 <span class="tex">T_pM</span> 的一组实基。</p>
-<h3>21.3.1 <span class="tex">(J_0^{(n)})_q</span> 在实坐标切向量基上的公式</h3>
+<a class="target" id="sec-21-3-1"></a>
+<h2>21.3.1 <span class="tex">(J_0^{(n)})_q</span> 在实坐标切向量基上的公式</h2>
 <p>第 21.1.1.1 节已经对每个</p>
 <div class="tex">q\in\mathbb C^n</div>
 <p>定义实线性映射</p>
@@ -452,7 +464,8 @@ m_i^{(n)}
 -
 \left.\frac{\partial}{\partial x^j}\right|_q.
 }</div>
-<h3>21.3.2 <span class="tex">(J_0^{(n)})_q</span> 与模型向量乘以 <span class="tex">i</span> 的交换关系</h3>
+<a class="target" id="sec-21-3-2"></a>
+<h2>21.3.2 <span class="tex">(J_0^{(n)})_q</span> 与模型向量乘以 <span class="tex">i</span> 的交换关系</h2>
 <p>第 21.1.1.1 节的定义本身给出</p>
 <div class="tex">(J_0^{(n)})_q
 =
@@ -483,7 +496,8 @@ A_q^{(n)}(u)
 A_q^{(n)}(iu).
 }</div>
 <p>这就是“标准复结构对应模型向量乘以 <span class="tex">i</span>”的精确交换关系。</p>
-<h3>21.3.3 <span class="tex">\left((J_0^{(n)})_q\right)^2=-I</span></h3>
+<a class="target" id="sec-21-3-3"></a>
+<h2>21.3.3 <span class="tex">\left((J_0^{(n)})_q\right)^2=-I</span></h2>
 <p>由第 21.1.1.1 节的定义，</p>
 <div class="tex">(J_0^{(n)})_q
 =
@@ -516,7 +530,8 @@ A_q^{(n)}
 =
 -I_{T_q\mathbb C^n}.
 }</div>
-<h3>21.3.4 一般复流形上的复结构 <span class="tex">J_p</span></h3>
+<a class="target" id="sec-21-3-4"></a>
+<h2>21.3.4 一般复流形上的复结构 <span class="tex">J_p</span></h2>
 <p>现在设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，取</p>
 <div class="tex">p\in M,</div>
 <p>并选择复坐标图</p>
@@ -536,7 +551,8 @@ J_p
 <p>于是</p>
 <div class="tex">\boxed{J_p:T_pM\to T_pM.}</div>
 <p>这里 <span class="tex">J_p</span> 的输入与输出都是点 <span class="tex">p</span> 处的切向量；<span class="tex">J_p</span> 不作用在点 <span class="tex">p</span> 本身上。</p>
-<h3>21.3.5 <span class="tex">J_p</span> 的逐步作用</h3>
+<a class="target" id="sec-21-3-5"></a>
+<h2>21.3.5 <span class="tex">J_p</span> 的逐步作用</h2>
 <p>给定</p>
 <div class="tex">v\in T_pM,</div>
 <p>先通过</p>
@@ -555,7 +571,8 @@ J_p(v)
 <div class="tex">\boxed{
 d\varphi_p\circ J_p=(J_0^{(n)})_q\circ d\varphi_p.
 }</div>
-<h3>21.3.6 为什么局部坐标中有 <span class="tex">J_p(\partial/\partial x^j)=\partial/\partial y^j</span></h3>
+<a class="target" id="sec-21-3-6"></a>
+<h2>21.3.6 为什么局部坐标中有 <span class="tex">J_p(\partial/\partial x^j)=\partial/\partial y^j</span></h2>
 <p>根据坐标切向量定义，</p>
 <div class="tex">d\varphi_p
 \left(
@@ -616,7 +633,8 @@ J_p
 \left.\frac{\partial}{\partial x^j}\right|_p.
 }</div>
 <p>这两个公式描述的是 <span class="tex">J_p</span> 对切向量的作用，而不是对坐标点的作用。</p>
-<h3>21.3.7 整个复结构 <span class="tex">J</span> 作为切丛映射</h3>
+<a class="target" id="sec-21-3-7"></a>
+<h2>21.3.7 整个复结构 <span class="tex">J</span> 作为切丛映射</h2>
 <p>对每个 <span class="tex">p\in M</span> 都有一个线性映射</p>
 <div class="tex">J_p:T_pM\to T_pM.</div>
 <p>把它们合在一起，得到切丛映射</p>
@@ -624,7 +642,8 @@ J_p
 <p>若切丛元素写成 <span class="tex">(p,v)</span>，其中 <span class="tex">v\in T_pM</span>，则</p>
 <div class="tex">\boxed{J(p,v)=(p,J_pv).}</div>
 <p>因此 <span class="tex">J</span> 保持底点 <span class="tex">p</span> 不变，只变换该点处的切向量。</p>
-<h3>21.3.8 一般复流形上的 <span class="tex">J_p</span> 与标准空间上的 <span class="tex">(J_0^{(n)})_q</span> 的区别</h3>
+<a class="target" id="sec-21-3-8"></a>
+<h2>21.3.8 一般复流形上的 <span class="tex">J_p</span> 与标准空间上的 <span class="tex">(J_0^{(n)})_q</span> 的区别</h2>
 <p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，取</p>
 <div class="tex">p\in M.</div>
 <p>若</p>
@@ -664,7 +683,8 @@ d\varphi_p\circ J_p
 (J_0^{(n)})_q\circ d\varphi_p.
 }</div>
 <p>第二个公式表示：先在 <span class="tex">T_pM</span> 中应用 <span class="tex">J_p</span> 再送入坐标切空间，与先送入坐标切空间再应用标准复结构，得到同一个 <span class="tex">T_q\mathbb C^n</span> 中的切向量。</p>
-<h3>21.3.9 为什么必须证明坐标无关性</h3>
+<a class="target" id="sec-21-3-9"></a>
+<h2>21.3.9 为什么必须证明坐标无关性</h2>
 <p>第 21.3.8 节的公式使用了一张复坐标图</p>
 <div class="tex">\varphi:U\to V\subseteq\mathbb C^n.</div>
 <p>为了使</p>
@@ -691,7 +711,8 @@ dF_q\circ(J_0^{(n)})_q
 (J_0^{(n)})_r\circ dF_q.
 }</div>
 <p>第 21.3.10 节将把这条交换关系代入两张坐标图给出的定义公式。</p>
-<h3>21.3.10 <span class="tex">J_p</span> 的坐标无关性证明</h3>
+<a class="target" id="sec-21-3-10"></a>
+<h2>21.3.10 <span class="tex">J_p</span> 的坐标无关性证明</h2>
 <p>设</p>
 <div class="tex">\varphi:U\to V\subseteq\mathbb C^n</div>
 <p>和</p>
@@ -782,7 +803,8 @@ J_p^{(\varphi)}.
 J_p:T_pM\to T_pM.
 }</div>
 <p>所以 <span class="tex">J_p</span> 与复坐标图的选择无关。</p>
-<h3>21.4.1 切空间复化与规范嵌入映射</h3>
+<a class="target" id="sec-21-4-1"></a>
+<h2>21.4.1 切空间复化与规范嵌入映射</h2>
 <p>设 <span class="tex">p\in M</span>。实切空间</p>
 <div class="tex">T_pM</div>
 <p>是实向量空间。定义它的复化为</p>
@@ -812,7 +834,8 @@ v\otimes(\mu\lambda).</div>
 <div class="tex">\boxed{
 \dim_{\mathbb C}T_pM^{\mathbb C}=2n.
 }</div>
-<h3>21.4.2 复化的目的：使 <span class="tex">J_p</span> 的特征值存在于标量域中</h3>
+<a class="target" id="sec-21-4-2"></a>
+<h2>21.4.2 复化的目的：使 <span class="tex">J_p</span> 的特征值存在于标量域中</h2>
 <p>由第 21.3 节，</p>
 <div class="tex">J_p:T_pM\to T_pM</div>
 <p>满足</p>
@@ -835,7 +858,8 @@ J_p(v)\otimes\lambda.</div>
 <div class="tex">T_p^{1,0}M</div>
 <p>与</p>
 <div class="tex">T_p^{0,1}M.</div>
-<h3>21.5.1 Wirtinger 坐标切向量的点态定义</h3>
+<a class="target" id="sec-21-5-1"></a>
+<h2>21.5.1 Wirtinger 坐标切向量的点态定义</h2>
 <p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，取</p>
 <div class="tex">p\in M,</div>
 <p>并取包含 <span class="tex">p</span> 的复坐标图</p>
@@ -891,7 +915,8 @@ i\,
 \in
 T_pM^{\mathbb C}.</div>
 <p>定义中没有把实切向量直接等同于复化切向量；从 <span class="tex">T_pM</span> 到 <span class="tex">T_pM^{\mathbb C}</span> 的转换由 <span class="tex">\jmath_p</span> 明确完成。</p>
-<h3>21.5.2 复化切向量作用在复值函数上的明确定义，以及系数 <span class="tex">1/2</span> 的来源</h3>
+<a class="target" id="sec-21-5-2"></a>
+<h2>21.5.2 复化切向量作用在复值函数上的明确定义，以及系数 <span class="tex">1/2</span> 的来源</h2>
 <p>第 21.2.5 节定义实线性同构</p>
 <div class="tex">\mathscr D_p:
 T_pM\to\operatorname{Der}_p(M).</div>
@@ -971,7 +996,8 @@ i(i\delta_j^k)
 \delta_j^k.
 }</div>
 <p>系数 <span class="tex">1/2</span> 正是使这个配对得到 <span class="tex">\delta_j^k</span> 的系数。</p>
-<h3>21.5.3 复化导子作用在共轭坐标函数上的结果</h3>
+<a class="target" id="sec-21-5-3"></a>
+<h2>21.5.3 复化导子作用在共轭坐标函数上的结果</h2>
 <p>设 <span class="tex">M</span> 是复流形，取 <span class="tex">p\in M</span> 和包含 <span class="tex">p</span> 的复坐标图。使用第 21.5.2 节定义的</p>
 <div class="tex">\mathscr D_p^{\mathrm{comp}}.</div>
 <p>由</p>
@@ -1023,7 +1049,8 @@ i(-i\delta_j^k)
 \delta_j^k.
 }</div>
 <p>这些等式都是已经定义的复化导子作用，不把切向量本身与导子直接写成同一个对象。</p>
-<h3>21.5.4 Wirtinger 导数与 Cauchy--Riemann 方程</h3>
+<a class="target" id="sec-21-5-4"></a>
+<h2>21.5.4 Wirtinger 导数与 Cauchy--Riemann 方程</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，并设 <span class="tex">f:U\to\mathbb C</span> 是 <span class="tex">C^1</span> 映射。令</p>
 <div class="tex">\widetilde f
 =
@@ -1066,7 +1093,8 @@ f\text{ 在 }U\text{ 上全纯}
 \frac{\partial f}{\partial\bar z}=0
 \text{ 在 }U\text{ 上恒成立}.
 }</div>
-<h3>21.6.1 <span class="tex">J_p^{\mathbb C}</span> 与规范嵌入 <span class="tex">\jmath_p</span> 的交换关系</h3>
+<a class="target" id="sec-21-6-1"></a>
+<h2>21.6.1 <span class="tex">J_p^{\mathbb C}</span> 与规范嵌入 <span class="tex">\jmath_p</span> 的交换关系</h2>
 <p>第 21.4.2 节已经定义</p>
 <div class="tex">J_p^{\mathbb C}:T_pM^{\mathbb C}\to T_pM^{\mathbb C}</div>
 <p>满足</p>
@@ -1090,7 +1118,8 @@ J_p^{\mathbb C}\circ\jmath_p
 \jmath_p\circ J_p.
 }</div>
 <p>这条等式两边都是从 <span class="tex">T_pM</span> 到 <span class="tex">T_pM^{\mathbb C}</span> 的实线性映射。</p>
-<h3>21.6.2 <span class="tex">J_p^{\mathbb C}</span> 作用在 <span class="tex">\left.\partial/\partial z^j\right|_p</span> 上</h3>
+<a class="target" id="sec-21-6-2"></a>
+<h2>21.6.2 <span class="tex">J_p^{\mathbb C}</span> 作用在 <span class="tex">\left.\partial/\partial z^j\right|_p</span> 上</h2>
 <p>根据定义，</p>
 <div class="tex">\left.\frac{\partial}{\partial z^j}\right|_p
 =
@@ -1152,7 +1181,8 @@ i
 <p>是线性映射</p>
 <div class="tex">J_p^{\mathbb C}:T_pM^{\mathbb C}\to T_pM^{\mathbb C}</div>
 <p>对应特征值 <span class="tex">i</span> 的特征向量。</p>
-<h3>21.6.3 <span class="tex">J_p^{\mathbb C}</span> 作用在 <span class="tex">\left.\partial/\partial\bar z^j\right|_p</span> 上</h3>
+<a class="target" id="sec-21-6-3"></a>
+<h2>21.6.3 <span class="tex">J_p^{\mathbb C}</span> 作用在 <span class="tex">\left.\partial/\partial\bar z^j\right|_p</span> 上</h2>
 <p>由定义，</p>
 <div class="tex">\left.\frac{\partial}{\partial\bar z^j}\right|_p
 =
@@ -1197,7 +1227,8 @@ J_p^{\mathbb C}
 <p>所以</p>
 <div class="tex">\left.\frac{\partial}{\partial\bar z^j}\right|_p</div>
 <p>是 <span class="tex">J_p^{\mathbb C}</span> 对应特征值 <span class="tex">-i</span> 的特征向量。</p>
-<h3>21.7.1 定义 <span class="tex">T_p^{1,0}M</span></h3>
+<a class="target" id="sec-21-7-1"></a>
+<h2>21.7.1 定义 <span class="tex">T_p^{1,0}M</span></h2>
 <p>定义：</p>
 <div class="tex">\boxed{
 T_p^{1,0}M
@@ -1213,7 +1244,8 @@ T_p^{1,0}M
 }</div>
 <p>所以：</p>
 <div class="tex">\dim_{\mathbb C}T_p^{1,0}M=n.</div>
-<h3>21.7.2 定义 <span class="tex">T_p^{0,1}M</span></h3>
+<a class="target" id="sec-21-7-2"></a>
+<h2>21.7.2 定义 <span class="tex">T_p^{0,1}M</span></h2>
 <p>定义：</p>
 <div class="tex">\boxed{
 T_p^{0,1}M
@@ -1229,7 +1261,8 @@ T_p^{0,1}M
 }</div>
 <p>因此：</p>
 <div class="tex">\dim_{\mathbb C}T_p^{0,1}M=n.</div>
-<h3>21.7.3 复化切空间的直接分解、投影与对应子丛</h3>
+<a class="target" id="sec-21-7-3"></a>
+<h2>21.7.3 复化切空间的直接分解、投影与对应子丛</h2>
 <p>对任意 <span class="tex">V\in T_pM^{\mathbb C}</span>，定义</p>
 <div class="tex">V^{1,0}
 :=
@@ -1303,7 +1336,8 @@ U\to T^{0,1}M,
 q\mapsto
 \left.\frac{\partial}{\partial\bar z^j}\right|_q.</div>
 <p>因此不带底点的 <span class="tex">\partial/\partial z^j</span> 与 <span class="tex">\partial/\partial\bar z^j</span> 在局部张量场公式中表示这里已经定义的局部向量场，而不是省略底点后的单个切向量。</p>
-<h3>21.7.4 规范嵌入后的实坐标基向量如何恢复</h3>
+<a class="target" id="sec-21-7-4"></a>
+<h2>21.7.4 规范嵌入后的实坐标基向量如何恢复</h2>
 <p>由第 21.5.1 节，</p>
 <div class="tex">\left.\frac{\partial}{\partial z^j}\right|_p
 =
@@ -1358,7 +1392,8 @@ i
 <p>这些等式的两边都属于</p>
 <div class="tex">T_pM^{\mathbb C}.</div>
 <p>本节没有把 <span class="tex">T_pM</span> 中的实切向量与 <span class="tex">T_pM^{\mathbb C}</span> 中的向量直接写成相等。</p>
-<h3>21.8.1 具体例子：<span class="tex">\mathbb C^2</span> 在一个非零点处的切空间分解</h3>
+<a class="target" id="sec-21-8-1"></a>
+<h2>21.8.1 具体例子：<span class="tex">\mathbb C^2</span> 在一个非零点处的切空间分解</h2>
 <p>取复流形</p>
 <div class="tex">M=\mathbb C^2</div>
 <p>以及点</p>
@@ -1419,14 +1454,16 @@ B^1\left.\frac{\partial}{\partial\bar z^1}\right|_p
 +
 B^2\left.\frac{\partial}{\partial\bar z^2}\right|_p.
 }</div>
-<h3>21.9.1 <span class="tex">(1,0)</span> 与 <span class="tex">(0,1)</span> 名称将在余切空间中继续解释</h3>
+<a class="target" id="sec-21-9-1"></a>
+<h2>21.9.1 <span class="tex">(1,0)</span> 与 <span class="tex">(0,1)</span> 名称将在余切空间中继续解释</h2>
 <p>第 21.7.3 节已经定义复向量丛</p>
 <div class="tex">T^{1,0}M\to M,
 \qquad
 T^{0,1}M\to M.</div>
 <p>名称中的两个数字将在下一讲通过相应的余切子空间和外幂次数得到完整解释。</p>
 <p>本节不使用下一讲尚未定义的符号作正式论证。下一讲将先定义复化余切空间，再定义两个互补的余切子空间，最后从这些余切子空间的外幂构造具有两个次数的微分形式。</p>
-<h3>21.10.1 本讲总结</h3>
+<a class="target" id="sec-21-10-1"></a>
+<h2>21.10.1 本讲总结</h2>
 <p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，取任意点 <span class="tex">p\in M</span>。</p>
 <p>底层实切空间为</p>
 <div class="tex">T_pM,
@@ -1509,13 +1546,15 @@ T_p^{1,0}M
 \oplus
 T_p^{0,1}M.
 }</div>
-<h3>21.11.1 下一讲</h3>
+<a class="target" id="sec-21-11-1"></a>
+<h2>21.11.1 下一讲</h2>
 <p>下一讲首先定义点 <span class="tex">p</span> 处的复化余切空间及其中两个互补的复线性子空间，然后定义由这些子空间的外幂产生的双次数微分形式。</p>
 <p>在这些对象全部定义之后，才引入微分算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span>，并研究它们与外微分 <span class="tex">d</span> 的关系。</p>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="complex-20.html"><small>← 上一篇</small>Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></a><a href="complex-22.html"><small>下一篇 →</small>复余切空间与 <span class="tex">(p,q)</span>-形式</a></nav></article></main>
+   <nav class="turn"><a href="complex-20.html"><small>← 上一篇</small>20.0.1 第二十讲：Riemann 球面与 <span class="tex">\mathbb{CP}^1</span></a><a href="complex-22.html"><small>下一篇 →</small>22.0.1 第22讲：复余切空间与 <span class="tex">(p,q)</span>-形式</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

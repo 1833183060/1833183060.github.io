@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>重积分与变量替换 · 鸟哥的数学手记</title>
+<title>13. 多重 Riemann 积分 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,17 +11,19 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>多元微积分 · 7 篇</summary><div><a class="item " href="calculus-01.html"><em>01</em><span>欧氏空间和多元极限</span></a><a class="item " href="calculus-04.html"><em>02</em><span>从方向导数到链式法则</span></a><a class="item " href="calculus-06.html"><em>03</em><span>高阶微分、近似与极值</span></a><a class="item " href="calculus-10.html"><em>04</em><span>逆映射、隐函数与水平集</span></a><a class="item here" href="calculus-13.html"><em>05</em><span>重积分与变量替换</span></a><a class="item " href="calculus-16.html"><em>06</em><span>曲线积分与曲面积分</span></a><a class="item " href="calculus-18.html"><em>07</em><span>从 Green 公式到 Stokes 定理</span></a></div></details></aside>
+   <aside><details open><summary>多元微积分 · 9 篇</summary><div><a class="item " href="calculus-00.html"><span>数学分析：多元微积分主课程</span></a><a class="item " href="calculus-01.html"><span>1. 课程总路线</span></a><a class="item " href="calculus-04.html"><span>4. 偏导数、方向导数与全微分</span></a><a class="item " href="calculus-06.html"><span>6. 高阶导数、Hessian 与多线性形式</span></a><a class="item " href="calculus-10.html"><span>10. 逆函数定理</span></a><a class="item here" href="calculus-13.html"><span>13. 多重 Riemann 积分</span></a><a class="item " href="calculus-16.html"><span>16. 参数曲线与曲线积分</span></a><a class="item " href="calculus-18.html"><span>18. Green、Gauss 与 Stokes 定理</span></a><a class="item " href="calculus-21.html"><span>21. 后续可继续扩展的数学分析主线</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　05 </div>
-   <h1>重积分与变量替换</h1>
-   <h2>13　多重 Riemann 积分</h2>
-<h3>13.1 从区间推广到矩形</h3>
+   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　<a href="calculus.html">全文</a> </div>
+   <a class="target" id="sec-13"></a>
+<h1>13. 多重 Riemann 积分</h1>
+   <a class="target" id="sec-13-1"></a>
+<h2>13.1 从区间推广到矩形</h2>
 <p>在 <span class="tex">\mathbb R^n</span> 中，最基本积分区域是矩形</p>
 <div class="tex">R=[a_1,b_1]\times\cdots\times[a_n,b_n].</div>
 <p>将每个坐标区间分别分割，得到许多小矩形 <span class="tex">R_\alpha</span>。每个小矩形的 <span class="tex">n</span> 维体积记为</p>
 <div class="tex">|R_\alpha|.</div>
-<h3>13.2 Riemann 和</h3>
+<a class="target" id="sec-13-2"></a>
+<h2>13.2 Riemann 和</h2>
 <p>在每个 <span class="tex">R_\alpha</span> 中选择样本点 <span class="tex">\xi_\alpha</span>，定义</p>
 <div class="tex">S(P,f)=\sum_\alpha f(\xi_\alpha)|R_\alpha|.</div>
 <p>若分割网格趋于零时，所有允许的 Riemann 和趋于同一个实数，则定义</p>
@@ -30,10 +32,12 @@
 <div class="tex">\iint_R f(x,y)\,dx\,dy,</div>
 <p>三维中常写</p>
 <div class="tex">\iiint_R f(x,y,z)\,dx\,dy\,dz.</div>
-<h3>13.3 连续函数为什么可积</h3>
+<a class="target" id="sec-13-3"></a>
+<h2>13.3 连续函数为什么可积</h2>
 <p>若 <span class="tex">R</span> 是闭有界矩形，<span class="tex">f:R\to\mathbb R</span> 连续，则 <span class="tex">R</span> 紧，从而 <span class="tex">f</span> 在 <span class="tex">R</span> 上一致连续。</p>
 <p>因此给定 <span class="tex">\varepsilon&gt;0</span>，只要每个小矩形直径足够小，函数在其中的振幅都能统一控制，从而上下 Darboux 和之差趋于零。因此连续函数在闭矩形上 Riemann 可积。</p>
-<h3>13.4 一般有界区域</h3>
+<a class="target" id="sec-13-4"></a>
+<h2>13.4 一般有界区域</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span> 有界，取包含它的矩形 <span class="tex">R</span>。定义零延拓</p>
 <div class="tex">\widetilde f(x)=
 \begin{cases}
@@ -42,13 +46,17 @@ f(x),&amp;x\in\Omega,\\
 \end{cases}</div>
 <p>若 <span class="tex">\widetilde f</span> 在 <span class="tex">R</span> 上 Riemann 可积，则定义</p>
 <div class="tex">\int_\Omega f=\int_R\widetilde f.</div>
-<h3>13.5 Jordan 可测集</h3>
+<a class="target" id="sec-13-5"></a>
+<h2>13.5 Jordan 可测集</h2>
 <p>有界集合 <span class="tex">\Omega</span> 称为 Jordan 可测，如果它的边界</p>
 <div class="tex">\partial\Omega</div>
 <p>具有 Jordan 测度零。</p>
 <p>多元微积分里常见的分片光滑区域通常属于这一类。</p>
-<h2>14　Fubini 定理与累次积分</h2>
-<h3>14.1 矩形上的 Fubini 定理</h3>
+<hr>
+<a class="target" id="sec-14"></a>
+<h1>14. Fubini 定理与累次积分</h1>
+<a class="target" id="sec-14-1"></a>
+<h2>14.1 矩形上的 Fubini 定理</h2>
 <p>设</p>
 <div class="tex">f:[a,b]\times[c,d]\to\mathbb R</div>
 <p>连续，则</p>
@@ -63,7 +71,8 @@ f(x),&amp;x\in\Omega,\\
 =
 \int_c^d\left(\int_a^b f(x,y)\,dx\right)dy.
 }</div>
-<h3>14.2 内层积分先产生一个函数</h3>
+<a class="target" id="sec-14-2"></a>
+<h2>14.2 内层积分先产生一个函数</h2>
 <p>固定 <span class="tex">x</span> 后，</p>
 <div class="tex">y\mapsto f(x,y)</div>
 <p>是一元函数。因此</p>
@@ -71,7 +80,8 @@ f(x),&amp;x\in\Omega,\\
 <p>是一个关于 <span class="tex">x</span> 的新函数。外层积分才是</p>
 <div class="tex">\int_a^b g(x)\,dx.</div>
 <p>所以累次积分必须按照“先得到一个函数，再积分”的对象类型理解。</p>
-<h3>14.3 非矩形区域</h3>
+<a class="target" id="sec-14-3"></a>
+<h2>14.3 非矩形区域</h2>
 <p>若</p>
 <div class="tex">\Omega
 =
@@ -89,8 +99,11 @@ f(x),&amp;x\in\Omega,\\
 =
 \int_c^d\int_{\gamma(y)}^{\delta(y)}f(x,y)\,dx\,dy.</div>
 <p>交换次序的本质不是交换两个符号，而是重新描述同一个集合 <span class="tex">\Omega</span>。</p>
-<h2>15　变量替换与 Jacobian 行列式</h2>
-<h3>15.1 线性映射的体积缩放</h3>
+<hr>
+<a class="target" id="sec-15"></a>
+<h1>15. 变量替换与 Jacobian 行列式</h1>
+<a class="target" id="sec-15-1"></a>
+<h2>15.1 线性映射的体积缩放</h2>
 <p>设</p>
 <div class="tex">A:\mathbb R^n\to\mathbb R^n</div>
 <p>是可逆线性映射。对适当区域 <span class="tex">E</span>，有</p>
@@ -98,7 +111,8 @@ f(x),&amp;x\in\Omega,\\
 <p>因此</p>
 <div class="tex">|\det A|</div>
 <p>是 <span class="tex">n</span> 维体积缩放倍数；<span class="tex">\det A</span> 的符号还记录定向是否翻转。</p>
-<h3>15.2 非线性映射的局部体积变化</h3>
+<a class="target" id="sec-15-2"></a>
+<h2>15.2 非线性映射的局部体积变化</h2>
 <p>若</p>
 <div class="tex">\Phi:\mathbb R^n\to\mathbb R^n</div>
 <p>在 <span class="tex">u</span> 可微，则</p>
@@ -107,7 +121,8 @@ f(x),&amp;x\in\Omega,\\
 D\Phi(u)(h)+o(\|h\|).</div>
 <p>所以在足够小的尺度上，<span class="tex">\Phi</span> 由线性映射 <span class="tex">D\Phi(u)</span> 控制，局部体积缩放因子为</p>
 <div class="tex">|\det D\Phi(u)|.</div>
-<h3>15.3 变量替换公式</h3>
+<a class="target" id="sec-15-3"></a>
+<h2>15.3 变量替换公式</h2>
 <p>在适当的可微、单射和区域正则性条件下：</p>
 <div class="tex">\boxed{
 \int_{\Phi(U)} f(x)\,dx
@@ -125,7 +140,8 @@ f(\Phi(u))
 \frac{\partial(x,y)}{\partial(u,v)}
 \right|du\,dv.
 }</div>
-<h3>15.4 极坐标</h3>
+<a class="target" id="sec-15-4"></a>
+<h2>15.4 极坐标</h2>
 <p>定义</p>
 <div class="tex">\Phi(r,\theta)=(r\cos\theta,r\sin\theta).</div>
 <p>则</p>
@@ -140,12 +156,14 @@ f(\Phi(u))
 <p>因此</p>
 <div class="tex">\boxed{dx\,dy=r\,dr\,d\theta.}</div>
 <p>这里的 <span class="tex">r</span> 来自 Jacobian 行列式，而不是额外约定。</p>
-<h3>15.5 柱坐标</h3>
+<a class="target" id="sec-15-5"></a>
+<h2>15.5 柱坐标</h2>
 <p>取</p>
 <div class="tex">x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,</div>
 <p>则</p>
 <div class="tex">\boxed{dx\,dy\,dz=r\,dr\,d\theta\,dz.}</div>
-<h3>15.6 球坐标</h3>
+<a class="target" id="sec-15-6"></a>
+<h2>15.6 球坐标</h2>
 <p>采用约定</p>
 <div class="tex">x=\rho\sin\varphi\cos\theta,</div>
 <div class="tex">y=\rho\sin\varphi\sin\theta,</div>
@@ -160,10 +178,11 @@ dx\,dy\,dz
 =
 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta.
 }</div>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="calculus-10.html"><small>← 上一篇</small>逆映射、隐函数与水平集</a><a href="calculus-16.html"><small>下一篇 →</small>曲线积分与曲面积分</a></nav></article></main>
+   <nav class="turn"><a href="calculus-10.html"><small>← 上一篇</small>10. 逆函数定理</a><a href="calculus-16.html"><small>下一篇 →</small>16. 参数曲线与曲线积分</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

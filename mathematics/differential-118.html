@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>主丛、示性类与曲率 · 鸟哥的数学手记</title>
+<title>118. Principal bundle · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item here" href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item here" href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　18 </div>
-   <h1>主丛、示性类与曲率</h1>
-   <h2>118　Principal bundle</h2>
-<h3>118.1. Lie 群的前置定义与 principal bundle 定义</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-118"></a>
+<h1>118. Principal bundle</h1>
+   <a class="target" id="sec-118-1"></a>
+<h2>118.1. Lie 群的前置定义与 principal bundle 定义</h2>
 <p>由于 principal bundle 的定义依赖 Lie 群，而 Lie 群会在第 125 节再系统讨论，这里先给出本节所需的完整前置定义。</p>
 <p>一个 Lie 群 <span class="tex">G</span> 是同时具有群结构和光滑流形结构的集合，并要求乘法</p>
 <div class="tex">\operatorname{GroupMultiplication}:G\times G\to G,
@@ -51,7 +52,8 @@
 (\pi(p),hg).
 }</div>
 <p>因此每个 fiber 与 <span class="tex">G</span> 非典范微分同胚；它不是向量空间，除非额外结构使其如此。</p>
-<h3>118.2. Frame bundle</h3>
+<a class="target" id="sec-118-2"></a>
+<h2>118.2. Frame bundle</h2>
 <p>一个 <span class="tex">n</span> 维流形的 frame bundle：</p>
 <div class="tex">\operatorname{FrameBundle}(M)</div>
 <p>是 principal：</p>
@@ -69,7 +71,9 @@
 :=
 \{A\in \operatorname{OrthogonalGroup}(n):\det A=1\}.
 }</div>
-<h2>119　Principal connection</h2>
+<hr>
+<a class="target" id="sec-119"></a>
+<h1>119. Principal connection</h1>
 <p>设</p>
 <div class="tex">\pi:P\to M</div>
 <p>是 principal <span class="tex">G</span>-bundle，<span class="tex">e\in G</span> 是群 <span class="tex">G</span> 的单位元，并定义 Lie algebra 的底层向量空间为</p>
@@ -169,7 +173,9 @@ T_pP
 \operatorname{VerticalSubspace}_p(P).
 }</div>
 <p>给定 base manifold <span class="tex">M</span> 中的光滑曲线，可以要求其 lift 的速度始终属于相应的水平子空间；这样的 lift 称为 horizontal lift。由 horizontal lift 得到的 fiber 间比较就是 principal connection 所定义的平行移动。</p>
-<h2>120　Gauge transformation</h2>
+<hr>
+<a class="target" id="sec-120"></a>
+<h1>120. Gauge transformation</h1>
 <p>设</p>
 <div class="tex">\pi:P\to M</div>
 <p>是 principal <span class="tex">G</span>-bundle，<span class="tex">\omega\in\Omega^1(P;\mathfrak g)</span> 是第 119 节定义的 principal connection form。取开集 <span class="tex">U\subset M</span> 和两个局部 section</p>
@@ -289,7 +295,9 @@ g^*\operatorname{LeftMaurerCartanForm}.
 \right).
 }</div>
 <p>所以局部 connection form 的表达依赖局部 section，而曲率在改变局部 section 时按 adjoint action 变换。</p>
-<h2>121　Associated bundle</h2>
+<hr>
+<a class="target" id="sec-121"></a>
+<h1>121. Associated bundle</h1>
 <p>设</p>
 <div class="tex">\pi:P\to M</div>
 <p>是 principal <span class="tex">G</span>-bundle，<span class="tex">V</span> 是有限维实或复向量空间，并给定一个光滑线性表示</p>
@@ -318,8 +326,11 @@ frame bundle connection
 gauge field
 </code></pre>
 <p>之间的关系。</p>
-<h2>122　Chern--Weil 理论</h2>
-<h3>122.1. 设定</h3>
+<hr>
+<a class="target" id="sec-122"></a>
+<h1>122. Chern--Weil 理论</h1>
+<a class="target" id="sec-122-1"></a>
+<h2>122.1. 设定</h2>
 <p>设 <span class="tex">\pi:P\to M</span> 是 principal <span class="tex">G</span>-bundle，<span class="tex">\mathfrak g=T_eG</span> 是 Lie algebra，<span class="tex">\omega</span> 是 principal connection，<span class="tex">\Omega\in\Omega^2(P;\mathfrak g)</span> 是它的曲率 2-形式。固定正整数 <span class="tex">k</span>。设</p>
 <div class="tex">P_k:\underbrace{\mathfrak g\times\cdots\times\mathfrak g}_{k\text{ 个输入}}
 \to\mathbb R</div>
@@ -331,7 +342,8 @@ P_k\bigl(
 =
 P_k(A_1,\ldots,A_k).
 }</div>
-<h3>122.2. 由曲率构造的 <span class="tex">2k</span>-形式</h3>
+<a class="target" id="sec-122-2"></a>
+<h2>122.2. 由曲率构造的 <span class="tex">2k</span>-形式</h2>
 <p>在一个局部区域内，取 <span class="tex">\mathfrak g</span> 的一组基 <span class="tex">(E_a)_{a=1}^{r}</span>，把曲率唯一写成</p>
 <div class="tex">\Omega
 =
@@ -360,9 +372,12 @@ d\bigl(\operatorname{ChernWeilForm}_{P_k,\Omega}\bigr)=0,
 \in H^{2k}_{\mathrm{dR}}(M)
 }</div>
 <p>与所选择的 principal connection 无关。</p>
-<h3>122.3. 特征类</h3>
+<a class="target" id="sec-122-3"></a>
+<h2>122.3. 特征类</h2>
 <p>对适当结构群以及经过明确归一化的 invariant polynomial，上述闭形式给出 Chern classes、Pontryagin classes 或 Euler class 在实 de Rham 上同调中的代表。整数系数特征类本身属于整数上同调，不能把一个未经归一化的曲率多项式直接等同于整数特征类。</p>
-<h2>123　Euler class 与二维 Gauss--Bonnet 定理</h2>
+<hr>
+<a class="target" id="sec-123"></a>
+<h1>123. Euler class 与二维 Gauss--Bonnet 定理</h1>
 <p>设 <span class="tex">(M,g)</span> 是二维、紧、无边界、连通、定向黎曼流形。对每个 <span class="tex">p\in M</span>，令 <span class="tex">\operatorname{SectionalCurvature}_{g,p}(T_pM)</span> 为第 15.4 节定义的二维截面曲率。令 <span class="tex">\operatorname{RiemannianVolumeForm}_g</span> 为第 78 节定义的黎曼体积形式。令 <span class="tex">\chi(M)</span> 为底层拓扑空间的 Euler characteristic。</p>
 <p>Gauss--Bonnet 定理断言</p>
 <div class="tex">\boxed{
@@ -372,7 +387,8 @@ d\bigl(\operatorname{ChernWeilForm}_{P_k,\Omega}\bigr)=0,
 =
 2\pi\chi(M).
 }</div>
-<h2>124　高维 Gauss--Bonnet--Chern 定理</h2>
+<a class="target" id="sec-124"></a>
+<h1>124. 高维 Gauss--Bonnet--Chern 定理</h1>
 <p>设 <span class="tex">(M^{2m},g)</span> 是紧、无边界、定向的偶数维黎曼流形，<span class="tex">\nabla</span> 是 Levi-Civita 联络。由第 117 节的曲率 2-形式和 Pfaffian 构造得到一个全局 <span class="tex">2m</span>-形式，称为 Euler form，完整写作</p>
 <div class="tex">\operatorname{EulerForm}(TM,\nabla).</div>
 <p>Gauss--Bonnet--Chern 定理断言</p>
@@ -391,10 +407,11 @@ d\bigl(\operatorname{ChernWeilForm}_{P_k,\Omega}\bigr)=0,
 \operatorname{RiemannianVolumeForm}_g,
 }</div>
 <p>于是第 124 节退化为第 123 节的二维 Gauss--Bonnet 公式。</p>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-111.html"><small>← 上一篇</small>向量丛上的联络</a><a href="differential-125.html"><small>下一篇 →</small>李群与齐性空间</a></nav></article></main>
+   <nav class="turn"><a href="differential-111.html"><small>← 上一篇</small>111. 向量丛</a><a href="differential-125.html"><small>下一篇 →</small>125. Lie 群作为微分几何对象</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

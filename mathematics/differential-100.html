@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>完备性和比较定理 · 鸟哥的数学手记</title>
+<title>100. 测地完备性的进一步讨论 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item " href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item here" href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item " href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item here" href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　16 </div>
-   <h1>完备性和比较定理</h1>
-   <h2>100　测地完备性的进一步讨论</h2>
-<h3>100.1. 最大测地线</h3>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-100"></a>
+<h1>100. 测地完备性的进一步讨论</h1>
+   <a class="target" id="sec-100-1"></a>
+<h2>100.1. 最大测地线</h2>
 <p>每个初值：</p>
 <div class="tex">(p,v)\in TM</div>
 <p>都有唯一最大测地线：</p>
@@ -24,19 +25,24 @@
 <p>测地完备意味着：</p>
 <div class="tex">I_{p,v}=\mathbb R</div>
 <p>对所有初值成立。</p>
-<h3>100.2. 紧黎曼流形完备</h3>
+<a class="target" id="sec-100-2"></a>
+<h2>100.2. 紧黎曼流形完备</h2>
 <p>若 <span class="tex">M</span> 紧，则任意黎曼度量下：</p>
 <div class="tex">\boxed{
 M\text{ 测地完备}.
 }</div>
 <p>这是 Hopf–Rinow 的直接推论。</p>
-<h2>101　Convex normal neighborhood</h2>
+<hr>
+<a class="target" id="sec-101"></a>
+<h1>101. Convex normal neighborhood</h1>
 <p>对每一点 <span class="tex">p</span>，存在足够小邻域 <span class="tex">U</span>，使任意：</p>
 <div class="tex">q,r\in U</div>
 <p>之间存在唯一完全位于 <span class="tex">U</span> 内的最短测地线。</p>
 <p>这种 <span class="tex">U</span> 称为 strongly convex normal neighborhood。</p>
 <p>它提供了黎曼几何中的局部“直线段”结构。</p>
-<h2>102　Convexity radius</h2>
+<hr>
+<a class="target" id="sec-102"></a>
+<h1>102. Convexity radius</h1>
 <p>固定 <span class="tex">p\in M</span>。称开集 <span class="tex">U\subset M</span> strongly geodesically convex，如果任意 <span class="tex">q,r\in U</span> 之间存在唯一最短测地线段，并且该测地线段完全包含在 <span class="tex">U</span> 中。</p>
 <p>定义点 <span class="tex">p</span> 的 convexity radius 为</p>
 <div class="tex">\boxed{
@@ -52,7 +58,9 @@ M\text{ 测地完备}.
 \inf_{p\in M}\operatorname{ConvexityRadius}(p).
 }</div>
 <p>它与 injectivity radius、conjugate radius 有密切关系，但三者定义不同，不能直接混同。</p>
-<h2>103　Jacobi 场的进一步结构</h2>
+<hr>
+<a class="target" id="sec-103"></a>
+<h1>103. Jacobi 场的进一步结构</h1>
 <p>沿测地线 <span class="tex">\gamma</span>，Jacobi 方程：</p>
 <div class="tex">\frac{D^2J}{dt^2}
 +
@@ -71,7 +79,9 @@ R(J,\frac{d\gamma}{dt})\frac{d\gamma}{dt}
 <p>以及：</p>
 <div class="tex">J(t)=t\frac{d\gamma}{dt}(t)</div>
 <p>来自参数平移和缩放。</p>
-<h2>104　Index Form 的完整定义</h2>
+<hr>
+<a class="target" id="sec-104"></a>
+<h1>104. Index Form 的完整定义</h1>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，设</p>
 <div class="tex">\gamma:[a,b]\to M</div>
 <p>是使用仿射参数的测地线。设 <span class="tex">V,W</span> 是沿 <span class="tex">\gamma</span> 的分段光滑向量场，并满足</p>
@@ -126,7 +136,8 @@ W(t)
 \operatorname{IndexForm}_{\gamma}(V,V).
 }</div>
 <p>这与第 43 节是同一个公式；本节把它放在 Jacobi 场和 Morse index theorem 之前再次完整陈述，以便后续引用。</p>
-<h2>105　Morse index theorem</h2>
+<a class="target" id="sec-105"></a>
+<h1>105. Morse index theorem</h1>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，并设</p>
 <div class="tex">\gamma:[a,b]\to M</div>
 <p>是使用仿射参数的测地线。</p>
@@ -157,7 +168,8 @@ J(t)=0_{\gamma(t)}</div>
 <p>若终点 <span class="tex">\gamma(b)</span> 本身与 <span class="tex">\gamma(a)</span> 共轭，则
 <span class="tex">\operatorname{IndexForm}_{\gamma}</span> 的零空间维数等于终点共轭重数，而 Morse index 仍由开区间 <span class="tex">(a,b)</span> 中各共轭点的重数总和给出。</p>
 <p>因此，共轭点精确控制测地线能量二阶变分中负方向和零方向出现的方式。</p>
-<h2>106　Rauch 比较定理</h2>
+<a class="target" id="sec-106"></a>
+<h1>106. Rauch 比较定理</h1>
 <p>下面陈述一个常用的正交 Jacobi 场比较形式。</p>
 <p>设 <span class="tex">(M,g)</span> 和 <span class="tex">(\widetilde M,\widetilde g)</span> 是黎曼流形。设</p>
 <div class="tex">\gamma:[0,T]\to M</div>
@@ -238,7 +250,8 @@ J(t)
 \text{对每个 }t\in[0,T].
 }</div>
 <p>这个形式表达的几何事实是：在相同初始横向变化大小下，较大的正截面曲率使从同一点出发的邻近测地线更快聚焦。</p>
-<h2>107　Bonnet--Myers 定理</h2>
+<a class="target" id="sec-107"></a>
+<h1>107. Bonnet--Myers 定理</h1>
 <p>设 <span class="tex">(M^n,g)</span> 是连通、完备黎曼流形，并且 <span class="tex">n\ge2</span>。设 <span class="tex">k&gt;0</span> 是实常数。假设对每个 <span class="tex">p\in M</span> 和每个 <span class="tex">v\in T_pM</span>，都有</p>
 <div class="tex">\boxed{
 \operatorname{RicciCurvature}_{g,p}(v,v)
@@ -254,7 +267,9 @@ J(t)
 \frac{\pi}{\sqrt{k}}.
 }</div>
 <p>此外 <span class="tex">M</span> 是紧流形，并且其基本群 <span class="tex">\pi_1(M)</span> 是有限群。这里把 Ricci 下界逐点写在切向量上，因此没有使用两个 <span class="tex">(0,2)</span> 型张量之间的不等号作为未说明的简写。</p>
-<h2>108　Cartan--Hadamard 定理</h2>
+<hr>
+<a class="target" id="sec-108"></a>
+<h1>108. Cartan--Hadamard 定理</h1>
 <p>设 <span class="tex">(M^n,g)</span> 是连通、完备、单连通黎曼流形，并且对每个 <span class="tex">p\in M</span> 和每个二维线性子空间 <span class="tex">\sigma\subset T_pM</span>，</p>
 <div class="tex">\operatorname{SectionalCurvature}_{g,p}(\sigma)\le0.</div>
 <p>那么对任意 <span class="tex">p\in M</span>，指数映射</p>
@@ -272,7 +287,9 @@ E(a^1,\ldots,a^n)=\sum_{i=1}^{n}a^ie_i.</div>
 }</div>
 <p>是一个明确的全局微分同胚。因此 <span class="tex">M</span> 的底层光滑流形可以通过这个具体映射与 <span class="tex">\mathbb R^n</span> 比较，而不需要只写一个抽象同构符号。</p>
 <p>此外，<span class="tex">M</span> 没有共轭点，并且任意两点之间存在唯一最短测地线。</p>
-<h2>109　Bishop--Gromov 体积比较定理</h2>
+<hr>
+<a class="target" id="sec-109"></a>
+<h1>109. Bishop--Gromov 体积比较定理</h1>
 <p>设 <span class="tex">(M^n,g)</span> 是连通、完备黎曼流形，<span class="tex">k\in\mathbb R</span>。假设对每个 <span class="tex">p\in M</span> 和每个 <span class="tex">v\in T_pM</span>，</p>
 <div class="tex">\boxed{
 \operatorname{RicciCurvature}_{g,p}(v,v)
@@ -328,7 +345,9 @@ r\longmapsto
 \le
 \operatorname{ModelBallVolume}_{n,k}(r).
 }</div>
-<h2>110　Toponogov 比较定理</h2>
+<hr>
+<a class="target" id="sec-110"></a>
+<h1>110. Toponogov 比较定理</h1>
 <p>设 <span class="tex">(M,g)</span> 是连通、完备黎曼流形，<span class="tex">k\in\mathbb R</span>。假设对每个 <span class="tex">p\in M</span> 和每个二维线性子空间 <span class="tex">\sigma\subset T_pM</span>，都有</p>
 <div class="tex">\boxed{
 \operatorname{SectionalCurvature}_{g,p}(\sigma)\ge k.
@@ -336,10 +355,11 @@ r\longmapsto
 <p>取 <span class="tex">M</span> 中三个点，并用三条最短测地线段连接它们，得到一个测地三角形。设三条边的长度分别为 <span class="tex">a,b,c</span>。如果 <span class="tex">k&gt;0</span>，再要求该三角形处在常曲率 <span class="tex">k</span> 模型空间的标准比较范围内，例如周长严格小于 <span class="tex">2\pi/\sqrt{k}</span>。</p>
 <p>在二维、单连通、常截面曲率等于 <span class="tex">k</span> 的模型空间中，取一个三边长度也分别为 <span class="tex">a,b,c</span> 的比较三角形。Toponogov 定理断言：原三角形的每一个内角都不小于比较三角形中与它对应的内角。</p>
 <p>完整形式还给出边上对应点之间的距离比较；以后如果使用该形式，会在使用处给出两条边的具体参数化和完整距离不等式。</p>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-89.html"><small>← 上一篇</small>子流形与法丛</a><a href="differential-111.html"><small>下一篇 →</small>向量丛上的联络</a></nav></article></main>
+   <nav class="turn"><a href="differential-89.html"><small>← 上一篇</small>89. 一般黎曼子流形几何</a><a href="differential-111.html"><small>下一篇 →</small>111. 向量丛</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

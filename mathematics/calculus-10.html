@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>逆映射、隐函数与水平集 · 鸟哥的数学手记</title>
+<title>10. 逆函数定理 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,13 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>多元微积分 · 7 篇</summary><div><a class="item " href="calculus-01.html"><em>01</em><span>欧氏空间和多元极限</span></a><a class="item " href="calculus-04.html"><em>02</em><span>从方向导数到链式法则</span></a><a class="item " href="calculus-06.html"><em>03</em><span>高阶微分、近似与极值</span></a><a class="item here" href="calculus-10.html"><em>04</em><span>逆映射、隐函数与水平集</span></a><a class="item " href="calculus-13.html"><em>05</em><span>重积分与变量替换</span></a><a class="item " href="calculus-16.html"><em>06</em><span>曲线积分与曲面积分</span></a><a class="item " href="calculus-18.html"><em>07</em><span>从 Green 公式到 Stokes 定理</span></a></div></details></aside>
+   <aside><details open><summary>多元微积分 · 9 篇</summary><div><a class="item " href="calculus-00.html"><span>数学分析：多元微积分主课程</span></a><a class="item " href="calculus-01.html"><span>1. 课程总路线</span></a><a class="item " href="calculus-04.html"><span>4. 偏导数、方向导数与全微分</span></a><a class="item " href="calculus-06.html"><span>6. 高阶导数、Hessian 与多线性形式</span></a><a class="item here" href="calculus-10.html"><span>10. 逆函数定理</span></a><a class="item " href="calculus-13.html"><span>13. 多重 Riemann 积分</span></a><a class="item " href="calculus-16.html"><span>16. 参数曲线与曲线积分</span></a><a class="item " href="calculus-18.html"><span>18. Green、Gauss 与 Stokes 定理</span></a><a class="item " href="calculus-21.html"><span>21. 后续可继续扩展的数学分析主线</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　04 </div>
-   <h1>逆映射、隐函数与水平集</h1>
-   <h2>10　逆函数定理</h2>
-<h3>10.1 定理</h3>
+   <div class="eyebrow"><a href="index.html#calculus">多元微积分</a>　/　<a href="calculus.html">全文</a> </div>
+   <a class="target" id="sec-10"></a>
+<h1>10. 逆函数定理</h1>
+   <a class="target" id="sec-10-1"></a>
+<h2>10.1 定理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 为开集，</p>
 <div class="tex">F:U\to\mathbb R^n,
 \qquad
@@ -39,7 +40,8 @@ F\in C^1(U).</div>
 <p>这里</p>
 <div class="tex">DF(G(y)):\mathbb R^n\to\mathbb R^n</div>
 <p>是可逆线性映射，而右边的上标 <span class="tex">(-1)</span> 表示该线性映射的逆映射，不表示集合的原像。</p>
-<h3>10.2 标准化</h3>
+<a class="target" id="sec-10-2"></a>
+<h2>10.2 标准化</h2>
 <p>令</p>
 <div class="tex">A:=DF(a):\mathbb R^n\to\mathbb R^n,
 \qquad
@@ -99,7 +101,8 @@ I_{\mathbb R^n}.</div>
 <div class="tex">\boxed{
 DH(0)=I_{\mathbb R^n}.
 }</div>
-<h3>10.3 直接从可微定义验证 <span class="tex">DH(0)=I_{\mathbb R^n}</span></h3>
+<a class="target" id="sec-10-3"></a>
+<h2>10.3 直接从可微定义验证 <span class="tex">DH(0)=I_{\mathbb R^n}</span></h2>
 <p>由</p>
 <div class="tex">F(a+h)-F(a)
 =
@@ -120,7 +123,8 @@ h+A^{-1}r(h).</div>
 \to0.</div>
 <p>故导数为 <span class="tex">\mathbb R^n</span> 上的恒等线性映射：</p>
 <div class="tex">DH(0)=I_{\mathbb R^n}.</div>
-<h3>10.4 标准情形的局部控制</h3>
+<a class="target" id="sec-10-4"></a>
+<h2>10.4 标准情形的局部控制</h2>
 <p>在标准情形</p>
 <div class="tex">F(0)=0,\qquad DF(0)=I_{\mathbb R^n}</div>
 <p>下，由 <span class="tex">DF</span> 连续，可选 <span class="tex">r&gt;0</span>，使得</p>
@@ -137,7 +141,8 @@ h+A^{-1}r(h).</div>
 \le
 \frac32\|x-y\|.</div>
 <p>因此 <span class="tex">F</span> 在该小球中单射。</p>
-<h3>10.5 压缩映射构造局部逆</h3>
+<a class="target" id="sec-10-5"></a>
+<h2>10.5 压缩映射构造局部逆</h2>
 <p>要求解</p>
 <div class="tex">F(x)=z,</div>
 <p>定义</p>
@@ -152,7 +157,8 @@ T_z(x)=x.</div>
 \frac12\|x-y\|.</div>
 <p>对足够小的 <span class="tex">z</span>，<span class="tex">T_z</span> 把闭球映入自身。</p>
 <p>由 Banach 压缩映射原理，每个足够小的 <span class="tex">z</span> 对应唯一 <span class="tex">x</span>，从而得到局部反函数。</p>
-<h3>10.6 反函数导数</h3>
+<a class="target" id="sec-10-6"></a>
+<h2>10.6 反函数导数</h2>
 <p>设局部反函数为 <span class="tex">G</span>。由</p>
 <div class="tex">F(G(z))=z</div>
 <p>以及可微定义，可证明</p>
@@ -166,8 +172,11 @@ DF(G(z))\circ DG(z)
 =
 I</div>
 <p>推出。</p>
-<h2>11　隐函数定理</h2>
-<h3>11.1 二维版本</h3>
+<hr>
+<a class="target" id="sec-11"></a>
+<h1>11. 隐函数定理</h1>
+<a class="target" id="sec-11-1"></a>
+<h2>11.1 二维版本</h2>
 <p>设</p>
 <div class="tex">F:\mathbb R^2\to\mathbb R</div>
 <p>在 <span class="tex">(a,b)</span> 附近属于 <span class="tex">C^1</span>，并满足</p>
@@ -181,7 +190,8 @@ I</div>
 <div class="tex">F(x,y)=0
 \iff
 y=\varphi(x).</div>
-<h3>11.2 从逆函数定理构造隐函数</h3>
+<a class="target" id="sec-11-2"></a>
+<h2>11.2 从逆函数定理构造隐函数</h2>
 <p>定义</p>
 <div class="tex">\Phi(x,y)
 =
@@ -196,7 +206,8 @@ F_x(x,y)&amp;F_y(x,y)
 <p>所以</p>
 <div class="tex">\det J_\Phi(a,b)=F_y(a,b)\neq0.</div>
 <p>由逆函数定理，<span class="tex">\Phi</span> 在 <span class="tex">(a,b)</span> 附近有局部反函数。</p>
-<h3>11.3 为什么反函数可写成 <span class="tex">(u,\psi(u,v))</span></h3>
+<a class="target" id="sec-11-3"></a>
+<h2>11.3 为什么反函数可写成 <span class="tex">(u,\psi(u,v))</span></h2>
 <p>先一般写成</p>
 <div class="tex">\Phi^{-1}(u,v)
 =
@@ -218,7 +229,8 @@ F(\alpha(u,v),\beta(u,v))
 =
 (u,\psi(u,v)).
 }</div>
-<h3>11.4 为什么 <span class="tex">(x,y)=\Phi^{-1}(x,0)</span></h3>
+<a class="target" id="sec-11-4"></a>
+<h2>11.4 为什么 <span class="tex">(x,y)=\Phi^{-1}(x,0)</span></h2>
 <p>若</p>
 <div class="tex">F(x,y)=0,</div>
 <p>则</p>
@@ -245,7 +257,8 @@ F(\alpha(u,v),\beta(u,v))
 <div class="tex">\varphi(x)=\psi(x,0),</div>
 <p>即得</p>
 <div class="tex">y=\varphi(x).</div>
-<h3>11.5 为什么 <span class="tex">\varphi</span> 定义在一个开区间上</h3>
+<a class="target" id="sec-11-5"></a>
+<h2>11.5 为什么 <span class="tex">\varphi</span> 定义在一个开区间上</h2>
 <p>逆函数定理给出的值域邻域 <span class="tex">W</span> 是 <span class="tex">(a,0)</span> 的开邻域。</p>
 <p>因此存在 <span class="tex">\varepsilon&gt;0</span>，使得</p>
 <div class="tex">B((a,0),\varepsilon)\subseteq W.</div>
@@ -257,7 +270,8 @@ F(\alpha(u,v),\beta(u,v))
 <div class="tex">I=(a-\varepsilon,a+\varepsilon).</div>
 <p>对每个 <span class="tex">x\in I</span>，<span class="tex">\Phi^{-1}(x,0)</span> 都有定义。</p>
 <p>这就是隐函数定义域是一个开区间的来源。</p>
-<h3>11.6 为什么可以对 <span class="tex">F(x,\varphi(x))=0</span> 求导</h3>
+<a class="target" id="sec-11-6"></a>
+<h2>11.6 为什么可以对 <span class="tex">F(x,\varphi(x))=0</span> 求导</h2>
 <p>隐函数定理保证：</p>
 <div class="tex">F(x,\varphi(x))=0
 \qquad
@@ -289,7 +303,8 @@ F_y(x,\varphi(x))\varphi'(x)
 \frac{F_x(x,\varphi(x))}
 {F_y(x,\varphi(x))}.
 }</div>
-<h3>11.7 与单点解的区别</h3>
+<a class="target" id="sec-11-7"></a>
+<h2>11.7 与单点解的区别</h2>
 <p>对任意给定的 <span class="tex">F,\varphi</span>，函数</p>
 <div class="tex">x\mapsto F(x,\varphi(x))</div>
 <p>的零点集可以是单点、有限集、区间或更复杂的集合。</p>
@@ -302,7 +317,8 @@ F_y(x,\varphi(x))\varphi'(x)
 <p>而</p>
 <div class="tex">F(x,\varphi(x))\equiv0</div>
 <p>是在邻域上的恒等式，可以求导。</p>
-<h3>11.8 多变量版本</h3>
+<a class="target" id="sec-11-8"></a>
+<h2>11.8 多变量版本</h2>
 <p>设</p>
 <div class="tex">x\in\mathbb R^n,
 \qquad
@@ -325,8 +341,11 @@ D\varphi(x)
 \bigl(D_yF(x,\varphi(x))\bigr)^{-1}
 D_xF(x,\varphi(x)).
 }</div>
-<h2>12　正则值定理与水平集</h2>
-<h3>12.1 水平集</h3>
+<hr>
+<a class="target" id="sec-12"></a>
+<h1>12. 正则值定理与水平集</h1>
+<a class="target" id="sec-12-1"></a>
+<h2>12.1 水平集</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，并设</p>
 <div class="tex">F:U\to\mathbb R^m</div>
 <p>为一个映射。给定</p>
@@ -344,7 +363,8 @@ D_xF(x,\varphi(x)).
 =
 \{(x,y,z)\in U:x^2+y^2+z^2=R^2\},</div>
 <p>即半径为 <span class="tex">R</span> 的球面。</p>
-<h3>12.2 正则点与正则值</h3>
+<a class="target" id="sec-12-2"></a>
+<h2>12.2 正则点与正则值</h2>
 <p>设 <span class="tex">F</span> 在 <span class="tex">p</span> 可微。若</p>
 <div class="tex">DF(p):\mathbb R^n\to\mathbb R^m</div>
 <p>是满射，则称 <span class="tex">p</span> 是 <span class="tex">F</span> 的正则点。</p>
@@ -355,7 +375,8 @@ D_xF(x,\varphi(x)).
 <div class="tex">DF(p)\neq0.</div>
 <p>借助欧氏内积，也等价于</p>
 <div class="tex">\nabla F(p)\neq0.</div>
-<h3>12.3 正则值定理</h3>
+<a class="target" id="sec-12-3"></a>
+<h2>12.3 正则值定理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，并设</p>
 <div class="tex">F:U\to\mathbb R^m</div>
 <p>属于 <span class="tex">C^1</span>。若 <span class="tex">c\in\mathbb R^m</span> 是正则值，则水平集</p>
@@ -364,7 +385,8 @@ D_xF(x,\varphi(x)).
 <div class="tex">n-m</div>
 <p>的光滑子流形。</p>
 <p>这个结论本质上来自隐函数定理：满秩条件保证可以从方程组中局部解出 <span class="tex">m</span> 个变量，留下 <span class="tex">n-m</span> 个自由变量。</p>
-<h3>12.4 切空间为什么是核</h3>
+<a class="target" id="sec-12-4"></a>
+<h2>12.4 切空间为什么是核</h2>
 <p>对任意</p>
 <div class="tex">p\in M_c,</div>
 <p>正则水平集的切空间满足</p>
@@ -400,10 +422,11 @@ T_pM_c
 <p>所以</p>
 <div class="tex">\operatorname{Im}DX(u)\subseteq\ker DF(X(u)).</div>
 <p>而两边维数均为 <span class="tex">n-m</span>，故相等。</p>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="calculus-06.html"><small>← 上一篇</small>高阶微分、近似与极值</a><a href="calculus-13.html"><small>下一篇 →</small>重积分与变量替换</a></nav></article></main>
+   <nav class="turn"><a href="calculus-06.html"><small>← 上一篇</small>6. 高阶导数、Hessian 与多线性形式</a><a href="calculus-13.html"><small>下一篇 →</small>13. 多重 Riemann 积分</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

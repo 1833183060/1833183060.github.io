@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>割迹与最短性 · 鸟哥的数学手记</title>
+<title>46. 沿单位方向的割时间与割点 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,12 +11,12 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>微分几何 · 20 篇</summary><div><a class="item " href="differential-01.html"><em>01</em><span>切空间与第一基本形式</span></a><a class="item " href="differential-06.html"><em>02</em><span>法向量与曲面弯曲</span></a><a class="item " href="differential-11.html"><em>03</em><span>联络、平行移动与曲率</span></a><a class="item " href="differential-16.html"><em>04</em><span>从圆柱到球面的测地线</span></a><a class="item " href="differential-21.html"><em>05</em><span>曲线能量与第一变分</span></a><a class="item " href="differential-26.html"><em>06</em><span>指数映射与正规坐标</span></a><a class="item " href="differential-33.html"><em>07</em><span>距离、完备性和 Jacobi 场</span></a><a class="item " href="differential-40.html"><em>08</em><span>共轭点与第二变分</span></a><a class="item here" href="differential-46.html"><em>09</em><span>割迹与最短性</span></a><a class="item " href="differential-55.html"><em>10</em><span>光滑流形与映射</span></a><a class="item " href="differential-61.html"><em>11</em><span>切丛、流与李导数</span></a><a class="item " href="differential-66.html"><em>12</em><span>微分形式、积分与上同调</span></a><a class="item " href="differential-75.html"><em>13</em><span>分布、梯度与散度</span></a><a class="item " href="differential-82.html"><em>14</em><span>曲率张量与收缩</span></a><a class="item " href="differential-89.html"><em>15</em><span>子流形与法丛</span></a><a class="item " href="differential-100.html"><em>16</em><span>完备性和比较定理</span></a><a class="item " href="differential-111.html"><em>17</em><span>向量丛上的联络</span></a><a class="item " href="differential-118.html"><em>18</em><span>主丛、示性类与曲率</span></a><a class="item " href="differential-125.html"><em>19</em><span>李群与齐性空间</span></a><a class="item " href="differential-131.html"><em>20</em><span>几何结构的分支</span></a></div></details></aside>
+   <aside><details open><summary>微分几何 · 27 篇</summary><div><a class="item " href="differential-00.html"><span>微分几何课程主文件</span></a><a class="item " href="differential-01.html"><span>1. 从曲面开始</span></a><a class="item " href="differential-06.html"><span>6. 法向量与 Gauss 映射</span></a><a class="item " href="differential-11.html"><span>11. Levi-Civita 联络</span></a><a class="item " href="differential-16.html"><span>16. 测地线</span></a><a class="item " href="differential-21.html"><span>21. 曲线长度与曲线能量</span></a><a class="item " href="differential-26.html"><span>26. 指数映射</span></a><a class="item " href="differential-33.html"><span>33. 黎曼距离与距离函数</span></a><a class="item " href="differential-40.html"><span>40. Jacobi 场与指数映射的微分</span></a><a class="item here" href="differential-46.html"><span>46. 沿单位方向的割时间与割点</span></a><a class="item " href="differential-53.html"><span>53. 后续进一步学习方向</span></a><a class="item " href="differential-54.html"><span>54. 当前课程状态</span></a><a class="item " href="differential-55.html"><span>55. 光滑流形基础的系统展开</span></a><a class="item " href="differential-61.html"><span>61. 切丛</span></a><a class="item " href="differential-66.html"><span>66. 微分形式与外代数</span></a><a class="item " href="differential-75.html"><span>75. 光滑分布</span></a><a class="item " href="differential-82.html"><span>82. Levi-Civita 联络的 Koszul 公式</span></a><a class="item " href="differential-89.html"><span>89. 一般黎曼子流形几何</span></a><a class="item " href="differential-100.html"><span>100. 测地完备性的进一步讨论</span></a><a class="item " href="differential-111.html"><span>111. 向量丛</span></a><a class="item " href="differential-118.html"><span>118. Principal bundle</span></a><a class="item " href="differential-125.html"><span>125. Lie 群作为微分几何对象</span></a><a class="item " href="differential-131.html"><span>131. Symplectic geometry</span></a><a class="item " href="differential-142.html"><span>142. 什么叫“完整版”</span></a><a class="item " href="differential-143.html"><span>143. 建议学习顺序</span></a><a class="item " href="differential-144.html"><span>144. 后续维护原则</span></a><a class="item " href="differential-145.html"><span>145. 总结</span></a></div></details></aside>
    <article>
-   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　09 </div>
-   <h1>割迹与最短性</h1>
-   <h2>46　沿单位方向的割时间与割点</h2>
-<p>设 <span class="tex">(M,g)</span> 是连通、完备黎曼流形，固定 <span class="tex">p\in M</span>。取单位向量</p>
+   <div class="eyebrow"><a href="index.html#differential">微分几何</a>　/　<a href="differential.html">全文</a> </div>
+   <a class="target" id="sec-46"></a>
+<h1>46. 沿单位方向的割时间与割点</h1>
+   <p>设 <span class="tex">(M,g)</span> 是连通、完备黎曼流形，固定 <span class="tex">p\in M</span>。取单位向量</p>
 <div class="tex">v\in T_pM,
 \qquad
 \|v\|_{g,p}=1.</div>
@@ -45,7 +45,8 @@ d_g\!\left(p,\gamma_v(t)\right)=t
 }</div>
 <p>称为从 <span class="tex">p</span> 沿单位方向 <span class="tex">v</span> 的割点。</p>
 <p>割点描述的是：沿当前方向继续延长时，这条测地线第一次不能继续作为从 <span class="tex">p</span> 出发的全局最短路径的临界位置。这个概念本身不等同于指数映射微分退化。</p>
-<h2>47　割迹</h2>
+<a class="target" id="sec-47"></a>
+<h1>47. 割迹</h1>
 <p>设 <span class="tex">(M,g)</span> 是连通、完备黎曼流形，固定 <span class="tex">p\in M</span>。定义 <span class="tex">p</span> 的割迹为</p>
 <div class="tex">\boxed{
 \operatorname{CutLocus}_p
@@ -58,7 +59,8 @@ v\in T_pM,\;
 \right\}.
 }</div>
 <p>因此 <span class="tex">\operatorname{CutLocus}_p</span> 是 <span class="tex">M</span> 的一个子集。它记录从 <span class="tex">p</span> 出发的各个单位速度测地线沿不同方向第一次失去全局最短性的终点。</p>
-<h2>48　标准球面的割迹</h2>
+<a class="target" id="sec-48"></a>
+<h1>48. 标准球面的割迹</h1>
 <p>设 <span class="tex">S_R^2(c)\subset\mathbb R^3</span> 是第 27 节定义的半径 <span class="tex">R&gt;0</span>、球心 <span class="tex">c</span> 的标准球面，并使用诱导黎曼度量。固定</p>
 <div class="tex">p\in S_R^2(c).</div>
 <p>从 <span class="tex">p</span> 出发的所有单位速度大圆测地线在距离 <span class="tex">\pi R</span> 处到达同一个对踵点</p>
@@ -71,8 +73,10 @@ v\in T_pM,\;
 \{2c-p\}.
 }</div>
 <p>在标准球面上，这个对踵点同时也是 <span class="tex">p</span> 的第一个共轭点。但是在一般黎曼流形上，割点和共轭点是两个不同概念。</p>
-<h2>49　割点与共轭点的区别</h2>
-<h3>49.1. 共轭点是指数映射微分的局部退化</h3>
+<a class="target" id="sec-49"></a>
+<h1>49. 割点与共轭点的区别</h1>
+<a class="target" id="sec-49-1"></a>
+<h2>49.1. 共轭点是指数映射微分的局部退化</h2>
 <p>按照第 41.2 节，若</p>
 <div class="tex">q=\exp_p(v),</div>
 <p>则 <span class="tex">q</span> 与 <span class="tex">p</span> 沿对应径向测地线共轭，当且仅当</p>
@@ -80,12 +84,14 @@ v\in T_pM,\;
 T_v(T_pM)\to T_qM</div>
 <p>不是线性同构。</p>
 <p>所以共轭点描述的是指数映射的<strong>局部微分退化</strong>。</p>
-<h3>49.2. 割点是全局最短性的失效</h3>
+<a class="target" id="sec-49-2"></a>
+<h2>49.2. 割点是全局最短性的失效</h2>
 <p>按照第 46 节，割点通过等式</p>
 <div class="tex">d_g\!\left(p,\gamma_v(t)\right)=t</div>
 <p>能够保持到多远来定义。</p>
 <p>所以割点描述的是测地线的<strong>全局最短性</strong>何时失效。</p>
-<h3>49.3. 两种机制</h3>
+<a class="target" id="sec-49-3"></a>
+<h2>49.3. 两种机制</h2>
 <p>一条从 <span class="tex">p</span> 出发的测地线到达割点时，典型机制包括：</p>
 <ol>
 <li>终点成为共轭点，使指数映射微分发生局部退化；</li>
@@ -94,7 +100,8 @@ T_v(T_pM)\to T_qM</div>
 <p>因此一般不能把</p>
 <div class="tex">\operatorname{CutLocus}_p</div>
 <p>与共轭点集合写成同一个对象。</p>
-<h2>50　单射半径</h2>
+<a class="target" id="sec-50"></a>
+<h1>50. 单射半径</h1>
 <p>固定黎曼流形 <span class="tex">(M,g)</span> 中的点 <span class="tex">p\in M</span>。对 <span class="tex">r&gt;0</span>，定义 <span class="tex">T_pM</span> 中以零向量 <span class="tex">0_p</span> 为中心、半径为 <span class="tex">r</span> 的开球</p>
 <div class="tex">\boxed{
 \operatorname{OpenBall}_{g,p}(0_p,r)
@@ -129,7 +136,8 @@ r&gt;0:
 \operatorname{InjectivityRadius}(p).
 }</div>
 <p>它衡量指数映射在多大统一尺度内仍然能够提供唯一的正规坐标描述。</p>
-<h2>51　曲率、Jacobi 场、共轭点与割迹的统一图景</h2>
+<a class="target" id="sec-51"></a>
+<h1>51. 曲率、Jacobi 场、共轭点与割迹的统一图景</h1>
 <p>可以把后半段主线总结成：</p>
 <pre><code class="language-text">curvature
    ↓
@@ -155,7 +163,9 @@ multiple-geodesic mechanism
         ↓
 cut locus
 </code></pre>
-<h2>52　一个完整的测地几何主线</h2>
+<hr>
+<a class="target" id="sec-52"></a>
+<h1>52. 一个完整的测地几何主线</h1>
 <p>从 Levi-Civita 联络开始：</p>
 <div class="tex">\nabla</div>
 <p>定义了：</p>
@@ -202,10 +212,11 @@ R
 \to
 \text{global geometry}.
 }</div>
+<hr>
 
 
 
 
-   <nav class="turn"><a href="differential-40.html"><small>← 上一篇</small>共轭点与第二变分</a><a href="differential-55.html"><small>下一篇 →</small>光滑流形与映射</a></nav></article></main>
+   <nav class="turn"><a href="differential-40.html"><small>← 上一篇</small>40. Jacobi 场与指数映射的微分</a><a href="differential-53.html"><small>下一篇 →</small>53. 后续进一步学习方向</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>
