@@ -23,40 +23,8 @@
 <li><strong>A 层</strong>选实部为正的根，所以在 <span class="tex">w=2</span> 时取 <span class="tex">z=1</span>。</li>
 <li><strong>B 层</strong>选实部为负的根，所以在 <span class="tex">w=2</span> 时取 <span class="tex">z=-1</span>。</li>
 </ul>
-<h4>2. 根的值相同的边缘粘在一起</h4>
-<p>在割线上选一个具体的点 <span class="tex">w=0</span>。这时 <span class="tex">z^2=w-1=-1</span>，两个根是 <span class="tex">i</span> 和 <span class="tex">-i</span>。现在看从割线的<strong>上方</strong>或<strong>下方</strong>靠近 <span class="tex">w=0</span> 时，各层上的根趋向哪里：</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>从哪一侧靠近 <span class="tex">w=0</span></th>
-<th align="right">A 层上的根趋向</th>
-<th align="right">B 层上的根趋向</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>从上方靠近</td>
-<td align="right"><span class="tex">i</span></td>
-<td align="right"><span class="tex">-i</span></td>
-</tr>
-<tr>
-<td>从下方靠近</td>
-<td align="right"><span class="tex">-i</span></td>
-<td align="right"><span class="tex">i</span></td>
-</tr>
-</tbody></table></div>
-<p>例如，在 A 层从上方靠近时，<span class="tex">w-1</span> 的角度趋向 <span class="tex">180^\circ</span>，根的角度就趋向 <span class="tex">90^\circ</span>，所以根趋向 <span class="tex">i</span>。</p>
-<p>要让根的值连续，就把 <strong>A 的上边缘接到 B 的下边缘</strong>，两边都接到 <span class="tex">i</span>。同样，把 <strong>A 的下边缘接到 B 的上边缘</strong>，两边都接到 <span class="tex">-i</span>。在割线上的其他位置，做法一样。</p>
-<p>这样，从 A 层的 <span class="tex">w=2</span> 出发，逆时针绕 <span class="tex">1</span> 一圈。当你经过 <span class="tex">w=0</span> 时，就从 A 层的上边缘走到了 B 层的下边缘。最后虽然回到 <span class="tex">w=2</span>，你已经在 <strong>B 层</strong>，所以读出的根是 <span class="tex">-1</span>。</p>
-<h4>3. 割线的端点怎么处理？</h4>
-<p>在 <span class="tex">w=1</span> 处，两个平方根都趋向 <span class="tex">0</span>，所以在这里补上<strong>一个点</strong> <span class="tex">(w,z)=(1,0)</span>。在这个点附近，用 <span class="tex">z</span> 作复坐标就能唯一确定曲面上的点，因为 <span class="tex">w=1+z^2</span>。</p>
-<p>拼好的曲面正是</p>
-<div class="tex">S=\{(w,z)\in\mathbb C^2:w=1+z^2\}.</div>
-<p>这就是之前用方程得到的同一张曲面。用方程看，<strong>每个点记下一个 <span class="tex">w</span> 和它的一个根 <span class="tex">z</span></strong>。用粘合来看，<strong>每绕分歧值一圈就换一层，而沿路读出的 <span class="tex">z</span> 始终连续</strong>。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>再讲下  分支割线 ，为什么在分支割线处 z是不连续的</p>
-<p><strong>回答</strong></p>
-<p><strong>因为在割线两侧，同一个平方根分支趋向不同的值。</strong> 割线上的点已经从定义域里删掉了。说「在割线处不连续」，准确地说是：<strong>你没法补上一个值，让两侧同时连续接上。</strong></p>
+<h4>2. 同一个分支在割线两侧有什么不同？</h4>
+<p><strong>在割线两侧，同一个平方根分支趋向不同的值。</strong> 割线上的点已经从定义域里删掉了。说「在割线处不连续」，准确地说是：<strong>你没法补上一个值，让两侧同时连续接上。</strong></p>
 <p>还是用 <span class="tex">z^2=w-1</span>。我们向左切掉 <span class="tex">(-\infty,1]</span>，在剩下的区域里统一取<strong>实部为正</strong>的根。现在看割线上的一个点 <span class="tex">w=0</span>，分别从上方和下方靠近它：</p>
 <div class="table"><table>
 <thead>
@@ -78,8 +46,34 @@
 </tr>
 </tbody></table></div>
 <p>原因就在<strong>角度减半</strong>这一步。对 <span class="tex">w-1</span> 来说，<span class="tex">180^\circ</span> 和 <span class="tex">-180^\circ</span> 指向同一个方向。减半以后，<span class="tex">90^\circ</span> 和 <span class="tex">-90^\circ</span> 却指向相反的方向。于是，上边要求你在 <span class="tex">w=0</span> 填 <span class="tex">i</span>，下边要求你填 <span class="tex">-i</span>，一个值无法同时接住两边。</p>
-<p><strong>如果你真想穿过割线，同时让 <span class="tex">z</span> 连续，该怎么走？</strong> 从上方跟踪到 <span class="tex">z=i</span> 后，到了下方就继续选<strong>靠近 <span class="tex">i</span></strong> 的那个根。这个根在下方的实部是负的，属于另一条分支。这就是上一课说的交叉粘合：<strong>过割线时换分支，<span class="tex">z</span> 的值就能连续地走过去。</strong></p>
+<h5>让两张平面上的根连续接起来</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>从哪一侧靠近 <span class="tex">w=0</span></th>
+<th align="right">A 层上的根趋向</th>
+<th align="right">B 层上的根趋向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>从上方靠近</td>
+<td align="right"><span class="tex">i</span></td>
+<td align="right"><span class="tex">-i</span></td>
+</tr>
+<tr>
+<td>从下方靠近</td>
+<td align="right"><span class="tex">-i</span></td>
+<td align="right"><span class="tex">i</span></td>
+</tr>
+</tbody></table></div>
+<p>要让根的值连续，就把 <strong>A 的上边缘接到 B 的下边缘</strong>，两边都接到 <span class="tex">i</span>。同样，把 <strong>A 的下边缘接到 B 的上边缘</strong>，两边都接到 <span class="tex">-i</span>。在割线上的其他位置，做法一样。</p>
+<p>这样，从 A 层的 <span class="tex">w=2</span> 出发，逆时针绕 <span class="tex">1</span> 一圈。当你经过 <span class="tex">w=0</span> 时，就从 A 层的上边缘走到了 B 层的下边缘。最后虽然回到 <span class="tex">w=2</span>，你已经在 <strong>B 层</strong>，所以读出的根是 <span class="tex">-1</span>。</p>
+<h4>3. 割线的端点怎么处理？</h4>
 <p>端点 <span class="tex">w=1</span> 比较特殊：两根的模都是 <span class="tex">\sqrt{|w-1|}</span>，所以从哪边靠近，<span class="tex">z</span> 都趋向 <span class="tex">0</span>。上面说的两侧极限不同，发生在割线上 <span class="tex">w&lt;1</span> 的位置。</p>
+<p>在 <span class="tex">w=1</span> 处，两个平方根都趋向 <span class="tex">0</span>，所以在这里补上<strong>一个点</strong> <span class="tex">(w,z)=(1,0)</span>。在这个点附近，用 <span class="tex">z</span> 作复坐标就能唯一确定曲面上的点，因为 <span class="tex">w=1+z^2</span>。</p>
+<p>拼好的曲面正是</p>
+<div class="tex">S=\{(w,z)\in\mathbb C^2:w=1+z^2\}.</div>
+<p>这就是之前用方程得到的同一张曲面。用方程看，<strong>每个点记下一个 <span class="tex">w</span> 和它的一个根 <span class="tex">z</span></strong>。用粘合来看，<strong>每绕分歧值一圈就换一层，而沿路读出的 <span class="tex">z</span> 始终连续</strong>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-lift" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lift">平方根的两层</option><option value="riemann">反函数曲面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

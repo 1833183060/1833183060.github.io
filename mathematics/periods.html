@@ -64,70 +64,13 @@
 </ol>
 <p>因此 <span class="tex">E\cong\mathbb C/\Lambda_\omega</span>。这里的同构由 <span class="tex">F</span> 给出，选定的基点对应 <span class="tex">[0]</span>。</p>
 <p>延伸阅读：<a href="abel.html">椭圆曲线笔记-Abel-Jacobi映射与路径提升.md</a></p>
-<h2>4. 高亏格时，单个形式会丢掉什么？</h2>
-<p>亏格为二时，四条同调基曲线给出四个复数。即使它们张成整个实二维平面，整数线性组合仍可能任意接近零。例如抽象子群 <span class="tex">\mathbb Z+i\mathbb Z+\sqrt2\mathbb Z</span> 在实轴上稠密。这个例子说明了推理中缺少的条件。</p>
-<p>在曲面上也能直接看到这种现象。取亏格二曲面上两个线性无关的全纯形式 <span class="tex">\omega_1,\omega_2</span>。对每条闭路，同时记下两个积分，得到 <span class="tex">\mathbb C^2</span> 中的向量。下一节证明这些向量组成秩四格子。只保留第一项，相当于把格子投影到一个复平面。投影可能让原本分开的格点彼此任意接近。</p>
-<h2>5. 同时积分怎样恢复格子？</h2>
-<p>设 <span class="tex">g\ge1</span>。由黎曼–罗赫定理，全纯 <span class="tex">1</span>-形式空间的复维数为 <span class="tex">g</span>。取基 <span class="tex">\omega_1,\ldots,\omega_g</span>，定义</p>
-<div class="tex">v_\gamma=\left(\oint_\gamma\omega_1,\ldots,
-\oint_\gamma\omega_g\right)\in\mathbb C^g,
-\qquad \Lambda=\{v_\gamma\mid[\gamma]\in H_1(X,\mathbb Z)\}.</div>
-<p><strong>命题。</strong> 任意整数同调基给出的 <span class="tex">2g</span> 个周期向量，构成 <span class="tex">\mathbb C^g</span> 的一组实基。</p>
-<p><strong>证明。</strong> 如果它们没有张满，就存在非零实线性泛函 <span class="tex">L</span> 在所有周期向量上取零。写 <span class="tex">z_j=x_j+iy_j</span>，则</p>
-<div class="tex">L(z)=\sum_j(a_jx_j+b_jy_j)
-=\operatorname{Re}\sum_j(a_j-ib_j)z_j.</div>
-<p>令 <span class="tex">\eta=\sum_j(a_j-ib_j)\omega_j</span>。基的复线性无关性保证 <span class="tex">\eta\ne0</span>。然而对每条闭路都有</p>
-<div class="tex">\operatorname{Re}\oint_\gamma\eta=L(v_\gamma)=0.</div>
-<p>于是 <span class="tex">\eta</span> 的全部周期落在虚轴上，与核心引理矛盾。故这 <span class="tex">2g</span> 个向量张满实 <span class="tex">2g</span> 维空间，从而线性无关。证毕。</p>
-<p><strong>回看亏格二的例子。</strong> 对每个非零格向量 <span class="tex">(u,v)</span>，方程 <span class="tex">u+cv=0</span> 至多排除一个 <span class="tex">c\in\mathbb C</span>。格向量只有可数多个，选取避开这些值的 <span class="tex">c</span>，投影 <span class="tex">(u,v)\mapsto u+cv</span> 在格子上便是单射。于是单个形式 <span class="tex">\omega_1+c\omega_2</span> 的周期群仍有整数秩四。实平面的离散子群秩至多为二，因此这个周期群确实不离散。</p>
-<h2>6. 雅可比簇与 Abel–Jacobi 映射</h2>
-<div class="tex">\operatorname{Jac}(X)=\mathbb C^g/\Lambda,\qquad
-A(P)=\left[\left(\int_{P_0}^P\omega_1,\ldots,
-\int_{P_0}^P\omega_g\right)\right].</div>
-<p>所有分量沿<strong>同一条路径</strong>积分。换路给整个向量加上同一个闭路产生的周期向量。第 1 节的双向包含证明逐字适用于向量积分，因此 <span class="tex">A(P)</span> 与路径选择无关。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>问题</th>
-<th>亏格一</th>
-<th>亏格 <span class="tex">g\ge2</span></th>
-</tr>
-</thead>
-<tbody><tr>
-<td>全纯形式空间的复维数</td>
-<td><span class="tex">1</span></td>
-<td><span class="tex">g</span></td>
-</tr>
-<tr>
-<td>同时积分的目标</td>
-<td><span class="tex">\mathbb C</span></td>
-<td><span class="tex">\mathbb C^g</span></td>
-</tr>
-<tr>
-<td>全部基形式给出的周期格秩</td>
-<td><span class="tex">2</span></td>
-<td><span class="tex">2g</span></td>
-</tr>
-<tr>
-<td>曲线在雅可比簇中的像</td>
-<td>整个复环面</td>
-<td>一条嵌入的复曲线</td>
-</tr>
-</tbody></table></div>
-<p>最后一行的高亏格嵌入结论用到 Abel–Jacobi 嵌入定理，本文只证明了周期格和映射的良定义性。高亏格时曲线仍为复一维，雅可比簇却有复维数 <span class="tex">g</span>，所以嵌入不可能满射。</p>
-<p><strong>要点。</strong> 同调给出 <span class="tex">2g</span> 个生成元，全纯形式空间给出 <span class="tex">g</span> 个复坐标。最大值原理排除了周期向量间的实线性退化。椭圆曲线恰好让这套构造在一个复平面内完整实现。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>椭圆曲线与复环面</h2>
-<p><strong>提问</strong></p>
-<p>椭圆曲线 是同构于  复环面？他的图形和普通环面有什么区别</p>
-<p><strong>回答</strong></p>
+<h3>复环面与三维空间里的甜甜圈有什么关系？</h3>
 <p>是的。我们前面证明的 Abel–Jacobi 映射，实际上就说明了这一点。</p>
 <p>对于复数域上的椭圆曲线 <span class="tex">E</span>，有</p>
 <div class="tex">\boxed{E\cong\mathbb C/\Lambda}</div>
 <p>这里的同构是<strong>双全纯同构</strong>。如果选定椭圆曲线的原点，并将其映射到 <span class="tex">[0]</span>，那么它们还是复李群同构。</p>
 <p>但是，复环面与我们通常在三维空间中看到的甜甜圈形环面，究竟有什么区别呢？</p>
-<h4>一、普通环面</h4>
+<h4>普通环面</h4>
 <p>普通环面通常是指嵌入三维欧氏空间的曲面。</p>
 <p>它的参数方程为</p>
 <div class="tex">\begin{cases}
@@ -140,7 +83,7 @@ z=r\sin v
 <p>它是一个二维实流形，拓扑上有</p>
 <div class="tex">\boxed{T^2=S^1\times S^1}</div>
 <p>我们可以在三维空间中直接看到它的形状。</p>
-<h4>二、复环面</h4>
+<h4>复环面</h4>
 <p>复环面定义为</p>
 <div class="tex">\boxed{\mathbb C/\Lambda}</div>
 <p>其中</p>
@@ -162,7 +105,7 @@ z=r\sin v
 S^1\times S^1
 }</div>
 <p>这里表示微分同胚。</p>
-<h4>三、它们在几何上有什么区别？</h4>
+<h4>它们在几何上有什么区别？</h4>
 <p>这是最值得注意的地方。</p>
 <p><strong>复环面具有自然的平坦度量，而普通甜甜圈环面的诱导度量具有弯曲。</strong></p>
 <p>复平面上有欧氏度量</p>
@@ -228,7 +171,7 @@ S^1\times S^1
 </tr>
 </tbody></table></div>
 <p>这也意味着，我们把正方形粘合成三维空间中的甜甜圈时，必然发生某些拉伸或压缩。</p>
-<h4>四、复环面真正的形状是什么？</h4>
+<h4>复环面真正的形状是什么？</h4>
 <p>实际上，我们可以把一个正方形复环面<strong>等距嵌入四维欧氏空间</strong>。</p>
 <p>例如，考虑</p>
 <div class="tex">\mathbb C/(2\pi\mathbb Z+2\pi i\mathbb Z)</div>
@@ -258,7 +201,7 @@ X_3^2+X_4^2=1
 <div class="tex">\boxed{ds^2=dx^2+dy^2}</div>
 <p>完全保留了原来复平面上的度量。</p>
 <p>在四维空间中，两个圆可以分别位于两个相互正交的二维平面中。这是三维空间做不到的。</p>
-<h4>五、那么椭圆曲线的图形呢？</h4>
+<h4>那么椭圆曲线的图形呢？</h4>
 <p>回到我们之前研究的椭圆曲线</p>
 <div class="tex">E:y^2=x(x-1)(x-2)</div>
 <p>注意，这里的 <span class="tex">x,y</span> 都是复数。</p>
@@ -287,7 +230,7 @@ P&amp;\longmapsto
 ds^2=\left|\frac{dx}{y}\right|^2
 }</div>
 <p>在这个度量下，Abel–Jacobi 映射还是一个等距同构。</p>
-<h4>六、从不同的数学层次理解它们</h4>
+<h4>从不同的数学层次理解它们</h4>
 <div class="table"><table>
 <thead>
 <tr>
@@ -325,6 +268,58 @@ ds^2=\left|\frac{dx}{y}\right|^2
 <p>它们都是环面，也都是平坦的，但它们并不双全纯同构。</p>
 <p>这正是我们之前讲过的<strong>复环面的模空间</strong>所要研究的问题。</p>
 <p><strong>甜甜圈的形状只反映了拓扑结构，无法完整地反映椭圆曲线的复结构。</strong></p>
+<h2>4. 高亏格时，单个形式会丢掉什么？</h2>
+<p>亏格为二时，四条同调基曲线给出四个复数。即使它们张成整个实二维平面，整数线性组合仍可能任意接近零。例如抽象子群 <span class="tex">\mathbb Z+i\mathbb Z+\sqrt2\mathbb Z</span> 在实轴上稠密。这个例子说明了推理中缺少的条件。</p>
+<p>在曲面上也能直接看到这种现象。取亏格二曲面上两个线性无关的全纯形式 <span class="tex">\omega_1,\omega_2</span>。对每条闭路，同时记下两个积分，得到 <span class="tex">\mathbb C^2</span> 中的向量。下一节证明这些向量组成秩四格子。只保留第一项，相当于把格子投影到一个复平面。投影可能让原本分开的格点彼此任意接近。</p>
+<h2>5. 同时积分怎样恢复格子？</h2>
+<p>设 <span class="tex">g\ge1</span>。由黎曼–罗赫定理，全纯 <span class="tex">1</span>-形式空间的复维数为 <span class="tex">g</span>。取基 <span class="tex">\omega_1,\ldots,\omega_g</span>，定义</p>
+<div class="tex">v_\gamma=\left(\oint_\gamma\omega_1,\ldots,
+\oint_\gamma\omega_g\right)\in\mathbb C^g,
+\qquad \Lambda=\{v_\gamma\mid[\gamma]\in H_1(X,\mathbb Z)\}.</div>
+<p><strong>命题。</strong> 任意整数同调基给出的 <span class="tex">2g</span> 个周期向量，构成 <span class="tex">\mathbb C^g</span> 的一组实基。</p>
+<p><strong>证明。</strong> 如果它们没有张满，就存在非零实线性泛函 <span class="tex">L</span> 在所有周期向量上取零。写 <span class="tex">z_j=x_j+iy_j</span>，则</p>
+<div class="tex">L(z)=\sum_j(a_jx_j+b_jy_j)
+=\operatorname{Re}\sum_j(a_j-ib_j)z_j.</div>
+<p>令 <span class="tex">\eta=\sum_j(a_j-ib_j)\omega_j</span>。基的复线性无关性保证 <span class="tex">\eta\ne0</span>。然而对每条闭路都有</p>
+<div class="tex">\operatorname{Re}\oint_\gamma\eta=L(v_\gamma)=0.</div>
+<p>于是 <span class="tex">\eta</span> 的全部周期落在虚轴上，与核心引理矛盾。故这 <span class="tex">2g</span> 个向量张满实 <span class="tex">2g</span> 维空间，从而线性无关。证毕。</p>
+<p><strong>回看亏格二的例子。</strong> 对每个非零格向量 <span class="tex">(u,v)</span>，方程 <span class="tex">u+cv=0</span> 至多排除一个 <span class="tex">c\in\mathbb C</span>。格向量只有可数多个，选取避开这些值的 <span class="tex">c</span>，投影 <span class="tex">(u,v)\mapsto u+cv</span> 在格子上便是单射。于是单个形式 <span class="tex">\omega_1+c\omega_2</span> 的周期群仍有整数秩四。实平面的离散子群秩至多为二，因此这个周期群确实不离散。</p>
+<h2>6. 雅可比簇与 Abel–Jacobi 映射</h2>
+<div class="tex">\operatorname{Jac}(X)=\mathbb C^g/\Lambda,\qquad
+A(P)=\left[\left(\int_{P_0}^P\omega_1,\ldots,
+\int_{P_0}^P\omega_g\right)\right].</div>
+<p>所有分量沿<strong>同一条路径</strong>积分。换路给整个向量加上同一个闭路产生的周期向量。第 1 节的双向包含证明逐字适用于向量积分，因此 <span class="tex">A(P)</span> 与路径选择无关。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>亏格一</th>
+<th>亏格 <span class="tex">g\ge2</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全纯形式空间的复维数</td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">g</span></td>
+</tr>
+<tr>
+<td>同时积分的目标</td>
+<td><span class="tex">\mathbb C</span></td>
+<td><span class="tex">\mathbb C^g</span></td>
+</tr>
+<tr>
+<td>全部基形式给出的周期格秩</td>
+<td><span class="tex">2</span></td>
+<td><span class="tex">2g</span></td>
+</tr>
+<tr>
+<td>曲线在雅可比簇中的像</td>
+<td>整个复环面</td>
+<td>一条嵌入的复曲线</td>
+</tr>
+</tbody></table></div>
+<p>最后一行的高亏格嵌入结论用到 Abel–Jacobi 嵌入定理，本文只证明了周期格和映射的良定义性。高亏格时曲线仍为复一维，雅可比簇却有复维数 <span class="tex">g</span>，所以嵌入不可能满射。</p>
+<p><strong>要点。</strong> 同调给出 <span class="tex">2g</span> 个生成元，全纯形式空间给出 <span class="tex">g</span> 个复坐标。最大值原理排除了周期向量间的实线性退化。椭圆曲线恰好让这套构造在一个复平面内完整实现。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-lattice" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lattice">一个点的所有代表元</option><option value="abel-jacobi">Abel–Jacobi 映射与路径提升</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -15,28 +15,13 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="supplement.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>2　从积分到微分几何</h2>
-<p><strong>为什么变上限积分求导会还原被积函数？</strong> 设 <span class="tex">f</span> 连续，<span class="tex">F(x)=\int_a^x f(t)\,dt</span>。记 <span class="tex">I_h</span> 为 <span class="tex">x</span> 与 <span class="tex">x+h</span> 之间的闭区间，则</p>
-<div class="tex">\left|\frac{F(x+h)-F(x)}h-f(x)\right|
-\leq\sup_{t\in I_h}|f(t)-f(x)|\to0.</div>
-<p>若 <span class="tex">G'=f</span>，则 <span class="tex">G-F</span> 为常数，故积分等于 <span class="tex">G(b)-G(a)</span>。对乘积 <span class="tex">uv</span> 应用此式便得到分部积分 <span class="tex">\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du</span>。</p>
-<p><strong>不用近似，怎样理解一形式的积分？</strong> 曲线 <span class="tex">\gamma:[a,b]\to M</span> 把一形式拉回参数区间。精确等式为</p>
-<div class="tex">\gamma^*\omega=\omega_{\gamma(t)}(\gamma'(t))\,dt,\qquad
-\int_\gamma\omega=\int_a^b\omega_{\gamma(t)}(\gamma'(t))\,dt.</div>
-<p>在同一点，<span class="tex">\omega_p(v\Delta t)=\omega_p(v)\Delta t</span> 来自线性性。换成保向参数时速度和参数微分的变化由换元公式抵消。若 <span class="tex">\omega=df</span>，链式法则给出端点差。若 <span class="tex">f:M\to\mathbb R^m</span>，则 <span class="tex">df_p(v)</span> 有 <span class="tex">m</span> 个分量，各自为 <span class="tex">df^i_p(v)</span>。</p>
-<p><strong>左不变向量场怎么由一个向量确定？</strong> 设 <span class="tex">L_g(h)=gh</span>，选 <span class="tex">v\in T_eG</span>，令 <span class="tex">X_g=(dL_g)_ev</span>。由 <span class="tex">L_h\circ L_g=L_{hg}</span> 得 <span class="tex">(dL_h)_gX_g=X_{hg}</span>。矩阵群上写作 <span class="tex">X_g=gv</span>。这里跨点比较向量的依据是左平移的微分。</p>
-<p><strong>三维流形如何画？</strong> 例子 <span class="tex">S^3\subset\mathbb R^4</span> 满足 <span class="tex">\sum x_i^2=1</span>。固定第四坐标 <span class="tex">t</span> 得半径 <span class="tex">\sqrt{1-t^2}</span> 的二维球面，端点退化为点。连续浏览切片时，第三个自由度由滑块表示。另一种教学演示可在 Mathematica 中让球面上的曲线和切向量同步变化，比较普通导数与切向投影给出的协变导数。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>微积分基本定理原理</h2>
-<p><strong>提问</strong></p>
-<p>微积分基本定理 为什么成立呢</p>
-<p><strong>回答</strong></p>
-<p>微积分基本定理为什么成立？我认为最值得理解的是下面这个问题。</p>
+<h3>从面积的变化看微积分基本定理</h3>
+<p>微积分基本定理为什么成立？最值得理解的是下面这个问题。</p>
 <p><strong>为什么把一个函数在各个位置的变化率进行积分，恰好就能得到这个函数的总变化量？</strong></p>
 <p>也就是为什么</p>
 <div class="tex">\boxed{\int_a^b f'(x)\,dx=f(b)-f(a)}</div>
 <p>我们从严格的数学等式出发，尽量不使用无穷小近似的解释。</p>
-<h4>一、从总变化量出发</h4>
+<h4>从总变化量出发</h4>
 <p>假设 <span class="tex">f</span> 在 <span class="tex">[a,b]</span> 上连续可微。</p>
 <p>任意选取一个分割</p>
 <div class="tex">a=x_0&lt;x_1&lt;\cdots&lt;x_n=b</div>
@@ -57,7 +42,7 @@ f(b)-f(a)=
 <p>这是一个严格的等式，与分割的粗细无关。</p>
 <p>这里有一个非常重要的性质。</p>
 <p><strong>中间各点的函数值全部抵消了，只剩下两个端点的函数值。</strong></p>
-<h4>二、用导数表达每一段的变化量</h4>
+<h4>用导数表达每一段的变化量</h4>
 <p>根据拉格朗日中值定理，在每一个区间</p>
 <div class="tex">[x_i,x_{i+1}]</div>
 <p>内，都存在一个点</p>
@@ -81,7 +66,7 @@ f(b)-f(a)=
 }</div>
 <p>注意，到目前为止，我们甚至还没有使用极限。</p>
 <p><strong>对于任意一个分割，都可以找到一组特殊的取样点，使得这个黎曼和精确等于函数的总变化量。</strong></p>
-<h4>三、为什么还需要取极限？</h4>
+<h4>为什么还需要取极限？</h4>
 <p>这是理解微积分基本定理的关键。</p>
 <p>黎曼积分的定义是</p>
 <div class="tex">\int_a^b f'(x)\,dx
@@ -130,7 +115,7 @@ f'(t_i)\Delta x_i</div>
 &amp;=f(b)-f(a)
 \end{aligned}</div>
 <p>证毕。</p>
-<h4>四、更本质的原因是什么？</h4>
+<h4>更本质的原因是什么？</h4>
 <p>我们可以进一步思考，为什么微分和积分之间存在这样的关系？</p>
 <p>先定义一个区间上的变化量函数</p>
 <div class="tex">D(u,v)=f(v)-f(u)</div>
@@ -148,7 +133,7 @@ f'(t_i)\Delta x_i</div>
 <li><strong>积分</strong>从局部变化率恢复区间上的变化量。</li>
 </ul>
 <p>微积分基本定理说明，在适当的正则性条件下，这两个过程能够互相恢复。</p>
-<h4>五、从微分形式的角度理解</h4>
+<h4>从微分形式的角度理解</h4>
 <p>结合你最近学习的微分形式，这个定理还有一个更加深刻的表达。</p>
 <p>函数 <span class="tex">f</span> 是一个 <span class="tex">0</span>-形式，它的外微分是一个 <span class="tex">1</span>-形式。</p>
 <div class="tex">df=f'(x)\,dx</div>
@@ -182,15 +167,16 @@ f'(t_i)\Delta x_i</div>
 <p>这也是高维斯托克斯定理背后的几何机制。</p>
 <p><strong>将一个区域分割成许多小区域时，内部公共边界由于定向相反而相互抵消，最终只剩下整个区域的外部边界。</strong></p>
 <p>这就是微积分基本定理背后更深层的几何结构。</p>
-<h2>证明微积分基本定理</h2>
-<p><strong>提问</strong></p>
-<p>证明微积分基本定理</p>
-<p><strong>回答</strong></p>
+<p><strong>为什么变上限积分求导会还原被积函数？</strong> 设 <span class="tex">f</span> 连续，<span class="tex">F(x)=\int_a^x f(t)\,dt</span>。记 <span class="tex">I_h</span> 为 <span class="tex">x</span> 与 <span class="tex">x+h</span> 之间的闭区间，则</p>
+<div class="tex">\left|\frac{F(x+h)-F(x)}h-f(x)\right|
+\leq\sup_{t\in I_h}|f(t)-f(x)|\to0.</div>
+<p>若 <span class="tex">G'=f</span>，则 <span class="tex">G-F</span> 为常数，故积分等于 <span class="tex">G(b)-G(a)</span>。对乘积 <span class="tex">uv</span> 应用此式便得到分部积分 <span class="tex">\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du</span>。</p>
+<h3>把直观解释写成证明</h3>
 <p>微积分基本定理（Fundamental Theorem of Calculus）揭示了<strong>微分与积分之间的互逆关系</strong>。</p>
 <p>我们从定积分的定义出发，严格证明它，不使用无穷小近似。</p>
-<h3>一、微积分基本定理的内容</h3>
+<h4>微积分基本定理的内容</h4>
 <p>设函数 <span class="tex">f:[a,b]\to\mathbb R</span> 连续。</p>
-<h5>第一基本定理</h5>
+<h6>第一基本定理</h6>
 <p>定义一个变上限积分函数</p>
 <div class="tex">F(x)=\int_a^x f(t)\,dt</div>
 <p>那么 <span class="tex">F</span> 在 <span class="tex">(a,b)</span> 上可微，并且</p>
@@ -198,7 +184,7 @@ f'(t_i)\Delta x_i</div>
 \frac{d}{dx}\int_a^x f(t)\,dt=f(x)
 }</div>
 <p>即<strong>先积分，再微分，得到原来的函数</strong>。</p>
-<h5>第二基本定理（牛顿–莱布尼茨公式）</h5>
+<h6>第二基本定理（牛顿–莱布尼茨公式）</h6>
 <p>如果 <span class="tex">G</span> 是 <span class="tex">f</span> 的任意一个原函数，即</p>
 <div class="tex">G'(x)=f(x)</div>
 <p>那么</p>
@@ -206,8 +192,7 @@ f'(t_i)\Delta x_i</div>
 \int_a^b f(x)\,dx=G(b)-G(a)
 }</div>
 <p>即<strong>对导数积分，得到原函数在两个端点的差值</strong>。</p>
-<hr>
-<h3>二、证明第一基本定理</h3>
+<h4>证明第一基本定理</h4>
 <p>定义</p>
 <div class="tex">F(x)=\int_a^x f(t)\,dt</div>
 <p>根据导数的定义</p>
@@ -238,7 +223,7 @@ f'(t_i)\Delta x_i</div>
 =f(x)
 }</div>
 <p>为什么这个等式成立？</p>
-<h4>1. 从积分平均值理解</h4>
+<h5>从积分平均值理解</h5>
 <p>先假设 <span class="tex">h&gt;0</span>。</p>
 <p>令</p>
 <div class="tex">m_h=\min_{t\in[x,x+h]}f(t)</div>
@@ -282,8 +267,7 @@ M_h
 <p>因此</p>
 <div class="tex">\boxed{F'(x)=f(x)}</div>
 <p>证毕。</p>
-<hr>
-<h4>2. 用 <span class="tex">\varepsilon-\delta</span> 语言严格证明</h4>
+<h5>用 <span class="tex">\varepsilon-\delta</span> 语言严格证明</h5>
 <p>我们还可以给出一个更加直接的证明。</p>
 <p>考虑差商与 <span class="tex">f(x)</span> 的误差</p>
 <div class="tex">\begin{aligned}
@@ -332,8 +316,7 @@ M_h
 \frac{d}{dx}\int_a^x f(t)\,dt=f(x)
 }</div>
 <p>整个证明中没有使用任何近似等式。</p>
-<hr>
-<h3>三、证明第二基本定理</h3>
+<h4>证明第二基本定理</h4>
 <p>假设</p>
 <div class="tex">G'(x)=f(x)</div>
 <p>定义</p>
@@ -364,8 +347,7 @@ M_h
 \int_a^b f(t)\,dt=G(b)-G(a)
 }</div>
 <p>证毕。</p>
-<hr>
-<h3>四、直接从黎曼积分定义证明第二基本定理</h3>
+<h4>直接从黎曼积分定义证明第二基本定理</h4>
 <p>这个证明能够更加清楚地揭示微积分基本定理成立的内在原因。</p>
 <p>设</p>
 <div class="tex">f(x)=G'(x)</div>
@@ -420,8 +402,7 @@ G(b)-G(a)</div>
 }</div>
 <p>这个证明非常漂亮。</p>
 <p>它说明了微积分基本定理背后一个重要的代数结构，即<strong>局部变化量相加时，内部端点的贡献互相抵消，只留下边界的贡献</strong>。</p>
-<hr>
-<h3>五、从微分形式的角度理解</h3>
+<h4>从微分形式的角度理解</h4>
 <p>结合你最近学习的微分形式，可以把微积分基本定理写得更加简洁。</p>
 <p>设 <span class="tex">G</span> 是实直线上的光滑函数，则它的外微分为</p>
 <div class="tex">dG=G'(x)\,dx</div>
@@ -482,15 +463,11 @@ G(b)-G(a)</div>
 \langle\omega,\partial M\rangle
 }</div>
 <p>这也是微积分与代数拓扑之间最基本的联系之一。</p>
-<h2>定义微分形式积分</h2>
-<p><strong>提问</strong></p>
-<p>微分形式的积分是怎么定义的</p>
-<p><strong>回答</strong></p>
+<h3>在曲线、曲面和流形上积分</h3>
 <p>微分形式的积分，其核心思想是：</p>
 <p><strong><span class="tex">k</span> 次微分形式可以作用在 <span class="tex">k</span> 个切向量上，得到一个数。将积分区域划分成无数个由切向量张成的微小平行多面体，计算微分形式在这些微小平行多面体上的值，再求和取极限。</strong></p>
 <p>我们从一维开始，逐步推广到一般流形。</p>
-<hr>
-<h3>一、1-形式的积分</h3>
+<h4>1-形式的积分</h4>
 <p>设在二维欧氏空间 <span class="tex">\mathbb R^2</span> 上有一个微分形式</p>
 <div class="tex">\omega=P(x,y)\,dx+Q(x,y)\,dy</div>
 <p>以及一条参数化曲线</p>
@@ -498,7 +475,7 @@ G(b)-G(a)</div>
 <div class="tex">t\longmapsto (x(t),y(t))</div>
 <p>我们希望定义</p>
 <div class="tex">\int_\gamma\omega</div>
-<h4>1. 回顾微分形式的作用</h4>
+<h5>回顾微分形式的作用</h5>
 <p>在曲线上任意一点 <span class="tex">\gamma(t)</span>，都有一个切向量</p>
 <div class="tex">\gamma'(t)
 =
@@ -523,7 +500,7 @@ x'\frac{\partial}{\partial x}
 <div class="tex">dx\left(\frac{\partial}{\partial x}\right)=1</div>
 <div class="tex">dx\left(\frac{\partial}{\partial y}\right)=0</div>
 <p>因此，我们得到了一个关于 <span class="tex">t</span> 的普通实值函数。</p>
-<h4>2. 积分的定义</h4>
+<h5>积分的定义</h5>
 <p>定义</p>
 <div class="tex">\boxed{
 \int_\gamma\omega
@@ -543,7 +520,7 @@ Q(x(t),y(t))y'(t)
 \right]dt
 }</div>
 <p>右边就是我们熟悉的普通定积分。</p>
-<h4>3. 从黎曼和的角度理解</h4>
+<h5>从黎曼和的角度理解</h5>
 <p>将参数区间划分为</p>
 <div class="tex">a=t_0&lt;t_1&lt;\cdots&lt;t_n=b</div>
 <p>每一小段曲线的位移近似为</p>
@@ -567,7 +544,178 @@ Q(x(t),y(t))y'(t)
 \left(\gamma'(t_i)\Delta t_i\right)
 }</div>
 <p>这就是微分形式积分的几何意义。</p>
-<h4>4. 举一个例子</h4>
+<h6>参数增量为何可以移出一形式？</h6>
+<p>这里用到了 <strong>1-形式在每一点都是一个线性映射</strong> 这一性质。</p>
+<p>我们把这个式子拆开来看。</p>
+<h6>先确定各个对象的类型</h6>
+<p>设有一条光滑曲线</p>
+<div class="tex">\gamma:[a,b]\longrightarrow M</div>
+<p>固定一个参数 <span class="tex">t_i</span>，记</p>
+<div class="tex">p=\gamma(t_i)</div>
+<p>那么：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>数学对象</th>
+<th>所属空间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">t_i</span></td>
+<td>参数</td>
+<td><span class="tex">\mathbb R</span></td>
+</tr>
+<tr>
+<td><span class="tex">\Delta t_i</span></td>
+<td>参数增量</td>
+<td><span class="tex">\mathbb R</span></td>
+</tr>
+<tr>
+<td><span class="tex">\gamma(t_i)</span></td>
+<td>流形上的点</td>
+<td><span class="tex">M</span></td>
+</tr>
+<tr>
+<td><span class="tex">\gamma'(t_i)</span></td>
+<td>切向量</td>
+<td><span class="tex">T_pM</span></td>
+</tr>
+<tr>
+<td><span class="tex">\gamma'(t_i)\Delta t_i</span></td>
+<td>切向量</td>
+<td><span class="tex">T_pM</span></td>
+</tr>
+<tr>
+<td><span class="tex">\omega_p</span></td>
+<td>余切向量</td>
+<td><span class="tex">T_p^*M</span></td>
+</tr>
+<tr>
+<td><span class="tex">\omega_p(\gamma'(t_i))</span></td>
+<td>实数</td>
+<td><span class="tex">\mathbb R</span></td>
+</tr>
+</tbody></table></div>
+<p>其中最重要的是</p>
+<div class="tex">\omega_p\in T_p^*M</div>
+<p>根据对偶空间的定义</p>
+<div class="tex">T_p^*M=\operatorname{Hom}_{\mathbb R}(T_pM,\mathbb R)</div>
+<p>也就是说</p>
+<div class="tex">\boxed{\omega_p:T_pM\longrightarrow\mathbb R}</div>
+<p>是一个线性映射。</p>
+<h6>利用线性映射的定义</h6>
+<p>对于任意线性映射</p>
+<div class="tex">L:V\longrightarrow\mathbb R</div>
+<p>都有</p>
+<div class="tex">L(\alpha v+\beta w)
+=
+\alpha L(v)+\beta L(w)</div>
+<p>特别地</p>
+<div class="tex">\boxed{L(\alpha v)=\alpha L(v)}</div>
+<p>现在令</p>
+<div class="tex">\begin{aligned}
+L&amp;=\omega_{\gamma(t_i)}\\
+v&amp;=\gamma'(t_i)\\
+\alpha&amp;=\Delta t_i
+\end{aligned}</div>
+<p>直接代入就得到</p>
+<div class="tex">\boxed{
+\omega_{\gamma(t_i)}
+\left(\Delta t_i\,\gamma'(t_i)\right)
+=
+\Delta t_i\,
+\omega_{\gamma(t_i)}
+\left(\gamma'(t_i)\right)
+}</div>
+<p>因为 <span class="tex">\Delta t_i</span> 是一个实数，所以可以直接提到线性映射的外面。</p>
+<h6>用坐标具体计算一下</h6>
+<p>假设</p>
+<div class="tex">M=\mathbb R^2</div>
+<p>有一个1-形式</p>
+<div class="tex">\omega=2\,dx+3\,dy</div>
+<p>在某一点，曲线的切向量为</p>
+<div class="tex">\gamma'(t_i)
+=
+4\frac{\partial}{\partial x}
++
+5\frac{\partial}{\partial y}</div>
+<p>假设</p>
+<div class="tex">\Delta t_i=0.01</div>
+<p>那么</p>
+<div class="tex">\gamma'(t_i)\Delta t_i
+=
+0.04\frac{\partial}{\partial x}
++
+0.05\frac{\partial}{\partial y}</div>
+<p><strong>第一种计算方式，先将切向量缩放，再代入微分形式。</strong></p>
+<div class="tex">\begin{aligned}
+\omega_p(\gamma'(t_i)\Delta t_i)
+&amp;=2\times0.04+3\times0.05\\
+&amp;=0.23
+\end{aligned}</div>
+<p><strong>第二种计算方式，先代入微分形式，再将结果缩放。</strong></p>
+<div class="tex">\begin{aligned}
+\omega_p(\gamma'(t_i))\Delta t_i
+&amp;=(2\times4+3\times5)\times0.01\\
+&amp;=23\times0.01\\
+&amp;=0.23
+\end{aligned}</div>
+<p>两者完全相同。</p>
+<h6>从矩阵的角度理解</h6>
+<p>选择一组基以后，可以把切向量表示为列向量，把余切向量表示为行向量。</p>
+<div class="tex">\omega_p=
+\begin{pmatrix}2&amp;3\end{pmatrix}</div>
+<div class="tex">\gamma'(t_i)=
+\begin{pmatrix}4\\5\end{pmatrix}</div>
+<p>于是上面的等式就是</p>
+<div class="tex">\begin{pmatrix}2&amp;3\end{pmatrix}
+\left(
+\begin{pmatrix}4\\5\end{pmatrix}
+\Delta t_i
+\right)
+=
+\left(
+\begin{pmatrix}2&amp;3\end{pmatrix}
+\begin{pmatrix}4\\5\end{pmatrix}
+\right)
+\Delta t_i</div>
+<p>这就是普通的矩阵运算。</p>
+<h6>这里还有一个需要特别注意的地方</h6>
+<p>虽然微分形式 <span class="tex">\omega</span> 在流形上可以随位置变化，例如</p>
+<div class="tex">\omega=x^2\,dx+\sin y\,dy</div>
+<p>它对位置 <span class="tex">p=(x,y)</span> 的依赖可以是非线性的。</p>
+<p>但是，一旦固定了点 <span class="tex">p</span>，它对切向量的作用一定是线性的。</p>
+<p>例如</p>
+<div class="tex">v=v^x\frac{\partial}{\partial x}
++v^y\frac{\partial}{\partial y}</div>
+<p>那么</p>
+<div class="tex">\omega_p(v)
+=
+x^2v^x+\sin y\,v^y</div>
+<p>这里 <span class="tex">x^2</span> 和 <span class="tex">\sin y</span> 都已经是固定的数。</p>
+<p>因此</p>
+<div class="tex">\omega_p(\lambda v)=\lambda\omega_p(v)</div>
+<p><strong>微分形式对基点的依赖可以是非线性的，但1-形式对切向量的作用一定是线性的。</strong></p>
+<p>这也正是我们能将微分形式的积分写成普通黎曼和的原因。</p>
+<div class="tex">\sum_i
+\omega_{\gamma(t_i)}
+\left(\gamma'(t_i)\Delta t_i\right)
+=
+\sum_i
+\underbrace{
+\omega_{\gamma(t_i)}(\gamma'(t_i))
+}_{\text{普通实值函数 }f(t_i)}
+\Delta t_i</div>
+<p>取极限便得到</p>
+<div class="tex">\boxed{
+\int_\gamma\omega
+=
+\int_a^b
+\underbrace{\omega_{\gamma(t)}(\gamma'(t))}_{f(t)}
+\,dt
+}</div>
+<h5>举一个例子</h5>
 <p>设</p>
 <div class="tex">\omega=-y\,dx+x\,dy</div>
 <p>曲线为逆时针单位圆</p>
@@ -590,8 +738,7 @@ Q(x(t),y(t))y'(t)
 \int_0^{2\pi}1\,dt
 =2\pi
 }</div>
-<hr>
-<h3>二、2-形式的积分</h3>
+<h4>2-形式的积分</h4>
 <p>现在考虑 <span class="tex">\mathbb R^3</span> 上的一个2-形式</p>
 <div class="tex">\omega=f(x,y,z)\,dx\wedge dy</div>
 <p>以及一个参数化曲面</p>
@@ -599,7 +746,7 @@ Q(x(t),y(t))y'(t)
 \longrightarrow \mathbb R^3</div>
 <div class="tex">(u,v)\longmapsto
 (x(u,v),y(u,v),z(u,v))</div>
-<h4>1. 曲面上有两个自然的切向量</h4>
+<h5>曲面上有两个自然的切向量</h5>
 <p>分别沿着 <span class="tex">u,v</span> 方向求导</p>
 <div class="tex">\Phi_u=
 \frac{\partial\Phi}{\partial u}
@@ -618,7 +765,7 @@ x_v\\y_v\\z_v
 <div class="tex">\omega_p:
 T_p\mathbb R^3\times T_p\mathbb R^3
 \longrightarrow\mathbb R</div>
-<h4>2. 将两个切向量代入</h4>
+<h5>将两个切向量代入</h5>
 <p>根据楔积的定义</p>
 <div class="tex">(dx\wedge dy)(X,Y)
 =
@@ -639,7 +786,7 @@ y_u&amp;y_v
 &amp;=f(\Phi(u,v))(x_uy_v-x_vy_u)
 \end{aligned}</div>
 <p>这里自然出现了雅可比行列式。</p>
-<h4>3. 积分的定义</h4>
+<h5>积分的定义</h5>
 <p>定义</p>
 <div class="tex">\boxed{
 \int_\Phi\omega
@@ -658,7 +805,7 @@ f(\Phi(u,v))
 \frac{\partial(x,y)}{\partial(u,v)}
 \,du\,dv
 }</div>
-<h4>4. 几何意义</h4>
+<h5>几何意义</h5>
 <p>参数区域中的一个微小矩形，经过映射 <span class="tex">\Phi</span>，近似变成由以下两个切向量张成的平行四边形</p>
 <div class="tex">\Phi_u\Delta u,\qquad
 \Phi_v\Delta v</div>
@@ -672,8 +819,7 @@ f(\Phi(u,v))
 <p>特别地，</p>
 <div class="tex">(dx\wedge dy)(\Phi_u,\Phi_v)</div>
 <p>表示这两个向量张成的平行四边形在 <span class="tex">xy</span> 平面上的<strong>有向投影面积</strong>。</p>
-<hr>
-<h3>三、一般的 <span class="tex">k</span> 次微分形式的积分</h3>
+<h4>一般的 <span class="tex">k</span> 次微分形式的积分</h4>
 <p>设 <span class="tex">M</span> 是一个 <span class="tex">n</span> 维光滑流形，</p>
 <div class="tex">\omega\in\Omega^k(M)</div>
 <p>是一个 <span class="tex">k</span> 次微分形式，<span class="tex">k\leq n</span>。</p>
@@ -739,9 +885,8 @@ d\Phi_u\left(\frac{\partial}{\partial u^i}\right)</div>
 </tr>
 </tbody></table></div>
 <p>注意，微分形式的次数需要与积分区域的维数相同，与环境流形的维数可以不同。</p>
-<hr>
-<h3>四、用拉回来统一定义积分</h3>
-<p>你之前学习过微分形式的拉回（Pullback），这里正好可以用上。</p>
+<h4>用拉回来统一定义积分</h4>
+<p>回顾微分形式的拉回（Pullback），这里正好可以用上。</p>
 <p>实际上，前面所有的定义都可以统一写成一个公式。</p>
 <p>设</p>
 <div class="tex">\Phi:D\subseteq\mathbb R^k\longrightarrow M</div>
@@ -796,8 +941,153 @@ g(u)\,du^1\cdots du^k</div>
     F --&gt; G
 </code></pre></div>
 <p><strong>拉回是将流形上的积分转化为欧氏空间上普通积分的关键。</strong></p>
-<hr>
-<h3>五、为什么积分与参数的选取无关？</h3>
+<h5>从切映射理解被积的形式</h5>
+<p>我们完全不用近似，从<strong>切映射（微分）和余切向量的几何意义</strong>来理解这个式子。</p>
+<div class="tex">\omega_{\gamma(t_i)}
+\left(\gamma'(t_i)\Delta t_i\right)
+=
+\omega_{\gamma(t_i)}
+\left(\gamma'(t_i)\right)\Delta t_i</div>
+<p>这里实际上涉及三个空间。</p>
+<h6>参数空间中的切向量</h6>
+<p>设有一条光滑曲线</p>
+<div class="tex">\gamma:[a,b]\longrightarrow M</div>
+<p>在参数空间中，点 <span class="tex">t_i</span> 处的切空间为</p>
+<div class="tex">T_{t_i}\mathbb R</div>
+<p>这是一个一维向量空间，其自然基为</p>
+<div class="tex">\frac{\partial}{\partial t}\bigg|_{t_i}</div>
+<p>我们可以在这个切空间中取一个向量</p>
+<div class="tex">v=\Delta t_i\frac{\partial}{\partial t}\bigg|_{t_i}</div>
+<p>这里的 <span class="tex">\Delta t_i</span> 可以是任意实数，不需要趋于零，也不需要是一个很小的量。</p>
+<p>例如</p>
+<div class="tex">v=3\frac{\partial}{\partial t}</div>
+<p>就是自然基向量的3倍。</p>
+<h6>通过切映射，将向量推到流形上</h6>
+<p>映射 <span class="tex">\gamma</span> 诱导了一个切映射</p>
+<div class="tex">d\gamma_{t_i}:
+T_{t_i}\mathbb R
+\longrightarrow
+T_{\gamma(t_i)}M</div>
+<p>根据曲线切向量的定义</p>
+<div class="tex">\boxed{
+\gamma'(t_i)
+=
+d\gamma_{t_i}
+\left(\frac{\partial}{\partial t}\right)
+}</div>
+<p>因此，由切映射的线性性</p>
+<div class="tex">\begin{aligned}
+d\gamma_{t_i}
+\left(
+\Delta t_i\frac{\partial}{\partial t}
+\right)
+&amp;=
+\Delta t_i\,
+d\gamma_{t_i}
+\left(\frac{\partial}{\partial t}\right)\\[4pt]
+&amp;=\Delta t_i\,\gamma'(t_i)
+\end{aligned}</div>
+<p>所以</p>
+<div class="tex">\boxed{
+\gamma'(t_i)\Delta t_i
+=
+d\gamma_{t_i}
+\left(\Delta t_i\frac{\partial}{\partial t}\right)
+}</div>
+<p>这是一个<strong>严格的等式</strong>。</p>
+<p>它的几何意义是，将参数空间中的一个切向量，通过切映射推到流形的切空间中。</p>
+<p>需要注意，<span class="tex">\gamma'(t_i)\Delta t_i</span> 始终位于同一个切空间 <span class="tex">T_{\gamma(t_i)}M</span> 中。它与曲线上另一个点 <span class="tex">\gamma(t_i+\Delta t_i)</span> 并没有必然的对应关系。</p>
+<h6>微分形式对切向量进行度量</h6>
+<p>这里的度量是指赋予一个有符号的数值，并不涉及黎曼度量。</p>
+<p>记</p>
+<div class="tex">p=\gamma(t_i)</div>
+<p>那么</p>
+<div class="tex">\omega_p:T_pM\longrightarrow\mathbb R</div>
+<p>是一个线性映射。</p>
+<p>一个非零余切向量 <span class="tex">\omega_p</span>，在几何上可以理解为切空间中一族平行、等间隔的超平面。</p>
+<p>例如在二维切空间中，设</p>
+<div class="tex">\omega_p=dx+2dy</div>
+<p>对于切向量</p>
+<div class="tex">v=(v^x,v^y)</div>
+<p>有</p>
+<div class="tex">\omega_p(v)=v^x+2v^y</div>
+<p>考虑以下等值线</p>
+<div class="tex">\begin{aligned}
+v^x+2v^y&amp;=-2\\
+v^x+2v^y&amp;=-1\\
+v^x+2v^y&amp;=0\\
+v^x+2v^y&amp;=1\\
+v^x+2v^y&amp;=2\\
+v^x+2v^y&amp;=3
+\end{aligned}</div>
+<p>它们构成一族平行直线。</p>
+<p>如果一个向量 <span class="tex">v</span> 的终点落在数值为 <span class="tex">1</span> 的直线上，那么</p>
+<div class="tex">\omega_p(v)=1</div>
+<p>沿同一方向将向量放大两倍，其终点就落在数值为 <span class="tex">2</span> 的直线上。</p>
+<div class="tex">\omega_p(2v)=2</div>
+<p>放大三倍，则</p>
+<div class="tex">\omega_p(3v)=3</div>
+<p>反向则</p>
+<div class="tex">\omega_p(-v)=-1</div>
+<p>因此，从几何上看，向量沿原方向缩放多少倍，余切向量赋予它的有符号数值就缩放多少倍。</p>
+<div class="tex">\boxed{\omega_p(\lambda v)=\lambda\omega_p(v)}</div>
+<h6>将整个过程联系起来</h6>
+<p>整个过程实际上是两个线性映射的复合。</p>
+<div class="tex">\boxed{
+T_{t_i}\mathbb R
+\xrightarrow{\quad d\gamma_{t_i}\quad}
+T_{\gamma(t_i)}M
+\xrightarrow{\quad\omega_{\gamma(t_i)}\quad}
+\mathbb R
+}</div>
+<p>对于自然基向量，有</p>
+<div class="tex">\frac{\partial}{\partial t}
+\quad\longmapsto\quad
+\gamma'(t_i)
+\quad\longmapsto\quad
+\omega_{\gamma(t_i)}(\gamma'(t_i))</div>
+<p>对于自然基向量的 <span class="tex">\Delta t_i</span> 倍，有</p>
+<div class="tex">\Delta t_i\frac{\partial}{\partial t}
+\quad\longmapsto\quad
+\Delta t_i\gamma'(t_i)
+\quad\longmapsto\quad
+\Delta t_i\omega_{\gamma(t_i)}(\gamma'(t_i))</div>
+<p>两个映射都是线性的，所以缩放关系在整个过程中得到保持。</p>
+<h6>实际上这就是微分形式的拉回</h6>
+<p>上面两个线性映射的复合</p>
+<div class="tex">\omega_{\gamma(t_i)}\circ d\gamma_{t_i}</div>
+<p>根据拉回的定义，恰好就是</p>
+<div class="tex">\boxed{
+(\gamma^*\omega)_{t_i}
+=
+\omega_{\gamma(t_i)}\circ d\gamma_{t_i}
+}</div>
+<p>它是参数空间上的一个余切向量</p>
+<div class="tex">(\gamma^*\omega)_{t_i}
+\in T_{t_i}^*\mathbb R</div>
+<p>由于参数空间是一维的，其余切空间也是一维的，以 <span class="tex">dt</span> 为基，所以必然存在一个数 <span class="tex">f(t_i)</span>，使得</p>
+<div class="tex">(\gamma^*\omega)_{t_i}=f(t_i)\,dt</div>
+<p>将两边作用在基向量上</p>
+<div class="tex">\begin{aligned}
+f(t_i)
+&amp;=(\gamma^*\omega)_{t_i}
+\left(\frac{\partial}{\partial t}\right)\\
+&amp;=\omega_{\gamma(t_i)}
+\left(
+d\gamma_{t_i}\left(\frac{\partial}{\partial t}\right)
+\right)\\
+&amp;=\omega_{\gamma(t_i)}(\gamma'(t_i))
+\end{aligned}</div>
+<p>因此得到</p>
+<div class="tex">\boxed{
+\gamma^*\omega
+=
+\omega_{\gamma(t)}(\gamma'(t))\,dt
+}</div>
+<p>这是一个严格的微分形式之间的等式，完全没有使用近似、无穷小或者极限。</p>
+<p><strong>从几何上讲，拉回就是把流形上余切向量所提供的测量规则，通过切映射搬到参数空间上。</strong></p>
+<p>而微分形式的积分，正是对这个搬到参数空间上的测量规则进行积分。</p>
+<h4>为什么积分与参数的选取无关？</h4>
 <p>这是积分定义中非常重要的一点。</p>
 <p>假设同一个有向曲面有两种参数化方式</p>
 <div class="tex">\Phi:D\longrightarrow M</div>
@@ -838,8 +1128,7 @@ g(h(v))\det(Dh_v)
 \int_\Psi\omega=-\int_\Phi\omega
 }</div>
 <p>这也解释了为什么微分形式积分需要考虑定向，以及为什么微分形式具有反对称性。</p>
-<hr>
-<h3>六、整个流形上的积分怎么定义？</h3>
+<h4>整个流形上的积分怎么定义？</h4>
 <p>如果一个 <span class="tex">k</span> 维有向流形 <span class="tex">M</span> 无法用一个坐标卡覆盖，例如球面，就需要使用多个坐标卡。</p>
 <p>设有一组与定向相容的坐标卡</p>
 <div class="tex">\varphi_i:U_i\longrightarrow V_i\subseteq\mathbb R^k</div>
@@ -861,8 +1150,7 @@ g(h(v))\det(Dh_v)
 }</div>
 <p>可以证明，这个定义与所选取的定向坐标卡以及单位分解无关。</p>
 <p>这就是一般有向光滑流形上最高次微分形式积分的严格定义。</p>
-<hr>
-<h3>七、回到我们之前学习的黎曼曲面</h3>
+<h4>回到我们之前学习的黎曼曲面</h4>
 <p>之前讨论椭圆曲线时，我们经常遇到这样的积分</p>
 <div class="tex">\int_\gamma\frac{dx}{y}</div>
 <p>其中椭圆曲线</p>
@@ -895,8 +1183,7 @@ g(h(v))\det(Dh_v)
 <p>这正是之前我们讨论从椭圆曲线到复环面</p>
 <div class="tex">E\longrightarrow\mathbb C/\Lambda</div>
 <p>时所使用的积分。</p>
-<hr>
-<h3>八、总结</h3>
+<h4>总结</h4>
 <p>微分形式涉及三个层次的映射。</p>
 <p><strong>第一层，参数化映射</strong></p>
 <div class="tex">\Phi:D\longrightarrow M</div>
@@ -923,347 +1210,14 @@ d\Phi_u(e_1),\ldots,d\Phi_u(e_k)
 \,du^1\cdots du^k
 }</div>
 <p>还有一个非常值得注意的地方，<strong>整个微分形式积分的定义都没有使用内积、长度、角度，也没有使用黎曼度量。</strong> 这正是微分形式在微分几何中如此自然的原因。</p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\omega_{\gamma(t_i)}
-\left(\gamma'(t_i)\Delta t_i\right)</div>
-<p>根据线性性</p>
-<div class="tex">=
-\omega_{\gamma(t_i)}
-\left(\gamma'(t_i)\right)\Delta t_i</div>
-<p>这里解释下</p>
-<p><strong>回答</strong></p>
-<p>这里用到了 <strong>1-形式在每一点都是一个线性映射</strong> 这一性质。</p>
-<p>我们把这个式子拆开来看。</p>
-<h4>1. 先确定各个对象的类型</h4>
-<p>设有一条光滑曲线</p>
-<div class="tex">\gamma:[a,b]\longrightarrow M</div>
-<p>固定一个参数 <span class="tex">t_i</span>，记</p>
-<div class="tex">p=\gamma(t_i)</div>
-<p>那么：</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>符号</th>
-<th>数学对象</th>
-<th>所属空间</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">t_i</span></td>
-<td>参数</td>
-<td><span class="tex">\mathbb R</span></td>
-</tr>
-<tr>
-<td><span class="tex">\Delta t_i</span></td>
-<td>参数增量</td>
-<td><span class="tex">\mathbb R</span></td>
-</tr>
-<tr>
-<td><span class="tex">\gamma(t_i)</span></td>
-<td>流形上的点</td>
-<td><span class="tex">M</span></td>
-</tr>
-<tr>
-<td><span class="tex">\gamma'(t_i)</span></td>
-<td>切向量</td>
-<td><span class="tex">T_pM</span></td>
-</tr>
-<tr>
-<td><span class="tex">\gamma'(t_i)\Delta t_i</span></td>
-<td>切向量</td>
-<td><span class="tex">T_pM</span></td>
-</tr>
-<tr>
-<td><span class="tex">\omega_p</span></td>
-<td>余切向量</td>
-<td><span class="tex">T_p^*M</span></td>
-</tr>
-<tr>
-<td><span class="tex">\omega_p(\gamma'(t_i))</span></td>
-<td>实数</td>
-<td><span class="tex">\mathbb R</span></td>
-</tr>
-</tbody></table></div>
-<p>其中最重要的是</p>
-<div class="tex">\omega_p\in T_p^*M</div>
-<p>根据对偶空间的定义</p>
-<div class="tex">T_p^*M=\operatorname{Hom}_{\mathbb R}(T_pM,\mathbb R)</div>
-<p>也就是说</p>
-<div class="tex">\boxed{\omega_p:T_pM\longrightarrow\mathbb R}</div>
-<p>是一个线性映射。</p>
-<h4>2. 利用线性映射的定义</h4>
-<p>对于任意线性映射</p>
-<div class="tex">L:V\longrightarrow\mathbb R</div>
-<p>都有</p>
-<div class="tex">L(\alpha v+\beta w)
-=
-\alpha L(v)+\beta L(w)</div>
-<p>特别地</p>
-<div class="tex">\boxed{L(\alpha v)=\alpha L(v)}</div>
-<p>现在令</p>
-<div class="tex">\begin{aligned}
-L&amp;=\omega_{\gamma(t_i)}\\
-v&amp;=\gamma'(t_i)\\
-\alpha&amp;=\Delta t_i
-\end{aligned}</div>
-<p>直接代入就得到</p>
-<div class="tex">\boxed{
-\omega_{\gamma(t_i)}
-\left(\Delta t_i\,\gamma'(t_i)\right)
-=
-\Delta t_i\,
-\omega_{\gamma(t_i)}
-\left(\gamma'(t_i)\right)
-}</div>
-<p>因为 <span class="tex">\Delta t_i</span> 是一个实数，所以可以直接提到线性映射的外面。</p>
-<h4>3. 用坐标具体计算一下</h4>
-<p>假设</p>
-<div class="tex">M=\mathbb R^2</div>
-<p>有一个1-形式</p>
-<div class="tex">\omega=2\,dx+3\,dy</div>
-<p>在某一点，曲线的切向量为</p>
-<div class="tex">\gamma'(t_i)
-=
-4\frac{\partial}{\partial x}
-+
-5\frac{\partial}{\partial y}</div>
-<p>假设</p>
-<div class="tex">\Delta t_i=0.01</div>
-<p>那么</p>
-<div class="tex">\gamma'(t_i)\Delta t_i
-=
-0.04\frac{\partial}{\partial x}
-+
-0.05\frac{\partial}{\partial y}</div>
-<p><strong>第一种计算方式，先将切向量缩放，再代入微分形式。</strong></p>
-<div class="tex">\begin{aligned}
-\omega_p(\gamma'(t_i)\Delta t_i)
-&amp;=2\times0.04+3\times0.05\\
-&amp;=0.23
-\end{aligned}</div>
-<p><strong>第二种计算方式，先代入微分形式，再将结果缩放。</strong></p>
-<div class="tex">\begin{aligned}
-\omega_p(\gamma'(t_i))\Delta t_i
-&amp;=(2\times4+3\times5)\times0.01\\
-&amp;=23\times0.01\\
-&amp;=0.23
-\end{aligned}</div>
-<p>两者完全相同。</p>
-<h4>4. 从矩阵的角度理解</h4>
-<p>选择一组基以后，可以把切向量表示为列向量，把余切向量表示为行向量。</p>
-<div class="tex">\omega_p=
-\begin{pmatrix}2&amp;3\end{pmatrix}</div>
-<div class="tex">\gamma'(t_i)=
-\begin{pmatrix}4\\5\end{pmatrix}</div>
-<p>于是上面的等式就是</p>
-<div class="tex">\begin{pmatrix}2&amp;3\end{pmatrix}
-\left(
-\begin{pmatrix}4\\5\end{pmatrix}
-\Delta t_i
-\right)
-=
-\left(
-\begin{pmatrix}2&amp;3\end{pmatrix}
-\begin{pmatrix}4\\5\end{pmatrix}
-\right)
-\Delta t_i</div>
-<p>这就是普通的矩阵运算。</p>
-<hr>
-<h4>5. 这里还有一个需要特别注意的地方</h4>
-<p>虽然微分形式 <span class="tex">\omega</span> 在流形上可以随位置变化，例如</p>
-<div class="tex">\omega=x^2\,dx+\sin y\,dy</div>
-<p>它对位置 <span class="tex">p=(x,y)</span> 的依赖可以是非线性的。</p>
-<p>但是，一旦固定了点 <span class="tex">p</span>，它对切向量的作用一定是线性的。</p>
-<p>例如</p>
-<div class="tex">v=v^x\frac{\partial}{\partial x}
-+v^y\frac{\partial}{\partial y}</div>
-<p>那么</p>
-<div class="tex">\omega_p(v)
-=
-x^2v^x+\sin y\,v^y</div>
-<p>这里 <span class="tex">x^2</span> 和 <span class="tex">\sin y</span> 都已经是固定的数。</p>
-<p>因此</p>
-<div class="tex">\omega_p(\lambda v)=\lambda\omega_p(v)</div>
-<p><strong>微分形式对基点的依赖可以是非线性的，但1-形式对切向量的作用一定是线性的。</strong></p>
-<p>这也正是我们能将微分形式的积分写成普通黎曼和的原因。</p>
-<div class="tex">\sum_i
-\omega_{\gamma(t_i)}
-\left(\gamma'(t_i)\Delta t_i\right)
-=
-\sum_i
-\underbrace{
-\omega_{\gamma(t_i)}(\gamma'(t_i))
-}_{\text{普通实值函数 }f(t_i)}
-\Delta t_i</div>
-<p>取极限便得到</p>
-<div class="tex">\boxed{
-\int_\gamma\omega
-=
-\int_a^b
-\underbrace{\omega_{\gamma(t)}(\gamma'(t))}_{f(t)}
-\,dt
-}</div>
-<hr>
-<p><strong>提问</strong></p>
-<p>不用近似 ，讲 几何意义</p>
-<p><strong>回答</strong></p>
-<p>我们完全不用近似，从<strong>切映射（微分）和余切向量的几何意义</strong>来理解这个式子。</p>
-<div class="tex">\omega_{\gamma(t_i)}
-\left(\gamma'(t_i)\Delta t_i\right)
-=
-\omega_{\gamma(t_i)}
-\left(\gamma'(t_i)\right)\Delta t_i</div>
-<p>这里实际上涉及三个空间。</p>
-<h4>一、参数空间中的切向量</h4>
-<p>设有一条光滑曲线</p>
-<div class="tex">\gamma:[a,b]\longrightarrow M</div>
-<p>在参数空间中，点 <span class="tex">t_i</span> 处的切空间为</p>
-<div class="tex">T_{t_i}\mathbb R</div>
-<p>这是一个一维向量空间，其自然基为</p>
-<div class="tex">\frac{\partial}{\partial t}\bigg|_{t_i}</div>
-<p>我们可以在这个切空间中取一个向量</p>
-<div class="tex">v=\Delta t_i\frac{\partial}{\partial t}\bigg|_{t_i}</div>
-<p>这里的 <span class="tex">\Delta t_i</span> 可以是任意实数，不需要趋于零，也不需要是一个很小的量。</p>
-<p>例如</p>
-<div class="tex">v=3\frac{\partial}{\partial t}</div>
-<p>就是自然基向量的3倍。</p>
-<hr>
-<h4>二、通过切映射，将向量推到流形上</h4>
-<p>映射 <span class="tex">\gamma</span> 诱导了一个切映射</p>
-<div class="tex">d\gamma_{t_i}:
-T_{t_i}\mathbb R
-\longrightarrow
-T_{\gamma(t_i)}M</div>
-<p>根据曲线切向量的定义</p>
-<div class="tex">\boxed{
-\gamma'(t_i)
-=
-d\gamma_{t_i}
-\left(\frac{\partial}{\partial t}\right)
-}</div>
-<p>因此，由切映射的线性性</p>
-<div class="tex">\begin{aligned}
-d\gamma_{t_i}
-\left(
-\Delta t_i\frac{\partial}{\partial t}
-\right)
-&amp;=
-\Delta t_i\,
-d\gamma_{t_i}
-\left(\frac{\partial}{\partial t}\right)\\[4pt]
-&amp;=\Delta t_i\,\gamma'(t_i)
-\end{aligned}</div>
-<p>所以</p>
-<div class="tex">\boxed{
-\gamma'(t_i)\Delta t_i
-=
-d\gamma_{t_i}
-\left(\Delta t_i\frac{\partial}{\partial t}\right)
-}</div>
-<p>这是一个<strong>严格的等式</strong>。</p>
-<p>它的几何意义是，将参数空间中的一个切向量，通过切映射推到流形的切空间中。</p>
-<p>需要注意，<span class="tex">\gamma'(t_i)\Delta t_i</span> 始终位于同一个切空间 <span class="tex">T_{\gamma(t_i)}M</span> 中。它与曲线上另一个点 <span class="tex">\gamma(t_i+\Delta t_i)</span> 并没有必然的对应关系。</p>
-<hr>
-<h4>三、微分形式对切向量进行度量</h4>
-<p>这里的度量是指赋予一个有符号的数值，并不涉及黎曼度量。</p>
-<p>记</p>
-<div class="tex">p=\gamma(t_i)</div>
-<p>那么</p>
-<div class="tex">\omega_p:T_pM\longrightarrow\mathbb R</div>
-<p>是一个线性映射。</p>
-<p>一个非零余切向量 <span class="tex">\omega_p</span>，在几何上可以理解为切空间中一族平行、等间隔的超平面。</p>
-<p>例如在二维切空间中，设</p>
-<div class="tex">\omega_p=dx+2dy</div>
-<p>对于切向量</p>
-<div class="tex">v=(v^x,v^y)</div>
-<p>有</p>
-<div class="tex">\omega_p(v)=v^x+2v^y</div>
-<p>考虑以下等值线</p>
-<div class="tex">\begin{aligned}
-v^x+2v^y&amp;=-2\\
-v^x+2v^y&amp;=-1\\
-v^x+2v^y&amp;=0\\
-v^x+2v^y&amp;=1\\
-v^x+2v^y&amp;=2\\
-v^x+2v^y&amp;=3
-\end{aligned}</div>
-<p>它们构成一族平行直线。</p>
-<p>如果一个向量 <span class="tex">v</span> 的终点落在数值为 <span class="tex">1</span> 的直线上，那么</p>
-<div class="tex">\omega_p(v)=1</div>
-<p>沿同一方向将向量放大两倍，其终点就落在数值为 <span class="tex">2</span> 的直线上。</p>
-<div class="tex">\omega_p(2v)=2</div>
-<p>放大三倍，则</p>
-<div class="tex">\omega_p(3v)=3</div>
-<p>反向则</p>
-<div class="tex">\omega_p(-v)=-1</div>
-<p>因此，从几何上看，向量沿原方向缩放多少倍，余切向量赋予它的有符号数值就缩放多少倍。</p>
-<div class="tex">\boxed{\omega_p(\lambda v)=\lambda\omega_p(v)}</div>
-<hr>
-<h4>四、将整个过程联系起来</h4>
-<p>整个过程实际上是两个线性映射的复合。</p>
-<div class="tex">\boxed{
-T_{t_i}\mathbb R
-\xrightarrow{\quad d\gamma_{t_i}\quad}
-T_{\gamma(t_i)}M
-\xrightarrow{\quad\omega_{\gamma(t_i)}\quad}
-\mathbb R
-}</div>
-<p>对于自然基向量，有</p>
-<div class="tex">\frac{\partial}{\partial t}
-\quad\longmapsto\quad
-\gamma'(t_i)
-\quad\longmapsto\quad
-\omega_{\gamma(t_i)}(\gamma'(t_i))</div>
-<p>对于自然基向量的 <span class="tex">\Delta t_i</span> 倍，有</p>
-<div class="tex">\Delta t_i\frac{\partial}{\partial t}
-\quad\longmapsto\quad
-\Delta t_i\gamma'(t_i)
-\quad\longmapsto\quad
-\Delta t_i\omega_{\gamma(t_i)}(\gamma'(t_i))</div>
-<p>两个映射都是线性的，所以缩放关系在整个过程中得到保持。</p>
-<hr>
-<h4>五、实际上这就是微分形式的拉回</h4>
-<p>上面两个线性映射的复合</p>
-<div class="tex">\omega_{\gamma(t_i)}\circ d\gamma_{t_i}</div>
-<p>根据拉回的定义，恰好就是</p>
-<div class="tex">\boxed{
-(\gamma^*\omega)_{t_i}
-=
-\omega_{\gamma(t_i)}\circ d\gamma_{t_i}
-}</div>
-<p>它是参数空间上的一个余切向量</p>
-<div class="tex">(\gamma^*\omega)_{t_i}
-\in T_{t_i}^*\mathbb R</div>
-<p>由于参数空间是一维的，其余切空间也是一维的，以 <span class="tex">dt</span> 为基，所以必然存在一个数 <span class="tex">f(t_i)</span>，使得</p>
-<div class="tex">(\gamma^*\omega)_{t_i}=f(t_i)\,dt</div>
-<p>将两边作用在基向量上</p>
-<div class="tex">\begin{aligned}
-f(t_i)
-&amp;=(\gamma^*\omega)_{t_i}
-\left(\frac{\partial}{\partial t}\right)\\
-&amp;=\omega_{\gamma(t_i)}
-\left(
-d\gamma_{t_i}\left(\frac{\partial}{\partial t}\right)
-\right)\\
-&amp;=\omega_{\gamma(t_i)}(\gamma'(t_i))
-\end{aligned}</div>
-<p>因此得到</p>
-<div class="tex">\boxed{
-\gamma^*\omega
-=
-\omega_{\gamma(t)}(\gamma'(t))\,dt
-}</div>
-<p>这是一个严格的微分形式之间的等式，完全没有使用近似、无穷小或者极限。</p>
-<p><strong>从几何上讲，拉回就是把流形上余切向量所提供的测量规则，通过切映射搬到参数空间上。</strong></p>
-<p>而微分形式的积分，正是对这个搬到参数空间上的测量规则进行积分。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>我说的是积分 不用近似</p>
-<p><strong>回答</strong></p>
-<p>明白了，你想了解的是，<strong>不借助微小线段、微小平行四边形以及黎曼和的近似过程，如何从几何上理解微分形式的积分。</strong></p>
+<p><strong>不用近似，怎样理解一形式的积分？</strong> 曲线 <span class="tex">\gamma:[a,b]\to M</span> 把一形式拉回参数区间。精确等式为</p>
+<div class="tex">\gamma^*\omega=\omega_{\gamma(t)}(\gamma'(t))\,dt,\qquad
+\int_\gamma\omega=\int_a^b\omega_{\gamma(t)}(\gamma'(t))\,dt.</div>
+<p>在同一点，<span class="tex">\omega_p(v\Delta t)=\omega_p(v)\Delta t</span> 来自线性性。换成保向参数时速度和参数微分的变化由换元公式抵消。若 <span class="tex">\omega=df</span>，链式法则给出端点差。若 <span class="tex">f:M\to\mathbb R^m</span>，则 <span class="tex">df_p(v)</span> 有 <span class="tex">m</span> 个分量，各自为 <span class="tex">df^i_p(v)</span>。</p>
+<h3>不靠近似，积分本身有什么几何意义？</h3>
+<p><strong>不借助微小线段、微小平行四边形以及黎曼和的近似过程，如何从几何上理解微分形式的积分。</strong></p>
 <p>我们可以从原函数的角度来理解，而且整个过程都是严格的等式。</p>
-<h3>一、先从恰当微分形式开始</h3>
+<h4>先从恰当微分形式开始</h4>
 <p>设 <span class="tex">M</span> 是一个光滑流形，有一个光滑函数</p>
 <div class="tex">f:M\longrightarrow\mathbb R</div>
 <p>它的微分为</p>
@@ -1286,7 +1240,7 @@ d\gamma_{t_i}\left(\frac{\partial}{\partial t}\right)
 <div class="tex">\int_\gamma df=200</div>
 <p>中间可以上坡、下坡、绕圈，最终积分都是200。</p>
 <p>这里积分所表达的是一个整体的高度变化。</p>
-<h3>二、为什么这个等式成立？</h3>
+<h4>为什么这个等式成立？</h4>
 <p>考虑复合映射</p>
 <div class="tex">[a,b]\xrightarrow{\gamma}M
 \xrightarrow{f}\mathbb R</div>
@@ -1307,7 +1261,7 @@ d\gamma_{t_i}\left(\frac{\partial}{\partial t}\right)
 &amp;=f(B)-f(A)
 \end{aligned}</div>
 <p>这里使用的是微积分基本定理。</p>
-<h3>三、如果 <span class="tex">\omega</span> 不是恰当微分形式呢？</h3>
+<h4>如果 <span class="tex">\omega</span> 不是恰当微分形式呢？</h4>
 <p>这才是关键。</p>
 <p>假设</p>
 <div class="tex">\omega\in\Omega^1(M)</div>
@@ -1329,8 +1283,7 @@ d\gamma_{t_i}\left(\frac{\partial}{\partial t}\right)
 }</div>
 <p>这个定义不涉及任何近似。</p>
 <p>虽然 <span class="tex">F</span> 不唯一，但任意两个原函数只相差一个常数，因此端点之差是唯一确定的。</p>
-<hr>
-<h3>四、积分的几何意义——在路径上建立一个数值坐标</h3>
+<h4>积分的几何意义——在路径上建立一个数值坐标</h4>
 <p>我们可以规定</p>
 <div class="tex">F(a)=0</div>
 <p>这样 <span class="tex">F</span> 就唯一确定了。</p>
@@ -1358,7 +1311,7 @@ F'(t)=\omega_{\gamma(t)}(\gamma'(t))
 }</div>
 <p>这是一种非常直接的几何解释。</p>
 <p>需要注意，<span class="tex">F(t)</span> 是沿路径定义的数值，路径两次经过同一个流形上的点时，对应的数值可能不同。</p>
-<h3>五、一个非常典型的几何例子——角度的积分</h3>
+<h4>一个非常典型的几何例子——角度的积分</h4>
 <p>考虑去掉原点的平面</p>
 <div class="tex">M=\mathbb R^2\setminus\{(0,0)\}</div>
 <p>在其上定义微分形式</p>
@@ -1426,8 +1379,8 @@ F'(t)=\omega_{\gamma(t)}(\gamma'(t))
 <p>但是在实数轴上</p>
 <div class="tex">F(0)\ne F(2\pi)</div>
 <p><strong>流形上的运动回到了起点，而实数轴上的运动前进了 <span class="tex">2\pi</span>。</strong></p>
-<p>这就是积分的几何意义。在这个例子中，它恰好也对应于你之前学习过的覆盖空间中的路径提升。</p>
-<h3>六、回到黎曼曲面</h3>
+<p>这就是积分的几何意义。在这个例子中，它恰好也对应于覆盖空间中的路径提升。</p>
+<h4>回到黎曼曲面</h4>
 <p>现在考虑黎曼曲面 <span class="tex">X</span> 上的一个全纯1-形式</p>
 <div class="tex">\omega</div>
 <p>给定一条路径</p>
@@ -1463,6 +1416,9 @@ E\longrightarrow\mathbb C/\Lambda
 <p><strong>那么 <span class="tex">F</span> 的终点与起点之差就是积分。</strong></p>
 <div class="tex">\boxed{\int_\gamma\omega=F(b)-F(a)}</div>
 <p>整个解释都不需要借助微小线段或者近似。</p>
+<h3>再看切向量与投影</h3>
+<p><strong>左不变向量场怎么由一个向量确定？</strong> 设 <span class="tex">L_g(h)=gh</span>，选 <span class="tex">v\in T_eG</span>，令 <span class="tex">X_g=(dL_g)_ev</span>。由 <span class="tex">L_h\circ L_g=L_{hg}</span> 得 <span class="tex">(dL_h)_gX_g=X_{hg}</span>。矩阵群上写作 <span class="tex">X_g=gv</span>。这里跨点比较向量的依据是左平移的微分。</p>
+<p><strong>三维流形如何画？</strong> 例子 <span class="tex">S^3\subset\mathbb R^4</span> 满足 <span class="tex">\sum x_i^2=1</span>。固定第四坐标 <span class="tex">t</span> 得半径 <span class="tex">\sqrt{1-t^2}</span> 的二维球面，端点退化为点。连续浏览切片时，第三个自由度由滑块表示。另一种教学演示可在 Mathematica 中让球面上的曲线和切向量同步变化，比较普通导数与切向投影给出的协变导数。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-circulation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-circulation">Green 公式与环流</option><option value="first-form">第一基本形式</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -15,19 +15,10 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>6　从 CAD 操作还原几何问题</h2>
-<p><strong>5 月 7 日 · 多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
-<p><strong>9 月 24 日 · 鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
-<p><strong>9 月 16 日 · T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
-<p><strong>11 月 1 日、9 日、13 日 · 很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>AutoCAD .NET 获取方向向量</h2>
-<p><strong>提问</strong></p>
-<p>autocad.net中如何获取polyline上任意距离处的方向向量</p>
-<p><strong>回答</strong></p>
+<p><strong>多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
+<h3>在指定位置求多段线的切向</h3>
 <p>在 AutoCAD .NET API 中，如果你想在 <strong>Polyline</strong> 上某个指定距离处获取方向向量（切向向量），可以通过 <strong><code>GetPointAtDist</code></strong> 和 <strong><code>GetFirstDerivative</code></strong> / <strong><code>GetSegmentType</code></strong> 的组合来实现。下面我给你详细说明：</p>
-<hr>
-<h5>1️⃣ 基本思路</h5>
+<h4>1️⃣ 基本思路</h4>
 <ul>
 <li><strong>Polyline</strong> 可以是直线段和圆弧段的组合。</li>
 <li>对于任意距离 <code>d</code>：<ol>
@@ -41,8 +32,7 @@
 </ul>
 </li>
 </ul>
-<hr>
-<h5>2️⃣ 示例代码（C#）</h5>
+<h4>2️⃣ 示例代码（C#）</h4>
 <pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Geometry;
@@ -94,8 +84,7 @@ public class PolylineUtils
     }
 }
 </code></pre>
-<hr>
-<h5>3️⃣ 核心方法说明</h5>
+<h4>3️⃣ 核心方法说明</h4>
 <div class="table"><table>
 <thead>
 <tr>
@@ -116,8 +105,7 @@ public class PolylineUtils
 <td>返回某段的类型：直线或圆弧</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h5>4️⃣ 注意事项</h5>
+<h4>4️⃣ 注意事项</h4>
 <ol>
 <li><strong>距离范围</strong>  <ul>
 <li>距离必须在 <code>[0, pline.Length]</code> 范围内，否则会抛异常。</li>
@@ -132,16 +120,9 @@ public class PolylineUtils
 </ul>
 </li>
 </ol>
-<hr>
-<p>如果你希望，我可以帮你写一个 <strong>支持三维 Polyline 的任意距离切向量函数</strong>，并且直接返回单位方向向量，方便做绘制或投影计算。  </p>
-<p>你想让我写吗？</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>如何绘制射线</p>
-<p><strong>回答</strong></p>
+<h3>把切向延长成射线</h3>
 <p>在 AutoCAD .NET API 中，绘制 <strong>射线（Ray）</strong> 是很直接的。射线从一个点开始，沿一个方向无限延伸。下面我给你整理了详细步骤和示例代码。  </p>
-<hr>
-<h5>1️⃣ 射线对象简介</h5>
+<h4>1️⃣ 射线对象简介</h4>
 <p>在 AutoCAD .NET API 中：</p>
 <pre><code class="language-csharp">Autodesk.AutoCAD.DatabaseServices.Ray
 </code></pre>
@@ -163,8 +144,7 @@ public class PolylineUtils
 </tr>
 </tbody></table></div>
 <p><strong>注意：</strong> 射线在图形上是无限延伸的，但只影响显示范围，不会占用无限资源。</p>
-<hr>
-<h5>2️⃣ 示例代码（C#）</h5>
+<h4>2️⃣ 示例代码（C#）</h4>
 <pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
@@ -219,24 +199,16 @@ public class RayExample
     }
 }
 </code></pre>
-<hr>
-<h5>3️⃣ 使用说明</h5>
+<h4>3️⃣ 使用说明</h4>
 <ol>
 <li>调用命令 <code>DrawRay</code>。</li>
 <li>第一次点击选择射线起点。</li>
 <li>第二次点击选择方向点，射线会沿着向量方向无限延伸。</li>
 <li>方向向量必须归一化，否则会报错。</li>
 </ol>
-<hr>
-<p>如果你想，我可以，这样你就可以把之前获取的切向量直接变成射线了，非常适合做施工图或轨迹分析。  </p>
-<p>你想让我写吗？</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>xline怎么构造</p>
-<p><strong>回答</strong></p>
+<h3>去掉参数下界得到无限直线</h3>
 <p>在 AutoCAD .NET 中，<strong>Xline（Construction Line，构造线）</strong> 和 <strong>Ray（射线）</strong> 很类似，但 Xline 可以沿两个方向无限延伸。下面我给你详细讲解构造方法。  </p>
-<hr>
-<h5>1️⃣ Xline 对象简介</h5>
+<h4>1️⃣ Xline 对象简介</h4>
 <p>类：  </p>
 <pre><code class="language-csharp">Autodesk.AutoCAD.DatabaseServices.Xline
 </code></pre>
@@ -270,8 +242,7 @@ public class RayExample
 <li>沿 <code>UnitDir</code> 正负两个方向无限延伸。  </li>
 <li>与 Ray 不同，Ray 只有一个方向无限延伸。</li>
 </ul>
-<hr>
-<h5>2️⃣ 示例代码（C#）</h5>
+<h4>2️⃣ 示例代码（C#）</h4>
 <pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
@@ -327,8 +298,7 @@ public class XlineExample
     }
 }
 </code></pre>
-<hr>
-<h5>3️⃣ 使用说明</h5>
+<h4>3️⃣ 使用说明</h4>
 <ol>
 <li>命令 <code>DrawXline</code>。</li>
 <li>点击基点。</li>
@@ -343,13 +313,9 @@ public class XlineExample
 <li>如果你希望从 Polyline 某点生成沿切线方向的 Xline，可以把之前计算的切向量直接赋值给 <code>UnitDir</code>。</li>
 </ul>
 <hr>
-<p>我可以帮你写一个 <strong>“沿 Polyline 任意点切向方向生成 Xline” 的函数”，直接把前面 Polyline 方向向量和 Xline 结合起来</strong>，这样一次性就能生成无限延伸构造线，非常实用。  </p>
-<p>你想让我写吗？</p>
-<h2>ODA鼠标拾取函数</h2>
-<p><strong>提问</strong></p>
-<p>oda里有没有拾取和选择的函数，保证鼠标拾取到上面的面</p>
-<p><strong>回答</strong></p>
-<p>有。如果你说的是 <strong>ODA Visualize SDK</strong>，它支持鼠标选择实体，也支持选择网格或 shell 中的面。关键是先把选择层级设到几何或子几何；默认设置通常只会选中整个实体。ODA 官方给出的设置示例是：</p>
+<p><strong>鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
+<h3>模型中的面选择与深度判断</h3>
+<p>使用 <strong>ODA Visualize SDK</strong>，它支持鼠标选择实体，也支持选择网格或 shell 中的面。关键是先把选择层级设到几何或子几何；默认设置通常只会选中整个实体。ODA 官方给出的设置示例是：</p>
 <pre><code class="language-cpp">OdTvModelPtr model = modelId.openObject(OdTv::kForWrite);
 
 OdTvSelectabilityDef selectability;
@@ -364,17 +330,13 @@ model-&gt;setSelectability(selectability);
 <li>将返回的子几何标识映射回模型中的面。若还要编辑精确的 B-rep 面，需确认这个标识能映射到原始拓扑面；显示用的三角片面未必等于 B-rep 面。</li>
 </ol>
 <p>如果你用的是 <strong>ODA Drawings SDK</strong> 处理 DWG，入口则是 <code>OdDbSelectionSet::select(...)</code>，其中有子实体选择模式参数；具体怎样取到三维实体的面，还取决于实体类型和视图设置。</p>
-<p>你现在用的是 <strong>Visualize、Drawings，还是 ODA 的 STEP/Mechanical 加 Visualize</strong>？这会决定我该给你哪套可直接用的拾取代码。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>oddb必须是 数据库里的实体吧，我想选择一个网格面</p>
-<p><strong>回答</strong></p>
-<p>对，你说得对。我上一条把 <strong>DWG 数据库对象的选择</strong>和<strong>独立网格的面拾取</strong>混在一起了。<code>OdDbSelectionSet</code> 不适合拿来选择一个未放入 DWG 数据库的网格面。</p>
+<h3>独立网格没有数据库实体时怎样拾取？</h3>
+<p>要把 <strong>DWG 数据库对象的选择</strong>和<strong>独立网格的面拾取</strong>分开。<code>OdDbSelectionSet</code> 不适合拿来选择一个未放入 DWG 数据库的网格面。</p>
 <p>如果你的网格放在 <strong>ODA Visualize SDK</strong> 的模型中，可以走它自己的选择接口，不需要 <code>OdDb</code>：把网格作为 Visualize 的几何对象显示，开启几何／子几何层级的可选择性，再从鼠标位置做面级选择。ODA 明确支持选中网格或 shell 内部的面；默认可选择性通常只到整个实体，因此这一步需要配置。</p>
 <p>如果你手里只是一个<strong>顶点数组＋三角形索引数组</strong>，没有放进 Visualize 的可选择模型，那么最直接、也最容易保证“选到上面的面”的办法是自行做射线拾取：</p>
 <div class="tex">\mathbf r(t)=\mathbf o+t\mathbf d,\qquad t&gt;0.</div>
 <p>从鼠标位置生成视线射线，对网格各三角形求交，取 <strong><span class="tex">t</span> 最小</strong>的交点，返回对应的三角形索引。这里的“上面”指从当前相机看最靠前，与世界坐标的 <span class="tex">z</span> 值无关。若一个逻辑面由多个三角形组成，再用“三角形索引 → 逻辑面 ID”的映射返回你要的面。</p>
-<p>所以要看你目前的网格是哪种：</p>
+<p>据此可以按网格的存储方式选择拾取方法。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -395,7 +357,8 @@ model-&gt;setSelectability(selectability);
 <td><code>OdDb</code> 的子实体选择</td>
 </tr>
 </tbody></table></div>
-<p>你这个网格目前是 <strong><code>OdTv</code> 的 mesh／shell、<code>OdGi</code> 绘制的临时网格，还是你自己的顶点数组</strong>？给我类名，我就能把接口具体到你正在用的那一层。</p>
+<p><strong>T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
+<p><strong>11 月 1 日、9 日、13 日 · 很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-pca" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-pca">点列的正交直线拟合</option><option value="nurbs">NURBS 曲面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

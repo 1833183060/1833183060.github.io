@@ -75,122 +75,16 @@
 <td>按兴趣深入约束系统，或编程比较不同积分法的长期表现</td>
 </tr>
 </tbody></table></div>
-<h2>把前三章串起来的核心例子</h2>
-<p>取一维谐振子，哈密顿量为</p>
-<div class="tex">H(q,p)=\frac{p^2}{2m}+\frac12 kq^2.</div>
-<p>哈密顿方程给出 <span class="tex">\dot q=p/m</span>、<span class="tex">\dot p=-kq</span>。相图把同一个运动画成正能量等值线 <span class="tex">H=E</span> 上的椭圆。泊松括号则把能量守恒写成 <span class="tex">\dot H=\{H,H\}=0</span>。第 6 章会用 <span class="tex">\omega=dq\wedge dp</span> 和 <span class="tex">\iota_{X_H}\omega=dH</span> 推回这两条运动方程，把坐标计算和几何定义接起来。</p>
-<h2>建议学习顺序</h2>
-<p>先学 <strong>1 → 2 → 3 → 6</strong>。第 1 章可以直接从相空间作用量</p>
-<div class="tex">S[q,p]=\int (p\dot q-H)\,dt</div>
-<p>入手，独立地对 <span class="tex">q</span> 和 <span class="tex">p</span> 作变分，推得两条哈密顿方程。随后，如果想研究<strong>对称性怎样产生守恒量</strong>，接第 7 章。如果想研究<strong>怎样求解具体系统</strong>，接第 4、5、8 章。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>哈密顿力学讲解</h2>
-<p><strong>提问</strong></p>
-<p>哈密顿力学的学习大纲</p>
-<p><strong>回答</strong></p>
-<h3>哈密顿力学学习大纲</h3>
-<p>结合你已经学过的<strong>变分法</strong>和正在学的<strong>辛几何</strong>，建议第一遍按这个顺序走：</p>
-<p><strong>从作用量推出哈密顿方程 → 画相图 → 用泊松括号研究守恒量 → 用辛形式理解这些方程。</strong></p>
-<p>先用<strong>一维谐振子</strong>贯穿前四章。每学一个新概念，都在同一个系统上算一遍。再用<strong>单摆</strong>练习怎样从相图读出不同类型的运动。</p>
-<h4>一、核心内容</h4>
-<div class="table"><table>
-<thead>
-<tr>
-<th>章节</th>
-<th>学习内容</th>
-<th>学完应能做到</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>1. 从拉格朗日力学到哈密顿力学</strong></td>
-<td>广义坐标 <span class="tex">q</span>、共轭动量 <span class="tex">p</span>、Legendre 变换、哈密顿量 <span class="tex">H</span>、相空间作用量</td>
-<td>从 <span class="tex">L(q,\dot q)</span> 求出 <span class="tex">H(q,p)</span>，再由作用量推出哈密顿方程</td>
-</tr>
-<tr>
-<td><strong>2. 相空间与相图</strong></td>
-<td>相轨道、能量等值线、平衡点、稳定性、分离曲线</td>
-<td>画出谐振子的相图，并从单摆的相图读出往复摆动、整周转动和两者的分界</td>
-</tr>
-<tr>
-<td><strong>3. 泊松括号与守恒量</strong></td>
-<td>基本泊松括号、观测量的时间演化、守恒量、无穷小变换</td>
-<td>用 <span class="tex">\dot f=\partial_t f+\{f,H\}</span> 判断一个量是否守恒，并算出动量怎样生成平移</td>
-</tr>
-<tr>
-<td><strong>4. 哈密顿力学的辛几何表述</strong></td>
-<td>余切丛 <span class="tex">T^*Q</span>、典范一形式、辛形式、哈密顿向量场、辛流与 Darboux 定理</td>
-<td>从 <span class="tex">\iota_{X_H}\omega=dH</span> 推回坐标中的哈密顿方程，并理解为什么哈密顿流保持辛形式</td>
-</tr>
-</tbody></table></div>
-<h4>二、进阶内容</h4>
-<div class="table"><table>
-<thead>
-<tr>
-<th>章节</th>
-<th>学习内容</th>
-<th>学完应能做到</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>5. 正则变换</strong></td>
-<td>保持辛形式的坐标变换、生成函数、含时正则变换</td>
-<td>判断一个坐标变换是否正则，并用新变量简化运动方程</td>
-</tr>
-<tr>
-<td><strong>6. Hamilton–Jacobi 理论</strong></td>
-<td>Hamilton–Jacobi 方程、变量分离、完全积分</td>
-<td>从求解一个标量函数入手，恢复粒子的运动轨迹</td>
-</tr>
-<tr>
-<td><strong>7. 对称性、动量映射与辛约化</strong></td>
-<td>哈密顿群作用、动量映射、Noether 定理、辛约化</td>
-<td>从旋转对称性推出角动量守恒，并理解怎样利用对称性减少自由度</td>
-</tr>
-<tr>
-<td><strong>8. 可积系统与作用量–角变量</strong></td>
-<td>对合的守恒量、Liouville–Arnold 定理、不变环面、作用量–角变量</td>
-<td>把谐振子的运动写成作用量恒定、角变量匀速增长</td>
-</tr>
-<tr>
-<td><strong>9. 微扰、共振与混沌</strong></td>
-<td>Poincaré 截面、哈密顿微扰、共振、KAM 定理的基本思想</td>
-<td>用截面观察规律运动、共振岛和混沌区域</td>
-</tr>
-<tr>
-<td><strong>10. 专题选学</strong></td>
-<td>约束系统与 Dirac 括号，或辛 Euler、Störmer–Verlet 等数值方法</td>
-<td>按兴趣研究带约束的系统，或编程比较不同积分法的长期能量误差</td>
-</tr>
-</tbody></table></div>
-<p>如果你主要想<strong>接上辛几何</strong>，学完第 4 章可以直接读第 7 章。如果你更想<strong>掌握求解具体系统的方法</strong>，就走 <strong>第 5 → 6 → 8 章</strong>。</p>
-<h4>从哪一道题开始</h4>
-<p>取一维谐振子。先从拉格朗日量求共轭动量和哈密顿量：</p>
-<div class="tex">L(q,\dot q)=\frac12m\dot q^2-\frac12kq^2,
-\qquad
-p=\frac{\partial L}{\partial\dot q}=m\dot q,
-\qquad
-H(q,p)=\frac{p^2}{2m}+\frac12kq^2.</div>
-<p>然后用你学过的变分法，在</p>
-<div class="tex">S[q,p]=\int_{t_0}^{t_1}\bigl(p\dot q-H(q,p)\bigr)\,dt</div>
-<p>中固定 <span class="tex">q</span> 的两个端点，分别对 <span class="tex">q</span> 和 <span class="tex">p</span> 作变分，得到</p>
-<div class="tex">\dot q=\frac{p}{m},\qquad \dot p=-kq.</div>
-<p>接下来画出 <span class="tex">H=E&gt;0</span> 对应的椭圆，标出轨道的运动方向。学完第 4 章后，再用 <span class="tex">\omega=dq\wedge dp</span> 和 <span class="tex">\iota_{X_H}\omega=dH</span> 推出同一组方程。这样就把<strong>作用量、相图和辛几何</strong>连在了同一个例子里。</p>
-<p><a href="hamilton.html">哈密顿力学学习大纲.md</a></p>
-<hr>
-<p><strong>提问</strong></p>
-<p>从头给我讲</p>
-<p><strong>回答</strong></p>
-<h3>哈密顿力学第 1 讲：从牛顿方程到哈密顿方程</h3>
+<h2>哈密顿力学第 1 讲：从牛顿方程到哈密顿方程</h2>
 <p>先研究一个最简单的系统：<strong>一个物块连着弹簧，在光滑的水平面上来回运动。</strong> 用这个例子来回答两个问题：怎样描述物块在某一刻的<strong>状态</strong>？知道了状态，怎样算出它接下来往哪里走？</p>
-<h4>1. 位置和动量一起描述状态</h4>
+<h3>位置和动量一起描述状态</h3>
 <p>设物块的质量为 <span class="tex">m</span>，弹簧的劲度系数为 <span class="tex">k</span>。用 <span class="tex">q</span> 表示物块相对于平衡位置的位移，向右为正。弹簧力是 <span class="tex">-kq</span>，所以牛顿第二定律给出</p>
 <div class="tex">m\ddot q=-kq.</div>
 <p>假设你拍了一张照片，看见物块正好在平衡位置 <span class="tex">q=0</span>。它可能静止，也可能刚从左边穿过平衡位置，还可能正向左穿过。同一个位置对应着几种不同的运动状态。要确定接下来的运动，还得知道它此刻的速度 <span class="tex">\dot q</span>。</p>
 <p>在这个例子里，我们用<strong>动量</strong> <span class="tex">p=m\dot q</span> 记录速度的信息。于是某一刻的状态就是一对数：</p>
 <div class="tex">(q,p)=(\text{位置},\text{动量}).</div>
 <p>把 <span class="tex">q</span> 当横坐标、<span class="tex">p</span> 当纵坐标，得到一个平面，叫作<strong>相空间</strong>。物块在现实中沿一条直线运动，而它的<strong>状态</strong>在相空间中沿一条曲线运动。</p>
-<h4>2. 把一条二阶方程改写成两条一阶方程</h4>
+<h3>把一条二阶方程改写成两条一阶方程</h3>
 <p>动量的定义 <span class="tex">p=m\dot q</span> 告诉我们位置怎样变：</p>
 <div class="tex">\dot q=\frac{p}{m}.</div>
 <p>牛顿第二定律告诉我们动量怎样变：</p>
@@ -204,7 +98,7 @@ H(q,p)=\frac{p^2}{2m}+\frac12kq^2.</div>
 <li>片刻之后，<span class="tex">p</span> 变成负数，于是 <span class="tex">\dot q&lt;0</span>，物块向左运动。</li>
 </ul>
 <p>如果在相空间里画箭头，释放那一刻的箭头是<strong>竖直向下</strong>的。这里的“向下”表示纵坐标 <span class="tex">p</span> 在减小。物块在现实中仍沿水平方向运动。</p>
-<h4>3. 一个函数怎样给出两条运动方程</h4>
+<h3>一个函数怎样给出两条运动方程</h3>
 <p>这个物块的总能量等于动能加势能。把动能中的速度换成 <span class="tex">\dot q=p/m</span>，就得到这个系统的<strong>哈密顿量</strong>：</p>
 <div class="tex">H(q,p)=\underbrace{\frac{p^2}{2m}}_{\text{动能}}
 +\underbrace{\frac12 kq^2}_{\text{势能}}.</div>
@@ -219,7 +113,7 @@ H(q,p)=\frac{p^2}{2m}+\frac12kq^2.</div>
 \dot p=-\frac{\partial H}{\partial q}.
 }</div>
 <p>这就是<strong>哈密顿方程</strong>。在弹簧的例子里，动能对 <span class="tex">p</span> 的导数给出速度，势能对 <span class="tex">q</span> 的负导数给出力，也就是动量的变化率。</p>
-<h4>4. 在相空间里走一圈</h4>
+<h3>在相空间里走一圈</h3>
 <p>为了方便手算，取 <span class="tex">m=k=1</span>，从 <span class="tex">q=1,\ p=0</span> 释放。此时总能量是 <span class="tex">1/2</span>，运动过程中总能量守恒，所以</p>
 <div class="tex">\frac{p^2+q^2}{2}=\frac12
 \qquad\Longrightarrow\qquad
@@ -251,6 +145,26 @@ q^2+p^2=1.</div>
 </tbody></table></div>
 <p>画图时，把这四个点依次标在圆的<strong>右、下、左、上</strong>，就能看到状态点沿顺时针方向走。能量等式给出了它走在<strong>哪条曲线</strong>上，哈密顿方程给出了它沿曲线<strong>朝哪个方向、以多快的速度</strong>走。</p>
 <p>这一讲里的 <span class="tex">H</span> 可以直接从总能量写出。下一讲从更一般的问题开始：<strong>如果给定的是拉格朗日量 <span class="tex">L(q,\dot q)</span>，怎样系统地求出 <span class="tex">p</span> 和 <span class="tex">H(q,p)</span>？</strong> 这一步就是 <strong>Legendre 变换</strong>。</p>
+<h2>把前三章串起来的核心例子</h2>
+<p>取一维谐振子，哈密顿量为</p>
+<div class="tex">H(q,p)=\frac{p^2}{2m}+\frac12 kq^2.</div>
+<p>哈密顿方程给出 <span class="tex">\dot q=p/m</span>、<span class="tex">\dot p=-kq</span>。相图把同一个运动画成正能量等值线 <span class="tex">H=E</span> 上的椭圆。泊松括号则把能量守恒写成 <span class="tex">\dot H=\{H,H\}=0</span>。第 6 章会用 <span class="tex">\omega=dq\wedge dp</span> 和 <span class="tex">\iota_{X_H}\omega=dH</span> 推回这两条运动方程，把坐标计算和几何定义接起来。</p>
+<h3>从哪一道题开始</h3>
+<p>取一维谐振子。先从拉格朗日量求共轭动量和哈密顿量：</p>
+<div class="tex">L(q,\dot q)=\frac12m\dot q^2-\frac12kq^2,
+\qquad
+p=\frac{\partial L}{\partial\dot q}=m\dot q,
+\qquad
+H(q,p)=\frac{p^2}{2m}+\frac12kq^2.</div>
+<p>然后用变分法，在</p>
+<div class="tex">S[q,p]=\int_{t_0}^{t_1}\bigl(p\dot q-H(q,p)\bigr)\,dt</div>
+<p>中固定 <span class="tex">q</span> 的两个端点，分别对 <span class="tex">q</span> 和 <span class="tex">p</span> 作变分，得到</p>
+<div class="tex">\dot q=\frac{p}{m},\qquad \dot p=-kq.</div>
+<p>接下来画出 <span class="tex">H=E&gt;0</span> 对应的椭圆，标出轨道的运动方向。学完第 6 章后，再用 <span class="tex">\omega=dq\wedge dp</span> 和 <span class="tex">\iota_{X_H}\omega=dH</span> 推出同一组方程。这样就把<strong>作用量、相图和辛几何</strong>连在了同一个例子里。</p>
+<h2>建议学习顺序</h2>
+<p>先学 <strong>1 → 2 → 3 → 6</strong>。第 1 章可以直接从相空间作用量</p>
+<div class="tex">S[q,p]=\int (p\dot q-H)\,dt</div>
+<p>入手，独立地对 <span class="tex">q</span> 和 <span class="tex">p</span> 作变分，推得两条哈密顿方程。随后，如果想研究<strong>对称性怎样产生守恒量</strong>，接第 7 章。如果想研究<strong>怎样求解具体系统</strong>，接第 4、5、8 章。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-phase" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-phase">谐振子的相轨道</option><option value="lab-dual">抛物线下的最高直线</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -16,7 +16,9 @@
    <div class="eyebrow"><a href="index.html#riemann">黎曼曲面 36 课</a>　/　03　<a href="riemann.html">合订本</a>　<a href="riemann.html#notation">记号约定</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>第一篇　从复坐标到多值函数</h2>
 <h3>第三课　覆盖与路径提升</h3>
-<p>继续用刚才的映射 <span class="tex">p(z)=z^2+1</span>。从 <span class="tex">w</span> 平面上看，除了 <span class="tex">w=1</span>，每个点都有两个原像。这一课要弄清楚的是：<strong>当 <span class="tex">w</span> 沿一条路径移动时，怎样连续地跟踪它的一个原像 <span class="tex">z</span>？</strong></p>
+<p>沿用第二课中把平方映射的输出平移 <span class="tex">1</span> 得到的映射 <span class="tex">p(z)=z^2+1</span>。从 <span class="tex">w</span> 平面上看，除了 <span class="tex">w=1</span>，每个点都有两个原像。这一课要弄清楚的是：<strong>当 <span class="tex">w</span> 沿一条路径移动时，怎样连续地跟踪它的一个原像 <span class="tex">z</span>？</strong></p>
+<p>当 <span class="tex">w=p(z)=z^2+1</span> 时，<strong><span class="tex">w</span> 是 <span class="tex">z</span> 在映射 <span class="tex">p</span> 下的像</strong>。反过来，<span class="tex">z</span> 是 <span class="tex">w</span> 的一个<strong>原像</strong>。</p>
+<p>比如，<span class="tex">p(1)=p(-1)=2</span>。所以 <span class="tex">w=2</span> 是 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span> 共同的像，而 <span class="tex">w=2</span> 有两个原像 <span class="tex">1</span> 和 <span class="tex">-1</span>。</p>
 <h4>1. 覆盖说的是「一小块区域有几份」</h4>
 <p>在目标平面上，取以 <span class="tex">w=2</span> 为中心的一个小圆盘 <span class="tex">U</span>，比如 <span class="tex">|w-2|&lt;\tfrac12</span>。圆心 <span class="tex">w=2</span> 有两个原像 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span>。当 <span class="tex">w</span> 在圆盘里移动时，它的两个原像也跟着移动：</p>
 <ul>
@@ -29,16 +31,32 @@
 \longrightarrow
 \underbrace{\mathbb C\setminus\{1\}}_{w\text{ 平面}},
 \qquad z\longmapsto z^2+1.</div>
+<p>一个连续满射 <span class="tex">p:E\to B</span> 称为<strong>覆盖映射</strong>，如果对每个 <span class="tex">b\in B</span>，都存在一个包含 <span class="tex">b</span> 的开邻域 <span class="tex">U</span>，满足：</p>
+<ol>
+<li><span class="tex">U</span> 的<strong>全部原像</strong>可以分成若干个两两不相交的开集：</li>
+</ol>
+<div class="tex">p^{-1}(U)=\bigsqcup_{\alpha}V_\alpha.</div>
+<ol start="2">
+<li>对每一片 <span class="tex">V_\alpha</span>，限制映射</li>
+</ol>
+<div class="tex">p|_{V_\alpha}:V_\alpha\longrightarrow U</div>
+<p>都是同胚，也就是一一对应，且正反两个方向都连续。</p>
+<p>直观地说，<strong>目标空间里的每一小块 <span class="tex">U</span>，在源空间里都有若干份完整的副本</strong>。例如，对于 <span class="tex">p(z)=z^2+1</span>，取 <span class="tex">w=2</span> 附近的一个小圆盘，它的两份副本分别在 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span> 附近。删去源平面的 <span class="tex">0</span> 和目标平面的 <span class="tex">1</span> 后，每个目标点附近都有两份这样的副本，所以这是一个<strong>二重覆盖</strong>。</p>
 <h4>2. 路径提升就是「选定起点，一路跟踪」</h4>
 <p>在目标平面里，从 <span class="tex">w=2</span> 出发画一条路径。在源平面里，你有两个可选的起点 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span>。假设选了 <span class="tex">z=1</span>。</p>
 <p>只要目标路径避开 <span class="tex">w=1</span>，你就可以从 <span class="tex">z=1</span> 出发，唯一地连续跟踪 <span class="tex">z</span>。想象目标路径每走一小段，就落在一个像 <span class="tex">U</span> 那样的小圆盘里。你已经知道自己在这个圆盘的哪一份副本上，就顺着那一份继续走。这样得到的源平面路径，叫作原路径的<strong>提升</strong>。</p>
-<p>用公式说，给定 <span class="tex">w(t)</span> 和起点 <span class="tex">z(0)</span>，提升就是那条始终满足</p>
-<div class="tex">p(z(t))=w(t)</div>
-<p>的连续路径 <span class="tex">z(t)</span>。</p>
+<p>固定上面定义的覆盖映射 <span class="tex">p:E\to B</span>。给定连续映射 <span class="tex">f:A\to B</span>，如果一个连续映射 <span class="tex">\widetilde f:A\to E</span> 满足</p>
+<div class="tex">\boxed{p\circ\widetilde f=f,}</div>
+<p>就称 <span class="tex">\widetilde f</span> 是 <span class="tex">f</span> <strong>沿 <span class="tex">p</span> 的提升</strong>。也就是说，对每个 <span class="tex">a\in A</span>，先取 <span class="tex">\widetilde f(a)</span>，再用 <span class="tex">p</span> 映下去，得到的就是 <span class="tex">f(a)</span>。</p>
+<p><strong>路径提升</strong>是 <span class="tex">A=[0,1]</span> 的情形。给定目标空间中的路径 <span class="tex">\gamma:[0,1]\to B</span>，它的提升是一条源空间中的路径 <span class="tex">\widetilde\gamma:[0,1]\to E</span>，满足</p>
+<div class="tex">p\bigl(\widetilde\gamma(t)\bigr)=\gamma(t)
+\qquad\text{对每个 }t\in[0,1].</div>
+<p><strong>路径提升定理</strong>说：如果 <span class="tex">p</span> 是覆盖映射，那么给定 <span class="tex">\gamma</span> 和起点的一个原像 <span class="tex">e_0</span>，就存在唯一一条从 <span class="tex">e_0</span> 出发的提升路径。</p>
 <h4>3. 为什么原来的路径闭合，提升却没有闭合？</h4>
 <p>让 <span class="tex">w</span> 从 <span class="tex">2</span> 出发，<strong>绕分歧值 <span class="tex">1</span></strong> 逆时针走一整圈。注意，<span class="tex">w-1</span> 就是从圆心 <span class="tex">1</span> 指向 <span class="tex">w</span> 的向量，它转了 <span class="tex">360^\circ</span>。而</p>
 <div class="tex">z^2=w-1,</div>
 <p>所以从 <span class="tex">z=1</span> 开始连续跟踪时，<span class="tex">z</span> 只转了 <span class="tex">180^\circ</span>。</p>
+<p>套回前面的例子，如果 <span class="tex">\gamma(t)=1+e^{2\pi it}</span>，并选 <span class="tex">z=1</span> 作为提升的起点，那么 <span class="tex">\widetilde\gamma(t)=e^{\pi it}</span>。你可以直接验算：<span class="tex">\bigl(e^{\pi it}\bigr)^2+1=\gamma(t)</span>。因此，<strong>提升是源平面上的整条半圆路径，而 <span class="tex">z=1</span> 只是用来确定这条路径的起点</strong>。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -63,38 +81,6 @@
 </tbody></table></div>
 <p>因此，<strong>目标平面上走的是一条闭路，源平面上却从 <span class="tex">w=2</span> 的一个原像走到了另一个原像</strong>。如果再绕一圈，才会回到最初的 <span class="tex">z=1</span>。</p>
 <p>这里可以看出覆盖的一个重要性质：<strong>每个小圆盘上都能连续选定一个平方根，但沿着大圈把这些局部选择接起来，走完一圈可能得到另一个平方根。</strong> 这就是接下来讲<strong>解析延拓</strong>时要研究的现象。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p><span class="tex">w</span> 是像吗</p>
-<p><strong>回答</strong></p>
-<p>对。当 <span class="tex">w=p(z)=z^2+1</span> 时，<strong><span class="tex">w</span> 是 <span class="tex">z</span> 在映射 <span class="tex">p</span> 下的像</strong>。反过来，<span class="tex">z</span> 是 <span class="tex">w</span> 的一个<strong>原像</strong>。</p>
-<p>比如，<span class="tex">p(1)=p(-1)=2</span>。所以 <span class="tex">w=2</span> 是 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span> 共同的像，而 <span class="tex">w=2</span> 有两个原像 <span class="tex">1</span> 和 <span class="tex">-1</span>。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>覆盖 和 提升的定义是什么</p>
-<p><strong>回答</strong></p>
-<p><strong>覆盖</strong>描述映射 <span class="tex">p:E\to B</span> 的局部结构。<strong>提升</strong>是把 <span class="tex">B</span> 上的一个映射或一条路径搬到 <span class="tex">E</span> 上，使它经过 <span class="tex">p</span> 后回到原来的映射或路径。</p>
-<h5>1. 覆盖映射的定义</h5>
-<p>一个连续满射 <span class="tex">p:E\to B</span> 称为<strong>覆盖映射</strong>，如果对每个 <span class="tex">b\in B</span>，都存在一个包含 <span class="tex">b</span> 的开邻域 <span class="tex">U</span>，满足：</p>
-<ol>
-<li><span class="tex">U</span> 的<strong>全部原像</strong>可以分成若干个两两不相交的开集：</li>
-</ol>
-<div class="tex">p^{-1}(U)=\bigsqcup_{\alpha}V_\alpha.</div>
-<ol start="2">
-<li>对每一片 <span class="tex">V_\alpha</span>，限制映射</li>
-</ol>
-<div class="tex">p|_{V_\alpha}:V_\alpha\longrightarrow U</div>
-<p>   都是同胚，也就是一一对应，且正反两个方向都连续。</p>
-<p>直观地说，<strong>目标空间里的每一小块 <span class="tex">U</span>，在源空间里都有若干份完整的副本</strong>。例如，对于 <span class="tex">p(z)=z^2+1</span>，取 <span class="tex">w=2</span> 附近的一个小圆盘，它的两份副本分别在 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span> 附近。删去源平面的 <span class="tex">0</span> 和目标平面的 <span class="tex">1</span> 后，每个目标点附近都有两份这样的副本，所以这是一个<strong>二重覆盖</strong>。</p>
-<h5>2. 提升的定义</h5>
-<p>给定连续映射 <span class="tex">f:A\to B</span>，如果一个连续映射 <span class="tex">\widetilde f:A\to E</span> 满足</p>
-<div class="tex">\boxed{p\circ\widetilde f=f,}</div>
-<p>就称 <span class="tex">\widetilde f</span> 是 <span class="tex">f</span> <strong>沿 <span class="tex">p</span> 的提升</strong>。也就是说，对每个 <span class="tex">a\in A</span>，先取 <span class="tex">\widetilde f(a)</span>，再用 <span class="tex">p</span> 映下去，得到的就是 <span class="tex">f(a)</span>。</p>
-<p><strong>路径提升</strong>是 <span class="tex">A=[0,1]</span> 的情形。给定目标空间中的路径 <span class="tex">\gamma:[0,1]\to B</span>，它的提升是一条源空间中的路径 <span class="tex">\widetilde\gamma:[0,1]\to E</span>，满足</p>
-<div class="tex">p\bigl(\widetilde\gamma(t)\bigr)=\gamma(t)
-\qquad\text{对每个 }t\in[0,1].</div>
-<p><strong>路径提升定理</strong>说：如果 <span class="tex">p</span> 是覆盖映射，那么给定 <span class="tex">\gamma</span> 和起点的一个原像 <span class="tex">e_0</span>，就存在唯一一条从 <span class="tex">e_0</span> 出发的提升路径。</p>
-<p>套回前面的例子，如果 <span class="tex">\gamma(t)=1+e^{2\pi it}</span>，并选 <span class="tex">z=1</span> 作为提升的起点，那么 <span class="tex">\widetilde\gamma(t)=e^{\pi it}</span>。你可以直接验算：<span class="tex">\bigl(e^{\pi it}\bigr)^2+1=\gamma(t)</span>。因此，<strong>提升是源平面上的整条半圆路径，而 <span class="tex">z=1</span> 只是用来确定这条路径的起点</strong>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-lift" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lift">平方根的两层</option><option value="riemann">反函数曲面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

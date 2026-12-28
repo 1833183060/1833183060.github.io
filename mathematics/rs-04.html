@@ -33,27 +33,17 @@
 <p>所以，回到起点附近的同一个小圆盘后，<strong>延拓得到的函数是 <span class="tex">-g</span></strong>。一开始的分支在 <span class="tex">w=2</span> 取值 <span class="tex">1</span>，绕一圈后的分支在 <span class="tex">w=2</span> 取值 <span class="tex">-1</span>。绕一圈交换两个分支，这种绕行产生的作用叫 <strong>monodromy</strong>。</p>
 <p>这也给出一个结论：<strong>在整个 <span class="tex">\mathbb C\setminus\{1\}</span> 上，无法选出一个处处全纯的平方根函数</strong>。如果真有这样一个函数，那么沿任何闭路跟踪它，回到同一个 <span class="tex">w</span> 时就必须读到同一个值。刚才那一圈却把值变了号。</p>
 <p>如果从 <span class="tex">w=1</span> 向左切掉整条实轴射线 <span class="tex">(-\infty,1]</span>，剩下的区域就可以统一选出一个分支：<strong>对每个 <span class="tex">w</span>，都取实部为正的那个平方根</strong>。这条被切掉的射线就叫<strong>分支割线</strong>。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>画个图</p>
-<p><strong>回答</strong></p>
 <p>两幅图画的都是 <strong><span class="tex">w</span> 平面</strong>。蓝色圆路表示 <span class="tex">w</span> 怎么走，<span class="tex">z</span> 是沿途跟踪的平方根。</p>
 <figure><img src="figures/analytic-continuation.png" alt="图｜闭路上的解析延拓与向左的割线"><figcaption>图｜闭路上的解析延拓与向左的割线</figcaption></figure>
 <ul>
 <li><strong>左图</strong>　从 <span class="tex">w=2</span> 出发，先选 <span class="tex">z=1</span>。每走进一个新的小圆盘，就选与上一个圆盘在重叠处一致的平方根分支。绕一圈回到 <span class="tex">w=2</span> 时，跟踪到的根变成了 <span class="tex">z=-1</span>。</li>
 <li><strong>右图</strong>　红线是从 <span class="tex">w=1</span> 向左切开的割线。原来的圆路走到 <span class="tex">w=0</span> 就会碰到割线（红叉处），所以沿这条路走不完一圈。在切开后的区域里，可以一直取<strong>实部为正</strong>的那个平方根。</li>
 </ul>
-<hr>
-<p><strong>提问</strong></p>
-<p>分支割线 是不是可以是任何方向</p>
-<p><strong>回答</strong></p>
-<p><strong>可以。</strong> 对 <span class="tex">z^2=w-1</span>，分支割线可以沿<strong>任意方向</strong>，只要这条射线从分歧值 <span class="tex">w=1</span> 出发，一直延伸到无穷远。</p>
+<h4>4. 割线必须向左吗？</h4>
+<p>对 <span class="tex">z^2=w-1</span>，分支割线可以沿<strong>任意方向</strong>，只要这条射线从分歧值 <span class="tex">w=1</span> 出发，一直延伸到无穷远。</p>
 <p>例如，向左切是 <span class="tex">(-\infty,1]</span>，向右切是 <span class="tex">[1,\infty)</span>，也可以从 <span class="tex">1</span> 竖直向上切。原因是：<strong>任何绕 <span class="tex">1</span> 一圈的闭路，都必然穿过从 <span class="tex">1</span> 发出的这条射线。</strong> 删掉射线以后，<span class="tex">w-1</span> 的角度就能在一个固定的 <span class="tex">360^\circ</span> 区间内连续选取。把这个角度除以二，就得到一个单值的平方根分支。</p>
 <p>割线的方向也会影响你怎么选根。<strong>向左切</strong>时，可以统一选<strong>实部为正</strong>的根。<strong>向右切</strong>时，可以统一选<strong>虚部为正</strong>的根，不过之前用的起点 <span class="tex">w=2</span> 就落在割线上了。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>如果 选一条 右方向上30度的分支割线，选出的 连续分支是什么</p>
-<p><strong>回答</strong></p>
+<h5>把割线转到 <span class="tex">30^\circ</span></h5>
 <p>沿用 <span class="tex">z^2=w-1</span>，把割线从 <span class="tex">w=1</span> 朝<strong>正实轴上方 <span class="tex">30^\circ</span></strong> 的方向画出去。割线确定了定义域，<strong>再选定 <span class="tex">w=2</span> 时取哪个根</strong>，就能确定一条连续分支。</p>
 <p>如果沿用之前的选择 <strong><span class="tex">w=2</span> 时取 <span class="tex">z=1</span></strong>，就把 <span class="tex">w-1</span> 的角度 <span class="tex">\theta</span> 统一取在</p>
 <div class="tex">-330^\circ&lt;\theta&lt;30^\circ.</div>

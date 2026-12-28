@@ -38,10 +38,46 @@
 <h4>3. 为什么一个三次方程会给出环面？</h4>
 <p>看这条曲线，补上它的无穷远点：</p>
 <div class="tex">y^2=x(x-1)(x-2).</div>
-<p>投影到 <span class="tex">x</span> 所在的黎曼球面。通常一个 <span class="tex">x</span> 对应两个 <span class="tex">y</span>。在 <span class="tex">x=0,1,2</span> 处，右边是零，两个根都汇到 <span class="tex">y=0</span>，所以这三个是分歧值。</p>
-<p><strong>无穷远处还有一个。</strong> 用 <span class="tex">v=1/x</span> 表示目标球面上无穷远附近的坐标，再令 <span class="tex">u=y/x^2</span>。方程变成</p>
+<p>把右端记作 <span class="tex">p(x)</span>，令 <span class="tex">\pi</span> 取点的 <span class="tex">x</span> 坐标。计算种数前先分清两个问题：哪些点使投影分歧？每一个分歧点的指数是多少？</p>
+<p>设平面曲线的局部方程为 <span class="tex">F(x,y)=0</span>，且投影在这一支上非常值。在曲线的<strong>有限光滑点</strong>，切向量满足</p>
+<div class="tex">F_x\,dx+F_y\,dy=0.</div>
+<p>投影 <span class="tex">(x,y)\mapsto x</span> 的微分就是取切向量的 <span class="tex">x</span> 分量。因此：</p>
+<ul>
+<li>若 <span class="tex">F_y(P)\ne0</span>，可以用 <span class="tex">x</span> 作局部坐标，投影局部可逆。</li>
+<li>若 <span class="tex">F_y(P)=0</span>，由于点是光滑的，必有 <span class="tex">F_x(P)\ne0</span>。上式迫使切方向上的 <span class="tex">dx=0</span>。也就是说，<strong>曲线在这里的切方向沿着 <span class="tex">y</span> 轴，一阶移动没有任何 <span class="tex">x</span> 变化</strong>，所以这里是分歧点。</li>
+</ul>
+<p>这个判据帮你<strong>找点</strong>。找到以后，再用真正的局部坐标展开 <span class="tex">x</span>，看第一个非零项是二次、三次还是更高次，就能算出<strong>分歧指数</strong>。</p>
+<h5>用这个判据检查三次方程</h5>
+<p><strong>先看有限点。</strong> 如果 <span class="tex">y\ne0</span>，隐函数定理允许我们在这个点附近把 <span class="tex">y</span> 写成 <span class="tex">x</span> 的全纯函数，所以 <span class="tex">x</span> 本身就是局部坐标。到了 <span class="tex">P=(a,0)</span>，其中 <span class="tex">a=0,1,2</span>，则 <span class="tex">p'(a)\ne0</span>，这次可以用 <span class="tex">y</span> 作局部坐标。将 <span class="tex">p(x)</span> 在 <span class="tex">a</span> 附近展开，得到</p>
+<div class="tex">x-a=\frac{1}{p'(a)}y^2+O(y^4).</div>
+<p>这里<strong>源坐标是 <span class="tex">y</span>，目标坐标是 <span class="tex">x-a</span></strong>。首项是二次，所以这三个点的分歧指数都是 <span class="tex">2</span>。</p>
+<p><strong>再看无穷远点。</strong> 在源曲面的无穷远点 <span class="tex">O</span> 附近用 <span class="tex">u=y/x^2</span>，在目标球面的无穷远处用 <span class="tex">v=1/x</span>。曲线方程变成</p>
 <div class="tex">u^2=v(1-v)(1-2v).</div>
-<p>在无穷远点 <span class="tex">v=0</span> 附近，右边以 <span class="tex">v</span> 为一次项，因此反过来写，<span class="tex">v</span> 以 <span class="tex">u^2</span> 为首项。这就是我们熟悉的平方映射在零点附近的分歧。</p>
+<p>右边在 <span class="tex">v=0</span> 的一次项是 <span class="tex">v</span>，所以反解出来是 <span class="tex">v=u^2+O(u^4)</span>。因此，<span class="tex">O</span> 也是一个分歧指数为 <span class="tex">2</span> 的点。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>源曲面上的分歧点</th>
+<th>目标球面上的分歧值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">(0,0)</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">(2,0)</span></td>
+<td><span class="tex">2</span></td>
+</tr>
+<tr>
+<td>无穷远点 <span class="tex">O</span></td>
+<td><span class="tex">\infty</span></td>
+</tr>
+</tbody></table></div>
 <p>所以，一共四个分歧值 <span class="tex">0,1,2,\infty</span>。代入公式，</p>
 <div class="tex">2-2g=4-4=0,</div>
 <p>得到 <span class="tex">g=1</span>。<strong>这条由复数方程定义的曲线，补上无穷远点后，在拓扑上就是一个环面。</strong></p>

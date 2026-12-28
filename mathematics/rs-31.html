@@ -23,16 +23,25 @@
 <div class="tex">t=\frac yx,\qquad x=t^2,\qquad y=t^3,</div>
 <p>所以 <span class="tex">t</span> 可以用 <span class="tex">x,y</span> 表示，<span class="tex">x,y</span> 也可以用 <span class="tex">t</span> 表示。于是</p>
 <div class="tex">\mathbb C(x,y)=\mathbb C(t).</div>
+<p>这里 <span class="tex">t=y/x</span> 是有理函数的等式。它在尖点 <span class="tex">(0,0)</span> 处不能靠代入求值，却在正规化后的曲线上延拓为坐标 <span class="tex">t</span>，且 <span class="tex">t(0)=0</span>。具体地，在尖点附近，<span class="tex">x,y</span> 的正则函数拉回后形如 <span class="tex">A(t^2,t^3)/B(t^2,t^3)</span>，其中 <span class="tex">A,B</span> 为多项式，<span class="tex">B(0,0)\ne0</span>。这样的展开没有一次项，因而不能等于 <span class="tex">t</span>。这就把局部环发生的变化和函数域保持不变区分开了。</p>
 <p>补上无穷远点后，正规化得到黎曼球面，它的亚纯函数正好是 <span class="tex">t</span> 的有理函数。<strong>正规化改善了曲线在尖点处的局部坐标，而原来的有理函数域已经包含这个参数。</strong> <a href="https://sites.math.rutgers.edu/~sussmann/donaldson-riemann-surfaces.pdf#page=48">sites.math.rutgers.edu</a></p>
 <h4>2. 椭圆曲线上，为什么 <span class="tex">1,y</span> 就够了？</h4>
 <p>回到椭圆曲线 <span class="tex">E:y^2=x(x-1)(x-2)</span>。给定任意亚纯函数 <span class="tex">f</span>，比较它在 <span class="tex">(x,y)</span> 和 <span class="tex">(x,-y)</span> 两点的取值。用 <span class="tex">\sigma</span> 表示交换这两个点的映射，令</p>
 <div class="tex">a=\frac{f+f\circ\sigma}{2},\qquad
 b=\frac{f-f\circ\sigma}{2y}.</div>
 <p>交换两点时，<span class="tex">a</span> 不变。对 <span class="tex">b</span>，分子和分母同时变号，所以它也不变。于是 <span class="tex">a,b</span> 都只依赖于 <span class="tex">x</span>，可以看成 <span class="tex">x</span> 球面上的亚纯函数。即使到了分歧点，这个结论也成立：在局部坐标 <span class="tex">t</span> 中，交换两层相当于 <span class="tex">t\mapsto-t</span>，不变的洛朗展开只含偶数次幂，可以写成 <span class="tex">t^2</span> 的函数。</p>
+<p>分母 <span class="tex">2y</span> 在分歧点为零，为什么还能定义 <span class="tex">b</span>？先在 <span class="tex">y\ne0</span> 的地方作商，再把它当作亚纯函数。比如在 <span class="tex">(0,0)</span> 附近，<span class="tex">y</span> 是局部坐标。分子中的偶次项相消，剩下的奇次幂除以 <span class="tex">y</span> 恰好变成偶次幂。若 <span class="tex">f</span> 在该点有极点，结果可以有负次幂，但仍是亚纯的。无穷远点处用第七课的 <span class="tex">u=y/x^2</span>，同样有 <span class="tex">\sigma(u)=-u</span>。最后用黎曼球面上的亚纯函数都是有理函数这一事实，就得到 <span class="tex">a,b\in\mathbb C(x)</span>。</p>
 <p>因此，<strong>每个亚纯函数都能唯一写成</strong></p>
 <div class="tex">\boxed{f=a(x)+y\,b(x),\qquad a,b\in\mathbb C(x).}</div>
 <p><span class="tex">a(x)</span> 记录两层上共同的部分，<span class="tex">y\,b(x)</span> 记录换层时变号的部分。所以，允许用 <span class="tex">x</span> 的有理函数作系数时，<span class="tex">\mathcal M(E)</span> 的一组基就是 <span class="tex">1,y</span>，维数恰好为 <span class="tex">2</span>。</p>
+<p>取 <span class="tex">f=(x+y)^2</span> 检查这两个系数。换层后得到 <span class="tex">(x-y)^2</span>，所以</p>
+<div class="tex">a=x^2+y^2=x^2+x(x-1)(x-2),\qquad b=2x.</div>
+<p>若还有一组系数，两个表达式相减就得到 <span class="tex">A(x)+y B(x)=0</span>。换层得到 <span class="tex">A(x)-y B(x)=0</span>。相加得 <span class="tex">A=0</span>，相减得 <span class="tex">2yB=0</span>。在函数域里 <span class="tex">y</span> 不是零元素，即使它在个别点取零，也能约去，因此 <span class="tex">B=0</span>。</p>
 <p>这给出了<strong>二重覆盖</strong>的代数含义。一般地，如果亚纯函数 <span class="tex">x</span> 给出一个 <span class="tex">d</span> 重球面覆盖，那么 <span class="tex">\mathcal M(X)</span> 作为 <span class="tex">\mathbb C(x)</span> 上的向量空间，维数就是 <span class="tex">d</span>。几何上数的是<strong>一个普通目标点有几个原像</strong>，代数上数的是<strong>表达曲面上的函数需要几个基函数</strong>。</p>
+<h4>3. 从投影到一般曲面之间的映射</h4>
+<p>上面的 <span class="tex">x</span> 把球面上的有理函数 <span class="tex">a</span> 送到曲面上的 <span class="tex">a\circ x</span>。把球面换成紧致连通黎曼曲面 <span class="tex">Y</span>，对于紧致连通黎曼曲面之间的非恒定全纯映射 <span class="tex">\pi:X\to Y</span>，同样由拉回 <span class="tex">\pi^*f=f\circ\pi</span> 把 <span class="tex">\mathcal M(Y)</span> 嵌入 <span class="tex">\mathcal M(X)</span>。一般的次数定理给出</p>
+<div class="tex">[\mathcal M(X):\pi^*\mathcal M(Y)]=\deg\pi.</div>
+<p>取 <span class="tex">X=E</span>、<span class="tex">Y=\mathbb P^1</span> 和 <span class="tex">\pi=x</span>，左边由基 <span class="tex">1,y</span> 算出是 <span class="tex">2</span>，右边由普通纤维中的两个点算出也是 <span class="tex">2</span>。这个例子验证了定理在二重投影上的结论。</p>
 </article><section class="experiment" id="experiment" data-studio="algebraic-curve" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="algebraic-curve">复代数曲线</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

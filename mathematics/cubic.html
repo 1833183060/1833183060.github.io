@@ -15,24 +15,14 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>2　从抽象的种数 1 曲面到平面三次曲线</h2>
-<p><strong>12 月 27 日 · 如何从曲面构造嵌入？</strong> 下面补出从第二卷线丛到方程的步骤。固定 <span class="tex">O</span>，记 <span class="tex">L(nO)</span> 为仅允许在 <span class="tex">O</span> 有至多 <span class="tex">n</span> 阶极点的亚纯函数空间。由黎曼–罗赫，<span class="tex">n\ge1</span> 时 <span class="tex">\ell(nO)=n</span>。于是可依次选出恰有二阶和三阶极点的 <span class="tex">x,y</span>。</p>
+<p><strong>如何从曲面构造嵌入？</strong> 下面补出从第二卷线丛到方程的步骤。固定 <span class="tex">O</span>，记 <span class="tex">L(nO)</span> 为仅允许在 <span class="tex">O</span> 有至多 <span class="tex">n</span> 阶极点的亚纯函数空间。由黎曼–罗赫，<span class="tex">n\ge1</span> 时 <span class="tex">\ell(nO)=n</span>。于是可依次选出恰有二阶和三阶极点的 <span class="tex">x,y</span>。</p>
 <p>在 <span class="tex">L(6O)</span> 中，<span class="tex">1,x,y,x^2,xy,x^3</span> 的极点阶数互异，分别为 <span class="tex">0,2,3,4,5,6</span>，故构成基。<span class="tex">y^2</span> 同样在这个空间中，必为这六项的线性组合，且 <span class="tex">x^3</span> 的系数非零。配方并平移横坐标后即得魏尔斯特拉斯方程。</p>
 <p>为什么 <span class="tex">[1:x:y]</span> 给出嵌入？对任意点 <span class="tex">P,Q</span>（允许重合），<span class="tex">\ell(3O)=3</span>、<span class="tex">\ell(3O-P)=2</span>、<span class="tex">\ell(3O-P-Q)=1</span>。每加一个消失条件维数下降一。第一次下降说明无基点，第二次在异点时说明分离点，在同点时说明分离切向量。在 <span class="tex">O</span> 处要先把三个函数同乘局部因子 <span class="tex">u^3</span> 再取值，得到 <span class="tex">[0:0:1]</span>。</p>
 <p><strong>坐标归一化。</strong> 对 <span class="tex">y^2=x(x-1)(x-2)</span>，令 <span class="tex">X=x-1,Y=2y</span>，得到 <span class="tex">Y^2=4X^3-4X</span>。选取相应周期格后才可写 <span class="tex">X=\wp(z),Y=\wp'(z)</span>。原坐标相应为 <span class="tex">x=1+\wp(z),y=\wp'(z)/2</span>。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>解释椭圆曲线上的直线 intersection</h2>
-<p><strong>提问</strong></p>
-<h4>3. 椭圆曲线上的三点为什么能用直线联系起来？</h4>
-<p>设一条非竖直直线 <span class="tex">y=mx+b</span> 与曲线交于三个不同的点 <span class="tex">P,Q,R</span>。曲面上的函数 <span class="tex">y-mx-b</span> 恰好在这三点取零。它在 <span class="tex">O</span> 有三阶极点，因为 <span class="tex">y</span> 的极点阶数是三，而 <span class="tex">mx+b</span> 最多是二。于是</p>
-<div class="tex">\operatorname{div}(y-mx-b)=P+Q+R-3O.</div>
-<p>阿贝尔定理马上给出</p>
-<div class="tex">\boxed{A(P)+A(Q)+A(R)=0.}</div>
-<p>这就是椭圆曲线「过两点画直线，找第三个交点」的加法规则背后的等式：<strong>直线与曲线相交得到的三个点，在复环面上相加为零。</strong>  椭圆曲线 本来就是 复一维的，它上面有直线吗</p>
-<p><strong>回答</strong></p>
-<p>你这个问题非常关键。这里需要区分<strong>椭圆曲线本身</strong>和<strong>椭圆曲线所在的环境空间</strong>。</p>
+<h3>抽象曲面上的点怎样变成直线的交点？</h3>
+<p>这里需要区分<strong>椭圆曲线本身</strong>和<strong>椭圆曲线所在的环境空间</strong>。</p>
 <p>这里所说的直线，是环境空间中的直线。</p>
-<h4>1. 椭圆曲线所在的空间</h4>
+<h4>椭圆曲线所在的空间</h4>
 <p>还是考虑我们之前研究的椭圆曲线</p>
 <div class="tex">E:\quad y^2=x(x-1)(x-2).</div>
 <p>其中</p>
@@ -74,7 +64,7 @@
 <p>我们研究的是</p>
 <div class="tex">\boxed{E\cap L}</div>
 <p>也就是两个复一维对象在复二维空间中的交集。</p>
-<h4>2. 为什么会有三个交点？</h4>
+<h4>为什么会有三个交点？</h4>
 <p>联立方程</p>
 <div class="tex">\begin{cases}
 y^2=x(x-1)(x-2),\\
@@ -94,7 +84,7 @@ Q&amp;=(x_2,mx_2+b),\\
 R&amp;=(x_3,mx_3+b).
 \end{aligned}</div>
 <p>所以，所谓的三点共线，是指它们在环境空间 <span class="tex">\mathbb C^2</span> 中共线。</p>
-<h4>3. 从黎曼曲面本身来看，发生了什么？</h4>
+<h4>从黎曼曲面本身来看，发生了什么？</h4>
 <p>这才是更值得关注的地方。</p>
 <p>我们之前已经讲过，<span class="tex">x,y</span> 都可以看作椭圆曲线上的亚纯函数</p>
 <div class="tex">\begin{aligned}
@@ -143,7 +133,7 @@ f(P)=0
 <td>零点阶数</td>
 </tr>
 </tbody></table></div>
-<h4>4. 如果直接把椭圆曲线看作复环面呢？</h4>
+<h4>如果直接把椭圆曲线看作复环面呢？</h4>
 <p>我们之前已经知道</p>
 <div class="tex">E\cong\mathbb C/\Lambda.</div>
 <p>如果完全忘掉椭圆曲线在 <span class="tex">\mathbb C^2</span> 中的嵌入，只保留复环面</p>
@@ -159,7 +149,7 @@ f(P)=0
 <p>阿贝尔定理告诉我们</p>
 <div class="tex">\boxed{z_1+z_2+z_3\equiv0\pmod{\Lambda}.}</div>
 <p>整个过程甚至不需要提及直线。</p>
-<h4>5. 更本质地理解</h4>
+<h4>更本质地理解</h4>
 <p>椭圆曲线可以从三个不同的角度来看。</p>
 <div class="table"><table>
 <thead>
@@ -189,12 +179,8 @@ f(P)=0
 <p>还有一个更深层的问题值得继续研究：</p>
 <p><strong>假如一开始只给我们一个抽象的复一维紧黎曼曲面，亏格为 <span class="tex">1</span>，根本没有给出 <span class="tex">x,y</span>，我们是怎么找到这两个函数，并把它嵌入到复射影平面 <span class="tex">\mathbb{CP}^2</span> 中，使它成为一条三次曲线的？</strong></p>
 <p>这正是**黎曼–罗赫定理（Riemann–Roch theorem）**能够解决的问题。</p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\boxed{f^{-1}(0)=E\cap L.}</div>
-<p>  P属于E？</p>
-<p><strong>回答</strong></p>
-<p>是的，<strong><span class="tex">P</span> 首先就是 <span class="tex">E</span> 上的点</strong>。</p>
+<h3>限制函数的零点为什么已经在曲线上？</h3>
+<p><strong><span class="tex">P</span> 首先就是 <span class="tex">E</span> 上的点</strong>。</p>
 <p>因为我们定义的函数是</p>
 <div class="tex">\begin{aligned}
 f:E&amp;\longrightarrow\widehat{\mathbb C}\\

@@ -17,6 +17,11 @@
    <h2>第二篇　从分歧到椭圆积分</h2>
 <h3>第九课　除子：怎样记录零点和极点？</h3>
 <p>上一课我们算出，在椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span> 的无穷远点 <span class="tex">O</span>，<span class="tex">x</span> 有二阶极点，<span class="tex">y</span> 有三阶极点。现在把<strong>整张曲面上所有零点和极点的位置、阶数</strong>一起记下来，这就得到函数的<strong>除子</strong>。</p>
+<p><strong>这条曲线是复一维流形，也就是实二维的黎曼曲面。<span class="tex">x</span> 和 <span class="tex">y</span> 都是它上面的函数。</strong></p>
+<p>在有限部分，曲线上的点是满足方程的数对 <span class="tex">P=(a,b)</span>。两个函数分别读出它的两个分量：</p>
+<div class="tex">x(P)=a,\qquad y(P)=b.</div>
+<p>它们都是到 <span class="tex">\mathbb C</span> 的全纯函数，并且在每个点都满足 <span class="tex">y(P)^2=x(P)(x(P)-1)(x(P)-2)</span>。<strong>函数有两个，局部只需要一个复坐标。</strong> 例如在 <span class="tex">(0,0)</span> 附近，可以用 <span class="tex">y</span> 作局部坐标，<span class="tex">x</span> 就由 <span class="tex">y</span> 局部确定。</p>
+<p>补上无穷远点 <span class="tex">O</span> 后，得到紧致的椭圆曲线。此时 <span class="tex">x</span> 和 <span class="tex">y</span> 是整张曲面上的<strong>亚纯函数</strong>，分别在 <span class="tex">O</span> 有二阶和三阶极点。</p>
 <h4>1. 用一个整数表示零点或极点</h4>
 <p>设 <span class="tex">f</span> 是非零亚纯函数，在点 <span class="tex">P</span> 附近取局部坐标 <span class="tex">t</span>，令 <span class="tex">t(P)=0</span>。把 <span class="tex">f</span> 写成</p>
 <div class="tex">f=t^m a(t),\qquad a(0)\ne0,</div>
@@ -45,7 +50,18 @@
 <td><span class="tex">f=1/t^3</span>，阶为 <span class="tex">-3</span></td>
 </tr>
 </tbody></table></div>
-<p><strong>换局部坐标，阶不会变。</strong> 比如，换成另一个也在 <span class="tex">P</span> 取零的坐标 <span class="tex">s</span>，就有 <span class="tex">t=s\,b(s)</span>，其中 <span class="tex">b(0)\ne0</span>。代入后，<span class="tex">t^m</span> 变成 <span class="tex">s^m b(s)^m</span>。后面的因子在 <span class="tex">P</span> 仍然全纯且非零，所以前面的幂次还是 <span class="tex">m</span>。</p>
+<h5>换坐标为什么不会改变阶？</h5>
+<p><strong>在黎曼曲面上，只要两个局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 处取 <span class="tex">0</span>，换坐标在 <span class="tex">P</span> 附近就一定可以写成</strong></p>
+<div class="tex">t=s\,b(s),\qquad b(0)\ne0,</div>
+<p>其中 <span class="tex">b</span> 是全纯函数。这是一个精确等式，<span class="tex">b(s)</span> 包含了换坐标公式里的高阶项。</p>
+<p>具体来说，把换坐标写成 <span class="tex">T=t\circ s^{-1}</span>。由于 <span class="tex">T</span> 全纯且 <span class="tex">T(0)=0</span>，它的泰勒展开没有常数项：</p>
+<div class="tex">T(s)=a_1s+a_2s^2+a_3s^3+\cdots
+    =s\underbrace{(a_1+a_2s+a_3s^2+\cdots)}_{b(s)}.</div>
+<p>为什么 <span class="tex">b(0)=a_1</span> 一定非零？因为换坐标的<strong>逆映射也全纯</strong>。对 <span class="tex">T^{-1}\circ T=\mathrm{id}</span> 求导，就得到</p>
+<div class="tex">(T^{-1})'(0)\,T'(0)=1,</div>
+<p>所以 <span class="tex">T'(0)=a_1\ne0</span>。</p>
+<p>例如，<span class="tex">t=2s+s^2=s(2+s)</span> 可以在 <span class="tex">0</span> 附近用来换坐标。而 <span class="tex">t=s^2</span> 在 <span class="tex">0</span> 附近会把 <span class="tex">s</span> 和 <span class="tex">-s</span> 编成同一个数，因此不能作为那里的坐标转换。</p>
+<p>代入 <span class="tex">f=t^m a(t)</span>，得到 <span class="tex">f=s^m b(s)^m a(s b(s))</span>。即使 <span class="tex">m&lt;0</span>，因 <span class="tex">b(0)\ne0</span>，后面的因子也全纯且非零。因此两张图读出的阶相同。</p>
 <h4>2. 把每个点的阶写在一起</h4>
 <p>在这条椭圆曲线上，记 <span class="tex">P_0=(0,0)</span>。函数 <span class="tex">x</span> 只在 <span class="tex">P_0</span> 取零。在 <span class="tex">P_0</span> 附近，<span class="tex">y</span> 是局部坐标，而方程可以写成</p>
 <div class="tex">x=\frac{y^2}{(x-1)(x-2)}.</div>
@@ -59,29 +75,6 @@
 <p>只允许在 <span class="tex">O</span> 有极点，而且极点最多二阶。</p>
 </blockquote>
 <p>在上面的椭圆曲线上，常数函数和 <span class="tex">x</span> 都符合这个要求。<span class="tex">y</span> 有三阶极点，要把限制放宽到 <span class="tex">D=3O</span>，它才符合。<strong>给定这样的限制后，究竟有多少个线性独立的函数？</strong> 这就是黎曼–罗赫定理要回答的问题。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>这里的  椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span>  是 一维复流形，x和y都是其上的函数，是吧</p>
-<p><strong>回答</strong></p>
-<p>对。<strong>这条曲线是复一维流形，也就是实二维的黎曼曲面。<span class="tex">x</span> 和 <span class="tex">y</span> 都是它上面的函数。</strong></p>
-<p>在有限部分，曲线上的点是满足方程的数对 <span class="tex">P=(a,b)</span>。两个函数分别读出它的两个分量：</p>
-<div class="tex">x(P)=a,\qquad y(P)=b.</div>
-<p>它们都是到 <span class="tex">\mathbb C</span> 的全纯函数，并且在每个点都满足 <span class="tex">y(P)^2=x(P)(x(P)-1)(x(P)-2)</span>。<strong>函数有两个，局部只需要一个复坐标。</strong> 例如在 <span class="tex">(0,0)</span> 附近，可以用 <span class="tex">y</span> 作局部坐标，<span class="tex">x</span> 就由 <span class="tex">y</span> 局部确定。</p>
-<p>补上无穷远点 <span class="tex">O</span> 后，得到紧致的椭圆曲线。此时 <span class="tex">x</span> 和 <span class="tex">y</span> 是整张曲面上的<strong>亚纯函数</strong>，分别在 <span class="tex">O</span> 有二阶和三阶极点。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>比如，换成另一个也在 <span class="tex">P</span> 取零的坐标 <span class="tex">s</span>，就有 <span class="tex">t=s\,b(s)</span>，换局部坐标，一定是这种形式吗</p>
-<p><strong>回答</strong></p>
-<p><strong>是的。在黎曼曲面上，只要两个局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 处取 <span class="tex">0</span>，换坐标在 <span class="tex">P</span> 附近就一定可以写成</strong></p>
-<div class="tex">t=s\,b(s),\qquad b(0)\ne0,</div>
-<p>其中 <span class="tex">b</span> 是全纯函数。这是一个精确等式，<span class="tex">b(s)</span> 包含了换坐标公式里的高阶项。</p>
-<p>具体来说，把换坐标写成 <span class="tex">T=t\circ s^{-1}</span>。由于 <span class="tex">T</span> 全纯且 <span class="tex">T(0)=0</span>，它的泰勒展开没有常数项：</p>
-<div class="tex">T(s)=a_1s+a_2s^2+a_3s^3+\cdots
-    =s\underbrace{(a_1+a_2s+a_3s^2+\cdots)}_{b(s)}.</div>
-<p>为什么 <span class="tex">b(0)=a_1</span> 一定非零？因为换坐标的<strong>逆映射也全纯</strong>。对 <span class="tex">T^{-1}\circ T=\mathrm{id}</span> 求导，就得到</p>
-<div class="tex">(T^{-1})'(0)\,T'(0)=1,</div>
-<p>所以 <span class="tex">T'(0)=a_1\ne0</span>。</p>
-<p>例如，<span class="tex">t=2s+s^2=s(2+s)</span> 可以在 <span class="tex">0</span> 附近用来换坐标。而 <span class="tex">t=s^2</span> 在 <span class="tex">0</span> 附近会把 <span class="tex">s</span> 和 <span class="tex">-s</span> 编成同一个数，因此不能作为那里的坐标转换。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-divisor" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-divisor">球面上的极点与截面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

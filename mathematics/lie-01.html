@@ -194,6 +194,392 @@ X_v(ag).
 <div class="tex">\mathcal L^{-1}(X)=X(e_G).</div>
 <p>因此 <span class="tex">\mathcal L</span> 是线性同构。</p>
 <p>这里 <span class="tex">v</span> 与 <span class="tex">X_v</span> 是不同类型的对象：<span class="tex">v</span> 是单个切向量，<span class="tex">X_v</span> 是定义在整个 <span class="tex">G</span> 上的向量场。</p>
+<h2>从一个切向量逐点算出左不变场</h2>
+<h4>先从“向量场”说起</h4>
+<p>设 <span class="tex">G</span> 是一个李群。</p>
+<p>在每个点 <span class="tex">h\in G</span> 处，都有一个切空间</p>
+<div class="tex">T_hG.</div>
+<p>一个向量场 <span class="tex">X</span> 就是在每个点 <span class="tex">h</span> 处选择一个切向量：</p>
+<div class="tex">X_h\in T_hG.</div>
+<p>所以可以把向量场写成映射</p>
+<div class="tex">X:G\longrightarrow TG,</div>
+<p>满足</p>
+<div class="tex">X(h)=X_h\in T_hG.</div>
+<p>这里 <span class="tex">X(h)</span> 和 <span class="tex">X_h</span> 是同一个意思：<strong>向量场 <span class="tex">X</span> 在点 <span class="tex">h</span> 处的取值</strong>。</p>
+<p>关键问题是：</p>
+<div class="tex">X_h\in T_hG,\qquad X_k\in T_kG</div>
+<p>属于不同的向量空间，一般不能直接说</p>
+<div class="tex">X_h=X_k.</div>
+<p>因此，“一个向量场在各点保持不变”不能简单理解成所有 <span class="tex">X_h</span> 都相等。必须先给出一种把不同切空间进行比较的方法。</p>
+<p>李群自身的乘法正好提供了这种方法。</p>
+<h3>左平移是什么</h3>
+<p>固定一个群元素 <span class="tex">g\in G</span>，定义映射</p>
+<div class="tex">L_g:G\longrightarrow G</div>
+<p>为</p>
+<div class="tex">L_g(h)=gh.</div>
+<p>这叫作由 <span class="tex">g</span> 确定的<strong>左平移</strong>。</p>
+<p>之所以叫“左平移”，是因为 <span class="tex">g</span> 乘在 <span class="tex">h</span> 的左边。</p>
+<p>例如，在矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 中，</p>
+<div class="tex">L_A(B)=AB.</div>
+<p>在加法李群 <span class="tex">(\mathbb R^n,+)</span> 中，</p>
+<div class="tex">L_a(x)=a+x.</div>
+<p>所以普通欧氏空间里的平移，也是李群左平移的一个特例。</p>
+<h3>左平移如何作用在切向量上</h3>
+<p>左平移 <span class="tex">L_g</span> 是光滑映射，因此在每个点 <span class="tex">h\in G</span> 处都有微分</p>
+<div class="tex">d(L_g)_h:T_hG\longrightarrow T_{gh}G.</div>
+<p>它把点 <span class="tex">h</span> 处的切向量，搬运到点 <span class="tex">gh</span> 处。</p>
+<p>为什么目标空间是 <span class="tex">T_{gh}G</span>？</p>
+<p>因为</p>
+<div class="tex">L_g(h)=gh.</div>
+<p>一般来说，如果</p>
+<div class="tex">F:M\to N,</div>
+<p>那么它在 <span class="tex">p</span> 处的微分是</p>
+<div class="tex">dF_p:T_pM\to T_{F(p)}N.</div>
+<p>取 <span class="tex">F=L_g</span>，便得到</p>
+<div class="tex">d(L_g)_h:T_hG\to T_{L_g(h)}G=T_{gh}G.</div>
+<h4>用曲线严格理解</h4>
+<p>设</p>
+<div class="tex">v\in T_hG.</div>
+<p>选择一条满足</p>
+<div class="tex">\gamma(0)=h,\qquad \dot\gamma(0)=v</div>
+<p>的光滑曲线。</p>
+<p>把整条曲线左乘 <span class="tex">g</span>，得到新曲线</p>
+<div class="tex">L_g\circ\gamma:t\longmapsto g\gamma(t).</div>
+<p>它在 <span class="tex">t=0</span> 时经过</p>
+<div class="tex">g\gamma(0)=gh.</div>
+<p>因此它的速度属于 <span class="tex">T_{gh}G</span>。定义</p>
+<div class="tex">d(L_g)_h(v)
+=
+\left.\frac{d}{dt}\right|_{t=0}g\gamma(t).</div>
+<p>所以，<span class="tex">d(L_g)_h(v)</span> 就是把表示 <span class="tex">v</span> 的曲线整体左乘 <span class="tex">g</span> 后得到的速度。</p>
+<p>这不是近似说法，而是微分的严格定义。</p>
+<h3>左不变向量场的定义</h3>
+<p>一个向量场 <span class="tex">X</span> 称为<strong>左不变向量场</strong>，如果对所有</p>
+<div class="tex">g,h\in G</div>
+<p>都有</p>
+<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
+<p>这就是左不变的完整定义。</p>
+<p>左边的意思是：</p>
+<ol>
+<li>在 <span class="tex">h</span> 点取出向量 <span class="tex">X_h</span>；</li>
+<li>用左平移 <span class="tex">L_g</span> 把它从 <span class="tex">T_hG</span> 搬到 <span class="tex">T_{gh}G</span>；</li>
+<li>搬过去之后，恰好等于向量场本身在 <span class="tex">gh</span> 点的取值 <span class="tex">X_{gh}</span>。</li>
+</ol>
+<p>可以用图表示：</p>
+<div class="tex">\begin{array}{ccc}
+h &amp; \xrightarrow{\quad L_g\quad} &amp; gh\\[4pt]
+X_h\in T_hG
+&amp;
+\xrightarrow{\quad d(L_g)_h\quad}
+&amp;
+X_{gh}\in T_{gh}G.
+\end{array}</div>
+<p>所以“左不变”不是说</p>
+<div class="tex">X_h=X_{gh},</div>
+<p>因为二者属于不同切空间。</p>
+<p>它真正表示的是</p>
+<div class="tex">\boxed{
+X_{gh}\text{ 是 }X_h\text{ 经左平移自然搬运后的结果。}
+}</div>
+<h3>为什么只要知道单位元处的向量就够了</h3>
+<p>设李群单位元为 <span class="tex">e</span>。</p>
+<p>左不变条件是</p>
+<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
+<p>现在令</p>
+<div class="tex">h=e.</div>
+<p>由于</p>
+<div class="tex">ge=g,</div>
+<p>得到</p>
+<div class="tex">d(L_g)_e(X_e)=X_g.</div>
+<p>因此，对任意 <span class="tex">g\in G</span>，</p>
+<div class="tex">\boxed{
+X_g=d(L_g)_e(X_e).
+}</div>
+<p>这说明整个左不变向量场完全由单位元处的一个向量</p>
+<div class="tex">X_e\in T_eG</div>
+<p>决定。</p>
+<p>假如记</p>
+<div class="tex">v=X_e,</div>
+<p>那么</p>
+<div class="tex">\boxed{
+X_g=d(L_g)_e(v).
+}</div>
+<p>这就是从单位元处的切向量构造左不变向量场的公式。</p>
+<p>注意对象之间的层次：</p>
+<div class="tex">v\in T_eG</div>
+<p>是一个切向量，而</p>
+<div class="tex">X:G\to TG</div>
+<p>是一个向量场。</p>
+<p>它们不是同一个对象，但 <span class="tex">v</span> 唯一决定 <span class="tex">X</span>。</p>
+<p>更准确地说：</p>
+<div class="tex">v
+\longmapsto
+X^v,</div>
+<p>其中</p>
+<div class="tex">X^v_g=d(L_g)_e(v).</div>
+<p>所以此前的说法</p>
+<div class="tex">T_eG\cong
+\{\text{左不变向量场}\}</div>
+<p>表示两个向量空间之间存在自然的一一对应，不是说它们的元素在集合意义下完全相同。</p>
+<h3>为什么由这个公式构造出的向量场一定左不变</h3>
+<p>给定</p>
+<div class="tex">v\in T_eG,</div>
+<p>定义</p>
+<div class="tex">X^v_h=d(L_h)_e(v).</div>
+<p>我们证明它左不变。</p>
+<p>需要证明：对任意 <span class="tex">g,h\in G</span>，</p>
+<div class="tex">d(L_g)_h(X^v_h)=X^v_{gh}.</div>
+<p>根据定义，</p>
+<div class="tex">X^v_h=d(L_h)_e(v).</div>
+<p>所以</p>
+<div class="tex">d(L_g)_h(X^v_h)
+=
+d(L_g)_h\bigl(d(L_h)_e(v)\bigr).</div>
+<p>注意左平移满足</p>
+<div class="tex">L_g\circ L_h=L_{gh},</div>
+<p>因为对任意 <span class="tex">k\in G</span>，</p>
+<div class="tex">(L_g\circ L_h)(k)
+=
+L_g(hk)
+=
+g(hk)
+=
+(gh)k
+=
+L_{gh}(k).</div>
+<p>由链式法则，</p>
+<div class="tex">d(L_g)_h\circ d(L_h)_e
+=
+d(L_g\circ L_h)_e
+=
+d(L_{gh})_e.</div>
+<p>于是</p>
+<div class="tex">d(L_g)_h(X^v_h)
+=
+d(L_{gh})_e(v)
+=
+X^v_{gh}.</div>
+<p>所以 <span class="tex">X^v</span> 确实是左不变向量场。</p>
+<h3>一一对应的完整证明</h3>
+<p>定义映射</p>
+<div class="tex">\Phi:T_eG
+\longrightarrow
+\{\text{左不变向量场}\}</div>
+<p>为</p>
+<div class="tex">\Phi(v)=X^v,
+\qquad
+X^v_g=d(L_g)_e(v).</div>
+<p>反方向定义</p>
+<div class="tex">\Psi:
+\{\text{左不变向量场}\}
+\longrightarrow T_eG</div>
+<p>为</p>
+<div class="tex">\Psi(X)=X_e.</div>
+<p>先计算</p>
+<div class="tex">\Psi(\Phi(v))
+=
+X^v_e.</div>
+<p>根据定义，</p>
+<div class="tex">X^v_e=d(L_e)_e(v).</div>
+<p>但</p>
+<div class="tex">L_e=\operatorname{id}_G,</div>
+<p>所以</p>
+<div class="tex">d(L_e)_e=\operatorname{id}_{T_eG}.</div>
+<p>因此</p>
+<div class="tex">X^v_e=v.</div>
+<p>即</p>
+<div class="tex">\Psi\circ\Phi=\operatorname{id}_{T_eG}.</div>
+<p>反过来，设 <span class="tex">X</span> 是左不变向量场，则</p>
+<div class="tex">\Phi(\Psi(X))_g
+=
+d(L_g)_e(X_e).</div>
+<p>由于 <span class="tex">X</span> 左不变，</p>
+<div class="tex">d(L_g)_e(X_e)=X_g.</div>
+<p>因此</p>
+<div class="tex">\Phi(\Psi(X))=X.</div>
+<p>所以</p>
+<div class="tex">\Phi\circ\Psi
+=
+\operatorname{id}.</div>
+<p>最终得到自然的一一对应：</p>
+<div class="tex">\boxed{
+T_eG
+\cong
+\mathfrak X_L(G)
+}</div>
+<p>其中 <span class="tex">\mathfrak X_L(G)</span> 表示 <span class="tex">G</span> 上所有左不变向量场组成的向量空间。</p>
+<h3>最简单的例子：加法李群 <span class="tex">\mathbb R^n</span></h3>
+<p>把 <span class="tex">\mathbb R^n</span> 看成加法群：</p>
+<div class="tex">x\cdot y=x+y.</div>
+<p>左平移为</p>
+<div class="tex">L_a(x)=a+x.</div>
+<p>它的微分是恒等线性映射：</p>
+<div class="tex">d(L_a)_x(v)=v.</div>
+<p>因此左不变条件变成</p>
+<div class="tex">X_{a+x}=X_x.</div>
+<p>由于 <span class="tex">a,x</span> 任意，这意味着 <span class="tex">X</span> 在所有点取值都相同。</p>
+<p>例如固定</p>
+<div class="tex">v=(2,-1)\in T_0\mathbb R^2,</div>
+<p>对应的左不变向量场是</p>
+<div class="tex">X_{(x,y)}=(2,-1).</div>
+<p>这就是普通意义下的常向量场。</p>
+<p>因此，左不变向量场是李群中“常向量场”的推广。</p>
+<p>但是一般李群不是向量空间，不同点处的切向量不能直接比较，所以“常”必须通过左平移来定义。</p>
+<h3>矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 的例子</h3>
+<p>取</p>
+<div class="tex">G=GL(n,\mathbb R).</div>
+<p>左平移是</p>
+<div class="tex">L_A(B)=AB.</div>
+<p>因为矩阵乘法对 <span class="tex">B</span> 是线性的，所以</p>
+<div class="tex">d(L_A)_B(H)=AH.</div>
+<p>固定单位元 <span class="tex">I</span> 处的一个切向量，即固定一个矩阵</p>
+<div class="tex">V\in T_IGL(n,\mathbb R)\cong M_n(\mathbb R).</div>
+<p>相应的左不变向量场是</p>
+<div class="tex">X_A=d(L_A)_I(V)=AV.</div>
+<p>所以</p>
+<div class="tex">\boxed{X_A=AV.}</div>
+<p>验证左不变性。对任意 <span class="tex">A,B\in GL(n,\mathbb R)</span>，</p>
+<div class="tex">d(L_A)_B(X_B)
+=
+A(BV)
+=
+(AB)V
+=
+X_{AB}.</div>
+<p>例如取</p>
+<div class="tex">V=
+\begin{pmatrix}
+0&amp;-1\\
+1&amp;0
+\end{pmatrix},
+\qquad
+A=
+\begin{pmatrix}
+2&amp;1\\
+0&amp;1
+\end{pmatrix}.</div>
+<p>那么</p>
+<div class="tex">X_A=AV
+=
+\begin{pmatrix}
+2&amp;1\\
+0&amp;1
+\end{pmatrix}
+\begin{pmatrix}
+0&amp;-1\\
+1&amp;0
+\end{pmatrix}
+=
+\begin{pmatrix}
+1&amp;-2\\
+1&amp;0
+\end{pmatrix}.</div>
+<p>这不是说每个点的向量都等于 <span class="tex">V</span>，而是说点 <span class="tex">A</span> 处的向量是</p>
+<div class="tex">AV,</div>
+<p>即把单位元处的 <span class="tex">V</span> 通过左乘 <span class="tex">A</span> 搬过去。</p>
+<h3>圆群 <span class="tex">S^1</span> 的例子</h3>
+<p>把圆群写成</p>
+<div class="tex">S^1=\{z\in\mathbb C:|z|=1\},</div>
+<p>群运算是复数乘法。</p>
+<p>单位元是</p>
+<div class="tex">e=1.</div>
+<p>单位元处的切空间是</p>
+<div class="tex">T_1S^1=i\mathbb R.</div>
+<p>选择</p>
+<div class="tex">v=i\alpha</div>
+<p>作为单位元处的切向量。</p>
+<p>对任意 <span class="tex">z\in S^1</span>，左平移为</p>
+<div class="tex">L_z(w)=zw.</div>
+<p>其微分也是乘以 <span class="tex">z</span>，所以</p>
+<div class="tex">X_z=d(L_z)_1(i\alpha)=zi\alpha.</div>
+<p>因此对应的左不变向量场是</p>
+<div class="tex">\boxed{X_z=i\alpha z.}</div>
+<p>若</p>
+<div class="tex">z=e^{i\theta},</div>
+<p>则</p>
+<div class="tex">X_z=i\alpha e^{i\theta}.</div>
+<p>这个向量正好与圆在 <span class="tex">z</span> 点处相切。</p>
+<p>当点 <span class="tex">z</span> 沿圆移动时，向量在平面坐标中不断转动，但相对于圆群自身的乘法结构，它始终是“同一个方向”。</p>
+<p>这正体现了左不变的真正含义：</p>
+<blockquote>
+<p>在外部坐标中看，向量可能不断变化；但经过李群内部的左平移识别后，它是不变的。</p>
+</blockquote>
+<h3>“左不变”究竟不变的是什么</h3>
+<p>严格地说，不变的不是每个点处向量的坐标，而是下面这种关系：</p>
+<div class="tex">X_{gh}=d(L_g)_h(X_h).</div>
+<p>即向量场与所有左平移相容。</p>
+<p>可以把它理解为两个操作顺序得到同样结果：</p>
+<p>第一条路线：</p>
+<div class="tex">h
+\xrightarrow{X}
+X_h
+\xrightarrow{d(L_g)_h}
+d(L_g)_h(X_h).</div>
+<p>第二条路线：</p>
+<div class="tex">h
+\xrightarrow{L_g}
+gh
+\xrightarrow{X}
+X_{gh}.</div>
+<p>左不变要求两条路线结果相同：</p>
+<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
+<p>也可以写成映射关系</p>
+<div class="tex">X\circ L_g
+=
+dL_g\circ X,</div>
+<p>不过这里右边的 <span class="tex">dL_g</span> 是左平移在整个切丛上的诱导映射。</p>
+<h3>为什么叫“左”不变，而不是简单叫不变</h3>
+<p>因为这里使用的是左平移</p>
+<div class="tex">L_g(h)=gh.</div>
+<p>也可以定义右平移</p>
+<div class="tex">R_g(h)=hg.</div>
+<p>右不变向量场满足</p>
+<div class="tex">d(R_g)_h(X_h)=X_{hg}.</div>
+<p>一般非交换李群中，左不变和右不变是不同的概念。</p>
+<p>例如在矩阵李群中：</p>
+<p>左不变向量场的形式是</p>
+<div class="tex">X_A=AV,</div>
+<p>右不变向量场的形式是</p>
+<div class="tex">Y_A=VA.</div>
+<p>由于一般</p>
+<div class="tex">AV\neq VA,</div>
+<p>所以左不变向量场与右不变向量场一般不同。</p>
+<p>在交换李群中，例如 <span class="tex">\mathbb R^n</span> 或 <span class="tex">S^1</span>，左乘和右乘相同，因此左不变与右不变也相同。</p>
+<h3>左不变向量场为什么重要</h3>
+<p>一般流形上，每个点的切空间相互独立，没有天然方法把 <span class="tex">T_hG</span> 与 <span class="tex">T_kG</span> 直接识别。</p>
+<p>但在李群上，左平移给出了自然的线性同构</p>
+<div class="tex">d(L_{kh^{-1}})_h:T_hG\longrightarrow T_kG,</div>
+<p>因为</p>
+<div class="tex">L_{kh^{-1}}(h)=kh^{-1}h=k.</div>
+<p>因此，李群的群结构把所有切空间统一地联系起来。</p>
+<p>特别地，对每个 <span class="tex">g\in G</span>，</p>
+<div class="tex">d(L_{g^{-1}})_g:T_gG\longrightarrow T_eG</div>
+<p>把 <span class="tex">g</span> 点的切向量拉回单位元处。</p>
+<p>所以可以把整个李群上的几何信息，搬回固定的向量空间 <span class="tex">T_eG</span> 中研究。</p>
+<p>这正是李代数出现的根本原因：</p>
+<div class="tex">\mathfrak g:=T_eG.</div>
+<p>单位元处的一个向量 <span class="tex">v\in\mathfrak g</span>，通过</p>
+<div class="tex">X^v_g=d(L_g)_e(v)</div>
+<p>扩张成整个李群上的左不变向量场。</p>
+<p>然后可以对左不变向量场取向量场括号：</p>
+<div class="tex">[X^u,X^v],</div>
+<p>它仍然是左不变向量场，因此又由单位元处的某个向量决定。于是定义李代数括号</p>
+<div class="tex">[u,v]
+:=
+[X^u,X^v]_e.</div>
+<h4>最核心的理解</h4>
+<p>左不变向量场可以浓缩为一句话：</p>
+<div class="tex">\boxed{
+\text{先在单位元处选一个方向，再利用左乘把这个方向一致地复制到整个李群。}
+}</div>
+<p>这里的“复制”不是把同一个向量原封不动放到所有点，因为不同点处的切空间不同；而是通过</p>
+<div class="tex">d(L_g)_e:T_eG\to T_gG</div>
+<p>把单位元处的向量自然地搬到 <span class="tex">g</span> 点。</p>
+<p>因此：</p>
+<div class="tex">\boxed{
+X_g=d(L_g)_e(v)
+}</div>
+<p>是理解左不变向量场最核心的公式。</p>
 <a class="target" id="sec-4"></a>
 <h1>4. 李代数的定义</h1>
 <a class="target" id="sec-4-1"></a>
@@ -259,412 +645,6 @@ X_v(g)=d(L_g)_{e_G}(v)</div>
 [Z,[X,Y]]
 =
 0.</div>
-<hr>
-<hr>
-<h2>原始问答</h2>
-<h2>左不变向量场解析</h2>
-<p><strong>提问</strong></p>
-<p>再详细解释下左不变向量场</p>
-<p><strong>回答</strong></p>
-<h4>1. 先从“向量场”说起</h4>
-<p>设 <span class="tex">G</span> 是一个李群。</p>
-<p>在每个点 <span class="tex">h\in G</span> 处，都有一个切空间</p>
-<div class="tex">T_hG.</div>
-<p>一个向量场 <span class="tex">X</span> 就是在每个点 <span class="tex">h</span> 处选择一个切向量：</p>
-<div class="tex">X_h\in T_hG.</div>
-<p>所以可以把向量场写成映射</p>
-<div class="tex">X:G\longrightarrow TG,</div>
-<p>满足</p>
-<div class="tex">X(h)=X_h\in T_hG.</div>
-<p>这里 <span class="tex">X(h)</span> 和 <span class="tex">X_h</span> 是同一个意思：<strong>向量场 <span class="tex">X</span> 在点 <span class="tex">h</span> 处的取值</strong>。</p>
-<p>关键问题是：</p>
-<div class="tex">X_h\in T_hG,\qquad X_k\in T_kG</div>
-<p>属于不同的向量空间，一般不能直接说</p>
-<div class="tex">X_h=X_k.</div>
-<p>因此，“一个向量场在各点保持不变”不能简单理解成所有 <span class="tex">X_h</span> 都相等。必须先给出一种把不同切空间进行比较的方法。</p>
-<p>李群自身的乘法正好提供了这种方法。</p>
-<hr>
-<h3>2. 左平移是什么</h3>
-<p>固定一个群元素 <span class="tex">g\in G</span>，定义映射</p>
-<div class="tex">L_g:G\longrightarrow G</div>
-<p>为</p>
-<div class="tex">L_g(h)=gh.</div>
-<p>这叫作由 <span class="tex">g</span> 确定的<strong>左平移</strong>。</p>
-<p>之所以叫“左平移”，是因为 <span class="tex">g</span> 乘在 <span class="tex">h</span> 的左边。</p>
-<p>例如，在矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 中，</p>
-<div class="tex">L_A(B)=AB.</div>
-<p>在加法李群 <span class="tex">(\mathbb R^n,+)</span> 中，</p>
-<div class="tex">L_a(x)=a+x.</div>
-<p>所以普通欧氏空间里的平移，也是李群左平移的一个特例。</p>
-<hr>
-<h3>3. 左平移如何作用在切向量上</h3>
-<p>左平移 <span class="tex">L_g</span> 是光滑映射，因此在每个点 <span class="tex">h\in G</span> 处都有微分</p>
-<div class="tex">d(L_g)_h:T_hG\longrightarrow T_{gh}G.</div>
-<p>它把点 <span class="tex">h</span> 处的切向量，搬运到点 <span class="tex">gh</span> 处。</p>
-<p>为什么目标空间是 <span class="tex">T_{gh}G</span>？</p>
-<p>因为</p>
-<div class="tex">L_g(h)=gh.</div>
-<p>一般来说，如果</p>
-<div class="tex">F:M\to N,</div>
-<p>那么它在 <span class="tex">p</span> 处的微分是</p>
-<div class="tex">dF_p:T_pM\to T_{F(p)}N.</div>
-<p>取 <span class="tex">F=L_g</span>，便得到</p>
-<div class="tex">d(L_g)_h:T_hG\to T_{L_g(h)}G=T_{gh}G.</div>
-<hr>
-<h4>用曲线严格理解</h4>
-<p>设</p>
-<div class="tex">v\in T_hG.</div>
-<p>选择一条满足</p>
-<div class="tex">\gamma(0)=h,\qquad \dot\gamma(0)=v</div>
-<p>的光滑曲线。</p>
-<p>把整条曲线左乘 <span class="tex">g</span>，得到新曲线</p>
-<div class="tex">L_g\circ\gamma:t\longmapsto g\gamma(t).</div>
-<p>它在 <span class="tex">t=0</span> 时经过</p>
-<div class="tex">g\gamma(0)=gh.</div>
-<p>因此它的速度属于 <span class="tex">T_{gh}G</span>。定义</p>
-<div class="tex">d(L_g)_h(v)
-=
-\left.\frac{d}{dt}\right|_{t=0}g\gamma(t).</div>
-<p>所以，<span class="tex">d(L_g)_h(v)</span> 就是把表示 <span class="tex">v</span> 的曲线整体左乘 <span class="tex">g</span> 后得到的速度。</p>
-<p>这不是近似说法，而是微分的严格定义。</p>
-<hr>
-<h3>4. 左不变向量场的定义</h3>
-<p>一个向量场 <span class="tex">X</span> 称为<strong>左不变向量场</strong>，如果对所有</p>
-<div class="tex">g,h\in G</div>
-<p>都有</p>
-<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
-<p>这就是左不变的完整定义。</p>
-<p>左边的意思是：</p>
-<ol>
-<li>在 <span class="tex">h</span> 点取出向量 <span class="tex">X_h</span>；</li>
-<li>用左平移 <span class="tex">L_g</span> 把它从 <span class="tex">T_hG</span> 搬到 <span class="tex">T_{gh}G</span>；</li>
-<li>搬过去之后，恰好等于向量场本身在 <span class="tex">gh</span> 点的取值 <span class="tex">X_{gh}</span>。</li>
-</ol>
-<p>可以用图表示：</p>
-<div class="tex">\begin{array}{ccc}
-h &amp; \xrightarrow{\quad L_g\quad} &amp; gh\\[4pt]
-X_h\in T_hG
-&amp;
-\xrightarrow{\quad d(L_g)_h\quad}
-&amp;
-X_{gh}\in T_{gh}G.
-\end{array}</div>
-<p>所以“左不变”不是说</p>
-<div class="tex">X_h=X_{gh},</div>
-<p>因为二者属于不同切空间。</p>
-<p>它真正表示的是</p>
-<div class="tex">\boxed{
-X_{gh}\text{ 是 }X_h\text{ 经左平移自然搬运后的结果。}
-}</div>
-<hr>
-<h3>5. 为什么只要知道单位元处的向量就够了</h3>
-<p>设李群单位元为 <span class="tex">e</span>。</p>
-<p>左不变条件是</p>
-<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
-<p>现在令</p>
-<div class="tex">h=e.</div>
-<p>由于</p>
-<div class="tex">ge=g,</div>
-<p>得到</p>
-<div class="tex">d(L_g)_e(X_e)=X_g.</div>
-<p>因此，对任意 <span class="tex">g\in G</span>，</p>
-<div class="tex">\boxed{
-X_g=d(L_g)_e(X_e).
-}</div>
-<p>这说明整个左不变向量场完全由单位元处的一个向量</p>
-<div class="tex">X_e\in T_eG</div>
-<p>决定。</p>
-<p>假如记</p>
-<div class="tex">v=X_e,</div>
-<p>那么</p>
-<div class="tex">\boxed{
-X_g=d(L_g)_e(v).
-}</div>
-<p>这就是从单位元处的切向量构造左不变向量场的公式。</p>
-<p>注意对象之间的层次：</p>
-<div class="tex">v\in T_eG</div>
-<p>是一个切向量，而</p>
-<div class="tex">X:G\to TG</div>
-<p>是一个向量场。</p>
-<p>它们不是同一个对象，但 <span class="tex">v</span> 唯一决定 <span class="tex">X</span>。</p>
-<p>更准确地说：</p>
-<div class="tex">v
-\longmapsto
-X^v,</div>
-<p>其中</p>
-<div class="tex">X^v_g=d(L_g)_e(v).</div>
-<p>所以此前的说法</p>
-<div class="tex">T_eG\cong
-\{\text{左不变向量场}\}</div>
-<p>表示两个向量空间之间存在自然的一一对应，不是说它们的元素在集合意义下完全相同。</p>
-<hr>
-<h3>6. 为什么由这个公式构造出的向量场一定左不变</h3>
-<p>给定</p>
-<div class="tex">v\in T_eG,</div>
-<p>定义</p>
-<div class="tex">X^v_h=d(L_h)_e(v).</div>
-<p>我们证明它左不变。</p>
-<p>需要证明：对任意 <span class="tex">g,h\in G</span>，</p>
-<div class="tex">d(L_g)_h(X^v_h)=X^v_{gh}.</div>
-<p>根据定义，</p>
-<div class="tex">X^v_h=d(L_h)_e(v).</div>
-<p>所以</p>
-<div class="tex">d(L_g)_h(X^v_h)
-=
-d(L_g)_h\bigl(d(L_h)_e(v)\bigr).</div>
-<p>注意左平移满足</p>
-<div class="tex">L_g\circ L_h=L_{gh},</div>
-<p>因为对任意 <span class="tex">k\in G</span>，</p>
-<div class="tex">(L_g\circ L_h)(k)
-=
-L_g(hk)
-=
-g(hk)
-=
-(gh)k
-=
-L_{gh}(k).</div>
-<p>由链式法则，</p>
-<div class="tex">d(L_g)_h\circ d(L_h)_e
-=
-d(L_g\circ L_h)_e
-=
-d(L_{gh})_e.</div>
-<p>于是</p>
-<div class="tex">d(L_g)_h(X^v_h)
-=
-d(L_{gh})_e(v)
-=
-X^v_{gh}.</div>
-<p>所以 <span class="tex">X^v</span> 确实是左不变向量场。</p>
-<hr>
-<h3>7. 一一对应的完整证明</h3>
-<p>定义映射</p>
-<div class="tex">\Phi:T_eG
-\longrightarrow
-\{\text{左不变向量场}\}</div>
-<p>为</p>
-<div class="tex">\Phi(v)=X^v,
-\qquad
-X^v_g=d(L_g)_e(v).</div>
-<p>反方向定义</p>
-<div class="tex">\Psi:
-\{\text{左不变向量场}\}
-\longrightarrow T_eG</div>
-<p>为</p>
-<div class="tex">\Psi(X)=X_e.</div>
-<p>先计算</p>
-<div class="tex">\Psi(\Phi(v))
-=
-X^v_e.</div>
-<p>根据定义，</p>
-<div class="tex">X^v_e=d(L_e)_e(v).</div>
-<p>但</p>
-<div class="tex">L_e=\operatorname{id}_G,</div>
-<p>所以</p>
-<div class="tex">d(L_e)_e=\operatorname{id}_{T_eG}.</div>
-<p>因此</p>
-<div class="tex">X^v_e=v.</div>
-<p>即</p>
-<div class="tex">\Psi\circ\Phi=\operatorname{id}_{T_eG}.</div>
-<p>反过来，设 <span class="tex">X</span> 是左不变向量场，则</p>
-<div class="tex">\Phi(\Psi(X))_g
-=
-d(L_g)_e(X_e).</div>
-<p>由于 <span class="tex">X</span> 左不变，</p>
-<div class="tex">d(L_g)_e(X_e)=X_g.</div>
-<p>因此</p>
-<div class="tex">\Phi(\Psi(X))=X.</div>
-<p>所以</p>
-<div class="tex">\Phi\circ\Psi
-=
-\operatorname{id}.</div>
-<p>最终得到自然的一一对应：</p>
-<div class="tex">\boxed{
-T_eG
-\cong
-\mathfrak X_L(G)
-}</div>
-<p>其中 <span class="tex">\mathfrak X_L(G)</span> 表示 <span class="tex">G</span> 上所有左不变向量场组成的向量空间。</p>
-<hr>
-<h3>8. 最简单的例子：加法李群 <span class="tex">\mathbb R^n</span></h3>
-<p>把 <span class="tex">\mathbb R^n</span> 看成加法群：</p>
-<div class="tex">x\cdot y=x+y.</div>
-<p>左平移为</p>
-<div class="tex">L_a(x)=a+x.</div>
-<p>它的微分是恒等线性映射：</p>
-<div class="tex">d(L_a)_x(v)=v.</div>
-<p>因此左不变条件变成</p>
-<div class="tex">X_{a+x}=X_x.</div>
-<p>由于 <span class="tex">a,x</span> 任意，这意味着 <span class="tex">X</span> 在所有点取值都相同。</p>
-<p>例如固定</p>
-<div class="tex">v=(2,-1)\in T_0\mathbb R^2,</div>
-<p>对应的左不变向量场是</p>
-<div class="tex">X_{(x,y)}=(2,-1).</div>
-<p>这就是普通意义下的常向量场。</p>
-<p>因此，左不变向量场是李群中“常向量场”的推广。</p>
-<p>但是一般李群不是向量空间，不同点处的切向量不能直接比较，所以“常”必须通过左平移来定义。</p>
-<hr>
-<h3>9. 矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 的例子</h3>
-<p>取</p>
-<div class="tex">G=GL(n,\mathbb R).</div>
-<p>左平移是</p>
-<div class="tex">L_A(B)=AB.</div>
-<p>因为矩阵乘法对 <span class="tex">B</span> 是线性的，所以</p>
-<div class="tex">d(L_A)_B(H)=AH.</div>
-<p>固定单位元 <span class="tex">I</span> 处的一个切向量，即固定一个矩阵</p>
-<div class="tex">V\in T_IGL(n,\mathbb R)\cong M_n(\mathbb R).</div>
-<p>相应的左不变向量场是</p>
-<div class="tex">X_A=d(L_A)_I(V)=AV.</div>
-<p>所以</p>
-<div class="tex">\boxed{X_A=AV.}</div>
-<p>验证左不变性。对任意 <span class="tex">A,B\in GL(n,\mathbb R)</span>，</p>
-<div class="tex">d(L_A)_B(X_B)
-=
-A(BV)
-=
-(AB)V
-=
-X_{AB}.</div>
-<p>例如取</p>
-<div class="tex">V=
-\begin{pmatrix}
-0&amp;-1\\
-1&amp;0
-\end{pmatrix},
-\qquad
-A=
-\begin{pmatrix}
-2&amp;1\\
-0&amp;1
-\end{pmatrix}.</div>
-<p>那么</p>
-<div class="tex">X_A=AV
-=
-\begin{pmatrix}
-2&amp;1\\
-0&amp;1
-\end{pmatrix}
-\begin{pmatrix}
-0&amp;-1\\
-1&amp;0
-\end{pmatrix}
-=
-\begin{pmatrix}
-1&amp;-2\\
-1&amp;0
-\end{pmatrix}.</div>
-<p>这不是说每个点的向量都等于 <span class="tex">V</span>，而是说点 <span class="tex">A</span> 处的向量是</p>
-<div class="tex">AV,</div>
-<p>即把单位元处的 <span class="tex">V</span> 通过左乘 <span class="tex">A</span> 搬过去。</p>
-<hr>
-<h3>10. 圆群 <span class="tex">S^1</span> 的例子</h3>
-<p>把圆群写成</p>
-<div class="tex">S^1=\{z\in\mathbb C:|z|=1\},</div>
-<p>群运算是复数乘法。</p>
-<p>单位元是</p>
-<div class="tex">e=1.</div>
-<p>单位元处的切空间是</p>
-<div class="tex">T_1S^1=i\mathbb R.</div>
-<p>选择</p>
-<div class="tex">v=i\alpha</div>
-<p>作为单位元处的切向量。</p>
-<p>对任意 <span class="tex">z\in S^1</span>，左平移为</p>
-<div class="tex">L_z(w)=zw.</div>
-<p>其微分也是乘以 <span class="tex">z</span>，所以</p>
-<div class="tex">X_z=d(L_z)_1(i\alpha)=zi\alpha.</div>
-<p>因此对应的左不变向量场是</p>
-<div class="tex">\boxed{X_z=i\alpha z.}</div>
-<p>若</p>
-<div class="tex">z=e^{i\theta},</div>
-<p>则</p>
-<div class="tex">X_z=i\alpha e^{i\theta}.</div>
-<p>这个向量正好与圆在 <span class="tex">z</span> 点处相切。</p>
-<p>当点 <span class="tex">z</span> 沿圆移动时，向量在平面坐标中不断转动，但相对于圆群自身的乘法结构，它始终是“同一个方向”。</p>
-<p>这正体现了左不变的真正含义：</p>
-<blockquote>
-<p>在外部坐标中看，向量可能不断变化；但经过李群内部的左平移识别后，它是不变的。</p>
-</blockquote>
-<hr>
-<h3>11. “左不变”究竟不变的是什么</h3>
-<p>严格地说，不变的不是每个点处向量的坐标，而是下面这种关系：</p>
-<div class="tex">X_{gh}=d(L_g)_h(X_h).</div>
-<p>即向量场与所有左平移相容。</p>
-<p>可以把它理解为两个操作顺序得到同样结果：</p>
-<p>第一条路线：</p>
-<div class="tex">h
-\xrightarrow{X}
-X_h
-\xrightarrow{d(L_g)_h}
-d(L_g)_h(X_h).</div>
-<p>第二条路线：</p>
-<div class="tex">h
-\xrightarrow{L_g}
-gh
-\xrightarrow{X}
-X_{gh}.</div>
-<p>左不变要求两条路线结果相同：</p>
-<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
-<p>也可以写成映射关系</p>
-<div class="tex">X\circ L_g
-=
-dL_g\circ X,</div>
-<p>不过这里右边的 <span class="tex">dL_g</span> 是左平移在整个切丛上的诱导映射。</p>
-<hr>
-<h3>12. 为什么叫“左”不变，而不是简单叫不变</h3>
-<p>因为这里使用的是左平移</p>
-<div class="tex">L_g(h)=gh.</div>
-<p>也可以定义右平移</p>
-<div class="tex">R_g(h)=hg.</div>
-<p>右不变向量场满足</p>
-<div class="tex">d(R_g)_h(X_h)=X_{hg}.</div>
-<p>一般非交换李群中，左不变和右不变是不同的概念。</p>
-<p>例如在矩阵李群中：</p>
-<p>左不变向量场的形式是</p>
-<div class="tex">X_A=AV,</div>
-<p>右不变向量场的形式是</p>
-<div class="tex">Y_A=VA.</div>
-<p>由于一般</p>
-<div class="tex">AV\neq VA,</div>
-<p>所以左不变向量场与右不变向量场一般不同。</p>
-<p>在交换李群中，例如 <span class="tex">\mathbb R^n</span> 或 <span class="tex">S^1</span>，左乘和右乘相同，因此左不变与右不变也相同。</p>
-<hr>
-<h3>13. 左不变向量场为什么重要</h3>
-<p>一般流形上，每个点的切空间相互独立，没有天然方法把 <span class="tex">T_hG</span> 与 <span class="tex">T_kG</span> 直接识别。</p>
-<p>但在李群上，左平移给出了自然的线性同构</p>
-<div class="tex">d(L_{kh^{-1}})_h:T_hG\longrightarrow T_kG,</div>
-<p>因为</p>
-<div class="tex">L_{kh^{-1}}(h)=kh^{-1}h=k.</div>
-<p>因此，李群的群结构把所有切空间统一地联系起来。</p>
-<p>特别地，对每个 <span class="tex">g\in G</span>，</p>
-<div class="tex">d(L_{g^{-1}})_g:T_gG\longrightarrow T_eG</div>
-<p>把 <span class="tex">g</span> 点的切向量拉回单位元处。</p>
-<p>所以可以把整个李群上的几何信息，搬回固定的向量空间 <span class="tex">T_eG</span> 中研究。</p>
-<p>这正是李代数出现的根本原因：</p>
-<div class="tex">\mathfrak g:=T_eG.</div>
-<p>单位元处的一个向量 <span class="tex">v\in\mathfrak g</span>，通过</p>
-<div class="tex">X^v_g=d(L_g)_e(v)</div>
-<p>扩张成整个李群上的左不变向量场。</p>
-<p>然后可以对左不变向量场取向量场括号：</p>
-<div class="tex">[X^u,X^v],</div>
-<p>它仍然是左不变向量场，因此又由单位元处的某个向量决定。于是定义李代数括号</p>
-<div class="tex">[u,v]
-:=
-[X^u,X^v]_e.</div>
-<hr>
-<h4>最核心的理解</h4>
-<p>左不变向量场可以浓缩为一句话：</p>
-<div class="tex">\boxed{
-\text{先在单位元处选一个方向，再利用左乘把这个方向一致地复制到整个李群。}
-}</div>
-<p>这里的“复制”不是把同一个向量原封不动放到所有点，因为不同点处的切空间不同；而是通过</p>
-<div class="tex">d(L_g)_e:T_eG\to T_gG</div>
-<p>把单位元处的向量自然地搬到 <span class="tex">g</span> 点。</p>
-<p>因此：</p>
-<div class="tex">\boxed{
-X_g=d(L_g)_e(v)
-}</div>
-<p>是理解左不变向量场最核心的公式。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-rotations" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-rotations">一参数子群与旋转生成元</option><option value="lie-bracket">向量场与李括号</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

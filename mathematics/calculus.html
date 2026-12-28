@@ -1417,6 +1417,101 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 f(\gamma(b))-f(\gamma(a)).
 }</div>
 <p>所以保守场的曲线积分只依赖端点。</p>
+<h3>从乘积求导到分部积分</h3>
+<h4>经典公式与边界项</h4>
+<p>**分部积分公式（integration by parts formula）**的经典形式是：</p>
+<div class="tex">\int_a^b u'(x)v(x)\,dx
+=
+\Big[u(x)v(x)\Big]_a^b
+-
+\int_a^b u(x)v'(x)\,dx.</div>
+<p>也可以写成</p>
+<div class="tex">\int_a^b u\,dv
+=
+uv\Big|_a^b
+-
+\int_a^b v\,du.</div>
+<h5>推导</h5>
+<p>由乘积求导法则</p>
+<div class="tex">(uv)'=u'v+uv'</div>
+<p>两边积分：</p>
+<div class="tex">\int_a^b (uv)'dx
+=
+\int_a^b u'v\,dx
++
+\int_a^b uv'\,dx.</div>
+<p>根据牛顿-莱布尼茨公式：</p>
+<div class="tex">\int_a^b (uv)'dx
+=
+uv\Big|_a^b.</div>
+<p>于是得到</p>
+<div class="tex">\int_a^b u'v\,dx
+=
+uv\Big|_a^b
+-
+\int_a^b uv'\,dx.</div>
+<h5>多维形式</h5>
+<p>设 <span class="tex">\Omega\subset\mathbb R^n</span>，<span class="tex">u,v</span> 足够光滑，则</p>
+<div class="tex">\int_\Omega (\partial_i u)\,v\,dx
+=
+\int_{\partial\Omega} uv\,n_i\,dS
+-
+\int_\Omega u\,(\partial_i v)\,dx,</div>
+<p>其中 <span class="tex">n_i</span> 是边界外法向量的第 <span class="tex">i</span> 个分量。</p>
+<p>这实际上来自于散度定理。</p>
+<h5>变分法里最常见的形式</h5>
+<p>例如</p>
+<div class="tex">\int_a^b u'(x)\,\eta'(x)\,dx.</div>
+<p>对 <span class="tex">u'</span> 做分部积分：</p>
+<div class="tex">\int_a^b u'\eta'
+=
+\Big[u'\eta\Big]_a^b
+-
+\int_a^b u''\eta\,dx.</div>
+<p>若变分满足</p>
+<div class="tex">\eta(a)=\eta(b)=0,</div>
+<p>边界项消失：</p>
+<div class="tex">\int_a^b u'\eta'
+=
+-\int_a^b u''\eta\,dx.</div>
+<p>这一步正是推导欧拉-拉格朗日方程时最关键的“积分公式”。</p>
+<h4>测试函数让边界项消失</h4>
+<p>设 <span class="tex">u</span> 是一个分布，<span class="tex">\varphi\in C_c^\infty(\Omega)</span> 是测试函数，那么分布导数定义为</p>
+<div class="tex">\langle \partial_i u,\varphi\rangle := -\langle u,\partial_i \varphi\rangle.</div>
+<p>这就是分布意义下的分部积分。</p>
+<h5>更一般的高阶导数</h5>
+<p>对多重指标 <span class="tex">\alpha</span>，</p>
+<div class="tex">\langle \partial^\alpha u,\varphi\rangle
+=
+(-1)^{|\alpha|}\langle u,\partial^\alpha\varphi\rangle.</div>
+<p>每求一次导数，就“搬”一次到测试函数上，并多出一个负号。</p>
+<h5>为什么这样定义</h5>
+<p>因为很多对象根本没法逐点求导，比如：</p>
+<ul>
+<li><span class="tex">\delta</span>（狄拉克分布）</li>
+<li>有跳跃的函数</li>
+<li>只在积分意义下有意义的对象</li>
+</ul>
+<p>但只要能对测试函数做作用，就可以用这个公式来定义导数。</p>
+<p>比如</p>
+<div class="tex">\langle \delta',\varphi\rangle=-\varphi'(0).</div>
+<h5>一句话理解</h5>
+<p>分布的导数不是“函数值的导数”，而是：</p>
+<p><strong>把导数从分布身上挪到测试函数上，再带一个负号。</strong></p>
+<hr>
+<div class="tex">\int_a^b u'v = [uv]_a^b - \int_a^b uv'</div>
+<p>一一对应起来讲，这样会更直观。</p>
+<h4>常见推广：光滑函数乘上分布</h4>
+<p>如果 <span class="tex">f\in C^\infty</span>，那么</p>
+<div class="tex">\langle fT,\varphi\rangle = \langle T,f\varphi\rangle</div>
+<p>并且有乘积求导公式：</p>
+<div class="tex">\partial_i(fT)= (\partial_i f)T + f\,\partial_i T</div>
+<h4>一个直观例子</h4>
+<p>狄拉克分布 <span class="tex">\delta</span> 满足</p>
+<div class="tex">\langle \delta,\varphi\rangle = \varphi(0)</div>
+<p>于是它的导数 <span class="tex">\delta'</span> 满足</p>
+<div class="tex">\langle \delta',\varphi\rangle = -\varphi'(0)</div>
+<p>这也正是“把导数移到测试函数上”的结果。</p>
 <hr>
 <a class="target" id="sec-17"></a>
 <h1>17. 参数曲面与曲面积分</h1>
@@ -1494,182 +1589,6 @@ f(X(u,v))
 \iint_U
 V(X(u,v))\cdot(X_u\times X_v)\,du\,dv.
 }</div>
-<hr>
-<hr>
-<h2>原始问答</h2>
-<h2>分布积分公式解释</h2>
-<p><strong>提问</strong></p>
-<p>分布积分公式</p>
-<p><strong>回答</strong></p>
-<p>在<strong>分布（广义函数）<strong>里，最核心的“积分公式”其实就是</strong>分部积分公式</strong>：</p>
-<div class="tex">\langle T',\varphi\rangle = -\langle T,\varphi'\rangle</div>
-<p>这里：</p>
-<ul>
-<li><span class="tex">T</span> 是分布</li>
-<li><span class="tex">T'</span> 是它的导数</li>
-<li><span class="tex">\varphi\in C_c^\infty(\Omega)</span> 是测试函数（光滑且紧支撑）</li>
-<li><span class="tex">\langle T,\varphi\rangle</span> 表示分布 <span class="tex">T</span> 对测试函数 <span class="tex">\varphi</span> 的作用</li>
-</ul>
-<p>这个公式的意思是：<strong>分布的导数不是靠点值定义，而是把导数“挪到”测试函数上，并带一个负号</strong>。</p>
-<hr>
-<h4>为什么叫“积分公式”</h4>
-<p>如果 <span class="tex">T</span> 实际上来自一个普通函数 <span class="tex">f</span>，即</p>
-<div class="tex">\langle T,\varphi\rangle = \int f(x)\varphi(x)\,dx</div>
-<p>那么</p>
-<div class="tex">\langle T',\varphi\rangle
-= -\int f(x)\varphi'(x)\,dx</div>
-<p>这正是普通微积分里的分部积分。<br>如果 <span class="tex">f</span> 足够光滑，还可以写成</p>
-<div class="tex">-\int f\varphi' \,dx = \int f'\varphi\,dx</div>
-<p>所以分布导数和普通导数一致。</p>
-<hr>
-<h4>多维情形</h4>
-<p>对多维分布 <span class="tex">T</span> 和偏导数 <span class="tex">\partial_i T</span>，公式是</p>
-<div class="tex">\langle \partial_i T,\varphi\rangle = -\langle T,\partial_i \varphi\rangle</div>
-<p>更一般地，对多重指标 <span class="tex">\alpha</span>，</p>
-<div class="tex">\langle \partial^\alpha T,\varphi\rangle
-= (-1)^{|\alpha|}\langle T,\partial^\alpha \varphi\rangle</div>
-<hr>
-<h4>常见推广：光滑函数乘上分布</h4>
-<p>如果 <span class="tex">f\in C^\infty</span>，那么</p>
-<div class="tex">\langle fT,\varphi\rangle = \langle T,f\varphi\rangle</div>
-<p>并且有乘积求导公式：</p>
-<div class="tex">\partial_i(fT)= (\partial_i f)T + f\,\partial_i T</div>
-<hr>
-<h4>一个直观例子</h4>
-<p>狄拉克分布 <span class="tex">\delta</span> 满足</p>
-<div class="tex">\langle \delta,\varphi\rangle = \varphi(0)</div>
-<p>于是它的导数 <span class="tex">\delta'</span> 满足</p>
-<div class="tex">\langle \delta',\varphi\rangle = -\varphi'(0)</div>
-<p>这也正是“把导数移到测试函数上”的结果。</p>
-<hr>
-<p>如果你说的“分布积分公式”是想问<strong>分布函数的积分公式</strong>（概率论里的累积分布函数），我也可以换那个方向讲。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>是 分部积分</p>
-<p><strong>回答</strong></p>
-<p>对，分布里最基本的就是<strong>分部积分公式</strong>。</p>
-<p>设 <span class="tex">u</span> 是一个分布，<span class="tex">\varphi\in C_c^\infty(\Omega)</span> 是测试函数，那么分布导数定义为</p>
-<div class="tex">\langle \partial_i u,\varphi\rangle := -\langle u,\partial_i \varphi\rangle.</div>
-<p>这就是分布意义下的分部积分。</p>
-<hr>
-<h5>1. 一维情形</h5>
-<p>如果 <span class="tex">u</span> 来自一个普通函数 <span class="tex">f</span>，即</p>
-<div class="tex">\langle u,\varphi\rangle=\int_\Omega f(x)\varphi(x)\,dx,</div>
-<p>那么</p>
-<div class="tex">\langle u',\varphi\rangle
-= -\int_\Omega f(x)\varphi'(x)\,dx.</div>
-<p>若 <span class="tex">f</span> 光滑，就和通常的分部积分一致：</p>
-<div class="tex">\int_\Omega f'(x)\varphi(x)\,dx
-=
--\int_\Omega f(x)\varphi'(x)\,dx,</div>
-<p>边界项没有了，是因为 <span class="tex">\varphi</span> 有紧支撑，或者在边界处消失。</p>
-<hr>
-<h5>2. 多维情形</h5>
-<p>对偏导数 <span class="tex">\partial_i</span>，</p>
-<div class="tex">\langle \partial_i u,\varphi\rangle
-=
--\langle u,\partial_i\varphi\rangle.</div>
-<p>如果 <span class="tex">u=f</span> 是函数，则写成积分就是</p>
-<div class="tex">\int_\Omega (\partial_i f)\,\varphi\,dx
-=
--\int_\Omega f\,(\partial_i\varphi)\,dx.</div>
-<hr>
-<h5>3. 更一般的高阶导数</h5>
-<p>对多重指标 <span class="tex">\alpha</span>，</p>
-<div class="tex">\langle \partial^\alpha u,\varphi\rangle
-=
-(-1)^{|\alpha|}\langle u,\partial^\alpha\varphi\rangle.</div>
-<p>每求一次导数，就“搬”一次到测试函数上，并多出一个负号。</p>
-<hr>
-<h5>4. 为什么这样定义</h5>
-<p>因为很多对象根本没法逐点求导，比如：</p>
-<ul>
-<li><span class="tex">\delta</span>（狄拉克分布）</li>
-<li>有跳跃的函数</li>
-<li>只在积分意义下有意义的对象</li>
-</ul>
-<p>但只要能对测试函数做作用，就可以用这个公式来定义导数。</p>
-<p>比如</p>
-<div class="tex">\langle \delta',\varphi\rangle=-\varphi'(0).</div>
-<hr>
-<h5>5. 一句话理解</h5>
-<p>分布的导数不是“函数值的导数”，而是：</p>
-<p><strong>把导数从分布身上挪到测试函数上，再带一个负号。</strong></p>
-<hr>
-<p>如果你愿意，我可以继续把这个公式和<strong>普通分部积分</strong></p>
-<div class="tex">\int_a^b u'v = [uv]_a^b - \int_a^b uv'</div>
-<p>一一对应起来讲，这样会更直观。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>是积分公式</p>
-<p><strong>回答</strong></p>
-<p>如果你说的是**分部积分公式（integration by parts formula）**本身，那么经典形式是：</p>
-<div class="tex">\int_a^b u'(x)v(x)\,dx
-=
-\Big[u(x)v(x)\Big]_a^b
--
-\int_a^b u(x)v'(x)\,dx.</div>
-<p>也可以写成</p>
-<div class="tex">\int_a^b u\,dv
-=
-uv\Big|_a^b
--
-\int_a^b v\,du.</div>
-<hr>
-<h5>推导</h5>
-<p>由乘积求导法则</p>
-<div class="tex">(uv)'=u'v+uv'</div>
-<p>两边积分：</p>
-<div class="tex">\int_a^b (uv)'dx
-=
-\int_a^b u'v\,dx
-+
-\int_a^b uv'\,dx.</div>
-<p>根据牛顿-莱布尼茨公式：</p>
-<div class="tex">\int_a^b (uv)'dx
-=
-uv\Big|_a^b.</div>
-<p>于是得到</p>
-<div class="tex">\int_a^b u'v\,dx
-=
-uv\Big|_a^b
--
-\int_a^b uv'\,dx.</div>
-<hr>
-<h5>多维形式</h5>
-<p>设 <span class="tex">\Omega\subset\mathbb R^n</span>，<span class="tex">u,v</span> 足够光滑，则</p>
-<div class="tex">\int_\Omega (\partial_i u)\,v\,dx
-=
-\int_{\partial\Omega} uv\,n_i\,dS
--
-\int_\Omega u\,(\partial_i v)\,dx,</div>
-<p>其中 <span class="tex">n_i</span> 是边界外法向量的第 <span class="tex">i</span> 个分量。</p>
-<p>这实际上来自于散度定理。</p>
-<hr>
-<h5>分布中的积分公式</h5>
-<p>在分布理论中，经常取测试函数 <span class="tex">\varphi</span> 满足紧支撑，因此边界项为零：</p>
-<div class="tex">\int (\partial_i u)\,\varphi\,dx
-=
--\int u\,(\partial_i\varphi)\,dx.</div>
-<p>这就是分布导数定义的来源。</p>
-<hr>
-<h5>变分法里最常见的形式</h5>
-<p>例如</p>
-<div class="tex">\int_a^b u'(x)\,\eta'(x)\,dx.</div>
-<p>对 <span class="tex">u'</span> 做分部积分：</p>
-<div class="tex">\int_a^b u'\eta'
-=
-\Big[u'\eta\Big]_a^b
--
-\int_a^b u''\eta\,dx.</div>
-<p>若变分满足</p>
-<div class="tex">\eta(a)=\eta(b)=0,</div>
-<p>边界项消失：</p>
-<div class="tex">\int_a^b u'\eta'
-=
--\int_a^b u''\eta\,dx.</div>
-<p>这一步正是推导欧拉-拉格朗日方程时最关键的“积分公式”。</p>
-<p>如果你是在学变分法，那么老师提到的“积分公式”通常就是这一条。</p>
 <a class="target" id="sec-18"></a>
 <h1>18. Green、Gauss 与 Stokes 定理</h1>
 <a class="target" id="sec-18-1"></a>

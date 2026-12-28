@@ -16,192 +16,12 @@
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="supplement.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>3　黎曼曲面中容易混淆的对象</h2>
 <p><strong>割线取正实轴逆时针 30 度时，谁发生跳跃？</strong> 在删去该射线的平面上取 <span class="tex">\pi/6&lt;\theta&lt;13\pi/6</span>，则 <span class="tex">\sqrt z=\sqrt r\,e^{i\theta/2}</span>。从割线两侧趋近同一个非零点，极限相差因子 <span class="tex">-1</span>。底面的 <span class="tex">z</span> 连续，跳跃出现在这个单值分支的边界值。</p>
-<p><strong>芽和茎有什么关系？</strong> 两个局部函数若在点 <span class="tex">P</span> 的某个邻域相等，就代表同一个芽。所有全纯函数芽组成茎 <span class="tex">\mathcal O_{X,P}</span>。若局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 取零，换坐标导数非零，泰勒展开给出 <span class="tex">t=s b(s)</span> 且 <span class="tex">b(0)\ne0</span>，因此零极点阶数与坐标选择无关。</p>
-<p><strong>为什么 <span class="tex">dx/y</span> 能局部求原函数？</strong> 在 <span class="tex">y^2=p(x)</span> 的简单根上用 <span class="tex">t=y</span>，由 <span class="tex">2y\,dy=p'(x)dx</span> 得 <span class="tex">dx/y=2\,dt/p'(x(t))</span>，右端全纯。把系数展开成 <span class="tex">\sum a_nt^n</span>，逐项积分得 <span class="tex">\sum a_nt^{n+1}/(n+1)</span>。全局原函数还要求闭路积分全部为零。</p>
-<p><strong>交点 <span class="tex">P</span> 属于谁？</strong> 在仿射部分 <span class="tex">E_{\rm aff}</span> 上定义 <span class="tex">f(P)=y(P)-mx(P)-b</span>，所以 <span class="tex">f^{-1}(0)=E_{\rm aff}\cap L</span>。若三个交点互异，紧化后函数的除子为 <span class="tex">P+Q+R-3O</span>。以 <span class="tex">O</span> 为基点，阿贝尔定理给出 <span class="tex">A(P)+A(Q)+A(R)=0</span>。相切时按交数计重。</p>
-<p><strong>两个局部基底怎么比较？</strong> 在 <span class="tex">\mathcal O(2O)</span> 中，取含 <span class="tex">O</span> 的坐标邻域 <span class="tex">U</span> 和 <span class="tex">V=X\setminus\{O\}</span>，局部生成元为 <span class="tex">e_U=u^{-2}</span> 和 <span class="tex">e_V=1</span>。在交集的同一点 <span class="tex">P</span>，它们都落在 <span class="tex">L_P</span> 中，且 <span class="tex">e_U(P)=u(P)^{-2}e_V(P)</span>。在 <span class="tex">O</span> 处只有前一标架适用。亚纯函数 <span class="tex">f</span> 所给截面的局部系数是 <span class="tex">u^2 f</span>。因此 <span class="tex">f=1</span> 给出的截面在 <span class="tex">O</span> 有二阶零点，恰有二阶极点的 <span class="tex">f</span> 给出的截面在那里非零。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>茎与函数的芽</h2>
-<p><strong>提问</strong></p>
-<p>茎和函数的芽有什么异同</p>
-<p><strong>回答</strong></p>
-<p>在层论/代数几何里，<strong>茎</strong>和<strong>函数的芽</strong>关系非常近：</p>
-<blockquote>
-<p><strong>芽是“一个局部对象的等价类”；茎是“所有芽组成的集合/环/群/模”。</strong></p>
-</blockquote>
-<p>我们慢慢拆。</p>
-<hr>
-<h4>1. 函数的芽是什么？</h4>
-<p>先在普通微积分语境里说。</p>
-<p>设 <span class="tex">X</span> 是一个空间，比如 <span class="tex">X=\mathbb R</span>。取一点 <span class="tex">p\in X</span>，比如 <span class="tex">p=0</span>。</p>
-<p>考虑在 <span class="tex">p</span> 附近定义的函数：</p>
-<div class="tex">f:U\to \mathbb R</div>
-<p>其中 <span class="tex">U</span> 是包含 <span class="tex">p</span> 的某个开集。</p>
-<p>现在有两个函数：</p>
-<div class="tex">f:U\to \mathbb R</div>
-<div class="tex">g:V\to \mathbb R</div>
-<p>我们说它们在 <span class="tex">p</span> 点有<strong>同一个芽</strong>，意思是：</p>
-<p>存在一个更小的开邻域 <span class="tex">W</span>，满足</p>
-<div class="tex">p\in W\subseteq U\cap V</div>
-<p>并且在 <span class="tex">W</span> 上，</p>
-<div class="tex">f|_W=g|_W</div>
-<p>也就是说：它们不一定在全部定义域上一样，但只要在 <span class="tex">p</span> 附近某个足够小的区域完全一样，就认为它们代表同一个“局部函数”。</p>
-<p>这个等价类就叫：</p>
-<div class="tex">f_p</div>
-<p>读作：<strong><span class="tex">f</span> 在 <span class="tex">p</span> 点的芽</strong>。</p>
-<p>例如：</p>
-<div class="tex">f(x)=x^2</div>
-<p>和</p>
-<div class="tex">g(x)=
-\begin{cases}
-x^2, &amp; |x|&lt;1 \\
-100, &amp; |x|\ge 1
-\end{cases}</div>
-<p>在 <span class="tex">0</span> 点有同一个芽，因为它们在 <span class="tex">(-1,1)</span> 上一样。</p>
-<p>所以：</p>
-<blockquote>
-<p><strong>函数的芽 = 只关心函数在某点附近的局部行为，不关心远处。</strong></p>
-</blockquote>
-<hr>
-<h4>2. 茎是什么？</h4>
-<p>现在考虑一个层 <span class="tex">\mathcal F</span>。</p>
-<p>比如最简单的例子：</p>
-<div class="tex">\mathcal F(U)=\{\text{定义在 }U\text{ 上的连续函数}\}</div>
-<p>这就是连续函数层。</p>
-<p>对每个开集 <span class="tex">U</span>，它给你一堆函数。</p>
-<p>现在固定一点 <span class="tex">p\in X</span>。</p>
-<p>我们把所有包含 <span class="tex">p</span> 的开集 <span class="tex">U</span> 上的元素都拿出来：</p>
-<div class="tex">s\in \mathcal F(U)</div>
-<p>然后按照“在 <span class="tex">p</span> 附近相等”这个规则做等价类。</p>
-<p>所有这些等价类组成的集合，叫做 <span class="tex">\mathcal F</span> 在 <span class="tex">p</span> 点的<strong>茎</strong>：</p>
-<div class="tex">\mathcal F_p</div>
-<p>所以：</p>
-<div class="tex">\mathcal F_p=\{\text{所有定义在 }p\text{ 附近的截面的芽}\}</div>
-<p>如果 <span class="tex">\mathcal F</span> 是函数层，那么 <span class="tex">\mathcal F_p</span> 就是：</p>
-<div class="tex">\mathcal F_p=\{\text{所有函数在 }p\text{ 点的芽}\}</div>
-<p>这时，<strong>茎就是所有函数芽组成的东西</strong>。</p>
-<hr>
-<h4>3. 最核心关系</h4>
-<p>可以这样理解：</p>
-<div class="tex">\boxed{\text{函数的芽是茎里的一个元素}}</div>
-<p>而</p>
-<div class="tex">\boxed{\text{茎是所有芽组成的集合/代数结构}}</div>
-<p>就像：</p>
-<div class="tex">3 \in \mathbb Z</div>
-<p>其中 <span class="tex">3</span> 是一个整数，<span class="tex">\mathbb Z</span> 是所有整数构成的集合。</p>
-<p>类似地：</p>
-<div class="tex">f_p \in \mathcal F_p</div>
-<p>其中 <span class="tex">f_p</span> 是一个芽，<span class="tex">\mathcal F_p</span> 是所有芽组成的茎。</p>
-<hr>
-<h4>4. 二者的异同</h4>
-<h5>相同点</h5>
-<p>它们都只关心<strong>某一点附近的局部信息</strong>。</p>
-<p>比如函数 <span class="tex">f</span> 在远处怎么变，和它在 <span class="tex">p</span> 点的芽没有关系。</p>
-<p>如果两个函数在 <span class="tex">p</span> 附近完全一样，那么它们在 <span class="tex">p</span> 点的芽相同。</p>
-<hr>
-<h5>不同点一：芽是元素，茎是整体</h5>
-<p>这是最重要的区别。</p>
-<p>一个函数的芽：</p>
-<div class="tex">f_p</div>
-<p>是一个单独对象。</p>
-<p>茎：</p>
-<div class="tex">\mathcal F_p</div>
-<p>是很多芽组成的整体。</p>
-<p>类似于：</p>
-<div class="tex">\text{一个向量 }v</div>
-<p>和</p>
-<div class="tex">\text{整个向量空间 }V</div>
-<p>的关系。</p>
-<hr>
-<h5>不同点二：芽依赖具体截面，茎依赖整个层</h5>
-<p>函数的芽来自某个具体函数或者截面：</p>
-<div class="tex">f\in \mathcal F(U)</div>
-<p>它在 <span class="tex">p</span> 点给出一个芽：</p>
-<div class="tex">f_p</div>
-<p>而茎 <span class="tex">\mathcal F_p</span> 是由整个层 <span class="tex">\mathcal F</span> 决定的。</p>
-<p>也就是它收集了所有可能的局部截面在 <span class="tex">p</span> 点的芽。</p>
-<hr>
-<h5>不同点三：芽不一定只是函数的芽</h5>
-<p>“函数的芽”只是一个特例。</p>
-<p>在一般层论里，层的元素叫<strong>截面</strong>。截面不一定是函数。</p>
-<p>比如可以有：</p>
-<div class="tex">\mathcal F(U)=\{\text{定义在 }U\text{ 上的向量场}\}</div>
-<p>那么 <span class="tex">\mathcal F_p</span> 里面的元素就是：</p>
-<div class="tex">\text{向量场在 }p\text{ 点的芽}</div>
-<p>也可以有：</p>
-<div class="tex">\mathcal F(U)=\{\text{定义在 }U\text{ 上的微分形式}\}</div>
-<p>那么茎里面的元素就是微分形式的芽。</p>
-<p>所以更一般地说：</p>
-<div class="tex">\boxed{\text{茎里的元素叫截面的芽}}</div>
-<p>函数的芽只是“截面的芽”的一种。</p>
-<hr>
-<h4>5. 用代数几何里的 <span class="tex">\mathcal O_{X,p}</span> 来看</h4>
-<p>在代数几何中，结构层 <span class="tex">\mathcal O_X</span> 给每个开集 <span class="tex">U</span> 分配一个环：</p>
-<div class="tex">\mathcal O_X(U)</div>
-<p>它的元素可以理解为 <span class="tex">U</span> 上的“正则函数”。</p>
-<p>固定一点 <span class="tex">p\in X</span>。</p>
-<p>茎是：</p>
-<div class="tex">\mathcal O_{X,p}</div>
-<p>它由所有在 <span class="tex">p</span> 附近定义的正则函数的芽组成。</p>
-<p>所以：</p>
-<div class="tex">\mathcal O_{X,p}
-=
-\{\text{在 }p\text{ 附近的正则函数的芽}\}</div>
-<p>如果</p>
-<div class="tex">f\in \mathcal O_X(U)</div>
-<p>并且</p>
-<div class="tex">p\in U</div>
-<p>那么 <span class="tex">f</span> 在 <span class="tex">p</span> 点有一个芽：</p>
-<div class="tex">f_p\in \mathcal O_{X,p}</div>
-<p>这里：</p>
-<div class="tex">f_p</div>
-<p>是一个元素；</p>
-<div class="tex">\mathcal O_{X,p}</div>
-<p>是所有这种元素组成的局部环。</p>
-<hr>
-<h4>6. 一个非常关键的直觉</h4>
-<p>函数本身像是：</p>
-<blockquote>
-<p>一张地图。</p>
-</blockquote>
-<p>函数的芽像是：</p>
-<blockquote>
-<p>这张地图在某个点附近的一小块局部图像。</p>
-</blockquote>
-<p>茎像是：</p>
-<blockquote>
-<p>所有可能的局部图像的集合。</p>
-</blockquote>
-<p>所以：</p>
-<div class="tex">\text{函数} \longrightarrow \text{某点处的芽}</div>
-<div class="tex">\text{层} \longrightarrow \text{某点处的茎}</div>
-<p>更具体：</p>
-<div class="tex">f \longmapsto f_p</div>
-<div class="tex">\mathcal F \longmapsto \mathcal F_p</div>
-<hr>
-<h4>7. 用一句话总结</h4>
-<p><strong>函数的芽</strong>是某个函数在某一点附近的局部等价类。</p>
-<p><strong>茎</strong>是某个层在某一点处所有截面的芽组成的集合，通常还带有环、群、模等结构。</p>
-<p>因此：</p>
-<div class="tex">\boxed{
-\text{函数的芽是茎中的一个元素；茎是所有这些芽组成的整体。}
-}</div>
-<p>在代数几何里尤其重要的是：</p>
-<div class="tex">\boxed{
-\mathcal O_{X,p}
-=
-\text{点 }p\text{ 附近所有正则函数的芽组成的局部环。}
-}</div>
-<h2>可视化黎曼曲面</h2>
-<p><strong>提问</strong></p>
-<p>如何 可视化 黎曼曲面</p>
-<p><strong>回答</strong></p>
+<h3>怎样画出平方根曲面的两层？</h3>
 <p>黎曼曲面的可视化是一个非常有意思的问题。尤其是我们之前研究的椭圆曲线</p>
 <div class="tex">S:\quad y^2=x(x-1)(x-2)</div>
 <p>如何真正地把它画出来？又如何从图形上看出它是一个环面？</p>
 <p>我们可以从几个不同的角度来实现。</p>
-<h3>一、为什么黎曼曲面难以直接绘制？</h3>
+<h4>为什么黎曼曲面难以直接绘制？</h4>
 <p>考虑一个复代数曲线</p>
 <div class="tex">F(z,w)=0,\qquad z,w\in\mathbb C.</div>
 <p>令</p>
@@ -220,7 +40,7 @@ w&amp;=u+iv.
 <div class="tex">4-2=2.</div>
 <p>也就是说，<strong>黎曼曲面本身是二维实流形，但上述方程给出的环境空间是四维的。</strong></p>
 <p>我们需要想办法将四维信息展示出来。</p>
-<h3>二、方法一：三个坐标表示空间，第四个坐标表示颜色</h3>
+<h4>方法一：三个坐标表示空间，第四个坐标表示颜色</h4>
 <p>这是我非常推荐的一种方法。</p>
 <p>定义投影</p>
 <div class="tex">\begin{aligned}
@@ -253,7 +73,7 @@ w&amp;=u+iv.
 </tr>
 </tbody></table></div>
 <p>这样可以同时表达四个实坐标。</p>
-<h4>1. 以平方根为例</h4>
+<h5>以平方根为例</h5>
 <p>考虑</p>
 <div class="tex">w^2=z.</div>
 <p>取参数</p>
@@ -302,7 +122,7 @@ v=t.
 <p>投影之后却都是</p>
 <div class="tex">(-1,0,0).</div>
 <p>这时可以利用颜色来区分它们。</p>
-<h3>三、方法二：多层覆盖可视化</h3>
+<h4>方法二：多层覆盖可视化</h4>
 <p>这种方法特别适合我们之前学习的分支点、分支割线、解析延拓和路径提升。</p>
 <p>仍然考虑</p>
 <div class="tex">w^2=z.</div>
@@ -386,7 +206,7 @@ Z&amp;=\sqrt r\cos\frac{\theta}{2}.
 </tr>
 </tbody></table></div>
 <p>这样就能直观地看到，为什么在底空间绕分支点两圈，提升路径才闭合。</p>
-<h3>四、方法三：通过分支割线和粘合进行可视化</h3>
+<h4>方法三：通过分支割线和粘合进行可视化</h4>
 <p>这种方法特别适合理解黎曼曲面的<strong>拓扑结构和种数</strong>。</p>
 <p>考虑我们之前的椭圆曲线，为了避免坐标混淆，改写为</p>
 <div class="tex">w^2=z(z-1)(z-2).</div>
@@ -458,7 +278,7 @@ Z&amp;=\sqrt r\cos\frac{\theta}{2}.
 </tr>
 </tbody></table></div>
 <p>这种方法能够很直观地解释种数的来源。</p>
-<h3>五、方法四：利用基本域和商空间可视化</h3>
+<h4>方法四：利用基本域和商空间可视化</h4>
 <p>这个方法与我们之前学习的周期、基本群、同调有直接关系。</p>
 <p>根据单值化定理，连通黎曼曲面的万有覆盖具有三种可能的共形类型。</p>
 <p>对于紧黎曼曲面，有如下分类。</p>
@@ -490,7 +310,7 @@ Z&amp;=\sqrt r\cos\frac{\theta}{2}.
 <td>双曲多边形</td>
 </tr>
 </tbody></table></div>
-<h4>1. 种数为 1</h4>
+<h5>种数为 1</h5>
 <p>通过积分</p>
 <div class="tex">u(P)=\int_{P_0}^{P}\frac{dz}{w},</div>
 <p>得到周期格</p>
@@ -504,15 +324,14 @@ Z&amp;=\sqrt r\cos\frac{\theta}{2}.
  C --&gt; D[&quot;粘合两个端口&quot;]
  D --&gt; E[&quot;环面&quot;]
 </code></pre></div>
-<h4>2. 种数为 2</h4>
+<h5>种数为 2</h5>
 <p>可以使用庞加莱圆盘中的双曲八边形作为基本域，按照边界关系</p>
 <div class="tex">a_1b_1a_1^{-1}b_1^{-1}
 a_2b_2a_2^{-1}b_2^{-1}</div>
 <p>进行粘合。</p>
 <p>这正好对应我们之前研究过的双环面和基本群。</p>
 <p>这种可视化方式还可以展示曲面的内蕴几何，例如测地线、角度和双曲距离。</p>
-<h3>六、方法五：四维旋转与动态投影</h3>
-<p>我认为这是非常值得研究的一种方式，尤其是你之前也问过如何可视化高维流形。</p>
+<h4>方法五：四维旋转与动态投影</h4>
 <p>对于</p>
 <div class="tex">(z,w)=(x+iy,u+iv),</div>
 <p>可以让四维空间中的 <span class="tex">u,v</span> 坐标平面发生旋转。</p>
@@ -568,7 +387,7 @@ u\\v
 <p>四维空间一共有六个基本坐标旋转平面</p>
 <div class="tex">xy,\ xu,\ xv,\ yu,\ yv,\ uv.</div>
 <p>如果全部实现，就可以制作一个通用的四维曲面观察器。</p>
-<h3>七、方法六：利用复函数的域着色</h3>
+<h4>方法六：利用复函数的域着色</h4>
 <p>还有一种常见的方法叫做 <strong>Domain Coloring（定义域着色）</strong>。</p>
 <p>对于复函数</p>
 <div class="tex">w=f(z),</div>
@@ -613,8 +432,8 @@ u\\v
 ]
 </code></pre>
 <p>这种方式特别适合观察分支、零点、极点以及解析延拓。对于多值函数，需要分别展示各个分支，才能表达完整的覆盖关系。</p>
-<h3>八、我建议实现一个交互式黎曼曲面可视化程序</h3>
-<p>结合你之前使用 C#、WPF 和 Mathematica 的经验，我建议先用 Mathematica 验证数学模型，然后再考虑开发专门的可视化程序。</p>
+<h4>如何设计一个交互式黎曼曲面可视化程序</h4>
+<p>先用 Mathematica 验证数学模型，然后再考虑开发专门的可视化程序。</p>
 <p>可以同时设置四个联动的视图。</p>
 <div class="table"><table>
 <thead>
@@ -646,17 +465,14 @@ u\\v
 <div class="tex">\int_{\widetilde\gamma}\omega.</div>
 <p>甚至可以动态展示 Abel–Jacobi 映射。</p>
 <hr>
-<p><strong>我建议我们接下来就以</strong></p>
+<p><strong>以</strong></p>
 <div class="tex">\boxed{w^2=z(z-1)(z-2)}</div>
 <p><strong>为例，实际构造它的三维可视化模型。</strong></p>
 <p>尤其值得研究的是，如何把它的四维代数曲面投影、多层覆盖模型和我们熟悉的三维甜甜圈模型联系起来，并且明确每个点之间的对应关系。这对于真正理解黎曼曲面非常有帮助。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>用两个二维图 展示四维 可以吗？我用这种方式 进行过 复函树的可视化</p>
-<p><strong>回答</strong></p>
-<p>完全可以，而且我认为<strong>用两个二维复平面联动展示黎曼曲面，是一种非常自然的可视化方式</strong>。它也很适合研究黎曼曲面的复结构。</p>
-<p>我们可以沿用你之前可视化复函数的思路。</p>
-<h4>一、两个复平面表示四维空间</h4>
+<h3>用两张复平面联动表示四个实坐标</h3>
+<p>完全可以，而且<strong>用两个二维复平面联动展示黎曼曲面，是一种非常自然的可视化方式</strong>。它也很适合研究黎曼曲面的复结构。</p>
+<p>我们可以沿用复函数可视化的思路。</p>
+<h4>两个复平面表示四维空间</h4>
 <p>考虑黎曼曲面</p>
 <div class="tex">S=\{(z,w)\in\mathbb C^2\mid F(z,w)=0\}.</div>
 <p>其中</p>
@@ -702,7 +518,7 @@ u\\v
 <p>黎曼曲面上的一个点 <span class="tex">P</span>，就由左右两幅图中一对相互关联的点来表示。</p>
 <div class="tex">\boxed{P=(\pi_z(P),\pi_w(P))}</div>
 <p>只要保留这种对应关系，就不会丢失四维坐标信息。</p>
-<h4>二、以平方根黎曼曲面为例</h4>
+<h4>以平方根黎曼曲面为例</h4>
 <p>考虑</p>
 <div class="tex">S:\quad w^2=z.</div>
 <p>假设鼠标在左侧复平面上选中</p>
@@ -718,7 +534,7 @@ w_2&amp;\approx-1.099-0.455i.
 <p>反过来，如果鼠标在右侧选中一个点 <span class="tex">w</span>，左侧就显示唯一的点</p>
 <div class="tex">z=w^2.</div>
 <p>这样就可以双向操作。</p>
-<h4>三、用两幅图展示解析延拓</h4>
+<h4>用两幅图展示解析延拓</h4>
 <p>这可能是这种可视化方式最有意思的地方。</p>
 <p>在左图中绘制一条圆周</p>
 <div class="tex">z(t)=e^{it}.</div>
@@ -775,7 +591,7 @@ w_2(t)&amp;=-e^{it/2}.
 <li>左图经过分支值 <span class="tex">0</span> 时，右图两个点合并。</li>
 </ul>
 <p>这就是我们之前学习的**单值化群作用（Monodromy）**在图形上的表现。</p>
-<h4>四、进一步展示整张黎曼曲面</h4>
+<h4>进一步展示整张黎曼曲面</h4>
 <p>仅仅展示几个运动点还不够。可以借鉴复函数可视化中的网格映射方法。</p>
 <p>在左图绘制两族曲线</p>
 <div class="tex">\begin{cases}
@@ -802,17 +618,17 @@ w=\pm\sqrt{t+ib}.
 <div class="tex">\boxed{2uv=b}.</div>
 <p>这样，左图的正交直线网格就对应右图的正交双曲线网格，在非分歧点处保持角度。</p>
 <p>如果使用相同的颜色标记相互对应的网格线，就可以直观地观察它们之间的关系。</p>
-<h4>五、应用到我们之前研究的椭圆曲线</h4>
+<h4>应用到我们之前研究的椭圆曲线</h4>
 <p>考虑</p>
 <div class="tex">\boxed{w^2=z(z-1)(z-2)}</div>
 <p>这种双平面可视化方式会更加有趣，因为两个方向的投影具有不同的覆盖次数。</p>
-<h5>1. 从左图到右图</h5>
+<h5>从左图到右图</h5>
 <p>给定 <span class="tex">z</span>，求解</p>
 <div class="tex">w=\pm\sqrt{z(z-1)(z-2)}.</div>
 <p>通常得到两个点。</p>
 <p>所以</p>
 <div class="tex">\deg\pi_z=2.</div>
-<h5>2. 从右图到左图</h5>
+<h5>从右图到左图</h5>
 <p>给定 <span class="tex">w</span>，求解</p>
 <div class="tex">z^3-3z^2+2z-w^2=0.</div>
 <p>通常得到三个点。</p>
@@ -833,7 +649,7 @@ w=\pm\sqrt{t+ib}.
 <p>时，右图只有一个点</p>
 <div class="tex">w=0.</div>
 <p>这也能帮助我们理解，<strong>分歧点是相对于具体映射而言的。</strong> 同一个点对于一个投影可能是分歧点，对于另一个投影却是正则点。</p>
-<h4>六、这种方式有一个需要解决的核心问题</h4>
+<h4>这种方式有一个需要解决的核心问题</h4>
 <p>假设有四维空间中的两个点</p>
 <div class="tex">P_1=(z_1,w_1),\qquad P_2=(z_2,w_2).</div>
 <p>如果仅仅在两幅图中分别绘制</p>
@@ -852,7 +668,7 @@ w=\pm\sqrt{t+ib}.
 <li>支持从任意一个平面反向查询另一个平面。</li>
 <li>动态追踪各个分支，保证解析延拓的连续性。</li>
 </ul>
-<h4>七、还可以进一步推广到任意黎曼曲面</h4>
+<h4>还可以进一步推广到任意黎曼曲面</h4>
 <p>从更一般的角度看，假设在黎曼曲面 <span class="tex">S</span> 上选择两个亚纯函数</p>
 <div class="tex">f,g:S\longrightarrow\widehat{\mathbb C}.</div>
 <p>就可以构造映射</p>
@@ -864,8 +680,170 @@ P&amp;\longmapsto(f(P),g(P)).
 <p>左图绘制 <span class="tex">f(P)</span>，右图绘制 <span class="tex">g(P)</span>。</p>
 <p>如果这两个函数能够联合区分曲面上的所有点，就可以唯一表示每一个点。如果还满足浸入条件，对于紧黎曼曲面就得到了一个全纯嵌入。</p>
 <p>这实际上已经涉及代数几何中利用亚纯函数研究黎曼曲面的思想了。</p>
-<p><strong>我倒是很想了解一下，你之前是如何用两个二维图进行复函数可视化的？是通过网格映射、颜色对应，还是鼠标交互联动？</strong></p>
-<p>因为完全可以在你原有的方案基础上，将单值复函数可视化推广到多值代数函数乃至黎曼曲面的可视化。</p>
+<p>两张图之间可以用网格映射、颜色对应或鼠标交互联动。</p>
+<p>沿路径移动输入点时，需要记录当前的分支。要说明两次选出的局部函数是否代表同一个分支，就要比较它们在一点附近的取值。</p>
+<p><strong>芽和茎有什么关系？</strong> 两个局部函数若在点 <span class="tex">P</span> 的某个邻域相等，就代表同一个芽。所有全纯函数芽组成茎 <span class="tex">\mathcal O_{X,P}</span>。若局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 取零，换坐标导数非零，泰勒展开给出 <span class="tex">t=s b(s)</span> 且 <span class="tex">b(0)\ne0</span>，因此零极点阶数与坐标选择无关。</p>
+<h3>在同一点收集所有芽</h3>
+<p>在层论/代数几何里，<strong>茎</strong>和<strong>函数的芽</strong>关系非常近：</p>
+<blockquote>
+<p><strong>芽是“一个局部对象的等价类”；茎是“所有芽组成的集合/环/群/模”。</strong></p>
+</blockquote>
+<p>我们慢慢拆。</p>
+<h4>函数的芽是什么？</h4>
+<p>先在普通微积分语境里说。</p>
+<p>设 <span class="tex">X</span> 是一个空间，比如 <span class="tex">X=\mathbb R</span>。取一点 <span class="tex">p\in X</span>，比如 <span class="tex">p=0</span>。</p>
+<p>考虑在 <span class="tex">p</span> 附近定义的函数：</p>
+<div class="tex">f:U\to \mathbb R</div>
+<p>其中 <span class="tex">U</span> 是包含 <span class="tex">p</span> 的某个开集。</p>
+<p>现在有两个函数：</p>
+<div class="tex">f:U\to \mathbb R</div>
+<div class="tex">g:V\to \mathbb R</div>
+<p>我们说它们在 <span class="tex">p</span> 点有<strong>同一个芽</strong>，意思是：</p>
+<p>存在一个更小的开邻域 <span class="tex">W</span>，满足</p>
+<div class="tex">p\in W\subseteq U\cap V</div>
+<p>并且在 <span class="tex">W</span> 上，</p>
+<div class="tex">f|_W=g|_W</div>
+<p>也就是说：它们不一定在全部定义域上一样，但只要在 <span class="tex">p</span> 附近某个足够小的区域完全一样，就认为它们代表同一个“局部函数”。</p>
+<p>这个等价类就叫：</p>
+<div class="tex">f_p</div>
+<p>读作：<strong><span class="tex">f</span> 在 <span class="tex">p</span> 点的芽</strong>。</p>
+<p>例如：</p>
+<div class="tex">f(x)=x^2</div>
+<p>和</p>
+<div class="tex">g(x)=
+\begin{cases}
+x^2, &amp; |x|&lt;1 \\
+100, &amp; |x|\ge 1
+\end{cases}</div>
+<p>在 <span class="tex">0</span> 点有同一个芽，因为它们在 <span class="tex">(-1,1)</span> 上一样。</p>
+<p>所以：</p>
+<blockquote>
+<p><strong>函数的芽 = 只关心函数在某点附近的局部行为，不关心远处。</strong></p>
+</blockquote>
+<h4>茎是什么？</h4>
+<p>现在考虑一个层 <span class="tex">\mathcal F</span>。</p>
+<p>比如最简单的例子：</p>
+<div class="tex">\mathcal F(U)=\{\text{定义在 }U\text{ 上的连续函数}\}</div>
+<p>这就是连续函数层。</p>
+<p>对每个开集 <span class="tex">U</span>，它给你一堆函数。</p>
+<p>现在固定一点 <span class="tex">p\in X</span>。</p>
+<p>我们把所有包含 <span class="tex">p</span> 的开集 <span class="tex">U</span> 上的元素都拿出来：</p>
+<div class="tex">s\in \mathcal F(U)</div>
+<p>然后按照“在 <span class="tex">p</span> 附近相等”这个规则做等价类。</p>
+<p>所有这些等价类组成的集合，叫做 <span class="tex">\mathcal F</span> 在 <span class="tex">p</span> 点的<strong>茎</strong>：</p>
+<div class="tex">\mathcal F_p</div>
+<p>所以：</p>
+<div class="tex">\mathcal F_p=\{\text{所有定义在 }p\text{ 附近的截面的芽}\}</div>
+<p>如果 <span class="tex">\mathcal F</span> 是函数层，那么 <span class="tex">\mathcal F_p</span> 就是：</p>
+<div class="tex">\mathcal F_p=\{\text{所有函数在 }p\text{ 点的芽}\}</div>
+<p>这时，<strong>茎就是所有函数芽组成的东西</strong>。</p>
+<h4>最核心关系</h4>
+<p>可以这样理解：</p>
+<div class="tex">\boxed{\text{函数的芽是茎里的一个元素}}</div>
+<p>而</p>
+<div class="tex">\boxed{\text{茎是所有芽组成的集合/代数结构}}</div>
+<p>就像：</p>
+<div class="tex">3 \in \mathbb Z</div>
+<p>其中 <span class="tex">3</span> 是一个整数，<span class="tex">\mathbb Z</span> 是所有整数构成的集合。</p>
+<p>类似地：</p>
+<div class="tex">f_p \in \mathcal F_p</div>
+<p>其中 <span class="tex">f_p</span> 是一个芽，<span class="tex">\mathcal F_p</span> 是所有芽组成的茎。</p>
+<h4>二者的异同</h4>
+<h5>相同点</h5>
+<p>它们都只关心<strong>某一点附近的局部信息</strong>。</p>
+<p>比如函数 <span class="tex">f</span> 在远处怎么变，和它在 <span class="tex">p</span> 点的芽没有关系。</p>
+<p>如果两个函数在 <span class="tex">p</span> 附近完全一样，那么它们在 <span class="tex">p</span> 点的芽相同。</p>
+<h5>不同点一：芽是元素，茎是整体</h5>
+<p>这是最重要的区别。</p>
+<p>一个函数的芽：</p>
+<div class="tex">f_p</div>
+<p>是一个单独对象。</p>
+<p>茎：</p>
+<div class="tex">\mathcal F_p</div>
+<p>是很多芽组成的整体。</p>
+<p>类似于：</p>
+<div class="tex">\text{一个向量 }v</div>
+<p>和</p>
+<div class="tex">\text{整个向量空间 }V</div>
+<p>的关系。</p>
+<h5>不同点二：芽依赖具体截面，茎依赖整个层</h5>
+<p>函数的芽来自某个具体函数或者截面：</p>
+<div class="tex">f\in \mathcal F(U)</div>
+<p>它在 <span class="tex">p</span> 点给出一个芽：</p>
+<div class="tex">f_p</div>
+<p>而茎 <span class="tex">\mathcal F_p</span> 是由整个层 <span class="tex">\mathcal F</span> 决定的。</p>
+<p>也就是它收集了所有可能的局部截面在 <span class="tex">p</span> 点的芽。</p>
+<h5>不同点三：芽不一定只是函数的芽</h5>
+<p>“函数的芽”只是一个特例。</p>
+<p>在一般层论里，层的元素叫<strong>截面</strong>。截面不一定是函数。</p>
+<p>比如可以有：</p>
+<div class="tex">\mathcal F(U)=\{\text{定义在 }U\text{ 上的向量场}\}</div>
+<p>那么 <span class="tex">\mathcal F_p</span> 里面的元素就是：</p>
+<div class="tex">\text{向量场在 }p\text{ 点的芽}</div>
+<p>也可以有：</p>
+<div class="tex">\mathcal F(U)=\{\text{定义在 }U\text{ 上的微分形式}\}</div>
+<p>那么茎里面的元素就是微分形式的芽。</p>
+<p>所以更一般地说：</p>
+<div class="tex">\boxed{\text{茎里的元素叫截面的芽}}</div>
+<p>函数的芽只是“截面的芽”的一种。</p>
+<h4>用代数几何里的 <span class="tex">\mathcal O_{X,p}</span> 来看</h4>
+<p>在代数几何中，结构层 <span class="tex">\mathcal O_X</span> 给每个开集 <span class="tex">U</span> 分配一个环：</p>
+<div class="tex">\mathcal O_X(U)</div>
+<p>它的元素可以理解为 <span class="tex">U</span> 上的“正则函数”。</p>
+<p>固定一点 <span class="tex">p\in X</span>。</p>
+<p>茎是：</p>
+<div class="tex">\mathcal O_{X,p}</div>
+<p>它由所有在 <span class="tex">p</span> 附近定义的正则函数的芽组成。</p>
+<p>所以：</p>
+<div class="tex">\mathcal O_{X,p}
+=
+\{\text{在 }p\text{ 附近的正则函数的芽}\}</div>
+<p>如果</p>
+<div class="tex">f\in \mathcal O_X(U)</div>
+<p>并且</p>
+<div class="tex">p\in U</div>
+<p>那么 <span class="tex">f</span> 在 <span class="tex">p</span> 点有一个芽：</p>
+<div class="tex">f_p\in \mathcal O_{X,p}</div>
+<p>这里：</p>
+<div class="tex">f_p</div>
+<p>是一个元素；</p>
+<div class="tex">\mathcal O_{X,p}</div>
+<p>是所有这种元素组成的局部环。</p>
+<h4>一个非常关键的直觉</h4>
+<p>函数本身像是：</p>
+<blockquote>
+<p>一张地图。</p>
+</blockquote>
+<p>函数的芽像是：</p>
+<blockquote>
+<p>这张地图在某个点附近的一小块局部图像。</p>
+</blockquote>
+<p>茎像是：</p>
+<blockquote>
+<p>所有可能的局部图像的集合。</p>
+</blockquote>
+<p>所以：</p>
+<div class="tex">\text{函数} \longrightarrow \text{某点处的芽}</div>
+<div class="tex">\text{层} \longrightarrow \text{某点处的茎}</div>
+<p>更具体：</p>
+<div class="tex">f \longmapsto f_p</div>
+<div class="tex">\mathcal F \longmapsto \mathcal F_p</div>
+<h4>用一句话总结</h4>
+<p><strong>函数的芽</strong>是某个函数在某一点附近的局部等价类。</p>
+<p><strong>茎</strong>是某个层在某一点处所有截面的芽组成的集合，通常还带有环、群、模等结构。</p>
+<p>因此：</p>
+<div class="tex">\boxed{
+\text{函数的芽是茎中的一个元素；茎是所有这些芽组成的整体。}
+}</div>
+<p>在代数几何里尤其重要的是：</p>
+<div class="tex">\boxed{
+\mathcal O_{X,p}
+=
+\text{点 }p\text{ 附近所有正则函数的芽组成的局部环。}
+}</div>
+<p><strong>为什么 <span class="tex">dx/y</span> 能局部求原函数？</strong> 在 <span class="tex">y^2=p(x)</span> 的简单根上用 <span class="tex">t=y</span>，由 <span class="tex">2y\,dy=p'(x)dx</span> 得 <span class="tex">dx/y=2\,dt/p'(x(t))</span>，右端全纯。把系数展开成 <span class="tex">\sum a_nt^n</span>，逐项积分得 <span class="tex">\sum a_nt^{n+1}/(n+1)</span>。全局原函数还要求闭路积分全部为零。</p>
+<p><strong>交点 <span class="tex">P</span> 属于谁？</strong> 在仿射部分 <span class="tex">E_{\rm aff}</span> 上定义 <span class="tex">f(P)=y(P)-mx(P)-b</span>，所以 <span class="tex">f^{-1}(0)=E_{\rm aff}\cap L</span>。若三个交点互异，紧化后函数的除子为 <span class="tex">P+Q+R-3O</span>。以 <span class="tex">O</span> 为基点，阿贝尔定理给出 <span class="tex">A(P)+A(Q)+A(R)=0</span>。相切时按交数计重。</p>
+<p><strong>两个局部基底怎么比较？</strong> 在 <span class="tex">\mathcal O(2O)</span> 中，取含 <span class="tex">O</span> 的坐标邻域 <span class="tex">U</span> 和 <span class="tex">V=X\setminus\{O\}</span>，局部生成元为 <span class="tex">e_U=u^{-2}</span> 和 <span class="tex">e_V=1</span>。在交集的同一点 <span class="tex">P</span>，它们都落在 <span class="tex">L_P</span> 中，且 <span class="tex">e_U(P)=u(P)^{-2}e_V(P)</span>。在 <span class="tex">O</span> 处只有前一标架适用。亚纯函数 <span class="tex">f</span> 所给截面的局部系数是 <span class="tex">u^2 f</span>。因此 <span class="tex">f=1</span> 给出的截面在 <span class="tex">O</span> 有二阶零点，恰有二阶极点的 <span class="tex">f</span> 给出的截面在那里非零。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-power" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-power">局部重数与分歧</option><option value="lab-lattice">一个点的所有代表元</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

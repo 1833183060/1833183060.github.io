@@ -20,7 +20,7 @@
 <div class="tex">\boxed{|\operatorname{Aut}(X)|\le84(g-1).}</div>
 <p>这里的 <span class="tex">84</span> 是怎么来的？关键是上一课学过的<strong>稳定子与分歧指数</strong>。</p>
 <h4>1. 用商曲面的分歧来数对称</h4>
-<p>设 <span class="tex">G</span> 是一组全纯自同构，取商 <span class="tex">Y=X/G</span>，记 <span class="tex">Y</span> 的种数为 <span class="tex">h</span>。如果某个分歧值上方的稳定子有 <span class="tex">m</span> 个元素，那么它有 <span class="tex">|G|/m</span> 个不同的原像，每个原像的分歧指数都是 <span class="tex">m</span>。所以，这一个分歧值对黎曼–赫尔维茨公式的总贡献是</p>
+<p>设 <span class="tex">G</span> 是 <span class="tex">X</span> 的全纯自同构群的有限子群，取商 <span class="tex">Y=X/G</span>，记 <span class="tex">Y</span> 的种数为 <span class="tex">h</span>。如果某个分歧值上方的稳定子有 <span class="tex">m</span> 个元素，那么它有 <span class="tex">|G|/m</span> 个不同的原像，每个原像的分歧指数都是 <span class="tex">m</span>。所以，这一个分歧值对黎曼–赫尔维茨公式的总贡献是</p>
 <div class="tex">\frac{|G|}{m}(m-1)=|G|\left(1-\frac1m\right).</div>
 <p>把各个分歧值的贡献加起来，就得到</p>
 <div class="tex">2g-2
@@ -31,6 +31,12 @@
 <div class="tex">\Delta=1-\frac1{m_1}-\frac1{m_2}-\frac1{m_3}.</div>
 <p>要让它尽可能小，就要让三个倒数的和<strong>尽量接近 <span class="tex">1</span>，同时保持小于 <span class="tex">1</span></strong>。核对可能的整数，最接近的一组是 <span class="tex">2,3,7</span>。特别地，前两个指数取 <span class="tex">2,3</span> 时，第三个取 <span class="tex">6</span> 会使 <span class="tex">\Delta=0</span>，取 <span class="tex">7</span> 才得到最小的正缺口：</p>
 <div class="tex">1-\frac12-\frac13-\frac17=\frac1{42}.</div>
+<p><strong>最小正值为什么是 <span class="tex">1/42</span>？</strong> 若 <span class="tex">h\ge2</span>，则 <span class="tex">\Delta\ge2</span>。若 <span class="tex">h=1</span>，必有分歧且 <span class="tex">\Delta\ge1/2</span>。若 <span class="tex">h=0</span>，至少三个分歧值。至少五个时 <span class="tex">\Delta\ge1/2</span>，四个时全为二会得零，最小正值为 <span class="tex">1/6</span>。余下三个分歧值，写 <span class="tex">2\le a\le b\le c</span>，则 <span class="tex">\Delta=1-1/a-1/b-1/c</span>。</p>
+<ul>
+<li>若 <span class="tex">a\ge3</span>，最接近零的正情形是 <span class="tex">(3,3,4)</span>，得 <span class="tex">1/12</span>。</li>
+<li>若 <span class="tex">a=2</span>，<span class="tex">b=2</span> 不可能使结果为正。<span class="tex">b=4</span> 要求 <span class="tex">c\ge5</span>，得至少 <span class="tex">1/20</span>。<span class="tex">b\ge5</span> 时至少 <span class="tex">1/10</span>。</li>
+<li>若 <span class="tex">a=2,b=3</span>，要求 <span class="tex">c\ge7</span>。取 <span class="tex">c=7</span> 得 <span class="tex">1-1/2-1/3-1/7=1/42</span>。</li>
+</ul>
 <p>所以</p>
 <div class="tex">|G|=\frac{2g-2}{\Delta}\le42(2g-2)=84(g-1).</div>
 <p>这就是 <span class="tex">84</span> 的来源。</p>
@@ -38,72 +44,6 @@
 <p>有。<strong>克莱因四次曲线</strong></p>
 <div class="tex">X^3Y+Y^3Z+Z^3X=0</div>
 <p>是一张种数为 <span class="tex">3</span> 的曲面，恰好有 <span class="tex">168=84(3-1)</span> 个全纯自同构。把这 <span class="tex">168</span> 个对称全部取商，得到一个黎曼球面。球面上只有三个分歧值，上方的稳定子阶数分别是 <span class="tex">2,3,7</span>。<strong>一张曲面上多达 <span class="tex">168</span> 个对称，在取商后就反映在这三个分歧指数里。</strong></p>
-<hr>
-<p><strong>提问</strong></p>
-<p>详细讲下 <strong>投影的分歧点</strong></p>
-<p><strong>回答</strong></p>
-<p><strong>投影的分歧点，是源曲面上一个点 <span class="tex">P</span>，在它附近，仅凭投影得到的坐标，无法唯一找回曲面上的点。</strong> 关键是「在 <span class="tex">P</span> 附近」。哪怕整张曲面上有另一个点投到同一个 <span class="tex">x</span>，只要在 <span class="tex">P</span> 周围缩小区域后能唯一找回点，<span class="tex">P</span> 就是投影的普通点。</p>
-<h5>1. 先看最简单的投影 <span class="tex">y^2=x</span></h5>
-<p>设</p>
-<div class="tex">S=\{(x,y)\in\mathbb C^2:y^2=x\},\qquad
-\pi:S\to\mathbb C,\quad (x,y)\mapsto x.</div>
-<p>曲面 <span class="tex">S</span> 上可以用 <span class="tex">y</span> 作坐标，所以投影在坐标中写成 <span class="tex">x=y^2</span>。</p>
-<ul>
-<li><strong>在 <span class="tex">P=(1,1)</span> 附近</strong>，只看 <span class="tex">y=1</span> 周围的一小块。给定一个接近 <span class="tex">1</span> 的 <span class="tex">x</span>，恰好有一个平方根在这一块里。另一个根在 <span class="tex">y=-1</span> 附近。因此，<span class="tex">x</span> 可以给 <span class="tex">P</span> 附近的点一一编号。</li>
-<li><strong>在 <span class="tex">P=(0,0)</span> 附近</strong>，不管把邻域缩得多小，都能找到 <span class="tex">y=\varepsilon</span> 和 <span class="tex">y=-\varepsilon</span> 两个点，它们都投到 <span class="tex">x=\varepsilon^2</span>。所以 <span class="tex">x</span> 无法在这一带一一编号，而 <span class="tex">y</span> 仍然是好坐标。</li>
-</ul>
-<p>因此，<span class="tex">(0,0)</span> 是源曲面上的<strong>分歧点</strong>，它投到的 <span class="tex">x=0</span> 是目标平面上的<strong>分歧值</strong>。曲面在 <span class="tex">(0,0)</span> 周围仍是一块普通的复圆盘，发生分歧的是投影。</p>
-<h5>2. 怎么用局部坐标判断分歧？</h5>
-<p>设 <span class="tex">u</span> 是源曲面在 <span class="tex">P</span> 附近的坐标，<span class="tex">v</span> 是目标曲面在 <span class="tex">\pi(P)</span> 附近的坐标，两者都把各自的中心记为 <span class="tex">0</span>。把投影写成</p>
-<div class="tex">v=c\,u^e+\text{更高次项},\qquad c\ne0.</div>
-<ul>
-<li><strong><span class="tex">e=1</span></strong> 时，一阶导数非零，复逆函数定理保证投影在附近可逆。</li>
-<li><strong><span class="tex">e\ge2</span></strong> 时，称 <span class="tex">P</span> 为分歧点，<span class="tex">e</span> 叫作<strong>分歧指数</strong>。</li>
-</ul>
-<p>为什么首项的指数就能决定有几个原像？因为可以把公式写成 <span class="tex">v=u^e h(u)</span>，其中 <span class="tex">h(0)\ne0</span>。在足够小的圆盘里，<span class="tex">h</span> 可以取一个全纯的 <span class="tex">e</span> 次根。换用坐标 <span class="tex">t=u\,h(u)^{1/e}</span>，投影就<strong>精确地</strong>写成 <span class="tex">v=t^e</span>。所以，目标上一个靠近 <span class="tex">0</span> 的非零值，在 <span class="tex">P</span> 附近有 <span class="tex">e</span> 个不同的原像。这些原像在 <span class="tex">v\to0</span> 时都趋向 <span class="tex">P</span>。</p>
-<h5>3. 椭圆曲线的 <span class="tex">x</span> 投影在哪里分歧？</h5>
-<p>回到</p>
-<div class="tex">E:\quad y^2=p(x)=x(x-1)(x-2),\qquad
-\pi:E\longrightarrow\mathbb{CP}^1,\quad (x,y)\longmapsto x.</div>
-<p><strong>先看有限点。</strong> 如果 <span class="tex">y\ne0</span>，隐函数定理允许我们在这个点附近把 <span class="tex">y</span> 写成 <span class="tex">x</span> 的全纯函数，所以 <span class="tex">x</span> 本身就是局部坐标。到了 <span class="tex">P=(a,0)</span>，其中 <span class="tex">a=0,1,2</span>，则 <span class="tex">p'(a)\ne0</span>，这次可以用 <span class="tex">y</span> 作局部坐标。将 <span class="tex">p(x)</span> 在 <span class="tex">a</span> 附近展开，得到</p>
-<div class="tex">x-a=\frac{1}{p'(a)}y^2+O(y^4).</div>
-<p>这里<strong>源坐标是 <span class="tex">y</span>，目标坐标是 <span class="tex">x-a</span></strong>。首项是二次，所以这三个点的分歧指数都是 <span class="tex">2</span>。</p>
-<p><strong>再看无穷远点。</strong> 在源曲面的无穷远点 <span class="tex">O</span> 附近用 <span class="tex">u=y/x^2</span>，在目标球面的无穷远处用 <span class="tex">v=1/x</span>。曲线方程变成</p>
-<div class="tex">u^2=v(1-v)(1-2v).</div>
-<p>右边在 <span class="tex">v=0</span> 的一次项是 <span class="tex">v</span>，所以反解出来是 <span class="tex">v=u^2+O(u^4)</span>。因此，<span class="tex">O</span> 也是一个分歧指数为 <span class="tex">2</span> 的点。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>源曲面上的分歧点</th>
-<th>目标球面上的分歧值</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">(0,0)</span></td>
-<td><span class="tex">0</span></td>
-</tr>
-<tr>
-<td><span class="tex">(1,0)</span></td>
-<td><span class="tex">1</span></td>
-</tr>
-<tr>
-<td><span class="tex">(2,0)</span></td>
-<td><span class="tex">2</span></td>
-</tr>
-<tr>
-<td>无穷远点 <span class="tex">O</span></td>
-<td><span class="tex">\infty</span></td>
-</tr>
-</tbody></table></div>
-<h5>4. 对一般方程 <span class="tex">F(x,y)=0</span>，怎么快速检查？</h5>
-<p>在曲线的<strong>有限光滑点</strong>，切向量满足</p>
-<div class="tex">F_x\,dx+F_y\,dy=0.</div>
-<p>投影 <span class="tex">(x,y)\mapsto x</span> 的微分就是取切向量的 <span class="tex">x</span> 分量。因此：</p>
-<ul>
-<li>若 <span class="tex">F_y(P)\ne0</span>，可以用 <span class="tex">x</span> 作局部坐标，投影局部可逆。</li>
-<li>若 <span class="tex">F_y(P)=0</span>，由于点是光滑的，必有 <span class="tex">F_x(P)\ne0</span>。上式迫使切方向上的 <span class="tex">dx=0</span>。也就是说，<strong>曲线在这里的切方向沿着 <span class="tex">y</span> 轴，一阶移动没有任何 <span class="tex">x</span> 变化</strong>，所以这里是分歧点。</li>
-</ul>
-<p>这个判据帮你<strong>找点</strong>。找到以后，再用真正的局部坐标展开 <span class="tex">x</span>，看第一个非零项是二次、三次还是更高次，就能算出<strong>分歧指数</strong>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-hurwitz" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-hurwitz">三处分歧与赫尔维茨上界</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

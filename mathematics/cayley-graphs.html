@@ -15,12 +15,9 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　11 </div>
    <h1>凯莱图绘制工具</h1>
-   <p><strong>提问</strong></p>
-<p>有哪些工具可以画凯莱图的</p>
-<p><strong>回答</strong></p>
-<p>画凯莱图（Cayley Graph）的工具有不少，可以分为三类：专门的群论可视化工具、数学计算软件和通用图可视化库。</p>
-<h4>一、专门的凯莱图绘制工具</h4>
-<h5>1. Group Explorer ⭐ 最推荐</h5>
+   <p>画凯莱图（Cayley Graph）的工具有不少，可以分为三类：专门的群论可视化工具、数学计算软件和通用图可视化库。</p>
+<h2>专门的凯莱图绘制工具</h2>
+<h3>Group Explorer ⭐ 最推荐</h3>
 <ul>
 <li><a href="https://nathancarter.github.io/group-explorer/">在线使用</a></li>
 <li><a href="https://github.com/nathancarter/group-explorer">GitHub 源码</a></li>
@@ -37,14 +34,14 @@
 </ul>
 <p>内置所有阶数不超过 20 的群，以及部分更高阶的群。</p>
 <p>它的作者 Nathan Carter 还写了一本很值得阅读的书《Visual Group Theory》。</p>
-<h5>2. Cayleidoscope</h5>
+<h3>Cayleidoscope</h3>
 <ul>
 <li><a href="https://www.graph.monster/">在线使用</a></li>
 </ul>
 <p>提供交互式有限群可视化，可以通过不同颜色的箭头表示各个生成元的作用。</p>
-<h4>二、数学计算软件</h4>
-<h5>3. Mathematica ⭐</h5>
-<p>你之前使用过 Mathematica 学习微分几何，它也内置了凯莱图绘制函数。</p>
+<h2>数学计算软件</h2>
+<h3>Mathematica ⭐</h3>
+<p>Mathematica 也内置了凯莱图绘制函数。</p>
 <p><a href="https://reference.wolfram.com/language/ref/CayleyGraph.html">官方文档 CayleyGraph</a> </p>
 <p>例如绘制对称群 <span class="tex">S_3</span>：</p>
 <pre><code class="language-mathematica">CayleyGraph[SymmetricGroup[3],
@@ -59,7 +56,7 @@
  VertexLabels -&gt; &quot;Name&quot;]
 </code></pre>
 <p>优点是可以将群论计算和图形绘制结合起来。</p>
-<h5>4. SageMath ⭐</h5>
+<h3>SageMath ⭐</h3>
 <ul>
 <li><a href="https://www.sagemath.org/">官方网站</a></li>
 <li><a href="https://sagecell.sagemath.org/">在线运行 SageMathCell</a></li>
@@ -87,7 +84,7 @@ C = G.cayley_graph(generators=[a,b])
 C.show(color_by_label=True)
 </code></pre>
 <p>适合研究群的代数性质和图结构之间的关系。</p>
-<h4>三、用于自己开发的 JavaScript 库</h4>
+<h2>用于自己开发的 JavaScript 库</h2>
 <p>如果你是想做一个可以部署在静态网站上的数学可视化系统，我更推荐考虑下面这些库。</p>
 <div class="table"><table>
 <thead>
@@ -158,7 +155,7 @@ C.show(color_by_label=True)
 </tr>
 </tbody></table></div>
 <p>其中 Cytoscape.js 提供了丰富的图布局算法和交互功能。</p>
-<h4>四、其实自己实现凯莱图也很简单</h4>
+<h2>其实自己实现凯莱图也很简单</h2>
 <p>凯莱图的数学定义非常适合编程实现。</p>
 <p>给定群 <span class="tex">G</span> 和生成元集合 <span class="tex">S</span>，定义</p>
 <div class="tex">\operatorname{Cay}(G,S)=(V,E)</div>
@@ -222,8 +219,8 @@ C.show(color_by_label=True)
 <td>可结合双曲几何布局</td>
 </tr>
 </tbody></table></div>
-<h4>五、我的建议</h4>
-<p>结合你前面提到的 CayleyPy、静态网站，以及最近学习的模群，我推荐：</p>
+<h2>按群的表示和绘图用途选择工具</h2>
+<p>结合 CayleyPy、静态网站，以及最近学习的模群，我推荐：</p>
 <ul>
 <li><strong>学习和观察有限群</strong>：Group Explorer。</li>
 <li><strong>数学计算与验证</strong>：SageMath、Mathematica。</li>

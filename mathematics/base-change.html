@@ -15,11 +15,7 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　06 </div>
    <h1>基变换、参数空间与坐标</h1>
-   <h2>讲解基变换</h2>
-<p><strong>提问</strong></p>
-<p>讲解 代数几何里的 基变换</p>
-<p><strong>回答</strong></p>
-<h3>代数几何中的基变换（Base Change）</h3>
+   <h2>从改变参数开始</h2>
 <p><strong>基变换是现代代数几何中非常核心的概念。</strong> 它的基本思想是：</p>
 <blockquote>
 <p>给定一个定义在某个基空间 <span class="tex">S</span> 上的几何对象 <span class="tex">X</span>，如果把基空间从 <span class="tex">S</span> 换成另一个空间 <span class="tex">S'</span>，那么 <span class="tex">X</span> 应当如何随之变化？</p>
@@ -34,7 +30,7 @@
 <li>通过扩张底域来分析代数方程的几何结构。</li>
 </ul>
 <p>下面从直观思想出发，再解释严格定义、仿射情形的计算以及基变换的重要性质。</p>
-<h4>一、从一个简单例子理解基变换</h4>
+<h3>从一个简单例子理解基变换</h3>
 <p>考虑一个依赖参数 <span class="tex">t</span> 的代数方程：</p>
 <div class="tex">x^2=t</div>
 <p>我们把它看成二维仿射空间中的曲线：</p>
@@ -75,311 +71,14 @@ X'=\operatorname{Spec}\frac{k[x]}{(x^2-a)}
 }</div>
 <p>这就是一次基变换。</p>
 <p><strong>我们没有随意修改方程，而是通过纤维积，将原来的几何对象系统地搬到了新的基空间上。</strong></p>
-<hr>
-<h4>二、基变换的严格定义</h4>
-<p>设有两个概形态射：</p>
-<div class="tex">f:X\longrightarrow S</div>
-<div class="tex">g:S'\longrightarrow S</div>
-<p>那么沿着 <span class="tex">g</span> 对 <span class="tex">X</span> 进行基变换，定义为：</p>
-<div class="tex">\boxed{X_{S'}=X\times_S S'}</div>
-<p>它与原来的概形组成一个交换图：</p>
-<div class="diagram"><img src="figures/dialogue-f80e127be7dd4952.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 190&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g font-size=&quot;19&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;70&quot; y=&quot;36&quot;&gt;X ×ₛ S′&lt;/text&gt;&lt;text x=&quot;267&quot; y=&quot;36&quot;&gt;X&lt;/text&gt;&lt;text x=&quot;70&quot; y=&quot;156&quot;&gt;S′&lt;/text&gt;&lt;text x=&quot;267&quot; y=&quot;156&quot;&gt;S&lt;/text&gt;&lt;/g&gt;&lt;g stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M130 29 H235&quot; /&gt;&lt;path d=&quot;M227 24 L235 29 L227 34&quot; /&gt;&lt;path d=&quot;M70 52 V135&quot; /&gt;&lt;path d=&quot;M65 127 L70 135 L75 127&quot; /&gt;&lt;path d=&quot;M267 52 V135&quot; /&gt;&lt;path d=&quot;M262 127 L267 135 L272 127&quot; /&gt;&lt;path d=&quot;M95 150 H235&quot; /&gt;&lt;path d=&quot;M227 145 L235 150 L227 155&quot; /&gt;&lt;/g&gt;&lt;g font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;&lt;text x=&quot;176&quot; y=&quot;19&quot;&gt;p₁&lt;/text&gt;&lt;text x=&quot;77&quot; y=&quot;98&quot;&gt;f′&lt;/text&gt;&lt;text x=&quot;277&quot; y=&quot;98&quot;&gt;f&lt;/text&gt;&lt;text x=&quot;164&quot; y=&quot;141&quot;&gt;g&lt;/text&gt;&lt;/g&gt;&lt;path d=&quot;M114 57 V72 H129&quot; fill=&quot;none&quot; stroke=&quot;#2386c8&quot; stroke-width=&quot;2&quot; /&gt;&lt;/svg&gt;
-</code></pre></div>
-<p>基变换的笛卡尔方块（Cartesian square）。左上角是纤维积。</p>
-<p>满足：</p>
-<div class="tex">f\circ p_1=g\circ f'</div>
-<p>其中：</p>
-<ul>
-<li><span class="tex">p_1:X_{S'}\to X</span> 是投影到原空间的态射。</li>
-<li><span class="tex">f':X_{S'}\to S'</span> 是基变换后的结构态射。</li>
-</ul>
-<p>这里有个重要区别：</p>
-<p><strong>基变换不是简单地把 <span class="tex">S</span> 替换成 <span class="tex">S'</span>，还必须相应地构造 <span class="tex">X_{S'}</span>。</strong></p>
-<h5>纤维积的泛性质</h5>
-<p>为什么一定要使用纤维积？</p>
-<p>因为对于任何概形 <span class="tex">T</span>，如果有态射</p>
-<div class="tex">u:T\to X,\qquad v:T\to S'</div>
-<p>并且满足：</p>
-<div class="tex">f\circ u=g\circ v</div>
-<p>那么存在唯一态射：</p>
-<div class="tex">h:T\to X\times_S S'</div>
-<p>使两条投影分别等于 <span class="tex">u,v</span>。</p>
-<p>即：</p>
-<div class="tex">\boxed{
-\operatorname{Hom}(T,X\times_S S')
-\cong
-\operatorname{Hom}(T,X)
-\times_{\operatorname{Hom}(T,S)}
-\operatorname{Hom}(T,S')
-}</div>
-<p>这个泛性质说明，纤维积是同时满足两个映射相容条件的通用几何对象。</p>
-<hr>
-<h4>三、仿射概形中的基变换：张量积</h4>
-<p>这是理解基变换最重要的代数部分。</p>
-<p>假设：</p>
-<div class="tex">S=\operatorname{Spec}A</div>
-<div class="tex">X=\operatorname{Spec}B</div>
-<div class="tex">S'=\operatorname{Spec}A'</div>
-<p>其中态射 <span class="tex">X\to S</span> 与 <span class="tex">S'\to S</span> 分别由环同态</p>
-<div class="tex">A\to B,\qquad A\to A'</div>
-<p>诱导。</p>
-<p>那么：</p>
-<div class="tex">\boxed{
-X\times_S S'
-=
-\operatorname{Spec}(B\otimes_A A')
-}</div>
-<p>这说明：</p>
-<p><strong>几何上的基变换，对应代数上的张量积。</strong></p>
-<p>为什么是张量积？</p>
-<p>因为在交换环范畴中，<span class="tex">B\otimes_A A'</span> 是 <span class="tex">B</span> 和 <span class="tex">A'</span> 在公共环 <span class="tex">A</span> 上的推出（pushout）：</p>
-<div class="diagram"><img src="figures/dialogue-fc67c1826ecfa4e7.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 310 170&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;currentColor&quot; font-size=&quot;18&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;64&quot; y=&quot;27&quot;&gt;A&lt;/text&gt;&lt;text x=&quot;244&quot; y=&quot;27&quot;&gt;B&lt;/text&gt;&lt;text x=&quot;64&quot; y=&quot;145&quot;&gt;A′&lt;/text&gt;&lt;text x=&quot;244&quot; y=&quot;145&quot;&gt;B ⊗ₐ A′&lt;/text&gt;&lt;/g&gt;&lt;g stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M83 21 H213 M205 16 L213 21 L205 26&quot; /&gt;&lt;path d=&quot;M64 37 V120 M59 112 L64 120 L69 112&quot; /&gt;&lt;path d=&quot;M244 37 V120 M239 112 L244 120 L249 112&quot; /&gt;&lt;path d=&quot;M84 139 H176 M168 134 L176 139 L168 144&quot; /&gt;&lt;/g&gt;&lt;/svg&gt;
-</code></pre></div>
-<p>环同态的推出图。由于 Spec 是反变函子，箭头反向后，就得到概形中的纤维积。</p>
-<p>因此，可以把两者记成一对对应关系：</p>
-<div class="tex">\begin{aligned}
-&amp;\text{概形：纤维积 }X\times_S S'\\
-&amp;\updownarrow\\
-&amp;\text{交换环：张量积 }B\otimes_A A'
-\end{aligned}</div>
-<h5>例子：改变方程的系数环</h5>
-<p>设</p>
-<div class="tex">B=\frac{A[x,y]}{(y^2-x^3-a)}</div>
-<p>其中 <span class="tex">a\in A</span>。</p>
-<p>假设有环同态：</p>
-<div class="tex">\varphi:A\to A'</div>
-<p>基变换后：</p>
-<div class="tex">B\otimes_A A'
-\cong
-\frac{A'[x,y]}{(y^2-x^3-\varphi(a))}</div>
-<p>这意味着基变换会将原来的系数通过 <span class="tex">\varphi</span> 映射到新的系数环。</p>
-<p>注意：这里的 <span class="tex">x,y</span> 仍是变量，变化的是它们所在的基环。</p>
-<hr>
-<h4>四、最重要的特殊情况：底域扩张</h4>
-<p>设 <span class="tex">k\subseteq K</span> 是域扩张。</p>
-<p>一个定义在 <span class="tex">k</span> 上的代数簇 <span class="tex">X</span>，可以通过基变换得到定义在 <span class="tex">K</span> 上的代数簇：</p>
-<div class="tex">\boxed{
-X_K=X\times_{\operatorname{Spec}k}\operatorname{Spec}K
-}</div>
-<p>如果</p>
-<div class="tex">X=\operatorname{Spec}\frac{k[x_1,\ldots,x_n]}{I}</div>
-<p>那么</p>
-<div class="tex">X_K=
-\operatorname{Spec}
-\frac{K[x_1,\ldots,x_n]}{IK[x_1,\ldots,x_n]}</div>
-<p>直观地说，就是允许方程使用更大的域中的系数和坐标。</p>
-<h5>例子：实数域扩张到复数域</h5>
-<p>考虑：</p>
-<div class="tex">X=\operatorname{Spec}\frac{\mathbb R[x]}{(x^2+1)}</div>
-<p>在实数域上，方程</p>
-<div class="tex">x^2+1=0</div>
-<p>没有实数解。</p>
-<p>但将底域扩张到复数域：</p>
-<div class="tex">X_{\mathbb C}
-=
-X\times_{\operatorname{Spec}\mathbb R}
-\operatorname{Spec}\mathbb C</div>
-<p>得到：</p>
-<div class="tex">X_{\mathbb C}
-=
-\operatorname{Spec}
-\frac{\mathbb C[x]}{(x^2+1)}</div>
-<p>由于</p>
-<div class="tex">x^2+1=(x-i)(x+i)</div>
-<p>并且这两个因子互素，所以由中国剩余定理：</p>
-<div class="tex">\frac{\mathbb C[x]}{(x^2+1)}
-\cong
-\mathbb C\times\mathbb C</div>
-<p>因此：</p>
-<div class="tex">\boxed{
-X_{\mathbb C}
-\cong
-\operatorname{Spec}\mathbb C
-\sqcup
-\operatorname{Spec}\mathbb C
-}</div>
-<p>实数域上的点</p>
-<div class="diagram"><img src="figures/dialogue-d0a924df274c30f7.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 130 94&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;12&quot; y1=&quot;72&quot; x2=&quot;120&quot; y2=&quot;72&quot; stroke=&quot;currentColor&quot; /&gt;&lt;line x1=&quot;65&quot; y1=&quot;10&quot; x2=&quot;65&quot; y2=&quot;84&quot; stroke=&quot;currentColor&quot; /&gt;&lt;text x=&quot;65&quot; y=&quot;48&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;无实数解&lt;/text&gt;&lt;/svg&gt;
-</code></pre></div>
-<p>无 <span class="tex">\mathbb R</span>-有理点</p>
-<p>复数域上的点</p>
-<div class="diagram"><img src="figures/dialogue-dd962346b18e3cba.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 130 94&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;12&quot; y1=&quot;47&quot; x2=&quot;120&quot; y2=&quot;47&quot; stroke=&quot;currentColor&quot; /&gt;&lt;line x1=&quot;65&quot; y1=&quot;8&quot; x2=&quot;65&quot; y2=&quot;86&quot; stroke=&quot;currentColor&quot; /&gt;&lt;circle cx=&quot;65&quot; cy=&quot;18&quot; r=&quot;5&quot; fill=&quot;#278aca&quot; /&gt;&lt;circle cx=&quot;65&quot; cy=&quot;76&quot; r=&quot;5&quot; fill=&quot;#278aca&quot; /&gt;&lt;text x=&quot;76&quot; y=&quot;21&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;i&lt;/text&gt;&lt;text x=&quot;76&quot; y=&quot;79&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;−i&lt;/text&gt;&lt;/svg&gt;
-</code></pre></div>
-<p>两个不同的复数点</p>
-<p>这里需要区分两件事：</p>
-<ul>
-<li>原来的概形 <span class="tex">X</span> 并不是空概形。实际上 <span class="tex">\mathbb R[x]/(x^2+1)\cong\mathbb C</span>，所以 <span class="tex">X</span> 作为拓扑空间只有一个点。</li>
-<li>经过复数扩张后，<span class="tex">X_{\mathbb C}</span> 分裂为两个点。</li>
-</ul>
-<p>这也说明：<strong>基变换可能改变概形的连通性、不可约性以及点的结构。</strong></p>
-<p>这正是代数几何中研究*几何不可约性*、*几何连通性*时必须考虑底域扩张的原因。</p>
-<hr>
-<h4>五、基变换与纤维的关系</h4>
-<p>给定态射</p>
-<div class="tex">f:X\to S</div>
-<p>可以把 <span class="tex">X</span> 看成一个由 <span class="tex">S</span> 参数化的几何对象族。</p>
-<p>对于 <span class="tex">S</span> 上的一个点 <span class="tex">s</span>，它的剩余域为 <span class="tex">\kappa(s)</span>。</p>
-<p>定义 <span class="tex">s</span> 处的纤维：</p>
-<div class="tex">\boxed{
-X_s=X\times_S\operatorname{Spec}\kappa(s)
-}</div>
-<p><strong>所以取纤维本身就是一种特殊的基变换。</strong></p>
-<p>例如考虑：</p>
-<div class="tex">X=\operatorname{Spec}\frac{k[t,x,y]}{(xy-t)}</div>
-<p>以及映射：</p>
-<div class="tex">f:X\to\mathbb A_k^1</div>
-<p>给定参数 <span class="tex">t=a</span>，对应纤维：</p>
-<div class="tex">X_a=\operatorname{Spec}\frac{k[x,y]}{(xy-a)}</div>
-<p><strong><span class="tex">a=1</span></strong></p>
-<p><span class="tex">xy=1</span>，得到一条光滑双曲线。</p>
-<p><strong><span class="tex">a=0</span></strong></p>
-<p><span class="tex">xy=0</span>，得到两条相交直线，有一个奇点。</p>
-<p>这个例子揭示了一个重要现象：</p>
-<p>同一个几何对象族，在不同的基点上，其纤维可能有不同的几何性质。</p>
-<p>基变换可以帮助我们系统地研究这些变化。</p>
-<p>特别是，在代数几何的模空间理论中，常常用一个态射 <span class="tex">X\to S</span> 表示由 <span class="tex">S</span> 参数化的一族对象，而改变参数空间就是对这一族对象进行基变换。</p>
-<hr>
-<h4>六、基变换会保留哪些性质？</h4>
-<p>考虑：</p>
-<div class="tex">f:X\to S,\qquad g:S'\to S</div>
-<p>以及基变换后的：</p>
-<div class="tex">f':X\times_S S'\to S'</div>
-<p>很多关于态射 <span class="tex">f</span> 的性质，在基变换后依然成立。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>原态射 <span class="tex">f</span> 的性质</th>
-<th>基变换后 <span class="tex">f'</span> 是否保持</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>单射型态射（monomorphism）</td>
-<td>是</td>
-</tr>
-<tr>
-<td>开浸入、闭浸入</td>
-<td>是</td>
-</tr>
-<tr>
-<td>仿射态射</td>
-<td>是</td>
-</tr>
-<tr>
-<td>有限态射</td>
-<td>是</td>
-</tr>
-<tr>
-<td>平坦态射（flat）</td>
-<td>是</td>
-</tr>
-<tr>
-<td>光滑态射（smooth）</td>
-<td>是</td>
-</tr>
-<tr>
-<td>étale 态射</td>
-<td>是</td>
-</tr>
-<tr>
-<td>真态射（proper）</td>
-<td>是</td>
-</tr>
-<tr>
-<td>有限表现态射</td>
-<td>是</td>
-</tr>
-<tr>
-<td>满射</td>
-<td>是</td>
-</tr>
-</tbody></table></div>
-<p>注意，这里讨论的是<strong>态射性质</strong>，不是说单独一个概形 <span class="tex">X</span> 的所有几何性质都保持不变。</p>
-<p>例如，前面实数域到复数域的例子就说明，不可约性和连通性不一定在任意基变换下保持。</p>
-<h5>为什么平坦性在基变换下保持？</h5>
-<p>在仿射情形，假设：</p>
-<div class="tex">A\to B</div>
-<p>是平坦的，也就是 <span class="tex">B</span> 是平坦 <span class="tex">A</span>-模。</p>
-<p>基变换得到：</p>
-<div class="tex">A'\to B\otimes_A A'</div>
-<p>对任意 <span class="tex">A'</span>-模 <span class="tex">M</span>，有自然同构：</p>
-<div class="tex">M\otimes_{A'}(B\otimes_A A')
-\cong M\otimes_A B</div>
-<p>由于 <span class="tex">B</span> 是平坦 <span class="tex">A</span>-模，右侧关于 <span class="tex">M</span> 的函子是正合的。</p>
-<p>因此 <span class="tex">B\otimes_A A'</span> 是平坦 <span class="tex">A'</span>-模。</p>
-<p>这就是平坦态射在基变换下保持的代数原因。</p>
-<hr>
-<h4>七、进一步：基变换与层的拉回</h4>
-<p>基变换不仅作用于概形，还可以作用于概形上的层。</p>
-<p>给定前面的笛卡尔方块：</p>
-<div class="tex">\begin{matrix}
-X' &amp;\xrightarrow{p_1}&amp;X\\
-\downarrow f'&amp;&amp;\downarrow f\\
-S'&amp;\xrightarrow{g}&amp;S
-\end{matrix}</div>
-<p>对于 <span class="tex">X</span> 上的拟凝聚层 <span class="tex">\mathcal F</span>，可以将它拉回到 <span class="tex">X'</span>：</p>
-<div class="tex">p_1^*\mathcal F</div>
-<p>在仿射情况下，若 <span class="tex">\mathcal F</span> 对应 <span class="tex">B</span>-模 <span class="tex">M</span>，那么拉回后的层对应：</p>
-<div class="tex">M\otimes_A A'</div>
-<p>因此，概形的基变换和层的拉回有统一的张量积描述。</p>
-<p>更进一步，在适当条件下，还有所谓的<strong>基变换定理（Base Change Theorem）</strong>，研究以下自然映射何时是同构：</p>
-<div class="tex">\boxed{
-g^*R^if_*\mathcal F
-\longrightarrow
-R^if'_*p_1^*\mathcal F
-}</div>
-<p>这在代数几何中特别重要，因为它把两种操作联系起来：</p>
-<ol>
-<li>先沿 <span class="tex">f</span> 做高阶直接像，再改变基空间。</li>
-<li>先改变基空间，再沿 <span class="tex">f'</span> 做高阶直接像。</li>
-</ol>
-<p>这两个操作一般不自动交换，但平坦基变换定理、凝聚层上同调与基变换定理等会给出成立的条件。</p>
-<p>其中一个典型结论是：如果 <span class="tex">g</span> 是平坦态射，并且满足适当的拟紧、拟分离等假设，则对拟凝聚层的高阶直接像有平坦基变换同构。</p>
-<hr>
-<h4>八、基变换与其他概念的关系</h4>
-<p>可以用下面的关系来理解它在代数几何中的位置：</p>
-<p><strong>基变换 <span class="tex">X\times_S S'</span></strong></p>
-<p>共同的构造：纤维积</p>
-<p>底域扩张</p>
-<p>k → K</p>
-<p>取纤维</p>
-<p>S′ = Spec κ(s)</p>
-<p>限制到开集</p>
-<p>S′ = U ⊂ S</p>
-<p>参数族拉回</p>
-<p>S′ → S</p>
-<p>层的拉回</p>
-<p>p₁* 的拉回函子</p>
-<p>模空间中的族</p>
-<p>沿参数映射改变族</p>
-<p>其中前四项都是概形层面的基变换；后两项是在这个构造上建立的相关理论。</p>
-<h4>九、最关键的三个认识</h4>
-<p><strong>第一，基变换是相对于一个态射定义的。</strong></p>
-<p>不是孤立地把 <span class="tex">X</span> 换成 <span class="tex">X'</span>，而是先有 <span class="tex">X\to S</span>，再选择 <span class="tex">S'\to S</span>，然后构造 <span class="tex">X\times_S S'</span>。</p>
-<p><strong>第二，基变换的本质是纤维积，仿射情况下对应张量积。</strong></p>
-<div class="tex">\boxed{
-\operatorname{Spec}B
-\times_{\operatorname{Spec}A}
-\operatorname{Spec}A'
-=
-\operatorname{Spec}(B\otimes_A A')
-}</div>
-<p>这个公式值得熟记。</p>
-<p><strong>第三，基变换是连接几何与参数的工具。</strong></p>
-<p>它让我们把一个几何对象放到不同的基空间上研究，同时保留对象与参数之间的关系。</p>
-<hr>
-<p>如果继续深入，我建议特别研究一个问题：</p>
-<p><strong>为什么几何上的纤维积恰好对应交换环上的张量积？</strong></p>
-<p>这个问题可以完全通过范畴论中的泛性质证明。理解这个证明之后，基变换就不再只是一个需要记忆的定义，而会成为一个非常自然的构造。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>什么是参数空间</p>
-<p><strong>回答</strong></p>
+<h2>曲线族怎样记录参数？</h2>
+<h3>参数空间与一个具体成员</h3>
 <p>在代数几何中，<strong>参数空间（Parameter Space）是指用来描述一族几何对象的变化的空间。</strong></p>
 <p>例如，考虑一族圆：</p>
 <div class="tex">x^2+y^2=r^2</div>
 <p>其中 <span class="tex">r</span> 是参数。每取一个 <span class="tex">r</span> 值，就得到一个圆。因此可以把所有可能的 <span class="tex">r</span> 值组成的空间看成参数空间。</p>
 <p>不过，在现代代数几何中，参数空间有更严格、更一般的含义。</p>
-<h4>一、从具体例子理解</h4>
+<h4>从具体例子理解</h4>
 <p>考虑方程：</p>
 <div class="tex">y^2=x^3+ax+b</div>
 <p>其中 <span class="tex">a,b</span> 是参数。</p>
@@ -408,7 +107,7 @@ R^if'_*p_1^*\mathcal F
 <li><span class="tex">f:X\to S</span>：将每个几何点关联到相应参数。</li>
 <li><span class="tex">X_s</span>：纤维（Fiber），对应固定参数下的几何对象。</li>
 </ul>
-<h4>二、参数空间与总空间的区别</h4>
+<h4>参数空间与总空间的区别</h4>
 <p>可以把一族曲线想象成随参数变化的对象：</p>
 <p>示意图：每个参数点 <span class="tex">s\in S</span> 对应一条纤维 <span class="tex">X_s</span>。图中的曲线只是示意。</p>
 <p>因此，在代数几何中，参数空间并不一定是欧氏空间，也可以是任意适当的概形。</p>
@@ -416,7 +115,7 @@ R^if'_*p_1^*\mathcal F
 <div class="tex">f:X\to S</div>
 <p>就可以将 <span class="tex">S</span> 称为这族对象的<strong>基空间（Base Space）</strong>。当强调 <span class="tex">S</span> 的点用来索引几何对象时，也称它为参数空间。</p>
 <p>需要注意，<span class="tex">S</span> 上不同的点不一定对应不同构的几何对象。例如不同的椭圆曲线方程可能定义同构的椭圆曲线。</p>
-<h4>三、参数空间与模空间有什么不同？</h4>
+<h4>参数空间与模空间有什么不同？</h4>
 <p>这是一个重要区别。</p>
 <p><strong>参数空间不要求每个点唯一表示一个几何对象的同构类，而模空间（Moduli Space）通常试图按照同构关系来分类对象。</strong></p>
 <p>以前面的曲线</p>
@@ -429,7 +128,7 @@ R^if'_*p_1^*\mathcal F
 <p>这两组参数定义同构的椭圆曲线。</p>
 <p>因此，参数空间 <span class="tex">\mathbb A^2</span> 中的不同点可能代表相同的几何对象。</p>
 <p>模空间则希望将这些同构的对象视为同一类。椭圆曲线的 <span class="tex">j</span>-不变量就是实现这种分类的重要工具。</p>
-<h4>四、为什么参数空间与基变换有关？</h4>
+<h4>为什么参数空间与基变换有关？</h4>
 <p>假设有一个几何对象族：</p>
 <div class="tex">f:X\to S</div>
 <p>现在我们引入另一个参数空间 <span class="tex">S'</span>，并给出映射：</p>
@@ -458,8 +157,7 @@ X'=\operatorname{Spec}
 }</div>
 <p>这相当于从一个双参数曲线族中，选取一个单参数子族。</p>
 <p>但基变换不只用于选择子族，它还可以扩张底域、研究特殊纤维，或者通过更复杂的参数映射重新组织整个对象族。</p>
-<hr>
-<h4>五、一个更抽象的理解</h4>
+<h4>一个更抽象的理解</h4>
 <p>实际上，参数空间的作用可以通过一个对应来描述：</p>
 <div class="tex">\boxed{
 s\in S\quad\longmapsto\quad X_s
@@ -474,13 +172,179 @@ s\in S\quad\longmapsto\quad X_s
 \underbrace{S}_{\text{参数空间}}</div>
 <p>其中 <span class="tex">S</span> 的每个点对应一个纤维 <span class="tex">X_s</span>；基变换则是沿 <span class="tex">S'\to S</span>，把整个对象族变成定义在新参数空间 <span class="tex">S'</span> 上的对象族。</p>
 <p>理解了这一点，接下来就可以进一步讨论一个很有意义的问题：<strong>为什么代数几何不仅研究单个代数簇，还要研究整个代数簇族 <span class="tex">X\to S</span>？</strong> 这正是现代代数几何中的相对观点（relative viewpoint）的核心。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>包含全部曲线的空间定义为：</p>
-<div class="tex">X=\operatorname{Spec}
-\frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}</div>
-<p>解释</p>
-<p><strong>回答</strong></p>
+<h3>两个参数为什么给出仿射平面？</h3>
+<p>把两个自由参数放在一起，得到</p>
+<div class="tex">\boxed{S=\mathbb A_k^2=\operatorname{Spec}k[a,b]}</div>
+<p>表达的是：</p>
+<p><strong>把两个参数 <span class="tex">a,b</span> 的所有可能取值，组织成一个二维代数几何空间 <span class="tex">S</span>。这个空间在代数几何中称为二维仿射空间。</strong></p>
+<p>这里有三个概念需要区分：</p>
+<ol>
+<li>参数对 <span class="tex">(a,b)</span>。</li>
+<li>二维仿射空间 <span class="tex">\mathbb A_k^2</span>。</li>
+<li>多项式环的素谱 <span class="tex">\operatorname{Spec}k[a,b]</span>。</li>
+</ol>
+<h4>为什么两个参数对应二维空间？</h4>
+<p>考虑方程：</p>
+<div class="tex">y^2=x^3+ax+b</div>
+<p>其中 <span class="tex">a,b</span> 是两个可以独立变化的参数。</p>
+<p>假设 <span class="tex">k=\mathbb R</span>，那么：</p>
+<div class="tex">(a,b)\in\mathbb R^2</div>
+<p>例如：</p>
+<div class="tex">(0,1),\quad (1,2),\quad (-1,3)</div>
+<p>每一对参数确定一个方程。</p>
+<p>我们可以用平面上的点来表示参数：</p>
+<div class="diagram"><img src="figures/dialogue-7df5fa6f3fe72553.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 230&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;defs&gt;&lt;pattern id=&quot;gridab&quot; width=&quot;30&quot; height=&quot;30&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M30 0 H0 V30&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;.10&quot; stroke-width=&quot;0.7&quot; /&gt;&lt;/pattern&gt;&lt;/defs&gt;&lt;rect x=&quot;36&quot; y=&quot;14&quot; width=&quot;275&quot; height=&quot;193&quot; fill=&quot;url(#gridab)&quot; rx=&quot;3&quot; /&gt;&lt;path d=&quot;M36 159 H323 M168 214 V12&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;path d=&quot;M316 155 L324 159 L316 163 M164 19 L168 11 L172 19&quot; stroke=&quot;currentColor&quot; fill=&quot;none&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;g fill=&quot;currentColor&quot; font-size=&quot;13&quot;&gt;&lt;text x=&quot;324&quot; y=&quot;176&quot;&gt;a&lt;/text&gt;&lt;text x=&quot;180&quot; y=&quot;16&quot;&gt;b&lt;/text&gt;&lt;text x=&quot;154&quot; y=&quot;176&quot;&gt;0&lt;/text&gt;&lt;/g&gt;&lt;g stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 4&quot; fill=&quot;none&quot; opacity=&quot;.7&quot;&gt;&lt;path d=&quot;M198 99 H168 V159&quot; stroke=&quot;#3189c6&quot; /&gt;&lt;path d=&quot;M228 69 H168 V159&quot; stroke=&quot;#3189c6&quot; /&gt;&lt;path d=&quot;M138 69 H168 V159&quot; stroke=&quot;#3189c6&quot; /&gt;&lt;/g&gt;&lt;g fill=&quot;#3189c6&quot;&gt;&lt;circle cx=&quot;198&quot; cy=&quot;99&quot; r=&quot;5&quot; /&gt;&lt;circle cx=&quot;228&quot; cy=&quot;69&quot; r=&quot;5&quot; /&gt;&lt;circle cx=&quot;138&quot; cy=&quot;69&quot; r=&quot;5&quot; /&gt;&lt;/g&gt;&lt;g font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;&lt;text x=&quot;206&quot; y=&quot;92&quot;&gt;(1, 2)&lt;/text&gt;&lt;text x=&quot;235&quot; y=&quot;65&quot;&gt;(2, 3)&lt;/text&gt;&lt;text x=&quot;54&quot; y=&quot;60&quot;&gt;(-1, 3)&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>参数空间的直观模型：横坐标为 <span class="tex">a</span>，纵坐标为 <span class="tex">b</span>，每个点对应一个确定的方程。</p>
+<p>因此，参数空间从直观上就是一个平面。</p>
+<p>我们把这个平面记为：</p>
+<div class="tex">S=\mathbb A_{\mathbb R}^2</div>
+<p>这里：</p>
+<ul>
+<li><span class="tex">\mathbb A</span> 表示仿射空间（Affine Space）。</li>
+<li>上标 <span class="tex">2</span> 表示维数为 2。</li>
+<li>下标 <span class="tex">\mathbb R</span> 表示空间定义在实数域上。</li>
+</ul>
+<p>一般地，如果基础域是 <span class="tex">k</span>，就写成：</p>
+<div class="tex">\mathbb A_k^2</div>
+<h4>为什么二维仿射空间等于 <span class="tex">\operatorname{Spec}k[a,b]</span>？</h4>
+<p>这是现代代数几何的一个基本定义：</p>
+<div class="tex">\boxed{
+\mathbb A_k^n:=\operatorname{Spec}k[x_1,\ldots,x_n]
+}</div>
+<p>因此：</p>
+<div class="tex">\mathbb A_k^2=\operatorname{Spec}k[a,b]</div>
+<p>但是这个定义为什么合理？</p>
+<p>因为 <span class="tex">k[a,b]</span> 可以理解为二维仿射空间上的<strong>多项式函数环</strong>。</p>
+<p>例如：</p>
+<div class="tex">f(a,b)=a^2+ab+3b</div>
+<p>对于每一组参数 <span class="tex">(a_0,b_0)</span>，都可以计算：</p>
+<div class="tex">f(a_0,b_0)=a_0^2+a_0b_0+3b_0</div>
+<p>所有这样的多项式构成一个交换环：</p>
+<div class="tex">k[a,b]</div>
+<p>代数几何的核心思想之一，就是通过空间上的函数来研究空间。</p>
+<p>因此我们从多项式环出发，构造对应的几何空间：</p>
+<div class="tex">k[a,b]\quad\longmapsto\quad\operatorname{Spec}k[a,b]</div>
+<p>这个构造得到的就是二维仿射概形。</p>
+<h4>Spec 中的点究竟是什么？</h4>
+<p>这里有一个需要特别注意的区别。</p>
+<p>通常我们认为平面上的点是：</p>
+<div class="tex">(a_0,b_0)</div>
+<p>但是：</p>
+<div class="tex">\operatorname{Spec}k[a,b]</div>
+<p>的点，严格来说是 <span class="tex">k[a,b]</span> 的<strong>素理想</strong>。</p>
+<p>例如，当 <span class="tex">k=\mathbb C</span> 时，普通点 <span class="tex">(1,2)</span> 对应极大理想：</p>
+<div class="tex">\boxed{
+\mathfrak m_{(1,2)}=(a-1,b-2)
+}</div>
+<p>为什么？</p>
+<p>因为这个理想中的多项式都在 <span class="tex">(1,2)</span> 处取值为零。</p>
+<p>一般地：</p>
+<div class="tex">(a_0,b_0)
+\quad\longleftrightarrow\quad
+(a-a_0,b-b_0)</div>
+<p>当 <span class="tex">k</span> 是代数闭域时，Hilbert 零点定理告诉我们：</p>
+<p><strong><span class="tex">\operatorname{Spec}k[a,b]</span> 的所有闭点，恰好对应 <span class="tex">k^2</span> 中的普通点。</strong></p>
+<p>但是，Spec 比普通平面包含更多的点。</p>
+<p>例如：</p>
+<div class="tex">(a)\subset k[a,b]</div>
+<p>也是素理想。</p>
+<p>它对应什么？</p>
+<p>它对应直线：</p>
+<div class="tex">a=0</div>
+<p>的<strong>泛点（Generic Point）</strong>。</p>
+<p>类似地：</p>
+<div class="tex">(0)\subset k[a,b]</div>
+<p>也是素理想，代表整个不可约仿射平面的泛点。</p>
+<p>所以：</p>
+<div class="tex">\boxed{
+\operatorname{Spec}k[a,b]\neq k^2
+}</div>
+<p>严格来说，左侧是带有 Zariski 拓扑和结构层的概形；右侧只是普通的坐标点集合。</p>
+<p>二者密切相关，但不能直接当作同一个集合。</p>
+<h4>为什么要把参数空间定义得如此复杂？</h4>
+<p>你可能会问：</p>
+<p>既然 <span class="tex">a,b</span> 就是两个参数，直接使用 <span class="tex">k^2</span> 不就可以了吗？</p>
+<p>对于简单地代入参数求解，确实可以。</p>
+<p>但是代数几何希望研究的不只是各个参数值，还要研究：</p>
+<ul>
+<li>参数满足某些多项式方程时，对应的曲线族。</li>
+<li>一般参数和特殊参数之间的关系。</li>
+<li>参数变化时曲线是否光滑。</li>
+<li>参数空间与其他代数空间之间的态射。</li>
+<li>曲线族在基变换下如何变化。</li>
+</ul>
+<p>例如，对于</p>
+<div class="tex">y^2=x^3+ax+b</div>
+<p>假设 <span class="tex">k</span> 的特征不为 <span class="tex">2,3</span>，曲线发生奇异的条件是：</p>
+<div class="tex">4a^3+27b^2=0</div>
+<p>因此，在参数空间 <span class="tex">S</span> 内，有一个特殊的闭子概形：</p>
+<div class="tex">D=V(4a^3+27b^2)</div>
+<p>它的底层点集包含所有满足这个方程的参数点。</p>
+<p>在这些参数处，相应的曲线出现奇点。</p>
+<p>我们甚至可以把整个曲线族限制到 <span class="tex">D</span> 上，这恰好就是一次基变换：</p>
+<div class="tex">X_D=X\times_S D</div>
+<p>这说明把参数空间看作概形，而不只是普通坐标集合，可以让我们直接使用代数几何的方法研究参数之间的几何关系。</p>
+<h4>再区分一下参数空间与曲线空间</h4>
+<p>在这个例子里：</p>
+<div class="tex">\underbrace{S=\operatorname{Spec}k[a,b]}_{\text{二维参数空间}}</div>
+<p>而：</p>
+<div class="tex">\underbrace{
+X=\operatorname{Spec}
+\frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}
+}_{\text{三维总空间}}</div>
+<p>两者之间有态射：</p>
+<div class="tex">f:X\to S</div>
+<p>在 <span class="tex">k</span>-有理点上的公式是</p>
+<div class="tex">(a,b,x,y)\longmapsto(a,b)</div>
+<p>固定参数 <span class="tex">(a_0,b_0)</span> 后，对应的曲线是：</p>
+<div class="tex">X_{(a_0,b_0)}
+=
+\operatorname{Spec}
+\frac{k[x,y]}{(y^2-x^3-a_0x-b_0)}</div>
+<p>所以三者分别是：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>含义</th>
+<th>维数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">S</span></td>
+<td>参数 <span class="tex">a,b</span> 的空间</td>
+<td>2</td>
+</tr>
+<tr>
+<td><span class="tex">X</span></td>
+<td>所有参数和曲线点组成的总空间</td>
+<td>3</td>
+</tr>
+<tr>
+<td><span class="tex">X_s</span></td>
+<td>某个固定参数对应的曲线</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>这里还有一个容易混淆的地方：在参数空间里，<span class="tex">a,b</span> 是坐标函数；而在某个固定参数点处，<span class="tex">a_0,b_0</span> 才是具体的数值。</p>
+<h4>总结</h4>
+<div class="tex">\boxed{
+S=\mathbb A_k^2=\operatorname{Spec}k[a,b]
+}</div>
+<p>实际上是在用三种语言描述同一个对象：</p>
+<ul>
+<li><strong>参数语言</strong>：有两个独立变化的参数 <span class="tex">a,b</span>。</li>
+<li><strong>几何语言</strong>：它们构成一个二维仿射空间 <span class="tex">\mathbb A_k^2</span>。</li>
+<li><strong>交换代数语言</strong>：这个仿射空间由多项式环 <span class="tex">k[a,b]</span> 的素谱构造。</li>
+</ul>
+<p>最关键的思想是：</p>
+<div class="tex">\boxed{
+\text{几何空间}\quad\longleftrightarrow\quad\text{多项式函数环}
+}</div>
+<p>而 <span class="tex">\operatorname{Spec}</span> 就是从交换环构造仿射概形的基本方法。</p>
+<p>下一步最值得弄清楚的是：<strong>为什么一个素理想可以被看成几何空间中的一个点，尤其是为什么整条直线也能对应一个泛点？</strong> 这是理解概形与经典代数簇区别的关键。</p>
+<h3>从方程构造整族曲线的总空间</h3>
 <p>我们来详细解释：</p>
 <div class="tex">\boxed{
 X=\operatorname{Spec}\left(
@@ -489,7 +353,7 @@ X=\operatorname{Spec}\left(
 }</div>
 <p>这个表达式的含义是：<strong>把由参数 <span class="tex">a,b</span> 决定的所有曲线 <span class="tex">y^2=x^3+ax+b</span>，组织成一个统一的代数几何对象 <span class="tex">X</span>。</strong></p>
 <p>要理解它，需要依次理解多项式环、商环、Spec，以及它与参数空间的关系。</p>
-<h4>一、先从普通代数方程理解</h4>
+<h4>先从普通代数方程理解</h4>
 <p>考虑方程：</p>
 <div class="tex">y^2=x^3+ax+b</div>
 <p>其中：</p>
@@ -515,7 +379,7 @@ a=1,b=1 &amp;: \quad y^2=x^3+x+1
 X=\{(a,b,x,y)\in k^4\mid y^2=x^3+ax+b\}
 }</div>
 <p>这是在 <span class="tex">k</span>-有理点层面的描述；严格的概形 <span class="tex">X</span> 还包含非闭点以及概形结构。</p>
-<h4>二、为什么出现多项式环 <span class="tex">k[a,b,x,y]</span>？</h4>
+<h4>为什么出现多项式环 <span class="tex">k[a,b,x,y]</span>？</h4>
 <p>在代数几何中，我们通常通过多项式环描述仿射空间。</p>
 <p>例如：</p>
 <div class="tex">\mathbb A_k^1=\operatorname{Spec}k[x]</div>
@@ -528,7 +392,7 @@ X=\{(a,b,x,y)\in k^4\mid y^2=x^3+ax+b\}
 <p><strong>关键思想：</strong></p>
 <p>代数几何研究几何空间时，可以先研究这个空间上的多项式函数。</p>
 <p>而 <span class="tex">k[a,b,x,y]</span> 就可以看成四维仿射空间的坐标环。</p>
-<h4>三、为什么要对理想取商？</h4>
+<h4>为什么要对理想取商？</h4>
 <p>我们并不需要四维空间中的所有点，而只需要满足</p>
 <div class="tex">y^2-x^3-ax-b=0</div>
 <p>的那些点。</p>
@@ -551,7 +415,7 @@ X=\{(a,b,x,y)\in k^4\mid y^2=x^3+ax+b\}
 <div class="tex">\text{方程 }F=0
 \quad\longleftrightarrow\quad
 \frac{k[a,b,x,y]}{(F)}</div>
-<h4>四、Spec 是什么意思？</h4>
+<h4>Spec 是什么意思？</h4>
 <p>这里的</p>
 <div class="tex">\operatorname{Spec}R</div>
 <p>表示环 <span class="tex">R</span> 的素谱（Prime Spectrum）。</p>
@@ -576,8 +440,7 @@ X=\{(a,b,x,y)\in k^4\mid y^2=x^3+ax+b\}
 <div class="tex">(a-a_0,b-b_0,x-x_0,y-y_0)</div>
 <p>因此，普通代数几何中的方程解集，可以视为概形闭点的集合。</p>
 <p>但 Spec 还包括其他素理想对应的点，例如整条不可约子曲面的泛点。</p>
-<hr>
-<h4>五、为什么说 <span class="tex">X</span> 包含了一族曲线？</h4>
+<h4>为什么说 <span class="tex">X</span> 包含了一族曲线？</h4>
 <p>现在考虑参数空间：</p>
 <div class="tex">S=\operatorname{Spec}k[a,b]</div>
 <p>它对应两个参数 <span class="tex">a,b</span>。</p>
@@ -624,8 +487,7 @@ X_s&amp;\longrightarrow&amp;X\\
 \operatorname{Spec}k&amp;\longrightarrow&amp;S
 \end{array}</div>
 <p>左上角的 <span class="tex">X_s</span> 就是总空间 <span class="tex">X</span> 在参数 <span class="tex">s</span> 处的纤维。</p>
-<hr>
-<h4>六、一个容易忽略但很重要的事实</h4>
+<h4>一个容易忽略但很重要的事实</h4>
 <p>虽然我们把 <span class="tex">X</span> 写成：</p>
 <div class="tex">X=\operatorname{Spec}
 \frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}</div>
@@ -653,8 +515,7 @@ X_s&amp;\longrightarrow&amp;X\\
 <div class="tex">4a^3+27b^2=0</div>
 <p>时，对应的曲线出现奇点；而在其他参数值处，纤维是光滑曲线。</p>
 <p>总空间没有改变，但随着 <span class="tex">s\in S</span> 的变化，纤维的几何性质发生了变化。</p>
-<hr>
-<h4>七、总结</h4>
+<h4>总结</h4>
 <p>回到原来的表达式：</p>
 <div class="tex">\boxed{
 X=\operatorname{Spec}
@@ -701,11 +562,294 @@ X=\operatorname{Spec}
 }</div>
 <p>当然，这个维数公式并不是任意概形态射、任意纤维都自动满足的；这里只是一个特别规则的例子。</p>
 <p><strong>真正需要掌握的是：一个代数曲线族可以统一表示成一个概形态射 <span class="tex">X\to S</span>，而每条曲线都通过基变换（取纤维）得到。</strong></p>
+<h3>忘掉部分坐标得到什么映射？</h3>
+<p><strong>坐标投影（Coordinate Projection）就是从一个具有多个坐标的空间中，保留其中一部分坐标、舍弃其余坐标的映射。</strong></p>
+<p>它首先是一个普通的数学概念，在代数几何中可以进一步定义为概形态射。</p>
+<h4>最简单的例子</h4>
+<p>考虑二维空间：</p>
+<div class="tex">\mathbb R^2=\{(x,y)\mid x,y\in\mathbb R\}</div>
+<p>定义映射：</p>
+<div class="tex">\pi:\mathbb R^2\to\mathbb R</div>
+<div class="tex">\boxed{\pi(x,y)=x}</div>
+<p>这个映射保留 <span class="tex">x</span> 坐标，舍弃 <span class="tex">y</span> 坐标，称为沿 <span class="tex">x</span> 坐标的投影。</p>
+<div class="diagram"><img src="figures/dialogue-5af8c54abfc72368.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 205&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;24&quot; y1=&quot;153&quot; x2=&quot;320&quot; y2=&quot;153&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;line x1=&quot;76&quot; y1=&quot;190&quot; x2=&quot;76&quot; y2=&quot;14&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;path d=&quot;M313 149 L320 153 L313 157 M72 21 L76 14 L80 21&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;text x=&quot;323&quot; y=&quot;165&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;60&quot; y=&quot;18&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;y&lt;/text&gt;&lt;circle cx=&quot;234&quot; cy=&quot;54&quot; r=&quot;5&quot; fill=&quot;#258bcc&quot; /&gt;&lt;circle cx=&quot;234&quot; cy=&quot;153&quot; r=&quot;5&quot; fill=&quot;#d59139&quot; /&gt;&lt;path d=&quot;M234 64 V143&quot; stroke=&quot;#d59139&quot; stroke-width=&quot;1.7&quot; stroke-dasharray=&quot;5 4&quot; /&gt;&lt;path d=&quot;M230 136 L234 144 L238 136&quot; stroke=&quot;#d59139&quot; fill=&quot;none&quot; stroke-width=&quot;1.7&quot; /&gt;&lt;text x=&quot;241&quot; y=&quot;48&quot; fill=&quot;currentColor&quot; font-size=&quot;13&quot;&gt;P = (2, 3)&lt;/text&gt;&lt;text x=&quot;239&quot; y=&quot;173&quot; fill=&quot;currentColor&quot; font-size=&quot;13&quot;&gt;π(P) = 2&lt;/text&gt;&lt;text x=&quot;89&quot; y=&quot;191&quot; fill=&quot;currentColor&quot; font-size=&quot;12&quot;&gt;投影到 x 轴&lt;/text&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>例如：</p>
+<div class="tex">\pi(2,3)=2,\qquad \pi(2,5)=2</div>
+<p>虽然是两个不同的点，但它们有相同的 <span class="tex">x</span> 坐标，因此投影结果相同。</p>
+<h4>一般定义</h4>
+<p>考虑 <span class="tex">n</span> 维仿射空间：</p>
+<div class="tex">k^n=\{(x_1,\ldots,x_n)\mid x_i\in k\}</div>
+<p>选择其中 <span class="tex">m</span> 个坐标（例如前 <span class="tex">m</span> 个），定义：</p>
+<div class="tex">\boxed{
+\pi:k^n\to k^m
+}</div>
+<div class="tex">\pi(x_1,\ldots,x_n)
+=(x_1,\ldots,x_m)</div>
+<p>其中 <span class="tex">m\le n</span>。</p>
+<p>例如：</p>
+<div class="tex">\pi:k^4\to k^2</div>
+<div class="tex">\boxed{
+\pi(a,b,x,y)=(a,b)
+}</div>
+<p>这就是前面讨论参数空间时出现的坐标投影。</p>
+<p>注意，这里的输入输出都是坐标元组，即 <span class="tex">k^4</span> 和 <span class="tex">k^2</span> 中的元素。</p>
+<h4>在代数几何中，坐标投影如何定义？</h4>
+<p>注意，概形</p>
+<div class="tex">\mathbb A_k^4=\operatorname{Spec}k[a,b,x,y]</div>
+<p>的元素是素理想，而不是四元组。</p>
+<p>因此，在概形范畴中，我们需要更严格地定义坐标投影。</p>
+<p>首先考虑自然的环嵌入：</p>
+<div class="tex">\varphi:k[a,b]\hookrightarrow k[a,b,x,y]</div>
+<p>它把关于 <span class="tex">a,b</span> 的多项式看作不依赖 <span class="tex">x,y</span> 的多项式。</p>
+<p>利用 <span class="tex">\operatorname{Spec}</span> 的反变性，得到概形态射：</p>
+<div class="tex">\boxed{
+\pi:\operatorname{Spec}k[a,b,x,y]
+\longrightarrow\operatorname{Spec}k[a,b]
+}</div>
+<p>它在素理想上的作用是：</p>
+<div class="tex">\boxed{
+\pi(\mathfrak q)=\varphi^{-1}(\mathfrak q)
+}</div>
+<p>如果把 <span class="tex">k[a,b]</span> 视为 <span class="tex">k[a,b,x,y]</span> 的子环，也可写成：</p>
+<div class="tex">\pi(\mathfrak q)=\mathfrak q\cap k[a,b]</div>
+<p>这才是概形层面坐标投影的严格表达。</p>
+<h5>为什么称为投影？</h5>
+<p>因为对于每个 <span class="tex">k</span>-有理点，诱导的映射确实是：</p>
+<div class="tex">(a_0,b_0,x_0,y_0)\mapsto(a_0,b_0)</div>
+<p>所以概形态射推广了普通坐标空间上的投影。</p>
+<h4>回到有两个参数的曲线族</h4>
+<p>之前的总空间是：</p>
+<div class="tex">X=\operatorname{Spec}
+\frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}</div>
+<p>它是 <span class="tex">\mathbb A_k^4</span> 的闭子概形。</p>
+<p>我们有两个态射：</p>
+<div class="tex">i:X\hookrightarrow\mathbb A_k^4</div>
+<p>以及：</p>
+<div class="tex">\pi:\mathbb A_k^4\to\mathbb A_k^2</div>
+<p>把它们复合：</p>
+<div class="tex">\boxed{
+f=\pi\circ i:X\to S
+}</div>
+<p>其中 <span class="tex">S=\mathbb A_k^2</span>。</p>
+<div class="diagram"><img src="figures/dialogue-ab951a7bc15774db.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 109&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot; font-size=&quot;18&quot;&gt;&lt;text x=&quot;31&quot; y=&quot;49&quot;&gt;X&lt;/text&gt;&lt;text x=&quot;162&quot; y=&quot;49&quot;&gt;𝔸⁴&lt;/text&gt;&lt;text x=&quot;305&quot; y=&quot;49&quot;&gt;S&lt;/text&gt;&lt;/g&gt;&lt;g stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M48 42 H139 M131 37 L139 42 L131 47&quot; /&gt;&lt;path d=&quot;M187 42 H283 M275 37 L283 42 L275 47&quot; /&gt;&lt;path d=&quot;M31 60 Q165 108 305 60&quot; stroke=&quot;#278aca&quot; stroke-dasharray=&quot;4 4&quot; /&gt;&lt;path d=&quot;M297 57 L305 60 L298 65&quot; stroke=&quot;#278aca&quot; /&gt;&lt;/g&gt;&lt;g font-size=&quot;13&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;94&quot; y=&quot;30&quot;&gt;i&lt;/text&gt;&lt;text x=&quot;234&quot; y=&quot;30&quot;&gt;π&lt;/text&gt;&lt;text x=&quot;168&quot; y=&quot;98&quot;&gt;f = π ∘ i&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>所以：</p>
+<p><strong><span class="tex">f</span> 是四维仿射空间的坐标投影限制到闭子概形 <span class="tex">X</span> 上得到的态射。</strong></p>
+<p>严格来说，<span class="tex">f</span> 未必称为整个空间上的坐标投影，但可以称为坐标投影在 <span class="tex">X</span> 上的限制。</p>
+<h4>坐标投影与纤维有什么关系？</h4>
+<p>考虑普通投影：</p>
+<div class="tex">\pi:k^2\to k,\qquad (x,y)\mapsto x</div>
+<p>固定 <span class="tex">x=c</span>，所有投影到 <span class="tex">c</span> 的点构成：</p>
+<div class="tex">\pi^{-1}(c)=\{(c,y)\mid y\in k\}</div>
+<p>这是一条直线。</p>
+<p>在之前的代数曲线族中：</p>
+<div class="tex">f:X\to S</div>
+<p>固定参数 <span class="tex">(a_0,b_0)</span>，我们得到对应的纤维：</p>
+<div class="tex">X_s=
+\operatorname{Spec}
+\frac{k[x,y]}{(y^2-x^3-a_0x-b_0)}</div>
+<p>它就是固定 <span class="tex">a,b</span> 后得到的代数曲线。</p>
+<p>因此，坐标投影将一个复杂的空间组织成许多纤维。</p>
 <hr>
-<p><strong>提问</strong></p>
-<p>什么是 推出</p>
-<p><strong>回答</strong></p>
-<h3>什么是推出（Pushout）？</h3>
+<p>总结起来：</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\text{普通坐标投影：}\quad
+&amp;(a,b,x,y)\mapsto(a,b)\\[4pt]
+\text{概形坐标投影：}\quad
+&amp;\mathfrak q\mapsto\mathfrak q\cap k[a,b]
+\end{aligned}
+}</div>
+<p>前者作用于坐标元组，后者作用于素理想。两者并不矛盾，而是同一个几何思想在不同数学层次上的表达。</p>
+<h3>用环同态精确定义投影</h3>
+<p>坐标公式</p>
+<div class="tex">f:(a,b,x,y)\longmapsto(a,b)</div>
+<p><strong>并不是概形态射 <span class="tex">f:X\to S</span> 的严格定义，而只是它在 <span class="tex">k</span>-有理点上的坐标表达。</strong></p>
+<p>因为：</p>
+<div class="tex">X=\operatorname{Spec}R,\qquad S=\operatorname{Spec}A</div>
+<p>其中</p>
+<div class="tex">A=k[a,b]</div>
+<div class="tex">R=\frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}</div>
+<p>而 <span class="tex">\operatorname{Spec}</span> 的元素是<strong>素理想</strong>，并不是变量组成的元组。</p>
+<p>下面严格构造这个态射。</p>
+<h4>首先明确两个空间的元素</h4>
+<p>根据定义：</p>
+<div class="tex">S=\operatorname{Spec}A
+=\{\mathfrak p\subseteq A\mid\mathfrak p\text{ 是素理想}\}</div>
+<p>以及</p>
+<div class="tex">X=\operatorname{Spec}R
+=\{\mathfrak q\subseteq R\mid\mathfrak q\text{ 是素理想}\}</div>
+<p>因此，态射的底层集合映射应该是：</p>
+<div class="tex">f:\operatorname{Spec}R\to\operatorname{Spec}A</div>
+<p>即：</p>
+<div class="tex">\boxed{f:\mathfrak q\longmapsto\mathfrak p}</div>
+<p>其中 <span class="tex">\mathfrak q</span> 是 <span class="tex">R</span> 的素理想，<span class="tex">\mathfrak p</span> 是 <span class="tex">A</span> 的素理想。</p>
+<p>那么，<span class="tex">\mathfrak p</span> 应该如何由 <span class="tex">\mathfrak q</span> 确定？</p>
+<h4>由环同态构造概形态射</h4>
+<p>首先，有自然的环同态：</p>
+<div class="tex">\varphi:A\longrightarrow R</div>
+<p>具体地：</p>
+<div class="tex">\varphi(a)=\overline a,\qquad
+\varphi(b)=\overline b</div>
+<p>这里 <span class="tex">\overline a,\overline b</span> 表示多项式在商环 <span class="tex">R</span> 中的等价类。</p>
+<p>对于任意素理想：</p>
+<div class="tex">\mathfrak q\in\operatorname{Spec}R</div>
+<p>定义：</p>
+<div class="tex">\boxed{
+f(\mathfrak q)=\varphi^{-1}(\mathfrak q)
+}</div>
+<p>也就是：</p>
+<div class="tex">f(\mathfrak q)
+=
+\{h\in A\mid\varphi(h)\in\mathfrak q\}</div>
+<p>因为环同态下素理想的原像仍然是素理想，所以：</p>
+<div class="tex">f(\mathfrak q)\in\operatorname{Spec}A</div>
+<p>这样就得到了严格的集合映射。</p>
+<p>加上相应的结构层态射，才得到完整的概形态射：</p>
+<div class="tex">\boxed{
+f=\operatorname{Spec}\varphi:
+\operatorname{Spec}R\to\operatorname{Spec}A
+}</div>
+<p>在这里，态射 <span class="tex">f</span> 由环同态 <span class="tex">\varphi</span> 完全确定。</p>
+<h4>为什么它又能写成坐标投影？</h4>
+<p>现在假设 <span class="tex">k</span> 是代数闭域，并考虑 <span class="tex">X</span> 中的一个闭点。</p>
+<p>取一组满足方程的数值：</p>
+<div class="tex">(a_0,b_0,x_0,y_0)\in k^4</div>
+<p>满足：</p>
+<div class="tex">y_0^2=x_0^3+a_0x_0+b_0</div>
+<p>它对应 <span class="tex">R</span> 的极大理想：</p>
+<div class="tex">\mathfrak q=
+(\overline a-a_0,\overline b-b_0,
+\overline x-x_0,\overline y-y_0)</div>
+<p>计算其在 <span class="tex">\varphi</span> 下的原像：</p>
+<div class="tex">\varphi^{-1}(\mathfrak q)
+=(a-a_0,b-b_0)</div>
+<p>因此：</p>
+<div class="tex">\boxed{
+f(\mathfrak q)=(a-a_0,b-b_0)
+}</div>
+<p>而右侧正是 <span class="tex">S</span> 中对应坐标 <span class="tex">(a_0,b_0)</span> 的闭点。</p>
+<p>所以在闭点与坐标元组的对应关系下，我们才可以写：</p>
+<div class="tex">(a_0,b_0,x_0,y_0)\mapsto(a_0,b_0)</div>
+<p>这只是严格定义在坐标表示下的结果。</p>
+<h4>对于非闭点，坐标投影不再适用</h4>
+<p>例如，考虑 <span class="tex">R</span> 的零理想：</p>
+<div class="tex">\mathfrak q=(0)</div>
+<p>由于 <span class="tex">R\cong k[a,x,y]</span> 是整环，<span class="tex">(0)</span> 是素理想。</p>
+<p>它是整个不可约概形 <span class="tex">X</span> 的泛点。</p>
+<p>通过严格定义：</p>
+<div class="tex">f((0))=\varphi^{-1}((0))</div>
+<p>又由于 <span class="tex">\varphi</span> 是单射：</p>
+<div class="tex">\boxed{f((0))=(0)}</div>
+<p>右侧是 <span class="tex">S</span> 的泛点。</p>
+<p>这个映射显然无法通过某个具体的四元组 <span class="tex">(a_0,b_0,x_0,y_0)</span> 来描述。</p>
+<p>因此，概形态射比普通的坐标映射更加一般。</p>
+<h4>这里有一个更本质的范畴论观点</h4>
+<p>在仿射概形范畴与交换环范畴之间，存在反变对应：</p>
+<div class="tex">\boxed{
+\operatorname{Hom}_{\mathrm{Sch}}
+(\operatorname{Spec}R,\operatorname{Spec}A)
+\cong
+\operatorname{Hom}_{\mathrm{CRing}}(A,R)
+}</div>
+<p>因此，一个仿射概形态射：</p>
+<div class="tex">f:X\to S</div>
+<p>实际上可以通过反方向的环同态：</p>
+<div class="tex">f^\#:A\to R</div>
+<p>来定义。</p>
+<p>这与普通集合之间的映射不同。</p>
+<p>普通集合映射是直接规定每个元素去哪里；而仿射概形态射可以通过指定坐标环上的同态来构造。</p>
+<p>更进一步，态射在所有素理想上的作用由这个环同态自动确定。</p>
+<h4>还有一种更严格地表达“坐标投影”的方法</h4>
+<p>我们可以利用概形的 <span class="tex">k</span>-有理点：</p>
+<div class="tex">X(k)=\operatorname{Hom}_{\operatorname{Spec}k}
+(\operatorname{Spec}k,X)</div>
+<p>类似地：</p>
+<div class="tex">S(k)=\operatorname{Hom}_{\operatorname{Spec}k}
+(\operatorname{Spec}k,S)</div>
+<p>对于任何域 <span class="tex">k</span>，有自然双射：</p>
+<div class="tex">S(k)\cong k^2</div>
+<p>以及：</p>
+<div class="tex">X(k)\cong
+\{(a_0,b_0,x_0,y_0)\in k^4
+\mid y_0^2=x_0^3+a_0x_0+b_0\}</div>
+<p>态射 <span class="tex">f:X\to S</span> 诱导：</p>
+<div class="tex">f(k):X(k)\to S(k)</div>
+<p>在上述自然双射下，它恰好是：</p>
+<div class="tex">\boxed{
+f(k)(a_0,b_0,x_0,y_0)=(a_0,b_0)
+}</div>
+<p>这里的 <span class="tex">f(k)</span> 才是严格意义上由概形态射诱导的坐标投影。</p>
+<p>注意，<span class="tex">X(k)</span> 与 <span class="tex">X=\operatorname{Spec}R</span> 不是同一个集合。</p>
+<h4>总结</h4>
+<p>我们现在可以区分三个层次：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>数学表达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>坐标环同态</td>
+<td><span class="tex">\varphi:k[a,b]\to R</span></td>
+</tr>
+<tr>
+<td>概形态射</td>
+<td><span class="tex">f=\operatorname{Spec}\varphi:X\to S</span></td>
+</tr>
+<tr>
+<td>在素理想上的作用</td>
+<td><span class="tex">f(\mathfrak q)=\varphi^{-1}(\mathfrak q)</span></td>
+</tr>
+<tr>
+<td>在 <span class="tex">k</span>-有理点上的作用</td>
+<td><span class="tex">(a_0,b_0,x_0,y_0)\mapsto(a_0,b_0)</span></td>
+</tr>
+</tbody></table></div>
+<p>其中真正定义概形态射的是环同态及其诱导的结构。</p>
+<p>这里要区分两种点。<strong>概形上的点与普通代数方程的解不是同一个概念。</strong></p>
+<p>这也引出一个更深的问题：既然仿射概形的态射可以完全由坐标环同态定义，为什么现代代数几何还要引入素谱、Zariski 拓扑和结构层，而不直接在交换环范畴中研究所有问题？这个问题涉及概形理论的核心动机。</p>
+<h2>基变换的严格定义</h2>
+<p>设有两个概形态射：</p>
+<div class="tex">f:X\longrightarrow S</div>
+<div class="tex">g:S'\longrightarrow S</div>
+<p>那么沿着 <span class="tex">g</span> 对 <span class="tex">X</span> 进行基变换，定义为：</p>
+<div class="tex">\boxed{X_{S'}=X\times_S S'}</div>
+<p>它与原来的概形组成一个交换图：</p>
+<div class="diagram"><img src="figures/dialogue-f80e127be7dd4952.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 190&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g font-size=&quot;19&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;70&quot; y=&quot;36&quot;&gt;X ×ₛ S′&lt;/text&gt;&lt;text x=&quot;267&quot; y=&quot;36&quot;&gt;X&lt;/text&gt;&lt;text x=&quot;70&quot; y=&quot;156&quot;&gt;S′&lt;/text&gt;&lt;text x=&quot;267&quot; y=&quot;156&quot;&gt;S&lt;/text&gt;&lt;/g&gt;&lt;g stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M130 29 H235&quot; /&gt;&lt;path d=&quot;M227 24 L235 29 L227 34&quot; /&gt;&lt;path d=&quot;M70 52 V135&quot; /&gt;&lt;path d=&quot;M65 127 L70 135 L75 127&quot; /&gt;&lt;path d=&quot;M267 52 V135&quot; /&gt;&lt;path d=&quot;M262 127 L267 135 L272 127&quot; /&gt;&lt;path d=&quot;M95 150 H235&quot; /&gt;&lt;path d=&quot;M227 145 L235 150 L227 155&quot; /&gt;&lt;/g&gt;&lt;g font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;&lt;text x=&quot;176&quot; y=&quot;19&quot;&gt;p₁&lt;/text&gt;&lt;text x=&quot;77&quot; y=&quot;98&quot;&gt;f′&lt;/text&gt;&lt;text x=&quot;277&quot; y=&quot;98&quot;&gt;f&lt;/text&gt;&lt;text x=&quot;164&quot; y=&quot;141&quot;&gt;g&lt;/text&gt;&lt;/g&gt;&lt;path d=&quot;M114 57 V72 H129&quot; fill=&quot;none&quot; stroke=&quot;#2386c8&quot; stroke-width=&quot;2&quot; /&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>基变换的笛卡尔方块（Cartesian square）。左上角是纤维积。</p>
+<p>满足：</p>
+<div class="tex">f\circ p_1=g\circ f'</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">p_1:X_{S'}\to X</span> 是投影到原空间的态射。</li>
+<li><span class="tex">f':X_{S'}\to S'</span> 是基变换后的结构态射。</li>
+</ul>
+<p>这里有个重要区别：</p>
+<p><strong>基变换不是简单地把 <span class="tex">S</span> 替换成 <span class="tex">S'</span>，还必须相应地构造 <span class="tex">X_{S'}</span>。</strong></p>
+<h3>纤维积的泛性质</h3>
+<p>为什么一定要使用纤维积？</p>
+<p>因为对于任何概形 <span class="tex">T</span>，如果有态射</p>
+<div class="tex">u:T\to X,\qquad v:T\to S'</div>
+<p>并且满足：</p>
+<div class="tex">f\circ u=g\circ v</div>
+<p>那么存在唯一态射：</p>
+<div class="tex">h:T\to X\times_S S'</div>
+<p>使两条投影分别等于 <span class="tex">u,v</span>。</p>
+<p>即：</p>
+<div class="tex">\boxed{
+\operatorname{Hom}(T,X\times_S S')
+\cong
+\operatorname{Hom}(T,X)
+\times_{\operatorname{Hom}(T,S)}
+\operatorname{Hom}(T,S')
+}</div>
+<p>这个泛性质说明，纤维积是同时满足两个映射相容条件的通用几何对象。</p>
+<h3>把纤维积的箭头反向，得到什么？</h3>
+<h4>什么是推出（Pushout）？</h4>
 <p><strong>推出（Pushout）是范畴论中的一种通用构造，用于将两个具有共同来源的对象，以兼容的方式合并成一个新对象。</strong></p>
 <p>在代数几何中，推出非常重要，因为：</p>
 <div class="tex">\boxed{
@@ -713,7 +857,7 @@ X=\operatorname{Spec}
 }</div>
 <p>而由于 <span class="tex">\operatorname{Spec}</span> 是反变函子，交换环中的推出又对应仿射概形中的<strong>纤维积（Fiber Product）</strong>。</p>
 <p>下面先从直观例子理解，再给出严格定义。</p>
-<h4>一、推出的直观含义</h4>
+<h5>推出的直观含义</h5>
 <p>假设有三个集合：</p>
 <div class="tex">A=\{1,2\}</div>
 <div class="tex">B=\{1,2,3\},\qquad C=\{1,2,4\}</div>
@@ -735,8 +879,7 @@ P=(B\sqcup C)/\sim
 <p>生成。</p>
 <p>这个构造可以理解为：</p>
 <p><strong>先把两个对象放在一起，再按照共同来源所要求的关系进行粘合。</strong></p>
-<hr>
-<h4>二、推出的严格定义</h4>
+<h5>推出的严格定义</h5>
 <p>设 <span class="tex">\mathcal C</span> 是一个范畴，有两个态射：</p>
 <div class="tex">f:A\to B,\qquad g:A\to C</div>
 <p>我们希望找到对象 <span class="tex">P</span>，以及两个态射：</p>
@@ -749,7 +892,7 @@ P=(B\sqcup C)/\sim
 <p>但仅仅要求图交换，还不足以唯一确定 <span class="tex">P</span>。</p>
 <p>例如，把 <span class="tex">P</span> 换成一个更大的对象，有时也能满足交换条件。</p>
 <p>因此，需要添加一个条件，叫作<strong>泛性质（Universal Property）</strong>。</p>
-<h5>推出的泛性质</h5>
+<h6>推出的泛性质</h6>
 <p>对于任何对象 <span class="tex">Q</span>，假设存在态射：</p>
 <div class="tex">u:B\to Q,\qquad v:C\to Q</div>
 <p>且满足：</p>
@@ -764,8 +907,7 @@ P=(B\sqcup C)/\sim
 </blockquote>
 <p>所以 <span class="tex">P</span> 不是任意一种合并，而是一种<strong>具有通用性的合并</strong>。</p>
 <p>满足该泛性质的推出，在唯一同构的意义下确定。</p>
-<hr>
-<h4>三、为什么交换环中的推出是张量积？</h4>
+<h5>为什么交换环中的推出是张量积？</h5>
 <p>这部分与代数几何直接相关。</p>
 <p>设 <span class="tex">A,B,C</span> 都是含幺交换环，并且有保幺环同态：</p>
 <div class="tex">f:A\to B,\qquad g:A\to C</div>
@@ -789,7 +931,7 @@ f(a)\otimes1=1\otimes g(a)
 }</div>
 <p>也就是说，来自 <span class="tex">B</span> 和 <span class="tex">C</span> 的两个 <span class="tex">A</span> 的像，在张量积中被识别为相同元素。</p>
 <p>这与前面集合推出中的“沿公共部分粘合”非常类似。</p>
-<h5>验证泛性质</h5>
+<h6>验证泛性质</h6>
 <p>假设有任意交换环 <span class="tex">Q</span>，以及两个环同态：</p>
 <div class="tex">u:B\to Q,\qquad v:C\to Q</div>
 <p>它们在 <span class="tex">A</span> 上相容，即：</p>
@@ -807,8 +949,7 @@ B\otimes_A C
 \text{ 是 }B,C\text{ 在 }A\text{ 上的推出}
 }</div>
 <p>注意，这里强调的是<strong>交换环范畴</strong>。在非交换环范畴中，推出通常是带合并关系的自由积，而不再是普通的张量积。</p>
-<hr>
-<h4>四、一个具体计算例子</h4>
+<h5>一个具体计算例子</h5>
 <p>考虑：</p>
 <div class="tex">A=k[t]</div>
 <div class="tex">B=\frac{k[t,x]}{(x^2-t)}</div>
@@ -838,8 +979,7 @@ P\cong\frac{k[x]}{(x^2-2)}
 }</div>
 <p><strong>从代数角度看，我们通过推出，把“方程 <span class="tex">x^2=t</span>”与“条件 <span class="tex">t=2</span>”合并了。</strong></p>
 <p>这正是基变换中的核心操作。</p>
-<hr>
-<h4>五、为什么推出对应代数几何中的纤维积？</h4>
+<h5>为什么推出对应代数几何中的纤维积？</h5>
 <p>在仿射概形与交换环之间，有一个重要关系：</p>
 <div class="tex">R\longmapsto\operatorname{Spec}R</div>
 <p>这个对应会反转态射的方向。</p>
@@ -865,10 +1005,9 @@ C&amp;\longrightarrow&amp;B\otimes_A C
 \times_{\operatorname{Spec}A}
 \operatorname{Spec}C
 }</div>
-<p>这就是你前面学习的基变换公式。</p>
+<p>这就是前面介绍的基变换公式。</p>
 <p>由于 <span class="tex">\operatorname{Spec}</span> 反转箭头方向，它将交换环的推出泛性质转化为仿射概形的拉回（纤维积）泛性质。</p>
-<hr>
-<h4>六、推出与拉回（Pullback）的区别</h4>
+<h5>推出与拉回（Pullback）的区别</h5>
 <p>推出和拉回是两个互相对偶的概念。</p>
 <p>推出 Pushout</p>
 <div class="diagram"><img src="figures/dialogue-d384f761e3a4ced9.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 142 120&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g stroke=&quot;#278aca&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M71 14 L19 58 M19 58 L25 48&quot; /&gt;&lt;path d=&quot;M71 14 L123 58 M123 58 L111 54&quot; /&gt;&lt;path d=&quot;M19 67 L71 109 M71 109 L59 105&quot; /&gt;&lt;path d=&quot;M123 67 L71 109 M71 109 L83 105&quot; /&gt;&lt;/g&gt;&lt;g fill=&quot;currentColor&quot; font-size=&quot;14&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;71&quot; y=&quot;11&quot;&gt;A&lt;/text&gt;&lt;text x=&quot;13&quot; y=&quot;65&quot;&gt;B&lt;/text&gt;&lt;text x=&quot;129&quot; y=&quot;65&quot;&gt;C&lt;/text&gt;&lt;text x=&quot;71&quot; y=&quot;120&quot;&gt;P&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
@@ -913,8 +1052,7 @@ C&amp;\longrightarrow&amp;B\otimes_A C
 </tr>
 </tbody></table></div>
 <p>注意，<strong>交换环中的纤维积环 <span class="tex">B\times_A C</span></strong> 与 <strong>概形的纤维积 <span class="tex">\operatorname{Spec}B\times_{\operatorname{Spec}A}\operatorname{Spec}C</span></strong> 是不同类型的构造，不能混淆。</p>
-<hr>
-<h4>七、最深层的理解：推出是一种余极限</h4>
+<h5>最深层的理解：推出是一种余极限</h5>
 <p>在范畴论中：</p>
 <ul>
 <li>拉回（Pullback）是一种极限（Limit）。</li>
@@ -944,7 +1082,7 @@ C&amp;\longrightarrow&amp;B\otimes_A C
 <li>拉回中的 <span class="tex">P</span> 出现在第二个位置，即态射指向 <span class="tex">P</span>。</li>
 </ul>
 <p>这就是范畴论中的<strong>对偶原理</strong>：把所有态射的方向反过来，推出就变成拉回。</p>
-<h4>总结</h4>
+<h5>总结</h5>
 <p>在目前学习代数几何的背景下，最值得掌握的是这三个公式：</p>
 <p><strong>1. 推出的泛性质：</strong></p>
 <div class="tex">\operatorname{Hom}(P,Q)
@@ -964,455 +1102,106 @@ C&amp;\longrightarrow&amp;B\otimes_A C
 }</div>
 <p>这三个公式把<strong>范畴论的泛性质、交换代数的张量积、代数几何的基变换</strong>连接了起来。</p>
 <p>进一步学习时，最值得深入的是：<strong>为什么张量积能够同时表示“线性关系的平衡化”和“交换环的推出”？</strong> 这能够帮助你从根本上理解张量积为何在代数几何中无处不在。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>这里的参数是两个数 <span class="tex">a,b</span>，所以参数空间可以取为二维仿射空间：</p>
-<div class="tex">\boxed{S=\mathbb A_k^2=\operatorname{Spec}k[a,b]}</div>
-<p>  这句什么意思</p>
-<p><strong>回答</strong></p>
-<p>这句话：</p>
-<div class="tex">\boxed{S=\mathbb A_k^2=\operatorname{Spec}k[a,b]}</div>
-<p>表达的是：</p>
-<p><strong>把两个参数 <span class="tex">a,b</span> 的所有可能取值，组织成一个二维代数几何空间 <span class="tex">S</span>。这个空间在代数几何中称为二维仿射空间。</strong></p>
-<p>这里有三个概念需要区分：</p>
-<ol>
-<li>参数对 <span class="tex">(a,b)</span>。</li>
-<li>二维仿射空间 <span class="tex">\mathbb A_k^2</span>。</li>
-<li>多项式环的素谱 <span class="tex">\operatorname{Spec}k[a,b]</span>。</li>
-</ol>
-<h4>一、为什么两个参数对应二维空间？</h4>
-<p>考虑方程：</p>
-<div class="tex">y^2=x^3+ax+b</div>
-<p>其中 <span class="tex">a,b</span> 是两个可以独立变化的参数。</p>
-<p>假设 <span class="tex">k=\mathbb R</span>，那么：</p>
-<div class="tex">(a,b)\in\mathbb R^2</div>
-<p>例如：</p>
-<div class="tex">(0,1),\quad (1,2),\quad (-1,3)</div>
-<p>每一对参数确定一个方程。</p>
-<p>我们可以用平面上的点来表示参数：</p>
-<div class="diagram"><img src="figures/dialogue-7df5fa6f3fe72553.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 230&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;defs&gt;&lt;pattern id=&quot;gridab&quot; width=&quot;30&quot; height=&quot;30&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;path d=&quot;M30 0 H0 V30&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;.10&quot; stroke-width=&quot;0.7&quot; /&gt;&lt;/pattern&gt;&lt;/defs&gt;&lt;rect x=&quot;36&quot; y=&quot;14&quot; width=&quot;275&quot; height=&quot;193&quot; fill=&quot;url(#gridab)&quot; rx=&quot;3&quot; /&gt;&lt;path d=&quot;M36 159 H323 M168 214 V12&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;path d=&quot;M316 155 L324 159 L316 163 M164 19 L168 11 L172 19&quot; stroke=&quot;currentColor&quot; fill=&quot;none&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;g fill=&quot;currentColor&quot; font-size=&quot;13&quot;&gt;&lt;text x=&quot;324&quot; y=&quot;176&quot;&gt;a&lt;/text&gt;&lt;text x=&quot;180&quot; y=&quot;16&quot;&gt;b&lt;/text&gt;&lt;text x=&quot;154&quot; y=&quot;176&quot;&gt;0&lt;/text&gt;&lt;/g&gt;&lt;g stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 4&quot; fill=&quot;none&quot; opacity=&quot;.7&quot;&gt;&lt;path d=&quot;M198 99 H168 V159&quot; stroke=&quot;#3189c6&quot; /&gt;&lt;path d=&quot;M228 69 H168 V159&quot; stroke=&quot;#3189c6&quot; /&gt;&lt;path d=&quot;M138 69 H168 V159&quot; stroke=&quot;#3189c6&quot; /&gt;&lt;/g&gt;&lt;g fill=&quot;#3189c6&quot;&gt;&lt;circle cx=&quot;198&quot; cy=&quot;99&quot; r=&quot;5&quot; /&gt;&lt;circle cx=&quot;228&quot; cy=&quot;69&quot; r=&quot;5&quot; /&gt;&lt;circle cx=&quot;138&quot; cy=&quot;69&quot; r=&quot;5&quot; /&gt;&lt;/g&gt;&lt;g font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;&lt;text x=&quot;206&quot; y=&quot;92&quot;&gt;(1, 2)&lt;/text&gt;&lt;text x=&quot;235&quot; y=&quot;65&quot;&gt;(2, 3)&lt;/text&gt;&lt;text x=&quot;54&quot; y=&quot;60&quot;&gt;(-1, 3)&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+<h2>仿射概形中的基变换：张量积</h2>
+<p>这是理解基变换最重要的代数部分。</p>
+<p>假设：</p>
+<div class="tex">S=\operatorname{Spec}A</div>
+<div class="tex">X=\operatorname{Spec}B</div>
+<div class="tex">S'=\operatorname{Spec}A'</div>
+<p>其中态射 <span class="tex">X\to S</span> 与 <span class="tex">S'\to S</span> 分别由环同态</p>
+<div class="tex">A\to B,\qquad A\to A'</div>
+<p>诱导。</p>
+<p>那么：</p>
+<div class="tex">\boxed{
+X\times_S S'
+=
+\operatorname{Spec}(B\otimes_A A')
+}</div>
+<p>这说明：</p>
+<p><strong>几何上的基变换，对应代数上的张量积。</strong></p>
+<p>为什么是张量积？</p>
+<p>因为在交换环范畴中，<span class="tex">B\otimes_A A'</span> 是 <span class="tex">B</span> 和 <span class="tex">A'</span> 在公共环 <span class="tex">A</span> 上的推出（pushout）：</p>
+<div class="diagram"><img src="figures/dialogue-fc67c1826ecfa4e7.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 310 170&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;currentColor&quot; font-size=&quot;18&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;64&quot; y=&quot;27&quot;&gt;A&lt;/text&gt;&lt;text x=&quot;244&quot; y=&quot;27&quot;&gt;B&lt;/text&gt;&lt;text x=&quot;64&quot; y=&quot;145&quot;&gt;A′&lt;/text&gt;&lt;text x=&quot;244&quot; y=&quot;145&quot;&gt;B ⊗ₐ A′&lt;/text&gt;&lt;/g&gt;&lt;g stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M83 21 H213 M205 16 L213 21 L205 26&quot; /&gt;&lt;path d=&quot;M64 37 V120 M59 112 L64 120 L69 112&quot; /&gt;&lt;path d=&quot;M244 37 V120 M239 112 L244 120 L249 112&quot; /&gt;&lt;path d=&quot;M84 139 H176 M168 134 L176 139 L168 144&quot; /&gt;&lt;/g&gt;&lt;/svg&gt;
 </code></pre></div>
-<p>参数空间的直观模型：横坐标为 <span class="tex">a</span>，纵坐标为 <span class="tex">b</span>，每个点对应一个确定的方程。</p>
-<p>因此，参数空间从直观上就是一个平面。</p>
-<p>我们把这个平面记为：</p>
-<div class="tex">S=\mathbb A_{\mathbb R}^2</div>
-<p>这里：</p>
-<ul>
-<li><span class="tex">\mathbb A</span> 表示仿射空间（Affine Space）。</li>
-<li>上标 <span class="tex">2</span> 表示维数为 2。</li>
-<li>下标 <span class="tex">\mathbb R</span> 表示空间定义在实数域上。</li>
-</ul>
-<p>一般地，如果基础域是 <span class="tex">k</span>，就写成：</p>
-<div class="tex">\mathbb A_k^2</div>
-<hr>
-<h4>二、为什么二维仿射空间等于 <span class="tex">\operatorname{Spec}k[a,b]</span>？</h4>
-<p>这是现代代数几何的一个基本定义：</p>
-<div class="tex">\boxed{
-\mathbb A_k^n:=\operatorname{Spec}k[x_1,\ldots,x_n]
-}</div>
-<p>因此：</p>
-<div class="tex">\mathbb A_k^2=\operatorname{Spec}k[a,b]</div>
-<p>但是这个定义为什么合理？</p>
-<p>因为 <span class="tex">k[a,b]</span> 可以理解为二维仿射空间上的<strong>多项式函数环</strong>。</p>
-<p>例如：</p>
-<div class="tex">f(a,b)=a^2+ab+3b</div>
-<p>对于每一组参数 <span class="tex">(a_0,b_0)</span>，都可以计算：</p>
-<div class="tex">f(a_0,b_0)=a_0^2+a_0b_0+3b_0</div>
-<p>所有这样的多项式构成一个交换环：</p>
-<div class="tex">k[a,b]</div>
-<p>代数几何的核心思想之一，就是通过空间上的函数来研究空间。</p>
-<p>因此我们从多项式环出发，构造对应的几何空间：</p>
-<div class="tex">k[a,b]\quad\longmapsto\quad\operatorname{Spec}k[a,b]</div>
-<p>这个构造得到的就是二维仿射概形。</p>
-<h4>三、Spec 中的点究竟是什么？</h4>
-<p>这里有一个需要特别注意的区别。</p>
-<p>通常我们认为平面上的点是：</p>
-<div class="tex">(a_0,b_0)</div>
-<p>但是：</p>
-<div class="tex">\operatorname{Spec}k[a,b]</div>
-<p>的点，严格来说是 <span class="tex">k[a,b]</span> 的<strong>素理想</strong>。</p>
-<p>例如，当 <span class="tex">k=\mathbb C</span> 时，普通点 <span class="tex">(1,2)</span> 对应极大理想：</p>
-<div class="tex">\boxed{
-\mathfrak m_{(1,2)}=(a-1,b-2)
-}</div>
-<p>为什么？</p>
-<p>因为这个理想中的多项式都在 <span class="tex">(1,2)</span> 处取值为零。</p>
-<p>一般地：</p>
-<div class="tex">(a_0,b_0)
-\quad\longleftrightarrow\quad
-(a-a_0,b-b_0)</div>
-<p>当 <span class="tex">k</span> 是代数闭域时，Hilbert 零点定理告诉我们：</p>
-<p><strong><span class="tex">\operatorname{Spec}k[a,b]</span> 的所有闭点，恰好对应 <span class="tex">k^2</span> 中的普通点。</strong></p>
-<p>但是，Spec 比普通平面包含更多的点。</p>
-<p>例如：</p>
-<div class="tex">(a)\subset k[a,b]</div>
-<p>也是素理想。</p>
-<p>它对应什么？</p>
-<p>它对应直线：</p>
-<div class="tex">a=0</div>
-<p>的<strong>泛点（Generic Point）</strong>。</p>
-<p>类似地：</p>
-<div class="tex">(0)\subset k[a,b]</div>
-<p>也是素理想，代表整个不可约仿射平面的泛点。</p>
-<p>所以：</p>
-<div class="tex">\boxed{
-\operatorname{Spec}k[a,b]\neq k^2
-}</div>
-<p>严格来说，左侧是带有 Zariski 拓扑和结构层的概形；右侧只是普通的坐标点集合。</p>
-<p>二者密切相关，但不能直接当作同一个集合。</p>
-<hr>
-<h4>四、为什么要把参数空间定义得如此复杂？</h4>
-<p>你可能会问：</p>
-<p>既然 <span class="tex">a,b</span> 就是两个参数，直接使用 <span class="tex">k^2</span> 不就可以了吗？</p>
-<p>对于简单地代入参数求解，确实可以。</p>
-<p>但是代数几何希望研究的不只是各个参数值，还要研究：</p>
-<ul>
-<li>参数满足某些多项式方程时，对应的曲线族。</li>
-<li>一般参数和特殊参数之间的关系。</li>
-<li>参数变化时曲线是否光滑。</li>
-<li>参数空间与其他代数空间之间的态射。</li>
-<li>曲线族在基变换下如何变化。</li>
-</ul>
-<p>例如，对于</p>
-<div class="tex">y^2=x^3+ax+b</div>
-<p>假设 <span class="tex">k</span> 的特征不为 <span class="tex">2,3</span>，曲线发生奇异的条件是：</p>
-<div class="tex">4a^3+27b^2=0</div>
-<p>因此，在参数空间 <span class="tex">S</span> 内，有一个特殊的闭子概形：</p>
-<div class="tex">D=V(4a^3+27b^2)</div>
-<p>它的底层点集包含所有满足这个方程的参数点。</p>
-<p>在这些参数处，相应的曲线出现奇点。</p>
-<p>我们甚至可以把整个曲线族限制到 <span class="tex">D</span> 上，这恰好就是一次基变换：</p>
-<div class="tex">X_D=X\times_S D</div>
-<p>这说明把参数空间看作概形，而不只是普通坐标集合，可以让我们直接使用代数几何的方法研究参数之间的几何关系。</p>
-<hr>
-<h4>五、再区分一下参数空间与曲线空间</h4>
-<p>在这个例子里：</p>
-<div class="tex">\underbrace{S=\operatorname{Spec}k[a,b]}_{\text{二维参数空间}}</div>
-<p>而：</p>
-<div class="tex">\underbrace{
-X=\operatorname{Spec}
-\frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}
-}_{\text{三维总空间}}</div>
-<p>两者之间有态射：</p>
-<div class="tex">f:X\to S</div>
-<p>其直观含义是：</p>
-<div class="tex">(a,b,x,y)\longmapsto(a,b)</div>
-<p>固定参数 <span class="tex">(a_0,b_0)</span> 后，对应的曲线是：</p>
-<div class="tex">X_{(a_0,b_0)}
-=
-\operatorname{Spec}
-\frac{k[x,y]}{(y^2-x^3-a_0x-b_0)}</div>
-<p>所以三者分别是：</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>对象</th>
-<th>含义</th>
-<th>维数</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">S</span></td>
-<td>参数 <span class="tex">a,b</span> 的空间</td>
-<td>2</td>
-</tr>
-<tr>
-<td><span class="tex">X</span></td>
-<td>所有参数和曲线点组成的总空间</td>
-<td>3</td>
-</tr>
-<tr>
-<td><span class="tex">X_s</span></td>
-<td>某个固定参数对应的曲线</td>
-<td>1</td>
-</tr>
-</tbody></table></div>
-<p>这里还有一个容易混淆的地方：在参数空间里，<span class="tex">a,b</span> 是坐标函数；而在某个固定参数点处，<span class="tex">a_0,b_0</span> 才是具体的数值。</p>
-<h4>六、总结</h4>
-<div class="tex">\boxed{
-S=\mathbb A_k^2=\operatorname{Spec}k[a,b]
-}</div>
-<p>实际上是在用三种语言描述同一个对象：</p>
-<ul>
-<li><strong>参数语言</strong>：有两个独立变化的参数 <span class="tex">a,b</span>。</li>
-<li><strong>几何语言</strong>：它们构成一个二维仿射空间 <span class="tex">\mathbb A_k^2</span>。</li>
-<li><strong>交换代数语言</strong>：这个仿射空间由多项式环 <span class="tex">k[a,b]</span> 的素谱构造。</li>
-</ul>
-<p>最关键的思想是：</p>
-<div class="tex">\boxed{
-\text{几何空间}\quad\longleftrightarrow\quad\text{多项式函数环}
-}</div>
-<p>而 <span class="tex">\operatorname{Spec}</span> 就是从交换环构造仿射概形的基本方法。</p>
-<p>下一步最值得弄清楚的是：<strong>为什么一个素理想可以被看成几何空间中的一个点，尤其是为什么整条直线也能对应一个泛点？</strong> 这是理解概形与经典代数簇区别的关键。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>两者之间有态射：</p>
-<div class="tex">f:X\to S</div>
-<p>其直观含义是：</p>
-<div class="tex">(a,b,x,y)\longmapsto(a,b)</div>
-<p> 这个态射不对啊，前后两个 变量都不是对应空间内的元素</p>
-<p><strong>回答</strong></p>
-<p>你指出的问题是正确的。我之前写的</p>
-<div class="tex">f:(a,b,x,y)\longmapsto(a,b)</div>
-<p><strong>并不是概形态射 <span class="tex">f:X\to S</span> 的严格定义，而只是它在 <span class="tex">k</span>-有理点上的坐标表达。</strong></p>
-<p>因为：</p>
-<div class="tex">X=\operatorname{Spec}R,\qquad S=\operatorname{Spec}A</div>
-<p>其中</p>
-<div class="tex">A=k[a,b]</div>
-<div class="tex">R=\frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}</div>
-<p>而 <span class="tex">\operatorname{Spec}</span> 的元素是<strong>素理想</strong>，并不是变量组成的元组。</p>
-<p>下面严格构造这个态射。</p>
-<h4>一、首先明确两个空间的元素</h4>
-<p>根据定义：</p>
-<div class="tex">S=\operatorname{Spec}A
-=\{\mathfrak p\subseteq A\mid\mathfrak p\text{ 是素理想}\}</div>
-<p>以及</p>
-<div class="tex">X=\operatorname{Spec}R
-=\{\mathfrak q\subseteq R\mid\mathfrak q\text{ 是素理想}\}</div>
-<p>因此，态射的底层集合映射应该是：</p>
-<div class="tex">f:\operatorname{Spec}R\to\operatorname{Spec}A</div>
-<p>即：</p>
-<div class="tex">\boxed{f:\mathfrak q\longmapsto\mathfrak p}</div>
-<p>其中 <span class="tex">\mathfrak q</span> 是 <span class="tex">R</span> 的素理想，<span class="tex">\mathfrak p</span> 是 <span class="tex">A</span> 的素理想。</p>
-<p>那么，<span class="tex">\mathfrak p</span> 应该如何由 <span class="tex">\mathfrak q</span> 确定？</p>
-<h4>二、由环同态构造概形态射</h4>
-<p>首先，有自然的环同态：</p>
-<div class="tex">\varphi:A\longrightarrow R</div>
-<p>具体地：</p>
-<div class="tex">\varphi(a)=\overline a,\qquad
-\varphi(b)=\overline b</div>
-<p>这里 <span class="tex">\overline a,\overline b</span> 表示多项式在商环 <span class="tex">R</span> 中的等价类。</p>
-<p>对于任意素理想：</p>
-<div class="tex">\mathfrak q\in\operatorname{Spec}R</div>
-<p>定义：</p>
-<div class="tex">\boxed{
-f(\mathfrak q)=\varphi^{-1}(\mathfrak q)
-}</div>
-<p>也就是：</p>
-<div class="tex">f(\mathfrak q)
-=
-\{h\in A\mid\varphi(h)\in\mathfrak q\}</div>
-<p>因为环同态下素理想的原像仍然是素理想，所以：</p>
-<div class="tex">f(\mathfrak q)\in\operatorname{Spec}A</div>
-<p>这样就得到了严格的集合映射。</p>
-<p>加上相应的结构层态射，才得到完整的概形态射：</p>
-<div class="tex">\boxed{
-f=\operatorname{Spec}\varphi:
-\operatorname{Spec}R\to\operatorname{Spec}A
-}</div>
-<p>在这里，态射 <span class="tex">f</span> 由环同态 <span class="tex">\varphi</span> 完全确定。</p>
-<hr>
-<h4>三、为什么它又能写成坐标投影？</h4>
-<p>现在假设 <span class="tex">k</span> 是代数闭域，并考虑 <span class="tex">X</span> 中的一个闭点。</p>
-<p>取一组满足方程的数值：</p>
-<div class="tex">(a_0,b_0,x_0,y_0)\in k^4</div>
-<p>满足：</p>
-<div class="tex">y_0^2=x_0^3+a_0x_0+b_0</div>
-<p>它对应 <span class="tex">R</span> 的极大理想：</p>
-<div class="tex">\mathfrak q=
-(\overline a-a_0,\overline b-b_0,
-\overline x-x_0,\overline y-y_0)</div>
-<p>计算其在 <span class="tex">\varphi</span> 下的原像：</p>
-<div class="tex">\varphi^{-1}(\mathfrak q)
-=(a-a_0,b-b_0)</div>
-<p>因此：</p>
-<div class="tex">\boxed{
-f(\mathfrak q)=(a-a_0,b-b_0)
-}</div>
-<p>而右侧正是 <span class="tex">S</span> 中对应坐标 <span class="tex">(a_0,b_0)</span> 的闭点。</p>
-<p>所以在闭点与坐标元组的对应关系下，我们才可以写：</p>
-<div class="tex">(a_0,b_0,x_0,y_0)\mapsto(a_0,b_0)</div>
-<p>这只是严格定义在坐标表示下的结果。</p>
-<h4>四、对于非闭点，坐标投影不再适用</h4>
-<p>例如，考虑 <span class="tex">R</span> 的零理想：</p>
-<div class="tex">\mathfrak q=(0)</div>
-<p>由于 <span class="tex">R\cong k[a,x,y]</span> 是整环，<span class="tex">(0)</span> 是素理想。</p>
-<p>它是整个不可约概形 <span class="tex">X</span> 的泛点。</p>
-<p>通过严格定义：</p>
-<div class="tex">f((0))=\varphi^{-1}((0))</div>
-<p>又由于 <span class="tex">\varphi</span> 是单射：</p>
-<div class="tex">\boxed{f((0))=(0)}</div>
-<p>右侧是 <span class="tex">S</span> 的泛点。</p>
-<p>这个映射显然无法通过某个具体的四元组 <span class="tex">(a_0,b_0,x_0,y_0)</span> 来描述。</p>
-<p>因此，概形态射比普通的坐标映射更加一般。</p>
-<hr>
-<h4>五、这里有一个更本质的范畴论观点</h4>
-<p>在仿射概形范畴与交换环范畴之间，存在反变对应：</p>
-<div class="tex">\boxed{
-\operatorname{Hom}_{\mathrm{Sch}}
-(\operatorname{Spec}R,\operatorname{Spec}A)
+<p>环同态的推出图。由于 Spec 是反变函子，箭头反向后，就得到概形中的纤维积。</p>
+<p>因此，可以把两者记成一对对应关系：</p>
+<div class="tex">\begin{aligned}
+&amp;\text{概形：纤维积 }X\times_S S'\\
+&amp;\updownarrow\\
+&amp;\text{交换环：张量积 }B\otimes_A A'
+\end{aligned}</div>
+<h3>例子：改变方程的系数环</h3>
+<p>设</p>
+<div class="tex">B=\frac{A[x,y]}{(y^2-x^3-a)}</div>
+<p>其中 <span class="tex">a\in A</span>。</p>
+<p>假设有环同态：</p>
+<div class="tex">\varphi:A\to A'</div>
+<p>基变换后：</p>
+<div class="tex">B\otimes_A A'
 \cong
-\operatorname{Hom}_{\mathrm{CRing}}(A,R)
-}</div>
-<p>因此，一个仿射概形态射：</p>
-<div class="tex">f:X\to S</div>
-<p>实际上可以通过反方向的环同态：</p>
-<div class="tex">f^\#:A\to R</div>
-<p>来定义。</p>
-<p>这与普通集合之间的映射不同。</p>
-<p>普通集合映射是直接规定每个元素去哪里；而仿射概形态射可以通过指定坐标环上的同态来构造。</p>
-<p>更进一步，态射在所有素理想上的作用由这个环同态自动确定。</p>
-<hr>
-<h4>六、还有一种更严格地表达“坐标投影”的方法</h4>
-<p>我们可以利用概形的 <span class="tex">k</span>-有理点：</p>
-<div class="tex">X(k)=\operatorname{Hom}_{\operatorname{Spec}k}
-(\operatorname{Spec}k,X)</div>
-<p>类似地：</p>
-<div class="tex">S(k)=\operatorname{Hom}_{\operatorname{Spec}k}
-(\operatorname{Spec}k,S)</div>
-<p>对于任何域 <span class="tex">k</span>，有自然双射：</p>
-<div class="tex">S(k)\cong k^2</div>
-<p>以及：</p>
-<div class="tex">X(k)\cong
-\{(a_0,b_0,x_0,y_0)\in k^4
-\mid y_0^2=x_0^3+a_0x_0+b_0\}</div>
-<p>态射 <span class="tex">f:X\to S</span> 诱导：</p>
-<div class="tex">f(k):X(k)\to S(k)</div>
-<p>在上述自然双射下，它恰好是：</p>
+\frac{A'[x,y]}{(y^2-x^3-\varphi(a))}</div>
+<p>这意味着基变换会将原来的系数通过 <span class="tex">\varphi</span> 映射到新的系数环。</p>
+<p>注意：这里的 <span class="tex">x,y</span> 仍是变量，变化的是它们所在的基环。</p>
+<h2>最重要的特殊情况：底域扩张</h2>
+<p>设 <span class="tex">k\subseteq K</span> 是域扩张。</p>
+<p>一个定义在 <span class="tex">k</span> 上的代数簇 <span class="tex">X</span>，可以通过基变换得到定义在 <span class="tex">K</span> 上的代数簇：</p>
 <div class="tex">\boxed{
-f(k)(a_0,b_0,x_0,y_0)=(a_0,b_0)
+X_K=X\times_{\operatorname{Spec}k}\operatorname{Spec}K
 }</div>
-<p>这里的 <span class="tex">f(k)</span> 才是严格意义上由概形态射诱导的坐标投影。</p>
-<p>注意，<span class="tex">X(k)</span> 与 <span class="tex">X=\operatorname{Spec}R</span> 不是同一个集合。</p>
-<hr>
-<h4>总结</h4>
-<p>我们现在可以区分三个层次：</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>层次</th>
-<th>数学表达</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>坐标环同态</td>
-<td><span class="tex">\varphi:k[a,b]\to R</span></td>
-</tr>
-<tr>
-<td>概形态射</td>
-<td><span class="tex">f=\operatorname{Spec}\varphi:X\to S</span></td>
-</tr>
-<tr>
-<td>在素理想上的作用</td>
-<td><span class="tex">f(\mathfrak q)=\varphi^{-1}(\mathfrak q)</span></td>
-</tr>
-<tr>
-<td>在 <span class="tex">k</span>-有理点上的作用</td>
-<td><span class="tex">(a_0,b_0,x_0,y_0)\mapsto(a_0,b_0)</span></td>
-</tr>
-</tbody></table></div>
-<p>其中真正定义概形态射的是环同态及其诱导的结构。</p>
-<p>你指出的区别实际上非常关键：<strong>概形上的点与普通代数方程的解不是同一个概念。</strong></p>
-<p>这也引出一个更深的问题：既然仿射概形的态射可以完全由坐标环同态定义，为什么现代代数几何还要引入素谱、Zariski 拓扑和结构层，而不直接在交换环范畴中研究所有问题？这个问题涉及概形理论的核心动机。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>什么是坐标投影</p>
-<p><strong>回答</strong></p>
-<p><strong>坐标投影（Coordinate Projection）就是从一个具有多个坐标的空间中，保留其中一部分坐标、舍弃其余坐标的映射。</strong></p>
-<p>它首先是一个普通的数学概念，在代数几何中可以进一步定义为概形态射。</p>
-<h4>一、最简单的例子</h4>
-<p>考虑二维空间：</p>
-<div class="tex">\mathbb R^2=\{(x,y)\mid x,y\in\mathbb R\}</div>
-<p>定义映射：</p>
-<div class="tex">\pi:\mathbb R^2\to\mathbb R</div>
-<div class="tex">\boxed{\pi(x,y)=x}</div>
-<p>这个映射保留 <span class="tex">x</span> 坐标，舍弃 <span class="tex">y</span> 坐标，称为沿 <span class="tex">x</span> 坐标的投影。</p>
-<div class="diagram"><img src="figures/dialogue-5af8c54abfc72368.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 205&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;24&quot; y1=&quot;153&quot; x2=&quot;320&quot; y2=&quot;153&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;line x1=&quot;76&quot; y1=&quot;190&quot; x2=&quot;76&quot; y2=&quot;14&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;path d=&quot;M313 149 L320 153 L313 157 M72 21 L76 14 L80 21&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;text x=&quot;323&quot; y=&quot;165&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;60&quot; y=&quot;18&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;y&lt;/text&gt;&lt;circle cx=&quot;234&quot; cy=&quot;54&quot; r=&quot;5&quot; fill=&quot;#258bcc&quot; /&gt;&lt;circle cx=&quot;234&quot; cy=&quot;153&quot; r=&quot;5&quot; fill=&quot;#d59139&quot; /&gt;&lt;path d=&quot;M234 64 V143&quot; stroke=&quot;#d59139&quot; stroke-width=&quot;1.7&quot; stroke-dasharray=&quot;5 4&quot; /&gt;&lt;path d=&quot;M230 136 L234 144 L238 136&quot; stroke=&quot;#d59139&quot; fill=&quot;none&quot; stroke-width=&quot;1.7&quot; /&gt;&lt;text x=&quot;241&quot; y=&quot;48&quot; fill=&quot;currentColor&quot; font-size=&quot;13&quot;&gt;P = (2, 3)&lt;/text&gt;&lt;text x=&quot;239&quot; y=&quot;173&quot; fill=&quot;currentColor&quot; font-size=&quot;13&quot;&gt;π(P) = 2&lt;/text&gt;&lt;text x=&quot;89&quot; y=&quot;191&quot; fill=&quot;currentColor&quot; font-size=&quot;12&quot;&gt;投影到 x 轴&lt;/text&gt;&lt;/svg&gt;
-</code></pre></div>
-<p>例如：</p>
-<div class="tex">\pi(2,3)=2,\qquad \pi(2,5)=2</div>
-<p>虽然是两个不同的点，但它们有相同的 <span class="tex">x</span> 坐标，因此投影结果相同。</p>
-<h4>二、一般定义</h4>
-<p>考虑 <span class="tex">n</span> 维仿射空间：</p>
-<div class="tex">k^n=\{(x_1,\ldots,x_n)\mid x_i\in k\}</div>
-<p>选择其中 <span class="tex">m</span> 个坐标（例如前 <span class="tex">m</span> 个），定义：</p>
-<div class="tex">\boxed{
-\pi:k^n\to k^m
-}</div>
-<div class="tex">\pi(x_1,\ldots,x_n)
-=(x_1,\ldots,x_m)</div>
-<p>其中 <span class="tex">m\le n</span>。</p>
-<p>例如：</p>
-<div class="tex">\pi:k^4\to k^2</div>
-<div class="tex">\boxed{
-\pi(a,b,x,y)=(a,b)
-}</div>
-<p>这就是前面讨论参数空间时出现的坐标投影。</p>
-<p>注意，这里的输入输出都是坐标元组，即 <span class="tex">k^4</span> 和 <span class="tex">k^2</span> 中的元素。</p>
-<hr>
-<h4>三、在代数几何中，坐标投影如何定义？</h4>
-<p>你之前指出，概形</p>
-<div class="tex">\mathbb A_k^4=\operatorname{Spec}k[a,b,x,y]</div>
-<p>的元素是素理想，而不是四元组。</p>
-<p>因此，在概形范畴中，我们需要更严格地定义坐标投影。</p>
-<p>首先考虑自然的环嵌入：</p>
-<div class="tex">\varphi:k[a,b]\hookrightarrow k[a,b,x,y]</div>
-<p>它把关于 <span class="tex">a,b</span> 的多项式看作不依赖 <span class="tex">x,y</span> 的多项式。</p>
-<p>利用 <span class="tex">\operatorname{Spec}</span> 的反变性，得到概形态射：</p>
-<div class="tex">\boxed{
-\pi:\operatorname{Spec}k[a,b,x,y]
-\longrightarrow\operatorname{Spec}k[a,b]
-}</div>
-<p>它在素理想上的作用是：</p>
-<div class="tex">\boxed{
-\pi(\mathfrak q)=\varphi^{-1}(\mathfrak q)
-}</div>
-<p>如果把 <span class="tex">k[a,b]</span> 视为 <span class="tex">k[a,b,x,y]</span> 的子环，也可写成：</p>
-<div class="tex">\pi(\mathfrak q)=\mathfrak q\cap k[a,b]</div>
-<p>这才是概形层面坐标投影的严格表达。</p>
-<h5>为什么称为投影？</h5>
-<p>因为对于每个 <span class="tex">k</span>-有理点，诱导的映射确实是：</p>
-<div class="tex">(a_0,b_0,x_0,y_0)\mapsto(a_0,b_0)</div>
-<p>所以概形态射推广了普通坐标空间上的投影。</p>
-<hr>
-<h4>四、回到你的曲线族</h4>
-<p>之前的总空间是：</p>
-<div class="tex">X=\operatorname{Spec}
-\frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}</div>
-<p>它是 <span class="tex">\mathbb A_k^4</span> 的闭子概形。</p>
-<p>我们有两个态射：</p>
-<div class="tex">i:X\hookrightarrow\mathbb A_k^4</div>
-<p>以及：</p>
-<div class="tex">\pi:\mathbb A_k^4\to\mathbb A_k^2</div>
-<p>把它们复合：</p>
-<div class="tex">\boxed{
-f=\pi\circ i:X\to S
-}</div>
-<p>其中 <span class="tex">S=\mathbb A_k^2</span>。</p>
-<div class="diagram"><img src="figures/dialogue-ab951a7bc15774db.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 109&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot; font-size=&quot;18&quot;&gt;&lt;text x=&quot;31&quot; y=&quot;49&quot;&gt;X&lt;/text&gt;&lt;text x=&quot;162&quot; y=&quot;49&quot;&gt;𝔸⁴&lt;/text&gt;&lt;text x=&quot;305&quot; y=&quot;49&quot;&gt;S&lt;/text&gt;&lt;/g&gt;&lt;g stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M48 42 H139 M131 37 L139 42 L131 47&quot; /&gt;&lt;path d=&quot;M187 42 H283 M275 37 L283 42 L275 47&quot; /&gt;&lt;path d=&quot;M31 60 Q165 108 305 60&quot; stroke=&quot;#278aca&quot; stroke-dasharray=&quot;4 4&quot; /&gt;&lt;path d=&quot;M297 57 L305 60 L298 65&quot; stroke=&quot;#278aca&quot; /&gt;&lt;/g&gt;&lt;g font-size=&quot;13&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;94&quot; y=&quot;30&quot;&gt;i&lt;/text&gt;&lt;text x=&quot;234&quot; y=&quot;30&quot;&gt;π&lt;/text&gt;&lt;text x=&quot;168&quot; y=&quot;98&quot;&gt;f = π ∘ i&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
-</code></pre></div>
-<p>所以：</p>
-<p><strong><span class="tex">f</span> 是四维仿射空间的坐标投影限制到闭子概形 <span class="tex">X</span> 上得到的态射。</strong></p>
-<p>严格来说，<span class="tex">f</span> 未必称为整个空间上的坐标投影，但可以称为坐标投影在 <span class="tex">X</span> 上的限制。</p>
-<h4>五、坐标投影与纤维有什么关系？</h4>
-<p>考虑普通投影：</p>
-<div class="tex">\pi:k^2\to k,\qquad (x,y)\mapsto x</div>
-<p>固定 <span class="tex">x=c</span>，所有投影到 <span class="tex">c</span> 的点构成：</p>
-<div class="tex">\pi^{-1}(c)=\{(c,y)\mid y\in k\}</div>
-<p>这是一条直线。</p>
-<p>在之前的代数曲线族中：</p>
-<div class="tex">f:X\to S</div>
-<p>固定参数 <span class="tex">(a_0,b_0)</span>，我们得到对应的纤维：</p>
-<div class="tex">X_s=
+<p>如果</p>
+<div class="tex">X=\operatorname{Spec}\frac{k[x_1,\ldots,x_n]}{I}</div>
+<p>那么</p>
+<div class="tex">X_K=
 \operatorname{Spec}
-\frac{k[x,y]}{(y^2-x^3-a_0x-b_0)}</div>
-<p>它就是固定 <span class="tex">a,b</span> 后得到的代数曲线。</p>
-<p>因此，坐标投影将一个复杂的空间组织成许多纤维。</p>
-<hr>
-<p>总结起来：</p>
+\frac{K[x_1,\ldots,x_n]}{IK[x_1,\ldots,x_n]}</div>
+<p>直观地说，就是允许方程使用更大的域中的系数和坐标。</p>
+<h3>例子：实数域扩张到复数域</h3>
+<p>考虑：</p>
+<div class="tex">X=\operatorname{Spec}\frac{\mathbb R[x]}{(x^2+1)}</div>
+<p>在实数域上，方程</p>
+<div class="tex">x^2+1=0</div>
+<p>没有实数解。</p>
+<p>但将底域扩张到复数域：</p>
+<div class="tex">X_{\mathbb C}
+=
+X\times_{\operatorname{Spec}\mathbb R}
+\operatorname{Spec}\mathbb C</div>
+<p>得到：</p>
+<div class="tex">X_{\mathbb C}
+=
+\operatorname{Spec}
+\frac{\mathbb C[x]}{(x^2+1)}</div>
+<p>由于</p>
+<div class="tex">x^2+1=(x-i)(x+i)</div>
+<p>并且这两个因子互素，所以由中国剩余定理：</p>
+<div class="tex">\frac{\mathbb C[x]}{(x^2+1)}
+\cong
+\mathbb C\times\mathbb C</div>
+<p>因此：</p>
 <div class="tex">\boxed{
-\begin{aligned}
-\text{普通坐标投影：}\quad
-&amp;(a,b,x,y)\mapsto(a,b)\\[4pt]
-\text{概形坐标投影：}\quad
-&amp;\mathfrak q\mapsto\mathfrak q\cap k[a,b]
-\end{aligned}
+X_{\mathbb C}
+\cong
+\operatorname{Spec}\mathbb C
+\sqcup
+\operatorname{Spec}\mathbb C
 }</div>
-<p>前者作用于坐标元组，后者作用于素理想。两者并不矛盾，而是同一个几何思想在不同数学层次上的表达。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>概形论里 有坐标吗</p>
-<p><strong>回答</strong></p>
+<p>实数域上的点</p>
+<div class="diagram"><img src="figures/dialogue-d0a924df274c30f7.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 130 94&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;12&quot; y1=&quot;72&quot; x2=&quot;120&quot; y2=&quot;72&quot; stroke=&quot;currentColor&quot; /&gt;&lt;line x1=&quot;65&quot; y1=&quot;10&quot; x2=&quot;65&quot; y2=&quot;84&quot; stroke=&quot;currentColor&quot; /&gt;&lt;text x=&quot;65&quot; y=&quot;48&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;无实数解&lt;/text&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>无 <span class="tex">\mathbb R</span>-有理点</p>
+<p>复数域上的点</p>
+<div class="diagram"><img src="figures/dialogue-dd962346b18e3cba.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 130 94&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;12&quot; y1=&quot;47&quot; x2=&quot;120&quot; y2=&quot;47&quot; stroke=&quot;currentColor&quot; /&gt;&lt;line x1=&quot;65&quot; y1=&quot;8&quot; x2=&quot;65&quot; y2=&quot;86&quot; stroke=&quot;currentColor&quot; /&gt;&lt;circle cx=&quot;65&quot; cy=&quot;18&quot; r=&quot;5&quot; fill=&quot;#278aca&quot; /&gt;&lt;circle cx=&quot;65&quot; cy=&quot;76&quot; r=&quot;5&quot; fill=&quot;#278aca&quot; /&gt;&lt;text x=&quot;76&quot; y=&quot;21&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;i&lt;/text&gt;&lt;text x=&quot;76&quot; y=&quot;79&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;−i&lt;/text&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>两个不同的复数点</p>
+<p>这里需要区分两件事：</p>
+<ul>
+<li>原来的概形 <span class="tex">X</span> 并不是空概形。实际上 <span class="tex">\mathbb R[x]/(x^2+1)\cong\mathbb C</span>，所以 <span class="tex">X</span> 作为拓扑空间只有一个点。</li>
+<li>经过复数扩张后，<span class="tex">X_{\mathbb C}</span> 分裂为两个点。</li>
+</ul>
+<p>这也说明：<strong>基变换可能改变概形的连通性、不可约性以及点的结构。</strong></p>
+<p>这正是代数几何中研究*几何不可约性*、*几何连通性*时必须考虑底域扩张的原因。</p>
+<h2>取纤维之前，先弄清点的取值域</h2>
+<h3>一般概形能否选取坐标？</h3>
 <p><strong>有。概形论中存在坐标的概念，但它与微分几何中的局部坐标、欧氏空间中的坐标有所不同。</strong></p>
 <p>最关键的区别是：</p>
 <blockquote>
@@ -1424,7 +1213,7 @@ f=\pi\circ i:X\to S
 <li>坐标环（coordinate ring）</li>
 <li>仿射坐标（affine coordinates）</li>
 </ol>
-<h4>一、仿射概形中的坐标</h4>
+<h4>仿射概形中的坐标</h4>
 <p>考虑仿射概形：</p>
 <div class="tex">X=\mathbb A_k^2=\operatorname{Spec}k[x,y]</div>
 <p>这里的 <span class="tex">x,y</span> 可以称为<strong>坐标函数</strong>。</p>
@@ -1472,8 +1261,7 @@ f=\pi\circ i:X\to S
 \text{ 处取值于 }\kappa(\mathfrak p)
 }</div>
 <p>更精确地说，取值是函数的局部芽在剩余域中的像。</p>
-<hr>
-<h4>二、概形上的坐标不一定是全局的</h4>
+<h4>概形上的坐标不一定是全局的</h4>
 <p>考虑射影直线：</p>
 <div class="tex">X=\mathbb P_k^1</div>
 <p>它不能整体用一个仿射坐标来描述。</p>
@@ -1494,8 +1282,7 @@ f=\pi\circ i:X\to S
 <div class="tex">U\cong\operatorname{Spec}A</div>
 <p>这里 <span class="tex">A</span> 可以是任意交换环，并不要求它一定是多项式环。</p>
 <p>因此，<strong>每个概形都有仿射开覆盖，但并不是每个概形都能局部同构于仿射空间 <span class="tex">\mathbb A_k^n</span>。</strong></p>
-<hr>
-<h4>三、任意仿射概形都存在坐标吗？</h4>
+<h4>任意仿射概形都存在坐标吗？</h4>
 <p>考虑：</p>
 <div class="tex">X=\operatorname{Spec}A</div>
 <p>其中 <span class="tex">A</span> 是一个任意交换环。</p>
@@ -1518,8 +1305,7 @@ f=\pi\circ i:X\to S
 <p>它们作为抽象概形是同构的。</p>
 <p>所以：</p>
 <p><strong>坐标是一种描述概形的方法，而不是概形本身不可改变的属性。</strong></p>
-<hr>
-<h4>四、回到之前的曲线族</h4>
+<h4>回到之前的曲线族</h4>
 <p>我们之前定义：</p>
 <div class="tex">X=\operatorname{Spec}
 \frac{k[a,b,x,y]}{(y^2-x^3-ax-b)}</div>
@@ -1548,8 +1334,7 @@ f^\#(b)=\overline b
 <p>这比简单写成</p>
 <div class="tex">(a,b,x,y)\mapsto(a,b)</div>
 <p>更加符合概形论的语言。</p>
-<hr>
-<h4>五、一个更本质的认识</h4>
+<h4>一个更本质的认识</h4>
 <p>在传统解析几何中，我们通常先有点，再定义坐标函数：</p>
 <div class="tex">\text{点}\longrightarrow\text{坐标值}</div>
 <p>而在仿射概形论中，我们可以先给出一个交换环 <span class="tex">A</span>，再构造：</p>
@@ -1568,151 +1353,7 @@ f^\#(b)=\overline b
 }</div>
 <p>这使得泛点、非闭点以及定义在非代数闭域上的几何对象，都能纳入统一的框架。</p>
 <p><strong>总结：概形论有坐标，但坐标主要表现为正则函数。概形的点是素理想，坐标函数在这些点上的值属于相应的剩余域。概形及其态射可以完全不依赖某组坐标来定义。</strong></p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\kappa(\mathfrak p)
-=
-\operatorname{Frac}
-\left(
-\frac{k[x,y]}{(y-x^2)}
-\right)
-\cong k(x)</div>
-<p>  k(x)是什么？k上的一元多项式函数吗？定义域是啥</p>
-<p><strong>回答</strong></p>
-<p><span class="tex">k(x)</span> 表示 <strong><span class="tex">k</span> 上的一元有理函数域（Field of Rational Functions）</strong>，不是一元多项式环。</p>
-<p>它与 <span class="tex">k[x]</span> 有重要区别：</p>
-<div class="tex">\boxed{
-\begin{aligned}
-k[x]&amp;=\text{一元多项式环}\\
-k(x)&amp;=\text{一元有理函数域}
-\end{aligned}
-}</div>
-<h4>一、<span class="tex">k(x)</span> 的严格定义</h4>
-<p>首先，<span class="tex">k[x]</span> 是由所有形如</p>
-<div class="tex">f(x)=a_0+a_1x+\cdots+a_nx^n</div>
-<p>的多项式组成的环，其中 <span class="tex">a_i\in k</span>。</p>
-<p>由于 <span class="tex">k</span> 是域，所以 <span class="tex">k[x]</span> 是整环，可以构造其分式域：</p>
-<div class="tex">\boxed{
-k(x)=\operatorname{Frac}(k[x])
-}</div>
-<p>也就是说，<span class="tex">k(x)</span> 中的元素都是形如</p>
-<div class="tex">\frac{f(x)}{g(x)}</div>
-<p>的有理式，其中：</p>
-<div class="tex">f(x),g(x)\in k[x],\qquad g(x)\ne 0</div>
-<p>例如：</p>
-<div class="tex">\frac{x^2+1}{x-2},\qquad
-\frac1{x^2+3},\qquad
-x^3+2x</div>
-<p>都是 <span class="tex">k(x)</span> 的元素。</p>
-<p>注意，这里的 <span class="tex">x</span> 是<strong>不定元（indeterminate）</strong>，并不是预先给定的某个数。</p>
-<h4>二、它的定义域是什么？</h4>
-<p>这是需要特别区分的地方。</p>
-<p><strong>严格地说，<span class="tex">k(x)</span> 首先是一个代数结构，并不是事先指定定义域的函数集合。</strong></p>
-<p>不过，我们可以把其中的元素解释为函数。</p>
-<p>例如：</p>
-<div class="tex">r(x)=\frac{x^2+1}{x-2}</div>
-<p>如果 <span class="tex">k=\mathbb R</span>，就可以把它理解为实函数：</p>
-<div class="tex">r:\mathbb R\setminus\{2\}\to\mathbb R</div>
-<div class="tex">t\longmapsto\frac{t^2+1}{t-2}</div>
-<p>如果 <span class="tex">k=\mathbb C</span>，则可以理解为：</p>
-<div class="tex">r:\mathbb C\setminus\{2\}\to\mathbb C</div>
-<p>一般地，对于：</p>
-<div class="tex">r(x)=\frac{f(x)}{g(x)}\in k(x)</div>
-<p>一个自然的函数定义域是：</p>
-<div class="tex">\boxed{
-D_g=\{t\in k\mid g(t)\ne0\}
-}</div>
-<p>注意：这个定义域依赖于分式表示。如果先约去公因子，可以得到更大的定义域。</p>
-<p>例如：</p>
-<div class="tex">\frac{x^2-1}{x-1}=x+1</div>
-<p>它们在 <span class="tex">k(x)</span> 中是同一个元素，尽管左边未经约分的表达式在 <span class="tex">x=1</span> 处不能直接求值。</p>
-<p>因此，对于有理函数，通常考虑它约分后的最大自然定义域。</p>
-<p>还有一个微妙之处：当 <span class="tex">k</span> 是有限域时，不同的有理式可能在所有允许代入的 <span class="tex">k</span>-有理点上表现相同。因此，不能简单把 <span class="tex">k(x)</span> 定义为 <span class="tex">k</span> 上的普通部分函数集合。</p>
-<hr>
-<h4>三、为什么之前的剩余域是 <span class="tex">k(x)</span>？</h4>
-<p>回到前面的例子：</p>
-<div class="tex">A=k[x,y]</div>
-<p>取素理想：</p>
-<div class="tex">\mathfrak p=(y-x^2)</div>
-<p>它对应抛物线：</p>
-<div class="tex">y=x^2</div>
-<p>先计算商环：</p>
-<div class="tex">A/\mathfrak p
-=
-\frac{k[x,y]}{(y-x^2)}</div>
-<p>由于在这个商环里：</p>
-<div class="tex">y=x^2</div>
-<p>所以每个关于 <span class="tex">x,y</span> 的多项式都可以化成只含 <span class="tex">x</span> 的多项式。</p>
-<p>因此：</p>
-<div class="tex">\boxed{
-\frac{k[x,y]}{(y-x^2)}\cong k[x]
-}</div>
-<p>再取分式域：</p>
-<div class="tex">\operatorname{Frac}(A/\mathfrak p)
-\cong
-\operatorname{Frac}(k[x])
-=k(x)</div>
-<p>即：</p>
-<div class="tex">\boxed{\kappa(\mathfrak p)\cong k(x)}</div>
-<p>这里使用了一个一般公式：</p>
-<p>对于 <span class="tex">X=\operatorname{Spec}A</span> 中的点 <span class="tex">\mathfrak p</span>，其剩余域为：</p>
-<div class="tex">\boxed{
-\kappa(\mathfrak p)=
-\operatorname{Frac}(A/\mathfrak p)
-}</div>
-<p>这个公式对任意素理想都成立。</p>
-<h4>四、为什么泛点的坐标可以取值于 <span class="tex">k(x)</span>？</h4>
-<p>对于普通点，例如抛物线上的：</p>
-<div class="tex">(2,4)</div>
-<p>它对应：</p>
-<div class="tex">\mathfrak m=(x-2,y-4)</div>
-<p>如果 <span class="tex">2,4\in k</span>，那么：</p>
-<div class="tex">\kappa(\mathfrak m)\cong k</div>
-<p>坐标函数在这个点的值为：</p>
-<div class="tex">x(\mathfrak m)=2,\qquad y(\mathfrak m)=4</div>
-<p>而抛物线的泛点是：</p>
-<div class="tex">\mathfrak p=(y-x^2)</div>
-<p>它的剩余域为 <span class="tex">k(x)</span>，所以坐标函数的值是：</p>
-<div class="tex">\boxed{
-x(\mathfrak p)=x,\qquad
-y(\mathfrak p)=x^2
-}</div>
-<p>这里右侧的 <span class="tex">x</span> 是 <span class="tex">k(x)</span> 中的一个超越元。</p>
-<p>你可以把泛点直观地理解为抛物线上的一个“坐标尚未固定的通用点”。</p>
-<p>它的坐标满足：</p>
-<div class="tex">y=x^2</div>
-<p>但没有指定 <span class="tex">x</span> 的具体数值。</p>
-<p>因此它不像普通点那样有一对固定的 <span class="tex">k</span> 中的坐标，而是具有取值于函数域 <span class="tex">k(x)</span> 的坐标。</p>
-<hr>
-<h4>五、一个重要的几何解释</h4>
-<p>在代数几何中，抛物线</p>
-<div class="tex">C=V(y-x^2)</div>
-<p>的函数域是：</p>
-<div class="tex">\boxed{k(C)\cong k(x)}</div>
-<p>它描述了抛物线上的有理函数。</p>
-<p>由于 <span class="tex">y=x^2</span>，例如：</p>
-<div class="tex">\frac{y+1}{x-2}</div>
-<p>在函数域中可以写为：</p>
-<div class="tex">\frac{x^2+1}{x-2}</div>
-<p>所以 <span class="tex">k(C)</span> 可以看成抛物线上的有理函数组成的域。</p>
-<p>而抛物线泛点 <span class="tex">\eta</span> 的剩余域恰好是这个函数域：</p>
-<div class="tex">\boxed{
-\kappa(\eta)=k(C)
-}</div>
-<p>这是代数几何中一个非常重要的事实：</p>
-<p><strong>对于整概形 <span class="tex">X</span>，其泛点的剩余域就是 <span class="tex">X</span> 的函数域。</strong></p>
-<p>总结来说：</p>
-<ul>
-<li><span class="tex">k[x]</span>：以 <span class="tex">x</span> 为不定元的多项式环。</li>
-<li><span class="tex">k(x)</span>：以 <span class="tex">x</span> 为不定元的有理函数域，是 <span class="tex">k[x]</span> 的分式域。</li>
-<li>作为普通函数理解时，某个有理式可以在分母不为零的地方求值。</li>
-<li>在概形论中，<span class="tex">k(x)</span> 的核心意义是一个域，它也是仿射直线（或抛物线）的函数域。</li>
-</ul>
-<p>这里还有个值得深入的问题：<strong>为什么概形中的泛点，其剩余域恰好等于整个不可约代数簇的函数域？</strong> 这其实能从局部环 <span class="tex">\mathcal O_{X,\eta}</span> 的定义直接推导出来。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>坐标和坐标函数 分别怎么定义的</p>
-<p><strong>回答</strong></p>
+<h3>坐标和坐标函数</h3>
 <p>在概形论中，<strong>坐标（Coordinate）和坐标函数（Coordinate Function）是两个密切相关但不同的概念。</strong></p>
 <p>最重要的区别是：</p>
 <ul>
@@ -1720,7 +1361,7 @@ y(\mathfrak p)=x^2
 <li><strong>点的坐标</strong>是坐标函数在该点的取值，属于该点的剩余域。</li>
 </ul>
 <p>不过，概形并不天然带有一组坐标。要严格定义它们，通常需要先选择一个仿射表示。</p>
-<h4>一、坐标函数的严格定义</h4>
+<h4>坐标函数的严格定义</h4>
 <p>设 <span class="tex">k</span> 是域，考虑仿射概形：</p>
 <div class="tex">X=\operatorname{Spec}A</div>
 <p>假设 <span class="tex">A</span> 是有限生成的 <span class="tex">k</span>-代数，选择一组 <span class="tex">k</span>-代数生成元：</p>
@@ -1741,7 +1382,7 @@ y(\mathfrak p)=x^2
 <p>其标准坐标函数就是：</p>
 <div class="tex">T_1,\ldots,T_n</div>
 <p>需要注意：坐标函数不一定代数独立，而且坐标函数的选取不唯一。</p>
-<h4>二、点的坐标如何定义？</h4>
+<h4>点的坐标如何定义？</h4>
 <p>设：</p>
 <div class="tex">X=\operatorname{Spec}A</div>
 <p>并选择坐标函数：</p>
@@ -1772,11 +1413,11 @@ a_i(\mathfrak p)
 \big(a_1(\mathfrak p),\ldots,a_n(\mathfrak p)\big)
 \in\kappa(\mathfrak p)^n
 }</div>
-<p>这就给出了你所问的两个概念之间的严格关系。</p>
+<p>由此可以明确坐标函数和坐标值的关系。</p>
 <p><strong>坐标函数</strong> <span class="tex">a_1,\ldots,a_n\in A</span></p>
 <p>在点 <span class="tex">\mathfrak p</span> 处取值</p>
 <p><strong>坐标值</strong> <span class="tex">(a_1(\mathfrak p),\ldots,a_n(\mathfrak p))\in\kappa(\mathfrak p)^n</span></p>
-<h4>三、具体例子：仿射平面</h4>
+<h4>具体例子：仿射平面</h4>
 <p>考虑：</p>
 <div class="tex">X=\mathbb A_k^2=\operatorname{Spec}k[x,y]</div>
 <p>选取坐标函数：</p>
@@ -1812,8 +1453,7 @@ a_i(\mathfrak p)
 <p>这个例子说明：</p>
 <p><strong>在概形论中，点的坐标不一定属于基础域 <span class="tex">k</span>，而属于该点的剩余域 <span class="tex">\kappa(\mathfrak p)</span>。</strong></p>
 <p>严格地说，上述坐标元组还应与其取值域一起理解，因为不同概形点的剩余域可能不同。</p>
-<hr>
-<h4>四、坐标函数与普通正则函数有什么区别？</h4>
+<h4>坐标函数与普通正则函数有什么区别？</h4>
 <p>这是一个容易混淆的地方。</p>
 <p>在：</p>
 <div class="tex">X=\operatorname{Spec}k[x,y]</div>
@@ -1832,7 +1472,7 @@ a_i(\mathfrak p)
 <div class="tex">u=x^2,\qquad v=y</div>
 <p>一般不能生成整个 <span class="tex">k[x,y]</span>，所以它们不能作为这个仿射平面的一组多项式坐标（即使它们仍然是正则函数）。</p>
 <p>这说明坐标的选取包含了额外的结构。</p>
-<h4>五、与微分几何中的坐标有什么区别？</h4>
+<h4>与微分几何中的坐标有什么区别？</h4>
 <div class="table"><table>
 <thead>
 <tr>
@@ -1868,8 +1508,7 @@ a_i(\mathfrak p)
 </tr>
 </tbody></table></div>
 <p>还有一点值得强调：在光滑概形上，代数几何也有类似于微分几何的局部坐标概念，例如局部参数、étale 坐标等。这些概念比单纯选择代数生成元要求更强。</p>
-<hr>
-<h4>六、从概形态射的角度理解坐标函数</h4>
+<h4>从概形态射的角度理解坐标函数</h4>
 <p>实际上，还有一个非常自然的定义方式。</p>
 <p>对于任意 <span class="tex">k</span>-概形 <span class="tex">X</span>，一个全局正则函数：</p>
 <div class="tex">a\in\Gamma(X,\mathcal O_X)</div>
@@ -1886,8 +1525,7 @@ a:X\to\mathbb A_k^1
 <p>如果这个态射是闭浸入，那么这些函数就给出了 <span class="tex">X</span> 在仿射空间中的一组嵌入坐标。</p>
 <p>如果它是同构，那么这组函数就是相对于该同构的仿射空间坐标。</p>
 <p>如果它只是一般态射，则这些函数仅给出了一个到仿射空间的映射，不一定能够作为完整坐标系。</p>
-<hr>
-<h4>七、最终总结</h4>
+<h4>最终总结</h4>
 <p>在仿射概形</p>
 <div class="tex">X=\operatorname{Spec}A</div>
 <p>中，假设选择了一组生成元：</p>
@@ -1905,197 +1543,11 @@ a:X\to\mathbb A_k^1
 }</div>
 <p>这里最值得注意的是：<strong>坐标函数属于坐标环，坐标值属于剩余域，而概形中的点属于素谱。它们是三种不同类型的数学对象。</strong></p>
 <p>这一区分正是理解概形论中“点、函数、坐标、态射”之间关系的关键。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>你是不是可以 用lean代码 来讲解这些概念</p>
-<p><strong>回答</strong></p>
-<p>可以，而且我认为 <strong>Lean 4 + mathlib 非常适合用来学习概形论</strong>。</p>
-<p>因为 Lean 是强类型语言，能够严格区分：</p>
-<ul>
-<li>概形中的点（素理想）</li>
-<li>坐标函数（环中的元素）</li>
-<li>坐标函数在点处的值（商环或剩余域中的元素）</li>
-<li>环同态</li>
-<li>概形态射</li>
-</ul>
-<p>这些正是我们前面讨论时容易混淆的概念。</p>
-<p>下面直接用 Lean 4 代码说明。</p>
-<h4>一、定义仿射概形中的点</h4>
-<p>数学上：</p>
-<div class="tex">X=\operatorname{Spec}A</div>
-<p>其中 <span class="tex">A</span> 是交换环，<span class="tex">X</span> 中的点是 <span class="tex">A</span> 的素理想。</p>
-<p>在 mathlib 中：</p>
-<pre><code class="language-lean">
-import Mathlib
-
-universe u
-
-variable (A : Type u) [CommRing A]
-
--- 概形 Spec A 的底层点集
-def AffinePoints := PrimeSpectrum A
-
--- 取一个概形中的点
-variable (p : PrimeSpectrum A)
-
--- 这个点对应的素理想
-#check p.asIdeal
-</code></pre>
-<p>这里：</p>
-<p><code>PrimeSpectrum A</code> 不是元组类型，而是带有素性证明的素理想类型。</p>
-<p>因此，Lean 不允许你随意把一个数值元组当成概形中的点。</p>
-<h4>二、定义坐标函数和坐标值</h4>
-<p>考虑仿射平面：</p>
-<div class="tex">X=\operatorname{Spec}k[x,y]</div>
-<p>在 mathlib 中，可以使用多元多项式环 <code>MvPolynomial</code>。</p>
-<pre><code class="language-lean">
-import Mathlib
-
--- 二维仿射空间的坐标环
-def PlaneRing (k : Type*) [CommRing k] :=
-  MvPolynomial (Fin 2) k
-
--- 第一个坐标函数 x
-def coordX (k : Type*) [CommRing k] : PlaneRing k :=
-  MvPolynomial.X 0
-
--- 第二个坐标函数 y
-def coordY (k : Type*) [CommRing k] : PlaneRing k :=
-  MvPolynomial.X 1
-</code></pre>
-<p>注意这里：</p>
-<div class="tex">x,y\in k[x,y]</div>
-<p>所以 <code>coordX</code> 和 <code>coordY</code> 的类型是 <code>PlaneRing k</code>，并非 <code>PrimeSpectrum (PlaneRing k)</code>。</p>
-<p>这就严格地区分了<strong>坐标函数与概形中的点</strong>。</p>
-<h4>三、坐标函数如何在点处取值？</h4>
-<p>设：</p>
-<div class="tex">p\in\operatorname{Spec}A</div>
-<p>数学上，函数 <span class="tex">f\in A</span> 在点 <span class="tex">p</span> 处的值由下列映射产生：</p>
-<div class="tex">A\longrightarrow A/\mathfrak p
-\hookrightarrow\kappa(\mathfrak p)</div>
-<p>我们先把取值定义在商环 <span class="tex">A/\mathfrak p</span> 中：</p>
-<pre><code class="language-lean">
-import Mathlib
-
-universe u
-
-variable {A : Type u} [CommRing A]
-
--- 函数 f 在点 p 处的值（在商环中）
-def valueAt (p : PrimeSpectrum A) (f : A) :
-    A ⧸ p.asIdeal :=
-  Ideal.Quotient.mk p.asIdeal f
-</code></pre>
-<p>这里 Lean 的类型明确告诉我们：</p>
-<ul>
-<li><code>p : PrimeSpectrum A</code> 是点。</li>
-<li><code>f : A</code> 是函数。</li>
-<li><code>valueAt p f : A ⧸ p.asIdeal</code> 是函数在点处的值。</li>
-</ul>
-<p>因为 <span class="tex">\mathfrak p</span> 是素理想，<span class="tex">A/\mathfrak p</span> 是整环。将结果进一步嵌入其分式域，就得到我们之前讨论的：</p>
-<div class="tex">\kappa(\mathfrak p)=\operatorname{Frac}(A/\mathfrak p)</div>
-<h4>四、如何定义概形态射？</h4>
-<p>这是 Lean 特别适合解释的部分。</p>
-<p>我们之前讨论：</p>
-<div class="tex">f:\operatorname{Spec}B\to\operatorname{Spec}A</div>
-<p>它由反方向的环同态：</p>
-<div class="tex">\varphi:A\to B</div>
-<p>诱导。</p>
-<p>在 Lean 中可以直接表达为：</p>
-<pre><code class="language-lean">
-import Mathlib
-
-universe u v
-
-variable {A : Type u} {B : Type v}
-variable [CommRing A] [CommRing B]
-
--- 环同态诱导的素谱映射
-def specMap (φ : A →+* B) :
-    PrimeSpectrum B → PrimeSpectrum A :=
-  PrimeSpectrum.comap φ
-
--- 验证：它把素理想映射为原像
-example (φ : A →+* B) (q : PrimeSpectrum B) :
-    (specMap φ q).asIdeal =
-      Ideal.comap φ q.asIdeal := by
-  simp [specMap]
-</code></pre>
-<p>这里有一个极其重要的类型关系：</p>
-<div class="tex">\boxed{
-(A\to B)
-\quad\Longrightarrow\quad
-(\operatorname{Spec}B\to\operatorname{Spec}A)
-}</div>
-<p>Lean 的类型系统直接体现了 <code>Spec</code> 的反变性。</p>
-<p>mathlib 还提供更完整的概形态射构造 <code>AlgebraicGeometry.Spec.map</code>，它不只是素理想之间的集合映射，还包含结构层的映射。</p>
-<hr>
-<h4>五、我建议以后按照这个方式学习</h4>
-<p>我们可以逐步用 Lean 表示整个概形论的基本结构：</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>数学概念</th>
-<th>Lean/mathlib 中的表示</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>交换环 <span class="tex">A</span></td>
-<td><code>CommRing A</code></td>
-</tr>
-<tr>
-<td>理想 <span class="tex">\mathfrak a</span></td>
-<td><code>Ideal A</code></td>
-</tr>
-<tr>
-<td>素理想</td>
-<td><code>Ideal.IsPrime</code></td>
-</tr>
-<tr>
-<td>素谱 <span class="tex">\operatorname{Spec}A</span> 的点</td>
-<td><code>PrimeSpectrum A</code></td>
-</tr>
-<tr>
-<td>正则函数（仿射情形）</td>
-<td><code>f : A</code></td>
-</tr>
-<tr>
-<td>商环 <span class="tex">A/\mathfrak p</span></td>
-<td><code>A ⧸ p.asIdeal</code></td>
-</tr>
-<tr>
-<td>环同态</td>
-<td><code>A →+* B</code></td>
-</tr>
-<tr>
-<td>素谱映射</td>
-<td><code>PrimeSpectrum.comap φ</code></td>
-</tr>
-<tr>
-<td>概形及其态射</td>
-<td><code>Scheme</code>、<code>Spec.map</code></td>
-</tr>
-</tbody></table></div>
-<p>后面还可以继续讲解：</p>
-<ol>
-<li>用 Lean 定义 Zariski 拓扑。</li>
-<li>用 Lean 定义结构层及局部环。</li>
-<li>用 Lean 构造 <span class="tex">\operatorname{Spec}k[a,b]</span>。</li>
-<li>用 Lean 表示 <span class="tex">y^2=x^3+ax+b</span> 所定义的曲线族。</li>
-<li>用 Lean 解释纤维积、推出、张量积和基变换。</li>
-</ol>
-<p><strong>我建议采用“数学定义 → Lean 类型 → Lean 代码 → 数学解释”的顺序。</strong></p>
-<p>这样既能掌握概形论本身，又能通过 Lean 的类型检查，避免将“点”“坐标函数”“坐标值”“态射”等不同数学对象混为一谈。</p>
-<p>以上代码使用了我核对过的 mathlib 接口名称，但没有在本地 Lean 环境中实际编译。今后也可以尽量把例子写成可直接放入 Lean 4 + mathlib 项目验证的形式。</p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\kappa(\mathfrak p)</div>
-<p>  是什么</p>
-<p><strong>回答</strong></p>
+<h3>剩余域为什么依赖于点？</h3>
 <div class="tex">\boxed{\kappa(\mathfrak p)}</div>
 <p>表示概形在点 <span class="tex">\mathfrak p</span> 处的<strong>剩余域（Residue Field）</strong>。</p>
 <p>它是概形论中的重要概念，主要用于描述<strong>概形上的函数在某个点处的取值属于哪个域</strong>。</p>
-<h4>一、严格定义</h4>
+<h4>严格定义</h4>
 <p>设：</p>
 <div class="tex">X=\operatorname{Spec}A</div>
 <p>其中 <span class="tex">A</span> 是交换环，取一点：</p>
@@ -2122,7 +1574,7 @@ A_{\mathfrak p}/\mathfrak p A_{\mathfrak p}
 \operatorname{Frac}(A/\mathfrak p)
 }</div>
 <p>所以对于仿射概形，可以直接通过素理想计算剩余域。</p>
-<h4>二、为什么需要剩余域？</h4>
+<h4>为什么需要剩余域？</h4>
 <p>在普通解析几何中，一个函数：</p>
 <div class="tex">f:\mathbb R^2\to\mathbb R</div>
 <p>在点 <span class="tex">(2,3)</span> 处的值属于 <span class="tex">\mathbb R</span>。</p>
@@ -2150,7 +1602,7 @@ k[x]/(x-2)\cong k</div>
 <div class="tex">\boxed{\kappa((0))=k(x)}</div>
 <p>这里 <span class="tex">k(x)</span> 是一元有理函数域。</p>
 <p>坐标函数 <span class="tex">x</span> 在泛点处的取值不是某个固定的数，而是 <span class="tex">k(x)</span> 中的不定元 <span class="tex">x</span>。</p>
-<h4>三、两种点的比较</h4>
+<h4>两种点的比较</h4>
 <div class="table"><table>
 <thead>
 <tr>
@@ -2186,8 +1638,7 @@ k[x]/(x-2)\cong k</div>
 </tr>
 </tbody></table></div>
 <p>注意：不是所有闭点的剩余域都等于 <span class="tex">k</span>。例如在 <span class="tex">\operatorname{Spec}\mathbb R[x]</span> 中，闭点 <span class="tex">(x^2+1)</span> 的剩余域是 <span class="tex">\mathbb C</span>。</p>
-<hr>
-<h4>四、一般概形中的定义</h4>
+<h4>一般概形中的定义</h4>
 <p>对于不一定仿射的概形 <span class="tex">X</span>，其每个点 <span class="tex">p\in X</span> 都有一个局部环：</p>
 <div class="tex">\mathcal O_{X,p}</div>
 <p>它有唯一的极大理想：</p>
@@ -2198,7 +1649,7 @@ k[x]/(x-2)\cong k</div>
 }</div>
 <p>因此，剩余域是概形中每个点自然携带的代数结构。</p>
 <p>这也是为什么概形论允许不同点具有不同的取值域。</p>
-<h4>五、用 Lean 理解</h4>
+<h4>用 Lean 理解</h4>
 <p>在 Lean/mathlib 中，可以把下面三个数学对象对应起来：</p>
 <pre><code class="language-lean">-- p 是 A 的素谱中的一个点
 variable {A : Type*} [CommRing A]
@@ -2232,13 +1683,139 @@ variable (p : PrimeSpectrum A)
 <p>可以将它理解成：</p>
 <p><strong>概形中的一个点 <span class="tex">\mathfrak p</span>，不仅具有位置，还自然附带一个域 <span class="tex">\kappa(\mathfrak p)</span>，用于记录正则函数在该点的取值。</strong></p>
 <p>而且，这个域不是人为随意选取的，而是由概形的局部环结构唯一确定的。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>对于 一般概形，有美玉坐标函数 和点在p处的值的概念</p>
-<p><strong>回答</strong></p>
+<h3>泛点的剩余域与有理函数</h3>
+<p><span class="tex">k(x)</span> 表示 <strong><span class="tex">k</span> 上的一元有理函数域（Field of Rational Functions）</strong>，不是一元多项式环。</p>
+<p>它与 <span class="tex">k[x]</span> 有重要区别：</p>
+<div class="tex">\boxed{
+\begin{aligned}
+k[x]&amp;=\text{一元多项式环}\\
+k(x)&amp;=\text{一元有理函数域}
+\end{aligned}
+}</div>
+<h4><span class="tex">k(x)</span> 的严格定义</h4>
+<p>首先，<span class="tex">k[x]</span> 是由所有形如</p>
+<div class="tex">f(x)=a_0+a_1x+\cdots+a_nx^n</div>
+<p>的多项式组成的环，其中 <span class="tex">a_i\in k</span>。</p>
+<p>由于 <span class="tex">k</span> 是域，所以 <span class="tex">k[x]</span> 是整环，可以构造其分式域：</p>
+<div class="tex">\boxed{
+k(x)=\operatorname{Frac}(k[x])
+}</div>
+<p>也就是说，<span class="tex">k(x)</span> 中的元素都是形如</p>
+<div class="tex">\frac{f(x)}{g(x)}</div>
+<p>的有理式，其中：</p>
+<div class="tex">f(x),g(x)\in k[x],\qquad g(x)\ne 0</div>
+<p>例如：</p>
+<div class="tex">\frac{x^2+1}{x-2},\qquad
+\frac1{x^2+3},\qquad
+x^3+2x</div>
+<p>都是 <span class="tex">k(x)</span> 的元素。</p>
+<p>注意，这里的 <span class="tex">x</span> 是<strong>不定元（indeterminate）</strong>，并不是预先给定的某个数。</p>
+<h4>它的定义域是什么？</h4>
+<p>这是需要特别区分的地方。</p>
+<p><strong>严格地说，<span class="tex">k(x)</span> 首先是一个代数结构，并不是事先指定定义域的函数集合。</strong></p>
+<p>不过，我们可以把其中的元素解释为函数。</p>
+<p>例如：</p>
+<div class="tex">r(x)=\frac{x^2+1}{x-2}</div>
+<p>如果 <span class="tex">k=\mathbb R</span>，就可以把它理解为实函数：</p>
+<div class="tex">r:\mathbb R\setminus\{2\}\to\mathbb R</div>
+<div class="tex">t\longmapsto\frac{t^2+1}{t-2}</div>
+<p>如果 <span class="tex">k=\mathbb C</span>，则可以理解为：</p>
+<div class="tex">r:\mathbb C\setminus\{2\}\to\mathbb C</div>
+<p>一般地，对于：</p>
+<div class="tex">r(x)=\frac{f(x)}{g(x)}\in k(x)</div>
+<p>一个自然的函数定义域是：</p>
+<div class="tex">\boxed{
+D_g=\{t\in k\mid g(t)\ne0\}
+}</div>
+<p>注意：这个定义域依赖于分式表示。如果先约去公因子，可以得到更大的定义域。</p>
+<p>例如：</p>
+<div class="tex">\frac{x^2-1}{x-1}=x+1</div>
+<p>它们在 <span class="tex">k(x)</span> 中是同一个元素，尽管左边未经约分的表达式在 <span class="tex">x=1</span> 处不能直接求值。</p>
+<p>因此，对于有理函数，通常考虑它约分后的最大自然定义域。</p>
+<p>还有一个微妙之处：当 <span class="tex">k</span> 是有限域时，不同的有理式可能在所有允许代入的 <span class="tex">k</span>-有理点上表现相同。因此，不能简单把 <span class="tex">k(x)</span> 定义为 <span class="tex">k</span> 上的普通部分函数集合。</p>
+<h4>为什么之前的剩余域是 <span class="tex">k(x)</span>？</h4>
+<p>回到前面的例子：</p>
+<div class="tex">A=k[x,y]</div>
+<p>取素理想：</p>
+<div class="tex">\mathfrak p=(y-x^2)</div>
+<p>它对应抛物线：</p>
+<div class="tex">y=x^2</div>
+<p>先计算商环：</p>
+<div class="tex">A/\mathfrak p
+=
+\frac{k[x,y]}{(y-x^2)}</div>
+<p>由于在这个商环里：</p>
+<div class="tex">y=x^2</div>
+<p>所以每个关于 <span class="tex">x,y</span> 的多项式都可以化成只含 <span class="tex">x</span> 的多项式。</p>
+<p>因此：</p>
+<div class="tex">\boxed{
+\frac{k[x,y]}{(y-x^2)}\cong k[x]
+}</div>
+<p>再取分式域：</p>
+<div class="tex">\operatorname{Frac}(A/\mathfrak p)
+\cong
+\operatorname{Frac}(k[x])
+=k(x)</div>
+<p>即：</p>
+<div class="tex">\boxed{\kappa(\mathfrak p)\cong k(x)}</div>
+<p>这里使用了一个一般公式：</p>
+<p>对于 <span class="tex">X=\operatorname{Spec}A</span> 中的点 <span class="tex">\mathfrak p</span>，其剩余域为：</p>
+<div class="tex">\boxed{
+\kappa(\mathfrak p)=
+\operatorname{Frac}(A/\mathfrak p)
+}</div>
+<p>这个公式对任意素理想都成立。</p>
+<h4>为什么泛点的坐标可以取值于 <span class="tex">k(x)</span>？</h4>
+<p>对于普通点，例如抛物线上的：</p>
+<div class="tex">(2,4)</div>
+<p>它对应：</p>
+<div class="tex">\mathfrak m=(x-2,y-4)</div>
+<p>如果 <span class="tex">2,4\in k</span>，那么：</p>
+<div class="tex">\kappa(\mathfrak m)\cong k</div>
+<p>坐标函数在这个点的值为：</p>
+<div class="tex">x(\mathfrak m)=2,\qquad y(\mathfrak m)=4</div>
+<p>而抛物线的泛点是：</p>
+<div class="tex">\mathfrak p=(y-x^2)</div>
+<p>它的剩余域为 <span class="tex">k(x)</span>，所以坐标函数的值是：</p>
+<div class="tex">\boxed{
+x(\mathfrak p)=x,\qquad
+y(\mathfrak p)=x^2
+}</div>
+<p>这里右侧的 <span class="tex">x</span> 是 <span class="tex">k(x)</span> 中的一个超越元。</p>
+<p>你可以把泛点直观地理解为抛物线上的一个“坐标尚未固定的通用点”。</p>
+<p>它的坐标满足：</p>
+<div class="tex">y=x^2</div>
+<p>但没有指定 <span class="tex">x</span> 的具体数值。</p>
+<p>因此它不像普通点那样有一对固定的 <span class="tex">k</span> 中的坐标，而是具有取值于函数域 <span class="tex">k(x)</span> 的坐标。</p>
+<h4>一个重要的几何解释</h4>
+<p>在代数几何中，抛物线</p>
+<div class="tex">C=V(y-x^2)</div>
+<p>的函数域是：</p>
+<div class="tex">\boxed{k(C)\cong k(x)}</div>
+<p>它描述了抛物线上的有理函数。</p>
+<p>由于 <span class="tex">y=x^2</span>，例如：</p>
+<div class="tex">\frac{y+1}{x-2}</div>
+<p>在函数域中可以写为：</p>
+<div class="tex">\frac{x^2+1}{x-2}</div>
+<p>所以 <span class="tex">k(C)</span> 可以看成抛物线上的有理函数组成的域。</p>
+<p>而抛物线泛点 <span class="tex">\eta</span> 的剩余域恰好是这个函数域：</p>
+<div class="tex">\boxed{
+\kappa(\eta)=k(C)
+}</div>
+<p>这是代数几何中一个非常重要的事实：</p>
+<p><strong>对于整概形 <span class="tex">X</span>，其泛点的剩余域就是 <span class="tex">X</span> 的函数域。</strong></p>
+<p>总结来说：</p>
+<ul>
+<li><span class="tex">k[x]</span>：以 <span class="tex">x</span> 为不定元的多项式环。</li>
+<li><span class="tex">k(x)</span>：以 <span class="tex">x</span> 为不定元的有理函数域，是 <span class="tex">k[x]</span> 的分式域。</li>
+<li>作为普通函数理解时，某个有理式可以在分母不为零的地方求值。</li>
+<li>在概形论中，<span class="tex">k(x)</span> 的核心意义是一个域，它也是仿射直线（或抛物线）的函数域。</li>
+</ul>
+<p>这里还有个值得深入的问题：<strong>为什么概形中的泛点，其剩余域恰好等于整个不可约代数簇的函数域？</strong> 这其实能从局部环 <span class="tex">\mathcal O_{X,\eta}</span> 的定义直接推导出来。</p>
+<h3>从仿射开集推广到任意概形</h3>
 <p>有。对于<strong>任意概形 <span class="tex">X</span></strong>，都可以定义正则函数在点 <span class="tex">p</span> 处的值。但是，<strong>一般概形不一定存在全局坐标函数，更不存在天然指定的一组坐标函数</strong>。</p>
 <p>这两个概念需要分别讨论。</p>
-<h4>一、一般概形中的函数</h4>
+<h4>一般概形中的函数</h4>
 <p>设 <span class="tex">X</span> 是任意概形，带有结构层：</p>
 <div class="tex">(X,\mathcal O_X)</div>
 <p>对于任意开集 <span class="tex">U\subseteq X</span>，有一个交换环：</p>
@@ -2251,7 +1828,7 @@ variable (p : PrimeSpectrum A)
 <div class="tex">f\in\Gamma(X,\mathcal O_X)</div>
 <p>称为全局正则函数。</p>
 <p>这里需要注意：概形上的正则函数，通常不是普通意义下的映射 <span class="tex">U\to k</span>。</p>
-<h4>二、正则函数在点 <span class="tex">p</span> 处的值</h4>
+<h4>正则函数在点 <span class="tex">p</span> 处的值</h4>
 <p>设：</p>
 <div class="tex">p\in U</div>
 <p>首先考虑点 <span class="tex">p</span> 处的局部环：</p>
@@ -2290,10 +1867,9 @@ f(p)=\overline{f_p}\in\kappa(p)
 <span class="tex">\kappa(p)</span>
 <p>函数在点处的值</p>
 <p><strong>这是适用于任意概形的定义，不需要 <span class="tex">X</span> 是仿射概形，也不需要选择坐标。</strong></p>
-<hr>
-<h4>三、一般概形有坐标函数吗？</h4>
+<h4>一般概形有坐标函数吗？</h4>
 <p>有局部坐标的概念，但要区分两种情况。</p>
-<h5>1. 任意概形都有仿射开覆盖</h5>
+<h5>任意概形都有仿射开覆盖</h5>
 <p>根据概形的定义，对于任意点 <span class="tex">p\in X</span>，都存在开邻域：</p>
 <div class="tex">p\in U\subseteq X</div>
 <p>满足：</p>
@@ -2305,7 +1881,7 @@ f(p)=\overline{f_p}\in\kappa(p)
 <p>作为局部描述所使用的函数。</p>
 <p>如果 <span class="tex">X</span> 是有限型 <span class="tex">k</span>-概形，可以选择适当的仿射开集，使这些函数生成相应的有限生成 <span class="tex">k</span>-代数，从而得到局部的仿射嵌入坐标。</p>
 <p>但对于任意概形，局部环或仿射开集的坐标环不一定是有限生成的。</p>
-<h5>2. 一般概形不一定存在全局坐标</h5>
+<h5>一般概形不一定存在全局坐标</h5>
 <p>例如射影直线：</p>
 <div class="tex">X=\mathbb P_k^1</div>
 <p>它可以由两个仿射开集覆盖：</p>
@@ -2328,8 +1904,7 @@ f(p)=\overline{f_p}\in\kappa(p)
 <p>例如无穷远点 <span class="tex">\infty\in U_1</span>，有：</p>
 <div class="tex">s(\infty)=0\in k</div>
 <p>而 <span class="tex">t=1/s</span> 在这个点没有正则函数意义下的值，因为它在无穷远点具有极点。</p>
-<hr>
-<h4>四、坐标函数与正则函数的本质区别</h4>
+<h4>坐标函数与正则函数的本质区别</h4>
 <div class="table"><table>
 <thead>
 <tr>
@@ -2371,7 +1946,7 @@ f(p)=\overline{f_p}\in\kappa(p)
 </tbody></table></div>
 <p>这里最重要的是：</p>
 <p><strong>正则函数是概形的内在概念，而坐标函数通常是选取某种几何表示后得到的概念。</strong></p>
-<h4>五、从态射的角度重新理解</h4>
+<h4>从态射的角度重新理解</h4>
 <p>假设 <span class="tex">X</span> 是 <span class="tex">k</span>-概形。</p>
 <p>一个全局正则函数：</p>
 <div class="tex">f\in\Gamma(X,\mathcal O_X)</div>
@@ -2386,8 +1961,7 @@ f(p)=\overline{f_p}\in\kappa(p)
 (f_1(p),\ldots,f_n(p))\in\kappa(p)^n
 }</div>
 <p>但是，这个元组不一定足以唯一确定 <span class="tex">p</span>。只有当 <span class="tex">F</span> 具有足够强的性质（例如是浸入）时，才可以将这些函数视为一组能区分相应点的坐标函数。</p>
-<hr>
-<h4>六、总结</h4>
+<h4>总结</h4>
 <p>对于任意概形 <span class="tex">X</span>，有一条完全内在的构造：</p>
 <div class="tex">\boxed{
 f\in\mathcal O_X(U),\quad p\in U
@@ -2403,16 +1977,7 @@ f(p)\in\kappa(p)
 </ul>
 <p>这其实揭示了概形论的一个基本思想：</p>
 <p><strong>先有概形、结构层及正则函数的取值机制，然后才根据需要选择坐标；坐标并不是定义概形所必需的。</strong></p>
-<hr>
-<p><strong>提问</strong></p>
-<p>对于 <span class="tex">f\in\mathcal O_X(U)</span>，存在自然映射：</p>
-<div class="tex">\mathcal O_X(U)
-\longrightarrow
-\mathcal O_{X,p}
-\longrightarrow
-\kappa(p)</div>
-<p>  详细讲下</p>
-<p><strong>回答</strong></p>
+<h3>从局部截面到芽，再到点值</h3>
 <p>我们来严格解释这个映射：</p>
 <div class="tex">\boxed{
 \mathcal O_X(U)
@@ -2428,7 +1993,7 @@ f(p)\in\kappa(p)
 <li>从函数芽，得到它在点 <span class="tex">p</span> 处的<strong>值（value）</strong>。</li>
 </ol>
 <p>这两步分别涉及层论和局部环理论。</p>
-<h4>一、先明确三个环的含义</h4>
+<h4>先明确三个环的含义</h4>
 <p>设 <span class="tex">X</span> 是概形，<span class="tex">U\subseteq X</span> 是开集，<span class="tex">p\in U</span>。</p>
 <div class="table"><table>
 <thead>
@@ -2460,12 +2025,11 @@ f(p)\in\kappa(p)
 <p><strong><span class="tex">\kappa(p)</span></strong></p>
 <p>函数在 p 处的值</p>
 <p>下面分别研究两个箭头。</p>
-<hr>
-<h4>二、第一个映射：从正则函数到函数芽</h4>
+<h4>第一个映射：从正则函数到函数芽</h4>
 <div class="tex">\boxed{
 \rho_p:\mathcal O_X(U)\to\mathcal O_{X,p}
 }</div>
-<h5>1. 为什么要引入函数芽？</h5>
+<h5>为什么要引入函数芽？</h5>
 <p>假设我们有一个定义在 <span class="tex">U</span> 上的函数：</p>
 <div class="tex">f\in\mathcal O_X(U)</div>
 <p>我们希望只研究 <span class="tex">f</span> 在点 <span class="tex">p</span> 附近的行为。</p>
@@ -2487,7 +2051,7 @@ f\sim_p g
 <p>对应的等价类：</p>
 <div class="tex">f_p=[(U,f)]</div>
 <p>称为 <span class="tex">f</span> 在 <span class="tex">p</span> 处的<strong>芽</strong>。</p>
-<h5>2. 局部环的严格构造</h5>
+<h5>局部环的严格构造</h5>
 <p>考虑点 <span class="tex">p</span> 的所有开邻域：</p>
 <div class="tex">U_1,U_2,U_3,\ldots</div>
 <p>每个开邻域都有正则函数环：</p>
@@ -2512,8 +2076,7 @@ f\sim_p g
 }</div>
 <p>需要强调：</p>
 <p><strong><span class="tex">f_p</span> 还不是函数的值，而是函数在点附近的局部行为所构成的等价类。</strong></p>
-<hr>
-<h4>三、第二个映射：从函数芽到函数值</h4>
+<h4>第二个映射：从函数芽到函数值</h4>
 <div class="tex">\boxed{
 \pi_p:\mathcal O_{X,p}\to\kappa(p)
 }</div>
@@ -2549,8 +2112,7 @@ f(p)=\pi_p(\rho_p(f))
 <p>这里存在一个容易忽略的问题：</p>
 <p><strong>为什么要将函数芽模去极大理想，而不能直接把函数芽当成函数值？</strong></p>
 <p>下面通过具体例子解释。</p>
-<hr>
-<h4>四、具体例子：仿射直线</h4>
+<h4>具体例子：仿射直线</h4>
 <p>考虑：</p>
 <div class="tex">X=\operatorname{Spec}\mathbb Q[x]</div>
 <p>取点：</p>
@@ -2614,8 +2176,7 @@ f&amp;=x^2+1\\
 <div class="tex">\boxed{f(p)=5\in\mathbb Q}</div>
 <p>这与普通函数代入求值的结果一致。</p>
 <p>但概形论的定义更普遍，因为它对非闭点也适用。</p>
-<hr>
-<h4>五、为什么函数芽和函数值不同？</h4>
+<h4>为什么函数芽和函数值不同？</h4>
 <p>仍然考虑：</p>
 <div class="tex">X=\operatorname{Spec}\mathbb Q[x],\qquad p=(x-2)</div>
 <p>定义：</p>
@@ -2658,8 +2219,7 @@ f&amp;=x^2+1\\
 </tbody></table></div>
 <p><strong>函数芽保留了函数在点附近的更多信息，而函数值只保留模极大理想后的信息。</strong></p>
 <p>例如，在代数几何中研究函数的零点阶数、局部参数、切空间时，都需要局部环，而不能仅依靠函数值。</p>
-<hr>
-<h4>六、任意仿射概形中的计算公式</h4>
+<h4>任意仿射概形中的计算公式</h4>
 <p>现在将例子推广。</p>
 <p>设：</p>
 <div class="tex">X=\operatorname{Spec}A</div>
@@ -2701,8 +2261,7 @@ A\xrightarrow{\rho_p} A_{\mathfrak p}
 <p>例如坐标函数 <span class="tex">f=x</span>，在泛点处：</p>
 <div class="tex">\boxed{f(p)=x\in k(x)}</div>
 <p>这不是固定数值，却是严格定义的函数值。</p>
-<hr>
-<h4>七、为什么这个映射是自然的？</h4>
+<h4>为什么这个映射是自然的？</h4>
 <p>这里的“自然”指的是<strong>不需要人为选择坐标、邻域或表示方式</strong>。</p>
 <p>第一个映射：</p>
 <div class="tex">\mathcal O_X(U)\to\mathcal O_{X,p}</div>
@@ -2725,8 +2284,7 @@ A\xrightarrow{\rho_p} A_{\mathfrak p}
 (f|_V)(p)=f(p)
 }</div>
 <p>也就是说，缩小函数的定义域，只要仍然包含 <span class="tex">p</span>，就不会改变函数在 <span class="tex">p</span> 处的值。</p>
-<hr>
-<h4>八、最核心的理解</h4>
+<h4>最核心的理解</h4>
 <p>把三个概念并列，就非常清楚了：</p>
 <div class="tex">\boxed{
 \begin{aligned}
@@ -2752,18 +2310,15 @@ f(p)=0\not\Rightarrow f_p=0
 <p>而不是 <span class="tex">f_p=0</span>。</p>
 <p><strong>这正是为什么概形论必须区分结构层的截面、局部环中的芽和剩余域中的值。</strong></p>
 <p>如果继续深入，下一步最值得研究的是<strong>为什么 <span class="tex">\mathcal O_{X,p}</span> 一定是局部环，以及为什么它的极大理想恰好刻画那些在 <span class="tex">p</span> 处取值为零的函数芽</strong>。这两个问题将把层论、局部化与概形的几何意义真正联系起来。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>一个函数芽 只能有一个值吧，因为芽就对应一个点</p>
-<p><strong>回答</strong></p>
-<p>对，你的理解是正确的：<strong>一个函数芽在它所属的点 <span class="tex">p</span> 处，确实有唯一确定的值。</strong></p>
+<h3>一个芽的值唯一，反过来呢？</h3>
+<p><strong>一个函数芽在它所属的点 <span class="tex">p</span> 处，确实有唯一确定的值。</strong></p>
 <p>但需要区分两个问题：</p>
 <ol>
-<li>一个函数芽是否只有一个值？——<strong>是的。</strong></li>
+<li>一个函数芽是否只有一个值？——****</li>
 <li>一个函数芽是否完全由这个值决定？——<strong>不是。</strong></li>
 </ol>
 <p>第二点正是引入函数芽的重要原因。</p>
-<h4>一、函数芽和函数值的关系</h4>
+<h4>函数芽和函数值的关系</h4>
 <p>设 <span class="tex">X</span> 是概形，<span class="tex">p\in X</span>。</p>
 <p>一个函数芽是局部环中的元素：</p>
 <div class="tex">f_p\in\mathcal O_{X,p}</div>
@@ -2779,7 +2334,7 @@ f(p)=f_p+\mathfrak m_p\in\kappa(p)
 <div class="tex">f_p\ne g_p</div>
 <p>也可能：</p>
 <div class="tex">f(p)=g(p)</div>
-<h4>二、举一个具体例子</h4>
+<h4>举一个具体例子</h4>
 <p>考虑：</p>
 <div class="tex">X=\operatorname{Spec}k[x]</div>
 <p>取点：</p>
@@ -2806,8 +2361,8 @@ f(p)=g(p)=2
 <p>例如：</p>
 <div class="tex">f-g=x-2</div>
 <p>虽然它在 <span class="tex">p</span> 处取值为零，但作为函数芽并不为零。</p>
-<h4>三、为什么芽不只是一个点？</h4>
-<p>你说“芽就对应一个点”，这里需要稍作修正。</p>
+<h4>为什么芽不只是一个点？</h4>
+<p>“芽就对应一个点”这句话需要限定含义。</p>
 <p><strong>芽是依附于某一个点的局部对象，而不是那个点本身。</strong></p>
 <p>对于同一个点 <span class="tex">p</span>，可以有无数个不同的函数芽：</p>
 <div class="tex">0_p,\quad 1_p,\quad x_p,\quad (x^2)_p,\quad\ldots</div>
@@ -2820,7 +2375,7 @@ f(p)=g(p)=2
 <li>函数芽 <span class="tex">f_p</span>：表示函数在这个点附近是什么样的。</li>
 <li>函数值 <span class="tex">f(p)</span>：表示函数在这个点的取值。</li>
 </ul>
-<h4>四、更深一层：函数芽还保留了什么信息？</h4>
+<h4>更深一层：函数芽还保留了什么信息？</h4>
 <p>例如，在 <span class="tex">p=(x-2)</span> 处考虑三个函数：</p>
 <div class="tex">f_1=x-2</div>
 <div class="tex">f_2=(x-2)^2</div>
@@ -2834,7 +2389,7 @@ f(p)=g(p)=2
 <p>在微分几何中，这有点类似于函数在一点的值与其各阶导数所包含的信息之间的区别。不过函数芽一般包含比任意固定有限阶导数更多的信息。</p>
 <hr>
 <p><strong>总结：</strong></p>
-<p>你说的“一个函数芽只能有一个值”完全正确。</p>
+<p>一个固定的函数芽只有一个值。</p>
 <p>但更精确的数学关系是：</p>
 <div class="tex">\boxed{
 \underbrace{f_p\in\mathcal O_{X,p}}_{\text{函数芽}}
@@ -2847,6 +2402,336 @@ f(p)=g(p)=2
 \text{一个芽决定唯一的值，但一个值不能决定唯一的芽。}
 }</div>
 <p>这也是为什么概形论需要局部环 <span class="tex">\mathcal O_{X,p}</span>，而不能只研究剩余域 <span class="tex">\kappa(p)</span>。</p>
+<h3>用 Lean 的类型检查对象和箭头</h3>
+<p>Lean 是强类型语言，能够严格区分：</p>
+<ul>
+<li>概形中的点（素理想）</li>
+<li>坐标函数（环中的元素）</li>
+<li>坐标函数在点处的值（商环或剩余域中的元素）</li>
+<li>环同态</li>
+<li>概形态射</li>
+</ul>
+<p>这些正是我们前面讨论时容易混淆的概念。</p>
+<p>下面直接用 Lean 4 代码说明。</p>
+<h4>定义仿射概形中的点</h4>
+<p>数学上：</p>
+<div class="tex">X=\operatorname{Spec}A</div>
+<p>其中 <span class="tex">A</span> 是交换环，<span class="tex">X</span> 中的点是 <span class="tex">A</span> 的素理想。</p>
+<p>在 mathlib 中：</p>
+<pre><code class="language-lean">
+import Mathlib
+
+universe u
+
+variable (A : Type u) [CommRing A]
+
+-- 概形 Spec A 的底层点集
+def AffinePoints := PrimeSpectrum A
+
+-- 取一个概形中的点
+variable (p : PrimeSpectrum A)
+
+-- 这个点对应的素理想
+#check p.asIdeal
+</code></pre>
+<p>这里：</p>
+<p><code>PrimeSpectrum A</code> 不是元组类型，而是带有素性证明的素理想类型。</p>
+<p>因此，Lean 不允许你随意把一个数值元组当成概形中的点。</p>
+<h4>定义坐标函数和坐标值</h4>
+<p>考虑仿射平面：</p>
+<div class="tex">X=\operatorname{Spec}k[x,y]</div>
+<p>在 mathlib 中，可以使用多元多项式环 <code>MvPolynomial</code>。</p>
+<pre><code class="language-lean">
+import Mathlib
+
+-- 二维仿射空间的坐标环
+def PlaneRing (k : Type*) [CommRing k] :=
+  MvPolynomial (Fin 2) k
+
+-- 第一个坐标函数 x
+def coordX (k : Type*) [CommRing k] : PlaneRing k :=
+  MvPolynomial.X 0
+
+-- 第二个坐标函数 y
+def coordY (k : Type*) [CommRing k] : PlaneRing k :=
+  MvPolynomial.X 1
+</code></pre>
+<p>注意这里：</p>
+<div class="tex">x,y\in k[x,y]</div>
+<p>所以 <code>coordX</code> 和 <code>coordY</code> 的类型是 <code>PlaneRing k</code>，并非 <code>PrimeSpectrum (PlaneRing k)</code>。</p>
+<p>这就严格地区分了<strong>坐标函数与概形中的点</strong>。</p>
+<h4>坐标函数如何在点处取值？</h4>
+<p>设：</p>
+<div class="tex">p\in\operatorname{Spec}A</div>
+<p>数学上，函数 <span class="tex">f\in A</span> 在点 <span class="tex">p</span> 处的值由下列映射产生：</p>
+<div class="tex">A\longrightarrow A/\mathfrak p
+\hookrightarrow\kappa(\mathfrak p)</div>
+<p>我们先把取值定义在商环 <span class="tex">A/\mathfrak p</span> 中：</p>
+<pre><code class="language-lean">
+import Mathlib
+
+universe u
+
+variable {A : Type u} [CommRing A]
+
+-- 函数 f 在点 p 处的值（在商环中）
+def valueAt (p : PrimeSpectrum A) (f : A) :
+    A ⧸ p.asIdeal :=
+  Ideal.Quotient.mk p.asIdeal f
+</code></pre>
+<p>这里 Lean 的类型明确告诉我们：</p>
+<ul>
+<li><code>p : PrimeSpectrum A</code> 是点。</li>
+<li><code>f : A</code> 是函数。</li>
+<li><code>valueAt p f : A ⧸ p.asIdeal</code> 是函数在点处的值。</li>
+</ul>
+<p>因为 <span class="tex">\mathfrak p</span> 是素理想，<span class="tex">A/\mathfrak p</span> 是整环。将结果进一步嵌入其分式域，就得到我们之前讨论的：</p>
+<div class="tex">\kappa(\mathfrak p)=\operatorname{Frac}(A/\mathfrak p)</div>
+<h4>如何定义概形态射？</h4>
+<p>这是 Lean 特别适合解释的部分。</p>
+<p>我们之前讨论：</p>
+<div class="tex">f:\operatorname{Spec}B\to\operatorname{Spec}A</div>
+<p>它由反方向的环同态：</p>
+<div class="tex">\varphi:A\to B</div>
+<p>诱导。</p>
+<p>在 Lean 中可以直接表达为：</p>
+<pre><code class="language-lean">
+import Mathlib
+
+universe u v
+
+variable {A : Type u} {B : Type v}
+variable [CommRing A] [CommRing B]
+
+-- 环同态诱导的素谱映射
+def specMap (φ : A →+* B) :
+    PrimeSpectrum B → PrimeSpectrum A :=
+  PrimeSpectrum.comap φ
+
+-- 验证：它把素理想映射为原像
+example (φ : A →+* B) (q : PrimeSpectrum B) :
+    (specMap φ q).asIdeal =
+      Ideal.comap φ q.asIdeal := by
+  simp [specMap]
+</code></pre>
+<p>这里有一个极其重要的类型关系：</p>
+<div class="tex">\boxed{
+(A\to B)
+\quad\Longrightarrow\quad
+(\operatorname{Spec}B\to\operatorname{Spec}A)
+}</div>
+<p>Lean 的类型系统直接体现了 <code>Spec</code> 的反变性。</p>
+<p>mathlib 还提供更完整的概形态射构造 <code>AlgebraicGeometry.Spec.map</code>，它不只是素理想之间的集合映射，还包含结构层的映射。</p>
+<h4>怎样对照数学定义与类型</h4>
+<p>我们可以逐步用 Lean 表示整个概形论的基本结构：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学概念</th>
+<th>Lean/mathlib 中的表示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>交换环 <span class="tex">A</span></td>
+<td><code>CommRing A</code></td>
+</tr>
+<tr>
+<td>理想 <span class="tex">\mathfrak a</span></td>
+<td><code>Ideal A</code></td>
+</tr>
+<tr>
+<td>素理想</td>
+<td><code>Ideal.IsPrime</code></td>
+</tr>
+<tr>
+<td>素谱 <span class="tex">\operatorname{Spec}A</span> 的点</td>
+<td><code>PrimeSpectrum A</code></td>
+</tr>
+<tr>
+<td>正则函数（仿射情形）</td>
+<td><code>f : A</code></td>
+</tr>
+<tr>
+<td>商环 <span class="tex">A/\mathfrak p</span></td>
+<td><code>A ⧸ p.asIdeal</code></td>
+</tr>
+<tr>
+<td>环同态</td>
+<td><code>A →+* B</code></td>
+</tr>
+<tr>
+<td>素谱映射</td>
+<td><code>PrimeSpectrum.comap φ</code></td>
+</tr>
+<tr>
+<td>概形及其态射</td>
+<td><code>Scheme</code>、<code>Spec.map</code></td>
+</tr>
+</tbody></table></div>
+<p>沿着这个例子，还可以在 Lean 中依次做以下练习。</p>
+<ol>
+<li>用 Lean 定义 Zariski 拓扑。</li>
+<li>用 Lean 定义结构层及局部环。</li>
+<li>用 Lean 构造 <span class="tex">\operatorname{Spec}k[a,b]</span>。</li>
+<li>用 Lean 表示 <span class="tex">y^2=x^3+ax+b</span> 所定义的曲线族。</li>
+<li>用 Lean 解释纤维积、推出、张量积和基变换。</li>
+</ol>
+<p><strong>可以采用“数学定义 → Lean 类型 → Lean 代码 → 数学解释”的顺序。</strong></p>
+<p>这样既能掌握概形论本身，又能通过 Lean 的类型检查，避免将“点”“坐标函数”“坐标值”“态射”等不同数学对象混为一谈。</p>
+<p>以上片段用于说明对象的类型与映射方向，未在 Lean 4 和 mathlib 中编译验证。</p>
+<h2>基变换与纤维的关系</h2>
+<p>给定态射</p>
+<div class="tex">f:X\to S</div>
+<p>可以把 <span class="tex">X</span> 看成一个由 <span class="tex">S</span> 参数化的几何对象族。</p>
+<p>对于 <span class="tex">S</span> 上的一个点 <span class="tex">s</span>，它的剩余域为 <span class="tex">\kappa(s)</span>。</p>
+<p>定义 <span class="tex">s</span> 处的纤维：</p>
+<div class="tex">\boxed{
+X_s=X\times_S\operatorname{Spec}\kappa(s)
+}</div>
+<p><strong>所以取纤维本身就是一种特殊的基变换。</strong></p>
+<p>例如考虑：</p>
+<div class="tex">X=\operatorname{Spec}\frac{k[t,x,y]}{(xy-t)}</div>
+<p>以及映射：</p>
+<div class="tex">f:X\to\mathbb A_k^1</div>
+<p>给定参数 <span class="tex">t=a</span>，对应纤维：</p>
+<div class="tex">X_a=\operatorname{Spec}\frac{k[x,y]}{(xy-a)}</div>
+<p><strong><span class="tex">a=1</span></strong></p>
+<p><span class="tex">xy=1</span>，得到一条光滑双曲线。</p>
+<p><strong><span class="tex">a=0</span></strong></p>
+<p><span class="tex">xy=0</span>，得到两条相交直线，有一个奇点。</p>
+<p>这个例子揭示了一个重要现象：</p>
+<p>同一个几何对象族，在不同的基点上，其纤维可能有不同的几何性质。</p>
+<p>基变换可以帮助我们系统地研究这些变化。</p>
+<p>特别是，在代数几何的模空间理论中，常常用一个态射 <span class="tex">X\to S</span> 表示由 <span class="tex">S</span> 参数化的一族对象，而改变参数空间就是对这一族对象进行基变换。</p>
+<h2>基变换会保留哪些性质？</h2>
+<p>考虑：</p>
+<div class="tex">f:X\to S,\qquad g:S'\to S</div>
+<p>以及基变换后的：</p>
+<div class="tex">f':X\times_S S'\to S'</div>
+<p>很多关于态射 <span class="tex">f</span> 的性质，在基变换后依然成立。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原态射 <span class="tex">f</span> 的性质</th>
+<th>基变换后 <span class="tex">f'</span> 是否保持</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单射型态射（monomorphism）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>开浸入、闭浸入</td>
+<td>是</td>
+</tr>
+<tr>
+<td>仿射态射</td>
+<td>是</td>
+</tr>
+<tr>
+<td>有限态射</td>
+<td>是</td>
+</tr>
+<tr>
+<td>平坦态射（flat）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>光滑态射（smooth）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>étale 态射</td>
+<td>是</td>
+</tr>
+<tr>
+<td>真态射（proper）</td>
+<td>是</td>
+</tr>
+<tr>
+<td>有限表现态射</td>
+<td>是</td>
+</tr>
+<tr>
+<td>满射</td>
+<td>是</td>
+</tr>
+</tbody></table></div>
+<p>注意，这里讨论的是<strong>态射性质</strong>，不是说单独一个概形 <span class="tex">X</span> 的所有几何性质都保持不变。</p>
+<p>例如，前面实数域到复数域的例子就说明，不可约性和连通性不一定在任意基变换下保持。</p>
+<h3>为什么平坦性在基变换下保持？</h3>
+<p>在仿射情形，假设：</p>
+<div class="tex">A\to B</div>
+<p>是平坦的，也就是 <span class="tex">B</span> 是平坦 <span class="tex">A</span>-模。</p>
+<p>基变换得到：</p>
+<div class="tex">A'\to B\otimes_A A'</div>
+<p>对任意 <span class="tex">A'</span>-模 <span class="tex">M</span>，有自然同构：</p>
+<div class="tex">M\otimes_{A'}(B\otimes_A A')
+\cong M\otimes_A B</div>
+<p>由于 <span class="tex">B</span> 是平坦 <span class="tex">A</span>-模，右侧关于 <span class="tex">M</span> 的函子是正合的。</p>
+<p>因此 <span class="tex">B\otimes_A A'</span> 是平坦 <span class="tex">A'</span>-模。</p>
+<p>这就是平坦态射在基变换下保持的代数原因。</p>
+<h2>进一步：基变换与层的拉回</h2>
+<p>基变换不仅作用于概形，还可以作用于概形上的层。</p>
+<p>给定前面的笛卡尔方块：</p>
+<div class="tex">\begin{matrix}
+X' &amp;\xrightarrow{p_1}&amp;X\\
+\downarrow f'&amp;&amp;\downarrow f\\
+S'&amp;\xrightarrow{g}&amp;S
+\end{matrix}</div>
+<p>对于 <span class="tex">X</span> 上的拟凝聚层 <span class="tex">\mathcal F</span>，可以将它拉回到 <span class="tex">X'</span>：</p>
+<div class="tex">p_1^*\mathcal F</div>
+<p>在仿射情况下，若 <span class="tex">\mathcal F</span> 对应 <span class="tex">B</span>-模 <span class="tex">M</span>，那么拉回后的层对应：</p>
+<div class="tex">M\otimes_A A'</div>
+<p>因此，概形的基变换和层的拉回有统一的张量积描述。</p>
+<p>更进一步，在适当条件下，还有所谓的<strong>基变换定理（Base Change Theorem）</strong>，研究以下自然映射何时是同构：</p>
+<div class="tex">\boxed{
+g^*R^if_*\mathcal F
+\longrightarrow
+R^if'_*p_1^*\mathcal F
+}</div>
+<p>这在代数几何中特别重要，因为它把两种操作联系起来：</p>
+<ol>
+<li>先沿 <span class="tex">f</span> 做高阶直接像，再改变基空间。</li>
+<li>先改变基空间，再沿 <span class="tex">f'</span> 做高阶直接像。</li>
+</ol>
+<p>这两个操作一般不自动交换，但平坦基变换定理、凝聚层上同调与基变换定理等会给出成立的条件。</p>
+<p>其中一个典型结论是：如果 <span class="tex">g</span> 是平坦态射，并且满足适当的拟紧、拟分离等假设，则对拟凝聚层的高阶直接像有平坦基变换同构。</p>
+<h2>基变换与其他概念的关系</h2>
+<p>可以用下面的关系来理解它在代数几何中的位置：</p>
+<p><strong>基变换 <span class="tex">X\times_S S'</span></strong></p>
+<p>共同的构造：纤维积</p>
+<p>底域扩张</p>
+<p>k → K</p>
+<p>取纤维</p>
+<p>S′ = Spec κ(s)</p>
+<p>限制到开集</p>
+<p>S′ = U ⊂ S</p>
+<p>参数族拉回</p>
+<p>S′ → S</p>
+<p>层的拉回</p>
+<p>p₁* 的拉回函子</p>
+<p>模空间中的族</p>
+<p>沿参数映射改变族</p>
+<p>其中前四项都是概形层面的基变换；后两项是在这个构造上建立的相关理论。</p>
+<h2>最关键的三个认识</h2>
+<p><strong>第一，基变换是相对于一个态射定义的。</strong></p>
+<p>不是孤立地把 <span class="tex">X</span> 换成 <span class="tex">X'</span>，而是先有 <span class="tex">X\to S</span>，再选择 <span class="tex">S'\to S</span>，然后构造 <span class="tex">X\times_S S'</span>。</p>
+<p><strong>第二，基变换的本质是纤维积，仿射情况下对应张量积。</strong></p>
+<div class="tex">\boxed{
+\operatorname{Spec}B
+\times_{\operatorname{Spec}A}
+\operatorname{Spec}A'
+=
+\operatorname{Spec}(B\otimes_A A')
+}</div>
+<p>这个公式值得熟记。</p>
+<p><strong>第三，基变换是连接几何与参数的工具。</strong></p>
+<p>它让我们把一个几何对象放到不同的基空间上研究，同时保留对象与参数之间的关系。</p>
+<hr>
+<p>如果继续深入，可以特别研究一个问题：</p>
+<p><strong>为什么几何上的纤维积恰好对应交换环上的张量积？</strong></p>
+<p>这个问题可以完全通过范畴论中的泛性质证明。理解这个证明之后，基变换就不再只是一个需要记忆的定义，而会成为一个非常自然的构造。</p>
 </article>
    <nav class="turn"><a href="schemes.html"><small>← 上一篇</small>概形的性质</a><a href="universal-properties.html"><small>下一篇 →</small>积、余积与模同构定理</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

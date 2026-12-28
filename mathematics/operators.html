@@ -15,24 +15,9 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>4　导数算符究竟作用在哪个对象上？</h2>
-<p><strong>7 月 10 日、7 月 31 日、9 月 24 日 · 向量微积分、左不变场与 Mathematica 球面演示。</strong></p>
 <p>在定向欧氏三维空间，将向量场 <span class="tex">V=(P,Q,R)</span> 配成一形式 <span class="tex">\alpha=Pdx+Qdy+Rdz</span>。外微分 <span class="tex">d\alpha</span> 的 <span class="tex">dy\wedge dz</span> 系数为 <span class="tex">\partial_yR-\partial_zQ</span>，正是旋度第一分量。另把同一场配成通量形式 <span class="tex">\beta=Pdy\wedge dz+Qdz\wedge dx+Rdx\wedge dy</span>，则 <span class="tex">d\beta=(\operatorname{div}V)\,dx\wedge dy\wedge dz</span>。两个运算都用 <span class="tex">d</span>，输入形式的次数不同。由 <span class="tex">d^2=0</span> 可得梯度的旋度、旋度的散度都为零。</p>
 <p>在矩阵群上，<span class="tex">L_A(B)=AB</span> 与 <span class="tex">R_A(B)=BA</span> 的微分分别把 <span class="tex">H</span> 送到 <span class="tex">AH</span> 与 <span class="tex">HA</span>。于是从单位元处的同一个 <span class="tex">V</span> 得到两个场 <span class="tex">AV</span>、<span class="tex">VA</span>。对左不变场 <span class="tex">X(A)=AU,Y(A)=AV</span>，计算 <span class="tex">DY_A(X_A)-DX_A(Y_A)=A(UV-VU)</span>，在单位元处即矩阵交换子。</p>
-<h3>球面上的坐标分量不变，向量为何仍有导数？</h3>
-<p>以余纬 <span class="tex">u</span> 和经度 <span class="tex">v</span> 作坐标，度量为 <span class="tex">r^2du^2+r^2\sin^2u\,dv^2</span>。场 <span class="tex">Y=\partial_v</span> 的坐标分量恒为 <span class="tex">(0,1)</span>，基向量本身随点变化。由联络公式</p>
-<div class="tex">\Gamma^u_{vv}=-\tfrac12 g^{uu}\partial_u g_{vv}=-\sin u\cos u,\qquad
-\nabla_{\partial_v}Y=-\sin u\cos u\,\partial_u.</div>
-<p>在赤道上结果为零，离开赤道的普通纬线不是测地线。球面高斯曲率为 <span class="tex">1/r^2</span>。下面是本次重写的 Mathematica 核算式，未在 Mathematica 中运行。</p>
-<pre><code class="language-wolfram">metric = DiagonalMatrix[{r^2, r^2 Sin[u]^2}];
-FullSimplify[-Inverse[metric][[1, 1]] D[metric[[2, 2]], u]/2,
-  Assumptions -&gt; r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi]
-</code></pre>
-<hr>
-<h2>原始问答</h2>
-<h2>Mathematica学习微分几何例子</h2>
-<p><strong>提问</strong></p>
-<p>我想用mathematica学习微分几何，给个例子</p>
-<p><strong>回答</strong></p>
+<h3>先在球面上算度量与曲率</h3>
 <p>我们从<strong>半径为 <span class="tex">r&gt;0</span> 的球面</strong>入手。这个例子能把微分几何中的一条计算链走完：</p>
 <div class="tex">\text{度量 }g
 \;\longrightarrow\;
@@ -111,11 +96,8 @@ gaussK = FullSimplify[rLower/Det[g], assumptions];
 <span class="tex">\Gamma^1{}_{22}=-\sin u\cos u</span> 和
 <span class="tex">\Gamma^2{}_{12}=\cot u</span>；第四项说的是<strong>球面每一点的高斯曲率都是 <span class="tex">1/r^2</span></strong>。因此半径为 <span class="tex">2</span> 时，曲率恰好是 <span class="tex">1/4</span>。</p>
 <p>这里最值得观察的是：Christoffel 符号随坐标 <span class="tex">u</span> 变化，而计算得到的高斯曲率却是常数。这段代码用到的 <code>D</code>、<code>Table</code> 和带假设的 <code>FullSimplify</code> 均是 Wolfram Language 的内置函数。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>能把输入和结果图形化吗</p>
-<p><strong>回答</strong></p>
-<p>可以。下面这个 Mathematica 单元把<strong>输入</strong>做成滑块，把<strong>结果</strong>同时显示在三维球面和数值面板中。红点是所选位置；蓝色、橙色箭头分别表示该点的两个坐标切向量。拖动滑块时，图和计算结果会一起更新。<code>Manipulate</code> 用于生成交互控件，<code>Graphics3D</code> 用于绘制球面、点和箭头。</p>
+<h3>把参数输入和几何结果画在一起</h3>
+<p>下面这个 Mathematica 单元把<strong>输入</strong>做成滑块，把<strong>结果</strong>同时显示在三维球面和数值面板中。红点是所选位置；蓝色、橙色箭头分别表示该点的两个坐标切向量。拖动滑块时，图和计算结果会一起更新。<code>Manipulate</code> 用于生成交互控件，<code>Graphics3D</code> 用于绘制球面、点和箭头。</p>
 <pre><code class="language-wolfram">Manipulate[
  Module[
   {p, xu, xv, metric, gamma122, gamma212, curvature},
@@ -188,11 +170,17 @@ gaussK = FullSimplify[rLower/Det[g], assumptions];
 </code></pre>
 <p><strong>观察时先固定 <span class="tex">r=2</span>，只移动 <span class="tex">u,v</span></strong>：红点和两个箭头会变化，度量分量 <span class="tex">g_{22}=r^2\sin^2u</span> 也会变化，但高斯曲率始终是 <span class="tex">K=1/4</span>。再改变半径，就能看到曲率按 <span class="tex">K=1/r^2</span> 变化。</p>
 <p>图中的箭头画的是 <span class="tex">\frac25\,\partial X/\partial u</span> 和 <span class="tex">\frac25\,\partial X/\partial v</span>；系数 <span class="tex">\frac25</span> 只用于控制显示长度。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>演示下导数算符</p>
-<p><strong>回答</strong></p>
-<p>可以。沿用上一例的球面，我们演示<strong>导数算符作用在向量场上</strong>。取</p>
+<h3>球面上的坐标分量不变，向量为何仍有导数？</h3>
+<p>以余纬 <span class="tex">u</span> 和经度 <span class="tex">v</span> 作坐标，度量为 <span class="tex">r^2du^2+r^2\sin^2u\,dv^2</span>。场 <span class="tex">Y=\partial_v</span> 的坐标分量恒为 <span class="tex">(0,1)</span>，基向量本身随点变化。由联络公式</p>
+<div class="tex">\Gamma^u_{vv}=-\tfrac12 g^{uu}\partial_u g_{vv}=-\sin u\cos u,\qquad
+\nabla_{\partial_v}Y=-\sin u\cos u\,\partial_u.</div>
+<p>在赤道上结果为零，离开赤道的普通纬线不是测地线。球面高斯曲率为 <span class="tex">1/r^2</span>。下面是用于核算的 Mathematica 核算式，未在 Mathematica 中运行。</p>
+<pre><code class="language-wolfram">metric = DiagonalMatrix[{r^2, r^2 Sin[u]^2}];
+FullSimplify[-Inverse[metric][[1, 1]] D[metric[[2, 2]], u]/2,
+  Assumptions -&gt; r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi]
+</code></pre>
+<h3>让导数算符作用在球面向量场上</h3>
+<p>沿用上一例的球面，我们演示<strong>导数算符作用在向量场上</strong>。取</p>
 <div class="tex">X(u,v)=r(\sin u\cos v,\ \sin u\sin v,\ \cos u),
 \qquad
 Y=\frac{\partial}{\partial v}.</div>

@@ -72,6 +72,54 @@ E_\tau=\mathbb C/\Lambda_\tau.</div>
 <p>两组对边分别按 <span class="tex">s\sim s+\tau</span> 和 <span class="tex">t\tau\sim1+t\tau</span> 粘合，四个顶点都代表 <span class="tex">[0]</span>。于是 <span class="tex">P_\tau/{\sim}\cong E_\tau</span>。</p>
 <p>例如固定 <span class="tex">\tau=i</span>，则 <span class="tex">3.2+2.7i</span> 与 <span class="tex">0.2+0.7i</span> 相差格向量 <span class="tex">3+2i</span>。它们代表同一个环面上的同一个点。</p>
 <p><strong>同一格子还可以有不同的基本平行四边形。</strong> 取基 <span class="tex">(1,i)</span> 得到正方形，取基 <span class="tex">(1,1+i)</span> 得到斜平行四边形。因为 <span class="tex">m+n(1+i)=(m+n)+ni</span>，且 <span class="tex">i=(1+i)-1</span>，两组基生成的格点集合完全相同。</p>
+<h3>先固定格子，再让点变化</h3>
+<p>出现在格子的生成元里的参数，和代表环面上一点的参数，取值范围不同。</p>
+<p>在定义</p>
+<div class="tex">E_\tau=\mathbb C/(\mathbb Z+\mathbb Z\tau)</div>
+<p>时，参数 <span class="tex">\tau</span> 是上半平面 <span class="tex">\mathbb H</span> 中的一个元素，<strong>不一定属于基本域</strong> <span class="tex">\mathcal F</span>。</p>
+<p>因为</p>
+<div class="tex">\mathcal F\subsetneq\mathbb H.</div>
+<p>但是，对于任意 <span class="tex">\tau\in\mathbb H</span>，总能找到一个</p>
+<div class="tex">\tau_0\in\mathcal F</div>
+<p>使得</p>
+<div class="tex">E_\tau\cong E_{\tau_0}.</div>
+<p>例如：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原始参数 <span class="tex">\tau</span></th>
+<th>基本域中的代表 <span class="tex">\tau_0</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">2+i</span></td>
+<td><span class="tex">i</span></td>
+</tr>
+<tr>
+<td><span class="tex">3+2i</span></td>
+<td><span class="tex">2i</span></td>
+</tr>
+<tr>
+<td><span class="tex">\frac12i</span></td>
+<td><span class="tex">2i</span></td>
+</tr>
+<tr>
+<td><span class="tex">0.3+2i</span></td>
+<td><span class="tex">0.3+2i</span></td>
+</tr>
+</tbody></table></div>
+<p>因此，如果我们的目的是研究复环面的同构分类，完全可以直接限制</p>
+<div class="tex">\boxed{\tau\in\mathcal F}</div>
+<p>此时，参数就是基本域中的一个元素。</p>
+<p>而这个元素 <span class="tex">\tau</span> 同时确定了：</p>
+<ul>
+<li>一个复数 <span class="tex">\tau</span>；</li>
+<li>一个格子 <span class="tex">\Lambda_\tau=\mathbb Z+\mathbb Z\tau</span>；</li>
+<li>一个由 <span class="tex">1,\tau</span> 张成的基本平行四边形；</li>
+<li>一个复环面 <span class="tex">E_\tau=\mathbb C/\Lambda_\tau</span>。</li>
+</ul>
+<p><strong>所以，模群基本域中的一个点，确定了一个格子，而这个格子又有自己的基本域。</strong></p>
+<p>这两个基本域处于不同的层次。</p>
 <h2>5. 让复环面变化，怎样表示它的同构类？</h2>
 <p>现在让 <span class="tex">\tau</span> 变化。两个复环面 <span class="tex">E_\tau</span> 与 <span class="tex">E_{\tau'}</span> 双全纯同构，当且仅当</p>
 <div class="tex">\tau'=\frac{a\tau+b}{c\tau+d},
@@ -105,50 +153,10 @@ E_\tau=\mathbb C/\Lambda_\tau.</div>
 \xrightarrow{S}3i\in\mathcal F.</div>
 <p>这三个参数给出同构的复环面。前两个参数生成相同格子，后两个格子相差复数倍，因为 <span class="tex">3i\Lambda_{i/3}=\Lambda_{3i}</span>。</p>
 <p>每条轨道都能进入标准基本域，内部的代表唯一。边界仍有重复，例如 <span class="tex">-\tfrac12+2i</span> 和 <span class="tex">\tfrac12+2i</span> 相差 <span class="tex">1</span>。将边界上的等价点粘合后，便得到 <span class="tex">\mathcal F/{\sim}\cong\mathbb H/\Gamma</span>。</p>
-<h2>6. 读公式时先看哪个量在变化</h2>
-<div class="table"><table>
-<thead>
-<tr>
-<th>问题</th>
-<th>固定环面上的点</th>
-<th>复环面的同构类</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>变化的量</td>
-<td><span class="tex">z\in\mathbb C</span></td>
-<td><span class="tex">\tau\in\mathbb H</span></td>
-</tr>
-<tr>
-<td>等价关系</td>
-<td>相差一个格向量</td>
-<td>相差一个模变换</td>
-</tr>
-<tr>
-<td>基本域</td>
-<td>平行四边形 <span class="tex">P_\tau</span></td>
-<td>上半平面中的区域 <span class="tex">\mathcal F</span></td>
-</tr>
-<tr>
-<td>商空间中的元素</td>
-<td><span class="tex">[z]=z+\Lambda_\tau</span></td>
-<td><span class="tex">[\tau]=\Gamma\cdot\tau</span></td>
-</tr>
-</tbody></table></div>
-<p>例如先取 <span class="tex">\tau=2i</span>，就选定了一个复环面 <span class="tex">E_{2i}</span>。再取 <span class="tex">z=\tfrac13+i</span>，就选定了这个环面上的一点 <span class="tex">[z]</span>。前一步回答“研究哪个环面”，后一步回答“研究这个环面上的哪个点”。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>复环面基本域解释</h2>
-<p><strong>提问</strong></p>
-<h4>2. 怎样为每个复环面找一个标准代表？</h4>
-<p>可以把参数移到上半平面的这块区域：</p>
-<div class="tex">\mathcal F=\left\{\tau:\operatorname{Im}\tau&gt;0,\quad
--\tfrac12\le\operatorname{Re}\tau\le\tfrac12,\quad |\tau|\ge1\right\}.</div>
-<p>在图形上，它就是<strong>夹在两条竖线 <span class="tex">\operatorname{Re}\tau=\pm\tfrac12</span> 之间、位于单位半圆上方</strong>的区域。每个复环面在这里至少有一个代表，内部的代表唯一。边界上还要把左右竖边用 <span class="tex">\tau\mapsto\tau+1</span> 配对，把圆弧的左右两半用 <span class="tex">\tau\mapsto-1/\tau</span> 配对。这个区域叫作<strong>基本域</strong>。 一种格子对应一个基本域吗</p>
-<p><strong>回答</strong></p>
-<p>不是。<strong>这里的基本域包含了所有复环面的同构类型，每一种复环面对应基本域中的一个点（考虑边界配对后）。</strong></p>
+<h3>一个基本域代表一张曲面还是一族曲面？</h3>
+<p><strong>这里的基本域包含了所有复环面的同构类型，每一种复环面对应基本域中的一个点（考虑边界配对后）。</strong></p>
 <p>这里容易混淆两个不同层次的基本域。</p>
-<h4>1. 格子在复平面上的基本域</h4>
+<h4>格子在复平面上的基本域</h4>
 <p>给定一个格子</p>
 <div class="tex">\Lambda=\mathbb Z\omega_1+\mathbb Z\omega_2.</div>
 <p>它在复平面 <span class="tex">\mathbb C</span> 上的一个基本域是平行四边形</p>
@@ -161,7 +169,7 @@ E_\tau=\mathbb C/\Lambda_\tau.</div>
 <div class="tex">E=\mathbb C/\Lambda.</div>
 <p>这里，<strong>基本域中的每一个点代表复环面上的一个点</strong>。</p>
 <p>而且同一个格子也可以选择不同的基本域。</p>
-<h4>2. 模群在上半平面上的基本域</h4>
+<h4>模群在上半平面上的基本域</h4>
 <p>现在我们考虑所有可能的格子。</p>
 <p>通过旋转和缩放，可以将格子标准化为</p>
 <div class="tex">\Lambda_\tau=\mathbb Z+\mathbb Z\tau,
@@ -227,7 +235,7 @@ E_\tau=\mathbb C/\Lambda_\tau.</div>
 \right\}
 }</div>
 <p>这里，<strong>基本域中的每一个点代表一个复环面的同构类型</strong>，边界上的重复代表需要进行配对。</p>
-<h4>3. 两种基本域的区别</h4>
+<h4>两种基本域的区别</h4>
 <div class="table"><table>
 <thead>
 <tr>
@@ -267,7 +275,7 @@ E_\tau=\mathbb C/\Lambda_\tau.</div>
 <td><span class="tex">\mathbb H/\mathrm{PSL}(2,\mathbb Z)</span></td>
 </tr>
 </tbody></table></div>
-<h4>4. 两者之间的层次关系</h4>
+<h4>两者之间的层次关系</h4>
 <p>可以这样理解：</p>
 <div class="tex">\underbrace{
 \mathcal M_{1,1}
@@ -287,13 +295,10 @@ E_\tau=\mathbb C/(\mathbb Z+\mathbb Z\tau)
 <li><span class="tex">\tau</span> 的变化，描述的是复环面本身的复结构发生变化（允许同构重复）。</li>
 </ul>
 <p><strong>模空间最有意思的地方就在于，它的一个点本身就代表着一整个几何对象的同构类型。</strong></p>
-<hr>
-<p><strong>提问</strong></p>
-<p>基本域相当于参数空间吗</p>
-<p><strong>回答</strong></p>
-<p>可以这样理解。<strong>基本域可以看作一个经过约化的参数空间，目的是尽可能消除参数的重复性。</strong></p>
+<h3>约化参数与边界的等价关系</h3>
+<p><strong>基本域可以看作一个经过约化的参数空间，目的是尽可能消除参数的重复性。</strong></p>
 <p>不过严格来说，还需要考虑边界的等价关系。</p>
-<h4>1. 原始参数空间</h4>
+<h4>原始参数空间</h4>
 <p>考虑复环面</p>
 <div class="tex">E_\tau=\mathbb C/(\mathbb Z+\mathbb Z\tau).</div>
 <p>其中参数</p>
@@ -310,7 +315,7 @@ E_\tau=\mathbb C/(\mathbb Z+\mathbb Z\tau)
 <p>因为</p>
 <div class="tex">i,\quad i+1,\quad i+2,\quad\ldots</div>
 <p>都对应同一个复环面。</p>
-<h4>2. 约化后的参数空间</h4>
+<h4>约化后的参数空间</h4>
 <p>为了消除重复，我们限制参数的取值范围，得到基本域</p>
 <div class="tex">\mathcal F=
 \left\{
@@ -335,7 +340,7 @@ E_\tau=\mathbb C/(\mathbb Z+\mathbb Z\tau)
 \cong\mathbb H/\mathrm{PSL}(2,\mathbb Z)
 }</div>
 <p>这里按粗模空间理解。</p>
-<h4>3. 用一个更简单的例子理解</h4>
+<h4>用一个更简单的例子理解</h4>
 <p>考虑单位圆的参数化</p>
 <div class="tex">\begin{aligned}
 f:\mathbb R&amp;\longrightarrow S^1\\
@@ -384,7 +389,7 @@ f:\mathbb R&amp;\longrightarrow S^1\\
 <td><span class="tex">\mathcal M_{1,1}</span></td>
 </tr>
 </tbody></table></div>
-<h4>4. 更一般的数学抽象</h4>
+<h4>更一般的数学抽象</h4>
 <p>设有一个参数空间 <span class="tex">X</span>，一个群 <span class="tex">G</span> 作用在 <span class="tex">X</span> 上。</p>
 <p>如果同一条群轨道上的参数代表同一个对象的同构类型，那么：</p>
 <ul>
@@ -394,69 +399,10 @@ f:\mathbb R&amp;\longrightarrow S^1\\
 </ul>
 <p>如果参数等价恰好对应对象同构，那么这个商空间就给出了这些对象的同构类空间。</p>
 <p>因此可以把基本域理解为<strong>商空间在原参数空间中的一种具体几何表示</strong>。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>考虑复环面</p>
-<div class="tex">E_\tau=\mathbb C/(\mathbb Z+\mathbb Z\tau).</div>
-<p>其中参数</p>
-<div class="tex">\tau\in\mathbb H
-=\{z\in\mathbb C:\operatorname{Im}z&gt;0\}.</div>
-<p> 这里的参数相当于基本域中的一个元素吗</p>
-<p><strong>回答</strong></p>
-<p>是的，但要区分参数的取值范围。</p>
-<p>在定义</p>
-<div class="tex">E_\tau=\mathbb C/(\mathbb Z+\mathbb Z\tau)</div>
-<p>时，参数 <span class="tex">\tau</span> 是上半平面 <span class="tex">\mathbb H</span> 中的一个元素，<strong>不一定属于基本域</strong> <span class="tex">\mathcal F</span>。</p>
-<p>因为</p>
-<div class="tex">\mathcal F\subsetneq\mathbb H.</div>
-<p>但是，对于任意 <span class="tex">\tau\in\mathbb H</span>，总能找到一个</p>
-<div class="tex">\tau_0\in\mathcal F</div>
-<p>使得</p>
-<div class="tex">E_\tau\cong E_{\tau_0}.</div>
-<p>例如：</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>原始参数 <span class="tex">\tau</span></th>
-<th>基本域中的代表 <span class="tex">\tau_0</span></th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">2+i</span></td>
-<td><span class="tex">i</span></td>
-</tr>
-<tr>
-<td><span class="tex">3+2i</span></td>
-<td><span class="tex">2i</span></td>
-</tr>
-<tr>
-<td><span class="tex">\frac12i</span></td>
-<td><span class="tex">2i</span></td>
-</tr>
-<tr>
-<td><span class="tex">0.3+2i</span></td>
-<td><span class="tex">0.3+2i</span></td>
-</tr>
-</tbody></table></div>
-<p>因此，如果我们的目的是研究复环面的同构分类，完全可以直接限制</p>
-<div class="tex">\boxed{\tau\in\mathcal F}</div>
-<p>此时，参数就是基本域中的一个元素。</p>
-<p>而这个元素 <span class="tex">\tau</span> 同时确定了：</p>
-<ul>
-<li>一个复数 <span class="tex">\tau</span>；</li>
-<li>一个格子 <span class="tex">\Lambda_\tau=\mathbb Z+\mathbb Z\tau</span>；</li>
-<li>一个由 <span class="tex">1,\tau</span> 张成的基本平行四边形；</li>
-<li>一个复环面 <span class="tex">E_\tau=\mathbb C/\Lambda_\tau</span>。</li>
-</ul>
-<p><strong>所以，模群基本域中的一个点，确定了一个格子，而这个格子又有自己的基本域。</strong></p>
-<p>这两个基本域处于不同的层次。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>基本域 中的一个元素 不应该是黎曼曲面的一个点的等价类吗</p>
-<p><strong>回答</strong></p>
-<p>你的理解是对的，关键在于我们说的是<strong>哪个群作用下的基本域，以及哪个黎曼曲面</strong>。</p>
+<h3>平移群与模群的两种基本域</h3>
+<p>关键在于分清<strong>哪个群作用下的基本域，以及哪个黎曼曲面</strong>。</p>
 <p>这里存在两个层次的商空间。</p>
-<h4>1. 格子的基本域</h4>
+<h4>格子的基本域</h4>
 <p>设格子</p>
 <div class="tex">\Lambda=\mathbb Z+\mathbb Z\tau.</div>
 <p>它通过平移作用在复平面上：</p>
@@ -478,7 +424,7 @@ f:\mathbb R&amp;\longrightarrow S^1\\
 <li><span class="tex">[z]</span> 是等价类；</li>
 <li><span class="tex">[z]</span> 是黎曼曲面 <span class="tex">E_\tau</span> 上的一个点。</li>
 </ul>
-<h4>2. 模群的基本域</h4>
+<h4>模群的基本域</h4>
 <p>现在考虑另一个黎曼曲面——上半平面 <span class="tex">\mathbb H</span>。</p>
 <p>模群</p>
 <div class="tex">G=\mathrm{PSL}(2,\mathbb Z)</div>
@@ -505,7 +451,7 @@ a,b,c,d\in\mathbb Z,\ ad-bc=1
 \right\}.</div>
 <p>那么基本域中的元素 <span class="tex">\tau</span> 就是等价类 <span class="tex">[\tau]</span> 的代表元。</p>
 <p>而这个等价类恰好对应一个复环面的同构类。</p>
-<h4>3. 两者具有完全类似的结构</h4>
+<h4>两者具有完全类似的结构</h4>
 <div class="table"><table>
 <thead>
 <tr>
@@ -550,16 +496,47 @@ a,b,c,d\in\mathbb Z,\ ad-bc=1
 <td>一个复环面的同构类</td>
 </tr>
 </tbody></table></div>
-<h4>4. 最关键的区别</h4>
+<h4>最关键的区别</h4>
 <p>对于任意群作用 <span class="tex">G\curvearrowright X</span>，都有商映射</p>
 <div class="tex">\begin{aligned}
 \pi:X&amp;\longrightarrow X/G\\
 x&amp;\longmapsto[x].
 \end{aligned}</div>
 <p>基本域 <span class="tex">F\subseteq X</span> 中的元素是等价类的<strong>代表元</strong>，商空间 <span class="tex">X/G</span> 中的元素才是<strong>等价类本身</strong>。</p>
-<p>因此，你的理解与之前的参数空间说法并不矛盾。</p>
+<p>因此，这种理解与前面的参数空间说法并不矛盾。</p>
 <p><strong>一个黎曼曲面上的点，完全可以作为另一个黎曼曲面的参数。</strong></p>
 <p>在这里，模空间上的一个点 <span class="tex">[\tau]</span>，就参数化了一个复环面的同构类型。</p>
+<h2>6. 读公式时先看哪个量在变化</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>固定环面上的点</th>
+<th>复环面的同构类</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变化的量</td>
+<td><span class="tex">z\in\mathbb C</span></td>
+<td><span class="tex">\tau\in\mathbb H</span></td>
+</tr>
+<tr>
+<td>等价关系</td>
+<td>相差一个格向量</td>
+<td>相差一个模变换</td>
+</tr>
+<tr>
+<td>基本域</td>
+<td>平行四边形 <span class="tex">P_\tau</span></td>
+<td>上半平面中的区域 <span class="tex">\mathcal F</span></td>
+</tr>
+<tr>
+<td>商空间中的元素</td>
+<td><span class="tex">[z]=z+\Lambda_\tau</span></td>
+<td><span class="tex">[\tau]=\Gamma\cdot\tau</span></td>
+</tr>
+</tbody></table></div>
+<p>例如先取 <span class="tex">\tau=2i</span>，就选定了一个复环面 <span class="tex">E_{2i}</span>。再取 <span class="tex">z=\tfrac13+i</span>，就选定了这个环面上的一点 <span class="tex">[z]</span>。前一步回答“研究哪个环面”，后一步回答“研究这个环面上的哪个点”。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-lattice" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lattice">一个点的所有代表元</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

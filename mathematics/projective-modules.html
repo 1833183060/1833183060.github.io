@@ -15,14 +15,11 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　09 </div>
    <h1>投射模与内射模</h1>
-   <h2>讲解投射模</h2>
-<p><strong>提问</strong></p>
-<p>讲解下投射模</p>
-<p><strong>回答</strong></p>
+   <h2>沿满射提升映射</h2>
 <p><strong>投射模（projective module，也常称“投影模”）可以理解为：具有自由模的一部分良好性质、但不一定有基的模。</strong></p>
 <p>它最核心的性质是：<strong>当一个映射的目标来自某个商模时，这个映射总能提升到取商之前。</strong> 我们先把这句话讲清楚。</p>
 <p>以下设 <span class="tex">R</span> 是有单位元的环，所有模都是左 <span class="tex">R</span>-模。</p>
-<h5>1. 从自由模的一个性质讲起</h5>
+<h3>从自由模的一个性质讲起</h3>
 <p>设 <span class="tex">F</span> 是自由模，有一组基 <span class="tex">\{e_i\}_{i\in I}</span>。给定：</p>
 <ul>
 <li>一个满射 <span class="tex">q:M\twoheadrightarrow N</span>；</li>
@@ -44,7 +41,7 @@
 <div class="tex">q(g(e_i))=f(e_i),</div>
 <p>所以 <span class="tex">qg=f</span>。</p>
 <p><strong>投射模就是把自由模的这个“提升性质”抽取出来定义的。</strong></p>
-<h5>2. 投射模的正式定义</h5>
+<h3>投射模的正式定义</h3>
 <p>一个 <span class="tex">R</span>-模 <span class="tex">P</span> 称为<strong>投射模</strong>，如果对任意满射</p>
 <div class="tex">q:M\twoheadrightarrow N</div>
 <p>以及任意模同态</p>
@@ -65,7 +62,7 @@
 <p>那么任何模同态 <span class="tex">g:P\to M</span> 都必须满足</p>
 <div class="tex">r\,g(p)=g(rp)=0.</div>
 <p>因此，不能仅仅找一个满足 <span class="tex">q(m)=f(p)</span> 的 <span class="tex">m</span>，还必须保证 <span class="tex">rm=0</span>。这就可能做不到。</p>
-<h5>3. 一个反例：<span class="tex">\mathbb Z/n\mathbb Z</span> 不是投射模</h5>
+<h3>一个反例：<span class="tex">\mathbb Z/n\mathbb Z</span> 不是投射模</h3>
 <p>把阿贝尔群看作 <span class="tex">\mathbb Z</span>-模，取 <span class="tex">n\ge 2</span>。</p>
 <p>考虑自然满射</p>
 <div class="tex">q:\mathbb Z\twoheadrightarrow\mathbb Z/n\mathbb Z.</div>
@@ -84,7 +81,25 @@
 <p>所以</p>
 <div class="tex">\boxed{\mathbb Z/n\mathbb Z\text{ 不是投射 }\mathbb Z\text{-模。}}</div>
 <p>这里障碍非常具体：<span class="tex">\overline1</span> 满足关系 <span class="tex">n\overline1=0</span>，但它在 <span class="tex">\mathbb Z</span> 中的原像没有一个能满足相应关系。</p>
-<h5>4. 最重要的等价刻画：自由模的直和因子</h5>
+<h4>为什么到整数群的同态只能是零映射？</h4>
+<p><strong>当 <span class="tex">n\ge1</span> 时，任何 <span class="tex">\mathbb Z</span>-模同态</strong></p>
+<div class="tex">f:\mathbb Z/n\mathbb Z\to\mathbb Z</div>
+<p><strong>都只能是零映射。</strong></p>
+<p>因为对任意 <span class="tex">\overline a\in\mathbb Z/n\mathbb Z</span>，都有</p>
+<div class="tex">n\overline a=\overline0.</div>
+<p>利用模同态的性质，</p>
+<div class="tex">n f(\overline a)=f(n\overline a)=f(\overline0)=0.</div>
+<p>而整数中只有 <span class="tex">0</span> 乘以非零整数 <span class="tex">n</span> 才会得到 <span class="tex">0</span>，所以</p>
+<div class="tex">f(\overline a)=0.</div>
+<p>本质上，<strong>源模中的每个元素都被 <span class="tex">n</span> 消去，而目标模 <span class="tex">\mathbb Z</span> 没有非零元素能被 <span class="tex">n</span> 消去。</strong></p>
+<p>更一般地，对于任意 <span class="tex">\mathbb Z</span>-模 <span class="tex">M</span>，同态</p>
+<div class="tex">f:\mathbb Z/n\mathbb Z\to M</div>
+<p>完全由 <span class="tex">m=f(\overline1)</span> 决定，而这个 <span class="tex">m</span> 必须满足 <span class="tex">nm=0</span>。反过来，每个满足 <span class="tex">nm=0</span> 的元素都确定一个同态：</p>
+<div class="tex">f(\overline a)=am.</div>
+<p>因此</p>
+<div class="tex">\boxed{\operatorname{Hom}_{\mathbb Z}(\mathbb Z/n\mathbb Z,M)
+\cong \{m\in M:nm=0\}.}</div>
+<h3>最重要的等价刻画：自由模的直和因子</h3>
 <p>下面这个定理，是理解投射模的关键：</p>
 <div class="tex">\boxed{
 P\text{ 是投射模}
@@ -113,7 +128,7 @@ P\text{ 是投射模}
 <p>先把 <span class="tex">f</span> 扩充到 <span class="tex">F</span>：</p>
 <div class="tex">\widetilde f(p,u)=f(p).</div>
 <p>因为 <span class="tex">F</span> 自由，<span class="tex">\widetilde f</span> 有一个提升 <span class="tex">h:F\to M</span>。把 <span class="tex">h</span> 限制在 <span class="tex">P</span> 上，就得到 <span class="tex">f</span> 的提升。</p>
-<h5>5. 另一个等价刻画：以它为商模的短正合列都分裂</h5>
+<h3>另一个等价刻画：以它为商模的短正合列都分裂</h3>
 <p>投射模还可以这样识别：</p>
 <div class="tex">\boxed{
 P\text{ 投射}
@@ -131,7 +146,7 @@ P\text{ 投射}
 <p><strong>当投射模出现在短正合列的最右端时，中间的模一定能拆成核与这个投射模的直和。</strong></p>
 </blockquote>
 <p>这里要注意位置：<strong>投射模在最右端</strong>才保证分裂。</p>
-<h5>6. 投射模不一定自由</h5>
+<h3>投射模不一定自由</h3>
 <p>我们已经知道</p>
 <div class="tex">\text{自由模}\Longrightarrow\text{投射模}.</div>
 <p>反过来一般不成立。</p>
@@ -157,7 +172,7 @@ Q=\{0\}\times k.</div>
 <li>作为 <span class="tex">\mathbb Z</span>-模，它不投射；</li>
 <li>作为 <span class="tex">\mathbb Z/n\mathbb Z</span>-模，它是秩 <span class="tex">1</span> 的自由模，因此投射。</li>
 </ul>
-<h5>7. 与正合性、平坦模的关系</h5>
+<h3>与正合性、平坦模的关系</h3>
 <p>对固定的模 <span class="tex">P</span>，函子</p>
 <div class="tex">\operatorname{Hom}_R(P,-)</div>
 <p>总是左正合的。即从短正合列</p>
@@ -175,7 +190,7 @@ P\text{ 投射}
 \iff
 \operatorname{Hom}_R(P,-)\text{ 是正合函子。}
 }</div>
-<p>联系你前面学的张量积右正合性，可以把两种性质放在一起看：</p>
+<p>联系张量积右正合性，可以把两种性质放在一起看：</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -214,31 +229,7 @@ P\text{ 投射}
 &amp;\text{以它为商模的短正合列总是分裂。}
 \end{aligned}
 }</div>
-<hr>
-<p><strong>提问</strong></p>
-<p><span class="tex">\mathbb Z/n\mathbb Z</span> 到 Z的模同态 只能是 零映射吗</p>
-<p><strong>回答</strong></p>
-<p>是的，<strong>当 <span class="tex">n\ge1</span> 时，任何 <span class="tex">\mathbb Z</span>-模同态</strong></p>
-<div class="tex">f:\mathbb Z/n\mathbb Z\to\mathbb Z</div>
-<p><strong>都只能是零映射。</strong></p>
-<p>因为对任意 <span class="tex">\overline a\in\mathbb Z/n\mathbb Z</span>，都有</p>
-<div class="tex">n\overline a=\overline0.</div>
-<p>利用模同态的性质，</p>
-<div class="tex">n f(\overline a)=f(n\overline a)=f(\overline0)=0.</div>
-<p>而整数中只有 <span class="tex">0</span> 乘以非零整数 <span class="tex">n</span> 才会得到 <span class="tex">0</span>，所以</p>
-<div class="tex">f(\overline a)=0.</div>
-<p>本质上，<strong>源模中的每个元素都被 <span class="tex">n</span> 消去，而目标模 <span class="tex">\mathbb Z</span> 没有非零元素能被 <span class="tex">n</span> 消去。</strong></p>
-<p>更一般地，对于任意 <span class="tex">\mathbb Z</span>-模 <span class="tex">M</span>，同态</p>
-<div class="tex">f:\mathbb Z/n\mathbb Z\to M</div>
-<p>完全由 <span class="tex">m=f(\overline1)</span> 决定，而这个 <span class="tex">m</span> 必须满足 <span class="tex">nm=0</span>。反过来，每个满足 <span class="tex">nm=0</span> 的元素都确定一个同态：</p>
-<div class="tex">f(\overline a)=am.</div>
-<p>因此</p>
-<div class="tex">\boxed{\operatorname{Hom}_{\mathbb Z}(\mathbb Z/n\mathbb Z,M)
-\cong \{m\in M:nm=0\}.}</div>
-<hr>
-<p><strong>提问</strong></p>
-<p>讲解 内射模</p>
-<p><strong>回答</strong></p>
+<h2>对偶地，沿单射延拓映射</h2>
 <p><strong>内射模（injective module）是投射模的对偶概念：投射模让映射沿满射“提升”，内射模让映射沿单射“延拓”。</strong></p>
 <p>以下设 <span class="tex">R</span> 是有单位元的环，所有模都是左 <span class="tex">R</span>-模。</p>
 <p><strong>1. 从“延拓映射”的问题开始</strong></p>

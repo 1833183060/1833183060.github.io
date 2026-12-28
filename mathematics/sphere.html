@@ -15,21 +15,13 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>5　三维流形怎样投到屏幕上？</h2>
-<p><strong>9 月 5 日 · 三维球面。</strong> 第四卷讨论了切片。若直接舍去单位三维球面的第四坐标，像是闭单位球。内部每点 <span class="tex">p</span> 对应 <span class="tex">x_4=\pm\sqrt{1-\|p\|^2}</span> 两个原像，边界上合为一个。可用两种颜色显示两层。若要保留一一对应关系，去掉北极后使用立体投影 <span class="tex">p=(x_1,x_2,x_3)/(1-x_4)</span>，其逆为</p>
-<div class="tex">p\longmapsto\left(\frac{2p}{1+\|p\|^2},\frac{\|p\|^2-1}{1+\|p\|^2}\right).</div>
-<p>前一种画法丢失层的区别，后一种把接近北极的区域送得很远。切片、投影和坐标图回答的是三个不同的观察问题。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>三维曲面绘制方法</h2>
-<p><strong>提问</strong></p>
-<p>有什么办法可以绘制出三维的曲面，注意不是二维曲面嵌入到三维欧氏空间</p>
-<p><strong>回答</strong></p>
-<p>可以。你说的对象在微分几何中通常不再称为“曲面”，而称为：</p>
+<h3>三维流形需要几个参数？</h3>
+<p>具有三个独立实参数的流形在微分几何中通常不再称为“曲面”，而称为：</p>
 <div class="tex">\boxed{\text{三维流形}}</div>
 <p>如果它嵌入四维欧氏空间，并且余维为 <span class="tex">1</span>，也可以称为：</p>
 <div class="tex">\boxed{\mathbb R^4\text{ 中的三维超曲面}}</div>
 <p>它不能像球面那样直接完整地显示在普通三维屏幕中，因为屏幕所模拟的空间只有三个空间维度。必须通过投影、切片、坐标图或颜色编码来表现。</p>
-<h4>1. 典型例子：三维球面 <span class="tex">S^3</span></h4>
+<h5>典型例子：三维球面 <span class="tex">S^3</span></h5>
 <p>三维球面不是通常画出的球壳 <span class="tex">S^2</span>。</p>
 <p>二维球面是：</p>
 <div class="tex">S^2
@@ -50,8 +42,7 @@ x_1^2+x_2^2+x_3^2+x_4^2=R^2
 <p>这里的“四维”是四个空间坐标：</p>
 <div class="tex">(x_1,x_2,x_3,x_4),</div>
 <p>并不是“三维空间加时间”。</p>
-<hr>
-<h4>2. 为什么不能把三维流形直接画成三维空间中的一张“皮”</h4>
+<h5>为什么不能把三维流形直接画成三维空间中的一张“皮”</h5>
 <p>三维流形 <span class="tex">M</span> 的每一点附近都类似于三维开球：</p>
 <div class="tex">B_\varepsilon(0)\subseteq\mathbb R^3.</div>
 <p>而通常所谓的三维空间中的曲面，其局部只类似于：</p>
@@ -80,8 +71,7 @@ x_1^2+x_2^2+x_3^2\leq R^2
 R^2-x_1^2-x_2^2-x_3^2
 }.</div>
 <p>所以闭球内部的大多数投影点实际上对应 <span class="tex">S^3</span> 上两个不同的点。三维投影把它们重叠了。</p>
-<hr>
-<h3>3. 方法一：用三维切片动画表示</h3>
+<h4>方法一：用三维切片动画表示</h4>
 <p>固定第四个坐标：</p>
 <div class="tex">x_4=t.</div>
 <p>那么 <span class="tex">S^3</span> 的切片满足：</p>
@@ -113,8 +103,7 @@ x_1^2+x_2^2+x_3^2=R^2-t^2
 <p>不过要注意：</p>
 <div class="tex">\boxed{\text{单个切片不是整个 }S^3}</div>
 <p>整个 <span class="tex">S^3</span> 是全部切片组成的族。</p>
-<hr>
-<h3>4. 方法二：投影到三维空间并编码第四坐标</h3>
+<h4>方法二：投影到三维空间并编码第四坐标</h4>
 <p>仍然使用投影：</p>
 <div class="tex">(x_1,x_2,x_3,x_4)
 \longmapsto
@@ -132,8 +121,7 @@ x_1^2+x_2^2+x_3^2=R^2-t^2
 \quad\text{和}\quad
 (x_1,x_2,x_3,-x_4)</div>
 <p>会落到同一个三维位置，因此需要颜色或分层显示来区分它们。</p>
-<hr>
-<h3>5. 方法三：立体投影</h3>
+<h4>方法三：立体投影</h4>
 <p>从 <span class="tex">S^3</span> 去掉一个点，例如：</p>
 <div class="tex">N=(0,0,0,1)\in S^3,</div>
 <p>然后定义立体投影：</p>
@@ -175,8 +163,7 @@ dy^3\otimes dy^3
 <li>曲率相关量。</li>
 </ul>
 <p>这样显示的重点不再是“外形”，而是 <span class="tex">S^3</span> 的内蕴几何。</p>
-<hr>
-<h3>6. 方法四：用多个三维坐标图表示</h3>
+<h4>方法四：用多个三维坐标图表示</h4>
 <p>一般三维流形 <span class="tex">M</span> 可以通过坐标图表示。</p>
 <p>对开集 <span class="tex">U_\alpha\subseteq M</span>，使用坐标映射：</p>
 <div class="tex">\varphi_\alpha:
@@ -188,8 +175,7 @@ U_\alpha\longrightarrow
 \longrightarrow
 \varphi_\beta(U_\alpha\cap U_\beta).</div>
 <p>这最符合流形的定义，但看起来更像“多个三维空间块如何粘合”，而不是一个单独物体。</p>
-<hr>
-<h3>7. 方法五：基本区域与边界粘合</h3>
+<h4>方法五：基本区域与边界粘合</h4>
 <p>例如三维环面：</p>
 <div class="tex">T^3
 =
@@ -212,8 +198,7 @@ S^1\times S^1\times S^1</div>
 <li>流形的拓扑粘合结构；</li>
 <li>测地线穿过一面并从相对面重新进入。</li>
 </ul>
-<hr>
-<h3>8. 方法六：先嵌入更高维，再投影到三维</h3>
+<h4>方法六：先嵌入更高维，再投影到三维</h4>
 <p>例如可以把三维环面嵌入 <span class="tex">\mathbb R^6</span>：</p>
 <div class="tex">F:T^3\longrightarrow\mathbb R^6,</div>
 <div class="tex">F(\theta_1,\theta_2,\theta_3)
@@ -238,8 +223,7 @@ S^1\times S^1\times S^1</div>
 <p>对于任意光滑三维流形，Whitney 嵌入定理保证至少可以嵌入：</p>
 <div class="tex">\mathbb R^6.</div>
 <p>但是把它投影到三维空间时，信息仍然会损失。</p>
-<hr>
-<h4>9. 实际上应该画什么</h4>
+<h5>实际上应该画什么</h5>
 <p>三维流形本身已经具有三个内在方向，因此最好不要只追求“外壳”。更有效的是同时显示它上面的几何结构：</p>
 <div class="table"><table>
 <thead>
@@ -294,6 +278,9 @@ S^1\times S^1\times S^1</div>
 \text{测地线与标架}
 }</div>
 <p>第一项具体示例可以从 <span class="tex">S^3</span> 开始：一边播放 <span class="tex">x_4=t</span> 的二维球面切片，一边显示立体投影下的三维测地线。这样才能真正表现“三维流形”，而不只是再画一个普通球壳。</p>
+<p><strong>三维球面。</strong> 第四卷讨论了切片。若直接舍去单位三维球面的第四坐标，像是闭单位球。内部每点 <span class="tex">p</span> 对应 <span class="tex">x_4=\pm\sqrt{1-\|p\|^2}</span> 两个原像，边界上合为一个。可用两种颜色显示两层。若要保留一一对应关系，去掉北极后使用立体投影 <span class="tex">p=(x_1,x_2,x_3)/(1-x_4)</span>，其逆为</p>
+<div class="tex">p\longmapsto\left(\frac{2p}{1+\|p\|^2},\frac{\|p\|^2-1}{1+\|p\|^2}\right).</div>
+<p>前一种画法丢失层的区别，后一种把接近北极的区域送得很远。切片、投影和坐标图回答的是三个不同的观察问题。</p>
 </article><section class="experiment" id="experiment" data-studio="manifold3" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="manifold3">三维流形</option><option value="lab-sphere">球极投影与无穷远点</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

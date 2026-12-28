@@ -15,218 +15,7 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　07 </div>
    <h1>积、余积与模同构定理</h1>
-   <h2>范畴论积与余积解释</h2>
-<p><strong>提问</strong></p>
-<p>范畴论里的积和余积   可以看成直积和直和  也可以看成 笛卡尔积和不交并，你解释下</p>
-<p><strong>回答</strong></p>
-<p>可以，但要加上一个关键条件：<strong>积和余积在不同范畴中，会表现为不同的具体构造。</strong></p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>所在的范畴</th>
-<th>积</th>
-<th>余积</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>集合范畴 <span class="tex">\mathbf{Set}</span></td>
-<td>笛卡尔积</td>
-<td>不交并</td>
-</tr>
-<tr>
-<td><span class="tex">R</span>-模范畴 <span class="tex">R\text{-}\mathbf{Mod}</span></td>
-<td>模的直积</td>
-<td>模的直和</td>
-</tr>
-<tr>
-<td>向量空间范畴 <span class="tex">\mathbf{Vect}_k</span></td>
-<td>向量空间的直积</td>
-<td>向量空间的直和</td>
-</tr>
-</tbody></table></div>
-<p>它们能统一起来，是因为范畴论关心的是：<strong>这个对象与其他对象之间的映射，满足什么性质。</strong></p>
-<p>下面把这个共同性质讲清楚。</p>
-<hr>
-<p><strong>一、先抓住两个相反的方向</strong></p>
-<p>先不考虑具体怎么构造，只看它们要解决的问题。</p>
-<ul>
-<li><strong>积</strong>：如果一个对象分别映射到两个对象，能不能把这两条映射合成一条？</li>
-<li><strong>余积</strong>：如果两个对象分别映射到同一个对象，能不能把这两条映射合成一条？</li>
-</ul>
-<p>所以，关键区别是：</p>
-<blockquote>
-<p>积处理“分别映射进去”；余积处理“分别映射出来”。</p>
-</blockquote>
-<p>注意这里“进去、出来”，指的是原来的两个对象。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>直观问题</th>
-<th>给定的映射</th>
-<th>要找的统一映射</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>积：同时给出两个分量</td>
-<td><span class="tex">f:X\to A,\ g:X\to B</span></td>
-<td><span class="tex">h:X\to A\times B</span></td>
-</tr>
-<tr>
-<td>余积：分别指定两部分的作用</td>
-<td><span class="tex">f:A\to X,\ g:B\to X</span></td>
-<td><span class="tex">u:A\amalg B\to X</span></td>
-</tr>
-</tbody></table></div>
-<p>这里 <span class="tex">X</span> 是任意测试对象；<span class="tex">\amalg</span> 是余积的常用记号。</p>
-<p>**“合成一条”还不够，必须能唯一地合成。**这就是万有性质中的“存在唯一”。</p>
-<hr>
-<p><strong>二、积：为什么笛卡尔积和模的直积都符合？</strong></p>
-<p>积不仅是一个对象 <span class="tex">P</span>，还带有两条指定的映射：</p>
-<div class="tex">p_A:P\to A,\qquad p_B:P\to B,</div>
-<p>叫作<strong>投影</strong>。</p>
-<p>它要求：对任意对象 <span class="tex">X</span> 和任意两条态射 <span class="tex">f:X\to A</span>、<span class="tex">g:X\to B</span>，存在唯一态射 <span class="tex">h:X\to P</span>，使下图交换：</p>
-<div class="diagram"><img src="figures/dialogue-cc6ca2c1f2347b43.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
-    X[&quot;任意对象 X&quot;] --&gt;|&quot;f&quot;| A[&quot;A&quot;]
-    X --&gt;|&quot;g&quot;| B[&quot;B&quot;]
-    X -.-&gt;|&quot;唯一的 h&quot;| P[&quot;积 P&quot;]
-    P --&gt;|&quot;p_A&quot;| A
-    P --&gt;|&quot;p_B&quot;| B
-</code></pre></div>
-<p>“交换”的准确含义是：</p>
-<div class="tex">p_A\circ h=f,\qquad p_B\circ h=g.</div>
-<p>也就是：先经过 <span class="tex">h</span>，再取某个分量，与直接沿原来的映射走，结果相同。</p>
-<p><strong>在集合范畴里：</strong></p>
-<p>取笛卡尔积</p>
-<div class="tex">P=A\times B=\{(a,b):a\in A,\ b\in B\}.</div>
-<p>投影就是取坐标：</p>
-<div class="tex">p_A(a,b)=a,\qquad p_B(a,b)=b.</div>
-<p>给定 <span class="tex">f,g</span>，所需的映射只能是</p>
-<div class="tex">\boxed{h(x)=(f(x),g(x)).}</div>
-<p>它存在，因为右边确实是一个有序对；它唯一，因为一个有序对的两个坐标确定后，整个有序对就确定了。</p>
-<p>所以，<strong>笛卡尔积满足积的万有性质。</strong></p>
-<p><strong>在模范畴里：</strong></p>
-<p>取模的直积 <span class="tex">M\times N</span>，底层集合仍然是有序对，运算按分量进行：</p>
-<div class="tex">(m,n)+(m',n')=(m+m',n+n'),</div>
-<div class="tex">r(m,n)=(rm,rn).</div>
-<p>如果 <span class="tex">f:X\to M</span>、<span class="tex">g:X\to N</span> 都是模同态，那么</p>
-<div class="tex">h(x)=(f(x),g(x))</div>
-<p>也是模同态，并且仍然唯一。</p>
-<p>所以，<strong>模的直积也满足积的万有性质，只是这里允许的映射必须是模同态。</strong></p>
-<hr>
-<p><strong>三、余积：为什么集合里是不交并？</strong></p>
-<p>把积的定义中所有箭头反过来，就得到余积。</p>
-<p>余积是一个对象 <span class="tex">C</span>，带有两条指定态射：</p>
-<div class="tex">i_A:A\to C,\qquad i_B:B\to C.</div>
-<p>它要求：对任意对象 <span class="tex">X</span> 和任意两条态射 <span class="tex">f:A\to X</span>、<span class="tex">g:B\to X</span>，存在唯一态射 <span class="tex">u:C\to X</span>，使下图交换：</p>
-<div class="diagram"><img src="figures/dialogue-3dd582cb4973c368.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
-    A[&quot;A&quot;] --&gt;|&quot;i_A&quot;| C[&quot;余积 C&quot;]
-    B[&quot;B&quot;] --&gt;|&quot;i_B&quot;| C
-    A --&gt;|&quot;f&quot;| X[&quot;任意对象 X&quot;]
-    B --&gt;|&quot;g&quot;| X
-    C -.-&gt;|&quot;唯一的 u&quot;| X
-</code></pre></div>
-<p>即：</p>
-<div class="tex">u\circ i_A=f,\qquad u\circ i_B=g.</div>
-<p>意思是：统一映射 <span class="tex">u</span> 在两部分上的作用，分别就是原先指定的 <span class="tex">f</span> 和 <span class="tex">g</span>。</p>
-<p>在一般范畴里，<span class="tex">i_A,i_B</span> 叫作余积的典范态射，<strong>不能一概认定为集合意义上的包含映射</strong>。不过在下面的集合、模的例子中，它们确实都是单射。</p>
-<p>对于集合，可以取<strong>带来源标签的并集</strong>：</p>
-<div class="tex">A\amalg B
-=
-(A\times\{0\})\cup(B\times\{1\}).</div>
-<p>相应地，</p>
-<div class="tex">i_A(a)=(a,0),\qquad i_B(b)=(b,1).</div>
-<p>给定任意函数 <span class="tex">f:A\to X</span>、<span class="tex">g:B\to X</span>，定义：</p>
-<div class="tex">\boxed{
-u(a,0)=f(a),\qquad u(b,1)=g(b).
-}</div>
-<p>这显然存在，并且每个元素的像都已经指定，所以唯一。</p>
-<p><strong>为什么不能直接用普通并集？</strong></p>
-<p>例如：</p>
-<div class="tex">A=\{a,b\},\qquad B=\{b,c\}.</div>
-<p>普通并集会把两个来源中的 <span class="tex">b</span> 认作同一个元素。但 <span class="tex">f(b)</span> 与 <span class="tex">g(b)</span> 完全可能不同，这时统一函数就无法定义。</p>
-<p>不交并把它们保留为</p>
-<div class="tex">(b,0)\neq(b,1),</div>
-<p>于是可以分别赋值，互不冲突。</p>
-<p>所以：</p>
-<blockquote>
-<p><strong>集合的余积要保留每个元素的来源，让两边的函数能够任意、独立地指定。</strong></p>
-</blockquote>
-<hr>
-<p><strong>四、为什么到了模范畴，余积就成了直和？</strong></p>
-<p>因为模不仅有元素，还要求能做加法和数乘；态射也必须保持这些运算。</p>
-<p>设 <span class="tex">M,N</span> 是两个 <span class="tex">R</span>-模。它们的直和有典范映射：</p>
-<div class="tex">i_M(m)=(m,0),\qquad i_N(n)=(0,n).</div>
-<p>现在给定模同态</p>
-<div class="tex">f:M\to X,\qquad g:N\to X.</div>
-<p>如果要有一个模同态</p>
-<div class="tex">u:M\oplus N\to X</div>
-<p>同时延伸 <span class="tex">f,g</span>，那么由于</p>
-<div class="tex">(m,n)=(m,0)+(0,n),</div>
-<p>保持加法就迫使：</p>
-<div class="tex">\begin{aligned}
-u(m,n)
-&amp;=u(m,0)+u(0,n)\\
-&amp;=f(m)+g(n).
-\end{aligned}</div>
-<p>因此所需映射只能是：</p>
-<div class="tex">\boxed{u(m,n)=f(m)+g(n).}</div>
-<p>这个公式确实定义了模同态，所以存在；又因为它被上面的等式完全确定，所以唯一。</p>
-<p>这正好满足余积的万有性质。</p>
-<p>对照一下两种余积：</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>范畴</th>
-<th>余积的构造</th>
-<th>从余积出发的统一映射</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>集合</td>
-<td>保留来源的不交并</td>
-<td>分情况：<span class="tex">u(a,0)=f(a)</span>，<span class="tex">u(b,1)=g(b)</span></td>
-</tr>
-<tr>
-<td>模</td>
-<td>允许不同来源的元素相加的直和</td>
-<td><span class="tex">u(m,n)=f(m)+g(n)</span></td>
-</tr>
-</tbody></table></div>
-<p><strong>集合中，只要保留两份元素就够了；模中，还必须容纳它们的和与数乘。</strong></p>
-<p>这就是同一个抽象要求，在不同结构中产生不同构造的原因。</p>
-<hr>
-<p><strong>五、模的直积和直和为什么有时又是同一个？</strong></p>
-<p>对于<strong>有限个模</strong>，直积和直和的底层构造相同：</p>
-<div class="tex">M\oplus N\cong M\times N.</div>
-<p>同一个对象，配上投影，就满足积的性质；配上典范嵌入，就满足余积的性质。</p>
-<p>但对应的映射方向和公式不同：</p>
-<div class="tex">\begin{array}{ll}
-\text{积：}&amp;
-X\to M\times N,\quad x\mapsto(f(x),g(x)),\\[4pt]
-\text{余积：}&amp;
-M\oplus N\to X,\quad(m,n)\mapsto f(m)+g(n).
-\end{array}</div>
-<p>这种同时兼具积和余积、并且两套结构相容的构造，称为<strong>双积</strong>。</p>
-<p>对于<strong>无限个模</strong>，则需要区别：</p>
-<div class="tex">\prod_{i\in I}M_i
-=
-\{(m_i):m_i\in M_i\},</div>
-<p>而</p>
-<div class="tex">\bigoplus_{i\in I}M_i
-=
-\{(m_i):\text{只有有限个 }m_i\neq0\}.</div>
-<p>直和要求有限支撑，正是为了能够对任意一族模同态 <span class="tex">f_i:M_i\to X</span>，定义：</p>
-<div class="tex">u((m_i))=\sum_{i\in I}f_i(m_i).</div>
-<p>右边只有有限个非零项，因此普通模里就能求和。无限直积允许无限多个非零分量，而一般的模没有“任意无限求和”的运算。</p>
-<p>最后可以用一个问题检查理解：</p>
-<blockquote>
-<p>为什么定义积时使用的是“投影”，定义余积时使用的是“各部分进入整体的映射”？</p>
-</blockquote>
-<p>因为<strong>积要让“到整体的映射”由各个输出分量唯一确定；余积要让“从整体出发的映射”由它在各部分上的作用唯一确定。</strong></p>
-<h2>讲解模同构定理</h2>
-<p><strong>提问</strong></p>
-<p>讲解 模的三个同构定理</p>
-<p><strong>回答</strong></p>
+   <h2>从核与像构造商模</h2>
 <p>模的三个同构定理，都在回答同一类问题：</p>
 <blockquote>
 <p><strong>把模中的某些元素视为相同之后，得到的商模，能否用另一个更容易理解的模来描述？</strong></p>
@@ -515,10 +304,7 @@ h(m+N)=m+L.</div>
 <p>最后用第二同构定理检查一下理解：如果 <span class="tex">A\cap B=\{0\}</span>，那么公式简化为</p>
 <div class="tex">(A+B)/B\cong A.</div>
 <p>你可以试着解释：<strong>为什么这时除掉 <span class="tex">B</span>，不会把 <span class="tex">A</span> 中任何两个不同的元素合并？</strong></p>
-<hr>
-<p><strong>提问</strong></p>
-<p>解释直和与直积</p>
-<p><strong>回答</strong></p>
+<h2>有限支撑怎样区分直和与直积？</h2>
 <p>在模论中，<strong>直积允许每个分量任意取值；直和要求只有有限多个分量非零。</strong></p>
 <p>因此：</p>
 <ul>
@@ -697,7 +483,7 @@ s(a,b)=a+b.</div>
 <div class="tex">\ker s
 =
 \{(c,-c):c\in A\cap B\}.</div>
-<p>于是，你刚学过的第一同构定理给出</p>
+<p>于是，第一同构定理给出</p>
 <div class="tex">\boxed{
 \frac{A\oplus B}{\{(c,-c):c\in A\cap B\}}
 \cong A+B.
@@ -748,10 +534,7 @@ f(x)=(f_i(x))_{i\in I}.</div>
 \qquad
 (a_i)\longmapsto\sum_i a_i.</div>
 <p>这个公式为什么在直和上总有意义，却不能直接用于直积中的 <span class="tex">(1,1,1,\ldots)</span>？关键就在于：<strong>前者只需有限求和，后者需要额外定义的无穷求和。</strong></p>
-<hr>
-<p><strong>提问</strong></p>
-<p>直和与直积的万有性质，没明白</p>
-<p><strong>回答</strong></p>
+<h2>给出分量映射后，唯一性从哪里来？</h2>
 <p>这里最容易卡住的是：<strong>“存在唯一的映射”到底是指什么映射？又为什么唯一？</strong></p>
 <p>先把“万有性质”翻译成一句普通话：</p>
 <blockquote>
@@ -920,10 +703,7 @@ g(a,b)
 <li>直积：若 <span class="tex">f_1(5)=10</span>、<span class="tex">f_2(5)=15</span>，那么打包后的 <span class="tex">f(5)</span> 必须是 <strong><span class="tex">(10,15)</span></strong>。</li>
 <li>直和：若 <span class="tex">g_1(2)=4</span>、<span class="tex">g_2(3)=9</span>，那么合并后的 <span class="tex">g(2,3)</span> 必须是 <strong><span class="tex">4+9=13</span></strong>。</li>
 </ul>
-<hr>
-<p><strong>提问</strong></p>
-<p>范畴论里的直和和直积怎么定义的</p>
-<p><strong>回答</strong></p>
+<h2>忘掉元素，用箭头定义积与余积</h2>
 <p>在范畴论中，基本概念叫做<strong>积（product）<strong>和</strong>余积（coproduct）</strong>。</p>
 <p>在模范畴里：</p>
 <ul>
@@ -1130,6 +910,211 @@ p_B:A\oplus B\to B.</div>
 <li>讨论加性范畴中的有限“直和”时，通常指<strong>双积</strong>。</li>
 </ul>
 <p>最后再澄清一种唯一性：万有性质中的 <span class="tex">u,v</span> 是<strong>严格唯一</strong>的；而满足定义的积对象或余积对象，则是<strong>在保持结构态射的唯一同构意义下唯一</strong>的，不要求它们作为具体对象完全相等。</p>
+<h2>换到群等其他范畴，直和仍是余积吗？</h2>
+<p>可以，但要加上一个关键条件：<strong>积和余积在不同范畴中，会表现为不同的具体构造。</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>所在的范畴</th>
+<th>积</th>
+<th>余积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>集合范畴 <span class="tex">\mathbf{Set}</span></td>
+<td>笛卡尔积</td>
+<td>不交并</td>
+</tr>
+<tr>
+<td><span class="tex">R</span>-模范畴 <span class="tex">R\text{-}\mathbf{Mod}</span></td>
+<td>模的直积</td>
+<td>模的直和</td>
+</tr>
+<tr>
+<td>向量空间范畴 <span class="tex">\mathbf{Vect}_k</span></td>
+<td>向量空间的直积</td>
+<td>向量空间的直和</td>
+</tr>
+</tbody></table></div>
+<p>它们能统一起来，是因为范畴论关心的是：<strong>这个对象与其他对象之间的映射，满足什么性质。</strong></p>
+<p>下面把这个共同性质讲清楚。</p>
+<hr>
+<p><strong>一、先抓住两个相反的方向</strong></p>
+<p>先不考虑具体怎么构造，只看它们要解决的问题。</p>
+<ul>
+<li><strong>积</strong>：如果一个对象分别映射到两个对象，能不能把这两条映射合成一条？</li>
+<li><strong>余积</strong>：如果两个对象分别映射到同一个对象，能不能把这两条映射合成一条？</li>
+</ul>
+<p>所以，关键区别是：</p>
+<blockquote>
+<p>积处理“分别映射进去”；余积处理“分别映射出来”。</p>
+</blockquote>
+<p>注意这里“进去、出来”，指的是原来的两个对象。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直观问题</th>
+<th>给定的映射</th>
+<th>要找的统一映射</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>积：同时给出两个分量</td>
+<td><span class="tex">f:X\to A,\ g:X\to B</span></td>
+<td><span class="tex">h:X\to A\times B</span></td>
+</tr>
+<tr>
+<td>余积：分别指定两部分的作用</td>
+<td><span class="tex">f:A\to X,\ g:B\to X</span></td>
+<td><span class="tex">u:A\amalg B\to X</span></td>
+</tr>
+</tbody></table></div>
+<p>这里 <span class="tex">X</span> 是任意测试对象；<span class="tex">\amalg</span> 是余积的常用记号。</p>
+<p>**“合成一条”还不够，必须能唯一地合成。**这就是万有性质中的“存在唯一”。</p>
+<hr>
+<p><strong>二、积：为什么笛卡尔积和模的直积都符合？</strong></p>
+<p>积不仅是一个对象 <span class="tex">P</span>，还带有两条指定的映射：</p>
+<div class="tex">p_A:P\to A,\qquad p_B:P\to B,</div>
+<p>叫作<strong>投影</strong>。</p>
+<p>它要求：对任意对象 <span class="tex">X</span> 和任意两条态射 <span class="tex">f:X\to A</span>、<span class="tex">g:X\to B</span>，存在唯一态射 <span class="tex">h:X\to P</span>，使下图交换：</p>
+<div class="diagram"><img src="figures/dialogue-cc6ca2c1f2347b43.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    X[&quot;任意对象 X&quot;] --&gt;|&quot;f&quot;| A[&quot;A&quot;]
+    X --&gt;|&quot;g&quot;| B[&quot;B&quot;]
+    X -.-&gt;|&quot;唯一的 h&quot;| P[&quot;积 P&quot;]
+    P --&gt;|&quot;p_A&quot;| A
+    P --&gt;|&quot;p_B&quot;| B
+</code></pre></div>
+<p>“交换”的准确含义是：</p>
+<div class="tex">p_A\circ h=f,\qquad p_B\circ h=g.</div>
+<p>也就是：先经过 <span class="tex">h</span>，再取某个分量，与直接沿原来的映射走，结果相同。</p>
+<p><strong>在集合范畴里：</strong></p>
+<p>取笛卡尔积</p>
+<div class="tex">P=A\times B=\{(a,b):a\in A,\ b\in B\}.</div>
+<p>投影就是取坐标：</p>
+<div class="tex">p_A(a,b)=a,\qquad p_B(a,b)=b.</div>
+<p>给定 <span class="tex">f,g</span>，所需的映射只能是</p>
+<div class="tex">\boxed{h(x)=(f(x),g(x)).}</div>
+<p>它存在，因为右边确实是一个有序对；它唯一，因为一个有序对的两个坐标确定后，整个有序对就确定了。</p>
+<p>所以，<strong>笛卡尔积满足积的万有性质。</strong></p>
+<p><strong>在模范畴里：</strong></p>
+<p>取模的直积 <span class="tex">M\times N</span>，底层集合仍然是有序对，运算按分量进行：</p>
+<div class="tex">(m,n)+(m',n')=(m+m',n+n'),</div>
+<div class="tex">r(m,n)=(rm,rn).</div>
+<p>如果 <span class="tex">f:X\to M</span>、<span class="tex">g:X\to N</span> 都是模同态，那么</p>
+<div class="tex">h(x)=(f(x),g(x))</div>
+<p>也是模同态，并且仍然唯一。</p>
+<p>所以，<strong>模的直积也满足积的万有性质，只是这里允许的映射必须是模同态。</strong></p>
+<hr>
+<p><strong>三、余积：为什么集合里是不交并？</strong></p>
+<p>把积的定义中所有箭头反过来，就得到余积。</p>
+<p>余积是一个对象 <span class="tex">C</span>，带有两条指定态射：</p>
+<div class="tex">i_A:A\to C,\qquad i_B:B\to C.</div>
+<p>它要求：对任意对象 <span class="tex">X</span> 和任意两条态射 <span class="tex">f:A\to X</span>、<span class="tex">g:B\to X</span>，存在唯一态射 <span class="tex">u:C\to X</span>，使下图交换：</p>
+<div class="diagram"><img src="figures/dialogue-3dd582cb4973c368.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;A&quot;] --&gt;|&quot;i_A&quot;| C[&quot;余积 C&quot;]
+    B[&quot;B&quot;] --&gt;|&quot;i_B&quot;| C
+    A --&gt;|&quot;f&quot;| X[&quot;任意对象 X&quot;]
+    B --&gt;|&quot;g&quot;| X
+    C -.-&gt;|&quot;唯一的 u&quot;| X
+</code></pre></div>
+<p>即：</p>
+<div class="tex">u\circ i_A=f,\qquad u\circ i_B=g.</div>
+<p>意思是：统一映射 <span class="tex">u</span> 在两部分上的作用，分别就是原先指定的 <span class="tex">f</span> 和 <span class="tex">g</span>。</p>
+<p>在一般范畴里，<span class="tex">i_A,i_B</span> 叫作余积的典范态射，<strong>不能一概认定为集合意义上的包含映射</strong>。不过在下面的集合、模的例子中，它们确实都是单射。</p>
+<p>对于集合，可以取<strong>带来源标签的并集</strong>：</p>
+<div class="tex">A\amalg B
+=
+(A\times\{0\})\cup(B\times\{1\}).</div>
+<p>相应地，</p>
+<div class="tex">i_A(a)=(a,0),\qquad i_B(b)=(b,1).</div>
+<p>给定任意函数 <span class="tex">f:A\to X</span>、<span class="tex">g:B\to X</span>，定义：</p>
+<div class="tex">\boxed{
+u(a,0)=f(a),\qquad u(b,1)=g(b).
+}</div>
+<p>这显然存在，并且每个元素的像都已经指定，所以唯一。</p>
+<p><strong>为什么不能直接用普通并集？</strong></p>
+<p>例如：</p>
+<div class="tex">A=\{a,b\},\qquad B=\{b,c\}.</div>
+<p>普通并集会把两个来源中的 <span class="tex">b</span> 认作同一个元素。但 <span class="tex">f(b)</span> 与 <span class="tex">g(b)</span> 完全可能不同，这时统一函数就无法定义。</p>
+<p>不交并把它们保留为</p>
+<div class="tex">(b,0)\neq(b,1),</div>
+<p>于是可以分别赋值，互不冲突。</p>
+<p>所以：</p>
+<blockquote>
+<p><strong>集合的余积要保留每个元素的来源，让两边的函数能够任意、独立地指定。</strong></p>
+</blockquote>
+<hr>
+<p><strong>四、为什么到了模范畴，余积就成了直和？</strong></p>
+<p>因为模不仅有元素，还要求能做加法和数乘；态射也必须保持这些运算。</p>
+<p>设 <span class="tex">M,N</span> 是两个 <span class="tex">R</span>-模。它们的直和有典范映射：</p>
+<div class="tex">i_M(m)=(m,0),\qquad i_N(n)=(0,n).</div>
+<p>现在给定模同态</p>
+<div class="tex">f:M\to X,\qquad g:N\to X.</div>
+<p>如果要有一个模同态</p>
+<div class="tex">u:M\oplus N\to X</div>
+<p>同时延伸 <span class="tex">f,g</span>，那么由于</p>
+<div class="tex">(m,n)=(m,0)+(0,n),</div>
+<p>保持加法就迫使：</p>
+<div class="tex">\begin{aligned}
+u(m,n)
+&amp;=u(m,0)+u(0,n)\\
+&amp;=f(m)+g(n).
+\end{aligned}</div>
+<p>因此所需映射只能是：</p>
+<div class="tex">\boxed{u(m,n)=f(m)+g(n).}</div>
+<p>这个公式确实定义了模同态，所以存在；又因为它被上面的等式完全确定，所以唯一。</p>
+<p>这正好满足余积的万有性质。</p>
+<p>对照一下两种余积：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>范畴</th>
+<th>余积的构造</th>
+<th>从余积出发的统一映射</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>集合</td>
+<td>保留来源的不交并</td>
+<td>分情况：<span class="tex">u(a,0)=f(a)</span>，<span class="tex">u(b,1)=g(b)</span></td>
+</tr>
+<tr>
+<td>模</td>
+<td>允许不同来源的元素相加的直和</td>
+<td><span class="tex">u(m,n)=f(m)+g(n)</span></td>
+</tr>
+</tbody></table></div>
+<p><strong>集合中，只要保留两份元素就够了；模中，还必须容纳它们的和与数乘。</strong></p>
+<p>这就是同一个抽象要求，在不同结构中产生不同构造的原因。</p>
+<hr>
+<p><strong>五、模的直积和直和为什么有时又是同一个？</strong></p>
+<p>对于<strong>有限个模</strong>，直积和直和的底层构造相同：</p>
+<div class="tex">M\oplus N\cong M\times N.</div>
+<p>同一个对象，配上投影，就满足积的性质；配上典范嵌入，就满足余积的性质。</p>
+<p>但对应的映射方向和公式不同：</p>
+<div class="tex">\begin{array}{ll}
+\text{积：}&amp;
+X\to M\times N,\quad x\mapsto(f(x),g(x)),\\[4pt]
+\text{余积：}&amp;
+M\oplus N\to X,\quad(m,n)\mapsto f(m)+g(n).
+\end{array}</div>
+<p>这种同时兼具积和余积、并且两套结构相容的构造，称为<strong>双积</strong>。</p>
+<p>对于<strong>无限个模</strong>，则需要区别：</p>
+<div class="tex">\prod_{i\in I}M_i
+=
+\{(m_i):m_i\in M_i\},</div>
+<p>而</p>
+<div class="tex">\bigoplus_{i\in I}M_i
+=
+\{(m_i):\text{只有有限个 }m_i\neq0\}.</div>
+<p>直和要求有限支撑，正是为了能够对任意一族模同态 <span class="tex">f_i:M_i\to X</span>，定义：</p>
+<div class="tex">u((m_i))=\sum_{i\in I}f_i(m_i).</div>
+<p>右边只有有限个非零项，因此普通模里就能求和。无限直积允许无限多个非零分量，而一般的模没有“任意无限求和”的运算。</p>
+<p>最后可以用一个问题检查理解：</p>
+<blockquote>
+<p>为什么定义积时使用的是“投影”，定义余积时使用的是“各部分进入整体的映射”？</p>
+</blockquote>
+<p>因为<strong>积要让“到整体的映射”由各个输出分量唯一确定；余积要让“从整体出发的映射”由它在各部分上的作用唯一确定。</strong></p>
 </article>
    <nav class="turn"><a href="base-change.html"><small>← 上一篇</small>基变换、参数空间与坐标</a><a href="tensor-products.html"><small>下一篇 →</small>张量积的构造</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

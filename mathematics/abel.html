@@ -84,710 +84,10 @@
 <p>全纯逆函数定理给出 <span class="tex">g:A\to B</span> 局部双全纯。因格子离散，可以缩小 <span class="tex">B</span> 使其与所有非零格向量平移后的副本不相交，同时将 <span class="tex">A</span> 缩为对应的逆像。于是 <span class="tex">\pi|_B</span> 也双全纯。令 <span class="tex">U=t^{-1}(A)</span>、<span class="tex">V=\pi(B)</span>，便有</p>
 <div class="tex">F|_U=(\pi|_B)\circ(g|_A)\circ(t|_U):U\xrightarrow{\sim}V.</div>
 <p>这里 <span class="tex">F|_U</span> 表示限制定义域，箭头上的 <span class="tex">\sim</span> 表示存在全纯逆映射。此时还不能断定 <span class="tex">U</span> 外没有点映入 <span class="tex">V</span>。</p>
-<h3>2.3 两个积分坐标怎样拼接？</h3>
-<p>从同一个 <span class="tex">P_0</span> 出发，在两个小圆盘上分别选定积分分支 <span class="tex">u_1,u_2</span>。在交集上，<span class="tex">du_1=du_2=\omega</span>，故 <span class="tex">d(u_1-u_2)=0</span>。在交集的每个连通分支上，差值是常数。再任选其中一点，把两条积分路径一正一反拼成闭路，就知道这个常数属于 <span class="tex">\Lambda</span>。因此</p>
-<div class="tex">u_1=u_2+m\omega_1+n\omega_2,\qquad [u_1]=[u_2].</div>
-<p>这解释了为什么局部坐标之间只差平移，也解释了取模后各局部表达式怎样拼成同一个全局映射 <span class="tex">F</span>。</p>
-<h2>3. 复平面上的形式怎样拉回到椭圆曲线？</h2>
-<p>先声明坐标函数 <span class="tex">w:\mathbb C\to\mathbb C,\ w(p)=p</span>。字母本身没有恒等映射的含义。令 <span class="tex">T_\lambda(p)=p+\lambda</span>，<span class="tex">c_\lambda</span> 为值恒等于 <span class="tex">\lambda</span> 的函数。链式法则给出</p>
-<div class="tex">T_\lambda^*(dw)=d(w\circ T_\lambda)=d(w+c_\lambda)=dw.</div>
-<p>第一步可在切向量上验证：对 <span class="tex">v\in T_p\mathbb C</span>，左边为 <span class="tex">dw_{p+\lambda}(d(T_\lambda)_p v)</span>，恰好等于复合函数的微分作用在 <span class="tex">v</span> 上。最后一步用到常值函数的微分为零。</p>
-<p>对 <span class="tex">q=[p]\in T</span> 和 <span class="tex">v\in T_qT</span> 定义</p>
-<div class="tex">\eta_q(v)=dw_p\big((d\pi_p)^{-1}v\big).</div>
-<p>换代表元 <span class="tex">p'=p+\lambda</span> 时，由 <span class="tex">\pi\circ T_\lambda=\pi</span> 得 <span class="tex">(d\pi_{p'})^{-1}=d(T_\lambda)_p\circ(d\pi_p)^{-1}</span>。代回上式，平移不变性保证结果不变。局部上 <span class="tex">\eta</span> 是通过 <span class="tex">\pi</span> 的局部逆拉回的全纯形式，所以它全纯。</p>
-<p>现在两次拉回的定义域和值域都匹配了。令 <span class="tex">G=g\circ t</span>，则 <span class="tex">F|_U=\pi\circ G</span>，从而</p>
-<div class="tex">\boxed{\pi^*\eta=dw},\qquad
-(F|_U)^*\eta=G^*(\pi^*\eta)=dG=\omega|_U.</div>
-<p>因此 <span class="tex">\boxed{F^*\eta=\omega}</span>。教材常把 <span class="tex">\eta</span> 也写作 <span class="tex">dz</span>。环面上有这个全局形式，但局部原函数沿闭路延拓后可能相差一个非零周期。</p>
-<h2>4. 从局部双全纯到有限层覆盖</h2>
-<p>每个 <span class="tex">P</span> 都有上述邻域 <span class="tex">U_P</span>，所以</p>
-<div class="tex">F(E)=F\left(\bigcup_{P\in E}U_P\right)=\bigcup_{P\in E}F(U_P).</div>
-<p>第二个等号对任意映射成立，因为一个点属于左边，恰好意味着它有原像落在某个 <span class="tex">U_P</span> 中。各 <span class="tex">F(U_P)</span> 都开，故 <span class="tex">F(E)</span> 开。又因 <span class="tex">E</span> 紧致、<span class="tex">T</span> 为豪斯多夫空间，<span class="tex">F(E)</span> 紧致且闭。它含 <span class="tex">[0]</span>，而 <span class="tex">T</span> 连通，所以 <span class="tex">F(E)=T</span>。</p>
-<p><strong>为什么是覆盖？</strong> 对任意 <span class="tex">q\in T</span>，纤维 <span class="tex">F^{-1}(q)</span> 闭且紧致，局部单射使它离散，因此只有有限个点 <span class="tex">P_1,\dots,P_n</span>。取两两不交的局部双全纯邻域 <span class="tex">U_i</span>，令 <span class="tex">K=E\setminus\bigcup_i U_i</span>。取</p>
-<div class="tex">V=\left(\bigcap_i F(U_i)\right)\setminus F(K).</div>
-<p>因 <span class="tex">F(K)</span> 闭且不含 <span class="tex">q</span>，<span class="tex">V</span> 是 <span class="tex">q</span> 的开邻域。去掉 <span class="tex">F(K)</span> 保证没有其他原像漏在外面。于是 <span class="tex">F^{-1}(V)</span> 恰好分成 <span class="tex">U_i\cap F^{-1}(V)</span> 这几块，每块都双全纯地映到 <span class="tex">V</span>。</p>
-<h2>5. 用提升终点表示环面基本群</h2>
-<p>注意区分两个覆盖。此处使用 <span class="tex">\pi:\mathbb C\to T</span>，第 6 节最后才用 <span class="tex">F:E\to T</span>。</p>
-<p>设 <span class="tex">\alpha</span> 是以 <span class="tex">[0]</span> 为基点的闭路，取从 <span class="tex">0</span> 出发的唯一提升 <span class="tex">\widetilde\alpha</span>。因 <span class="tex">\pi(\widetilde\alpha(1))=[0]</span>，终点属于 <span class="tex">\pi^{-1}([0])=\Lambda</span>。</p>
-<p><strong>为什么终点恰好刻画同伦类？</strong></p>
-<ol>
-<li>固定基点同伦提升后，起点和终点都随变形参数连续变化，又都落在离散集 <span class="tex">\Lambda</span> 中，因此各自恒定。</li>
-<li>反过来，若两条提升都从 <span class="tex">0</span> 到 <span class="tex">\lambda</span>，则 <span class="tex">(1-s)\widetilde\alpha(t)+s\widetilde\beta(t)</span> 给出固定端点同伦。用 <span class="tex">\pi</span> 投影就得到环面上的固定基点同伦。</li>
-</ol>
-<p>任意 <span class="tex">\lambda</span> 都能由直线 <span class="tex">t\mapsto t\lambda</span> 投影得到。拼接两条闭路时，第二段提升要平移到第一段的终点再接上，所以终点相加。由此得到群同构</p>
-<div class="tex">\Phi:\pi_1(T,[0])\xrightarrow{\sim}\Lambda,\qquad
-[\alpha]\longmapsto\widetilde\alpha(1).</div>
-<p>例如在方格 <span class="tex">\mathbb Z+i\mathbb Z</span> 中，先水平绕一圈再竖直绕一圈，提升依次经过 <span class="tex">0,1,1+i</span>。它与斜线 <span class="tex">t(1+i)</span> 的投影同伦，因为提升终点相同。</p>
-<h2>6. 核心公式与全局单射性</h2>
-<p>基本群元素可取分段光滑代表。给定闭路 <span class="tex">\gamma</span>，令 <span class="tex">\alpha=F\circ\gamma</span>，定义累积积分</p>
-<div class="tex">A(t)=\int_{\gamma|_{[0,t]}}\omega.</div>
-<p><span class="tex">A</span> 连续且 <span class="tex">A(0)=0</span>。计算 <span class="tex">F(\gamma(t))</span> 时，恰好可以选已经走过的那段路径，所以</p>
-<div class="tex">\pi(A(t))=\left[\int_{\gamma|_{[0,t]}}\omega\right]=F(\gamma(t)).</div>
-<p>提升唯一性给出 <span class="tex">A=\widetilde\alpha</span>。取终点，得到</p>
-<div class="tex">\boxed{\Phi(F_*([\gamma]))=\Phi([F\circ\gamma])=A(1)=\oint_\gamma\omega.}</div>
-<p><span class="tex">F_*([\gamma])</span> 是同伦类，<span class="tex">\Phi</span> 把它转换成格点。只有在约定通过 <span class="tex">\Phi</span> 识别两个群后，才简写成 <span class="tex">F_*([\gamma])=\oint_\gamma\omega</span>。</p>
-<p><strong>从公式推出满射。</strong> 任取 <span class="tex">y\in\pi_1(T,[0])</span>。由周期格定义，存在 <span class="tex">\gamma</span> 使 <span class="tex">\oint_\gamma\omega=\Phi(y)</span>。于是 <span class="tex">\Phi(F_*([\gamma]))=\Phi(y)</span>。由 <span class="tex">\Phi</span> 单射，<span class="tex">F_*([\gamma])=y</span>。</p>
-<p><strong>从 <span class="tex">F_*</span> 满射推出 <span class="tex">F</span> 单射。</strong> 任取 <span class="tex">Q\in F^{-1}([0])</span>，用路径 <span class="tex">\delta</span> 连接 <span class="tex">P_0</span> 与 <span class="tex">Q</span>。投影 <span class="tex">F\circ\delta</span> 是闭路。由满射性，存在源空间的基点闭路 <span class="tex">\beta</span> 使 <span class="tex">F\circ\beta</span> 与 <span class="tex">F\circ\delta</span> 固定基点同伦。现在通过覆盖 <span class="tex">F</span> 从 <span class="tex">P_0</span> 提升这两条闭路，得到 <span class="tex">\beta</span> 与 <span class="tex">\delta</span>。同伦提升保证终点相同，所以 <span class="tex">Q=P_0</span>。</p>
-<p>因此 <span class="tex">[0]</span> 的纤维只有一点。覆盖的纤维大小局部恒定，底空间连通，故处处只有一个原像。全局逆映射在各邻域与全纯局部逆一致，因而全纯。</p>
-<div class="tex">\boxed{E\xrightarrow[\quad P\mapsto[\int_{P_0}^{P}\omega]\quad]{\sim}\mathbb C/\Lambda}</div>
-<p><strong>检验关键条件。</strong> 如果改用更大的格子 <span class="tex">\Lambda'=\frac12\Lambda</span>，积分取模依旧良定义，局部导数依旧非零。但提升终点只取遍 <span class="tex">\Lambda</span>，不能取遍 <span class="tex">\Lambda'</span>。此时每个点有四个原像，对应 <span class="tex">\Lambda'/\Lambda</span> 的四个元素。这解释了为什么必须用全部周期恰好组成的格子。</p>
-<h2>7. 对照 Lean 4 源码</h2>
-<p>源码只导入 Init。下表中 E、T 是代码里的闭路类型，数学正文中的 E、T 则表示曲面。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Lean 名称</th>
-<th>数学含义或证明作用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>d.clsE g、d.image g</td>
-<td><span class="tex">[\gamma]</span>、<span class="tex">F\circ\gamma</span></td>
-</tr>
-<tr>
-<td>d.star、d.phi</td>
-<td><span class="tex">F_*</span>、<span class="tex">\Phi</span></td>
-</tr>
-<tr>
-<td>d.Lift a u、d.lift a</td>
-<td>前者是提升条件，后者是选定的提升路径</td>
-</tr>
-<tr>
-<td>d.integral g t、d.period g</td>
-<td><span class="tex">A(t)</span>、<span class="tex">A(1)</span></td>
-</tr>
-<tr>
-<td>endpoint、phi_injective</td>
-<td>终点与选代表无关，且能区分同伦类</td>
-</tr>
-<tr>
-<td>formula、period_well_defined</td>
-<td>核心公式及周期在同伦类上的良定义性</td>
-</tr>
-<tr>
-<td>composite_surjective、star_surjective</td>
-<td>先证复合满射，再用 <span class="tex">\Phi</span> 单射消去 <span class="tex">\Phi</span></td>
-</tr>
-</tbody></table></div>
-<p>核心证明可读成三步。第一步用 rw 改写诱导映射和提升终点。第二步用 unique 得到两条路径函数相等。第三步用 congrArg 对等式两边应用取终点的函数。格点是带有成员资格证明的子类型，.val 取出其复数值。</p>
-<p><strong>验证边界</strong>　Data 把提升存在唯一性、累积积分满足提升条件、同伦判据和终点属于周期格等作为前提。Lean 在这些前提下验证了上述推论。第 2 至 4 节的复分析与覆盖构造、群运算以及最后从覆盖推出双全纯的步骤仍是数学文字证明。</p>
-<h2>8. 推广到高亏格曲面时，为什么要同时积分？</h2>
-<p>设 <span class="tex">X</span> 是亏格为 <span class="tex">g\ge1</span> 的紧致连通黎曼曲面。全纯 1-形式空间的复维数等于 <span class="tex">g</span>。选一组基 <span class="tex">\theta_1,\ldots,\theta_g</span>，沿<strong>同一条路径</strong>分别积分，记</p>
-<div class="tex">I(\gamma)=\left(\int_\gamma\theta_1,\ldots,\int_\gamma\theta_g\right)\in\mathbb C^g.</div>
-<p>换一条路径，整个向量就相差同一条闭路给出的周期向量。因而要一起取模。令 <span class="tex">\Lambda_X</span> 为所有基点闭路的 <span class="tex">I(\gamma)</span> 组成的群。由黎曼双线性关系，它是秩 <span class="tex">2g</span> 的格子。由此得到 Abel–Jacobi 映射</p>
-<div class="tex">X\longrightarrow \operatorname{Jac}(X)=\mathbb C^g/\Lambda_X,\qquad
-P\longmapsto [I(\gamma_{P_0,P})].</div>
-<p>当 <span class="tex">g=1</span> 时，一个复数就给出了全部积分数据，第 6 节证明了映射是双全纯同构。当 <span class="tex">g=2</span> 时，积分给出一对复数，雅可比簇有两个复维度，曲面本身仍只有一个复维度。一般地，<span class="tex">g\ge2</span> 时 Abel–Jacobi 定理给出曲面到雅可比簇的全纯嵌入，像只占其中一条复曲线。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>证明双全纯映射</h2>
-<p><strong>提问</strong></p>
-<h4>十、还有一个关键问题没有证明</h4>
-<p>到目前为止，我们已经构造了一个良好定义的映射</p>
-<div class="tex">F:E\longrightarrow\mathbb C/\Lambda</div>
-<div class="tex">P\longmapsto
-\left[\int\_{P_0}^{P}\frac{dx}{y}\right]</div>
-<p>但是，构造出这个映射，还不能直接说明</p>
-<div class="tex">E\cong\mathbb C/\Lambda</div>
-<p>我们还需要证明它是双全纯映射。</p>
-<p>也就是说，需要证明以下几个性质。</p>
-<ol>
-<li><span class="tex">F</span> 是全纯映射。</li>
-<li><span class="tex">F</span> 是满射。</li>
-<li><span class="tex">F</span> 是单射。</li>
-<li><span class="tex">F^{-1}</span> 也是全纯映射。</li>
-</ol>
-<p>最终得到</p>
-<div class="tex">\boxed{
-E\xrightarrow{\;\sim\;}\mathbb C/\Lambda
-}</div>
-<p>这就是椭圆曲线的 <strong>Abel–Jacobi 映射</strong>。</p>
-<p>整个过程最核心的思想，可以归结为两个公式。  证明</p>
-<p><strong>回答</strong></p>
-<p>我们现在严格证明椭圆曲线与复环面之间的双全纯等价。</p>
-<p>仍然使用之前的例子</p>
-<div class="tex">E:y^2=x(x-1)(x-2)</div>
-<p>并且补上无穷远点，使 <span class="tex">E</span> 成为一个紧致连通黎曼曲面。</p>
-<p>取全纯 <span class="tex">1</span>-形式</p>
-<div class="tex">\omega=\frac{dx}{y}</div>
-<p>选定基点 <span class="tex">P_0\in E</span>，定义周期格</p>
-<div class="tex">\Lambda=
-\left\{
-\oint_\gamma\omega
-\;\middle|\;
-\gamma\text{ 是 }E\text{ 上的闭合路径}
-\right\}.</div>
-<p>我们已经知道 <span class="tex">\Lambda</span> 是复平面中的一个秩为 <span class="tex">2</span> 的格子。</p>
-<p>定义映射</p>
-<div class="tex">\boxed{
-\begin{aligned}
-F:E&amp;\longrightarrow\mathbb C/\Lambda\\
-P&amp;\longmapsto
-\left[\int_{P_0}^{P}\omega\right]
-\end{aligned}
-}</div>
-<p>现在证明它是双全纯映射。</p>
-<hr>
-<h3>一、首先证明 <span class="tex">\omega</span> 处处不为零</h3>
-<p>这一步非常关键，它将保证积分映射在每一点附近都可逆。</p>
-<p>我们需要证明</p>
-<div class="tex">\boxed{\forall P\in E,\quad \omega_P\neq 0}</div>
-<p>这里的 <span class="tex">\omega_P</span> 是余切空间中的一个元素</p>
-<div class="tex">\omega_P:T_PE\longrightarrow\mathbb C.</div>
-<p>在局部坐标 <span class="tex">t</span> 下，假设</p>
-<div class="tex">\omega=f(t)\,dt</div>
-<p>那么</p>
-<div class="tex">\omega_P\neq 0</div>
-<p>就意味着</p>
-<div class="tex">f(t(P))\neq 0.</div>
-<p>我们分三种情况讨论。</p>
-<h4>1. 普通点</h4>
-<p>假设</p>
-<div class="tex">P=(x_0,y_0),\qquad y_0\neq 0.</div>
-<p>根据隐函数定理，可以取 <span class="tex">x</span> 作为局部坐标，且 <span class="tex">y</span> 是 <span class="tex">x</span> 的全纯函数。</p>
-<p>于是</p>
-<div class="tex">\omega=\frac{1}{y(x)}dx.</div>
-<p>由于</p>
-<div class="tex">\frac1{y_0}\neq 0</div>
-<p>所以</p>
-<div class="tex">\boxed{\omega_P\neq 0}</div>
-<h4>2. 有限分歧点</h4>
-<p>考虑</p>
-<div class="tex">(0,0),\quad(1,0),\quad(2,0).</div>
-<p>令</p>
-<div class="tex">p(x)=x(x-1)(x-2).</div>
-<p>由</p>
-<div class="tex">y^2=p(x)</div>
-<p>两边求微分</p>
-<div class="tex">2y\,dy=p'(x)\,dx.</div>
-<p>因此在 <span class="tex">y\neq 0</span> 处有</p>
-<div class="tex">\frac{dx}{y}=\frac{2}{p'(x)}dy.</div>
-<p>由于三个根都是单根，在分歧点 <span class="tex">P=(a,0)</span> 处有</p>
-<div class="tex">p'(a)\neq 0,</div>
-<p>因此可以取 <span class="tex">y</span> 作为局部坐标，而且右边给出了 <span class="tex">\omega</span> 在分歧点的全纯延拓。</p>
-<p>于是</p>
-<div class="tex">\omega_P=\frac{2}{p'(a)}dy\bigg|_P\neq 0.</div>
-<p>具体来说</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>分歧点</th>
-<th><span class="tex">\omega_P</span></th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">(0,0)</span></td>
-<td><span class="tex">dy|_P</span></td>
-</tr>
-<tr>
-<td><span class="tex">(1,0)</span></td>
-<td><span class="tex">-2dy|_P</span></td>
-</tr>
-<tr>
-<td><span class="tex">(2,0)</span></td>
-<td><span class="tex">dy|_P</span></td>
-</tr>
-</tbody></table></div>
-<p>所以在这些点也有</p>
-<div class="tex">\boxed{\omega_P\neq 0}</div>
-<h4>3. 无穷远点</h4>
-<p>在无穷远点附近，可以选取局部坐标 <span class="tex">t</span>，使得</p>
-<div class="tex">x=\frac1{t^2}.</div>
-<p>这是因为 <span class="tex">x</span> 在无穷远点有一个二阶极点。</p>
-<p>代入原方程</p>
-<div class="tex">y^2
-=
-\frac1{t^6}(1-t^2)(1-2t^2).</div>
-<p>适当选取 <span class="tex">t</span> 的符号后，可以写成</p>
-<div class="tex">y=\frac1{t^3}
-\sqrt{(1-t^2)(1-2t^2)}</div>
-<p>其中平方根取在 <span class="tex">t=0</span> 处值为 <span class="tex">1</span> 的全纯分支。</p>
-<p>另一方面</p>
-<div class="tex">dx=-\frac2{t^3}dt.</div>
-<p>于是</p>
-<div class="tex">\begin{aligned}
-\omega
-&amp;=\frac{dx}{y}\\
-&amp;=
-\frac{-\frac2{t^3}dt}
-{\frac1{t^3}\sqrt{(1-t^2)(1-2t^2)}}\\
-&amp;=
-\frac{-2}{\sqrt{(1-t^2)(1-2t^2)}}dt.
-\end{aligned}</div>
-<p>在无穷远点 <span class="tex">t=0</span> 处</p>
-<div class="tex">\omega_\infty=-2dt\big|_{t=0}.</div>
-<p>因此</p>
-<div class="tex">\boxed{\omega_\infty\neq 0}</div>
-<p>综合以上三种情况，得到</p>
-<div class="tex">\boxed{
-\omega=\frac{dx}{y}
-\text{ 是一个处处非零的全纯 }1\text{-形式}
-}</div>
-<hr>
-<h3>二、证明 <span class="tex">F</span> 是全纯映射</h3>
-<p>我们先回顾黎曼曲面之间全纯映射的定义。</p>
-<p>设</p>
-<div class="tex">F:X\longrightarrow Y</div>
-<p>是两个黎曼曲面之间的映射。</p>
-<p>分别取局部坐标</p>
-<div class="tex">\varphi:U\longrightarrow\mathbb C</div>
-<p>和</p>
-<div class="tex">\psi:V\longrightarrow\mathbb C.</div>
-<p>如果坐标表示</p>
-<div class="tex">\psi\circ F\circ\varphi^{-1}</div>
-<p>是复变量的全纯函数，那么 <span class="tex">F</span> 在相应区域上全纯。</p>
-<p>因此，我们只需要在每一点附近研究积分映射。</p>
-<h4>1. 将积分路径分成两段</h4>
-<p>任取一个点</p>
-<div class="tex">P\in E.</div>
-<p>在 <span class="tex">P</span> 附近选取一个足够小的单连通坐标邻域 <span class="tex">U</span>。</p>
-<p>对于任意</p>
-<div class="tex">Q\in U,</div>
-<p>先固定一条从 <span class="tex">P_0</span> 到 <span class="tex">P</span> 的路径，再在 <span class="tex">U</span> 内选取从 <span class="tex">P</span> 到 <span class="tex">Q</span> 的路径。</p>
-<p>由积分的可加性</p>
-<div class="tex">\int_{P_0}^{Q}\omega
-=
-\int_{P_0}^{P}\omega
-+
-\int_P^Q\omega.</div>
-<p>令</p>
-<div class="tex">C=\int_{P_0}^{P}\omega.</div>
-<p>这是一个固定的复数。</p>
-<p>于是</p>
-<div class="tex">F(Q)=
-\left[C+\int_P^Q\omega\right].</div>
-<p>注意，第二项积分完全发生在单连通区域 <span class="tex">U</span> 内，因此与路径无关。</p>
-<p>我们可以定义一个真正取值于复平面的函数</p>
-<div class="tex">\boxed{
-G(Q)=C+\int_P^Q\omega
-}</div>
-<p>令自然投影为</p>
-<div class="tex">\begin{aligned}
-\pi:\mathbb C&amp;\longrightarrow\mathbb C/\Lambda\\
-z&amp;\longmapsto[z].
-\end{aligned}</div>
-<p>那么</p>
-<div class="tex">\boxed{F|_U=\pi\circ G}</div>
-<p>这里的 <span class="tex">G</span> 就是 <span class="tex">F</span> 在 <span class="tex">U</span> 上的一个局部提升。</p>
-<h4>2. 研究 <span class="tex">G</span> 的导数</h4>
-<p>取局部坐标</p>
-<div class="tex">t:U\longrightarrow\mathbb C,
-\qquad t(P)=0.</div>
-<p>在这个坐标下</p>
-<div class="tex">\omega=f(t)\,dt,</div>
-<p>其中 <span class="tex">f</span> 是全纯函数。</p>
-<p>于是 <span class="tex">G</span> 的坐标表达式为</p>
-<div class="tex">G(t)=C+\int_0^t f(s)\,ds.</div>
-<p>根据复变函数的微积分基本定理</p>
-<div class="tex">\boxed{
-G'(t)=f(t)
-}</div>
-<p>因此 <span class="tex">G</span> 是全纯函数。</p>
-<p>而自然投影</p>
-<div class="tex">\pi:\mathbb C\longrightarrow\mathbb C/\Lambda</div>
-<p>是局部双全纯映射，因为周期格是离散的，在足够小的圆盘内不会有两个不同的点被等同。</p>
-<p>所以</p>
-<div class="tex">F|_U=\pi\circ G</div>
-<p>是全纯映射。</p>
-<p>由于 <span class="tex">P</span> 是任意选取的，因此</p>
-<div class="tex">\boxed{F\text{ 是全纯映射}}</div>
-<p>第一条证明完毕。</p>
-<hr>
-<h3>三、进一步证明 <span class="tex">F</span> 是局部双全纯映射</h3>
-<p>刚才我们得到</p>
-<div class="tex">G'(t)=f(t).</div>
-<p>而第一部分已经证明</p>
-<div class="tex">\omega=f(t)\,dt</div>
-<p>处处非零。</p>
-<p>所以</p>
-<div class="tex">\boxed{G'(t)\neq 0}</div>
-<p>根据复分析中的<strong>全纯逆函数定理</strong>，如果全纯函数在某一点的导数不为零，那么它在该点的某个邻域内具有全纯逆映射。</p>
-<p>因此 <span class="tex">G</span> 是局部双全纯映射。</p>
-<p>又因为 <span class="tex">\pi</span> 也是局部双全纯映射，所以</p>
-<div class="tex">F=\pi\circ G</div>
-<p>是局部双全纯映射。</p>
-<p>即对于任意 <span class="tex">P\in E</span>，都存在邻域 <span class="tex">U</span> 和 <span class="tex">V</span>，使得</p>
-<div class="tex">\boxed{
-F|_U:U\xrightarrow{\sim}V
-}</div>
-<p>是双全纯映射。</p>
-<p>从微分形式的角度，还可以把刚才的结论写成一个非常重要的公式。</p>
-<p>复平面上的 <span class="tex">dz</span> 在格子平移下保持不变，因此它在复环面上诱导出一个全纯 <span class="tex">1</span>-形式，仍然记为 <span class="tex">dz</span>。</p>
-<p>那么</p>
-<div class="tex">\boxed{
-F^*(dz)=\omega=\frac{dx}{y}
-}</div>
-<p>这就是积分和微分互为逆运算在黎曼曲面上的体现。</p>
-<p>但是需要注意：</p>
-<p><strong>局部双全纯还不能保证全局单射。</strong></p>
-<p>例如</p>
-<div class="tex">\begin{aligned}
-\mathbb C^*&amp;\longrightarrow\mathbb C^*\\
-z&amp;\longmapsto z^2
-\end{aligned}</div>
-<p>处处导数非零，是局部双全纯映射，但每个点都有两个原像。</p>
-<p>因此还需要继续证明。</p>
-<hr>
-<h3>四、证明 <span class="tex">F</span> 是满射</h3>
-<p>这里利用紧致性和连通性。</p>
-<p>令</p>
-<div class="tex">T=\mathbb C/\Lambda.</div>
-<p>我们要证明</p>
-<div class="tex">F(E)=T.</div>
-<h4>1. 证明 <span class="tex">F(E)</span> 是开集</h4>
-<p>由于 <span class="tex">F</span> 是局部双全纯映射，对于每一点 <span class="tex">P\in E</span>，都存在一个开邻域 <span class="tex">U_P</span>，使得</p>
-<div class="tex">F(U_P)</div>
-<p>是 <span class="tex">T</span> 中的开集。</p>
-<p>又因为</p>
-<div class="tex">E=\bigcup_{P\in E}U_P,</div>
-<p>所以</p>
-<div class="tex">F(E)=\bigcup_{P\in E}F(U_P).</div>
-<p>开集的任意并仍然是开集。</p>
-<p>因此</p>
-<div class="tex">\boxed{F(E)\text{ 是开集}}</div>
-<h4>2. 证明 <span class="tex">F(E)</span> 是闭集</h4>
-<p>我们已经知道补上无穷远点后的椭圆曲线 <span class="tex">E</span> 是紧致的。</p>
-<p>而 <span class="tex">F</span> 是连续映射。</p>
-<p>根据拓扑学中的定理</p>
-<blockquote>
-<p>紧致空间在连续映射下的像仍然紧致。</p>
-</blockquote>
-<p>因此 <span class="tex">F(E)</span> 是紧致的。</p>
-<p>又因为复环面 <span class="tex">T</span> 是 Hausdorff 空间，而 Hausdorff 空间中的紧致子集一定是闭集。</p>
-<p>因此</p>
-<div class="tex">\boxed{F(E)\text{ 是闭集}}</div>
-<h4>3. 利用连通性</h4>
-<p>复环面</p>
-<div class="tex">T=\mathbb C/\Lambda</div>
-<p>是连通的，因为它是连通空间 <span class="tex">\mathbb C</span> 在连续满射 <span class="tex">\pi</span> 下的像。</p>
-<p>一个连通空间中既开又闭的子集只有两个</p>
-<div class="tex">\varnothing,\qquad T.</div>
-<p>而</p>
-<div class="tex">F(P_0)=[0]</div>
-<p>所以</p>
-<div class="tex">F(E)\neq\varnothing.</div>
-<p>因此只能有</p>
-<div class="tex">\boxed{F(E)=\mathbb C/\Lambda}</div>
-<p>即</p>
-<div class="tex">\boxed{F\text{ 是满射}}</div>
-<p>第二条证明完毕。</p>
-<hr>
-<h3>五、证明 <span class="tex">F</span> 是单射</h3>
-<p>这是整个证明中最关键的一步。</p>
-<p>我们先理解目前已经得到了什么。</p>
-<p>目前已经知道</p>
-<ul>
-<li><span class="tex">E</span> 是紧致连通黎曼曲面。</li>
-<li><span class="tex">F</span> 是满射。</li>
-<li><span class="tex">F</span> 是局部双全纯映射。</li>
-</ul>
-<p>根据覆盖空间理论，紧致空间到 Hausdorff 空间的满射局部同胚是有限层覆盖映射。</p>
-<p>因此</p>
-<div class="tex">\boxed{
-F:E\longrightarrow\mathbb C/\Lambda
-\text{ 是有限层覆盖映射}
-}</div>
-<p>现在的问题就变成了：</p>
-<p><strong>为什么这个覆盖只有一层？</strong></p>
-<p>这里恰好要用到我们之前学习的基本群、覆盖映射和路径提升。</p>
-<h4>1. 复环面的基本群</h4>
-<p>我们知道</p>
-<div class="tex">\pi:\mathbb C\longrightarrow\mathbb C/\Lambda</div>
-<p>是一个万有覆盖映射。</p>
-<p>因为 <span class="tex">\mathbb C</span> 是单连通的。</p>
-<p>考虑复环面中以 <span class="tex">[0]</span> 为起点和终点的一条闭合路径</p>
-<div class="tex">\alpha:[0,1]\longrightarrow\mathbb C/\Lambda.</div>
-<p>将其提升到复平面，并指定提升路径的起点为 <span class="tex">0</span>。</p>
-<p>得到唯一的路径</p>
-<div class="tex">\widetilde\alpha:[0,1]\longrightarrow\mathbb C.</div>
-<p>满足</p>
-<div class="tex">\pi\circ\widetilde\alpha=\alpha,
-\qquad
-\widetilde\alpha(0)=0.</div>
-<p>由于 <span class="tex">\alpha</span> 是闭合路径，</p>
-<div class="tex">\pi(\widetilde\alpha(1))=[0].</div>
-<p>所以</p>
-<div class="tex">\widetilde\alpha(1)\in\Lambda.</div>
-<p>也就是说，每条闭合路径都对应着一个格点。</p>
-<p>并且两条闭合路径在固定基点的意义下同伦，当且仅当它们从 <span class="tex">0</span> 出发的提升路径具有相同的终点。</p>
-<p>于是得到群同构</p>
-<div class="tex">\boxed{
-\begin{aligned}
-\pi_1(\mathbb C/\Lambda,[0])
-&amp;\xrightarrow{\sim}\Lambda\\
-[\alpha]&amp;\longmapsto\widetilde\alpha(1)
-\end{aligned}
-}</div>
-<p>因此</p>
-<div class="tex">\pi_1(\mathbb C/\Lambda,[0])
-\cong\Lambda\cong\mathbb Z^2.</div>
-<h4>2. 研究 <span class="tex">F</span> 诱导的基本群同态</h4>
-<p>映射</p>
-<div class="tex">F:E\longrightarrow\mathbb C/\Lambda</div>
-<p>诱导出群同态</p>
-<div class="tex">F_*:
-\pi_1(E,P_0)
-\longrightarrow
-\pi_1(\mathbb C/\Lambda,[0]).</div>
-<p>其定义为</p>
-<div class="tex">F_*([\gamma])=[F\circ\gamma].</div>
-<p>取 <span class="tex">E</span> 上一条以 <span class="tex">P_0</span> 为基点的闭合路径</p>
-<div class="tex">\gamma:[0,1]\longrightarrow E.</div>
-<p>那么 <span class="tex">F\circ\gamma</span> 是复环面上的闭合路径。</p>
-<p>根据 <span class="tex">F</span> 的定义</p>
-<div class="tex">F(\gamma(t))
-=
-\left[
-\int_{\gamma|_{[0,t]}}\omega
-\right].</div>
-<p>这里积分沿着 <span class="tex">\gamma</span> 已经走过的那一段进行。</p>
-<p>定义</p>
-<div class="tex">\boxed{
-\widetilde\alpha(t)
-=
-\int_{\gamma|_{[0,t]}}\omega
-}</div>
-<p>显然</p>
-<div class="tex">\widetilde\alpha(0)=0</div>
-<p>并且</p>
-<div class="tex">\pi(\widetilde\alpha(t))
-=
-F(\gamma(t)).</div>
-<p>所以 <span class="tex">\widetilde\alpha</span> 恰好就是路径 <span class="tex">F\circ\gamma</span> 在复平面中的提升。</p>
-<p>它的终点为</p>
-<div class="tex">\widetilde\alpha(1)
-=
-\oint_\gamma\omega.</div>
-<p>因此，在前面的基本群与周期格的同构下，<span class="tex">F_*</span> 具有非常具体的表达式</p>
-<div class="tex">\boxed{
-\begin{aligned}
-F_*:\pi_1(E,P_0)&amp;\longrightarrow\Lambda\\
-[\gamma]&amp;\longmapsto\oint_\gamma\omega
-\end{aligned}
-}</div>
-<h4>3. 为什么 <span class="tex">F_*</span> 是满射？</h4>
-<p>回顾周期格的定义</p>
-<div class="tex">\Lambda=
-\left\{
-\oint_\gamma\omega
-\;\middle|\;
-\gamma\text{ 是 }E\text{ 上的闭合路径}
-\right\}.</div>
-<p>即使要求所有闭合路径都以 <span class="tex">P_0</span> 为基点，得到的周期格也不会改变。</p>
-<p>因为对于以其他点为基点的闭合路径 <span class="tex">\gamma</span>，可以选取一条连接路径 <span class="tex">\eta</span>，构造</p>
-<div class="tex">\eta*\gamma*\eta^{-1}.</div>
-<p>其积分为</p>
-<div class="tex">\begin{aligned}
-\oint_{\eta*\gamma*\eta^{-1}}\omega
-&amp;=
-\int_\eta\omega
-+\oint_\gamma\omega
--\int_\eta\omega\\
-&amp;=\oint_\gamma\omega.
-\end{aligned}</div>
-<p>因此</p>
-<div class="tex">F_*(\pi_1(E,P_0))
-=
-\left\{\oint_\gamma\omega\right\}
-=
-\Lambda.</div>
-<p>即</p>
-<div class="tex">\boxed{F_*\text{ 是满射}}</div>
-<p>这个结论直接来自周期格的定义。</p>
-<h4>4. 利用覆盖层数定理</h4>
-<p>覆盖空间理论中有一个重要定理。</p>
-<p>对于连通的覆盖空间</p>
-<div class="tex">p:X\longrightarrow Y,</div>
-<p>覆盖的层数等于诱导基本群的像在底空间基本群中的指数。</p>
-<p>即</p>
-<div class="tex">\boxed{
-\#p^{-1}(y_0)
-=
-[\pi_1(Y,y_0):p_*(\pi_1(X,x_0))]
-}</div>
-<p>应用到我们的映射</p>
-<div class="tex">F:E\longrightarrow\mathbb C/\Lambda</div>
-<p>得到</p>
-<div class="tex">\begin{aligned}
-\#F^{-1}([0])
-&amp;=
-[\pi_1(\mathbb C/\Lambda,[0]):
-F_*(\pi_1(E,P_0))]\\
-&amp;=[\Lambda:\Lambda]\\
-&amp;=1.
-\end{aligned}</div>
-<p>由于底空间连通，所有点的原像个数都相同。</p>
-<p>所以对于任意</p>
-<div class="tex">z\in\mathbb C/\Lambda</div>
-<p>都有</p>
-<div class="tex">\boxed{\#F^{-1}(z)=1}</div>
-<p>因此</p>
-<div class="tex">\boxed{F\text{ 是单射}}</div>
-<p>第三条证明完毕。</p>
-<hr>
-<h3>六、不使用覆盖层数公式，再证明一次单射性</h3>
-<p>为了更直观地理解这里的逻辑，我们直接使用路径提升定理来证明。</p>
-<p>假设存在两个点</p>
-<div class="tex">P,Q\in E</div>
-<p>满足</p>
-<div class="tex">F(P)=F(Q)=z.</div>
-<p>我们需要证明</p>
-<div class="tex">P=Q.</div>
-<h5>第一步，连接这两个点</h5>
-<p>由于 <span class="tex">E</span> 路径连通，可以选取一条路径</p>
-<div class="tex">\gamma:[0,1]\longrightarrow E</div>
-<p>满足</p>
-<div class="tex">\gamma(0)=P,\qquad\gamma(1)=Q.</div>
-<p>那么</p>
-<div class="tex">\alpha=F\circ\gamma</div>
-<p>就是复环面上一条以 <span class="tex">z</span> 为基点的闭合路径。</p>
-<h5>第二步，寻找另一条闭合路径</h5>
-<p>前面已经证明 <span class="tex">F_*</span> 是满射。</p>
-<p>把基点改为 <span class="tex">P</span> 后，同样的证明仍然成立。</p>
-<p>所以存在 <span class="tex">E</span> 上一条以 <span class="tex">P</span> 为起点和终点的闭合路径 <span class="tex">\beta</span>，使得</p>
-<div class="tex">[F\circ\beta]=[\alpha].</div>
-<p>即</p>
-<div class="tex">F\circ\beta\simeq F\circ\gamma</div>
-<p>并且同伦过程中端点固定。</p>
-<h5>第三步，使用同伦提升定理</h5>
-<p>现在有两条同伦的路径，它们都从 <span class="tex">z</span> 出发。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>复环面上的路径</th>
-<th>从 <span class="tex">P</span> 出发的提升</th>
-<th>提升终点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">F\circ\gamma</span></td>
-<td><span class="tex">\gamma</span></td>
-<td><span class="tex">Q</span></td>
-</tr>
-<tr>
-<td><span class="tex">F\circ\beta</span></td>
-<td><span class="tex">\beta</span></td>
-<td><span class="tex">P</span></td>
-</tr>
-</tbody></table></div>
-<p>根据覆盖映射的同伦提升定理：</p>
-<blockquote>
-<p>两条端点固定且同伦的路径，如果它们的提升具有相同的起点，那么提升也具有相同的终点。</p>
-</blockquote>
-<p>因此</p>
-<div class="tex">\gamma(1)=\beta(1).</div>
-<p>即</p>
-<div class="tex">\boxed{Q=P}</div>
-<p>这就直接证明了单射性。</p>
-<hr>
-<h3>七、证明 <span class="tex">F^{-1}</span> 是全纯映射</h3>
-<p>现在我们已经知道</p>
-<div class="tex">F:E\longrightarrow\mathbb C/\Lambda</div>
-<p>既是单射又是满射。</p>
-<p>因此存在全局逆映射</p>
-<div class="tex">F^{-1}:\mathbb C/\Lambda\longrightarrow E.</div>
-<p>另一方面，第三部分已经证明 <span class="tex">F</span> 是局部双全纯映射。</p>
-<p>对于任意</p>
-<div class="tex">z\in\mathbb C/\Lambda</div>
-<p>令</p>
-<div class="tex">P=F^{-1}(z).</div>
-<p>存在 <span class="tex">P</span> 的邻域 <span class="tex">U</span> 和 <span class="tex">z</span> 的邻域 <span class="tex">V</span>，使得</p>
-<div class="tex">F|_U:U\longrightarrow V</div>
-<p>具有全纯逆映射。</p>
-<p>由于 <span class="tex">F</span> 是全局双射，所以</p>
-<div class="tex">F^{-1}|_V=(F|_U)^{-1}.</div>
-<p>右边是全纯的。</p>
-<p>因此 <span class="tex">F^{-1}</span> 在每一点附近都是全纯的。</p>
-<p>于是</p>
-<div class="tex">\boxed{F^{-1}\text{ 是全纯映射}}</div>
-<p>第四条证明完毕。</p>
-<hr>
-<h3>八、最终定理</h3>
-<p>至此，我们已经完成了全部证明。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>性质</th>
-<th>证明依据</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>良好定义</td>
-<td>不同路径的积分之差属于周期格</td>
-</tr>
-<tr>
-<td>全纯</td>
-<td>全纯 <span class="tex">1</span>-形式局部存在原函数</td>
-</tr>
-<tr>
-<td>局部双全纯</td>
-<td><span class="tex">\omega</span> 处处非零及全纯逆函数定理</td>
-</tr>
-<tr>
-<td>满射</td>
-<td>紧致性、开映射性和连通性</td>
-</tr>
-<tr>
-<td>单射</td>
-<td>周期格的定义和覆盖空间理论</td>
-</tr>
-<tr>
-<td>逆映射全纯</td>
-<td>局部双全纯性和全局双射性</td>
-</tr>
-</tbody></table></div>
-<p>因此</p>
-<div class="tex">\boxed{
-\begin{aligned}
-E&amp;\xrightarrow{\;\sim\;}\mathbb C/\Lambda\\[4pt]
-P&amp;\longmapsto
-\left[\int_{P_0}^{P}\frac{dx}{y}\right]
-\end{aligned}
-}</div>
-<p>是一个双全纯映射。</p>
-<p>即</p>
-<div class="tex">\boxed{E\cong\mathbb C/\Lambda}</div>
-<p>证毕。</p>
-<hr>
-<h3>九、整个证明最核心的两个公式</h3>
-<p>回过头来看，整个证明真正的核心就是以下两个公式。</p>
-<h4>公式一：局部性质</h4>
-<div class="tex">\boxed{F^*(dz)=\omega}</div>
-<p>由于</p>
-<div class="tex">\omega_P\neq 0</div>
-<p>所以 <span class="tex">F</span> 处处局部可逆。</p>
-<p>它控制了映射的<strong>局部复解析结构</strong>。</p>
-<h4>公式二：全局性质</h4>
-<div class="tex">\boxed{
-F_*([\gamma])=\oint_\gamma\omega
-}</div>
-<p>由于</p>
-<div class="tex">\Lambda=\left\{\oint_\gamma\omega\right\},</div>
-<p>所以</p>
-<div class="tex">F_*(\pi_1(E))=\Lambda.</div>
-<p>这保证了覆盖只有一层。</p>
-<p>它控制了映射的<strong>全局拓扑结构</strong>。</p>
-<p>一个公式涉及余切空间和微分形式，另一个公式涉及基本群和覆盖空间。两者结合，再利用紧致性，就得到了全局双全纯等价。</p>
-<p>而且，整个证明并不局限于</p>
-<div class="tex">y^2=x(x-1)(x-2).</div>
-<p>对于任意亏格为 <span class="tex">1</span> 的紧致连通黎曼曲面 <span class="tex">X</span>，任取非零全纯 <span class="tex">1</span>-形式 <span class="tex">\omega</span>，它都处处非零，其周期群也构成秩为 <span class="tex">2</span> 的格子。因此同样的证明给出</p>
-<div class="tex">\boxed{
-X\cong
-\mathbb C\Big/
-\left\{\oint_\gamma\omega\right\}
-}</div>
-<p>这就是<strong>亏格为 <span class="tex">1</span> 的紧致黎曼曲面的复环面表示定理</strong>。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>即对于任意 <span class="tex">P\in E</span>，都存在邻域 <span class="tex">U</span> 和 <span class="tex">V</span>，使得</p>
-<div class="tex">\boxed{
-F|_U:U\xrightarrow{\sim}V
-}</div>
-<p> 解释</p>
-<p><strong>回答</strong></p>
+<h4>在邻域上，双射和双全纯各说明什么？</h4>
 <p>这句话的意思是，虽然我们暂时还不知道 <span class="tex">F</span> 在整个黎曼曲面上是否可逆，但已经知道 <strong><span class="tex">F</span> 在每一点附近都可逆，而且逆映射也是全纯的。</strong></p>
 <p>我们逐个解释其中的符号。</p>
-<h4>一、什么是 <span class="tex">U</span> 和 <span class="tex">V</span>？</h4>
+<h5>什么是 <span class="tex">U</span> 和 <span class="tex">V</span>？</h5>
 <p>我们有映射</p>
 <div class="tex">F:E\longrightarrow\mathbb C/\Lambda.</div>
 <p>任意选取一点</p>
@@ -805,7 +105,7 @@ F|_U:U\xrightarrow{\sim}V
 </ul>
 <p>并且可以选取它们使得</p>
 <div class="tex">F(U)=V.</div>
-<h4>二、什么是 <span class="tex">F|_U</span>？</h4>
+<h5>什么是 <span class="tex">F|_U</span>？</h5>
 <p>符号</p>
 <div class="tex">F|_U</div>
 <p>表示映射 <span class="tex">F</span> 在集合 <span class="tex">U</span> 上的<strong>限制（restriction）</strong>。</p>
@@ -820,7 +120,7 @@ F|_U:U&amp;\longrightarrow V\\
 Q&amp;\longmapsto F(Q).
 \end{aligned}</div>
 <p>映射规则完全没有改变，只是缩小了考虑的范围。</p>
-<h4>三、箭头上的 <span class="tex">\sim</span> 是什么意思？</h4>
+<h5>箭头上的 <span class="tex">\sim</span> 是什么意思？</h5>
 <div class="tex">\boxed{F|_U:U\xrightarrow{\sim}V}</div>
 <p>这里的 <span class="tex">\sim</span> 表示同构。</p>
 <p>在黎曼曲面的范畴中，同构就是双全纯映射。</p>
@@ -837,8 +137,7 @@ Q&amp;\longmapsto F(Q).
 <p>以及</p>
 <div class="tex">F|_U\circ(F|_U)^{-1}=\operatorname{id}_V.</div>
 <p>也就是说，<span class="tex">U</span> 和 <span class="tex">V</span> 具有完全相同的复解析结构。</p>
-<hr>
-<h4>四、为什么这样的 <span class="tex">U</span> 和 <span class="tex">V</span> 一定存在？</h4>
+<h5>为什么这样的 <span class="tex">U</span> 和 <span class="tex">V</span> 一定存在？</h5>
 <p>这才是这里的数学关键。</p>
 <p>回到我们的积分映射</p>
 <div class="tex">F(Q)=\left[\int_{P_0}^{Q}\omega\right].</div>
@@ -892,8 +191,7 @@ V
 <p>因此</p>
 <div class="tex">\boxed{F|_U:U\xrightarrow{\sim}V}</div>
 <p>这就证明了所说的局部双全纯性。</p>
-<hr>
-<h4>五、举一个简单的例子</h4>
+<h5>举一个简单的例子</h5>
 <p>考虑映射</p>
 <div class="tex">\begin{aligned}
 F:\mathbb C^*&amp;\longrightarrow\mathbb C^*\\
@@ -929,14 +227,90 @@ w&amp;\longmapsto\sqrt w.
 F|_U:U\xrightarrow{\sim}V,</div>
 <p>仍然需要另外证明全局单射性。</p>
 <p><strong>局部双全纯只能保证同一个小邻域内的不同点不会映射到同一点，却无法排除两个相距很远的点映射到同一点。</strong></p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\boxed{
-F^*(dz)=\omega=\frac{dx}{y}
-}</div>
-<p> dz是复平面上的，F是到环面的，这个怎么拉回呢。dz在环面上才能拉回吧</p>
-<p><strong>回答</strong></p>
-<p>你说得对。<strong>只有定义在复环面上的微分形式，才能通过 <span class="tex">F</span> 拉回到椭圆曲线上。</strong></p>
+<h3>2.3 两个积分坐标怎样拼接？</h3>
+<p>从同一个 <span class="tex">P_0</span> 出发，在两个小圆盘上分别选定积分分支 <span class="tex">u_1,u_2</span>。在交集上，<span class="tex">du_1=du_2=\omega</span>，故 <span class="tex">d(u_1-u_2)=0</span>。在交集的每个连通分支上，差值是常数。再任选其中一点，把两条积分路径一正一反拼成闭路，就知道这个常数属于 <span class="tex">\Lambda</span>。因此</p>
+<div class="tex">u_1=u_2+m\omega_1+n\omega_2,\qquad [u_1]=[u_2].</div>
+<p>这解释了为什么局部坐标之间只差平移，也解释了取模后各局部表达式怎样拼成同一个全局映射 <span class="tex">F</span>。</p>
+<h2>3. 复平面上的形式怎样拉回到椭圆曲线？</h2>
+<p>先声明坐标函数 <span class="tex">w:\mathbb C\to\mathbb C,\ w(p)=p</span>。字母本身没有恒等映射的含义。令 <span class="tex">T_\lambda(p)=p+\lambda</span>，<span class="tex">c_\lambda</span> 为值恒等于 <span class="tex">\lambda</span> 的函数。链式法则给出</p>
+<div class="tex">T_\lambda^*(dw)=d(w\circ T_\lambda)=d(w+c_\lambda)=dw.</div>
+<p>第一步可在切向量上验证：对 <span class="tex">v\in T_p\mathbb C</span>，左边为 <span class="tex">dw_{p+\lambda}(d(T_\lambda)_p v)</span>，恰好等于复合函数的微分作用在 <span class="tex">v</span> 上。最后一步用到常值函数的微分为零。</p>
+<p>对 <span class="tex">q=[p]\in T</span> 和 <span class="tex">v\in T_qT</span> 定义</p>
+<div class="tex">\eta_q(v)=dw_p\big((d\pi_p)^{-1}v\big).</div>
+<p>换代表元 <span class="tex">p'=p+\lambda</span> 时，由 <span class="tex">\pi\circ T_\lambda=\pi</span> 得 <span class="tex">(d\pi_{p'})^{-1}=d(T_\lambda)_p\circ(d\pi_p)^{-1}</span>。代回上式，平移不变性保证结果不变。局部上 <span class="tex">\eta</span> 是通过 <span class="tex">\pi</span> 的局部逆拉回的全纯形式，所以它全纯。</p>
+<p>现在两次拉回的定义域和值域都匹配了。令 <span class="tex">G=g\circ t</span>，则 <span class="tex">F|_U=\pi\circ G</span>，从而</p>
+<div class="tex">\boxed{\pi^*\eta=dw},\qquad
+(F|_U)^*\eta=G^*(\pi^*\eta)=dG=\omega|_U.</div>
+<p>因此 <span class="tex">\boxed{F^*\eta=\omega}</span>。教材常把 <span class="tex">\eta</span> 也写作 <span class="tex">dz</span>。环面上有这个全局形式，但局部原函数沿闭路延拓后可能相差一个非零周期。</p>
+<h3>平面上的标准坐标与恒等映射</h3>
+<p><strong>符号 <span class="tex">z</span> 本身并没有恒等映射的含义。</strong> 它和 <span class="tex">f,g,h</span> 一样，只是一个符号，其数学含义取决于定义和上下文。</p>
+<h4>区分三种不同的对象</h4>
+<h5>作为变量的 <span class="tex">z</span></h5>
+<p>例如</p>
+<div class="tex">z\in\mathbb C</div>
+<p>此时 <span class="tex">z</span> 是一个复数，或者说复平面上的一个点。</p>
+<p>它并不是一个映射。</p>
+<h5>作为坐标函数的 <span class="tex">z</span></h5>
+<p>在黎曼曲面 <span class="tex">M</span> 上定义局部坐标</p>
+<div class="tex">z:U\longrightarrow\mathbb C,
+\qquad U\subseteq M.</div>
+<p>此时 <span class="tex">z</span> 是一个映射，它将点 <span class="tex">P</span> 映射为复数 <span class="tex">z(P)</span>。</p>
+<p>一般情况下，它并不是恒等映射。</p>
+<h5>作为复平面上的标准坐标函数的 <span class="tex">z</span></h5>
+<p>如果我们特意定义</p>
+<div class="tex">\begin{aligned}
+z:\mathbb C&amp;\longrightarrow\mathbb C\\
+p&amp;\longmapsto p,
+\end{aligned}</div>
+<p>此时才有</p>
+<div class="tex">z=\operatorname{id}_{\mathbb C}.</div>
+<p>这是我们在前面推导中所选择的坐标函数，也是复分析中常用的记号约定。</p>
+<h4>如果 <span class="tex">z</span> 是一般的坐标函数，之前的推导还成立吗？</h4>
+<p>不一定成立。</p>
+<p>对于任意全纯函数</p>
+<div class="tex">f:\mathbb C\longrightarrow\mathbb C,</div>
+<p>恒有</p>
+<div class="tex">\boxed{T_\lambda^*(df)=d(f\circ T_\lambda)}</div>
+<p>但是一般情况下</p>
+<div class="tex">f\circ T_\lambda\neq f+\lambda.</div>
+<p>例如取</p>
+<div class="tex">f(p)=p^2.</div>
+<p>那么</p>
+<div class="tex">(f\circ T_\lambda)(p)=(p+\lambda)^2.</div>
+<p>使用标准坐标 <span class="tex">w(p)=p</span>，有</p>
+<div class="tex">\begin{aligned}
+T_\lambda^*(df)
+&amp;=d((w+\lambda)^2)\\
+&amp;=2(w+\lambda)\,dw\\
+&amp;\neq 2w\,dw\\
+&amp;=df
+\end{aligned}</div>
+<p>其中假设 <span class="tex">\lambda\neq 0</span>。</p>
+<p>因此，一般的全纯函数的微分并不具有平移不变性。</p>
+<h4>之前的推导应该怎样严格书写？</h4>
+<p>为了完全消除符号歧义，我们直接使用恒等映射</p>
+<div class="tex">\operatorname{id}_{\mathbb C}:\mathbb C\longrightarrow\mathbb C.</div>
+<p>定义微分形式</p>
+<div class="tex">\alpha:=d(\operatorname{id}_{\mathbb C}).</div>
+<p>于是</p>
+<div class="tex">\begin{aligned}
+T_\lambda^*\alpha
+&amp;=T_\lambda^*d(\operatorname{id}_{\mathbb C})\\
+&amp;=d(\operatorname{id}_{\mathbb C}\circ T_\lambda)\\
+&amp;=dT_\lambda\\
+&amp;=d(\operatorname{id}_{\mathbb C}+c_\lambda)\\
+&amp;=d(\operatorname{id}_{\mathbb C})+dc_\lambda\\
+&amp;=d(\operatorname{id}_{\mathbb C})\\
+&amp;=\alpha.
+\end{aligned}</div>
+<p>这里将 <span class="tex">T_\lambda</span> 视为复值函数，<span class="tex">c_\lambda</span> 是常值函数。</p>
+<p>最后采用通常的坐标记号</p>
+<div class="tex">\boxed{dz:=d(\operatorname{id}_{\mathbb C})}</div>
+<p>才得到</p>
+<div class="tex">\boxed{T_\lambda^*(dz)=dz}.</div>
+<p>所以，真正起作用的是我们选取了复平面上的标准坐标函数，而符号 <span class="tex">z</span> 本身没有任何特殊性。</p>
+<h3>沿商映射下降，再沿积分映射拉回</h3>
+<p><strong>只有定义在复环面上的微分形式，才能通过 <span class="tex">F</span> 拉回到椭圆曲线上。</strong></p>
 <p>因为</p>
 <div class="tex">F:E\longrightarrow\mathbb C/\Lambda</div>
 <p>所以拉回映射为</p>
@@ -945,8 +319,7 @@ F^*(dz)=\omega=\frac{dx}{y}
 <p>而我们通常所说的 <span class="tex">dz</span> 是定义在复平面 <span class="tex">\mathbb C</span> 上的微分形式。</p>
 <p>这里实际上省略了一个非常重要的构造，即<strong>微分形式从复平面下降到复环面（descent）</strong>。</p>
 <p>我们严格地讲一下这个过程。</p>
-<hr>
-<h3>一、先区分三个空间</h3>
+<h4>先区分三个空间</h4>
 <p>目前涉及三个黎曼曲面和两个映射</p>
 <div class="tex">\begin{array}{ccc}
 &amp;\mathbb C&amp;\\
@@ -985,8 +358,7 @@ z&amp;\longmapsto[z]
 <p>以及</p>
 <div class="tex">\boxed{F^*\eta=\omega}</div>
 <p>现在的问题是，如何构造这个 <span class="tex">\eta</span>？</p>
-<hr>
-<h3>二、为什么 <span class="tex">dz</span> 可以下降到复环面？</h3>
+<h4>为什么 <span class="tex">dz</span> 可以下降到复环面？</h4>
 <p>回顾复环面的定义</p>
 <div class="tex">\mathbb C/\Lambda.</div>
 <p>对于任意 <span class="tex">\lambda\in\Lambda</span>，我们将</p>
@@ -1011,281 +383,9 @@ T_\lambda^*(dz)
 <div class="tex">\boxed{T_\lambda^*(dz)=dz}</div>
 <p>这称为 <span class="tex">dz</span> 的<strong>平移不变性</strong>。</p>
 <p>正是这个性质，使得 <span class="tex">dz</span> 可以下降到复环面上。</p>
-<hr>
-<h3>三、严格构造复环面上的微分形式 <span class="tex">\eta</span></h3>
-<p>我们从余切空间的定义出发。</p>
-<p>任取复环面上的一点</p>
-<div class="tex">q\in\mathbb C/\Lambda.</div>
-<p>选择一个代表元</p>
-<div class="tex">z\in\mathbb C,\qquad \pi(z)=q.</div>
-<p>由于 <span class="tex">\pi</span> 是局部双全纯映射，所以它的微分</p>
-<div class="tex">d\pi_z:T_z\mathbb C
-\longrightarrow T_q(\mathbb C/\Lambda)</div>
-<p>是线性同构。</p>
-<p>因此存在逆映射</p>
-<div class="tex">(d\pi_z)^{-1}:
-T_q(\mathbb C/\Lambda)
-\longrightarrow T_z\mathbb C.</div>
-<p>现在任取一个复环面上的切向量</p>
-<div class="tex">v\in T_q(\mathbb C/\Lambda).</div>
-<p>先将它提升到复平面上的切向量</p>
-<div class="tex">\widetilde v=(d\pi_z)^{-1}(v).</div>
-<p>再用复平面上的微分形式 <span class="tex">dz</span> 作用在它上面。</p>
-<p>于是定义</p>
-<div class="tex">\boxed{
-\eta_q(v)
-=
-dz_z\left((d\pi_z)^{-1}(v)\right)
-}</div>
-<p>整个过程为</p>
-<div class="tex">\boxed{
-T_q(\mathbb C/\Lambda)
-\xrightarrow{\ (d\pi_z)^{-1}\ }
-T_z\mathbb C
-\xrightarrow{\ dz_z\ }
-\mathbb C
-}</div>
-<p>这样，我们就构造出了一个线性映射</p>
-<div class="tex">\eta_q:T_q(\mathbb C/\Lambda)\longrightarrow\mathbb C.</div>
-<p>也就是一个余切向量</p>
-<div class="tex">\eta_q\in T_q^*(\mathbb C/\Lambda).</div>
-<p>但还有一个问题需要解决。</p>
-<h4>这个定义是否依赖于代表元 <span class="tex">z</span>？</h4>
-<p>因为同一个点 <span class="tex">q</span> 还可以选择另一个代表元</p>
-<div class="tex">z'=z+\lambda.</div>
-<p>我们必须证明</p>
-<div class="tex">dz_z\left((d\pi_z)^{-1}v\right)
-=
-dz_{z'}\left((d\pi_{z'})^{-1}v\right).</div>
-<p>注意到</p>
-<div class="tex">\pi\circ T_\lambda=\pi.</div>
-<p>两边求微分，根据链式法则</p>
-<div class="tex">d\pi_{z'}\circ d(T_\lambda)_z=d\pi_z.</div>
-<p>因此</p>
-<div class="tex">(d\pi_{z'})^{-1}
-=
-d(T_\lambda)_z\circ(d\pi_z)^{-1}.</div>
-<p>代入得到</p>
-<div class="tex">\begin{aligned}
-&amp;dz_{z'}\left((d\pi_{z'})^{-1}v\right)\\
-={}&amp;dz_{z'}\left(
-d(T_\lambda)_z((d\pi_z)^{-1}v)
-\right)\\
-={}&amp;(T_\lambda^*dz)_z
-\left((d\pi_z)^{-1}v\right)\\
-={}&amp;dz_z\left((d\pi_z)^{-1}v\right).
-\end{aligned}</div>
-<p>最后一步正是使用了平移不变性。</p>
-<p>因此 <span class="tex">\eta_q</span> 与代表元的选择无关。</p>
-<p>而且由于 <span class="tex">\pi</span> 的局部逆映射是全纯的，<span class="tex">\eta</span> 也是全纯的。</p>
-<p>至此，我们成功构造了复环面上的全纯 <span class="tex">1</span>-形式</p>
-<div class="tex">\boxed{\eta\in\Omega_{\mathrm{hol}}^1(\mathbb C/\Lambda)}</div>
-<hr>
-<h3>四、验证 <span class="tex">\pi^*\eta=dz</span></h3>
-<p>根据拉回的定义，对于任意</p>
-<div class="tex">u\in T_z\mathbb C</div>
-<p>有</p>
-<div class="tex">\begin{aligned}
-(\pi^*\eta)_z(u)
-&amp;=\eta_{\pi(z)}(d\pi_z(u))\\
-&amp;=dz_z\left(
-(d\pi_z)^{-1}(d\pi_z(u))
-\right)\\
-&amp;=dz_z(u).
-\end{aligned}</div>
-<p>因此</p>
-<div class="tex">\boxed{\pi^*\eta=dz}</div>
-<p>这就是微分形式下降的严格含义。</p>
-<hr>
-<h3>五、现在证明 <span class="tex">F^*\eta=\omega</span></h3>
-<p>回到积分映射</p>
-<div class="tex">F(P)=\left[\int_{P_0}^P\omega\right].</div>
-<p>在任意一点附近取一个足够小的单连通邻域 <span class="tex">U</span>，构造局部提升</p>
-<div class="tex">\begin{aligned}
-G:U&amp;\longrightarrow\mathbb C\\
-Q&amp;\longmapsto C+\int_P^Q\omega.
-\end{aligned}</div>
-<p>于是有交换图</p>
-<div class="tex">\begin{array}{ccc}
-&amp;\mathbb C&amp;\\
-{}^{G}\nearrow&amp; &amp;\searrow^{\pi}\\
-U&amp;\xrightarrow{\ F|_U\ }&amp;\mathbb C/\Lambda
-\end{array}</div>
-<p>也就是说</p>
-<div class="tex">F|_U=\pi\circ G.</div>
-<p>根据拉回运算的复合性质</p>
-<div class="tex">(f\circ g)^*=g^*\circ f^*</div>
-<p>得到</p>
-<div class="tex">\begin{aligned}
-(F|_U)^*\eta
-&amp;=(\pi\circ G)^*\eta\\
-&amp;=G^*(\pi^*\eta)\\
-&amp;=G^*(dz)\\
-&amp;=dG\\
-&amp;=\omega|_U.
-\end{aligned}</div>
-<p>最后一步利用了微积分基本定理。</p>
-<p>由于这个等式在每一点附近都成立，因此在整个 <span class="tex">E</span> 上成立。</p>
-<p>最终得到</p>
-<div class="tex">\boxed{
-F^*\eta=\omega=\frac{dx}{y}
-}</div>
-<p>这才是严格的写法。</p>
-<hr>
-<h3>六、为什么通常仍然把 <span class="tex">\eta</span> 记作 <span class="tex">dz</span>？</h3>
-<p>这里有一个非常有意思的现象。</p>
-<p><strong>复平面上的坐标函数 <span class="tex">z</span> 无法下降到复环面上，但是它的微分 <span class="tex">dz</span> 却可以。</strong></p>
-<p>因为对于平移映射</p>
-<div class="tex">T_\lambda(z)=z+\lambda</div>
-<p>有</p>
-<div class="tex">T_\lambda^*z=z+\lambda\neq z
-\qquad(\lambda\neq 0).</div>
-<p>所以 <span class="tex">z</span> 无法成为复环面上的全局单值函数。</p>
-<p>但是</p>
-<div class="tex">T_\lambda^*(dz)=d(z+\lambda)=dz.</div>
-<p>所以 <span class="tex">dz</span> 可以成为复环面上的全局微分形式。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>对象</th>
-<th>平移后的结果</th>
-<th>能否下降到复环面</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">z</span></td>
-<td><span class="tex">z+\lambda</span></td>
-<td>不能</td>
-</tr>
-<tr>
-<td><span class="tex">dz</span></td>
-<td><span class="tex">dz</span></td>
-<td>能</td>
-</tr>
-<tr>
-<td><span class="tex">z\,dz</span></td>
-<td><span class="tex">(z+\lambda)dz</span></td>
-<td>不能</td>
-</tr>
-</tbody></table></div>
-<p>因此数学上通常直接用同一个符号 <span class="tex">dz</span> 表示下降后的微分形式 <span class="tex">\eta</span>。</p>
-<p>这就是为什么很多教材直接写</p>
-<div class="tex">F^*(dz)=\frac{dx}{y}.</div>
-<p>这里的 <span class="tex">dz</span> 实际上指的是复环面上的 <span class="tex">\eta</span>。</p>
-<p>还有一点尤其值得注意：</p>
-<div class="tex">\boxed{
-\text{复环面上存在全局的 }dz，
-\text{ 却不存在对应的全局坐标函数 }z。
-}</div>
-<p>换句话说，复环面上的这个微分形式是<strong>局部恰当的，但不是全局恰当的</strong>。</p>
-<p>它在每一小块区域内都有原函数，但沿着某些闭合路径积分却不为零。</p>
-<p>这正是我们之前讨论的周期现象。</p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">E=\bigcup_{P\in E}U_P,</div>
-<p>所以</p>
-<div class="tex">F(E)=\bigcup_{P\in E}F(U_P).</div>
-<p> 这两个有因果关系吗</p>
-<p><strong>回答</strong></p>
-<p>有。第二个等式是由第一个等式和<strong>映射的像保持并集</strong>这一集合论性质直接得到的。</p>
-<p>这个性质对于任何映射都成立，不需要全纯、连续、单射或满射等条件。</p>
-<h4>一、一般性的结论</h4>
-<p>设有映射</p>
-<div class="tex">f:X\longrightarrow Y</div>
-<p>以及一族子集</p>
-<div class="tex">A_i\subseteq X,\qquad i\in I.</div>
-<p>那么恒有</p>
-<div class="tex">\boxed{
-f\left(\bigcup_{i\in I}A_i\right)
-=
-\bigcup_{i\in I}f(A_i)
-}</div>
-<p>也就是说，先求并集再取像，与先分别取像再求并集，结果相同。</p>
-<h4>二、证明</h4>
-<p>根据集合的像的定义</p>
-<div class="tex">f(A)=\{f(x)\mid x\in A\}.</div>
-<p>任取 <span class="tex">y\in Y</span>，有</p>
-<div class="tex">\begin{aligned}
-&amp;y\in f\left(\bigcup_{i\in I}A_i\right)\\
-\iff{}&amp;
-\exists x\in\bigcup_{i\in I}A_i,\quad y=f(x)\\
-\iff{}&amp;
-\exists i\in I,\ \exists x\in A_i,\quad y=f(x)\\
-\iff{}&amp;
-\exists i\in I,\quad y\in f(A_i)\\
-\iff{}&amp;
-y\in\bigcup_{i\in I}f(A_i).
-\end{aligned}</div>
-<p>因此</p>
-<div class="tex">\boxed{
-f\left(\bigcup_{i\in I}A_i\right)
-=
-\bigcup_{i\in I}f(A_i)
-}</div>
-<p>证毕。</p>
-<h4>三、应用到我们的证明中</h4>
-<p>对于每一个 <span class="tex">P\in E</span>，都选取一个开邻域 <span class="tex">U_P</span>，满足</p>
-<div class="tex">P\in U_P\subseteq E.</div>
-<p>因此这些邻域覆盖整个 <span class="tex">E</span>，即</p>
-<div class="tex">E=\bigcup_{P\in E}U_P.</div>
-<p>对等式两边同时取映射 <span class="tex">F</span> 的像，得到</p>
-<div class="tex">F(E)=F\left(\bigcup_{P\in E}U_P\right).</div>
-<p>再利用刚刚证明的性质</p>
-<div class="tex">\boxed{
-F(E)
-=
-F\left(\bigcup_{P\in E}U_P\right)
-=
-\bigcup_{P\in E}F(U_P)
-}</div>
-<p>这就是两个等式之间的推导关系。</p>
-<h4>四、为什么这里要这样做？</h4>
-<p>我们的目的是证明 <span class="tex">F(E)</span> 是开集。</p>
-<p>之前已经证明 <span class="tex">F</span> 是局部双全纯映射，因此可以选取 <span class="tex">U_P</span>，使得</p>
-<div class="tex">F|_{U_P}:U_P\xrightarrow{\sim}V_P</div>
-<p>其中 <span class="tex">V_P</span> 是复环面上的开集。</p>
-<p>于是</p>
-<div class="tex">F(U_P)=V_P.</div>
-<p>代入上面的等式</p>
-<div class="tex">\boxed{
-F(E)=\bigcup_{P\in E}V_P
-}</div>
-<p>由于任意多个开集的并集仍然是开集，所以 <span class="tex">F(E)</span> 是开集。</p>
-<p>整个推导用到了三个不同层面的性质。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>推导步骤</th>
-<th>使用的性质</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">E=\bigcup_{P\in E}U_P</span></td>
-<td>邻域覆盖</td>
-</tr>
-<tr>
-<td><span class="tex">F(E)=\bigcup_{P\in E}F(U_P)</span></td>
-<td>集合论中映射的像保持并集</td>
-</tr>
-<tr>
-<td><span class="tex">F(E)</span> 是开集</td>
-<td>局部双全纯性及拓扑公理</td>
-</tr>
-</tbody></table></div>
-<p>其中第二步是纯粹的集合论，与黎曼曲面本身无关。</p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\begin{aligned}
-T_\lambda^*(dz)
-&amp;=d(z\circ T_\lambda)\\
-&amp;=d(z+\lambda)\\
-&amp;=dz+d\lambda\\
-&amp;=dz.
-\end{aligned}</div>
-<p> 详细推导</p>
-<p><strong>回答</strong></p>
+<h5>为什么格平移保持微分形式？</h5>
 <p>我们从<strong>微分形式的拉回定义</strong>开始，逐步推导这个公式，并且特别注意区分坐标函数、映射和微分形式。</p>
-<h3>一、明确各个符号的含义</h3>
+<h6>明确各个符号的含义</h6>
 <p>我们有一个平移映射</p>
 <div class="tex">\begin{aligned}
 T_\lambda:\mathbb C&amp;\longrightarrow\mathbb C\\
@@ -1340,14 +440,13 @@ p&amp;\longmapsto z(p)=p.
 <td>平移映射在 <span class="tex">p</span> 处的微分</td>
 </tr>
 </tbody></table></div>
-<hr>
-<h3>二、第一步：为什么 <span class="tex">T_\lambda^*(dz)=d(z\circ T_\lambda)</span>？</h3>
+<h6>第一步：为什么 <span class="tex">T_\lambda^*(dz)=d(z\circ T_\lambda)</span>？</h6>
 <p>这里使用了微分形式的一个基本性质</p>
 <div class="tex">\boxed{
 F^*(df)=d(f\circ F)
 }</div>
 <p>我们先证明这个一般性公式。</p>
-<h4>1. 给定两个映射</h4>
+<h6>给定两个映射</h6>
 <p>设</p>
 <div class="tex">F:M\longrightarrow N</div>
 <p>以及一个定义在 <span class="tex">N</span> 上的光滑函数</p>
@@ -1358,7 +457,7 @@ F^*(df)=d(f\circ F)
 <div class="tex">df_q:T_qN\longrightarrow\mathbb C.</div>
 <p>映射 <span class="tex">F</span> 的微分为</p>
 <div class="tex">dF_p:T_pM\longrightarrow T_{F(p)}N.</div>
-<h4>2. 根据拉回的定义</h4>
+<h6>根据拉回的定义</h6>
 <p>任取</p>
 <div class="tex">p\in M,\qquad v\in T_pM.</div>
 <p>根据 <span class="tex">1</span>-形式拉回的定义</p>
@@ -1375,7 +474,7 @@ T_{F(p)}N
 \mathbb C.</div>
 <p>因此</p>
 <div class="tex">(F^*df)_p=df_{F(p)}\circ dF_p.</div>
-<h4>3. 根据链式法则</h4>
+<h6>根据链式法则</h6>
 <p>复合函数的微分满足</p>
 <div class="tex">\boxed{
 d(f\circ F)_p=df_{F(p)}\circ dF_p
@@ -1391,7 +490,7 @@ F^*(df)=d(f\circ F)
 <p>因为函数的拉回就是复合</p>
 <div class="tex">F^*f=f\circ F.</div>
 <p>这也就是<strong>拉回运算与外微分可交换</strong>在 <span class="tex">0</span>-形式上的情形。</p>
-<h4>4. 代入当前问题</h4>
+<h6>代入当前问题</h6>
 <p>令</p>
 <div class="tex">F=T_\lambda,\qquad f=z.</div>
 <p>立即得到</p>
@@ -1399,8 +498,7 @@ F^*(df)=d(f\circ F)
 T_\lambda^*(dz)=d(z\circ T_\lambda)
 }</div>
 <p>第一步证明完毕。</p>
-<hr>
-<h3>三、第二步：为什么 <span class="tex">d(z\circ T_\lambda)=d(z+\lambda)</span>？</h3>
+<h6>第二步：为什么 <span class="tex">d(z\circ T_\lambda)=d(z+\lambda)</span>？</h6>
 <p>先计算复合函数。</p>
 <p>任取一点 <span class="tex">p\in\mathbb C</span>，有</p>
 <div class="tex">\begin{aligned}
@@ -1424,8 +522,7 @@ p&amp;\longmapsto\lambda.
 d(z\circ T_\lambda)=d(z+\lambda)
 }</div>
 <p>第二步证明完毕。</p>
-<hr>
-<h3>四、第三步：为什么 <span class="tex">d(z+\lambda)=dz+d\lambda</span>？</h3>
+<h6>第三步：为什么 <span class="tex">d(z+\lambda)=dz+d\lambda</span>？</h6>
 <p>这里利用了外微分算子的线性性。</p>
 <p>对于任意两个光滑函数 <span class="tex">f,g</span>，都有</p>
 <div class="tex">\boxed{d(f+g)=df+dg}</div>
@@ -1451,8 +548,7 @@ d(f+g)_p(v)
 d(z+\lambda)=dz+d\lambda
 }</div>
 <p>第三步证明完毕。</p>
-<hr>
-<h3>五、第四步：为什么 <span class="tex">d\lambda=0</span>？</h3>
+<h6>第四步：为什么 <span class="tex">d\lambda=0</span>？</h6>
 <p>因为 <span class="tex">\lambda</span> 是常值函数。</p>
 <p>我们从切向量的曲线定义来证明。</p>
 <p>任取</p>
@@ -1485,8 +581,7 @@ c_\lambda(\gamma(t))\\
 <p>所以</p>
 <div class="tex">\boxed{dz+d\lambda=dz}</div>
 <p>第四步证明完毕。</p>
-<hr>
-<h3>六、将整个推导合并起来</h3>
+<h6>将整个推导合并起来</h6>
 <p>现在每一步的依据都清楚了。</p>
 <div class="tex">\begin{aligned}
 T_\lambda^*(dz)
@@ -1497,8 +592,7 @@ T_\lambda^*(dz)
 \end{aligned}</div>
 <p>最终得到</p>
 <div class="tex">\boxed{T_\lambda^*(dz)=dz}</div>
-<hr>
-<h3>七、从几何角度再理解一次</h3>
+<h6>从几何角度再理解一次</h6>
 <p>实际上，我们也可以直接从切向量的角度理解这个公式。</p>
 <p>设</p>
 <div class="tex">p=x+iy,\qquad \lambda=a+ib.</div>
@@ -1554,86 +648,282 @@ v_y\left.\frac{\partial}{\partial y}\right|_{p+\lambda}.</div>
 <div class="tex">\boxed{T_\lambda^*(dz)=dz}</div>
 <p><strong>几何意义就是，平移改变了切向量的基点，却保持了切向量的方向和大小，而 <span class="tex">dz</span> 对这个切向量的测量结果也保持不变。</strong></p>
 <p>正因为如此，当我们将复平面上的 <span class="tex">p</span> 和 <span class="tex">p+\lambda</span> 粘合为复环面上的同一个点时，两个位置的 <span class="tex">dz</span> 也能够一致地粘合起来，构成复环面上的全局微分形式。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>实际上，<span class="tex">z</span> 就是复平面上的恒等映射。 如果没有 特殊说明 ，z并不是恒等映射，z只是个符号 和f没有区别</p>
-<p><strong>回答</strong></p>
-<p>你说得对。<strong>符号 <span class="tex">z</span> 本身并没有恒等映射的含义。</strong> 它和 <span class="tex">f,g,h</span> 一样，只是一个符号，其数学含义取决于定义和上下文。</p>
-<p>我之前的表述应当更加严谨。</p>
-<h4>一、区分三种不同的对象</h4>
-<h5>1. 作为变量的 <span class="tex">z</span></h5>
-<p>例如</p>
-<div class="tex">z\in\mathbb C</div>
-<p>此时 <span class="tex">z</span> 是一个复数，或者说复平面上的一个点。</p>
-<p>它并不是一个映射。</p>
-<h5>2. 作为坐标函数的 <span class="tex">z</span></h5>
-<p>在黎曼曲面 <span class="tex">M</span> 上定义局部坐标</p>
-<div class="tex">z:U\longrightarrow\mathbb C,
-\qquad U\subseteq M.</div>
-<p>此时 <span class="tex">z</span> 是一个映射，它将点 <span class="tex">P</span> 映射为复数 <span class="tex">z(P)</span>。</p>
-<p>一般情况下，它并不是恒等映射。</p>
-<h5>3. 作为复平面上的标准坐标函数的 <span class="tex">z</span></h5>
-<p>如果我们特意定义</p>
+<h4>严格构造复环面上的微分形式 <span class="tex">\eta</span></h4>
+<p>我们从余切空间的定义出发。</p>
+<p>任取复环面上的一点</p>
+<div class="tex">q\in\mathbb C/\Lambda.</div>
+<p>选择一个代表元</p>
+<div class="tex">z\in\mathbb C,\qquad \pi(z)=q.</div>
+<p>由于 <span class="tex">\pi</span> 是局部双全纯映射，所以它的微分</p>
+<div class="tex">d\pi_z:T_z\mathbb C
+\longrightarrow T_q(\mathbb C/\Lambda)</div>
+<p>是线性同构。</p>
+<p>因此存在逆映射</p>
+<div class="tex">(d\pi_z)^{-1}:
+T_q(\mathbb C/\Lambda)
+\longrightarrow T_z\mathbb C.</div>
+<p>现在任取一个复环面上的切向量</p>
+<div class="tex">v\in T_q(\mathbb C/\Lambda).</div>
+<p>先将它提升到复平面上的切向量</p>
+<div class="tex">\widetilde v=(d\pi_z)^{-1}(v).</div>
+<p>再用复平面上的微分形式 <span class="tex">dz</span> 作用在它上面。</p>
+<p>于是定义</p>
+<div class="tex">\boxed{
+\eta_q(v)
+=
+dz_z\left((d\pi_z)^{-1}(v)\right)
+}</div>
+<p>整个过程为</p>
+<div class="tex">\boxed{
+T_q(\mathbb C/\Lambda)
+\xrightarrow{\ (d\pi_z)^{-1}\ }
+T_z\mathbb C
+\xrightarrow{\ dz_z\ }
+\mathbb C
+}</div>
+<p>这样，我们就构造出了一个线性映射</p>
+<div class="tex">\eta_q:T_q(\mathbb C/\Lambda)\longrightarrow\mathbb C.</div>
+<p>也就是一个余切向量</p>
+<div class="tex">\eta_q\in T_q^*(\mathbb C/\Lambda).</div>
+<p>但还有一个问题需要解决。</p>
+<h5>这个定义是否依赖于代表元 <span class="tex">z</span>？</h5>
+<p>因为同一个点 <span class="tex">q</span> 还可以选择另一个代表元</p>
+<div class="tex">z'=z+\lambda.</div>
+<p>我们必须证明</p>
+<div class="tex">dz_z\left((d\pi_z)^{-1}v\right)
+=
+dz_{z'}\left((d\pi_{z'})^{-1}v\right).</div>
+<p>注意到</p>
+<div class="tex">\pi\circ T_\lambda=\pi.</div>
+<p>两边求微分，根据链式法则</p>
+<div class="tex">d\pi_{z'}\circ d(T_\lambda)_z=d\pi_z.</div>
+<p>因此</p>
+<div class="tex">(d\pi_{z'})^{-1}
+=
+d(T_\lambda)_z\circ(d\pi_z)^{-1}.</div>
+<p>代入得到</p>
 <div class="tex">\begin{aligned}
-z:\mathbb C&amp;\longrightarrow\mathbb C\\
-p&amp;\longmapsto p,
+&amp;dz_{z'}\left((d\pi_{z'})^{-1}v\right)\\
+={}&amp;dz_{z'}\left(
+d(T_\lambda)_z((d\pi_z)^{-1}v)
+\right)\\
+={}&amp;(T_\lambda^*dz)_z
+\left((d\pi_z)^{-1}v\right)\\
+={}&amp;dz_z\left((d\pi_z)^{-1}v\right).
 \end{aligned}</div>
-<p>此时才有</p>
-<div class="tex">z=\operatorname{id}_{\mathbb C}.</div>
-<p>这是我们在前面推导中所选择的坐标函数，也是复分析中常用的记号约定。</p>
-<hr>
-<h4>二、如果 <span class="tex">z</span> 是一般的坐标函数，之前的推导还成立吗？</h4>
-<p>不一定成立。</p>
-<p>对于任意全纯函数</p>
-<div class="tex">f:\mathbb C\longrightarrow\mathbb C,</div>
-<p>恒有</p>
-<div class="tex">\boxed{T_\lambda^*(df)=d(f\circ T_\lambda)}</div>
-<p>但是一般情况下</p>
-<div class="tex">f\circ T_\lambda\neq f+\lambda.</div>
-<p>例如取</p>
-<div class="tex">f(p)=p^2.</div>
-<p>那么</p>
-<div class="tex">(f\circ T_\lambda)(p)=(p+\lambda)^2.</div>
-<p>使用标准坐标 <span class="tex">w(p)=p</span>，有</p>
+<p>最后一步正是使用了平移不变性。</p>
+<p>因此 <span class="tex">\eta_q</span> 与代表元的选择无关。</p>
+<p>而且由于 <span class="tex">\pi</span> 的局部逆映射是全纯的，<span class="tex">\eta</span> 也是全纯的。</p>
+<p>至此，我们成功构造了复环面上的全纯 <span class="tex">1</span>-形式</p>
+<div class="tex">\boxed{\eta\in\Omega_{\mathrm{hol}}^1(\mathbb C/\Lambda)}</div>
+<h4>验证 <span class="tex">\pi^*\eta=dz</span></h4>
+<p>根据拉回的定义，对于任意</p>
+<div class="tex">u\in T_z\mathbb C</div>
+<p>有</p>
 <div class="tex">\begin{aligned}
-T_\lambda^*(df)
-&amp;=d((w+\lambda)^2)\\
-&amp;=2(w+\lambda)\,dw\\
-&amp;\neq 2w\,dw\\
-&amp;=df
+(\pi^*\eta)_z(u)
+&amp;=\eta_{\pi(z)}(d\pi_z(u))\\
+&amp;=dz_z\left(
+(d\pi_z)^{-1}(d\pi_z(u))
+\right)\\
+&amp;=dz_z(u).
 \end{aligned}</div>
-<p>其中假设 <span class="tex">\lambda\neq 0</span>。</p>
-<p>因此，一般的全纯函数的微分并不具有平移不变性。</p>
-<h4>三、之前的推导应该怎样严格书写？</h4>
-<p>为了完全消除符号歧义，我们直接使用恒等映射</p>
-<div class="tex">\operatorname{id}_{\mathbb C}:\mathbb C\longrightarrow\mathbb C.</div>
-<p>定义微分形式</p>
-<div class="tex">\alpha:=d(\operatorname{id}_{\mathbb C}).</div>
+<p>因此</p>
+<div class="tex">\boxed{\pi^*\eta=dz}</div>
+<p>这就是微分形式下降的严格含义。</p>
+<h4>现在证明 <span class="tex">F^*\eta=\omega</span></h4>
+<p>回到积分映射</p>
+<div class="tex">F(P)=\left[\int_{P_0}^P\omega\right].</div>
+<p>在任意一点附近取一个足够小的单连通邻域 <span class="tex">U</span>，构造局部提升</p>
+<div class="tex">\begin{aligned}
+G:U&amp;\longrightarrow\mathbb C\\
+Q&amp;\longmapsto C+\int_P^Q\omega.
+\end{aligned}</div>
+<p>于是有交换图</p>
+<div class="tex">\begin{array}{ccc}
+&amp;\mathbb C&amp;\\
+{}^{G}\nearrow&amp; &amp;\searrow^{\pi}\\
+U&amp;\xrightarrow{\ F|_U\ }&amp;\mathbb C/\Lambda
+\end{array}</div>
+<p>也就是说</p>
+<div class="tex">F|_U=\pi\circ G.</div>
+<p>根据拉回运算的复合性质</p>
+<div class="tex">(f\circ g)^*=g^*\circ f^*</div>
+<p>得到</p>
+<div class="tex">\begin{aligned}
+(F|_U)^*\eta
+&amp;=(\pi\circ G)^*\eta\\
+&amp;=G^*(\pi^*\eta)\\
+&amp;=G^*(dz)\\
+&amp;=dG\\
+&amp;=\omega|_U.
+\end{aligned}</div>
+<p>最后一步利用了微积分基本定理。</p>
+<p>由于这个等式在每一点附近都成立，因此在整个 <span class="tex">E</span> 上成立。</p>
+<p>最终得到</p>
+<div class="tex">\boxed{
+F^*\eta=\omega=\frac{dx}{y}
+}</div>
+<p>这才是严格的写法。</p>
+<h4>为什么通常仍然把 <span class="tex">\eta</span> 记作 <span class="tex">dz</span>？</h4>
+<p>这里有一个非常有意思的现象。</p>
+<p><strong>复平面上的坐标函数 <span class="tex">z</span> 无法下降到复环面上，但是它的微分 <span class="tex">dz</span> 却可以。</strong></p>
+<p>因为对于平移映射</p>
+<div class="tex">T_\lambda(z)=z+\lambda</div>
+<p>有</p>
+<div class="tex">T_\lambda^*z=z+\lambda\neq z
+\qquad(\lambda\neq 0).</div>
+<p>所以 <span class="tex">z</span> 无法成为复环面上的全局单值函数。</p>
+<p>但是</p>
+<div class="tex">T_\lambda^*(dz)=d(z+\lambda)=dz.</div>
+<p>所以 <span class="tex">dz</span> 可以成为复环面上的全局微分形式。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>平移后的结果</th>
+<th>能否下降到复环面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">z</span></td>
+<td><span class="tex">z+\lambda</span></td>
+<td>不能</td>
+</tr>
+<tr>
+<td><span class="tex">dz</span></td>
+<td><span class="tex">dz</span></td>
+<td>能</td>
+</tr>
+<tr>
+<td><span class="tex">z\,dz</span></td>
+<td><span class="tex">(z+\lambda)dz</span></td>
+<td>不能</td>
+</tr>
+</tbody></table></div>
+<p>因此数学上通常直接用同一个符号 <span class="tex">dz</span> 表示下降后的微分形式 <span class="tex">\eta</span>。</p>
+<p>这就是为什么很多教材直接写</p>
+<div class="tex">F^*(dz)=\frac{dx}{y}.</div>
+<p>这里的 <span class="tex">dz</span> 实际上指的是复环面上的 <span class="tex">\eta</span>。</p>
+<p>还有一点尤其值得注意：</p>
+<div class="tex">\boxed{
+\text{复环面上存在全局的 }dz，
+\text{ 却不存在对应的全局坐标函数 }z。
+}</div>
+<p>换句话说，复环面上的这个微分形式是<strong>局部恰当的，但不是全局恰当的</strong>。</p>
+<p>它在每一小块区域内都有原函数，但沿着某些闭合路径积分却不为零。</p>
+<p>这正是我们之前讨论的周期现象。</p>
+<h2>4. 从局部双全纯到有限层覆盖</h2>
+<p>每个 <span class="tex">P</span> 都有上述邻域 <span class="tex">U_P</span>，所以</p>
+<div class="tex">F(E)=F\left(\bigcup_{P\in E}U_P\right)=\bigcup_{P\in E}F(U_P).</div>
+<p>第二个等号对任意映射成立，因为一个点属于左边，恰好意味着它有原像落在某个 <span class="tex">U_P</span> 中。各 <span class="tex">F(U_P)</span> 都开，故 <span class="tex">F(E)</span> 开。又因 <span class="tex">E</span> 紧致、<span class="tex">T</span> 为豪斯多夫空间，<span class="tex">F(E)</span> 紧致且闭。它含 <span class="tex">[0]</span>，而 <span class="tex">T</span> 连通，所以 <span class="tex">F(E)=T</span>。</p>
+<p><strong>为什么是覆盖？</strong> 对任意 <span class="tex">q\in T</span>，纤维 <span class="tex">F^{-1}(q)</span> 闭且紧致，局部单射使它离散，因此只有有限个点 <span class="tex">P_1,\dots,P_n</span>。取两两不交的局部双全纯邻域 <span class="tex">U_i</span>，令 <span class="tex">K=E\setminus\bigcup_i U_i</span>。取</p>
+<div class="tex">V=\left(\bigcap_i F(U_i)\right)\setminus F(K).</div>
+<p>因 <span class="tex">F(K)</span> 闭且不含 <span class="tex">q</span>，<span class="tex">V</span> 是 <span class="tex">q</span> 的开邻域。去掉 <span class="tex">F(K)</span> 保证没有其他原像漏在外面。于是 <span class="tex">F^{-1}(V)</span> 恰好分成 <span class="tex">U_i\cap F^{-1}(V)</span> 这几块，每块都双全纯地映到 <span class="tex">V</span>。</p>
+<h3>满射性证明中的集合等式</h3>
+<p>把曲面写成局部坐标邻域的并，再取像。这个步骤用到<strong>映射的像保持并集</strong>这一集合论性质。</p>
+<p>这个性质对于任何映射都成立，不需要全纯、连续、单射或满射等条件。</p>
+<h4>一般性的结论</h4>
+<p>设有映射</p>
+<div class="tex">f:X\longrightarrow Y</div>
+<p>以及一族子集</p>
+<div class="tex">A_i\subseteq X,\qquad i\in I.</div>
+<p>那么恒有</p>
+<div class="tex">\boxed{
+f\left(\bigcup_{i\in I}A_i\right)
+=
+\bigcup_{i\in I}f(A_i)
+}</div>
+<p>也就是说，先求并集再取像，与先分别取像再求并集，结果相同。</p>
+<h4>证明</h4>
+<p>根据集合的像的定义</p>
+<div class="tex">f(A)=\{f(x)\mid x\in A\}.</div>
+<p>任取 <span class="tex">y\in Y</span>，有</p>
+<div class="tex">\begin{aligned}
+&amp;y\in f\left(\bigcup_{i\in I}A_i\right)\\
+\iff{}&amp;
+\exists x\in\bigcup_{i\in I}A_i,\quad y=f(x)\\
+\iff{}&amp;
+\exists i\in I,\ \exists x\in A_i,\quad y=f(x)\\
+\iff{}&amp;
+\exists i\in I,\quad y\in f(A_i)\\
+\iff{}&amp;
+y\in\bigcup_{i\in I}f(A_i).
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+f\left(\bigcup_{i\in I}A_i\right)
+=
+\bigcup_{i\in I}f(A_i)
+}</div>
+<p>证毕。</p>
+<h4>应用到我们的证明中</h4>
+<p>对于每一个 <span class="tex">P\in E</span>，都选取一个开邻域 <span class="tex">U_P</span>，满足</p>
+<div class="tex">P\in U_P\subseteq E.</div>
+<p>因此这些邻域覆盖整个 <span class="tex">E</span>，即</p>
+<div class="tex">E=\bigcup_{P\in E}U_P.</div>
+<p>对等式两边同时取映射 <span class="tex">F</span> 的像，得到</p>
+<div class="tex">F(E)=F\left(\bigcup_{P\in E}U_P\right).</div>
+<p>再利用刚刚证明的性质</p>
+<div class="tex">\boxed{
+F(E)
+=
+F\left(\bigcup_{P\in E}U_P\right)
+=
+\bigcup_{P\in E}F(U_P)
+}</div>
+<p>这就是两个等式之间的推导关系。</p>
+<h4>为什么这里要这样做？</h4>
+<p>我们的目的是证明 <span class="tex">F(E)</span> 是开集。</p>
+<p>之前已经证明 <span class="tex">F</span> 是局部双全纯映射，因此可以选取 <span class="tex">U_P</span>，使得</p>
+<div class="tex">F|_{U_P}:U_P\xrightarrow{\sim}V_P</div>
+<p>其中 <span class="tex">V_P</span> 是复环面上的开集。</p>
 <p>于是</p>
-<div class="tex">\begin{aligned}
-T_\lambda^*\alpha
-&amp;=T_\lambda^*d(\operatorname{id}_{\mathbb C})\\
-&amp;=d(\operatorname{id}_{\mathbb C}\circ T_\lambda)\\
-&amp;=dT_\lambda\\
-&amp;=d(\operatorname{id}_{\mathbb C}+c_\lambda)\\
-&amp;=d(\operatorname{id}_{\mathbb C})+dc_\lambda\\
-&amp;=d(\operatorname{id}_{\mathbb C})\\
-&amp;=\alpha.
-\end{aligned}</div>
-<p>这里将 <span class="tex">T_\lambda</span> 视为复值函数，<span class="tex">c_\lambda</span> 是常值函数。</p>
-<p>最后采用通常的坐标记号</p>
-<div class="tex">\boxed{dz:=d(\operatorname{id}_{\mathbb C})}</div>
-<p>才得到</p>
-<div class="tex">\boxed{T_\lambda^*(dz)=dz}.</div>
-<p>所以，真正起作用的是我们选取了复平面上的标准坐标函数，而符号 <span class="tex">z</span> 本身没有任何特殊性。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>每条闭合路径都对应着一个格点。 解释</p>
-<p><strong>回答</strong></p>
+<div class="tex">F(U_P)=V_P.</div>
+<p>代入上面的等式</p>
+<div class="tex">\boxed{
+F(E)=\bigcup_{P\in E}V_P
+}</div>
+<p>由于任意多个开集的并集仍然是开集，所以 <span class="tex">F(E)</span> 是开集。</p>
+<p>整个推导用到了三个不同层面的性质。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>推导步骤</th>
+<th>使用的性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">E=\bigcup_{P\in E}U_P</span></td>
+<td>邻域覆盖</td>
+</tr>
+<tr>
+<td><span class="tex">F(E)=\bigcup_{P\in E}F(U_P)</span></td>
+<td>集合论中映射的像保持并集</td>
+</tr>
+<tr>
+<td><span class="tex">F(E)</span> 是开集</td>
+<td>局部双全纯性及拓扑公理</td>
+</tr>
+</tbody></table></div>
+<p>其中第二步是纯粹的集合论，与黎曼曲面本身无关。</p>
+<h2>5. 用提升终点表示环面基本群</h2>
+<p>注意区分两个覆盖。此处使用 <span class="tex">\pi:\mathbb C\to T</span>，第 6 节最后才用 <span class="tex">F:E\to T</span>。</p>
+<p>设 <span class="tex">\alpha</span> 是以 <span class="tex">[0]</span> 为基点的闭路，取从 <span class="tex">0</span> 出发的唯一提升 <span class="tex">\widetilde\alpha</span>。因 <span class="tex">\pi(\widetilde\alpha(1))=[0]</span>，终点属于 <span class="tex">\pi^{-1}([0])=\Lambda</span>。</p>
+<p><strong>为什么终点恰好刻画同伦类？</strong></p>
+<ol>
+<li>固定基点同伦提升后，起点和终点都随变形参数连续变化，又都落在离散集 <span class="tex">\Lambda</span> 中，因此各自恒定。</li>
+<li>反过来，若两条提升都从 <span class="tex">0</span> 到 <span class="tex">\lambda</span>，则 <span class="tex">(1-s)\widetilde\alpha(t)+s\widetilde\beta(t)</span> 给出固定端点同伦。用 <span class="tex">\pi</span> 投影就得到环面上的固定基点同伦。</li>
+</ol>
+<p>任意 <span class="tex">\lambda</span> 都能由直线 <span class="tex">t\mapsto t\lambda</span> 投影得到。拼接两条闭路时，第二段提升要平移到第一段的终点再接上，所以终点相加。由此得到群同构</p>
+<div class="tex">\Phi:\pi_1(T,[0])\xrightarrow{\sim}\Lambda,\qquad
+[\alpha]\longmapsto\widetilde\alpha(1).</div>
+<p>例如在方格 <span class="tex">\mathbb Z+i\mathbb Z</span> 中，先水平绕一圈再竖直绕一圈，提升依次经过 <span class="tex">0,1,1+i</span>。它与斜线 <span class="tex">t(1+i)</span> 的投影同伦，因为提升终点相同。</p>
+<h3>从具体的绕行次数到固定基点同伦</h3>
 <p>这里说的“每条闭合路径都对应着一个格点”，指的是：</p>
 <p><strong>复环面上的一条闭合路径，提升到复平面之后，如果指定起点为原点，那么它的终点一定是周期格中的某个格点。</strong></p>
 <p>我们从定义开始解释。</p>
-<h3>一、复平面与复环面</h3>
+<h4>复平面与复环面</h4>
 <p>设周期格为</p>
 <div class="tex">\Lambda=\mathbb Z\omega_1+\mathbb Z\omega_2</div>
 <p>其中 <span class="tex">\omega_1,\omega_2</span> 在实数域上线性无关。</p>
@@ -1656,8 +946,7 @@ z&amp;\longmapsto[z].
 <p>因此</p>
 <div class="tex">\boxed{\pi^{-1}([0])=\Lambda}</div>
 <p>也就是说，<strong>复平面中的所有格点，在复环面上都对应着同一个点 <span class="tex">[0]</span></strong>。</p>
-<hr>
-<h3>二、在复环面上取一条闭合路径</h3>
+<h4>在复环面上取一条闭合路径</h4>
 <p>设</p>
 <div class="tex">\alpha:[0,1]\longrightarrow T</div>
 <p>是一条以 <span class="tex">[0]</span> 为基点的闭合路径。</p>
@@ -1678,8 +967,7 @@ z&amp;\longmapsto[z].
 <div class="tex">\pi(\widetilde\alpha(t))=\alpha(t).</div>
 <p>这里要特别注意：</p>
 <p>虽然 <span class="tex">\alpha</span> 是闭合路径，但它的提升 <span class="tex">\widetilde\alpha</span> 不一定是闭合路径。</p>
-<hr>
-<h3>三、为什么提升路径的终点一定是格点？</h3>
+<h4>为什么提升路径的终点一定是格点？</h4>
 <p>将 <span class="tex">t=1</span> 代入提升关系</p>
 <div class="tex">\pi(\widetilde\alpha(1))=\alpha(1).</div>
 <p>由于 <span class="tex">\alpha</span> 是以 <span class="tex">[0]</span> 为基点的闭合路径，所以</p>
@@ -1697,8 +985,7 @@ z&amp;\longmapsto[z].
 \widetilde\alpha(1)=m\omega_1+n\omega_2
 }</div>
 <p>这个终点就是该闭合路径所对应的格点。</p>
-<hr>
-<h3>四、举一个具体的例子</h3>
+<h4>举一个具体的例子</h4>
 <p>为了方便理解，我们取最简单的正方形格子</p>
 <div class="tex">\Lambda=\mathbb Z+i\mathbb Z.</div>
 <p>此时</p>
@@ -1706,7 +993,7 @@ z&amp;\longmapsto[z].
 <p>复环面为</p>
 <div class="tex">T=\mathbb C/(\mathbb Z+i\mathbb Z).</div>
 <p>它可以由单位正方形的两组对边分别粘合得到。</p>
-<h4>例1：沿水平方向绕环面一圈</h4>
+<h5>例1：沿水平方向绕环面一圈</h5>
 <p>考虑复平面上的路径</p>
 <div class="tex">\widetilde\alpha(t)=t,\qquad t\in[0,1].</div>
 <p>起点和终点分别为</p>
@@ -1722,7 +1009,7 @@ z&amp;\longmapsto[z].
 <p>它在复环面上是一条闭合路径。</p>
 <p>这条路径对应的格点为</p>
 <div class="tex">\boxed{1}</div>
-<h4>例2：沿竖直方向绕环面一圈</h4>
+<h5>例2：沿竖直方向绕环面一圈</h5>
 <p>考虑提升路径</p>
 <div class="tex">\widetilde\beta(t)=it.</div>
 <p>其投影为</p>
@@ -1732,7 +1019,7 @@ z&amp;\longmapsto[z].
 <p>所以它也是闭合路径。</p>
 <p>对应的格点为</p>
 <div class="tex">\boxed{i}</div>
-<h4>例3：沿水平方向绕两圈，同时沿竖直方向绕三圈</h4>
+<h5>例3：沿水平方向绕两圈，同时沿竖直方向绕三圈</h5>
 <p>考虑提升路径</p>
 <div class="tex">\widetilde\gamma(t)=(2+3i)t.</div>
 <p>其投影为</p>
@@ -1785,8 +1072,7 @@ z&amp;\longmapsto[z].
 <p>因此，格点</p>
 <div class="tex">m+ni</div>
 <p>记录了闭合路径沿环面两个基本方向的净绕行次数。</p>
-<hr>
-<h3>五、不同的闭合路径可以对应同一个格点吗？</h3>
+<h4>不同的闭合路径可以对应同一个格点吗？</h4>
 <p>当然可以。</p>
 <p>例如考虑复平面上的两条路径</p>
 <div class="tex">\widetilde\alpha(t)=t</div>
@@ -1806,68 +1092,8 @@ z&amp;\longmapsto[z].
 <p>再通过自然投影得到环面上的同伦</p>
 <div class="tex">H(s,t)=\pi(\widetilde H(s,t)).</div>
 <p>因此，真正与格点建立一一对应关系的是<strong>闭合路径的同伦类</strong>。</p>
-<hr>
-<h3>六、最终得到基本群与周期格的同构</h3>
-<p>定义映射</p>
-<div class="tex">\boxed{
-\begin{aligned}
-\Phi:\pi_1(T,[0])&amp;\longrightarrow\Lambda\\
-[\alpha]&amp;\longmapsto\widetilde\alpha(1).
-\end{aligned}
-}</div>
-<p>这里规定所有提升路径都从 <span class="tex">0</span> 出发。</p>
-<p>这个映射具有以下性质。</p>
-<ul>
-<li><strong>良好定义</strong>：同伦的闭合路径具有相同的提升终点。</li>
-<li><strong>单射</strong>：提升终点相同的闭合路径必定同伦。</li>
-<li><strong>满射</strong>：任意格点 <span class="tex">\lambda</span>，都可以取直线路径 <span class="tex">\widetilde\alpha(t)=t\lambda</span>，再投影得到对应的闭合路径。</li>
-<li><strong>保持群运算</strong>：路径的拼接对应格点的加法。</li>
-</ul>
-<p>因此</p>
-<div class="tex">\boxed{
-\pi_1(\mathbb C/\Lambda,[0])
-\cong\Lambda
-\cong\mathbb Z^2
-}</div>
-<p>这也是为什么复环面的基本群是 <span class="tex">\mathbb Z^2</span>。</p>
-<hr>
-<h3>七、与之前的微分形式积分有什么关系？</h3>
-<p>还记得我们刚刚构造的复环面上的微分形式 <span class="tex">\eta</span> 吗？</p>
-<p>它满足</p>
-<div class="tex">\pi^*\eta=dz.</div>
-<p>对于任意以 <span class="tex">[0]</span> 为基点的分段光滑闭合路径 <span class="tex">\alpha</span>，设其从 <span class="tex">0</span> 出发的提升为 <span class="tex">\widetilde\alpha</span>。</p>
-<p>由于</p>
-<div class="tex">\alpha=\pi\circ\widetilde\alpha,</div>
-<p>根据微分形式的积分与拉回的关系</p>
-<div class="tex">\begin{aligned}
-\oint_\alpha\eta
-&amp;=\int_{\widetilde\alpha}\pi^*\eta\\
-&amp;=\int_{\widetilde\alpha}dz\\
-&amp;=\widetilde\alpha(1)-\widetilde\alpha(0)\\
-&amp;=\widetilde\alpha(1).
-\end{aligned}</div>
-<p>因此</p>
-<div class="tex">\boxed{
-\oint_\alpha\eta
-=
-\widetilde\alpha(1)
-=
-m\omega_1+n\omega_2
-}</div>
-<p>这就把之前学习的三个概念联系起来了。</p>
-<div class="tex">\boxed{
-\text{闭合路径的同伦类}
-\quad\longleftrightarrow\quad
-\text{提升路径的终点}
-\quad\longleftrightarrow\quad
-\text{微分形式的周期}
-}</div>
-<p>它们分别从拓扑、覆盖空间和微分形式积分的角度描述了同一个格点。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>并且两条闭合路径在固定基点的意义下同伦，当且仅当它们从 <span class="tex">0</span> 出发的提升路径具有相同的终点。 解释</p>
-<p><strong>回答</strong></p>
-<p>我们现在严格证明这个结论。这是覆盖空间理论中非常重要的一个性质。</p>
+<h5>相同的终点是否给出同一个同伦类？</h5>
+<p>两条同基点闭路固定基点同伦，当且仅当它们从同一点出发的提升有相同的终点。这是覆盖空间理论中非常重要的一个性质。</p>
 <p>设</p>
 <div class="tex">T=\mathbb C/\Lambda</div>
 <p>自然投影为</p>
@@ -1887,8 +1113,7 @@ m\omega_1+n\omega_2
 \widetilde\alpha(1)=\widetilde\beta(1)
 }</div>
 <p>这是一个充要条件，需要分别证明两个方向。</p>
-<hr>
-<h3>一、什么叫固定基点同伦？</h3>
+<h6>什么叫固定基点同伦？</h6>
 <p>回顾同伦的定义。</p>
 <p>如果存在连续映射</p>
 <div class="tex">H:[0,1]\times[0,1]\longrightarrow T</div>
@@ -1924,15 +1149,14 @@ H(s,1)=[0],
 <p>并且对于所有 <span class="tex">s</span>，都有</p>
 <div class="tex">\gamma_s(0)=\gamma_s(1)=[0].</div>
 <p>也就是说，在整个连续变形过程中，每一条中间路径都是以 <span class="tex">[0]</span> 为基点的闭合路径。</p>
-<hr>
-<h3>二、证明必要性</h3>
+<h6>证明必要性</h6>
 <p>我们先证明</p>
 <div class="tex">\boxed{
 \alpha\simeq\beta
 \implies
 \widetilde\alpha(1)=\widetilde\beta(1)
 }</div>
-<h4>第一步：将整个同伦提升到复平面</h4>
+<h6>第一步：将整个同伦提升到复平面</h6>
 <p>假设 <span class="tex">\alpha</span> 和 <span class="tex">\beta</span> 固定基点同伦，即存在上述连续映射 <span class="tex">H</span>。</p>
 <p>根据<strong>同伦提升定理（Homotopy Lifting Theorem）</strong>，可以将整个同伦提升到复平面上。</p>
 <p>存在连续映射</p>
@@ -1950,7 +1174,7 @@ H(s,1)=[0],
 [0,1]^2&amp;\xrightarrow{\ H\ }&amp;T
 \end{array}</div>
 <p>这意味着，复环面上的整个连续变形过程，都可以提升到复平面上进行。</p>
-<h4>第二步：证明提升路径的起点始终不动</h4>
+<h6>第二步：证明提升路径的起点始终不动</h6>
 <p>由于</p>
 <div class="tex">H(s,0)=[0],</div>
 <p>所以</p>
@@ -1982,7 +1206,193 @@ s&amp;\longmapsto\widetilde H(s,0).
 \widetilde H(s,0)=0,\quad\forall s\in[0,1]
 }</div>
 <p>即所有提升路径的起点始终位于原点。</p>
-<h4>第三步：证明提升路径的终点始终不动</h4>
+<h6>为何投影后仍是原来的路径？</h6>
+<p>这个等式</p>
+<div class="tex">\boxed{
+\pi(\widetilde\alpha(t))=F(\gamma(t))
+}</div>
+<p>实际上是由 <strong><span class="tex">F</span> 和 <span class="tex">\widetilde\alpha</span> 的定义直接得到的</strong>。我们把涉及的每一个映射都展开来看。</p>
+<h6>目前有哪些映射？</h6>
+<p>我们有三个空间</p>
+<ul>
+<li>椭圆曲线 <span class="tex">E</span>。</li>
+<li>复平面 <span class="tex">\mathbb C</span>。</li>
+<li>复环面 <span class="tex">\mathbb C/\Lambda</span>。</li>
+</ul>
+<p>以及以下四个映射。</p>
+<h6>椭圆曲线上的闭合路径 <span class="tex">\gamma</span></h6>
+<div class="tex">\begin{aligned}
+\gamma:[0,1]&amp;\longrightarrow E\\
+t&amp;\longmapsto\gamma(t)
+\end{aligned}</div>
+<p>满足</p>
+<div class="tex">\gamma(0)=\gamma(1)=P_0.</div>
+<h6>Abel–Jacobi 映射 <span class="tex">F</span></h6>
+<div class="tex">\begin{aligned}
+F:E&amp;\longrightarrow\mathbb C/\Lambda\\
+P&amp;\longmapsto
+\left[\int_{P_0}^{P}\omega\right]
+\end{aligned}</div>
+<p>其中</p>
+<div class="tex">\omega=\frac{dx}{y}.</div>
+<h6>自然投影 <span class="tex">\pi</span></h6>
+<div class="tex">\begin{aligned}
+\pi:\mathbb C&amp;\longrightarrow\mathbb C/\Lambda\\
+z&amp;\longmapsto[z]
+\end{aligned}</div>
+<h6>我们新构造的路径 <span class="tex">\widetilde\alpha</span></h6>
+<p>定义</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\widetilde\alpha:[0,1]&amp;\longrightarrow\mathbb C\\
+t&amp;\longmapsto
+\int_{\gamma|_{[0,t]}}\omega
+\end{aligned}
+}</div>
+<p>注意，<span class="tex">\widetilde\alpha(t)</span> 是一个复数。</p>
+<p>这里的</p>
+<div class="tex">\gamma|_{[0,t]}</div>
+<p>表示将路径 <span class="tex">\gamma</span> 限制在参数区间 <span class="tex">[0,t]</span> 上，即已经走过的那一段路径。</p>
+<p>它的起点和终点分别为</p>
+<div class="tex">\gamma(0)=P_0,\qquad \gamma(t).</div>
+<h6>计算等式左边</h6>
+<p>根据 <span class="tex">\widetilde\alpha</span> 的定义</p>
+<div class="tex">\widetilde\alpha(t)
+=
+\int_{\gamma|_{[0,t]}}\omega.</div>
+<p>两边作用自然投影 <span class="tex">\pi</span>，得到</p>
+<div class="tex">\begin{aligned}
+\pi(\widetilde\alpha(t))
+&amp;=
+\pi\left(
+\int_{\gamma|_{[0,t]}}\omega
+\right)\\[6pt]
+&amp;=
+\left[
+\int_{\gamma|_{[0,t]}}\omega
+\right].
+\end{aligned}</div>
+<p>最后一步使用了自然投影的定义</p>
+<div class="tex">\pi(z)=[z].</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\pi(\widetilde\alpha(t))
+=
+\left[
+\int_{\gamma|_{[0,t]}}\omega
+\right]
+}</div>
+<h6>计算等式右边</h6>
+<p>根据 <span class="tex">F</span> 的定义</p>
+<div class="tex">F(P)=
+\left[
+\int_{P_0}^{P}\omega
+\right].</div>
+<p>令</p>
+<div class="tex">P=\gamma(t).</div>
+<p>得到</p>
+<div class="tex">F(\gamma(t))
+=
+\left[
+\int_{P_0}^{\gamma(t)}\omega
+\right].</div>
+<p>这里有一个关键问题。</p>
+<p><strong>从 <span class="tex">P_0</span> 到 <span class="tex">\gamma(t)</span> 的积分，究竟沿着哪条路径进行？</strong></p>
+<p>之前我们已经证明了 <span class="tex">F</span> 是良好定义的，所以可以任意选取一条从 <span class="tex">P_0</span> 到 <span class="tex">\gamma(t)</span> 的路径。</p>
+<p>而现在恰好已经有一条这样的路径</p>
+<div class="tex">\gamma|_{[0,t]}.</div>
+<p>因此，我们完全可以选取它作为积分路径。</p>
+<p>于是</p>
+<div class="tex">\boxed{
+F(\gamma(t))
+=
+\left[
+\int_{\gamma|_{[0,t]}}\omega
+\right]
+}</div>
+<h6>比较左右两边</h6>
+<p>左边为</p>
+<div class="tex">\pi(\widetilde\alpha(t))
+=
+\left[
+\int_{\gamma|_{[0,t]}}\omega
+\right].</div>
+<p>右边为</p>
+<div class="tex">F(\gamma(t))
+=
+\left[
+\int_{\gamma|_{[0,t]}}\omega
+\right].</div>
+<p>所以自然得到</p>
+<div class="tex">\boxed{
+\pi(\widetilde\alpha(t))
+=
+F(\gamma(t))
+}</div>
+<p>由于这对于任意 <span class="tex">t\in[0,1]</span> 都成立，因此作为映射有</p>
+<div class="tex">\boxed{
+\pi\circ\widetilde\alpha
+=
+F\circ\gamma
+}</div>
+<p>整个关系可以用下面的交换图表示。</p>
+<div class="tex">\begin{array}{ccc}
+[0,1]&amp;\xrightarrow{\quad\widetilde\alpha\quad}&amp;\mathbb C\\[4pt]
+{\scriptstyle\gamma}\downarrow&amp;&amp;\downarrow{\scriptstyle\pi}\\[4pt]
+E&amp;\xrightarrow{\quad F\quad}&amp;\mathbb C/\Lambda
+\end{array}</div>
+<p>从左上角的参数 <span class="tex">t</span> 出发，有两条路线。</p>
+<p><strong>第一条路线</strong></p>
+<div class="tex">t
+\xmapsto{\widetilde\alpha}
+\int_{\gamma|_{[0,t]}}\omega
+\xmapsto{\pi}
+\left[\int_{\gamma|_{[0,t]}}\omega\right].</div>
+<p><strong>第二条路线</strong></p>
+<div class="tex">t
+\xmapsto{\gamma}
+\gamma(t)
+\xmapsto{F}
+\left[\int_{P_0}^{\gamma(t)}\omega\right].</div>
+<p>两条路线最终到达复环面上的同一个点。这就是交换图中“交换”的含义。</p>
+<h6>为什么我们要证明这个等式？</h6>
+<p>因为我们想证明，刚刚通过积分构造出来的路径</p>
+<div class="tex">\widetilde\alpha(t)
+=\int_{\gamma|_{[0,t]}}\omega</div>
+<p>恰好是复环面上的路径</p>
+<div class="tex">\alpha=F\circ\gamma</div>
+<p>在复平面上从 <span class="tex">0</span> 出发的提升。</p>
+<p>回顾路径提升的定义，需要满足两个条件。</p>
+<p><strong>条件一，投影关系</strong></p>
+<div class="tex">\pi\circ\widetilde\alpha=\alpha.</div>
+<p>这就是我们刚刚证明的等式。</p>
+<p><strong>条件二，指定起点</strong></p>
+<div class="tex">\widetilde\alpha(0)
+=
+\int_{\gamma|_{[0,0]}}\omega
+=0.</div>
+<p>而且累积积分关于 <span class="tex">t</span> 连续。</p>
+<p>因此，根据路径提升的唯一性，<span class="tex">\widetilde\alpha</span> 就是我们要找的提升路径。</p>
+<p>现在再看它的终点</p>
+<div class="tex">\begin{aligned}
+\widetilde\alpha(1)
+&amp;=\int_{\gamma|_{[0,1]}}\omega\\
+&amp;=\int_\gamma\omega\\
+&amp;=\oint_\gamma\omega.
+\end{aligned}</div>
+<p>最终得到</p>
+<div class="tex">\boxed{
+\widetilde\alpha(1)=\oint_\gamma\omega\in\Lambda
+}</div>
+<p>这一步非常重要，它将椭圆曲线上的闭合路径积分与复环面上的路径提升联系起来了。</p>
+<p>也正因为如此，在基本群与周期格的同构下，<span class="tex">F</span> 诱导的基本群同态可以具体写成</p>
+<div class="tex">\boxed{
+\begin{aligned}
+F_*:\pi_1(E,P_0)&amp;\longrightarrow\Lambda\\
+[\gamma]&amp;\longmapsto\oint_\gamma\omega.
+\end{aligned}
+}</div>
+<h6>第三步：证明提升路径的终点始终不动</h6>
 <p>同理，由于同伦过程中终点固定</p>
 <div class="tex">H(s,1)=[0],</div>
 <p>因此</p>
@@ -2010,7 +1420,7 @@ s&amp;\longmapsto\widetilde H(s,1).
 \widetilde\alpha(1)=\widetilde\beta(1)
 }</div>
 <p>必要性证明完毕。</p>
-<h5>这一步的几何直觉</h5>
+<h6>这一步的几何直觉</h6>
 <p>假设提升路径的终点最初位于格点</p>
 <div class="tex">\lambda_1=1+i.</div>
 <p>如果想让它连续移动到另一个格点</p>
@@ -2019,8 +1429,7 @@ s&amp;\longmapsto\widetilde H(s,1).
 <p>但一旦终点位于非格点，它投影到环面上就不再是 <span class="tex">[0]</span>，从而破坏了固定基点的要求。</p>
 <p>所以提升路径可以任意连续弯曲、伸展，但其终点无法从一个格点移动到另一个格点。</p>
 <p><strong>整个证明的关键就是连续性与格子的离散性。</strong></p>
-<hr>
-<h3>三、证明充分性</h3>
+<h6>证明充分性</h6>
 <p>现在反过来证明</p>
 <div class="tex">\boxed{
 \widetilde\alpha(1)=\widetilde\beta(1)
@@ -2028,7 +1437,7 @@ s&amp;\longmapsto\widetilde H(s,1).
 \alpha\simeq\beta
 }</div>
 <p>这一步更加直观，而且可以显式构造出同伦映射。</p>
-<h4>第一步：在复平面中构造同伦</h4>
+<h6>第一步：在复平面中构造同伦</h6>
 <p>假设两条提升路径具有相同的起点和终点</p>
 <div class="tex">\widetilde\alpha(0)=\widetilde\beta(0)=0,</div>
 <div class="tex">\widetilde\alpha(1)=\widetilde\beta(1)=\lambda.</div>
@@ -2061,7 +1470,7 @@ s=1:\quad&amp;
 \widetilde H(1,t)=\widetilde\beta(t).
 \end{aligned}</div>
 <p>这样就将第一条路径连续地变形成了第二条路径。</p>
-<h4>第二步：验证起点和终点固定</h4>
+<h6>第二步：验证起点和终点固定</h6>
 <p>对于起点</p>
 <div class="tex">\begin{aligned}
 \widetilde H(s,0)
@@ -2088,7 +1497,7 @@ s=1:\quad&amp;
 \end{cases}
 }</div>
 <p>这说明两条提升路径在复平面上固定端点同伦。</p>
-<h4>第三步：将同伦投影回复环面</h4>
+<h6>第三步：将同伦投影回复环面</h6>
 <p>定义</p>
 <div class="tex">\boxed{
 H=\pi\circ\widetilde H
@@ -2121,8 +1530,7 @@ H(1,t)
 <p>因此</p>
 <div class="tex">\boxed{\alpha\simeq\beta}</div>
 <p>充分性证明完毕。</p>
-<hr>
-<h3>四、举一个具体的例子</h3>
+<h6>举一个具体的例子</h6>
 <p>仍然取正方形周期格</p>
 <div class="tex">\Lambda=\mathbb Z+i\mathbb Z.</div>
 <p>考虑两条提升路径</p>
@@ -2173,8 +1581,7 @@ H(1,t)
 <p>整个过程中，起点始终是 <span class="tex">0</span>，终点始终是 <span class="tex">1</span>。</p>
 <p>投影到复环面后，整个过程中的每一条路径都是以 <span class="tex">[0]</span> 为基点的闭合路径。</p>
 <p>所以它们同伦。</p>
-<hr>
-<h3>五、这个定理为什么成立？</h3>
+<h6>这个定理为什么成立？</h6>
 <p>两个方向实际上利用了不同的数学性质。</p>
 <div class="table"><table>
 <thead>
@@ -2210,217 +1617,79 @@ H(1,t)
 }</div>
 <p>再证明路径的拼接对应于格点的加法，就能得到群同构</p>
 <div class="tex">\boxed{\pi_1(\mathbb C/\Lambda,[0])\cong\Lambda\cong\mathbb Z^2}.</div>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\pi(\widetilde\alpha(t))
-=
-F(\gamma(t)).</div>
-<p>解释</p>
-<p><strong>回答</strong></p>
-<p>这个等式</p>
-<div class="tex">\boxed{
-\pi(\widetilde\alpha(t))=F(\gamma(t))
-}</div>
-<p>实际上是由 <strong><span class="tex">F</span> 和 <span class="tex">\widetilde\alpha</span> 的定义直接得到的</strong>。我们把涉及的每一个映射都展开来看。</p>
-<h3>一、目前有哪些映射？</h3>
-<p>我们有三个空间</p>
-<ul>
-<li>椭圆曲线 <span class="tex">E</span>。</li>
-<li>复平面 <span class="tex">\mathbb C</span>。</li>
-<li>复环面 <span class="tex">\mathbb C/\Lambda</span>。</li>
-</ul>
-<p>以及以下四个映射。</p>
-<h4>1. 椭圆曲线上的闭合路径 <span class="tex">\gamma</span></h4>
-<div class="tex">\begin{aligned}
-\gamma:[0,1]&amp;\longrightarrow E\\
-t&amp;\longmapsto\gamma(t)
-\end{aligned}</div>
-<p>满足</p>
-<div class="tex">\gamma(0)=\gamma(1)=P_0.</div>
-<h4>2. Abel–Jacobi 映射 <span class="tex">F</span></h4>
-<div class="tex">\begin{aligned}
-F:E&amp;\longrightarrow\mathbb C/\Lambda\\
-P&amp;\longmapsto
-\left[\int_{P_0}^{P}\omega\right]
-\end{aligned}</div>
-<p>其中</p>
-<div class="tex">\omega=\frac{dx}{y}.</div>
-<h4>3. 自然投影 <span class="tex">\pi</span></h4>
-<div class="tex">\begin{aligned}
-\pi:\mathbb C&amp;\longrightarrow\mathbb C/\Lambda\\
-z&amp;\longmapsto[z]
-\end{aligned}</div>
-<h4>4. 我们新构造的路径 <span class="tex">\widetilde\alpha</span></h4>
-<p>定义</p>
+<h4>最终得到基本群与周期格的同构</h4>
+<p>定义映射</p>
 <div class="tex">\boxed{
 \begin{aligned}
-\widetilde\alpha:[0,1]&amp;\longrightarrow\mathbb C\\
-t&amp;\longmapsto
-\int_{\gamma|_{[0,t]}}\omega
+\Phi:\pi_1(T,[0])&amp;\longrightarrow\Lambda\\
+[\alpha]&amp;\longmapsto\widetilde\alpha(1).
 \end{aligned}
 }</div>
-<p>注意，<span class="tex">\widetilde\alpha(t)</span> 是一个复数。</p>
-<p>这里的</p>
-<div class="tex">\gamma|_{[0,t]}</div>
-<p>表示将路径 <span class="tex">\gamma</span> 限制在参数区间 <span class="tex">[0,t]</span> 上，即已经走过的那一段路径。</p>
-<p>它的起点和终点分别为</p>
-<div class="tex">\gamma(0)=P_0,\qquad \gamma(t).</div>
-<hr>
-<h3>二、计算等式左边</h3>
-<p>根据 <span class="tex">\widetilde\alpha</span> 的定义</p>
-<div class="tex">\widetilde\alpha(t)
-=
-\int_{\gamma|_{[0,t]}}\omega.</div>
-<p>两边作用自然投影 <span class="tex">\pi</span>，得到</p>
-<div class="tex">\begin{aligned}
-\pi(\widetilde\alpha(t))
-&amp;=
-\pi\left(
-\int_{\gamma|_{[0,t]}}\omega
-\right)\\[6pt]
-&amp;=
-\left[
-\int_{\gamma|_{[0,t]}}\omega
-\right].
-\end{aligned}</div>
-<p>最后一步使用了自然投影的定义</p>
-<div class="tex">\pi(z)=[z].</div>
+<p>这里规定所有提升路径都从 <span class="tex">0</span> 出发。</p>
+<p>这个映射具有以下性质。</p>
+<ul>
+<li><strong>良好定义</strong>：同伦的闭合路径具有相同的提升终点。</li>
+<li><strong>单射</strong>：提升终点相同的闭合路径必定同伦。</li>
+<li><strong>满射</strong>：任意格点 <span class="tex">\lambda</span>，都可以取直线路径 <span class="tex">\widetilde\alpha(t)=t\lambda</span>，再投影得到对应的闭合路径。</li>
+<li><strong>保持群运算</strong>：路径的拼接对应格点的加法。</li>
+</ul>
 <p>因此</p>
 <div class="tex">\boxed{
-\pi(\widetilde\alpha(t))
-=
-\left[
-\int_{\gamma|_{[0,t]}}\omega
-\right]
+\pi_1(\mathbb C/\Lambda,[0])
+\cong\Lambda
+\cong\mathbb Z^2
 }</div>
-<hr>
-<h3>三、计算等式右边</h3>
-<p>根据 <span class="tex">F</span> 的定义</p>
-<div class="tex">F(P)=
-\left[
-\int_{P_0}^{P}\omega
-\right].</div>
-<p>令</p>
-<div class="tex">P=\gamma(t).</div>
-<p>得到</p>
-<div class="tex">F(\gamma(t))
-=
-\left[
-\int_{P_0}^{\gamma(t)}\omega
-\right].</div>
-<p>这里有一个关键问题。</p>
-<p><strong>从 <span class="tex">P_0</span> 到 <span class="tex">\gamma(t)</span> 的积分，究竟沿着哪条路径进行？</strong></p>
-<p>之前我们已经证明了 <span class="tex">F</span> 是良好定义的，所以可以任意选取一条从 <span class="tex">P_0</span> 到 <span class="tex">\gamma(t)</span> 的路径。</p>
-<p>而现在恰好已经有一条这样的路径</p>
-<div class="tex">\gamma|_{[0,t]}.</div>
-<p>因此，我们完全可以选取它作为积分路径。</p>
-<p>于是</p>
-<div class="tex">\boxed{
-F(\gamma(t))
-=
-\left[
-\int_{\gamma|_{[0,t]}}\omega
-\right]
-}</div>
-<hr>
-<h3>四、比较左右两边</h3>
-<p>左边为</p>
-<div class="tex">\pi(\widetilde\alpha(t))
-=
-\left[
-\int_{\gamma|_{[0,t]}}\omega
-\right].</div>
-<p>右边为</p>
-<div class="tex">F(\gamma(t))
-=
-\left[
-\int_{\gamma|_{[0,t]}}\omega
-\right].</div>
-<p>所以自然得到</p>
-<div class="tex">\boxed{
-\pi(\widetilde\alpha(t))
-=
-F(\gamma(t))
-}</div>
-<p>由于这对于任意 <span class="tex">t\in[0,1]</span> 都成立，因此作为映射有</p>
-<div class="tex">\boxed{
-\pi\circ\widetilde\alpha
-=
-F\circ\gamma
-}</div>
-<p>整个关系可以用下面的交换图表示。</p>
-<div class="tex">\begin{array}{ccc}
-[0,1]&amp;\xrightarrow{\quad\widetilde\alpha\quad}&amp;\mathbb C\\[4pt]
-{\scriptstyle\gamma}\downarrow&amp;&amp;\downarrow{\scriptstyle\pi}\\[4pt]
-E&amp;\xrightarrow{\quad F\quad}&amp;\mathbb C/\Lambda
-\end{array}</div>
-<p>从左上角的参数 <span class="tex">t</span> 出发，有两条路线。</p>
-<p><strong>第一条路线</strong></p>
-<div class="tex">t
-\xmapsto{\widetilde\alpha}
-\int_{\gamma|_{[0,t]}}\omega
-\xmapsto{\pi}
-\left[\int_{\gamma|_{[0,t]}}\omega\right].</div>
-<p><strong>第二条路线</strong></p>
-<div class="tex">t
-\xmapsto{\gamma}
-\gamma(t)
-\xmapsto{F}
-\left[\int_{P_0}^{\gamma(t)}\omega\right].</div>
-<p>两条路线最终到达复环面上的同一个点。这就是交换图中“交换”的含义。</p>
-<hr>
-<h3>五、为什么我们要证明这个等式？</h3>
-<p>因为我们想证明，刚刚通过积分构造出来的路径</p>
-<div class="tex">\widetilde\alpha(t)
-=\int_{\gamma|_{[0,t]}}\omega</div>
-<p>恰好是复环面上的路径</p>
-<div class="tex">\alpha=F\circ\gamma</div>
-<p>在复平面上从 <span class="tex">0</span> 出发的提升。</p>
-<p>回顾路径提升的定义，需要满足两个条件。</p>
-<p><strong>条件一，投影关系</strong></p>
-<div class="tex">\pi\circ\widetilde\alpha=\alpha.</div>
-<p>这就是我们刚刚证明的等式。</p>
-<p><strong>条件二，指定起点</strong></p>
-<div class="tex">\widetilde\alpha(0)
-=
-\int_{\gamma|_{[0,0]}}\omega
-=0.</div>
-<p>而且累积积分关于 <span class="tex">t</span> 连续。</p>
-<p>因此，根据路径提升的唯一性，<span class="tex">\widetilde\alpha</span> 就是我们要找的提升路径。</p>
-<p>现在再看它的终点</p>
+<p>这也是为什么复环面的基本群是 <span class="tex">\mathbb Z^2</span>。</p>
+<h4>与之前的微分形式积分有什么关系？</h4>
+<p>还记得我们刚刚构造的复环面上的微分形式 <span class="tex">\eta</span> 吗？</p>
+<p>它满足</p>
+<div class="tex">\pi^*\eta=dz.</div>
+<p>对于任意以 <span class="tex">[0]</span> 为基点的分段光滑闭合路径 <span class="tex">\alpha</span>，设其从 <span class="tex">0</span> 出发的提升为 <span class="tex">\widetilde\alpha</span>。</p>
+<p>由于</p>
+<div class="tex">\alpha=\pi\circ\widetilde\alpha,</div>
+<p>根据微分形式的积分与拉回的关系</p>
 <div class="tex">\begin{aligned}
-\widetilde\alpha(1)
-&amp;=\int_{\gamma|_{[0,1]}}\omega\\
-&amp;=\int_\gamma\omega\\
-&amp;=\oint_\gamma\omega.
+\oint_\alpha\eta
+&amp;=\int_{\widetilde\alpha}\pi^*\eta\\
+&amp;=\int_{\widetilde\alpha}dz\\
+&amp;=\widetilde\alpha(1)-\widetilde\alpha(0)\\
+&amp;=\widetilde\alpha(1).
 \end{aligned}</div>
-<p>最终得到</p>
+<p>因此</p>
 <div class="tex">\boxed{
-\widetilde\alpha(1)=\oint_\gamma\omega\in\Lambda
+\oint_\alpha\eta
+=
+\widetilde\alpha(1)
+=
+m\omega_1+n\omega_2
 }</div>
-<p>这一步非常重要，它将椭圆曲线上的闭合路径积分与复环面上的路径提升联系起来了。</p>
-<p>也正因为如此，在基本群与周期格的同构下，<span class="tex">F</span> 诱导的基本群同态可以具体写成</p>
+<p>这就把之前学习的三个概念联系起来了。</p>
 <div class="tex">\boxed{
-\begin{aligned}
-F_*:\pi_1(E,P_0)&amp;\longrightarrow\Lambda\\
-[\gamma]&amp;\longmapsto\oint_\gamma\omega.
-\end{aligned}
+\text{闭合路径的同伦类}
+\quad\longleftrightarrow\quad
+\text{提升路径的终点}
+\quad\longleftrightarrow\quad
+\text{微分形式的周期}
 }</div>
-<hr>
-<p><strong>提问</strong></p>
-<p>因此，在前面的基本群与周期格的同构下，<span class="tex">F_*</span> 具有非常具体的表达式</p>
-<div class="tex">\boxed{
-\begin{aligned}
-F_*:\pi_1(E,P_0)&amp;\longrightarrow\Lambda\\
-[\gamma]&amp;\longmapsto\oint_\gamma\omega
-\end{aligned}
-}</div>
-<p>解释</p>
-<p><strong>回答</strong></p>
+<p>它们分别从拓扑、覆盖空间和微分形式积分的角度描述了同一个格点。</p>
+<h2>6. 核心公式与全局单射性</h2>
+<p>基本群元素可取分段光滑代表。给定闭路 <span class="tex">\gamma</span>，令 <span class="tex">\alpha=F\circ\gamma</span>，定义累积积分</p>
+<div class="tex">A(t)=\int_{\gamma|_{[0,t]}}\omega.</div>
+<p><span class="tex">A</span> 连续且 <span class="tex">A(0)=0</span>。计算 <span class="tex">F(\gamma(t))</span> 时，恰好可以选已经走过的那段路径，所以</p>
+<div class="tex">\pi(A(t))=\left[\int_{\gamma|_{[0,t]}}\omega\right]=F(\gamma(t)).</div>
+<p>提升唯一性给出 <span class="tex">A=\widetilde\alpha</span>。取终点，得到</p>
+<div class="tex">\boxed{\Phi(F_*([\gamma]))=\Phi([F\circ\gamma])=A(1)=\oint_\gamma\omega.}</div>
+<p><span class="tex">F_*([\gamma])</span> 是同伦类，<span class="tex">\Phi</span> 把它转换成格点。只有在约定通过 <span class="tex">\Phi</span> 识别两个群后，才简写成 <span class="tex">F_*([\gamma])=\oint_\gamma\omega</span>。</p>
+<p><strong>从公式推出满射。</strong> 任取 <span class="tex">y\in\pi_1(T,[0])</span>。由周期格定义，存在 <span class="tex">\gamma</span> 使 <span class="tex">\oint_\gamma\omega=\Phi(y)</span>。于是 <span class="tex">\Phi(F_*([\gamma]))=\Phi(y)</span>。由 <span class="tex">\Phi</span> 单射，<span class="tex">F_*([\gamma])=y</span>。</p>
+<p><strong>从 <span class="tex">F_*</span> 满射推出 <span class="tex">F</span> 单射。</strong> 任取 <span class="tex">Q\in F^{-1}([0])</span>，用路径 <span class="tex">\delta</span> 连接 <span class="tex">P_0</span> 与 <span class="tex">Q</span>。投影 <span class="tex">F\circ\delta</span> 是闭路。由满射性，存在源空间的基点闭路 <span class="tex">\beta</span> 使 <span class="tex">F\circ\beta</span> 与 <span class="tex">F\circ\delta</span> 固定基点同伦。现在通过覆盖 <span class="tex">F</span> 从 <span class="tex">P_0</span> 提升这两条闭路，得到 <span class="tex">\beta</span> 与 <span class="tex">\delta</span>。同伦提升保证终点相同，所以 <span class="tex">Q=P_0</span>。</p>
+<p>因此 <span class="tex">[0]</span> 的纤维只有一点。覆盖的纤维大小局部恒定，底空间连通，故处处只有一个原像。全局逆映射在各邻域与全纯局部逆一致，因而全纯。</p>
+<div class="tex">\boxed{E\xrightarrow[\quad P\mapsto[\int_{P_0}^{P}\omega]\quad]{\sim}\mathbb C/\Lambda}</div>
+<p><strong>检验关键条件。</strong> 如果改用更大的格子 <span class="tex">\Lambda'=\frac12\Lambda</span>，积分取模依旧良定义，局部导数依旧非零。但提升终点只取遍 <span class="tex">\Lambda</span>，不能取遍 <span class="tex">\Lambda'</span>。此时每个点有四个原像，对应 <span class="tex">\Lambda'/\Lambda</span> 的四个元素。这解释了为什么必须用全部周期恰好组成的格子。</p>
+<h3>在格子的表示下计算诱导同态</h3>
 <p>这里最关键的是理解 <strong>“在前面的基本群与周期格的同构下”</strong> 这句话。</p>
 <p>严格来说，<span class="tex">F_*</span> 的值域是复环面的基本群。我们通过一个群同构，将这个基本群中的元素用周期格中的元素表示。</p>
 <p>我们一步一步来看。</p>
-<h3>一、<span class="tex">F_*</span> 原本是怎样定义的？</h3>
+<h4><span class="tex">F_*</span> 原本是怎样定义的？</h4>
 <p>我们已经构造了映射</p>
 <div class="tex">\begin{aligned}
 F:E&amp;\longrightarrow\mathbb C/\Lambda\\
@@ -2446,8 +1715,7 @@ F_*:\pi_1(E,P_0)
 <p>因此，按照原始定义</p>
 <div class="tex">\boxed{F_*([\gamma])=[F\circ\gamma]}</div>
 <p>此时得到的是一个<strong>闭合路径的同伦类</strong>。</p>
-<hr>
-<h3>二、我们已经建立了另一个群同构</h3>
+<h4>我们已经建立了另一个群同构</h4>
 <p>之前已经证明</p>
 <div class="tex">\pi_1(\mathbb C/\Lambda,[0])\cong\Lambda.</div>
 <p>我们给这个同构取一个名字，记为 <span class="tex">\Phi</span>。</p>
@@ -2464,8 +1732,7 @@ F_*:\pi_1(E,P_0)
 \widetilde\alpha(0)=0.
 \end{cases}</div>
 <p>这个同构的作用，就是将复环面上的闭合路径的同伦类转换为复平面中的一个格点。</p>
-<hr>
-<h3>三、将这两个映射复合起来</h3>
+<h4>将这两个映射复合起来</h4>
 <p>现在我们有两个映射</p>
 <div class="tex">\pi_1(E,P_0)
 \xrightarrow{\ F_*\ }
@@ -2498,8 +1765,7 @@ F_*:\pi_1(E,P_0)
 =\widetilde\alpha(1)
 }</div>
 <p>接下来的问题就是如何计算这个提升路径的终点。</p>
-<hr>
-<h3>四、计算提升路径的终点</h3>
+<h4>计算提升路径的终点</h4>
 <p>上一节我们已经证明了，路径</p>
 <div class="tex">\alpha=F\circ\gamma</div>
 <p>从原点出发的提升恰好为</p>
@@ -2525,8 +1791,7 @@ F_*:\pi_1(E,P_0)
 =\oint_\gamma\omega
 }</div>
 <p>这就是我们要得到的公式。</p>
-<hr>
-<h3>五、用交换图表示整个过程</h3>
+<h4>用交换图表示整个过程</h4>
 <p>为了更加严谨，我们定义一个新的映射，称为<strong>周期映射（Period Map）</strong>，这里记为 <span class="tex">\operatorname{Per}_\omega</span>。</p>
 <div class="tex">\boxed{
 \begin{aligned}
@@ -2581,8 +1846,7 @@ F_*:\pi_1(E,P_0)
 <td><span class="tex">\Lambda</span></td>
 </tr>
 </tbody></table></div>
-<hr>
-<h3>六、为什么可以直接写成 <span class="tex">F_*([\gamma])=\oint_\gamma\omega</span>？</h3>
+<h4>为什么可以直接写成 <span class="tex">F_*([\gamma])=\oint_\gamma\omega</span>？</h4>
 <p>严格来说，</p>
 <div class="tex">F_*([\gamma])=[F\circ\gamma]</div>
 <p>而</p>
@@ -2607,8 +1871,7 @@ F_*:\pi_1(E,P_0)&amp;\longrightarrow\Lambda\\
 <p>如果希望始终保持映射定义域和值域的严格性，就保留 <span class="tex">\Phi</span>，写成</p>
 <div class="tex">\boxed{\Phi(F_*([\gamma]))=\oint_\gamma\omega}</div>
 <p>这才是完全没有省略的表达式。</p>
-<hr>
-<h3>七、为什么这个公式如此重要？</h3>
+<h4>为什么这个公式如此重要？</h4>
 <p>因为接下来我们需要证明 <span class="tex">F_*</span> 是满射。</p>
 <p>回顾周期格的定义</p>
 <div class="tex">\Lambda=
@@ -2648,6 +1911,128 @@ F_*([\gamma])&amp;=[F\circ\gamma],\\[4pt]
 \Phi(F_*([\gamma]))&amp;=\oint_\gamma\omega.
 \end{aligned}
 }</div>
+<h3>不用覆盖层数公式的另一条证明</h3>
+<p>前一个证明把基本群的指数换成纤维的点数。也可以把满射性直接用于一条闭路，比较两条提升的终点。</p>
+<p>假设存在两个点</p>
+<div class="tex">P,Q\in E</div>
+<p>满足</p>
+<div class="tex">F(P)=F(Q)=z.</div>
+<p>我们需要证明</p>
+<div class="tex">P=Q.</div>
+<h6>第一步，连接这两个点</h6>
+<p>由于 <span class="tex">E</span> 路径连通，可以选取一条路径</p>
+<div class="tex">\gamma:[0,1]\longrightarrow E</div>
+<p>满足</p>
+<div class="tex">\gamma(0)=P,\qquad\gamma(1)=Q.</div>
+<p>那么</p>
+<div class="tex">\alpha=F\circ\gamma</div>
+<p>就是复环面上一条以 <span class="tex">z</span> 为基点的闭合路径。</p>
+<h6>第二步，寻找另一条闭合路径</h6>
+<p>前面已经证明 <span class="tex">F_*</span> 是满射。</p>
+<p>把基点改为 <span class="tex">P</span> 后，同样的证明仍然成立。</p>
+<p>所以存在 <span class="tex">E</span> 上一条以 <span class="tex">P</span> 为起点和终点的闭合路径 <span class="tex">\beta</span>，使得</p>
+<div class="tex">[F\circ\beta]=[\alpha].</div>
+<p>即</p>
+<div class="tex">F\circ\beta\simeq F\circ\gamma</div>
+<p>并且同伦过程中端点固定。</p>
+<h6>第三步，使用同伦提升定理</h6>
+<p>现在有两条同伦的路径，它们都从 <span class="tex">z</span> 出发。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>复环面上的路径</th>
+<th>从 <span class="tex">P</span> 出发的提升</th>
+<th>提升终点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">F\circ\gamma</span></td>
+<td><span class="tex">\gamma</span></td>
+<td><span class="tex">Q</span></td>
+</tr>
+<tr>
+<td><span class="tex">F\circ\beta</span></td>
+<td><span class="tex">\beta</span></td>
+<td><span class="tex">P</span></td>
+</tr>
+</tbody></table></div>
+<p>根据覆盖映射的同伦提升定理：</p>
+<blockquote>
+<p>两条端点固定且同伦的路径，如果它们的提升具有相同的起点，那么提升也具有相同的终点。</p>
+</blockquote>
+<p>因此</p>
+<div class="tex">\gamma(1)=\beta(1).</div>
+<p>即</p>
+<div class="tex">\boxed{Q=P}</div>
+<p>这就直接证明了单射性。</p>
+<h4>证明 <span class="tex">F^{-1}</span> 是全纯映射</h4>
+<p>现在我们已经知道</p>
+<div class="tex">F:E\longrightarrow\mathbb C/\Lambda</div>
+<p>既是单射又是满射。</p>
+<p>因此存在全局逆映射</p>
+<div class="tex">F^{-1}:\mathbb C/\Lambda\longrightarrow E.</div>
+<p>另一方面，第三部分已经证明 <span class="tex">F</span> 是局部双全纯映射。</p>
+<p>对于任意</p>
+<div class="tex">z\in\mathbb C/\Lambda</div>
+<p>令</p>
+<div class="tex">P=F^{-1}(z).</div>
+<p>存在 <span class="tex">P</span> 的邻域 <span class="tex">U</span> 和 <span class="tex">z</span> 的邻域 <span class="tex">V</span>，使得</p>
+<div class="tex">F|_U:U\longrightarrow V</div>
+<p>具有全纯逆映射。</p>
+<p>由于 <span class="tex">F</span> 是全局双射，所以</p>
+<div class="tex">F^{-1}|_V=(F|_U)^{-1}.</div>
+<p>右边是全纯的。</p>
+<p>因此 <span class="tex">F^{-1}</span> 在每一点附近都是全纯的。</p>
+<p>于是</p>
+<div class="tex">\boxed{F^{-1}\text{ 是全纯映射}}</div>
+<p>第四条证明完毕。</p>
+<h2>7. 对照 Lean 4 源码</h2>
+<p>源码只导入 Init。下表中 E、T 是代码里的闭路类型，数学正文中的 E、T 则表示曲面。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Lean 名称</th>
+<th>数学含义或证明作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>d.clsE g、d.image g</td>
+<td><span class="tex">[\gamma]</span>、<span class="tex">F\circ\gamma</span></td>
+</tr>
+<tr>
+<td>d.star、d.phi</td>
+<td><span class="tex">F_*</span>、<span class="tex">\Phi</span></td>
+</tr>
+<tr>
+<td>d.Lift a u、d.lift a</td>
+<td>前者是提升条件，后者是选定的提升路径</td>
+</tr>
+<tr>
+<td>d.integral g t、d.period g</td>
+<td><span class="tex">A(t)</span>、<span class="tex">A(1)</span></td>
+</tr>
+<tr>
+<td>endpoint、phi_injective</td>
+<td>终点与选代表无关，且能区分同伦类</td>
+</tr>
+<tr>
+<td>formula、period_well_defined</td>
+<td>核心公式及周期在同伦类上的良定义性</td>
+</tr>
+<tr>
+<td>composite_surjective、star_surjective</td>
+<td>先证复合满射，再用 <span class="tex">\Phi</span> 单射消去 <span class="tex">\Phi</span></td>
+</tr>
+</tbody></table></div>
+<p>核心证明可读成三步。第一步用 rw 改写诱导映射和提升终点。第二步用 unique 得到两条路径函数相等。第三步用 congrArg 对等式两边应用取终点的函数。格点是带有成员资格证明的子类型，.val 取出其复数值。</p>
+<p><strong>验证边界</strong>　Data 把提升存在唯一性、累积积分满足提升条件、同伦判据和终点属于周期格等作为前提。Lean 在这些前提下验证了上述推论。第 2 至 4 节的复分析与覆盖构造、群运算以及最后从覆盖推出双全纯的步骤仍是数学文字证明。</p>
+<h2>8. 推广到高亏格曲面时，为什么要同时积分？</h2>
+<p>设 <span class="tex">X</span> 是亏格为 <span class="tex">g\ge1</span> 的紧致连通黎曼曲面。全纯 1-形式空间的复维数等于 <span class="tex">g</span>。选一组基 <span class="tex">\theta_1,\ldots,\theta_g</span>，沿<strong>同一条路径</strong>分别积分，记</p>
+<div class="tex">I(\gamma)=\left(\int_\gamma\theta_1,\ldots,\int_\gamma\theta_g\right)\in\mathbb C^g.</div>
+<p>换一条路径，整个向量就相差同一条闭路给出的周期向量。因而要一起取模。令 <span class="tex">\Lambda_X</span> 为所有基点闭路的 <span class="tex">I(\gamma)</span> 组成的群。由黎曼双线性关系，它是秩 <span class="tex">2g</span> 的格子。由此得到 Abel–Jacobi 映射</p>
+<div class="tex">X\longrightarrow \operatorname{Jac}(X)=\mathbb C^g/\Lambda_X,\qquad
+P\longmapsto [I(\gamma_{P_0,P})].</div>
+<p>当 <span class="tex">g=1</span> 时，一个复数就给出了全部积分数据，第 6 节证明了映射是双全纯同构。当 <span class="tex">g=2</span> 时，积分给出一对复数，雅可比簇有两个复维度，曲面本身仍只有一个复维度。一般地，<span class="tex">g\ge2</span> 时 Abel–Jacobi 定理给出曲面到雅可比簇的全纯嵌入，像只占其中一条复曲线。</p>
 </article><section class="experiment" id="experiment" data-studio="abel-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="abel-jacobi">Abel–Jacobi 映射与路径提升</option><option value="elliptic-torus">椭圆曲线与复环面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

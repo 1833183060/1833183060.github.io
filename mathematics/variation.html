@@ -94,37 +94,15 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <div class="tex">E[u_*+\varepsilon\eta]-E[u_*]
 =\frac{\varepsilon^2}{2}\int_0^1\eta'(x)^2\,dx\ge 0.</div>
 <p>对任意可行函数 <span class="tex">u</span>，取 <span class="tex">\eta=u-u_*</span>、<span class="tex">\varepsilon=1</span> 即可进行比较。等号要求 <span class="tex">\eta'</span> 恒为零，于是 <span class="tex">\eta</span> 是常数。结合 <span class="tex">\eta(0)=0</span>，可知 <span class="tex">\eta</span> 恒为零。因此 <span class="tex">u_*(x)=x</span> 是<strong>唯一的全局极小解</strong>，最小值为 <span class="tex">1/2</span>。</p>
-<h2>四、学习大纲</h2>
-<h3>基础与极值判别</h3>
-<ol>
-<li><strong>泛函与可行函数</strong><br>学习如何用积分表示长度、面积和能量。理解可行集、局部极小、全局极小和下确界，以及怎样衡量两个函数的接近程度。</li>
-<li><strong>扰动与第一变分</strong><br>构造局部扰动，计算方向导数，寻找下降方向。理解为什么固定端点时要让扰动在端点处消失。</li>
-<li><strong>第二变分与极小值判别</strong><br>用二阶变化辨认下降方向和鞍点。学习凸性如何帮助判断全局极小，以及严格凸性如何帮助证明唯一性。练习上面的固定端点能量问题。</li>
-</ol>
-<h3>约束、存在性与正则性</h3>
-<ol start="4">
-<li><strong>带约束的变分问题</strong><br>比较固定端点、自由端点和端点在指定曲线上滑动的情形。学习固定积分时如何构造扰动，以及怎样用乘子处理等式约束。学习障碍问题一类的不等式约束，例如 <span class="tex">u(x)\geq\psi(x)</span>，理解接触障碍处为什么可能只允许单向扰动。</li>
-<li><strong>函数空间与直接法</strong><br>学习 <span class="tex">L^p</span> 空间、Sobolev 空间、弱导数和弱收敛，理解怎样让有限能量的函数参与比较。从一列能量趋近下确界的函数出发，提取收敛子列，验证极限满足约束，再用下半连续性证明极限取到最小值。</li>
-<li><strong>唯一性与正则性</strong><br>研究极小解是否唯一，以及它具有什么程度的光滑性。理解怎样从只有弱导数的解出发，研究它是否连续、可微或更光滑。</li>
-</ol>
-<h3>几何、偏微分方程与数值方法</h3>
-<ol start="7">
-<li><strong>几何中的典型问题</strong><br>测地线问题研究流形上路径的长度、能量与局部最短性。极小曲面问题研究边界固定时的面积变化与稳定性。等周问题研究固定面积时怎样使周长最小，也可以考虑固定体积时怎样使表面积最小。</li>
-<li><strong>偏微分方程与数值变分法</strong><br>研究区域上的函数 <span class="tex">u(x,y)</span> 和狄利克雷能量，理解弱形式中的测试函数与扰动函数的关系。学习 Ritz 方法，把候选函数限制在有限维空间中，再优化有限个系数，并以此理解有限元方法的变分基础。</li>
-</ol>
-<p>结合微分几何，先学第 1–3 章和第 4 章的端点约束，然后进入第 7 章的测地线。可以按<strong>平面曲线的长度 → 曲面上路径的长度 → 流形上的测地线</strong>来练习，每次都从固定端点和扰动路径入手。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>学习经典力学入门</h2>
-<p><strong>提问</strong></p>
-<p>我想学习下经典力学，为量子力学做准备</p>
-<p><strong>回答</strong></p>
+<h2>从固定端点的能量泛函到力学轨道</h2>
+<p>上面的极小问题只涉及速度。若加入位置的影响，就要分清轨道的作用量 <span class="tex">\int(T-V)\,dt</span> 与沿轨道考察的机械能 <span class="tex">T+V</span>。先从一维牛顿方程看势能项的来源。</p>
+<h3>从初始状态确定运动</h3>
 <p>可以。为了给量子力学做准备，我们不必把传统工程力学的所有内容都学一遍，而应沿着这条主线：</p>
 <div class="tex">\boxed{\text{牛顿力学}\longrightarrow \text{拉格朗日力学}
 \longrightarrow \text{哈密顿力学}\longrightarrow \text{量子力学}}</div>
-<p>其中最重要的是后两部分。你现在不理解哈密顿函数完全正常，因为哈密顿函数不是一个孤立概念，它要从“系统状态”“广义坐标”“拉格朗日函数”“广义动量”一步一步建立起来。</p>
-<h4>课程路线</h4>
-<h5>1. 牛顿力学的数学结构</h5>
+<p>其中最重要的是后两部分。哈密顿函数不是一个孤立概念，它要从“系统状态”“广义坐标”“拉格朗日函数”“广义动量”一步一步建立起来。</p>
+<h5>课程路线</h5>
+<h6>牛顿力学的数学结构</h6>
 <ol>
 <li>质点的位置、速度和加速度  </li>
 <li>力与牛顿第二定律  </li>
@@ -134,7 +112,7 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <li>多质点系统与约束</li>
 </ol>
 <p>目标不是大量做受力分析，而是理解：经典力学实际上是在规定“系统状态怎样随时间变化”。</p>
-<h5>2. 拉格朗日力学</h5>
+<h6>拉格朗日力学</h6>
 <ol>
 <li>广义坐标 <span class="tex">q^1,\ldots,q^n</span>  </li>
 <li>位形空间  </li>
@@ -156,7 +134,7 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <li>对称性与守恒量</li>
 </ol>
 <p>这一部分会告诉我们：运动方程不一定要从“力”出发，也可以从一个函数 <span class="tex">L</span> 出发。</p>
-<h5>3. 哈密顿力学</h5>
+<h6>哈密顿力学</h6>
 <ol>
 <li>广义动量</li>
 </ol>
@@ -179,7 +157,7 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <li>哈密顿—雅可比方程</li>
 </ol>
 <p>这是量子力学最直接的经典前身。</p>
-<h5>4. 为量子力学准备的专题</h5>
+<h6>为量子力学准备的专题</h6>
 <ol>
 <li>简谐振子  </li>
 <li>中心力问题  </li>
@@ -189,8 +167,7 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <li>泊松括号与对易子  </li>
 <li>哈密顿函数为什么生成时间演化</li>
 </ol>
-<hr>
-<h3>第一讲：经典力学首先研究什么</h3>
+<h4>第一讲：经典力学首先研究什么</h4>
 <p>经典力学首先要回答：</p>
 <blockquote>
 <p>如果已知一个物理系统在某个时刻的状态，能不能确定它以后怎样运动？</p>
@@ -207,7 +184,7 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <div class="tex">\dot q(t)=\frac{dq}{dt}(t),
 \qquad
 \ddot q(t)=\frac{d^2q}{dt^2}(t).</div>
-<h4>1. 为什么只知道位置不够</h4>
+<h5>为什么只知道位置不够</h5>
 <p>假设某个时刻质点位于 <span class="tex">q=2</span>。</p>
 <p>仅凭这一信息，不能预测它以后在哪里，因为它可能：</p>
 <ul>
@@ -232,7 +209,7 @@ E[u_*+\varepsilon\eta]-E[u_*]
 \dot q(t_0)=v_0.</div>
 <p>所以牛顿力学把状态表示为：</p>
 <div class="tex">(q,v).</div>
-<h4>2. 为什么哈密顿力学使用位置和动量</h4>
+<h5>为什么哈密顿力学使用位置和动量</h5>
 <p>定义动量</p>
 <div class="tex">p(t)=m\dot q(t).</div>
 <p>于是状态也可以写成：</p>
@@ -246,7 +223,7 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <p>随着时间变化，状态点在相空间中画出一条曲线：</p>
 <div class="tex">t\longmapsto \bigl(q(t),p(t)\bigr).</div>
 <p>哈密顿力学的任务就是规定这条曲线怎样运动。</p>
-<h4>3. 哈密顿函数最初可以怎样理解</h4>
+<h5>哈密顿函数最初可以怎样理解</h5>
 <p>考虑质量为 <span class="tex">m</span> 的质点，它在势能函数 <span class="tex">V(q)</span> 描述的势场中运动。</p>
 <p>动能为</p>
 <div class="tex">T=\frac12m\dot q^2.</div>
@@ -300,7 +277,7 @@ H(q,p)=\frac{p^2}{2m}+V(q)
 <p>这正是牛顿第二定律。</p>
 <p>因此哈密顿函数的核心含义是：</p>
 <div class="tex">\boxed{\text{哈密顿函数规定相空间中的状态怎样随时间演化。}}</div>
-<h4>4. 它与量子力学有什么关系</h4>
+<h5>它与量子力学有什么关系</h5>
 <p>经典力学中，状态是相空间中的点：</p>
 <div class="tex">(q,p).</div>
 <p>哈密顿函数通过哈密顿方程生成时间演化。</p>
@@ -317,10 +294,6 @@ H(q,p)=\frac{p^2}{2m}+V(q)
 <p>所以两种理论中，哈密顿量都承担同一个核心角色：</p>
 <div class="tex">\boxed{\text{哈密顿量是时间演化的生成者。}}</div>
 <p>接下来最合适的是从牛顿力学中的功、势能与守恒定律开始，然后自然推导拉格朗日函数，而不是直接背诵哈密顿函数的公式。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>继续</p>
-<p><strong>回答</strong></p>
 <h3>第二讲：功、势能与机械能守恒</h3>
 <p>上一讲中，我们从牛顿方程</p>
 <div class="tex">m\ddot q(t)=F(q(t))</div>
@@ -331,7 +304,6 @@ H(q,p)=\frac{p^2}{2m}+V(q)
 <p>但其中突然出现了势能 <span class="tex">V(q)</span> 和哈密顿函数</p>
 <div class="tex">H(q,p)=\frac{p^2}{2m}+V(q).</div>
 <p>这一讲先解释：势能从哪里来，以及为什么这个函数会守恒。</p>
-<hr>
 <h4>2.1 功</h4>
 <p>设质量为 <span class="tex">m</span> 的质点沿一条直线运动，位置为</p>
 <div class="tex">q(t)\in\mathbb R.</div>
@@ -356,7 +328,6 @@ H(q,p)=\frac{p^2}{2m}+V(q)
 =
 \int_{q_0}^{q_1}F(q)\,dq.</div>
 <p>这里的 <span class="tex">W</span> 不是系统状态，而是运动过程中积累起来的一个量。</p>
-<hr>
 <h4>2.2 功与动能的关系</h4>
 <p>动能定义为</p>
 <div class="tex">T(t)=\frac12m\dot q(t)^2.</div>
@@ -396,7 +367,6 @@ T(t_1)-T(t_0)=W_{q(t_0)\to q(t_1)}
 }</div>
 <p>这叫作动能定理：</p>
 <div class="tex">\boxed{\text{力所做的功等于动能的变化。}}</div>
-<hr>
 <h4>2.3 势能是怎样定义的</h4>
 <p>如果力只依赖位置 <span class="tex">q</span>，我们可以寻找一个函数</p>
 <div class="tex">V:\mathbb R\to\mathbb R,</div>
@@ -413,6 +383,240 @@ F(q)=-\frac{dV}{dq}(q)
 <p>力由势能对位置的负导数给出：</p>
 <div class="tex">F=-V'.</div>
 <p>负号具有明确意义：力倾向于把质点推向势能降低的方向。</p>
+<h6>力为何等于势能导数的负值？</h6>
+<p>这个式子</p>
+<div class="tex">\boxed{
+F(q)=-\frac{dV}{dq}(q)
+}</div>
+<p>表达的是：</p>
+<blockquote>
+<p>力等于势能沿位置方向的下降率。</p>
+</blockquote>
+<p>下面逐个解释。</p>
+<h6>每个符号是什么意思</h6>
+<p>设质点在一条直线上运动。</p>
+<ul>
+<li><span class="tex">q</span>：质点的位置坐标；</li>
+<li><span class="tex">V(q)</span>：质点位于 <span class="tex">q</span> 时的势能；</li>
+<li><span class="tex">\dfrac{dV}{dq}(q)</span>：势能函数在位置 <span class="tex">q</span> 处的导数；</li>
+<li><span class="tex">F(q)</span>：质点位于 <span class="tex">q</span> 时受到的力。</li>
+</ul>
+<p>例如</p>
+<div class="tex">V(q)=\frac12kq^2,</div>
+<p>则</p>
+<div class="tex">\frac{dV}{dq}(q)=kq,</div>
+<p>所以</p>
+<div class="tex">F(q)=-kq.</div>
+<p>最后一个 <span class="tex">(q)</span> 只是强调“在位置 <span class="tex">q</span> 处取值”。也经常简写为</p>
+<div class="tex">F(q)=-V'(q)</div>
+<p>或者</p>
+<div class="tex">F=-\frac{dV}{dq}.</div>
+<h6>为什么要有负号</h6>
+<p>导数</p>
+<div class="tex">\frac{dV}{dq}(q)</div>
+<p>描述势能随着位置 <span class="tex">q</span> 增大而怎样变化。</p>
+<p>如果</p>
+<div class="tex">\frac{dV}{dq}(q)&gt;0,</div>
+<p>说明向 <span class="tex">q</span> 墚大的方向移动时，势能升高。</p>
+<p>而</p>
+<div class="tex">F(q)=-\frac{dV}{dq}(q)&lt;0,</div>
+<p>所以力指向 <span class="tex">q</span> 减小的方向，也就是势能降低的方向。</p>
+<p>反过来，如果</p>
+<div class="tex">\frac{dV}{dq}(q)&lt;0,</div>
+<p>说明向 <span class="tex">q</span> 增大的方向移动时势能降低，于是</p>
+<div class="tex">F(q)&gt;0,</div>
+<p>力就指向 <span class="tex">q</span> 增大的方向。</p>
+<p>因此负号表示：</p>
+<div class="tex">\boxed{\text{力总是指向势能下降的方向。}}</div>
+<p>可以把 <span class="tex">V(q)</span> 想象成一条高低起伏的曲线。质点就像曲线上的小球：</p>
+<ul>
+<li>势能曲线向右上升，力向左；</li>
+<li>势能曲线向右下降，力向右；</li>
+<li>势能曲线水平，力为零。</li>
+</ul>
+<h6>这个式子是定义，还是推导出来的</h6>
+<p>严格来说，对于保守力，这个式子可以看成势能函数的定义：</p>
+<div class="tex">\boxed{
+F(q):=-\frac{dV}{dq}(q)
+}</div>
+<p>但这个定义不是凭空规定的，它来自功和能量之间的关系。</p>
+<p>力在微小位移 <span class="tex">dq</span> 中做的功为</p>
+<div class="tex">dW=F(q)\,dq.</div>
+<p>当力做正功时，动能增加：</p>
+<div class="tex">dT=dW.</div>
+<p>因此</p>
+<div class="tex">dT=F(q)\,dq.</div>
+<p>如果机械能守恒，</p>
+<div class="tex">T+V=E,</div>
+<p>那么</p>
+<div class="tex">dT+dV=0,</div>
+<p>所以</p>
+<div class="tex">dT=-dV.</div>
+<p>结合</p>
+<div class="tex">dT=F(q)\,dq,</div>
+<p>得到</p>
+<div class="tex">F(q)\,dq=-dV.</div>
+<p>由于</p>
+<div class="tex">dV=\frac{dV}{dq}(q)\,dq,</div>
+<p>所以</p>
+<div class="tex">F(q)\,dq
+=
+-\frac{dV}{dq}(q)\,dq.</div>
+<p>约去 <span class="tex">dq</span>，得到</p>
+<div class="tex">\boxed{
+F(q)=-\frac{dV}{dq}(q).
+}</div>
+<p>它表达的是：</p>
+<blockquote>
+<p>力做多少正功，势能就减少多少。</p>
+</blockquote>
+<p>也就是</p>
+<div class="tex">dW=-dV.</div>
+<h6>有限位移时的形式</h6>
+<p>从位置 <span class="tex">q_0</span> 移动到位置 <span class="tex">q_1</span>，力所做的功为</p>
+<div class="tex">W_{q_0\to q_1}
+=
+\int_{q_0}^{q_1}F(q)\,dq.</div>
+<p>由于</p>
+<div class="tex">F(q)=-\frac{dV}{dq}(q),</div>
+<p>所以</p>
+<div class="tex">\begin{aligned}
+W_{q_0\to q_1}
+&amp;=
+-\int_{q_0}^{q_1}\frac{dV}{dq}(q)\,dq\\
+&amp;=
+-\bigl(V(q_1)-V(q_0)\bigr).
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+W_{q_0\to q_1}
+=
+V(q_0)-V(q_1).
+}</div>
+<p>也可以写成</p>
+<div class="tex">\boxed{
+V(q_1)-V(q_0)
+=
+-W_{q_0\to q_1}.
+}</div>
+<p>含义是：</p>
+<ul>
+<li>力做正功，势能下降；</li>
+<li>力做负功，势能上升。</li>
+</ul>
+<h6>弹簧的例子</h6>
+<p>弹簧势能为</p>
+<div class="tex">V(q)=\frac12kq^2,</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">q=0</span> 是弹簧的平衡位置；</li>
+<li><span class="tex">k&gt;0</span> 是弹簧劲度系数。</li>
+</ul>
+<p>求导：</p>
+<div class="tex">\frac{dV}{dq}(q)=kq.</div>
+<p>所以</p>
+<div class="tex">F(q)=-kq.</div>
+<p>分情况看：</p>
+<h6>当 <span class="tex">q&gt;0</span> 时</h6>
+<div class="tex">F(q)=-kq&lt;0.</div>
+<p>质点在平衡位置右边，力向左。</p>
+<h6>当 <span class="tex">q&lt;0</span> 时</h6>
+<div class="tex">F(q)=-kq&gt;0.</div>
+<p>质点在平衡位置左边，力向右。</p>
+<p>所以不论质点位于哪一边，弹簧力都指向势能最低的平衡位置 <span class="tex">q=0</span>。</p>
+<h6>重力的例子</h6>
+<p>令 <span class="tex">q</span> 表示竖直高度，向上为正方向。势能为</p>
+<div class="tex">V(q)=mgq.</div>
+<p>求导得到</p>
+<div class="tex">\frac{dV}{dq}(q)=mg.</div>
+<p>因此</p>
+<div class="tex">F(q)=-mg.</div>
+<p>负号说明重力方向与坐标正方向相反，也就是竖直向下。</p>
+<p>这里势能随高度增加而增加，所以重力指向势能降低的方向。</p>
+<h6>为什么导数恰好具有力的单位</h6>
+<p>势能的单位是焦耳：</p>
+<div class="tex">[V]=\mathrm J.</div>
+<p>位置的单位是米：</p>
+<div class="tex">[q]=\mathrm m.</div>
+<p>因此</p>
+<div class="tex">\left[\frac{dV}{dq}\right]
+=
+\frac{\mathrm J}{\mathrm m}.</div>
+<p>由于</p>
+<div class="tex">1\mathrm J=1\mathrm N\cdot\mathrm m,</div>
+<p>所以</p>
+<div class="tex">\frac{\mathrm J}{\mathrm m}
+=
+\mathrm N.</div>
+<p>这正是力的单位。</p>
+<p>因此，势能对位置的导数确实可以表示力。</p>
+<h6>平衡点与势能极值</h6>
+<p>如果在某个位置 <span class="tex">q_*</span> 有</p>
+<div class="tex">\frac{dV}{dq}(q_*)=0,</div>
+<p>那么</p>
+<div class="tex">F(q_*)=0.</div>
+<p>因此 <span class="tex">q_*</span> 是平衡位置。</p>
+<p>但是平衡位置是否稳定，还要观察势能曲线的形状。</p>
+<h6>势能的局部最低点</h6>
+<p>如果</p>
+<div class="tex">V'(q_*)=0,
+\qquad
+V''(q_*)&gt;0,</div>
+<p>那么 <span class="tex">q_*</span> 是势能的局部最低点，通常对应稳定平衡。</p>
+<p>质点稍微偏离以后，力会把它推回来。</p>
+<h6>势能的局部最高点</h6>
+<p>如果</p>
+<div class="tex">V'(q_*)=0,
+\qquad
+V''(q_*)&lt;0,</div>
+<p>那么 <span class="tex">q_*</span> 是势能的局部最高点，通常对应不稳定平衡。</p>
+<p>质点稍微偏离以后，力会把它推得更远。</p>
+<p>所以力不只是由势能数值决定，而是由势能曲线的斜率决定：</p>
+<div class="tex">\boxed{\text{势能的高度决定能量，势能的斜率决定力。}}</div>
+<h6>三维空间中的形式</h6>
+<p>在三维空间中，位置为</p>
+<div class="tex">\mathbf q=(x,y,z),</div>
+<p>势能为</p>
+<div class="tex">V(x,y,z).</div>
+<p>此时不能只对一个变量求导，而要使用梯度：</p>
+<div class="tex">\nabla V
+=
+\left(
+\frac{\partial V}{\partial x},
+\frac{\partial V}{\partial y},
+\frac{\partial V}{\partial z}
+\right).</div>
+<p>力为</p>
+<div class="tex">\boxed{
+\mathbf F=-\nabla V.
+}</div>
+<p>即</p>
+<div class="tex">F_x=-\frac{\partial V}{\partial x},
+\qquad
+F_y=-\frac{\partial V}{\partial y},
+\qquad
+F_z=-\frac{\partial V}{\partial z}.</div>
+<p>梯度 <span class="tex">\nabla V</span> 指向势能增长最快的方向，因此</p>
+<div class="tex">-\nabla V</div>
+<p>指向势能下降最快的方向。</p>
+<h6>不是所有力都能这样表示</h6>
+<p>公式</p>
+<div class="tex">F(q)=-\frac{dV}{dq}(q)</div>
+<p>适用于可以由势能描述的保守力，例如：</p>
+<ul>
+<li>重力；</li>
+<li>弹簧力；</li>
+<li>静电力。</li>
+</ul>
+<p>摩擦力通常写成</p>
+<div class="tex">F_{\mathrm{friction}}=-c\dot q,</div>
+<p>它依赖速度 <span class="tex">\dot q</span>，而不只是位置 <span class="tex">q</span>。一般不能用一个只依赖位置的势能 <span class="tex">V(q)</span> 写成</p>
+<div class="tex">F_{\mathrm{friction}}=-\frac{dV}{dq}.</div>
+<p>所以最准确的理解是：</p>
+<div class="tex">\boxed{
+\text{对于由位置势能 }V(q)\text{ 产生的保守力，}
+F(q)=-V'(q).
+}</div>
 <h5>例子：均匀重力场</h5>
 <p>令竖直向上的坐标为 <span class="tex">q</span>，质量为 <span class="tex">m</span>，重力加速度大小为 <span class="tex">g&gt;0</span>。</p>
 <p>重力方向向下，所以</p>
@@ -427,7 +631,6 @@ F(q)=-\frac{dV}{dq}(q)
 <p>通常可以选择 <span class="tex">C=0</span>，于是</p>
 <div class="tex">V(q)=mgq.</div>
 <p>所以高度越高，势能越大；重力指向势能减小的方向。</p>
-<hr>
 <h4>2.4 为什么势能可以加任意常数</h4>
 <p>如果</p>
 <div class="tex">V_1(q)=V(q)+C,</div>
@@ -445,7 +648,6 @@ F(q).</div>
 <p>所以在经典力学中，势能的绝对数值通常不重要，重要的是势能差：</p>
 <div class="tex">V(q_1)-V(q_0).</div>
 <p>这也解释了为什么可以把某个选定位置的势能规定为零。</p>
-<hr>
 <h4>2.5 机械能守恒</h4>
 <p>定义总机械能</p>
 <div class="tex">E(t)=T(t)+V(q(t)).</div>
@@ -502,7 +704,6 @@ E(t)=\frac12m\dot q(t)^2+V(q(t))
 }</div>
 <p>不随时间变化。</p>
 <p>这就是机械能守恒。</p>
-<hr>
 <h4>2.6 势能曲线怎样告诉我们质点能到哪里</h4>
 <p>假设系统的总能量为固定值 <span class="tex">E</span>。由</p>
 <div class="tex">E=\frac12m\dot q^2+V(q)</div>
@@ -522,7 +723,6 @@ V(q)\leq E.
 <p>所以</p>
 <div class="tex">\dot q=0.</div>
 <p>这样的点称为转向点。质点到达这里时速度变成零，随后可能反向运动。</p>
-<hr>
 <h4>2.7 例子：弹簧振子</h4>
 <p>设弹簧的劲度系数为 <span class="tex">k&gt;0</span>，平衡位置取为 <span class="tex">q=0</span>。</p>
 <p>胡克定律给出的力为</p>
@@ -550,7 +750,6 @@ V(q)\leq E.
 <p>之间运动。</p>
 <p>两个转向点分别是</p>
 <div class="tex">q=-A,\qquad q=A.</div>
-<hr>
 <h4>2.8 从能量转向哈密顿函数</h4>
 <p>定义动量</p>
 <div class="tex">p=m\dot q.</div>
@@ -581,7 +780,6 @@ H(q,p)=\frac{p^2}{2m}+V(q).
 <div class="tex">H(q(t),p(t)).</div>
 <p>沿着实际运动轨迹，哈密顿函数的值保持不变：</p>
 <div class="tex">H(q(t),p(t))=E.</div>
-<hr>
 <h4>2.9 弹簧振子的相空间轨迹</h4>
 <p>对于弹簧振子，</p>
 <div class="tex">H(q,p)
@@ -611,7 +809,6 @@ E.</div>
 <li>随后质点向右运动，<span class="tex">p&gt;0</span>。</li>
 </ul>
 <p>因此，现实空间中的往复运动，在相空间中表现为沿闭合曲线循环运动。</p>
-<hr>
 <h4>2.10 能量守恒需要哪些条件</h4>
 <p>不能简单地说“所有系统的能量都自动守恒”。</p>
 <p>上述推导使用了以下条件：</p>
@@ -637,7 +834,6 @@ E.</div>
 <p>所以当</p>
 <div class="tex">\frac{\partial V}{\partial t}\neq 0</div>
 <p>时，机械能一般不守恒。</p>
-<hr>
 <h4>2.11 本讲核心</h4>
 <p>三个概念之间的关系是：</p>
 <div class="tex">\boxed{
@@ -668,255 +864,25 @@ p\dot q-L(q,\dot q,t),</div>
 <p>其中速度 <span class="tex">\dot q</span> 要用 <span class="tex">q,p,t</span> 表示。只有在常见的标准力学系统中，它才化为</p>
 <div class="tex">H=T+V.</div>
 <p>下一讲应当先引入“自由度、约束和广义坐标”，因为拉格朗日力学中的 <span class="tex">q</span> 不一定是普通的直角坐标，它也可以是角度、距离或其他能够描述系统状态的变量。</p>
-<hr>
-<p><strong>提问</strong></p>
-<div class="tex">\boxed{
-F(q)=-\frac{dV}{dq}(q)
-}</div>
-<p> 这个式子解释下</p>
-<p><strong>回答</strong></p>
-<p>这个式子</p>
-<div class="tex">\boxed{
-F(q)=-\frac{dV}{dq}(q)
-}</div>
-<p>表达的是：</p>
-<blockquote>
-<p>力等于势能沿位置方向的下降率。</p>
-</blockquote>
-<p>下面逐个解释。</p>
-<h4>1. 每个符号是什么意思</h4>
-<p>设质点在一条直线上运动。</p>
-<ul>
-<li><span class="tex">q</span>：质点的位置坐标；</li>
-<li><span class="tex">V(q)</span>：质点位于 <span class="tex">q</span> 时的势能；</li>
-<li><span class="tex">\dfrac{dV}{dq}(q)</span>：势能函数在位置 <span class="tex">q</span> 处的导数；</li>
-<li><span class="tex">F(q)</span>：质点位于 <span class="tex">q</span> 时受到的力。</li>
-</ul>
-<p>例如</p>
-<div class="tex">V(q)=\frac12kq^2,</div>
-<p>则</p>
-<div class="tex">\frac{dV}{dq}(q)=kq,</div>
-<p>所以</p>
-<div class="tex">F(q)=-kq.</div>
-<p>最后一个 <span class="tex">(q)</span> 只是强调“在位置 <span class="tex">q</span> 处取值”。也经常简写为</p>
-<div class="tex">F(q)=-V'(q)</div>
-<p>或者</p>
-<div class="tex">F=-\frac{dV}{dq}.</div>
-<hr>
-<h4>2. 为什么要有负号</h4>
-<p>导数</p>
-<div class="tex">\frac{dV}{dq}(q)</div>
-<p>描述势能随着位置 <span class="tex">q</span> 增大而怎样变化。</p>
-<p>如果</p>
-<div class="tex">\frac{dV}{dq}(q)&gt;0,</div>
-<p>说明向 <span class="tex">q</span> 墚大的方向移动时，势能升高。</p>
-<p>而</p>
-<div class="tex">F(q)=-\frac{dV}{dq}(q)&lt;0,</div>
-<p>所以力指向 <span class="tex">q</span> 减小的方向，也就是势能降低的方向。</p>
-<p>反过来，如果</p>
-<div class="tex">\frac{dV}{dq}(q)&lt;0,</div>
-<p>说明向 <span class="tex">q</span> 增大的方向移动时势能降低，于是</p>
-<div class="tex">F(q)&gt;0,</div>
-<p>力就指向 <span class="tex">q</span> 增大的方向。</p>
-<p>因此负号表示：</p>
-<div class="tex">\boxed{\text{力总是指向势能下降的方向。}}</div>
-<p>可以把 <span class="tex">V(q)</span> 想象成一条高低起伏的曲线。质点就像曲线上的小球：</p>
-<ul>
-<li>势能曲线向右上升，力向左；</li>
-<li>势能曲线向右下降，力向右；</li>
-<li>势能曲线水平，力为零。</li>
-</ul>
-<hr>
-<h4>3. 这个式子是定义，还是推导出来的</h4>
-<p>严格来说，对于保守力，这个式子可以看成势能函数的定义：</p>
-<div class="tex">\boxed{
-F(q):=-\frac{dV}{dq}(q)
-}</div>
-<p>但这个定义不是凭空规定的，它来自功和能量之间的关系。</p>
-<p>力在微小位移 <span class="tex">dq</span> 中做的功为</p>
-<div class="tex">dW=F(q)\,dq.</div>
-<p>当力做正功时，动能增加：</p>
-<div class="tex">dT=dW.</div>
-<p>因此</p>
-<div class="tex">dT=F(q)\,dq.</div>
-<p>如果机械能守恒，</p>
-<div class="tex">T+V=E,</div>
-<p>那么</p>
-<div class="tex">dT+dV=0,</div>
-<p>所以</p>
-<div class="tex">dT=-dV.</div>
-<p>结合</p>
-<div class="tex">dT=F(q)\,dq,</div>
-<p>得到</p>
-<div class="tex">F(q)\,dq=-dV.</div>
-<p>由于</p>
-<div class="tex">dV=\frac{dV}{dq}(q)\,dq,</div>
-<p>所以</p>
-<div class="tex">F(q)\,dq
-=
--\frac{dV}{dq}(q)\,dq.</div>
-<p>约去 <span class="tex">dq</span>，得到</p>
-<div class="tex">\boxed{
-F(q)=-\frac{dV}{dq}(q).
-}</div>
-<p>它表达的是：</p>
-<blockquote>
-<p>力做多少正功，势能就减少多少。</p>
-</blockquote>
-<p>也就是</p>
-<div class="tex">dW=-dV.</div>
-<hr>
-<h4>4. 有限位移时的形式</h4>
-<p>从位置 <span class="tex">q_0</span> 移动到位置 <span class="tex">q_1</span>，力所做的功为</p>
-<div class="tex">W_{q_0\to q_1}
-=
-\int_{q_0}^{q_1}F(q)\,dq.</div>
-<p>由于</p>
-<div class="tex">F(q)=-\frac{dV}{dq}(q),</div>
-<p>所以</p>
-<div class="tex">\begin{aligned}
-W_{q_0\to q_1}
-&amp;=
--\int_{q_0}^{q_1}\frac{dV}{dq}(q)\,dq\\
-&amp;=
--\bigl(V(q_1)-V(q_0)\bigr).
-\end{aligned}</div>
-<p>因此</p>
-<div class="tex">\boxed{
-W_{q_0\to q_1}
-=
-V(q_0)-V(q_1).
-}</div>
-<p>也可以写成</p>
-<div class="tex">\boxed{
-V(q_1)-V(q_0)
-=
--W_{q_0\to q_1}.
-}</div>
-<p>含义是：</p>
-<ul>
-<li>力做正功，势能下降；</li>
-<li>力做负功，势能上升。</li>
-</ul>
-<hr>
-<h4>5. 弹簧的例子</h4>
-<p>弹簧势能为</p>
-<div class="tex">V(q)=\frac12kq^2,</div>
-<p>其中：</p>
-<ul>
-<li><span class="tex">q=0</span> 是弹簧的平衡位置；</li>
-<li><span class="tex">k&gt;0</span> 是弹簧劲度系数。</li>
-</ul>
-<p>求导：</p>
-<div class="tex">\frac{dV}{dq}(q)=kq.</div>
-<p>所以</p>
-<div class="tex">F(q)=-kq.</div>
-<p>分情况看：</p>
-<h5>当 <span class="tex">q&gt;0</span> 时</h5>
-<div class="tex">F(q)=-kq&lt;0.</div>
-<p>质点在平衡位置右边，力向左。</p>
-<h5>当 <span class="tex">q&lt;0</span> 时</h5>
-<div class="tex">F(q)=-kq&gt;0.</div>
-<p>质点在平衡位置左边，力向右。</p>
-<p>所以不论质点位于哪一边，弹簧力都指向势能最低的平衡位置 <span class="tex">q=0</span>。</p>
-<hr>
-<h4>6. 重力的例子</h4>
-<p>令 <span class="tex">q</span> 表示竖直高度，向上为正方向。势能为</p>
-<div class="tex">V(q)=mgq.</div>
-<p>求导得到</p>
-<div class="tex">\frac{dV}{dq}(q)=mg.</div>
-<p>因此</p>
-<div class="tex">F(q)=-mg.</div>
-<p>负号说明重力方向与坐标正方向相反，也就是竖直向下。</p>
-<p>这里势能随高度增加而增加，所以重力指向势能降低的方向。</p>
-<hr>
-<h4>7. 为什么导数恰好具有力的单位</h4>
-<p>势能的单位是焦耳：</p>
-<div class="tex">[V]=\mathrm J.</div>
-<p>位置的单位是米：</p>
-<div class="tex">[q]=\mathrm m.</div>
-<p>因此</p>
-<div class="tex">\left[\frac{dV}{dq}\right]
-=
-\frac{\mathrm J}{\mathrm m}.</div>
-<p>由于</p>
-<div class="tex">1\mathrm J=1\mathrm N\cdot\mathrm m,</div>
-<p>所以</p>
-<div class="tex">\frac{\mathrm J}{\mathrm m}
-=
-\mathrm N.</div>
-<p>这正是力的单位。</p>
-<p>因此，势能对位置的导数确实可以表示力。</p>
-<hr>
-<h4>8. 平衡点与势能极值</h4>
-<p>如果在某个位置 <span class="tex">q_*</span> 有</p>
-<div class="tex">\frac{dV}{dq}(q_*)=0,</div>
-<p>那么</p>
-<div class="tex">F(q_*)=0.</div>
-<p>因此 <span class="tex">q_*</span> 是平衡位置。</p>
-<p>但是平衡位置是否稳定，还要观察势能曲线的形状。</p>
-<h5>势能的局部最低点</h5>
-<p>如果</p>
-<div class="tex">V'(q_*)=0,
-\qquad
-V''(q_*)&gt;0,</div>
-<p>那么 <span class="tex">q_*</span> 是势能的局部最低点，通常对应稳定平衡。</p>
-<p>质点稍微偏离以后，力会把它推回来。</p>
-<h5>势能的局部最高点</h5>
-<p>如果</p>
-<div class="tex">V'(q_*)=0,
-\qquad
-V''(q_*)&lt;0,</div>
-<p>那么 <span class="tex">q_*</span> 是势能的局部最高点，通常对应不稳定平衡。</p>
-<p>质点稍微偏离以后，力会把它推得更远。</p>
-<p>所以力不只是由势能数值决定，而是由势能曲线的斜率决定：</p>
-<div class="tex">\boxed{\text{势能的高度决定能量，势能的斜率决定力。}}</div>
-<hr>
-<h4>9. 三维空间中的形式</h4>
-<p>在三维空间中，位置为</p>
-<div class="tex">\mathbf q=(x,y,z),</div>
-<p>势能为</p>
-<div class="tex">V(x,y,z).</div>
-<p>此时不能只对一个变量求导，而要使用梯度：</p>
-<div class="tex">\nabla V
-=
-\left(
-\frac{\partial V}{\partial x},
-\frac{\partial V}{\partial y},
-\frac{\partial V}{\partial z}
-\right).</div>
-<p>力为</p>
-<div class="tex">\boxed{
-\mathbf F=-\nabla V.
-}</div>
-<p>即</p>
-<div class="tex">F_x=-\frac{\partial V}{\partial x},
-\qquad
-F_y=-\frac{\partial V}{\partial y},
-\qquad
-F_z=-\frac{\partial V}{\partial z}.</div>
-<p>梯度 <span class="tex">\nabla V</span> 指向势能增长最快的方向，因此</p>
-<div class="tex">-\nabla V</div>
-<p>指向势能下降最快的方向。</p>
-<hr>
-<h4>10. 不是所有力都能这样表示</h4>
-<p>公式</p>
-<div class="tex">F(q)=-\frac{dV}{dq}(q)</div>
-<p>适用于可以由势能描述的保守力，例如：</p>
-<ul>
-<li>重力；</li>
-<li>弹簧力；</li>
-<li>静电力。</li>
-</ul>
-<p>摩擦力通常写成</p>
-<div class="tex">F_{\mathrm{friction}}=-c\dot q,</div>
-<p>它依赖速度 <span class="tex">\dot q</span>，而不只是位置 <span class="tex">q</span>。一般不能用一个只依赖位置的势能 <span class="tex">V(q)</span> 写成</p>
-<div class="tex">F_{\mathrm{friction}}=-\frac{dV}{dq}.</div>
-<p>所以最准确的理解是：</p>
-<div class="tex">\boxed{
-\text{对于由位置势能 }V(q)\text{ 产生的保守力，}
-F(q)=-V'(q).
-}</div>
+<h2>四、学习大纲</h2>
+<h3>基础与极值判别</h3>
+<ol>
+<li><strong>泛函与可行函数</strong><br>学习如何用积分表示长度、面积和能量。理解可行集、局部极小、全局极小和下确界，以及怎样衡量两个函数的接近程度。</li>
+<li><strong>扰动与第一变分</strong><br>构造局部扰动，计算方向导数，寻找下降方向。理解为什么固定端点时要让扰动在端点处消失。</li>
+<li><strong>第二变分与极小值判别</strong><br>用二阶变化辨认下降方向和鞍点。学习凸性如何帮助判断全局极小，以及严格凸性如何帮助证明唯一性。练习上面的固定端点能量问题。</li>
+</ol>
+<h3>约束、存在性与正则性</h3>
+<ol start="4">
+<li><strong>带约束的变分问题</strong><br>比较固定端点、自由端点和端点在指定曲线上滑动的情形。学习固定积分时如何构造扰动，以及怎样用乘子处理等式约束。学习障碍问题一类的不等式约束，例如 <span class="tex">u(x)\geq\psi(x)</span>，理解接触障碍处为什么可能只允许单向扰动。</li>
+<li><strong>函数空间与直接法</strong><br>学习 <span class="tex">L^p</span> 空间、Sobolev 空间、弱导数和弱收敛，理解怎样让有限能量的函数参与比较。从一列能量趋近下确界的函数出发，提取收敛子列，验证极限满足约束，再用下半连续性证明极限取到最小值。</li>
+<li><strong>唯一性与正则性</strong><br>研究极小解是否唯一，以及它具有什么程度的光滑性。理解怎样从只有弱导数的解出发，研究它是否连续、可微或更光滑。</li>
+</ol>
+<h3>几何、偏微分方程与数值方法</h3>
+<ol start="7">
+<li><strong>几何中的典型问题</strong><br>测地线问题研究流形上路径的长度、能量与局部最短性。极小曲面问题研究边界固定时的面积变化与稳定性。等周问题研究固定面积时怎样使周长最小，也可以考虑固定体积时怎样使表面积最小。</li>
+<li><strong>偏微分方程与数值变分法</strong><br>研究区域上的函数 <span class="tex">u(x,y)</span> 和狄利克雷能量，理解弱形式中的测试函数与扰动函数的关系。学习 Ritz 方法，把候选函数限制在有限维空间中，再优化有限个系数，并以此理解有限元方法的变分基础。</li>
+</ol>
+<p>结合微分几何，先学第 1–3 章和第 4 章的端点约束，然后进入第 7 章的测地线。可以按<strong>平面曲线的长度 → 曲面上路径的长度 → 流形上的测地线</strong>来练习，每次都从固定端点和扰动路径入手。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-variation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-variation">固定端点与第一变分</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

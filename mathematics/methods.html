@@ -16,15 +16,9 @@
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="supplement.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>5　教学与算法支线</h2>
 <p>数学游戏构想包括黎曼曲面迷宫、拓扑世界、群论机关、表达式炼金术、测地线探险和复函数机器。前两项可分别用绕原点一周后所在的平方根分支、穿过基本域边界后的位置来检验理解。</p>
-<p>相关算法讨论可按数学操作归类。Beam Search 在每一步保留有限个高分前缀，可能丢掉全局最优解。LightGBM 用树的加法模型拟合，MLP 复合仿射映射和非线性激活。PointNet 用对称聚合使整体特征对点的排列不变。扩散模型学习逆向去噪。比较两种方案时，固定测试集上的配对评估与在线随机分流的 A/B 实验需要分开记录。</p>
-<hr>
-<h2>原始问答</h2>
-<h2>设计数学游戏</h2>
-<p><strong>提问</strong></p>
-<p>帮我设计几款 数学游戏</p>
-<p><strong>回答</strong></p>
-<p>我建议不要局限于算术、数独之类的传统数学游戏，而是把<strong>数学结构、几何变换和抽象数学概念变成游戏机制</strong>。结合你最近研究的黎曼曲面、拓扑学、群论和微分几何，我设计了以下几款游戏。</p>
-<h4>1. 黎曼曲面迷宫</h4>
+<h3>把数学规则变成可玩的操作</h3>
+<p>数学游戏可以跳出算术、数独的范围，把<strong>数学结构、几何变换和抽象数学概念变成游戏机制</strong>。结合你最近研究的黎曼曲面、拓扑学、群论和微分几何，我设计了以下几款游戏。</p>
+<h4>黎曼曲面迷宫</h4>
 <p><strong>核心玩法：</strong> 玩家在多层复平面之间移动，通过绕过分歧点切换所在的层，最终抵达目标。</p>
 <ul>
 <li>初级关卡：<span class="tex">w^2=z</span></li>
@@ -34,7 +28,7 @@
 </ul>
 <p>玩家需要规划路径，而不仅仅是寻找目标的平面坐标。</p>
 <p>涉及知识：黎曼曲面、分歧点、路径提升、单值化、基本群。</p>
-<h4>2. 拓扑世界</h4>
+<h4>拓扑世界</h4>
 <p><strong>核心玩法：</strong> 玩家生活在一个具有特殊边界粘合规则的世界中。</p>
 <p>例如，从地图右侧出去，会从左侧进入；从上方出去，可能会翻转方向后从下方进入。</p>
 <p>不同关卡对应不同的拓扑空间：</p>
@@ -47,7 +41,7 @@
 </ul>
 <p>后期允许玩家自行修改边界粘合规则，创造新的空间。</p>
 <p>涉及知识：商空间、基本多边形、可定向性、曲面分类、基本群。</p>
-<h4>3. 群论机关</h4>
+<h4>群论机关</h4>
 <p><strong>核心玩法：</strong> 每个机关对应一个群元素，玩家通过旋转、反射、置换等操作，把场景恢复成指定状态。</p>
 <ul>
 <li>使用最少次数的操作解锁机关。</li>
@@ -58,7 +52,7 @@
 <p>可以设置一个特殊关卡，让玩家直观发现：</p>
 <div class="tex">ab\neq ba</div>
 <p>涉及知识：群作用、置换群、生成元、凯莱图、非交换群。</p>
-<h4>4. 表达式炼金术</h4>
+<h4>表达式炼金术</h4>
 <p>初始表达式</p>
 <div class="tex">a(b+c)+ab</div>
 <p>(分配律)</p>
@@ -77,8 +71,8 @@
 <li>微积分公式</li>
 </ul>
 <p>评分标准可以是变换次数、表达式复杂度、证明长度。</p>
-<p>这款游戏特别适合与你之前设计的 <strong>Mathematical Object System</strong> 结合。表达式树和 <code>IRewriteRule</code> 可以直接作为游戏的核心引擎。</p>
-<h4>5. 测地线探险</h4>
+<p>这款游戏特别适合与前述 <strong>Mathematical Object System</strong> 结合。表达式树和 <code>IRewriteRule</code> 可以直接作为游戏的核心引擎。</p>
+<h4>测地线探险</h4>
 <p><strong>核心玩法：</strong> 玩家操纵角色在不同几何空间中旅行，寻找最短路径，或者利用空间曲率完成任务。</p>
 <p>游戏地图可以包括：</p>
 <ul>
@@ -90,7 +84,7 @@
 </ul>
 <p>在不同地图中，三角形内角和、平行线以及最短路径都会表现出不同的性质。</p>
 <p>涉及知识：黎曼度量、测地线、曲率、非欧几何。</p>
-<h4>6. 复函数机器</h4>
+<h4>复函数机器</h4>
 <p><strong>核心玩法：</strong> 左侧是定义域平面，右侧是像平面。玩家通过组合复函数，让指定的图形变换成目标图形。</p>
 <p>可使用的操作包括：</p>
 <div class="tex">z\mapsto z+a,\qquad z\mapsto az</div>
@@ -98,7 +92,6 @@
 <div class="tex">z\mapsto e^z,\qquad z\mapsto\frac{az+b}{cz+d}</div>
 <p>高级关卡引入零点、极点、分歧点、保角映射和多值函数。</p>
 <p>这款游戏可以直接基于你现有的复函数双平面可视化项目开发。</p>
-<hr>
 <h4>开发建议</h4>
 <div class="table"><table>
 <thead>
@@ -147,15 +140,12 @@
 </tr>
 </tbody></table></div>
 <p>我最推荐优先开发 <strong>黎曼曲面迷宫</strong> 和 <strong>拓扑世界</strong>。它们不仅能用来学习数学，而且可以让抽象数学性质真正成为游戏规则，形成区别于普通益智游戏的体验。</p>
-<h2>Beam Search 介绍</h2>
-<p><strong>提问</strong></p>
-<p>介绍下 Beam Search</p>
-<p><strong>回答</strong></p>
+<p>相关算法讨论可按数学操作归类。Beam Search 在每一步保留有限个高分前缀，可能丢掉全局最优解。LightGBM 用树的加法模型拟合，MLP 复合仿射映射和非线性激活。PointNet 用对称聚合使整体特征对点的排列不变。扩散模型学习逆向去噪。比较两种方案时，固定测试集上的配对评估与在线随机分流的 A/B 实验需要分开记录。</p>
+<h3>保留多个候选的束搜索</h3>
 <p>Beam Search（束搜索）可以理解成：</p>
 <div class="tex">\boxed{\text{每一步只保留当前最有希望的 }k\text{ 条候选序列}}</div>
 <p>它在机器翻译、语音识别、文本生成里很常见。你最近在学 Transformer，所以我直接放到 <strong>LLM 逐 token 生成</strong> 的语境里讲。</p>
-<hr>
-<h3>1. 先看最普通的生成</h3>
+<h4>先看最普通的生成</h4>
 <p>假设模型已经看到：</p>
 <div class="tex">\text{I love}</div>
 <p>下一步模型给出各 token 的概率：</p>
@@ -179,8 +169,7 @@ x_t
 <p>当前这一步概率最大，不代表整句话的联合概率最大。</p>
 </blockquote>
 <p>这就是 Beam Search 要解决的问题。</p>
-<hr>
-<h3>2. 一个简单例子</h3>
+<h4>一个简单例子</h4>
 <p>假设模型从 <code>&lt;START&gt;</code> 开始生成。</p>
 <p>第一步：</p>
 <div class="tex">P(A)=0.6,\qquad P(B)=0.4.</div>
@@ -213,8 +202,7 @@ P(B)P(Y\mid B)
 P(BY)&gt;P(AX)
 }</div>
 <p>所以只看当前一步是不够的。</p>
-<hr>
-<h3>3. Beam Search 的基本思想</h3>
+<h4>Beam Search 的基本思想</h4>
 <p>假设：</p>
 <div class="tex">\boxed{\text{beam width}=2}</div>
 <p>也就是每一步保留最好的两条路径。</p>
@@ -244,8 +232,7 @@ BY,\quad AX
 <p>就被永久删除。</p>
 <p>然后下一步继续展开这两条。</p>
 <p>这就是 Beam Search。</p>
-<hr>
-<h3>4. 数学上它到底在算什么</h3>
+<h4>数学上它到底在算什么</h4>
 <p>自回归语言模型的完整序列概率是：</p>
 <div class="tex">P(x_1,\dots,x_T)
 =
@@ -267,8 +254,7 @@ P(x_1,\dots,x_T)
 <div class="tex">50000^{100}.</div>
 <p>根本无法全部搜索。</p>
 <p>Beam Search 就是在这个巨大的搜索树里做剪枝。</p>
-<hr>
-<h3>5. 搜索树是什么样</h3>
+<h4>搜索树是什么样</h4>
 <p>比如词表只有：</p>
 <div class="tex">\{A,B,C\}.</div>
 <p>第一层：</p>
@@ -290,8 +276,7 @@ P(x_1,\dots,x_T)
 <div class="tex">\boxed{2\text{ 条}}</div>
 <p>最有希望的路径。</p>
 <p>所以计算量大幅下降。</p>
-<hr>
-<h3>6. Beam Search 的完整步骤</h3>
+<h4>Beam Search 的完整步骤</h4>
 <p>设 beam width：</p>
 <div class="tex">B=k.</div>
 <p>开始的时候只有空序列：</p>
@@ -322,8 +307,7 @@ S(y_{1:t})
 \right)
 }</div>
 <p>不断重复。</p>
-<hr>
-<h3>7. 为什么用 log probability</h3>
+<h4>为什么用 log probability</h4>
 <p>因为序列概率是乘积：</p>
 <div class="tex">P(y_1,\dots,y_T)
 =
@@ -348,8 +332,7 @@ S(y_{1:t})
 \iff
 \log P_1&gt;\log P_2,</div>
 <p>所以排序结果不变。</p>
-<hr>
-<h3>8. Beam width 是最关键的参数</h3>
+<h4>Beam width 是最关键的参数</h4>
 <p>记作：</p>
 <div class="tex">k.</div>
 <p>如果：</p>
@@ -373,8 +356,7 @@ k\uparrow
 <div class="tex">\boxed{\text{Beam Search 并不保证找到全局最优解}}</div>
 <p>因为某条路径如果早期排名跌出前 <span class="tex">k</span>，就会被永久删掉。</p>
 <p>它后面即使本来能够发展成最好的完整序列，也再也没有机会了。</p>
-<hr>
-<h3>9. 一个很典型的失败情况</h3>
+<h4>一个很典型的失败情况</h4>
 <p>假设第一步：</p>
 <div class="tex">P(A)=0.45</div>
 <div class="tex">P(B)=0.35</div>
@@ -397,8 +379,7 @@ k\uparrow
 <p>所以 Beam Search 是：</p>
 <div class="tex">\boxed{\text{近似搜索算法}}</div>
 <p>不是精确穷举算法。</p>
-<hr>
-<h3>10. Beam Search 和 Greedy Search 的本质差异</h3>
+<h4>Beam Search 和 Greedy Search 的本质差异</h4>
 <p>Greedy Search：</p>
 <div class="tex">\boxed{\text{只问：下一步哪个 token 最好？}}</div>
 <p>Beam Search：</p>
@@ -418,8 +399,7 @@ k\uparrow
 <div class="tex">A\rightarrow A_1,A_2,A_3</div>
 <div class="tex">B\rightarrow B_1,B_2,B_3</div>
 <p>再从六条里面选最好的两条。</p>
-<hr>
-<h3>11. 为什么机器翻译特别喜欢 Beam Search</h3>
+<h4>为什么机器翻译特别喜欢 Beam Search</h4>
 <p>比如输入：</p>
 <div class="tex">\text{我喜欢数学}</div>
 <p>模型可能同时认为：</p>
@@ -438,8 +418,7 @@ k\uparrow
 <p>因此机器翻译这种：</p>
 <div class="tex">\boxed{\text{目标通常是找一个高概率确定性输出}}</div>
 <p>的任务很适合 Beam Search。</p>
-<hr>
-<h3>12. 但现代聊天 LLM 反而不一定常用 Beam Search</h3>
+<h4>但现代聊天 LLM 反而不一定常用 Beam Search</h4>
 <p>这个区别很重要。</p>
 <p>聊天模型生成文本的时候，我们通常不希望永远生成“最高概率”的句子。</p>
 <p>因为 Beam Search 很容易产生：</p>
@@ -461,10 +440,9 @@ k\uparrow
 <p>Sampling 更强调：</p>
 <div class="tex">\boxed{\text{按照概率分布进行随机选择}}</div>
 <p>这是两个非常不同的目标。</p>
-<hr>
-<h3>13. Beam Search 和 top-k sampling 很容易混淆</h3>
+<h4>Beam Search 和 top-k sampling 很容易混淆</h4>
 <p>名字里都有 <span class="tex">k</span>，但完全不是一回事。</p>
-<h5>Beam Search</h5>
+<h6>Beam Search</h6>
 <p>保留：</p>
 <div class="tex">k</div>
 <p>条<strong>完整候选序列</strong>。</p>
@@ -475,7 +453,7 @@ k\uparrow
 <p>这是：</p>
 <div class="tex">\boxed{\text{sequence level}}</div>
 <p>的 <span class="tex">k</span>。</p>
-<h5>Top-k Sampling</h5>
+<h6>Top-k Sampling</h6>
 <p>在当前一步，只取概率最大的：</p>
 <div class="tex">k</div>
 <p>个 token，</p>
@@ -499,8 +477,7 @@ k\uparrow
 \neq
 \text{Top-k Sampling 的 }k
 }</div>
-<hr>
-<h3>14. 还有一个实际问题：长度偏置</h3>
+<h4>还有一个实际问题：长度偏置</h4>
 <p>假设每个 token 的概率都小于 1：</p>
 <div class="tex">0&lt;p_t&lt;1.</div>
 <p>那么：</p>
@@ -528,8 +505,7 @@ S(y)
 <p>其中：</p>
 <div class="tex">L(y)=\text{序列长度}.</div>
 <p>这样不会因为“句子长”就天然吃亏。</p>
-<hr>
-<h3>15. EOS 怎么处理</h3>
+<h4>EOS 怎么处理</h4>
 <p>语言模型通常有：</p>
 <div class="tex">\text{EOS}</div>
 <p>也就是：</p>
@@ -553,8 +529,7 @@ S(y)
 <li>或已经可以确定当前完成序列不可能被超越。</li>
 </ul>
 <p>最后从完成序列中选择分数最高者。</p>
-<hr>
-<h3>16. 放到 Transformer 里看</h3>
+<h4>放到 Transformer 里看</h4>
 <p>Transformer 本身负责的是：</p>
 <div class="tex">\boxed{
 P(x_t\mid x_1,\dots,x_{t-1})
@@ -586,8 +561,7 @@ P(x_t\mid x_1,\dots,x_{t-1})
 <blockquote>
 <p>应该探索哪些生成路径。</p>
 </blockquote>
-<hr>
-<h3>17. 最核心的一张图</h3>
+<h4>最核心的一张图</h4>
 <p>你可以暂时把 Beam Search 记成：</p>
 <div class="tex">\boxed{
 \begin{array}{c}
@@ -608,18 +582,14 @@ k|V|\text{ 条新候选}\\
 <div class="tex">\boxed{
 \text{Beam Search 是一种用有限宽度近似搜索最高概率完整序列的方法。}
 }</div>
-<p>下一步如果继续学，我建议直接拿一个<strong>词表只有 4 个 token、beam width = 2 的具体数值例子</strong>，我们把每一轮的 logits、softmax、累计 log probability、Top-2 全部手算一遍。那样你会彻底看清 Beam Search 在 Transformer 代码里到底干了什么。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>什么是 LightGBM 或小型 MLP</p>
-<p><strong>回答</strong></p>
+<p>下一步如果继续学，可以直接拿一个<strong>词表只有 4 个 token、beam width = 2 的具体数值例子</strong>，我们把每一轮的 logits、softmax、累计 log probability、Top-2 全部手算一遍。那样你会彻底看清 Beam Search 在 Transformer 代码里到底干了什么。</p>
+<h3>用树模型或小型神经网络给候选评分</h3>
 <p>LightGBM 和小型 MLP 都是机器学习模型，但它们属于完全不同的路线。</p>
 <p>如果先用一句话区分：</p>
 <div class="tex">\boxed{\text{LightGBM：很多棵决策树组成的模型}}</div>
 <div class="tex">\boxed{\text{MLP：多层全连接神经网络}}</div>
 <p>它们都很常见，尤其是在<strong>表格数据</strong>任务里。</p>
-<hr>
-<h3>1. 什么是 LightGBM</h3>
+<h4>什么是 LightGBM</h4>
 <p>LightGBM 全称：</p>
 <div class="tex">\boxed{\text{Light Gradient Boosting Machine}}</div>
 <p>它属于：</p>
@@ -662,8 +632,7 @@ f_1(x)+f_2(x)+\cdots+f_M(x)
 <p>其中每个：</p>
 <div class="tex">f_m</div>
 <p>都是一棵决策树。</p>
-<hr>
-<h3>2. 为什么叫 Gradient Boosting</h3>
+<h4>为什么叫 Gradient Boosting</h4>
 <p>更严格一点。</p>
 <p>假设损失函数：</p>
 <div class="tex">L(y,F(x)).</div>
@@ -686,8 +655,7 @@ f_1(x)+f_2(x)+\cdots+f_M(x)
 <p>所以叫：</p>
 <div class="tex">\boxed{\text{Gradient Boosting}}</div>
 <p>它和神经网络里的梯度下降有思想上的联系，但具体训练方式完全不同。</p>
-<hr>
-<h3>3. LightGBM 为什么叫 Light</h3>
+<h4>LightGBM 为什么叫 Light</h4>
 <p>因为它专门把 GBDT 做得非常高效。</p>
 <p>它特别擅长：</p>
 <div class="tex">\boxed{\text{结构化表格数据}}</div>
@@ -732,13 +700,12 @@ f_1(x)+f_2(x)+\cdots+f_M(x)
 <p>在很多传统表格数据比赛里：</p>
 <div class="tex">\boxed{\text{LightGBM / XGBoost / CatBoost}}</div>
 <p>都是非常强的基线模型。</p>
-<hr>
-<h3>4. 那么什么是 MLP</h3>
+<h4>那么什么是 MLP</h4>
 <p>MLP 全称：</p>
 <div class="tex">\boxed{\text{Multilayer Perceptron}}</div>
 <p>中文通常叫：</p>
 <div class="tex">\boxed{\text{多层感知机}}</div>
-<p>你前面刚学过 DNN，所以其实 MLP 就是最经典的一类 DNN。</p>
+<p>其实 MLP 就是最经典的一类 DNN。</p>
 <p>例如：</p>
 <div class="tex">x
 \rightarrow
@@ -759,8 +726,7 @@ y.</div>
 <div class="tex">y=W_3h^{(2)}+b_3.</div>
 <p>所以：</p>
 <div class="tex">\boxed{\text{MLP 本质上就是全连接神经网络}}</div>
-<hr>
-<h3>5. “小型 MLP”是什么意思</h3>
+<h4>“小型 MLP”是什么意思</h4>
 <p>“小型”不是一个严格数学定义。</p>
 <p>通常只是说：</p>
 <blockquote>
@@ -788,8 +754,7 @@ y.</div>
 <div class="tex">y=W_3h_2+b_3.</div>
 <p>这种网络可能只有几千到几万个参数。</p>
 <p>相对于几亿、几十亿参数的大模型，就非常“小”了。</p>
-<hr>
-<h3>6. LightGBM 和小型 MLP 最大区别</h3>
+<h4>LightGBM 和小型 MLP 最大区别</h4>
 <p>可以直接这样看：</p>
 <div class="table"><table>
 <thead>
@@ -852,8 +817,7 @@ y.</div>
 <div class="tex">\text{Transformer / CNN}</div>
 <p>提取出来的连续特征，那么：</p>
 <div class="tex">\boxed{\text{MLP 往往更自然}}</div>
-<hr>
-<h3>7. 一个非常直观的区别</h3>
+<h4>一个非常直观的区别</h4>
 <p>假设输入只有两个特征：</p>
 <div class="tex">x_1=\text{年龄},
 \qquad
@@ -880,8 +844,7 @@ x_2=\text{收入}.</div>
 <p>而是学习一个连续函数：</p>
 <div class="tex">\boxed{f:\mathbb R^n\to\mathbb R^m}</div>
 <p>去拟合输入输出关系。</p>
-<hr>
-<h3>8. 为什么表格数据经常 LightGBM 比 MLP 好</h3>
+<h4>为什么表格数据经常 LightGBM 比 MLP 好</h4>
 <p>比如你只有：</p>
 <div class="tex">10\,000</div>
 <p>条记录，每条有：</p>
@@ -900,8 +863,7 @@ x_2=\text{收入}.</div>
 <p>而 MLP 必须通过权重和激活函数自己逼近这些关系。</p>
 <p>所以在中小规模表格数据上：</p>
 <div class="tex">\boxed{\text{树模型经常比普通 MLP 更省事、更稳定}}</div>
-<hr>
-<h3>9. 但 MLP 有一个很大的优势</h3>
+<h4>但 MLP 有一个很大的优势</h4>
 <p>MLP 可以非常自然地接在其他神经网络后面。</p>
 <p>比如：</p>
 <div class="tex">\text{文本}
@@ -926,8 +888,7 @@ x_2=\text{收入}.</div>
 <p>这就是一个小型 MLP 分类头。</p>
 <p>所以你以后经常会看到：</p>
 <div class="tex">\boxed{\text{Transformer + MLP head}}</div>
-<hr>
-<h3>10. 你可以把它们这样记</h3>
+<h4>你可以把它们这样记</h4>
 <p>LightGBM：</p>
 <div class="tex">\boxed{
 \text{很多小树逐步修正误差}
@@ -947,14 +908,10 @@ x_2=\text{收入}.</div>
 <p>你如果愿意，我下一步可以专门讲一个非常关键的问题：</p>
 <div class="tex">\boxed{\text{决策树到底是怎么训练出来的？}}</div>
 <p>从“为什么选 <span class="tex">x_j&lt;c</span> 作为一次分裂”开始讲，这样 LightGBM 的内部原理就会真正清楚。</p>
-<hr>
-<p><strong>提问</strong></p>
-<p>解释下 PointNet</p>
-<p><strong>回答</strong></p>
-<p>可以。PointNet 是专门处理 <strong>3D 点云（point cloud）</strong> 的经典神经网络。理解它最关键的是抓住一个问题：</p>
+<h3>输入变成无序点集时怎样提取特征？</h3>
+<p>PointNet 是专门处理 <strong>3D 点云（point cloud）</strong> 的经典神经网络。理解它最关键的是抓住一个问题：</p>
 <div class="tex">\boxed{\text{点云没有天然顺序，神经网络怎么处理？}}</div>
-<hr>
-<h3>1. 什么是点云</h3>
+<h4>什么是点云</h4>
 <p>比如一个三维物体，用很多空间点表示：</p>
 <div class="tex">P=\{p_1,p_2,\dots,p_n\}.</div>
 <p>每个点：</p>
@@ -974,8 +931,7 @@ P=\{p_1,\dots,p_n\}.
 <p>实际上表示完全相同的点云。</p>
 <p>这叫：</p>
 <div class="tex">\boxed{\text{permutation invariance，置换不变性}}</div>
-<hr>
-<h3>2. 普通 MLP 为什么直接处理会有问题</h3>
+<h4>普通 MLP 为什么直接处理会有问题</h4>
 <p>假设有三个点：</p>
 <div class="tex">p_1,p_2,p_3.</div>
 <p>如果简单拼起来：</p>
@@ -992,8 +948,7 @@ P=\{p_1,\dots,p_n\}.
 f([p_3,p_1,p_2]).</div>
 <p>但几何上它们明明是同一个点集。</p>
 <p>这就是 PointNet 要解决的核心问题。</p>
-<hr>
-<h3>3. PointNet 的核心思想非常简单</h3>
+<h4>PointNet 的核心思想非常简单</h4>
 <p>PointNet 做三步：</p>
 <div class="tex">\boxed{
 \text{每个点独立处理}
@@ -1019,8 +974,7 @@ h(p_i)
 <li><span class="tex">\gamma</span>：最后再用一个网络做分类等任务。</li>
 </ul>
 <p>这是 PointNet 最核心的公式。</p>
-<hr>
-<h3>4. 第一步：每一个点独立经过同一个 MLP</h3>
+<h4>第一步：每一个点独立经过同一个 MLP</h4>
 <p>假设：</p>
 <div class="tex">p_i=(x_i,y_i,z_i).</div>
 <p>对每一个点都应用：</p>
@@ -1041,8 +995,7 @@ h(p_i)
 <p>这种操作有时叫：</p>
 <div class="tex">\boxed{\text{shared MLP}}</div>
 <p>共享 MLP。</p>
-<hr>
-<h3>5. 为什么共享 MLP 很重要</h3>
+<h4>为什么共享 MLP 很重要</h4>
 <p>假设把点的顺序交换：</p>
 <p>原来：</p>
 <div class="tex">p_1,p_2,p_3.</div>
@@ -1059,8 +1012,7 @@ h(p_i)
 <p>这叫：</p>
 <div class="tex">\boxed{\text{permutation equivariance}}</div>
 <p>即输入点如何排列，输出点特征就跟着同样排列。</p>
-<hr>
-<h3>6. 第二步：Max Pooling</h3>
+<h4>第二步：Max Pooling</h4>
 <p>现在假设每个点得到一个 4 维特征。</p>
 <p>例如：</p>
 <div class="tex">h(p_1)=(1,5,2,3)</div>
@@ -1084,8 +1036,7 @@ g=(4,6,7,8)
 <p>就是整个点云的：</p>
 <div class="tex">\boxed{\text{global feature}}</div>
 <p>全局特征。</p>
-<hr>
-<h3>7. 为什么 Max Pooling 解决了点的顺序问题</h3>
+<h4>为什么 Max Pooling 解决了点的顺序问题</h4>
 <p>因为：</p>
 <div class="tex">\max(a,b,c)
 =
@@ -1104,8 +1055,7 @@ f(\{p_3,p_1,p_2\})
 <div class="tex">\boxed{\text{permutation invariance}}</div>
 <p>这其实是整个 PointNet 设计最漂亮的地方。</p>
 <p>它不是强行给点云排序，而是直接设计了一个<strong>不依赖顺序的网络结构</strong>。</p>
-<hr>
-<h3>8. PointNet 可以看成什么</h3>
+<h4>PointNet 可以看成什么</h4>
 <p>实际上可以把它理解成：</p>
 <div class="tex">\boxed{
 \text{PointNet}
@@ -1136,8 +1086,7 @@ f(\{p_3,p_1,p_2\})
 \text{MLP}
 \rightarrow
 \text{类别}.</div>
-<hr>
-<h3>9. 一个具体的 Shape Classification 例子</h3>
+<h4>一个具体的 Shape Classification 例子</h4>
 <p>比如任务是：</p>
 <blockquote>
 <p>输入一个点云，判断它是飞机、汽车还是椅子。</p>
@@ -1178,8 +1127,7 @@ f(\{p_3,p_1,p_2\})
 <div class="tex">P(\text{chair}\mid P),
 P(\text{car}\mid P),
 \dots</div>
-<hr>
-<h3>10. 这里的 shared MLP 实际上是怎么实现的</h3>
+<h4>这里的 shared MLP 实际上是怎么实现的</h4>
 <p>这里有一个很容易产生误解的地方。</p>
 <p>说：</p>
 <div class="tex">3\rightarrow64</div>
@@ -1202,8 +1150,7 @@ P(\text{car}\mid P),
 =
 \sigma(Wp_i+b).</div>
 <p>可以看成对 2048 个点并行执行了 2048 次同一个函数。</p>
-<hr>
-<h3>11. 为什么一个点自己的坐标能提取出有用特征？</h3>
+<h4>为什么一个点自己的坐标能提取出有用特征？</h4>
 <p>这是个很关键的问题。</p>
 <p>刚开始：</p>
 <div class="tex">p_i=(x_i,y_i,z_i).</div>
@@ -1229,8 +1176,7 @@ P(\text{car}\mid P),
 <p>整个点云里，有没有某个点非常符合第 <span class="tex">j</span> 种几何模式？</p>
 </blockquote>
 <p>所以 Max Pooling 把“局部点响应”变成了“整体形状描述”。</p>
-<hr>
-<h3>12. PointNet 为什么可以识别形状</h3>
+<h4>PointNet 为什么可以识别形状</h4>
 <p>可以这样想象。</p>
 <p>假设某几个 learned feature 分别表示：</p>
 <div class="tex">h_1(p)=\text{这个点是不是很靠顶部}</div>
@@ -1247,8 +1193,7 @@ P(\text{car}\mid P),
 <p>这个点集中存在什么样的重要空间结构。</p>
 </blockquote>
 <p>当然真实网络不是人工规定这些含义，而是通过训练自动学出来。</p>
-<hr>
-<h3>13. PointNet 还有一个重要组件：T-Net</h3>
+<h4>PointNet 还有一个重要组件：T-Net</h4>
 <p>原始 PointNet 并不只有 Shared MLP + Max Pooling。</p>
 <p>它还加入了一个：</p>
 <div class="tex">\boxed{\text{T-Net}}</div>
@@ -1288,8 +1233,7 @@ Ap_i.</div>
 <div class="tex">\boxed{
 h(p_i)+\operatorname{MAX}
 }</div>
-<hr>
-<h3>14. PointNet 不只能做整个物体分类</h3>
+<h4>PointNet 不只能做整个物体分类</h4>
 <p>还有另一个重要任务：</p>
 <div class="tex">\boxed{\text{Point Segmentation}}</div>
 <p>例如一个椅子点云，要判断每个点属于：</p>
@@ -1321,8 +1265,7 @@ h(p_i)+\operatorname{MAX}
 <div class="tex">[h(p_i),g]
 \rightarrow
 \text{point class}.</div>
-<hr>
-<h3>15. 为什么这很合理</h3>
+<h4>为什么这很合理</h4>
 <p>考虑一个点：</p>
 <div class="tex">p_i.</div>
 <p>仅看它附近或者它自己的坐标，可能不知道它到底是什么。</p>
@@ -1343,8 +1286,7 @@ h(p_i)+\operatorname{MAX}
 +
 \text{global feature}
 }</div>
-<hr>
-<h3>16. PointNet 最大的问题</h3>
+<h4>PointNet 最大的问题</h4>
 <p>PointNet 有一个非常明显的缺点：</p>
 <div class="tex">\boxed{\text{它对局部邻域结构建模得不好}}</div>
 <p>因为最基本的 PointNet 是：</p>
@@ -1370,8 +1312,7 @@ h(p_i)+\operatorname{MAX}
 <li>局部曲率。</li>
 </ul>
 <p>这些本质上依赖邻近点之间的关系。</p>
-<hr>
-<h3>17. 所以后来有了 PointNet++</h3>
+<h4>所以后来有了 PointNet++</h4>
 <p>PointNet++ 就是在 PointNet 的基础上解决：</p>
 <div class="tex">\boxed{\text{local geometry}}</div>
 <p>的问题。</p>
@@ -1404,8 +1345,7 @@ h(p_i)+\operatorname{MAX}
 \text{局部部件}
 \rightarrow
 \text{整个物体}.</div>
-<hr>
-<h3>18. PointNet 和 CNN 的一个重要区别</h3>
+<h4>PointNet 和 CNN 的一个重要区别</h4>
 <p>CNN 的输入：</p>
 <div class="tex">H\times W</div>
 <p>有一个固定网格。</p>
@@ -1424,8 +1364,7 @@ h(p_i)+\operatorname{MAX}
 <p>不必先把点云体素化成：</p>
 <div class="tex">32\times32\times32</div>
 <p>这种 3D 网格。</p>
-<hr>
-<h3>19. 和你刚才问的小型 MLP 有什么关系</h3>
+<h4>和小型 MLP 有什么关系</h4>
 <p>其实 PointNet 大量使用的恰恰就是：</p>
 <div class="tex">\boxed{\text{小型 MLP}}</div>
 <p>PointNet 不是一种完全脱离 MLP 的神经网络。</p>
@@ -1447,8 +1386,7 @@ h(p_i)+\operatorname{MAX}
 <li><strong>对每个点独立使用同一个 MLP；</strong></li>
 <li><strong>使用对称函数 Max Pooling 聚合整个点集。</strong></li>
 </ol>
-<hr>
-<h3>20. 最值得记住的数学结构</h3>
+<h4>最值得记住的数学结构</h4>
 <p>PointNet 原论文把一个点集函数表示成：</p>
 <div class="tex">\boxed{
 f(\{x_1,\dots,x_n\})
@@ -1486,17 +1424,13 @@ f(\{x_1,\dots,x_n\})
 \text{ 有能力逼近一般的点集函数？}
 }</div>
 <p>这会把 PointNet 和“集合上的函数”“置换不变性”真正连接起来。</p>
-<h2>解释扩散模型</h2>
-<p><strong>提问</strong></p>
-<p>解释下扩散模型</p>
-<p><strong>回答</strong></p>
+<h3>从候选筛选转向逐步生成</h3>
 <p>扩散模型的核心思想是：</p>
 <div class="tex">\boxed{
 \text{先把真实数据逐渐加噪成纯噪声，再训练神经网络学习如何逐步去噪。}
 }</div>
 <p>生成新图像时，从纯噪声开始，反复去噪，最后得到图像。</p>
-<hr>
-<h3>1. 把图像表示成向量</h3>
+<h4>把图像表示成向量</h4>
 <p>设一幅真实图像表示为</p>
 <div class="tex">x_0\in\mathbb R^d.</div>
 <p>其中：</p>
@@ -1512,8 +1446,7 @@ f(\{x_1,\dots,x_n\})
 <li><span class="tex">t=0</span>：真实图像；</li>
 <li><span class="tex">t=T</span>：几乎完全随机的高斯噪声。</li>
 </ul>
-<hr>
-<h3>2. 前向过程：逐步加噪</h3>
+<h4>前向过程：逐步加噪</h4>
 <p>扩散模型首先人为规定一个加噪过程。</p>
 <p>从 <span class="tex">x_{t-1}</span> 得到 <span class="tex">x_t</span>：</p>
 <div class="tex">q(x_t\mid x_{t-1})
@@ -1548,8 +1481,7 @@ f(\{x_1,\dots,x_n\})
 <p>最终的 <span class="tex">x_T</span> 接近：</p>
 <div class="tex">\mathcal N(0,I_d).</div>
 <p>也就是说，任何真实图像经过足够多次加噪，都会变成近似纯噪声。</p>
-<hr>
-<h3>3. 可以直接从 <span class="tex">x_0</span> 得到任意 <span class="tex">x_t</span></h3>
+<h4>可以直接从 <span class="tex">x_0</span> 得到任意 <span class="tex">x_t</span></h4>
 <p>虽然前向过程看起来需要一步一步加噪，但数学上可以直接写出 <span class="tex">x_t</span>。</p>
 <p>定义</p>
 <div class="tex">\alpha_t=1-\beta_t,</div>
@@ -1576,8 +1508,7 @@ x_t
 <li>直接构造带噪图像 <span class="tex">x_t</span>。</li>
 </ol>
 <p>不必真的执行前面的全部 <span class="tex">t</span> 次加噪。</p>
-<hr>
-<h3>4. 逆向过程：学习如何去噪</h3>
+<h4>逆向过程：学习如何去噪</h4>
 <p>加噪过程是我们人工规定的，因此我们知道它如何进行：</p>
 <div class="tex">x_0\to x_1\to\cdots\to x_T.</div>
 <p>但是生成图像时，我们需要反向进行：</p>
@@ -1599,8 +1530,7 @@ x_t
 <p>网络的目标不是直接输出一张完整图像，而是预测：</p>
 <div class="tex">\varepsilon.</div>
 <p>也就是构造 <span class="tex">x_t</span> 时加入的那部分噪声。</p>
-<hr>
-<h3>5. 训练目标</h3>
+<h4>训练目标</h4>
 <p>训练时，先从真实数据中取出一幅图像：</p>
 <div class="tex">x_0\sim p_{\mathrm{data}}.</div>
 <p>然后随机抽取：</p>
@@ -1631,8 +1561,7 @@ x_t
 \text{根据带噪图像 }x_t\text{ 和噪声等级 }t
 \text{ 预测其中包含的噪声。}
 }</div>
-<hr>
-<h3>6. 为什么预测噪声就能去噪？</h3>
+<h4>为什么预测噪声就能去噪？</h4>
 <p>由</p>
 <div class="tex">x_t
 =
@@ -1668,8 +1597,7 @@ x_t-\sqrt{1-\overline{\alpha}_t}\,
 \Longrightarrow
 \text{逐步生成图像}.
 }</div>
-<hr>
-<h3>7. 生成过程</h3>
+<h4>生成过程</h4>
 <p>训练完成以后，生成一幅新图像。</p>
 <p>首先随机抽取纯噪声：</p>
 <div class="tex">x_T\sim\mathcal N(0,I_d).</div>
@@ -1711,8 +1639,7 @@ x_t
 \qquad
 z\sim\mathcal N(0,I_d).</div>
 <p>最后一步通常不再额外加入噪声。</p>
-<hr>
-<h3>8. 一个一维直观例子</h3>
+<h4>一个一维直观例子</h4>
 <p>假设真实数据只是一维数值，例如：</p>
 <div class="tex">x_0=3.</div>
 <p>加噪以后可能变成：</p>
@@ -1739,8 +1666,7 @@ x_1=2.3,
 \qquad
 x_0\approx3.</div>
 <p>图像扩散模型只是把这个过程从一维推广到非常高维的图像空间。</p>
-<hr>
-<h3>9. 文生图模型怎样加入文字条件？</h3>
+<h4>文生图模型怎样加入文字条件？</h4>
 <p>如果希望根据文字生成图像，就把文字编码成条件向量：</p>
 <div class="tex">c\in\mathbb R^m.</div>
 <p>神经网络变成：</p>
@@ -1762,9 +1688,8 @@ x_t,t,c_{\text{cat}}
 \right).</div>
 <p>这样，网络在去噪时不仅考虑当前图像，还考虑文字描述。</p>
 <p>因此最终生成的图像会趋向于满足文字条件。</p>
-<hr>
-<h3>10. 扩散模型与流匹配的区别</h3>
-<p>你前面学习的流匹配通常定义一条连续路径：</p>
+<h4>扩散模型与流匹配的区别</h4>
+<p>前面介绍的流匹配通常定义一条连续路径：</p>
 <div class="tex">X_t=(1-t)Z+tY,</div>
 <p>并训练速度场：</p>
 <div class="tex">v_\theta(X_t,t)
@@ -1824,8 +1749,7 @@ Y-Z.</div>
 <li>rectified flow。</li>
 </ul>
 <p>它们都试图把“从噪声到数据”的过程表示为一个可学习的时间演化。</p>
-<hr>
-<h3>11. 最核心的总结</h3>
+<h4>最核心的总结</h4>
 <p>扩散模型可以概括为四步：</p>
 <div class="tex">\boxed{
 \begin{aligned}
@@ -1842,17 +1766,13 @@ Y-Z.</div>
 <p>不是把某一幅训练图像机械地恢复出来，而是学习整个数据分布：</p>
 <div class="tex">p_{\mathrm{data}}(x).</div>
 <p>所以生成时，即使从一个全新的随机噪声开始，也可以得到一幅训练集中不存在但符合总体分布的新图像。</p>
-<h2>解释A B含义</h2>
-<p><strong>提问</strong></p>
-<p>测试集：只用于最终 A/B 这里的 A/B是什么意思</p>
-<p><strong>回答</strong></p>
+<h3>用独立测试集比较两个方案</h3>
 <p>这里的 <strong>A/B</strong> 指的是 <strong>A/B Test（A/B 测试，对比实验）</strong>。</p>
 <p>在机器学习语境里，这句话：</p>
 <blockquote>
 <p><strong>测试集：只用于最终 A/B</strong></p>
 </blockquote>
 <p>意思是：<strong>测试集不要参与模型训练和调参，只在最后拿来公平比较不同模型（或不同版本）谁更好。</strong></p>
-<hr>
 <h4>什么是 A/B？</h4>
 <p>A 和 B 代表两个候选方案，例如：</p>
 <div class="table"><table>
@@ -1890,7 +1810,6 @@ Y-Z.</div>
 </tr>
 </tbody></table></div>
 <p>因为两者使用的是<strong>完全相同</strong>的测试集，所以这个比较才是公平的。</p>
-<hr>
 <h4>为什么测试集只能用于最终 A/B？</h4>
 <p>机器学习通常把数据分成三部分：</p>
 <div class="table"><table>
@@ -1915,7 +1834,6 @@ Y-Z.</div>
 </tbody></table></div>
 <p>流程应该是：</p>
 <p>如果你在开发过程中反复看测试集成绩，然后不断修改模型，那么模型就会<strong>间接适应测试集</strong>，测试集就不再是“未知数据”了，最终评估会过于乐观（这叫 <strong>test set leakage，测试集泄漏</strong>）。</p>
-<hr>
 <h4>一个具体例子</h4>
 <p>假设你做图像分类，有 10 万张图片：</p>
 <ul>
@@ -1950,7 +1868,6 @@ Y-Z.</div>
 </tr>
 </tbody></table></div>
 <p>于是你得出结论：<strong>B 优于 A</strong>。这就是“最终 A/B”。</p>
-<hr>
 <h4>和互联网公司的 A/B Test 是一回事吗？</h4>
 <p>本质思想相同，但场景不同。</p>
 <div class="table"><table>
@@ -1970,7 +1887,6 @@ Y-Z.</div>
 </tr>
 </tbody></table></div>
 <p>例如，ChatGPT、淘宝、抖音都会做线上 A/B Test：一半用户看到旧版本（A），另一半看到新版本（B），看哪个效果更好。</p>
-<hr>
 <h5>一句话总结</h5>
 <blockquote>
 <p><strong>“测试集：只用于最终 A/B” = 测试集只在模型开发全部完成后，用来公平比较不同模型（A 和 B）的最终表现，绝不能用来调参或反复试验。</strong></p>
