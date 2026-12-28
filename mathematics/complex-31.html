@@ -153,6 +153,1698 @@ H_{\bar\partial}^{p,q}(M).
 }</div>
 <p>右边已经在第 31.3.1 节定义。Dolbeault 定理的完整证明需要进一步的层论和同调代数结果；本节引用该定理。</p>
 <hr>
+<hr>
+<h2>原始问答</h2>
+<h2>解释预层大小规律</h2>
+<p><strong>提问</strong></p>
+<p>解释下 预层</p>
+<p><strong>回答</strong></p>
+<p><strong>预层（presheaf）是用来组织“局部数据及其限制关系”的数学结构。</strong></p>
+<p>比如，在一个空间 <span class="tex">X</span> 上，每个开集 <span class="tex">U</span> 都有一批连续函数。如果 <span class="tex">V\subseteq U</span>，那么定义在 <span class="tex">U</span> 上的函数可以限制到 <span class="tex">V</span> 上：</p>
+<div class="tex">f\longmapsto f|_V.</div>
+<p>预层就是对这种结构的抽象。这里的“局部数据”也可以是向量场、微分形式，或者其他数学对象。</p>
+<p><strong>具体来说，一个预层 <span class="tex">\mathcal F</span> 包含两部分：</strong></p>
+<ol>
+<li>给每个开集 <span class="tex">U\subseteq X</span> 分配一个集合 <span class="tex">\mathcal F(U)</span>。其中的元素称为 <span class="tex">U</span> 上的<strong>截面</strong>，可以理解为“定义在 <span class="tex">U</span> 上的局部对象”。</li>
+<li>每当 <span class="tex">V\subseteq U</span>，给出一个<strong>限制映射</strong>：</li>
+</ol>
+<div class="tex">\rho_{U,V}:\mathcal F(U)\longrightarrow\mathcal F(V).</div>
+<p>限制映射必须满足两条自然规则：</p>
+<div class="tex">\rho_{U,U}=\operatorname{id}_{\mathcal F(U)},</div>
+<p>即限制到原来的区域，什么也不变；以及当 <span class="tex">W\subseteq V\subseteq U</span> 时，</p>
+<div class="tex">\rho_{U,W}=\rho_{V,W}\circ\rho_{U,V},</div>
+<p>即“先限制到 <span class="tex">V</span>，再限制到 <span class="tex">W</span>”与“直接限制到 <span class="tex">W</span>”相同。</p>
+<p>注意：虽然叫“限制”，它不一定真的是函数的限制，而可以是任何满足上述规则的映射。</p>
+<hr>
+<p><strong>预层与层的区别，在于局部数据能否拼接。</strong></p>
+<p>假设开集 <span class="tex">U</span> 被一些开集 <span class="tex">U_i</span> 覆盖，并且每个 <span class="tex">U_i</span> 上都有截面 <span class="tex">s_i</span>。如果它们在重叠部分一致：</p>
+<div class="tex">s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j},</div>
+<p>我们就会问：能否把它们拼成一个 <span class="tex">U</span> 上的截面 <span class="tex">s</span>，满足 <span class="tex">s|_{U_i}=s_i</span>？</p>
+<ul>
+<li><strong>预层</strong>：不保证能拼接，也不保证拼接结果唯一。</li>
+<li><strong>层</strong>：要求所有这样的相容局部数据都能<strong>唯一地拼接</strong>。</li>
+</ul>
+<p>例如，令</p>
+<div class="tex">\mathcal B(U)=\{U\text{ 上的有界连续实值函数}\}.</div>
+<p>它是预层，因为有界连续函数限制到更小区域后，仍然有界且连续。但它不是层：取</p>
+<div class="tex">U_n=(-n,n),\qquad f_n(x)=x.</div>
+<p>每个 <span class="tex">f_n</span> 都有界，而且彼此相容；但它们在 <span class="tex">\mathbb R</span> 上唯一可能的拼接是 <span class="tex">f(x)=x</span>，这个函数无界，因此不属于 <span class="tex">\mathcal B(\mathbb R)</span>。</p>
+<p>从范畴论看，把开集包含关系 <span class="tex">V\subseteq U</span> 看成箭头 <span class="tex">V\to U</span>，预层就是一个<strong>反变函子</strong>：</p>
+<div class="tex">\mathcal F:\operatorname{Open}(X)^{\mathrm{op}}\longrightarrow\mathbf{Set}.</div>
+<p>这里“反变”对应的正是：<strong>区域从小到大包含，截面从大到小限制。</strong></p>
+<h2>讲解数学上的芽</h2>
+<p><strong>提问</strong></p>
+<p>讲解下 数学上的芽，像讲课那样详细点</p>
+<p><strong>回答</strong></p>
+<p>数学上的<strong>芽（germ）</strong>，用来精确表达这样一种思想：</p>
+<blockquote>
+<p>我只关心一个对象在某个点附近的表现；离这个点比较远的部分，可以忽略。</p>
+</blockquote>
+<p>这里的“附近”不是固定半径的邻域，而是<strong>允许把邻域不断缩小</strong>。</p>
+<p>我们以函数为主线，从直观讲到严格定义，再看它与导数、泰勒展开、预层和层的关系。</p>
+<hr>
+<h4>一、为什么需要“芽”？</h4>
+<p>先看两个函数：</p>
+<div class="tex">f(x)=x^2,\qquad x\in\mathbb R,</div>
+<p>以及</p>
+<div class="tex">g(x)=x^2,\qquad x\in(-1,1).</div>
+<p>严格来说，它们是不同的函数，因为定义域不同。</p>
+<p>但如果我们研究的是：</p>
+<ul>
+<li>它们在 <span class="tex">0</span> 处的连续性；</li>
+<li>它们在 <span class="tex">0</span> 处的导数；</li>
+<li>它们在 <span class="tex">0</span> 附近是否有极小值；</li>
+</ul>
+<p>那么定义域在远处有什么区别，完全不影响这些问题。</p>
+<p>因此，我们希望有一种数学对象，能够把这两个函数视为同一个“局部对象”。</p>
+<p>还可以进一步：设</p>
+<div class="tex">h(x)=
+\begin{cases}
+x^2,&amp; |x|&lt;1,\\
+x^2+1,&amp; |x|\geq 1.
+\end{cases}</div>
+<p>虽然 <span class="tex">h</span> 和 <span class="tex">f</span> 在远处不同，但在 <span class="tex">0</span> 附近完全相同。</p>
+<p>于是，从研究 <span class="tex">0</span> 附近性质的角度看，我们也希望把它们视为同一个对象。</p>
+<p><strong>这个共同的局部对象，就是它们在 <span class="tex">0</span> 处的芽。</strong></p>
+<p>注意：芽的定义不要求函数连续。若研究连续函数芽、光滑函数芽或解析函数芽，则额外要求所使用的函数属于对应类别。</p>
+<hr>
+<h4>二、“在一点附近相同”是什么意思？</h4>
+<p>设 <span class="tex">f</span> 和 <span class="tex">g</span> 都定义在 <span class="tex">a</span> 的某个邻域上，它们的定义域可以不同。</p>
+<p>我们说：</p>
+<div class="tex">f\sim_a g,</div>
+<p>如果存在 <span class="tex">a</span> 的一个开邻域 <span class="tex">W</span>，满足：</p>
+<div class="tex">W\subseteq\operatorname{dom}(f)\cap\operatorname{dom}(g),</div>
+<p>并且</p>
+<div class="tex">f|_W=g|_W.</div>
+<p>这里 <span class="tex">f|_W</span> 表示把 <span class="tex">f</span> 的定义域限制到 <span class="tex">W</span>。</p>
+<p>在实数轴上，这就是说：</p>
+<div class="tex">\boxed{
+f\sim_a g
+\iff
+\exists\,\varepsilon&gt;0,\&#32;
+\forall x\in(a-\varepsilon,a+\varepsilon),\
+f(x)=g(x).
+}</div>
+<p>当然，这个区间需要包含在两个函数的定义域中。</p>
+<p>用文字表达就是：</p>
+<blockquote>
+<p><strong>只要能找到一个足够小的邻域，使两个函数在其中处处相等，就认为它们在该点具有相同的芽。</strong></p>
+</blockquote>
+<p>这里有两个关键词：</p>
+<ul>
+<li><strong>存在</strong>一个足够小的邻域；</li>
+<li>在这个邻域内<strong>完全相等</strong>。</li>
+</ul>
+<p>它不要求两个函数在原来的整个定义域上相等。</p>
+<h5>一个值得注意的例子</h5>
+<p>对于刚才的 <span class="tex">f</span> 和 <span class="tex">h</span>，它们在 <span class="tex">0</span> 处具有相同的芽。</p>
+<p>事实上，它们在每个 <span class="tex">a\in(-1,1)</span> 处都有相同的芽。</p>
+<p>但在 <span class="tex">a=1</span> 处，它们的芽不同：任何包含 <span class="tex">1</span> 的开区间，都会碰到二者不相等的地方。</p>
+<p>所以，<strong>芽总是相对于某个指定点而言的</strong>。</p>
+<hr>
+<h4>三、严格定义：芽是一个等价类</h4>
+<p>上面定义的关系 <span class="tex">\sim_a</span> 是一个等价关系。</p>
+<p>我们简单验证一下。</p>
+<h5>1. 自反性</h5>
+<p>函数当然与自己在某个邻域内相等：</p>
+<div class="tex">f\sim_a f.</div>
+<h5>2. 对称性</h5>
+<p>如果 <span class="tex">f</span> 与 <span class="tex">g</span> 在某个邻域内相等，那么 <span class="tex">g</span> 与 <span class="tex">f</span> 也相等：</p>
+<div class="tex">f\sim_a g\implies g\sim_a f.</div>
+<h5>3. 传递性</h5>
+<p>如果：</p>
+<ul>
+<li><span class="tex">f</span> 与 <span class="tex">g</span> 在邻域 <span class="tex">U</span> 内相等；</li>
+<li><span class="tex">g</span> 与 <span class="tex">h</span> 在邻域 <span class="tex">V</span> 内相等；</li>
+</ul>
+<p>那么在更小的邻域 <span class="tex">U\cap V</span> 内，</p>
+<div class="tex">f=g=h.</div>
+<p>所以</p>
+<div class="tex">f\sim_a g,\quad g\sim_a h
+\implies
+f\sim_a h.</div>
+<p>既然是等价关系，就可以取等价类。</p>
+<p><strong>函数 <span class="tex">f</span> 在 <span class="tex">a</span> 处的芽</strong>，定义为</p>
+<div class="tex">\boxed{
+[f]_a=\{g:g\sim_a f\}.
+}</div>
+<p>也常写成</p>
+<div class="tex">f_a\quad\text{或}\quad \operatorname{germ}_a(f).</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">f</span> 是这个芽的一个<strong>代表元</strong>；</li>
+<li><span class="tex">[f]_a</span> 才是芽本身。</li>
+</ul>
+<p>这与有理数的构造很像：</p>
+<div class="tex">\frac12=\frac24=\frac36.</div>
+<p>不同分数表示同一个有理数；不同的局部函数，也可以表示同一个芽。</p>
+<hr>
+<h4>四、芽到底保留了多少信息？</h4>
+<p>这是理解芽最重要的一步。</p>
+<p><strong>芽忽略了远处的信息，却保留了函数在任意充分小的邻域中的精确表现。</strong></p>
+<p>我们依次把它与几个熟悉的概念比较。</p>
+<h5>1. 芽比函数值包含更多信息</h5>
+<p>取</p>
+<div class="tex">f(x)=x,\qquad g(x)=x^2.</div>
+<p>在 <span class="tex">0</span> 处：</p>
+<div class="tex">f(0)=g(0)=0.</div>
+<p>但它们在任何 <span class="tex">0</span> 的邻域内都不可能处处相等，因此</p>
+<div class="tex">[f]_0\neq[g]_0.</div>
+<p>所以：</p>
+<div class="tex">\boxed{
+[f]_a=[g]_a\implies f(a)=g(a),
+}</div>
+<p>反过来不成立。</p>
+<p><strong>函数值只告诉你图像经过哪个点，芽还告诉你图像在该点附近怎么走。</strong></p>
+<h5>2. 芽比一阶导数包含更多信息</h5>
+<p>取</p>
+<div class="tex">f(x)=x^2,\qquad g(x)=x^2+x^3.</div>
+<p>在 <span class="tex">0</span> 处：</p>
+<div class="tex">f(0)=g(0),\qquad f'(0)=g'(0).</div>
+<p>甚至二阶导数也相同：</p>
+<div class="tex">f''(0)=g''(0)=2.</div>
+<p>但由于</p>
+<div class="tex">g(x)-f(x)=x^3,</div>
+<p>它们在任何 <span class="tex">0</span> 的邻域内都不完全相等。因此：</p>
+<div class="tex">[f]_0\neq[g]_0.</div>
+<p>更一般地，对于任意给定的非负整数 <span class="tex">k</span>，函数</p>
+<div class="tex">f(x)=0,\qquad g(x)=x^{k+1}</div>
+<p>在 <span class="tex">0</span> 处直到 <span class="tex">k</span> 阶的导数都相同，但芽不同。</p>
+<p>因此，<strong>有限阶导数信息不足以确定芽</strong>。</p>
+<h5>3. 所有阶导数都相同，能确定芽吗？</h5>
+<p>对一般光滑函数，仍然不能。</p>
+<p>考虑经典函数：</p>
+<div class="tex">\varphi(x)=
+\begin{cases}
+e^{-1/x^2},&amp;x\neq0,\\
+0,&amp;x=0.
+\end{cases}</div>
+<p>它是一个光滑函数，而且</p>
+<div class="tex">\varphi^{(n)}(0)=0
+\qquad\text{对所有 }n\geq0.</div>
+<p>也就是说，它在 <span class="tex">0</span> 处的所有阶导数，都与零函数相同。</p>
+<p>但是：</p>
+<div class="tex">\varphi(x)&gt;0\qquad(x\neq0).</div>
+<p>所以无论邻域多小，它都不与零函数处处相等：</p>
+<div class="tex">\boxed{
+[\varphi]_0\neq[0]_0.
+}</div>
+<p>这说明：</p>
+<blockquote>
+<p>对光滑函数来说，即使知道一点处的全部导数，也仍然可能不知道它的芽。</p>
+</blockquote>
+<p>这样的 <span class="tex">\varphi</span> 称为在 <span class="tex">0</span> 处<strong>平坦的函数</strong>。</p>
+<h5>4. 解析函数的情况更强</h5>
+<p>如果 <span class="tex">f</span> 和 <span class="tex">g</span> 都在 <span class="tex">a</span> 附近解析，那么它们在足够小的邻域内等于各自的泰勒级数。</p>
+<p>因此，全部导数相同，就会给出相同的局部函数：</p>
+<div class="tex">\left(
+\forall n\geq0,\&#32;
+f^{(n)}(a)=g^{(n)}(a)
+\right)
+\implies
+[f]_a=[g]_a.</div>
+<p>可以归纳成：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>已知信息</th>
+<th>能否确定芽？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点处函数值</td>
+<td>一般不能</td>
+</tr>
+<tr>
+<td>点处有限阶导数</td>
+<td>一般不能</td>
+</tr>
+<tr>
+<td>光滑函数在点处的全部导数</td>
+<td>一般不能</td>
+</tr>
+<tr>
+<td>解析函数在点处的全部导数</td>
+<td>可以，在解析函数类别内</td>
+</tr>
+</tbody></table></div>
+<p>这里的关键，是<strong>光滑与解析之间的区别</strong>。</p>
+<hr>
+<h4>五、不要把“相同的芽”理解成“无限接近”</h4>
+<p>例如：</p>
+<div class="tex">f(x)=x,\qquad g(x)=x+x^{100}.</div>
+<p>在 <span class="tex">0</span> 附近，它们的差</p>
+<div class="tex">g(x)-f(x)=x^{100}</div>
+<p>可以非常小。</p>
+<p>但只要 <span class="tex">x\neq0</span>，这个差就不是零。因此</p>
+<div class="tex">[f]_0\neq[g]_0.</div>
+<p>所以，芽并不是一种近似关系。</p>
+<div class="tex">\boxed{
+\text{相同的芽}=\text{某个邻域内严格相等}.
+}</div>
+<p>也不是“在越来越靠近的点上相等”就足够。</p>
+<p>比如零函数与</p>
+<div class="tex">g(x)=
+\begin{cases}
+x\sin(1/x),&amp;x\neq0,\\
+0,&amp;x=0
+\end{cases}</div>
+<p>在一列趋向 <span class="tex">0</span> 的点上相等，但它们在任何 <span class="tex">0</span> 的邻域内都不处处相等，所以芽仍然不同。</p>
+<hr>
+<h4>六、为什么说芽描述的是“局部性质”？</h4>
+<p>一个性质如果只依赖函数在某个足够小邻域内的表现，那么它就只依赖芽。</p>
+<p>例如，对于实值函数：</p>
+<ul>
+<li>在 <span class="tex">a</span> 处连续；</li>
+<li>在 <span class="tex">a</span> 处可微；</li>
+<li>在 <span class="tex">a</span> 附近光滑；</li>
+<li>在 <span class="tex">a</span> 处取得局部极小值；</li>
+</ul>
+<p>这些都可以由 <span class="tex">[f]_a</span> 判断。</p>
+<p>如果</p>
+<div class="tex">[f]_a=[g]_a,</div>
+<p>那么它们具有相同的上述性质。</p>
+<p>但下面这些通常无法仅由一点处的芽判断：</p>
+<ul>
+<li>在整个实数轴上是否有界；</li>
+<li>是否在整个定义域上有最大值；</li>
+<li>在远处有多少个零点。</li>
+</ul>
+<p>这些需要更大范围的信息。</p>
+<p>因此，我们可以把芽理解为：</p>
+<blockquote>
+<p><strong>研究一个点附近的局部问题时，恰好足够使用的一份精确信息。</strong></p>
+</blockquote>
+<hr>
+<h4>七、芽可以进行加法和乘法</h4>
+<p>固定点 <span class="tex">a</span>，考虑所有实值连续函数在 <span class="tex">a</span> 处的芽。</p>
+<p>可以定义：</p>
+<div class="tex">[f]_a+[g]_a=[f+g]_a,</div>
+<div class="tex">[f]_a[g]_a=[fg]_a.</div>
+<p>如果代表函数的定义域不同，就先把它们限制到公共邻域。</p>
+<p>但这里必须检查一个问题：</p>
+<blockquote>
+<p>换一个代表函数，运算结果会不会改变？</p>
+</blockquote>
+<p>假设</p>
+<div class="tex">[f]_a=[\widetilde f]_a,\qquad
+[g]_a=[\widetilde g]_a.</div>
+<p>那么存在足够小的公共邻域，使</p>
+<div class="tex">f=\widetilde f,\qquad g=\widetilde g.</div>
+<p>于是这个邻域内也有：</p>
+<div class="tex">f+g=\widetilde f+\widetilde g,</div>
+<div class="tex">fg=\widetilde f\,\widetilde g.</div>
+<p>所以运算结果与代表元的选择无关。数学上称这种定义是<strong>良定义的</strong>。</p>
+<p>由此，所有这些芽构成一个环，称为<strong>连续函数芽环</strong>。</p>
+<p>类似地，可以得到：</p>
+<ul>
+<li>光滑函数芽环；</li>
+<li>实解析函数芽环；</li>
+<li>复全纯函数芽环。</li>
+</ul>
+<h5>零芽意味着什么？</h5>
+<p>零芽是零函数的芽：</p>
+<div class="tex">[0]_a.</div>
+<p>一个函数的芽等于零芽，当且仅当：</p>
+<div class="tex">\boxed{
+[f]_a=[0]_a
+\iff
+f\text{ 在 }a\text{ 的某个邻域内恒为零}.
+}</div>
+<p>注意，它比</p>
+<div class="tex">f(a)=0</div>
+<p>强得多。</p>
+<p>例如：</p>
+<div class="tex">[x]_0\neq[0]_0,</div>
+<p>尽管 <span class="tex">x</span> 在 <span class="tex">0</span> 处的值为零。</p>
+<hr>
+<h4>八、芽环为什么与“局部环”有关？</h4>
+<p>这一步能说明芽在代数几何、微分几何中为什么有用。</p>
+<p>先考虑 <span class="tex">a</span> 处的连续实值函数芽环，记作 <span class="tex">C_a</span>。</p>
+<p>我们问：</p>
+<blockquote>
+<p>一个芽 <span class="tex">[f]_a</span> 什么时候有乘法逆元？</p>
+</blockquote>
+<p>如果</p>
+<div class="tex">f(a)\neq0,</div>
+<p>由连续性，存在 <span class="tex">a</span> 的一个邻域，使得其中处处有</p>
+<div class="tex">f(x)\neq0.</div>
+<p>因此可以在这个邻域内定义连续函数</p>
+<div class="tex">g(x)=\frac1{f(x)}.</div>
+<p>于是</p>
+<div class="tex">[f]_a[g]_a=[1]_a.</div>
+<p>所以 <span class="tex">[f]_a</span> 可逆。</p>
+<p>反过来，如果 <span class="tex">[f]_a</span> 可逆，就存在 <span class="tex">[g]_a</span>，使得</p>
+<div class="tex">[fg]_a=[1]_a.</div>
+<p>在 <span class="tex">a</span> 处取值：</p>
+<div class="tex">f(a)g(a)=1,</div>
+<p>从而 <span class="tex">f(a)\neq0</span>。</p>
+<p>因此：</p>
+<div class="tex">\boxed{
+[f]_a\text{ 可逆}
+\iff
+f(a)\neq0.
+}</div>
+<p>所有在 <span class="tex">a</span> 处取值为零的芽构成一个理想：</p>
+<div class="tex">\mathfrak m_a=
+\{[f]_a:f(a)=0\}.</div>
+<p>它是 <span class="tex">C_a</span> 的唯一极大理想。因此 <span class="tex">C_a</span> 是一个<strong>局部环</strong>。</p>
+<p>相同的论证也适用于光滑实值函数芽环和解析函数芽环。</p>
+<p>这里有一个很直观的现象：</p>
+<div class="tex">f(x)=1-x</div>
+<p>作为整个实数轴上的函数，在 <span class="tex">x=1</span> 处为零，不能在整个实数轴上取倒数。</p>
+<p>但在 <span class="tex">0</span> 附近，它不为零，所以它在 <span class="tex">0</span> 处的芽可逆：</p>
+<div class="tex">[1-x]_0^{-1}
+=
+\left[\frac1{1-x}\right]_0.</div>
+<p><strong>局部研究允许我们忽略远处妨碍运算的地方。</strong></p>
+<hr>
+<h4>九、与预层、茎的关系</h4>
+<p>如果把“每个开集上的函数”放在一起考虑，就自然得到预层与层的语言。</p>
+<p>设 <span class="tex">X</span> 是一个拓扑空间。对每个开集 <span class="tex">U\subseteq X</span>，令</p>
+<div class="tex">\mathcal F(U)</div>
+<p>表示 <span class="tex">U</span> 上某一类对象，例如连续实值函数。</p>
+<p>对于 <span class="tex">V\subseteq U</span>，有一个限制映射：</p>
+<div class="tex">\mathcal F(U)\longrightarrow\mathcal F(V),
+\qquad
+s\longmapsto s|_V.</div>
+<p>现在固定点 <span class="tex">a</span>。</p>
+<p>我们收集：</p>
+<ul>
+<li>所有包含 <span class="tex">a</span> 的开邻域 <span class="tex">U</span>；</li>
+<li>每个这样的 <span class="tex">U</span> 上的截面 <span class="tex">s\in\mathcal F(U)</span>。</li>
+</ul>
+<p>这里“截面”可以先理解为“定义在 <span class="tex">U</span> 上的对象”；在函数层中，它就是函数。</p>
+<p>定义：</p>
+<div class="tex">(U,s)\sim(V,t)</div>
+<p>当且仅当存在包含 <span class="tex">a</span> 的开邻域</p>
+<div class="tex">W\subseteq U\cap V,</div>
+<p>使得</p>
+<div class="tex">s|_W=t|_W.</div>
+<p>一个等价类，就是一个<strong>截面在 <span class="tex">a</span> 处的芽</strong>。</p>
+<p>而所有这些芽组成的集合，称为 <span class="tex">\mathcal F</span> 在 <span class="tex">a</span> 处的<strong>茎（stalk）</strong>，记作：</p>
+<div class="tex">\mathcal F_a.</div>
+<p>所以二者关系非常直接：</p>
+<div class="tex">\boxed{
+\text{芽是茎中的一个元素；茎是某点处所有芽的集合。}
+}</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>截面 <span class="tex">s\in\mathcal F(U)</span></td>
+<td>定义在具体开集 <span class="tex">U</span> 上的对象</td>
+</tr>
+<tr>
+<td>芽 <span class="tex">[s]_a</span></td>
+<td>截面在 <span class="tex">a</span> 附近的局部等价类</td>
+</tr>
+<tr>
+<td>茎 <span class="tex">\mathcal F_a</span></td>
+<td>点 <span class="tex">a</span> 处所有这些芽组成的集合</td>
+</tr>
+</tbody></table></div>
+<p>更抽象地，茎写作：</p>
+<div class="tex">\mathcal F_a=
+\varinjlim_{U\ni a}\mathcal F(U),</div>
+<p>这里的直接极限，正是在表达“不断缩小邻域，并把限制后相同的对象认作同一个”。</p>
+<p><strong>定义芽和茎，只需要预层，不要求预层已经是层。</strong></p>
+<p>层的条件进一步保证：局部截面在重叠处相容时，可以唯一拼接成较大开集上的截面。</p>
+<hr>
+<h4>十、芽与微分几何中的切向量</h4>
+<p>最后看一个更深的联系。</p>
+<p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">p\in M</span>。记</p>
+<div class="tex">C^\infty_{M,p}</div>
+<p>为 <span class="tex">p</span> 处所有光滑实值函数芽构成的环。</p>
+<p>一个切向量可以看成作用在这个芽环上的导子：</p>
+<div class="tex">v:C^\infty_{M,p}\longrightarrow\mathbb R,</div>
+<p>它是线性的，并满足莱布尼茨法则：</p>
+<div class="tex">v([f]_p[g]_p)
+=
+f(p)\,v([g]_p)
++
+g(p)\,v([f]_p).</div>
+<p>为什么切向量可以作用在芽上？</p>
+<p>因为方向导数只关心函数在该点附近的表现。如果两个函数在某个邻域内完全相同，那么它们沿该点任何方向的导数都相同。</p>
+<p>例如在 <span class="tex">\mathbb R</span> 的 <span class="tex">0</span> 处，</p>
+<div class="tex">v([f]_0)=f'(0)</div>
+<p>就是这样一个导子。</p>
+<p>因此：</p>
+<blockquote>
+<p>用芽环来定义切向量，可以把“沿某个方向求导”的思想，写成一个纯代数的定义。</p>
+</blockquote>
+<p>这也是微分几何中经常使用函数芽的原因。</p>
+<hr>
+<p>最后，用一个例子把主要区别放在一起。考虑 <span class="tex">0</span> 处的三个函数：</p>
+<div class="tex">f(x)=0,</div>
+<div class="tex">g(x)=x^2,</div>
+<div class="tex">h(x)=
+\begin{cases}
+e^{-1/x^2},&amp;x\neq0,\\
+0,&amp;x=0.
+\end{cases}</div>
+<p>它们在 <span class="tex">0</span> 处取值相同；<span class="tex">f</span> 和 <span class="tex">h</span> 连全部阶导数都相同；但三个函数的芽两两不同。</p>
+<p><strong>芽记录的，是函数在某个足够小邻域里的完整表现。它允许你缩小观察范围，却不把范围内的差异当作近似误差忽略掉。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>讲解下直接极限</p>
+<p><strong>回答</strong></p>
+<p><strong>直接极限（direct limit）要解决的问题是：一系列对象通过给定的映射不断向后传递，怎样把这些阶段组织成一个对象？</strong></p>
+<p>它与刚才讲的芽有直接联系：<strong>把函数不断限制到更小的邻域，再将最终局部相同的函数认作同一个，就得到了芽；所有芽组成的茎，就是一个直接极限。</strong></p>
+<p>我们先从比较容易看见的例子开始，再逐步走到严格定义。</p>
+<hr>
+<p>想象一个不断扩容的工具箱：第一阶段只有一些工具，第二阶段加入更多，第三阶段继续加入。你希望谈论“所有阶段最终提供的工具”。</p>
+<p>如果旧工具始终保留，这件事很简单：把各阶段的工具取并集。</p>
+<p>数学上，考虑集合及包含映射：</p>
+<div class="tex">A_1=\{1\}
+\hookrightarrow
+A_2=\{1,2\}
+\hookrightarrow
+A_3=\{1,2,3\}
+\hookrightarrow\cdots.</div>
+<p>这些集合的直接极限就是</p>
+<div class="tex">\varinjlim_n A_n=\{1,2,3,\ldots\}.</div>
+<p>这里的符号</p>
+<div class="tex">\varinjlim</div>
+<p>读作“直接极限”。</p>
+<p>它并不是一个必须经过无限多个步骤才能到达的最后阶段。它是另外构造出来的对象，用来统一容纳各个阶段的信息。</p>
+<p>但直接极限比取并集更一般：<strong>阶段之间的映射可能把不同元素合并起来。</strong></p>
+<p>因此，我们需要同时做到两件事：</p>
+<ol>
+<li>收集各阶段出现的元素；</li>
+<li>按照阶段之间的映射，把应当视为相同的元素识别起来。</li>
+</ol>
+<p>这就是直接极限的构造思路。</p>
+<hr>
+<p>先研究一条依次向后的链：</p>
+<div class="tex">X_1\xrightarrow{f_1}X_2
+\xrightarrow{f_2}X_3
+\xrightarrow{f_3}\cdots.</div>
+<p>这里 <span class="tex">f_n:X_n\to X_{n+1}</span> 是给定的映射，不一定是包含映射，也不一定是单射。</p>
+<p>例如，若</p>
+<div class="tex">x\in X_1,\qquad y=f_1(x)\in X_2,</div>
+<p>那么在统一后的对象里，<span class="tex">x</span> 和 <span class="tex">y</span> 应当代表同一个元素：后者就是前者传到下一阶段的结果。</p>
+<p>更一般地，若</p>
+<div class="tex">x\in X_i,\qquad y\in X_j,</div>
+<p>我们把它们分别传到某个共同的后续阶段 <span class="tex">X_k</span>。如果在那里相等，就把它们认作同一个。</p>
+<p><strong>关键判据是：在某个共同的后续阶段相等。</strong></p>
+<p>它不要求一开始相等，也不要求一直传到“无限远”才相等。</p>
+<p>而且一旦在某个阶段相等，继续通过同样的映射向后传递，它们就会保持相等。</p>
+<hr>
+<p>为了包含“邻域不断缩小”这样的情况，指标不必只有自然数。我们使用一个<strong>有向偏序集</strong> <span class="tex">I</span>。</p>
+<p>这里“有向”表示：</p>
+<div class="tex">\forall i,j\in I,\quad
+\exists k\in I,\quad i\leq k,\ j\leq k.</div>
+<p>也就是说，任意两个阶段，都能找到共同的后续阶段。</p>
+<p>注意，这不要求任意两个指标都能比较大小。它只要求它们能够在后面汇合。</p>
+<p>一个集合的<strong>直接系统</strong>由以下数据组成：</p>
+<ul>
+<li>每个指标 <span class="tex">i\in I</span> 对应一个集合 <span class="tex">X_i</span>；</li>
+<li>每当 <span class="tex">i\leq j</span>，有一个映射</li>
+</ul>
+<div class="tex">f_{ij}:X_i\to X_j;</div>
+<ul>
+<li>这些映射满足</li>
+</ul>
+<div class="tex">f_{ii}=\operatorname{id}_{X_i},</div>
+<p>  以及</p>
+<div class="tex">f_{jk}\circ f_{ij}=f_{ik}
+  \qquad(i\leq j\leq k).</div>
+<p>最后一个条件的意思是：</p>
+<blockquote>
+<p>从 <span class="tex">i</span> 直接传到 <span class="tex">k</span>，与先传到 <span class="tex">j</span>、再传到 <span class="tex">k</span>，结果必须一致。</p>
+</blockquote>
+<p>否则，同一个元素“沿不同路线升级”可能得到互相冲突的结果。</p>
+<p>把直观与定义放在一起看：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直观说法</th>
+<th>数学内容</th>
+<th>条件的作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 <span class="tex">i</span> 个阶段</td>
+<td>集合 <span class="tex">X_i</span></td>
+<td>存放该阶段的元素</td>
+</tr>
+<tr>
+<td>从阶段 <span class="tex">i</span> 传到阶段 <span class="tex">j</span></td>
+<td>映射 <span class="tex">f_{ij}</span></td>
+<td>指定不同阶段如何联系</td>
+</tr>
+<tr>
+<td>两个阶段可以在后面汇合</td>
+<td>指标集有向</td>
+<td>允许比较不同阶段的元素</td>
+</tr>
+<tr>
+<td>传递结果与路线无关</td>
+<td><span class="tex">f_{jk}\circ f_{ij}=f_{ik}</span></td>
+<td>避免识别发生冲突</td>
+</tr>
+<tr>
+<td>到后面相等就算相同</td>
+<td>后续阶段相等的等价关系</td>
+<td>消除阶段带来的重复表示</td>
+</tr>
+</tbody></table></div>
+<hr>
+<p>现在可以严格构造直接极限。</p>
+<p>第一步，取所有集合的<strong>不交并</strong>：</p>
+<div class="tex">\bigsqcup_{i\in I}X_i.</div>
+<p>不交并的意思是：给每个元素附带一个阶段标签，把元素写成</p>
+<div class="tex">(i,x),\qquad x\in X_i.</div>
+<p>这样，即使两个阶段都有一个叫作 <span class="tex">x</span> 的元素，我们也暂时不认为它们相同。</p>
+<p>第二步，定义关系：</p>
+<div class="tex">(i,x)\sim(j,y)</div>
+<p>当且仅当存在 <span class="tex">k\geq i,j</span>，使得</p>
+<div class="tex">f_{ik}(x)=f_{jk}(y).</div>
+<p>这个关系是等价关系。</p>
+<p>其中传递性最值得看一下：如果 <span class="tex">x,y</span> 在某个后续阶段相等，<span class="tex">y,z</span> 在另一个后续阶段相等，利用有向性，可以再找一个共同的后续阶段。在那里三者相等，因此 <span class="tex">x,z</span> 也等价。</p>
+<p>第三步，取商集：</p>
+<div class="tex">\boxed{
+\varinjlim_{i\in I}X_i
+=
+\left(\bigsqcup_{i\in I}X_i\right)\big/\sim.
+}</div>
+<p>所以，直接极限里的一个元素，是一个等价类：</p>
+<div class="tex">[(i,x)].</div>
+<p>每个阶段都有一个自然映射：</p>
+<div class="tex">\iota_i:X_i\longrightarrow\varinjlim_i X_i,
+\qquad
+x\longmapsto[(i,x)].</div>
+<p>这些映射满足</p>
+<div class="tex">\boxed{\iota_j\circ f_{ij}=\iota_i.}</div>
+<p>也就是说，把元素直接送入直接极限，或者先传到后续阶段再送进去，得到同一个结果。</p>
+<hr>
+<p>这里有个容易误解的地方：<strong>自然映射 <span class="tex">\iota_i</span> 不一定是单射。</strong></p>
+<p>看一个极端但清楚的例子。每个阶段都取</p>
+<div class="tex">X_n=\{0,1\},</div>
+<p>但每次传递都使用常值映射：</p>
+<div class="tex">f_n(0)=0,\qquad f_n(1)=0.</div>
+<p>那么，同一阶段的 <span class="tex">0</span> 和 <span class="tex">1</span>，到了下一阶段就相等了。因此在直接极限中：</p>
+<div class="tex">[(n,0)]=[(n,1)].</div>
+<p>事实上，所有元素最终都被识别为同一个，直接极限只有一个元素。</p>
+<p>所以，直接极限并非总是“越来越大的集合”。它也可能不断合并信息。</p>
+<p>只有在开头那种嵌套包含的情况下，直接极限才直接表现为并集。</p>
+<hr>
+<p>接下来是它最重要的性质：<strong>万有性质</strong>。它说明为什么上述构造恰好完成了“统一所有阶段”的任务。</p>
+<p>记</p>
+<div class="tex">L=\varinjlim_i X_i.</div>
+<p>现在，假设另有一个集合 <span class="tex">Y</span>，并且每个阶段都有映射</p>
+<div class="tex">g_i:X_i\to Y.</div>
+<p>这些映射必须相容：</p>
+<div class="tex">g_j\circ f_{ij}=g_i
+\qquad(i\leq j).</div>
+<p>意思是：一个元素无论从原阶段送进 <span class="tex">Y</span>，还是先传到后续阶段再送进 <span class="tex">Y</span>，结果都一样。</p>
+<p>图中对于任意 <span class="tex">i\leq j</span>：</p>
+<div class="diagram"><img src="figures/dialogue-be3361f77addefc6.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    Xi[&quot;阶段 Xᵢ&quot;] --&gt;|&quot;fᵢⱼ&quot;| Xj[&quot;阶段 Xⱼ&quot;]
+    Xi --&gt;|&quot;ιᵢ&quot;| L[&quot;直接极限 L&quot;]
+    Xj --&gt;|&quot;ιⱼ&quot;| L
+    Xi --&gt;|&quot;gᵢ&quot;| Y[&quot;任意集合 Y&quot;]
+    Xj --&gt;|&quot;gⱼ&quot;| Y
+    L -.-&gt;|&quot;唯一的 h&quot;| Y
+</code></pre></div>
+<p>各条箭头的作用是：</p>
+<ul>
+<li><span class="tex">f_{ij}:X_i\to X_j</span>：把元素传到后续阶段；</li>
+<li><span class="tex">\iota_i:X_i\to L</span>：把元素送到它的等价类；</li>
+<li><span class="tex">g_i:X_i\to Y</span>：题设给定的相容映射；</li>
+<li><span class="tex">h:L\to Y</span>：需要构造的映射。</li>
+</ul>
+<p><strong>万有性质说：对每个这样的 <span class="tex">Y</span> 和相容映射族 <span class="tex">(g_i)</span>，存在唯一映射 <span class="tex">h</span>，使得</strong></p>
+<div class="tex">\boxed{h\circ\iota_i=g_i\qquad\text{对所有 }i.}</div>
+<p>“存在”为什么成立？直接定义：</p>
+<div class="tex">h([(i,x)])=g_i(x).</div>
+<p>这一定义不依赖代表元。因为如果</p>
+<div class="tex">(i,x)\sim(j,y),</div>
+<p>那么在某个共同后续阶段有</p>
+<div class="tex">f_{ik}(x)=f_{jk}(y).</div>
+<p>利用相容性：</p>
+<div class="tex">g_i(x)
+=g_k(f_{ik}(x))
+=g_k(f_{jk}(y))
+=g_j(y).</div>
+<p>“唯一”为什么成立？因为 <span class="tex">L</span> 中每个元素都来自某个阶段：</p>
+<div class="tex">[(i,x)]=\iota_i(x).</div>
+<p>所以条件 <span class="tex">h\circ\iota_i=g_i</span> 已经决定了 <span class="tex">h</span> 在每个元素上的值，没有别的选择。</p>
+<p>这就是图表“交换”的含义：从同一起点沿不同路径到达终点，得到相同结果。</p>
+<hr>
+<p>现在回到芽和茎，直接极限在这里就非常具体了。</p>
+<p>固定拓扑空间中的一点 <span class="tex">a</span>。对每个包含 <span class="tex">a</span> 的开邻域 <span class="tex">U</span>，考虑集合</p>
+<div class="tex">\mathcal F(U),</div>
+<p>例如 <span class="tex">U</span> 上的连续实值函数。</p>
+<p>如果</p>
+<div class="tex">V\subseteq U,</div>
+<p>就有一个限制映射：</p>
+<div class="tex">\rho_{UV}:\mathcal F(U)\to\mathcal F(V),
+\qquad
+f\longmapsto f|_V.</div>
+<p>注意箭头方向：</p>
+<div class="tex">\boxed{
+\text{邻域从大变小，函数通过限制映射向后传递。}
+}</div>
+<p>因此，我们把邻域的阶段顺序定义为：</p>
+<div class="tex">U\preceq V
+\quad\Longleftrightarrow\quad
+V\subseteq U.</div>
+<p>也就是：更小的邻域，算作更后的阶段。</p>
+<p>这组指标是有向的，因为任意两个包含 <span class="tex">a</span> 的开邻域 <span class="tex">U,V</span>，都有共同的后续阶段：</p>
+<div class="tex">W=U\cap V.</div>
+<p>它仍然是 <span class="tex">a</span> 的开邻域，而且同时包含在 <span class="tex">U,V</span> 中。</p>
+<p>现在按照直接极限的等价关系：</p>
+<div class="tex">(U,f)\sim(V,g)</div>
+<p>当且仅当存在更小的开邻域</p>
+<div class="tex">a\in W\subseteq U\cap V,</div>
+<p>使得</p>
+<div class="tex">f|_W=g|_W.</div>
+<p>这恰好就是“两个函数在 <span class="tex">a</span> 处具有相同的芽”的定义！</p>
+<p>所以：</p>
+<div class="tex">\boxed{
+\mathcal F_a
+=
+\varinjlim_{U\ni a}\mathcal F(U).
+}</div>
+<p>这里：</p>
+<ul>
+<li>直接极限中的一个元素，是一个芽；</li>
+<li>整个直接极限，是点 <span class="tex">a</span> 处的茎。</li>
+</ul>
+<p>例如，</p>
+<div class="tex">f(x)=x^2\quad(x\in\mathbb R),</div>
+<p>与</p>
+<div class="tex">g(x)=x^2\quad(x\in(-1,1))</div>
+<p>来自不同阶段。但把第一个函数限制到 <span class="tex">(-1,1)</span>，就得到第二个函数，因此它们代表同一个直接极限元素，即同一个芽。</p>
+<p>这个例子也说明：<strong>直接极限不要求底层定义域越来越大。它关心的是映射沿什么方向传递。</strong></p>
+<hr>
+<p>最后，把几个相近概念区分一下：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>核心做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>并集</td>
+<td>收集各集合中已有的元素</td>
+</tr>
+<tr>
+<td>不交并</td>
+<td>收集元素，并保留它们来自哪个集合的标签</td>
+</tr>
+<tr>
+<td>直接极限</td>
+<td>收集各阶段元素，再按后续映射识别</td>
+</tr>
+<tr>
+<td>逆极限</td>
+<td>选取各阶段的元素，要求它们组成相容的一整套数据</td>
+</tr>
+</tbody></table></div>
+<p>例如一个逆系统</p>
+<div class="tex">X_1\xleftarrow{p_1}X_2\xleftarrow{p_2}X_3\leftarrow\cdots</div>
+<p>的逆极限元素是一个序列：</p>
+<div class="tex">(x_1,x_2,x_3,\ldots),</div>
+<p>满足</p>
+<div class="tex">p_n(x_{n+1})=x_n.</div>
+<p>与之相比，直接极限中的元素总能用<strong>某一个阶段中的一个元素</strong>来表示。</p>
+<p>在更一般的范畴语言中，我们这里讨论的直接极限属于<strong>有向余极限</strong>；万有性质仍然适用，只是对象和映射可以换成群、模、环及相应的同态。</p>
+<p>你可以用三个小问题检查理解：</p>
+<ol>
+<li><p><strong>包含链 <span class="tex">\{1\}\subseteq\{1,2\}\subseteq\cdots</span> 中，数字 <span class="tex">1</span> 在每个阶段都出现，直接极限里有多少个“<span class="tex">1</span>”？</strong><br>一个。各阶段的表示通过包含映射被识别。</p>
+</li>
+<li><p><strong>两个元素在某个后续阶段相等，但起初不同，直接极限里是否相同？</strong><br>相同。这正是定义允许的识别。</p>
+</li>
+<li><p><strong>在函数芽的例子里，“到后续阶段相等”具体是什么意思？</strong><br>把函数限制到某个更小的公共邻域后，它们处处相等。</p>
+</li>
+</ol>
+<hr>
+<p><strong>提问</strong></p>
+<div class="tex">\varinjlim_i X_i,
+\qquad
+x\longmapsto[(i,x)].</div>
+<p> 这是什么，是直接极限吗</p>
+<p><strong>回答</strong></p>
+<p>是的，<strong><span class="tex">\varinjlim_i X_i</span> 表示直接极限</strong>；而下面的 <span class="tex">x\longmapsto[(i,x)]</span>，是在说明“怎样把某个阶段的元素送进直接极限”。</p>
+<p>完整地写，是：</p>
+<div class="tex">\boxed{
+\iota_i:X_i\longrightarrow\varinjlim_i X_i,
+\qquad
+x\longmapsto[(i,x)].
+}</div>
+<p>这是映射 <span class="tex">\iota_i</span> 的定义。逐项来看：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">X_i</span></td>
+<td>第 <span class="tex">i</span> 个阶段的集合</td>
+</tr>
+<tr>
+<td><span class="tex">\varinjlim_i X_i</span></td>
+<td>整个系统的直接极限</td>
+</tr>
+<tr>
+<td><span class="tex">x\in X_i</span></td>
+<td>第 <span class="tex">i</span> 个阶段中的一个元素</td>
+</tr>
+<tr>
+<td><span class="tex">(i,x)</span></td>
+<td>给元素 <span class="tex">x</span> 附上“来自阶段 <span class="tex">i</span>”的标签</td>
+</tr>
+<tr>
+<td><span class="tex">[(i,x)]</span></td>
+<td><span class="tex">(i,x)</span> 所属的等价类，是直接极限中的一个元素</td>
+</tr>
+<tr>
+<td><span class="tex">\iota_i</span></td>
+<td>把第 <span class="tex">i</span> 阶段的元素送入直接极限的自然映射</td>
+</tr>
+</tbody></table></div>
+<p>这里要区分两个箭头：</p>
+<div class="tex">\underbrace{X_i\longrightarrow\varinjlim_i X_i}_{\text{说明映射的定义域与陪域}},</div>
+<div class="tex">\underbrace{x\longmapsto[(i,x)]}_{\text{说明每个元素具体映到哪里}}.</div>
+<p>这与你熟悉的函数写法完全一样：</p>
+<div class="tex">f:\mathbb R\to\mathbb R,
+\qquad
+x\longmapsto x^2.</div>
+<p>前半句说 <span class="tex">f</span> 从实数集映到实数集，后半句说它把 <span class="tex">x</span> 映到 <span class="tex">x^2</span>。</p>
+<hr>
+<p>为什么这里映到的是<strong>等价类</strong>？</p>
+<p>因为直接极限的构造是：</p>
+<div class="tex">\varinjlim_i X_i
+=
+\left(\bigsqcup_i X_i\right)\big/\sim.</div>
+<p>先收集带阶段标签的元素，再将“传到某个共同后续阶段后相等”的元素认作同一个。</p>
+<p>例如：</p>
+<div class="tex">X_1=\{1\}\hookrightarrow X_2=\{1,2\}\hookrightarrow\cdots.</div>
+<p>第一阶段的 <span class="tex">1</span> 和第二阶段的 <span class="tex">1</span>，最初分别标记为</p>
+<div class="tex">(1,1),\qquad(2,1).</div>
+<p>但包含映射把前者传到后者，所以：</p>
+<div class="tex">[(1,1)]=[(2,1)].</div>
+<p>因此，</p>
+<div class="tex">\iota_1(1)=\iota_2(1).</div>
+<p><strong>直接极限是整个等价类集合；<span class="tex">\iota_i</span> 是进入这个集合的映射；<span class="tex">[(i,x)]</span> 是其中的一个元素。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<div class="tex">\boxed{
+\varinjlim_{i\in I}X_i
+}</div>
+<p>这一个又是啥，也是直接极限？</p>
+<p><strong>回答</strong></p>
+<p>对，<strong>也是直接极限，和前面的写法表示同一个东西</strong>：</p>
+<div class="tex">\boxed{
+\varinjlim_i X_i
+=
+\varinjlim_{i\in I}X_i
+}</div>
+<p>区别只是：右边明确写出了<strong>指标 <span class="tex">i</span> 来自集合 <span class="tex">I</span></strong>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">I</span></td>
+<td>用来标记各个阶段的指标集</td>
+</tr>
+<tr>
+<td><span class="tex">i\in I</span></td>
+<td><span class="tex">i</span> 是其中一个指标</td>
+</tr>
+<tr>
+<td><span class="tex">X_i</span></td>
+<td>指标 <span class="tex">i</span> 对应的对象</td>
+</tr>
+<tr>
+<td><span class="tex">\varinjlim_{i\in I}X_i</span></td>
+<td>对整个直接系统取直接极限</td>
+</tr>
+</tbody></table></div>
+<p>例如 <span class="tex">I=\{1,2,3,\ldots\}</span>，就表示对系统</p>
+<div class="tex">X_1\longrightarrow X_2\longrightarrow X_3\longrightarrow\cdots</div>
+<p>取直接极限。</p>
+<p>不过，<strong>直接极限由这些对象以及它们之间的映射共同决定</strong>。这个符号通常只写 <span class="tex">X_i</span>，把映射省略了。</p>
+<p>你写的 <code>\boxed{...}</code> 只是 LaTeX 的“加方框”命令，没有额外的数学含义。</p>
+<h2>重新讲层上同调</h2>
+<p><strong>提问</strong></p>
+<p>重新讲&#x20;</p>
+<ul>
+<li>Čech 上同调与层上同调。</li>
+</ul>
+<p><strong>回答</strong></p>
+<p>我们重新从头讲 <strong>Čech 上同调（Čech cohomology）与层上同调（sheaf cohomology）</strong>。</p>
+<p>这次按照数学定义的建立顺序来讲，不预先假设你已经理解 Čech 微分、上链、上闭链这些概念。</p>
+<p>核心思路是：</p>
+<p><strong>先理解层的局部截面如何拼接，再构造 Čech 上同调，最后解释为什么还需要层上同调，以及两者是什么关系。</strong></p>
+<h3>一、从层和截面开始</h3>
+<h4>1. 什么是层？</h4>
+<p>设 <span class="tex">X</span> 是一个拓扑空间，<span class="tex">\mathcal F</span> 是定义在 <span class="tex">X</span> 上的一个阿贝尔群层。</p>
+<p>对于每个开集 <span class="tex">U\subseteq X</span>，都有一个阿贝尔群：</p>
+<div class="tex">\mathcal F(U)</div>
+<p>它的元素称为 <span class="tex">U</span> 上的<strong>截面（section）</strong>。</p>
+<p>例如，考虑连续实值函数层：</p>
+<div class="tex">\mathcal F(U)=C(U,\mathbb R)</div>
+<p>这里 <span class="tex">\mathcal F(U)</span> 是所有从 <span class="tex">U</span> 到 <span class="tex">\mathbb R</span> 的连续函数组成的集合，并且以函数加法作为群运算。</p>
+<p>因此，截面可以是一个映射：</p>
+<div class="tex">s:U\longrightarrow \mathbb R</div>
+<p>更一般地，对于一个纤维丛，截面是从底空间到丛空间、满足投影条件的映射。但对于抽象层，截面只是 <span class="tex">\mathcal F(U)</span> 中的元素，不一定已经被实现成某种映射。</p>
+<h4>2. 截面的限制</h4>
+<p>如果</p>
+<div class="tex">V\subseteq U</div>
+<p>那么可以把 <span class="tex">U</span> 上的截面限制到 <span class="tex">V</span>：</p>
+<div class="tex">\rho^U_V:\mathcal F(U)\longrightarrow\mathcal F(V)</div>
+<p>通常记作：</p>
+<div class="tex">s\longmapsto s|_V</div>
+<p>例如：</p>
+<div class="tex">s(x)=x^2,\qquad x\in(-2,2)</div>
+<p>将其限制到 <span class="tex">V=(-1,1)</span>，得到的仍然是函数 <span class="tex">x^2</span>，但定义域变小了。</p>
+<p>限制映射必须满足：</p>
+<div class="tex">(s|_U)=s</div>
+<p>以及：</p>
+<div class="tex">(s|_V)|_W=s|_W,\qquad W\subseteq V\subseteq U</div>
+<h4>3. 层的拼接性质</h4>
+<p>现在用开集覆盖 <span class="tex">X</span>：</p>
+<div class="tex">X=\bigcup_{i\in I}U_i</div>
+<p>在每个 <span class="tex">U_i</span> 上选择一个截面：</p>
+<div class="tex">s_i\in\mathcal F(U_i)</div>
+<div class="diagram"><img src="figures/dialogue-b7ae17c0b2373c34.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 330 172&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;326&quot; height=&quot;168&quot; rx=&quot;10&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;.22&quot; /&gt;&lt;ellipse cx=&quot;125&quot; cy=&quot;83&quot; rx=&quot;86&quot; ry=&quot;62&quot; fill=&quot;#3b82f6&quot; fill-opacity=&quot;.16&quot; stroke=&quot;#3b82f6&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;ellipse cx=&quot;204&quot; cy=&quot;83&quot; rx=&quot;86&quot; ry=&quot;62&quot; fill=&quot;#eab308&quot; fill-opacity=&quot;.18&quot; stroke=&quot;#c68b0d&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;text x=&quot;80&quot; y=&quot;76&quot; font-size=&quot;15&quot; fill=&quot;#2563eb&quot; font-weight=&quot;600&quot;&gt;U₁&lt;/text&gt;&lt;text x=&quot;232&quot; y=&quot;76&quot; font-size=&quot;15&quot; fill=&quot;#a16207&quot; font-weight=&quot;600&quot;&gt;U₂&lt;/text&gt;&lt;text x=&quot;78&quot; y=&quot;97&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;s₁&lt;/text&gt;&lt;text x=&quot;239&quot; y=&quot;97&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;s₂&lt;/text&gt;&lt;text x=&quot;164&quot; y=&quot;67&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;U₁∩U₂&lt;/text&gt;&lt;text x=&quot;164&quot; y=&quot;94&quot; font-size=&quot;11&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;相容区域&lt;/text&gt;&lt;text x=&quot;164&quot; y=&quot;151&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;在重叠区域比较两个截面&lt;/text&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>注意：这些 <span class="tex">s_i</span> 可以任意选择，并不要求它们自动相容。</p>
+<p>如果要将它们拼接成一个全局截面，则必须满足：</p>
+<div class="tex">\boxed{
+s_i|_{U_i\cap U_j}
+=
+s_j|_{U_i\cap U_j}
+\quad \forall i,j
+}</div>
+<p>这就是<strong>相容条件</strong>。</p>
+<p>它要求任意两个有重叠区域的局部截面，在重叠区域上一致，而不只是存在一对满足条件。</p>
+<p>层公理保证：如果所有 <span class="tex">s_i</span> 相容，就存在唯一的全局截面 <span class="tex">s\in\mathcal F(X)</span>，满足</p>
+<div class="tex">s|_{U_i}=s_i</div>
+<p>这个拼接过程是理解 Čech 上同调的起点。</p>
+<hr>
+<h3>二、构造 Čech 上链群</h3>
+<p>现在假设 <span class="tex">\mathcal F</span> 是阿贝尔群层，给定一个固定开覆盖：</p>
+<div class="tex">\mathcal U=\{U_i\}_{i\in I}</div>
+<p>我们的目标是建立一系列阿贝尔群和它们之间的映射。</p>
+<h4>1. 零次上链群</h4>
+<p>定义：</p>
+<div class="tex">\boxed{
+\check C^0(\mathcal U,\mathcal F)
+=
+\prod_{i\in I}\mathcal F(U_i)
+}</div>
+<p>这里 <span class="tex">\prod</span> 是<strong>笛卡尔积</strong>，不是集合的并集，也不是群内元素的乘积。</p>
+<p>一个元素是一个按索引排列的族：</p>
+<div class="tex">s=(s_i)_{i\in I}</div>
+<p>其中：</p>
+<div class="tex">s_i\in\mathcal F(U_i)</div>
+<p>例如，若覆盖只有三个开集：</p>
+<div class="tex">\mathcal U=\{U_0,U_1,U_2\}</div>
+<p>那么：</p>
+<div class="tex">\check C^0
+=
+\mathcal F(U_0)\times
+\mathcal F(U_1)\times
+\mathcal F(U_2)</div>
+<p>元素是三元组：</p>
+<div class="tex">(s_0,s_1,s_2)</div>
+<p>为什么它是一个阿贝尔群？</p>
+<p>因为每个 <span class="tex">\mathcal F(U_i)</span> 都是阿贝尔群，我们可以定义逐分量加法：</p>
+<div class="tex">(s_i)_i+(t_i)_i=(s_i+t_i)_i</div>
+<p>零元为：</p>
+<div class="tex">(0)_i</div>
+<p>逆元为：</p>
+<div class="tex">-(s_i)_i=(-s_i)_i</div>
+<p>因此 <span class="tex">\check C^0</span> 自然是一个阿贝尔群。</p>
+<p><strong>注意：这里没有要求不同 <span class="tex">s_i</span> 之间相容。</strong></p>
+<h4>2. 一次上链群</h4>
+<p>接下来考虑任意两个开集的交集。</p>
+<p>定义：</p>
+<div class="tex">\boxed{
+\check C^1(\mathcal U,\mathcal F)
+=
+\prod_{i&lt;j}\mathcal F(U_i\cap U_j)
+}</div>
+<p>为了简化，我们为索引选择一个固定顺序，避免重复计算 <span class="tex">ij</span> 和 <span class="tex">ji</span>。</p>
+<p>其元素为：</p>
+<div class="tex">c=(c_{ij})_{i&lt;j}</div>
+<p>其中：</p>
+<div class="tex">c_{ij}\in\mathcal F(U_i\cap U_j)</div>
+<p>也就是说：</p>
+<ul>
+<li>零次上链：每个开集对应一个截面。</li>
+<li>一次上链：每一对开集的交集对应一个截面。</li>
+</ul>
+<p>例如有三个开集时：</p>
+<div class="tex">\check C^1
+=
+\mathcal F(U_0\cap U_1)
+\times
+\mathcal F(U_0\cap U_2)
+\times
+\mathcal F(U_1\cap U_2)</div>
+<p>一个元素为：</p>
+<div class="tex">(c_{01},c_{02},c_{12})</div>
+<h4>3. 二次上链群</h4>
+<p>同理，考虑三个开集的交集：</p>
+<div class="tex">\boxed{
+\check C^2(\mathcal U,\mathcal F)
+=
+\prod_{i&lt;j&lt;k}
+\mathcal F(U_i\cap U_j\cap U_k)
+}</div>
+<p>其中元素：</p>
+<div class="tex">c_{ijk}\in\mathcal F(U_i\cap U_j\cap U_k)</div>
+<p>依次推广：</p>
+<div class="tex">\boxed{
+\check C^p(\mathcal U,\mathcal F)
+=
+\prod_{i_0&lt;\cdots&lt;i_p}
+\mathcal F(U_{i_0}\cap\cdots\cap U_{i_p})
+}</div>
+<p>这称为 <strong><span class="tex">p</span> 次 Čech 上链群</strong>。</p>
+<p>这里有一个重要规律：</p>
+<div class="tex">\begin{aligned}
+\check C^0 &amp;: \text{单个开集}\\
+\check C^1 &amp;: \text{两个开集的交集}\\
+\check C^2 &amp;: \text{三个开集的交集}\\
+\check C^3 &amp;: \text{四个开集的交集}
+\end{aligned}</div>
+<hr>
+<h3>三、Čech 微分是什么？</h3>
+<p>现在已经有了一系列群：</p>
+<div class="tex">\check C^0,\quad
+\check C^1,\quad
+\check C^2,\quad\cdots</div>
+<p>我们还需要定义它们之间的映射：</p>
+<div class="tex">\check C^0
+\xrightarrow{\delta^0}
+\check C^1
+\xrightarrow{\delta^1}
+\check C^2
+\xrightarrow{\delta^2}
+\cdots</div>
+<p>这些映射就叫 <strong>Čech 微分</strong>，也称为余边界算子。</p>
+<h4>1. 零次 Čech 微分</h4>
+<p>给定：</p>
+<div class="tex">s=(s_i)_i\in\check C^0</div>
+<p>定义：</p>
+<div class="tex">\boxed{
+(\delta^0s)_{ij}
+=
+s_j|_{U_i\cap U_j}
+-
+s_i|_{U_i\cap U_j}
+}
+\qquad (i&lt;j)</div>
+<p>它做的事情很简单：</p>
+<p><strong>比较两个局部截面在交集上的差异。</strong></p>
+<p>例如：</p>
+<div class="tex">s=(s_0,s_1,s_2)</div>
+<p>则：</p>
+<div class="tex">\delta^0s=
+\left(
+s_1-s_0,\;
+s_2-s_0,\;
+s_2-s_1
+\right)</div>
+<p>这里每个差都在相应的交集上计算，限制符号被省略了。</p>
+<p>于是：</p>
+<div class="tex">\delta^0s=0</div>
+<p>当且仅当：</p>
+<div class="tex">s_i|_{U_i\cap U_j}
+=
+s_j|_{U_i\cap U_j}</div>
+<p>对于所有 <span class="tex">i,j</span> 都成立。</p>
+<p>这正好就是层的相容条件。</p>
+<p>所以：</p>
+<div class="tex">\boxed{
+\ker\delta^0
+=
+\text{所有相容的局部截面族}
+}</div>
+<p>根据层的拼接公理：</p>
+<div class="tex">\boxed{
+\ker\delta^0\cong\mathcal F(X)
+}</div>
+<p>这已经揭示了上同调与层的拼接性质之间的联系。</p>
+<h4>2. 一次 Čech 微分</h4>
+<p>考虑：</p>
+<div class="tex">c=(c_{ij})\in\check C^1</div>
+<p>定义：</p>
+<div class="tex">\boxed{
+(\delta^1c)_{ijk}
+=
+c_{jk}|_{U_{ijk}}
+-
+c_{ik}|_{U_{ijk}}
++
+c_{ij}|_{U_{ijk}}
+}</div>
+<p>其中：</p>
+<div class="tex">U_{ijk}=U_i\cap U_j\cap U_k,\qquad i&lt;j&lt;k</div>
+<p>所有项都先限制到同一个三重交集上再相加。</p>
+<p>例如只有三个开集：</p>
+<div class="tex">\delta^1(c_{01},c_{02},c_{12})
+=
+c_{12}-c_{02}+c_{01}</div>
+<p>这是在三重交集上计算的。</p>
+<p>为什么要采用这样的正负号？</p>
+<p>因为我们希望：</p>
+<div class="tex">\boxed{\delta^1\circ\delta^0=0}</div>
+<p>实际计算一下：</p>
+<div class="tex">\begin{aligned}
+(\delta^1\delta^0s)_{ijk}
+={}&amp;(s_k-s_j)\\
+&amp;-(s_k-s_i)\\
+&amp;+(s_j-s_i)\\
+={}&amp;0
+\end{aligned}</div>
+<p>全部抵消。</p>
+<p>同样地，对于更高次数：</p>
+<div class="tex">\boxed{\delta^{p+1}\circ\delta^p=0}</div>
+<p>这是上同调理论最重要的代数性质之一。</p>
+<hr>
+<h3>四、从 Čech 微分定义上同调</h3>
+<p>现在我们有一个上链复形（cochain complex）：</p>
+<p>为了让记号简洁，暂时把 <span class="tex">\check C^p(\mathcal U,\mathcal F)</span> 写成 <span class="tex">C^p</span>。</p>
+<p>因为：</p>
+<div class="tex">\delta^p\delta^{p-1}=0</div>
+<p>所以：</p>
+<div class="tex">\operatorname{im}\delta^{p-1}
+\subseteq
+\ker\delta^p</div>
+<p>于是可以定义商群。</p>
+<div class="tex">\boxed{
+\check H^p(\mathcal U,\mathcal F)
+=
+\frac{\ker\delta^p}
+{\operatorname{im}\delta^{p-1}}
+}</div>
+<p>这里：</p>
+<ul>
+<li><span class="tex">\ker\delta^p</span>：称为 <span class="tex">p</span> 次上闭链群。</li>
+<li><span class="tex">\operatorname{im}\delta^{p-1}</span>：称为 <span class="tex">p</span> 次上边界群。</li>
+<li>两者的商群：称为 <span class="tex">p</span> 次 Čech 上同调群。</li>
+</ul>
+<p>对于 <span class="tex">p=0</span>，约定来自 <span class="tex">C^{-1}=0</span> 的像为零。</p>
+<h4>1. 零次上同调</h4>
+<div class="tex">\check H^0(\mathcal U,\mathcal F)
+=
+\ker\delta^0</div>
+<p>前面已经证明：</p>
+<div class="tex">\boxed{
+\check H^0(\mathcal U,\mathcal F)
+\cong\mathcal F(X)
+}</div>
+<p>因此：</p>
+<p><strong>零次 Čech 上同调就是全局截面组成的群。</strong></p>
+<h4>2. 一次上同调</h4>
+<div class="tex">\boxed{
+\check H^1(\mathcal U,\mathcal F)
+=
+\frac{\ker\delta^1}{\operatorname{im}\delta^0}
+}</div>
+<p>具体含义如下。</p>
+<p>如果一个一次上链 <span class="tex">c=(c_{ij})</span> 满足：</p>
+<div class="tex">c_{jk}-c_{ik}+c_{ij}=0</div>
+<p>它就属于：</p>
+<div class="tex">\ker\delta^1</div>
+<p>这样的 <span class="tex">c</span> 称为一次上闭链。</p>
+<p>但是，有些一次上闭链实际上来自零次上链，即存在 <span class="tex">s_i</span>，使得：</p>
+<div class="tex">c_{ij}=s_j-s_i</div>
+<p>这种 <span class="tex">c</span> 属于：</p>
+<div class="tex">\operatorname{im}\delta^0</div>
+<p>我们认为这样的上闭链是<strong>平凡的</strong>。</p>
+<p>因此：</p>
+<div class="tex">\check H^1</div>
+<p>区分了哪些一次上闭链可以写成局部截面的差，哪些不可以。</p>
+<p>换句话说：</p>
+<div class="tex">\boxed{
+\check H^1
+\text{ 衡量满足一致性条件的局部差异数据，能否来自一组局部截面}
+}</div>
+<p>注意，这并不是说层中已经相容的局部截面可能无法拼接。层公理保证它们一定能拼接。这里研究的是更高一层的差异数据。</p>
+<hr>
+<h3>五、具体例子：圆周 <span class="tex">S^1</span> 的 Čech 上同调</h3>
+<p>考虑圆周：</p>
+<div class="tex">X=S^1</div>
+<p>以及整数常值层：</p>
+<div class="tex">\mathcal F=\underline{\mathbb Z}</div>
+<p>这里 <span class="tex">\underline{\mathbb Z}(U)</span> 是 <span class="tex">U</span> 上所有局部常值的整数值函数组成的群。</p>
+<p>将圆周用三个开弧覆盖，使每两个开弧的交集都是连通且非空的，但三个开弧没有公共交点。</p>
+<p>因为每个 <span class="tex">U_i</span> 和非空的两两交集都连通，所以：</p>
+<div class="tex">\mathcal F(U_i)\cong\mathbb Z</div>
+<p>并且：</p>
+<div class="tex">\mathcal F(U_i\cap U_j)\cong\mathbb Z</div>
+<p>因此：</p>
+<div class="tex">\check C^0=\mathbb Z^3</div>
+<div class="tex">\check C^1=\mathbb Z^3</div>
+<p>由于三重交集为空：</p>
+<div class="tex">\check C^2=0</div>
+<p>其中我们把零群写成 <span class="tex">0</span>。</p>
+<p>Čech 微分是：</p>
+<div class="tex">\delta^0(a,b,c)
+=
+(b-a,\;c-a,\;c-b)</div>
+<p>由于 <span class="tex">\delta^1</span> 的目标是零群：</p>
+<div class="tex">\ker\delta^1=\mathbb Z^3</div>
+<p>于是：</p>
+<div class="tex">\check H^1
+=
+\frac{\mathbb Z^3}{\operatorname{im}\delta^0}</div>
+<p>观察 <span class="tex">\delta^0</span> 的像，它恰好是满足：</p>
+<div class="tex">z=x+y</div>
+<p>的所有三元组 <span class="tex">(x,z,y)</span>。更直接地，令一次上链按 <span class="tex">(c_{01},c_{02},c_{12})</span> 排列，则像满足：</p>
+<div class="tex">c_{01}-c_{02}+c_{12}=0</div>
+<p>因此这个商群同构于：</p>
+<div class="tex">\boxed{
+\check H^1(\mathcal U,\underline{\mathbb Z})
+\cong\mathbb Z
+}</div>
+<p>这不是零群！</p>
+<p>它意味着：圆周上存在满足一次上闭链条件，但无法表示为一组局部截面差的一次上链。</p>
+<p>这个非平凡的整数上同调群反映了圆周存在一个环状的拓扑结构。</p>
+<hr>
+<h3>六、什么是层上同调？</h3>
+<p>现在进入第二部分。</p>
+<p>Čech 上同调的构造依赖于一个开覆盖：</p>
+<div class="tex">\mathcal U</div>
+<p>但是在层论中，我们希望定义一个直接关联于：</p>
+<div class="tex">(X,\mathcal F)</div>
+<p>而不依赖于某个特定开覆盖的上同调理论。</p>
+<p>这就是<strong>层上同调</strong>。</p>
+<p>它有一个更抽象的定义。</p>
+<h4>1. 全局截面函子</h4>
+<p>对于层 <span class="tex">\mathcal F</span>，考虑：</p>
+<div class="tex">\Gamma(X,\mathcal F)=\mathcal F(X)</div>
+<p>即取所有全局截面。</p>
+<p>这个操作可以看作一个函子：</p>
+<div class="tex">\Gamma(X,-):
+\operatorname{Sh}(X,\mathbf{Ab})
+\longrightarrow
+\mathbf{Ab}</div>
+<p>它把一个阿贝尔群层映射到一个阿贝尔群。</p>
+<p>这里 <span class="tex">\operatorname{Sh}(X,\mathbf{Ab})</span> 表示 <span class="tex">X</span> 上阿贝尔群层构成的范畴。</p>
+<p>问题是：</p>
+<p><strong>取全局截面不是一个正合函子。</strong></p>
+<p>更准确地说，它是左正合函子，但一般不是右正合函子。</p>
+<p>例如，对于层的短正合列：</p>
+<div class="tex">0\longrightarrow\mathcal F
+\longrightarrow\mathcal G
+\longrightarrow\mathcal H
+\longrightarrow0</div>
+<p>取全局截面后得到：</p>
+<div class="tex">0\longrightarrow\mathcal F(X)
+\longrightarrow\mathcal G(X)
+\longrightarrow\mathcal H(X)</div>
+<p>但最后一个映射：</p>
+<div class="tex">\mathcal G(X)\longrightarrow\mathcal H(X)</div>
+<p>不一定满射。</p>
+<p>这说明某些 <span class="tex">\mathcal H</span> 的全局截面可以在局部提升成 <span class="tex">\mathcal G</span> 的截面，却无法提升成 <span class="tex">\mathcal G</span> 的全局截面。</p>
+<p>层上同调就是系统研究这种障碍的工具。</p>
+<h4>2. 使用内射分解定义</h4>
+<p>取层 <span class="tex">\mathcal F</span> 的一个内射分解（injective resolution）：</p>
+<div class="tex">0\longrightarrow\mathcal F
+\longrightarrow\mathcal I^0
+\xrightarrow{d^0}
+\mathcal I^1
+\xrightarrow{d^1}
+\mathcal I^2
+\longrightarrow\cdots</div>
+<p>这里每个 <span class="tex">\mathcal I^p</span> 都是内射层，且序列正合。</p>
+<p>然后对各项取全局截面：</p>
+<div class="tex">\mathcal I^0(X)
+\xrightarrow{d^0}
+\mathcal I^1(X)
+\xrightarrow{d^1}
+\mathcal I^2(X)
+\longrightarrow\cdots</div>
+<p>计算这个上链复形的上同调。</p>
+<p>定义：</p>
+<div class="tex">\boxed{
+H^p(X,\mathcal F)
+=
+\frac{\ker\bigl(d^p:\mathcal I^p(X)\to\mathcal I^{p+1}(X)\bigr)}
+{\operatorname{im}\bigl(d^{p-1}:\mathcal I^{p-1}(X)\to\mathcal I^p(X)\bigr)}
+}</div>
+<p>对于零次，分母按零群处理。</p>
+<p>这就是 <strong><span class="tex">p</span> 次层上同调群</strong>。</p>
+<p>在同构意义下，结果不依赖于所选择的内射分解。</p>
+<p>也可以使用右导出函子的语言：</p>
+<div class="tex">\boxed{
+H^p(X,\mathcal F)=R^p\Gamma(X,\mathcal F)
+}</div>
+<p>其中：</p>
+<div class="tex">H^0(X,\mathcal F)=\mathcal F(X)</div>
+<hr>
+<h3>七、Čech 上同调与层上同调有什么关系？</h3>
+<p>这是最关键的一部分。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>比较</th>
+<th>Čech 上同调</th>
+<th>层上同调</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>出发点</td>
+<td>开覆盖及交集</td>
+<td>全局截面函子</td>
+</tr>
+<tr>
+<td>构造方法</td>
+<td>Čech 上链复形</td>
+<td>内射分解与导出函子</td>
+</tr>
+<tr>
+<td>零次上同调</td>
+<td>全局截面</td>
+<td>全局截面</td>
+</tr>
+<tr>
+<td>计算特点</td>
+<td>通常比较具体</td>
+<td>定义更加抽象</td>
+</tr>
+<tr>
+<td>是否需要开覆盖</td>
+<td>需要</td>
+<td>定义上不需要</td>
+</tr>
+</tbody></table></div>
+<p>固定开覆盖 <span class="tex">\mathcal U</span> 计算出的：</p>
+<div class="tex">\check H^p(\mathcal U,\mathcal F)</div>
+<p>一般不一定等于：</p>
+<div class="tex">H^p(X,\mathcal F)</div>
+<p>所以我们进一步考虑开覆盖的加细（refinement）。</p>
+<p>对于所有开覆盖，形成一个有向系统，并取直极限：</p>
+<div class="tex">\boxed{
+\check H^p(X,\mathcal F)
+=
+\varinjlim_{\mathcal U}
+\check H^p(\mathcal U,\mathcal F)
+}</div>
+<p>这才是不依赖某一个固定覆盖的 Čech 上同调。</p>
+<p>它与层上同调之间有自然比较映射：</p>
+<div class="tex">\check H^p(X,\mathcal F)
+\longrightarrow
+H^p(X,\mathcal F)</div>
+<p>在适当条件下，它是同构。</p>
+<p>例如：</p>
+<ul>
+<li>当 <span class="tex">X</span> 是仿紧 Hausdorff 空间时，对阿贝尔群层，两种上同调自然同构。</li>
+<li>如果某个开覆盖 <span class="tex">\mathcal U</span> 的所有非空有限交集对 <span class="tex">\mathcal F</span> 都是上同调无环的，即它们的正次数层上同调均为零，那么直接使用这个覆盖计算的 Čech 上同调就同构于层上同调。这种覆盖称为 Leray 覆盖（相对于 <span class="tex">\mathcal F</span>）。</li>
+</ul>
+<p>因此，在许多常见的拓扑空间和几何空间中，我们可以通过 Čech 上同调来计算层上同调。</p>
+<p>例如：</p>
+<div class="tex">\boxed{
+H^0(S^1,\underline{\mathbb Z})\cong\mathbb Z
+}</div>
+<div class="tex">\boxed{
+H^1(S^1,\underline{\mathbb Z})\cong\mathbb Z
+}</div>
+<p>这与前面圆周的 Čech 计算结果一致。</p>
+<hr>
+<h3>八、将整个逻辑串起来</h3>
+<p><strong>层 <span class="tex">\mathcal F</span></strong></p>
+<p>每个开集 <span class="tex">U</span> 对应截面群 <span class="tex">\mathcal F(U)</span></p>
+<p><strong>选择开覆盖 <span class="tex">\mathcal U=\{U_i\}</span></strong></p>
+<p>研究开集及其交集上的截面</p>
+<p><strong>构造 Čech 上链复形</strong></p>
+<span class="tex">\check C^0\xrightarrow{\delta^0}\check C^1\xrightarrow{\delta^1}\check C^2\to\cdots</span>
+<p><strong>计算核与像的商群</strong></p>
+<span class="tex">\check H^p=\ker\delta^p/\operatorname{im}\delta^{p-1}</span>
+<p><strong>在适当条件下得到层上同调</strong></p>
+<span class="tex">H^p(X,\mathcal F)</span>
+<p>最后要区分三个不同层次：</p>
+<ol>
+<li><strong>层公理</strong>：相容的局部截面一定能够唯一拼接成全局截面。</li>
+<li><strong>Čech 上同调</strong>：通过重叠区域上的上链和余边界算子，研究更高阶的局部数据及其障碍。</li>
+<li><strong>层上同调</strong>：从全局截面函子的右导出函子出发，定义一种不依赖具体开覆盖的上同调理论。</li>
+</ol>
+<p>理解这三个层次之后，还有一个特别值得深入的问题：</p>
+<p><strong>为什么局部截面已经满足层的拼接公理了，层上同调 <span class="tex">H^1(X,\mathcal F)</span> 却仍然可能不为零？</strong></p>
+<p>这个问题的答案涉及“局部截面的拼接”和“局部提升的拼接”的区别，也是理解层上同调真正意义的关键。</p>
+<h2>讲解上同调长正合列</h2>
+<p><strong>提问</strong></p>
+<p>讲解&#x20;</p>
+<ul>
+<li>上同调长正合列。</li>
+</ul>
+<p><strong>回答</strong></p>
+<h3>上同调长正合列（Long Exact Sequence in Cohomology）</h3>
+<p><strong>上同调长正合列是代数拓扑、同调代数和层上同调中非常重要的工具。</strong></p>
+<p>它的核心思想是：</p>
+<blockquote>
+<p>如果三个上链复形之间构成一个短正合列，那么它们的上同调群之间会形成一个长正合列。</p>
+</blockquote>
+<p>我们从基本定义开始，逐步解释它为什么成立，以及它在 Čech 上同调和层上同调中的意义。</p>
+<h4>一、先理解什么是正合列</h4>
+<p>设有一列阿贝尔群及群同态：</p>
+<div class="tex">A\xrightarrow{f}B\xrightarrow{g}C</div>
+<p>如果满足</p>
+<div class="tex">\boxed{\operatorname{Im}f=\ker g}</div>
+<p>就称这个序列在 <span class="tex">B</span> 处是<strong>正合的（exact）</strong>。</p>
+<p>也就是说：</p>
+<ul>
+<li>所有从 <span class="tex">A</span> 映射到 <span class="tex">B</span> 的元素，恰好是被 <span class="tex">g</span> 映射为零的元素。</li>
+<li>不仅要求 <span class="tex">g\circ f=0</span>，还要求所有被 <span class="tex">g</span> 映射为零的元素都来自 <span class="tex">A</span>。</li>
+</ul>
+<h5>1. 短正合列</h5>
+<p>最典型的形式是：</p>
+<div class="tex">\boxed{
+0\longrightarrow A
+\xrightarrow{f}B
+\xrightarrow{g}C
+\longrightarrow0
+}</div>
+<p>其中：</p>
+<ol>
+<li><span class="tex">f</span> 是单射；</li>
+<li><span class="tex">g</span> 是满射；</li>
+<li><span class="tex">\operatorname{Im}f=\ker g</span>。</li>
+</ol>
+<p>因此：</p>
+<div class="tex">C\cong B/f(A)</div>
+<p>例如：</p>
+<div class="tex">0\longrightarrow\mathbb Z
+\xrightarrow{\times2}\mathbb Z
+\xrightarrow{\bmod2}\mathbb Z/2\mathbb Z
+\longrightarrow0</div>
+<p>这是一个短正合列。</p>
+<p>因为第二个 <span class="tex">\mathbb Z</span> 中所有被模 2 映射为零的元素，恰好是第一个 <span class="tex">\mathbb Z</span> 通过乘 2 映射得到的偶数。</p>
+<h4>二、什么是上链复形</h4>
+<p>先回忆上同调的定义。</p>
+<p>一个上链复形（cochain complex）是这样的结构：</p>
+<div class="tex">C^0\xrightarrow{d^0}C^1
+\xrightarrow{d^1}C^2
+\xrightarrow{d^2}C^3\longrightarrow\cdots</div>
+<p>其中每个 <span class="tex">C^n</span> 都是阿贝尔群，每个 <span class="tex">d^n</span> 都是群同态，并满足：</p>
+<div class="tex">\boxed{d^{n+1}\circ d^n=0}</div>
+<p>因此：</p>
+<div class="tex">\operatorname{Im}d^{n-1}\subseteq\ker d^n</div>
+<p>定义：</p>
+<ul>
+<li><span class="tex">Z^n=\ker d^n</span>，称为 <span class="tex">n</span> 阶上闭链群（cocycles）。</li>
+<li><span class="tex">B^n=\operatorname{Im}d^{n-1}</span>，称为 <span class="tex">n</span> 阶上边界群（coboundaries）。</li>
+</ul>
+<p>第 <span class="tex">n</span> 阶上同调群为：</p>
+<div class="tex">\boxed{
+H^n(C^\bullet)
+=
+\frac{\ker d^n}{\operatorname{Im}d^{n-1}}
+=
+\frac{Z^n}{B^n}
+}</div>
+<p>直观地说，上同调研究的是：</p>
+<p><strong>哪些满足 <span class="tex">d\alpha=0</span> 的元素，不能写成 <span class="tex">\alpha=d\beta</span> 的形式。</strong></p>
+<h4>三、从短正合列构造长正合列</h4>
+<p>假设现在有三个上链复形：</p>
+<div class="tex">A^\bullet,\quad B^\bullet,\quad C^\bullet</div>
+<p>它们之间存在一个短正合列：</p>
+<div class="tex">\boxed{
+0\longrightarrow A^\bullet
+\xrightarrow{i}B^\bullet
+\xrightarrow{p}C^\bullet
+\longrightarrow0
+}</div>
+<p>这意味着对于每个次数 <span class="tex">n</span>，都有短正合列：</p>
+<div class="tex">0\longrightarrow A^n
+\xrightarrow{i^n}B^n
+\xrightarrow{p^n}C^n
+\longrightarrow0</div>
+<p>并且所有映射与微分 <span class="tex">d</span> 相容。</p>
+<p>可以用下面的交换图表示：</p>
+<p>横向是短正合列，纵向是上链复形的微分。交换性意味着先向右再向下，等于先向下再向右。</p>
+<p><strong>关键定理：</strong> 由上述短正合列，可以得到上同调群之间的长正合列：</p>
+<div class="tex">\boxed{
+\begin{aligned}
+0\longrightarrow&amp;
+H^0(A)
+\xrightarrow{i_*}H^0(B)
+\xrightarrow{p_*}H^0(C)\\
+\xrightarrow{\delta^0}&amp;
+H^1(A)
+\xrightarrow{i_*}H^1(B)
+\xrightarrow{p_*}H^1(C)\\
+\xrightarrow{\delta^1}&amp;
+H^2(A)
+\xrightarrow{i_*}H^2(B)
+\xrightarrow{p_*}H^2(C)\\
+\xrightarrow{\delta^2}&amp;
+H^3(A)\longrightarrow\cdots
+\end{aligned}
+}</div>
+<p>注意这里出现了一种新的映射：</p>
+<div class="tex">\boxed{
+\delta^n:H^n(C)\longrightarrow H^{n+1}(A)
+}</div>
+<p>它叫作<strong>连接同态（connecting homomorphism）</strong>。</p>
+<p>它非常重要，因为它连接了不同次数的上同调群。</p>
+<h4>四、连接同态 <span class="tex">\delta^n</span> 是怎么构造出来的？</h4>
+<p>这是理解长正合列的关键。</p>
+<p>我们从一个上同调类开始：</p>
+<div class="tex">[c]\in H^n(C)</div>
+<p>其中 <span class="tex">c\in C^n</span> 满足：</p>
+<div class="tex">d_Cc=0</div>
+<p>现在构造 <span class="tex">\delta^n([c])</span>。</p>
+<div class="diagram"><img src="figures/dialogue-5ee53f5f80d7a666.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 224&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g fill=&quot;currentColor&quot; font-size=&quot;15&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;53&quot; y=&quot;39&quot;&gt;Aⁿ&lt;/text&gt;&lt;text x=&quot;173&quot; y=&quot;39&quot;&gt;Bⁿ&lt;/text&gt;&lt;text x=&quot;290&quot; y=&quot;39&quot;&gt;Cⁿ&lt;/text&gt;&lt;text x=&quot;53&quot; y=&quot;180&quot;&gt;Aⁿ⁺¹&lt;/text&gt;&lt;text x=&quot;173&quot; y=&quot;180&quot;&gt;Bⁿ⁺¹&lt;/text&gt;&lt;text x=&quot;290&quot; y=&quot;180&quot;&gt;Cⁿ⁺¹&lt;/text&gt;&lt;/g&gt;&lt;g stroke=&quot;currentColor&quot; stroke-width=&quot;1.1&quot; opacity=&quot;.38&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M 72 34 H 147 M 191 34 H 270 M 72 174 H 147 M 191 174 H 270&quot; /&gt;&lt;path d=&quot;M 53 53 V 153 M 173 53 V 153 M 290 53 V 153&quot; /&gt;&lt;/g&gt;&lt;g stroke=&quot;#0284c7&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M 271 52 L 197 52 m 7 -5 l -7 5 l 7 5&quot; /&gt;&lt;path d=&quot;M 179 66 V 135 m -5 -6 l 5 6 l 5 -6&quot; /&gt;&lt;path d=&quot;M 150 158 H 78 m 6 -5 l -6 5 l 6 5&quot; /&gt;&lt;/g&gt;&lt;g fill=&quot;#0284c7&quot; font-size=&quot;13&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;230&quot; y=&quot;44&quot;&gt;提升&lt;/text&gt;&lt;text x=&quot;199&quot; y=&quot;105&quot;&gt;dᵦ&lt;/text&gt;&lt;text x=&quot;114&quot; y=&quot;151&quot;&gt;逆像&lt;/text&gt;&lt;/g&gt;&lt;g fill=&quot;currentColor&quot; font-size=&quot;14&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;290&quot; y=&quot;67&quot;&gt;c&lt;/text&gt;&lt;text x=&quot;173&quot; y=&quot;82&quot;&gt;b&lt;/text&gt;&lt;text x=&quot;173&quot; y=&quot;201&quot;&gt;dᵦb&lt;/text&gt;&lt;text x=&quot;53&quot; y=&quot;201&quot;&gt;a&lt;/text&gt;&lt;/g&gt;&lt;g font-size=&quot;12&quot; fill=&quot;currentColor&quot; opacity=&quot;.65&quot; text-anchor=&quot;middle&quot;&gt;&lt;text x=&quot;169&quot; y=&quot;219&quot;&gt;i(a) = dᵦb&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>连接同态的构造：先提升到 B，再应用微分，最后通过 A 的嵌入取逆像。</p>
+<h5>第一步：把 <span class="tex">c</span> 提升到 <span class="tex">B^n</span></h5>
+<p>由于</p>
+<div class="tex">p^n:B^n\longrightarrow C^n</div>
+<p>是满射，我们可以找到 <span class="tex">b\in B^n</span>，使得：</p>
+<div class="tex">p^n(b)=c</div>
+<h5>第二步：对 <span class="tex">b</span> 求微分</h5>
+<p>考虑：</p>
+<div class="tex">d_Bb\in B^{n+1}</div>
+<p>因为映射与微分相容，所以：</p>
+<div class="tex">p^{n+1}(d_Bb)
+=d_C(p^n(b))
+=d_Cc
+=0</div>
+<p>因此：</p>
+<div class="tex">d_Bb\in\ker p^{n+1}</div>
+<p>利用短正合列的正合性：</p>
+<div class="tex">\ker p^{n+1}=\operatorname{Im}i^{n+1}</div>
+<p>所以存在唯一的 <span class="tex">a\in A^{n+1}</span>，使得：</p>
+<div class="tex">i^{n+1}(a)=d_Bb</div>
+<h5>第三步：证明 <span class="tex">a</span> 是上闭链</h5>
+<p>由交换性：</p>
+<div class="tex">i^{n+2}(d_Aa)
+=d_B(i^{n+1}(a))
+=d_B^2b=0</div>
+<p>又因为 <span class="tex">i^{n+2}</span> 是单射，因此：</p>
+<div class="tex">d_Aa=0</div>
+<p>所以 <span class="tex">a</span> 确实代表一个上同调类：</p>
+<div class="tex">[a]\in H^{n+1}(A)</div>
+<p>最终定义：</p>
+<div class="tex">\boxed{
+\delta^n([c])=[a]
+}</div>
+<p>还可以证明，虽然提升 <span class="tex">b</span> 的选择不唯一，但最终得到的上同调类 <span class="tex">[a]</span> 与这些选择无关。因此 <span class="tex">\delta^n</span> 是良定义的群同态。</p>
+<h4>五、为什么它叫作长「正合」列？</h4>
+<p>这里不只是把上同调群连接起来。</p>
+<p><strong>它要求在每一个上同调群处，都满足前一个映射的像等于后一个映射的核。</strong></p>
+<p>例如考虑：</p>
+<div class="tex">H^n(B)\xrightarrow{p_*}H^n(C)
+\xrightarrow{\delta^n}H^{n+1}(A)</div>
+<p>在 <span class="tex">H^n(C)</span> 处正合，意味着：</p>
+<div class="tex">\boxed{
+\operatorname{Im}p_*=\ker\delta^n
+}</div>
+<p>它有什么含义？</p>
+<p>如果：</p>
+<div class="tex">[c]\in H^n(C)</div>
+<p>且</p>
+<div class="tex">\delta^n([c])=0</div>
+<p>那么存在一个 <span class="tex">[b]\in H^n(B)</span>，使得：</p>
+<div class="tex">p_*([b])=[c]</div>
+<p>反过来也成立。</p>
+<p>因此可以把连接同态理解为：</p>
+<p><strong><span class="tex">\delta^n([c])</span> 衡量一个上同调类能否提升为 <span class="tex">B</span> 中的上同调类。</strong></p>
+<p>需要注意：每个 <span class="tex">c\in C^n</span> 都能提升为 <span class="tex">B^n</span> 中的元素，但提升后的元素不一定是上闭链。这正是连接同态检测的障碍。</p>
+<h4>六、一个具体例子：区间的相对上同调</h4>
+<p>取：</p>
+<div class="tex">X=[0,1],\qquad A=\{0,1\}</div>
+<p>考虑奇异上同调，系数取 <span class="tex">\mathbb Z</span>。</p>
+<p>由于区间是可缩空间：</p>
+<div class="tex">H^0(X)\cong\mathbb Z,\qquad H^1(X)=0</div>
+<p>而 <span class="tex">A</span> 有两个连通分支：</p>
+<div class="tex">H^0(A)\cong\mathbb Z\oplus\mathbb Z</div>
+<p>由空间对 <span class="tex">(X,A)</span> 的相对上链复形短正合列，可以得到：</p>
+<div class="tex">0\longrightarrow H^0(X,A)
+\longrightarrow H^0(X)
+\longrightarrow H^0(A)
+\xrightarrow{\delta}
+H^1(X,A)
+\longrightarrow H^1(X)</div>
+<p>代入已知结果：</p>
+<div class="tex">\boxed{
+0\longrightarrow0
+\longrightarrow\mathbb Z
+\xrightarrow{f}\mathbb Z^2
+\xrightarrow{\delta}H^1(X,A)
+\longrightarrow0
+}</div>
+<p>其中：</p>
+<div class="tex">f(n)=(n,n)</div>
+<p>因为区间上的常值函数限制到两个端点后，仍然具有相同的值。</p>
+<p>正合性告诉我们：</p>
+<div class="tex">H^1(X,A)
+\cong
+\mathbb Z^2/\{(n,n):n\in\mathbb Z\}
+\cong\mathbb Z</div>
+<p>连接同态可以具体写成：</p>
+<div class="tex">\boxed{
+\delta(a,b)=b-a
+}</div>
+<p>这里把 <span class="tex">H^1(X,A)</span> 通过一个自然选定的生成元识别为 <span class="tex">\mathbb Z</span>。</p>
+<p>例如：</p>
+<div class="tex">\delta(3,3)=0</div>
+<p>但：</p>
+<div class="tex">\delta(3,5)=2</div>
+<p>直观地说，两个端点上的取值只有在相等时，才能扩张成整个连通区间上的局部常值函数。</p>
+<p>这个例子展示了为什么长正合列有用：<strong>我们不用直接计算复杂的相对上同调，也能够求出它。</strong></p>
+<h4>七、长正合列与层上同调的关系</h4>
+<p>你前面正在学习 Čech 上同调和层上同调，这里有一个特别重要的应用。</p>
+<p>假设有一个层的短正合列：</p>
+<div class="tex">\boxed{
+0\longrightarrow\mathcal F'
+\xrightarrow{i}\mathcal F
+\xrightarrow{p}\mathcal F''
+\longrightarrow0
+}</div>
+<p>那么可以诱导出层上同调的长正合列：</p>
+<div class="tex">\begin{aligned}
+0\longrightarrow&amp;
+H^0(X,\mathcal F')
+\longrightarrow H^0(X,\mathcal F)
+\longrightarrow H^0(X,\mathcal F'')\\
+\xrightarrow{\delta^0}&amp;
+H^1(X,\mathcal F')
+\longrightarrow H^1(X,\mathcal F)
+\longrightarrow H^1(X,\mathcal F'')\\
+\xrightarrow{\delta^1}&amp;
+H^2(X,\mathcal F')
+\longrightarrow\cdots
+\end{aligned}</div>
+<p>注意：</p>
+<div class="tex">H^0(X,\mathcal F)=\mathcal F(X)</div>
+<p>即零阶层上同调就是全局截面群。</p>
+<p>因此开头可以写成：</p>
+<div class="tex">\boxed{
+\begin{aligned}
+0\longrightarrow&amp;
+\mathcal F'(X)
+\longrightarrow\mathcal F(X)
+\longrightarrow\mathcal F''(X)\\
+\xrightarrow{\delta^0}&amp;
+H^1(X,\mathcal F')
+\longrightarrow\cdots
+\end{aligned}
+}</div>
+<h5>连接同态在层论中的直观意义</h5>
+<p>给定一个全局截面：</p>
+<div class="tex">s\in\mathcal F''(X)</div>
+<p>我们想知道能否找到一个全局截面：</p>
+<div class="tex">t\in\mathcal F(X),\qquad p(t)=s</div>
+<p>这里有一个关键区别：</p>
+<p><strong>层的满射只保证局部能够提升，不保证全局能够提升。</strong></p>
+<p>取一个开覆盖：</p>
+<div class="tex">X=\bigcup_iU_i</div>
+<p>因为局部可以提升，所以在每个 <span class="tex">U_i</span> 上能找到：</p>
+<div class="tex">t_i\in\mathcal F(U_i)</div>
+<p>使得：</p>
+<div class="tex">p(t_i)=s|_{U_i}</div>
+<p>问题在于，不同开集上的 <span class="tex">t_i</span> 不一定能粘合起来。</p>
+<p>在交集上：</p>
+<div class="tex">p(t_j-t_i)=0</div>
+<p>因此：</p>
+<div class="tex">t_j-t_i</div>
+<p>通过 <span class="tex">\mathcal F'</span> 的嵌入，可以看作 <span class="tex">\mathcal F'(U_i\cap U_j)</span> 中的元素。</p>
+<p>令：</p>
+<div class="tex">a_{ij}=t_j-t_i</div>
+<p>这里省略了从 <span class="tex">\mathcal F</span> 中取 <span class="tex">\mathcal F'</span> 逆像的记号。</p>
+<p>在三重交集上：</p>
+<div class="tex">a_{jk}-a_{ik}+a_{ij}=0</div>
+<p>这正是 Čech 1-上闭链条件！</p>
+<p>因此：</p>
+<div class="tex">(a_{ij})\in\check Z^1(\mathcal U,\mathcal F')</div>
+<p>它给出了一个上同调类：</p>
+<div class="tex">[a_{ij}]\in H^1(X,\mathcal F')</div>
+<p>在适当的 Čech 表示下，这个类就是：</p>
+<div class="tex">\boxed{
+\delta^0(s)=[a_{ij}]
+}</div>
+<p>也就是说，连接同态可以理解为：</p>
+<p><strong>把局部提升之间的不一致，转化成一个一阶上同调类。</strong></p>
+<p>并且：</p>
+<div class="tex">\boxed{
+\delta^0(s)=0
+\iff
+s\text{ 能够提升为 }\mathcal F(X)\text{ 中的全局截面}
+}</div>
+<p>这就是层上同调在处理局部与整体问题时如此有用的原因。</p>
+<p>严格来说，对任意短正合层列，直接取每个开集上的截面不一定仍得到短正合列；上述 Čech 构造适用于局部提升并能表示相应层上同调类的情形。一般性的层上同调长正合列可以通过内射分解来构造。</p>
+<hr>
+<h4>八、总结</h4>
+<p>上同调长正合列有三个关键层次：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>核心内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代数基础</td>
+<td>正合性意味着 <span class="tex">\operatorname{Im}f=\ker g</span></td>
+</tr>
+<tr>
+<td>上同调构造</td>
+<td>上链复形的短正合列诱导上同调群的长正合列</td>
+</tr>
+<tr>
+<td>几何意义</td>
+<td>连接同态衡量提升或粘合的障碍</td>
+</tr>
+</tbody></table></div>
+<p>最值得记住的是这个结构：</p>
+<div class="tex">\boxed{
+\cdots\longrightarrow
+H^n(A)\longrightarrow
+H^n(B)\longrightarrow
+H^n(C)
+\xrightarrow{\delta^n}
+H^{n+1}(A)\longrightarrow\cdots
+}</div>
+<p>以及：</p>
+<div class="tex">\boxed{
+\delta^n:\text{第 }n\text{ 阶的提升障碍}
+\longrightarrow
+\text{第 }n+1\text{ 阶上同调}
+}</div>
+<p><strong>接下来最值得深入的问题是：为什么连接同态会使上同调的次数增加 1？</strong> 这背后实际上是上链复形的微分 <span class="tex">d:C^n\to C^{n+1}</span> 的作用；弄清这一点，就能进一步理解蛇引理（Snake Lemma），它正是构造连接同态的基础。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-dolbeault" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-dolbeault">周期边界与 Dolbeault 障碍</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

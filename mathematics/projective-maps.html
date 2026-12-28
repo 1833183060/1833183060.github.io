@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>射影空间与有理映射 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item here" href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　04 </div>
+   <h1>射影空间与有理映射</h1>
+   <h2>定义仿射与射影空间</h2>
+<p><strong>提问</strong></p>
+<p>仿射空间和射影空间 怎么定义的</p>
+<p><strong>回答</strong></p>
+<p>设 <span class="tex">k</span> 是一个域，比如 <span class="tex">\mathbb R</span> 或 <span class="tex">\mathbb C</span>。<strong>仿射空间的点可以用向量平移，射影空间的点则是向量空间里经过原点的一维子空间。</strong></p>
+<h4>1. 仿射空间</h4>
+<p>一个以向量空间 <span class="tex">V</span> 为<strong>平移空间</strong>的仿射空间，是一个非空的点集 <span class="tex">A</span>，带有平移运算</p>
+<div class="tex">A\times V\longrightarrow A,\qquad (P,v)\longmapsto P+v,</div>
+<p>满足以下条件。</p>
+<ol>
+<li><span class="tex">P+0=P</span>，且 <span class="tex">(P+u)+v=P+(u+v)</span>。</li>
+<li>对任意两点 <span class="tex">P,Q\in A</span>，存在唯一的 <span class="tex">v\in V</span>，使得 <span class="tex">P+v=Q</span>。</li>
+</ol>
+<p>第二条说的是，从 <span class="tex">P</span> 到 <span class="tex">Q</span> 的<strong>位移向量</strong>是唯一的，记作 <span class="tex">Q-P</span>。所以，<strong>点减点得到向量，点加向量得到点</strong>。</p>
+<p>如果选定一点 <span class="tex">O</span> 为原点，就可以用向量 <span class="tex">P-O</span> 表示点 <span class="tex">P</span>。再给 <span class="tex">V</span> 选一组基，每个点就有了坐标 <span class="tex">(x_1,\ldots,x_n)</span>。因此，标准的 <span class="tex">n</span> 维仿射空间写作</p>
+<div class="tex">\mathbb A^n(k)=k^n.</div>
+<p>这里 <span class="tex">k^n</span> 是点的坐标集合。抽象的仿射空间本身没有指定原点。</p>
+<h4>2. 射影空间</h4>
+<p><span class="tex">n</span> 维射影空间 <span class="tex">\mathbb P^n(k)</span> 定义为 <strong><span class="tex">k^{n+1}</span> 中所有一维线性子空间的集合</strong>。</p>
+<p>每个非零向量 <span class="tex">x=(x_0,\ldots,x_n)</span> 张成一条经过原点的直线 <span class="tex">kx</span>。我们把这整条直线看成射影空间中的<strong>一个点</strong>，记作</p>
+<div class="tex">[x_0:x_1:\cdots:x_n].</div>
+<p>同一条直线上的非零向量只差一个非零倍数，所以</p>
+<div class="tex">[x_0:\cdots:x_n]=[\lambda x_0:\cdots:\lambda x_n]
+\qquad(\lambda\in k^\times).</div>
+<p>这种写法叫作<strong>齐次坐标</strong>。例如，在 <span class="tex">\mathbb P^2(\mathbb R)</span> 里，<span class="tex">[1:2:3]</span> 和 <span class="tex">[2:4:6]</span> 是同一个点。</p>
+<h4>3. 仿射空间怎样放进射影空间？</h4>
+<p>把 <span class="tex">\mathbb A^n(k)</span> 中的点送到</p>
+<div class="tex">(x_1,\ldots,x_n)\longmapsto [1:x_1:\cdots:x_n].</div>
+<p>它的像正好是射影空间中 <span class="tex">X_0\ne 0</span> 的部分，因为只要 <span class="tex">X_0\ne 0</span>，就能把所有齐次坐标同除以 <span class="tex">X_0</span>，把首坐标化成 <span class="tex">1</span>。</p>
+<p>剩下的 <span class="tex">X_0=0</span> 的点组成<strong>无穷远超平面</strong>。例如在实仿射平面里，水平直线 <span class="tex">y=b</span> 上的点写成 <span class="tex">[1:x:b]</span>。把这条直线延拓成射影直线，方程就是</p>
+<div class="tex">X_2=bX_0.</div>
+<p>令 <span class="tex">X_0=0</span>，便有 <span class="tex">X_2=0</span>，因此这条直线的无穷远点是 <span class="tex">[0:1:0]</span>。<strong>无论 <span class="tex">b</span> 取什么值，所有水平直线都经过这个点</strong>。这个无穷远点对应的正是水平方向。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>因此这条直线的无穷远点是 <span class="tex">[0:1:0]</span>  解释下</p>
+<p><strong>回答</strong></p>
+<p><span class="tex">[0:1:0]</span> 是水平直线 <span class="tex">y=b</span> 延伸到射影平面后，与<strong>无穷远直线</strong>的交点。我们一步步算。</p>
+<p>普通平面上的点 <span class="tex">(x,y)</span> 用齐次坐标写成 <span class="tex">[1:x:y]</span>。反过来，只要 <span class="tex">X_0\ne 0</span>，就能把射影点 <span class="tex">[X_0:X_1:X_2]</span> 的三个坐标同时除以 <span class="tex">X_0</span>，得到</p>
+<div class="tex">[X_0:X_1:X_2]
+=
+\left[1:\frac{X_1}{X_0}:\frac{X_2}{X_0}\right].</div>
+<p>所以 <span class="tex">y=X_2/X_0</span>，原来的方程 <span class="tex">y=b</span> 就写成</p>
+<div class="tex">X_2=bX_0.</div>
+<p><strong>这个方程在 <span class="tex">X_0=0</span> 时也有意义</strong>，因此可以用它定义整条射影直线。</p>
+<p>现在求它与无穷远直线 <span class="tex">X_0=0</span> 的交点。代入 <span class="tex">X_2=bX_0</span>，得到 <span class="tex">X_2=0</span>，所以交点形如</p>
+<div class="tex">[0:X_1:0].</div>
+<p>齐次坐标不能全为零，因此 <span class="tex">X_1\ne0</span>。三个坐标同时除以 <span class="tex">X_1</span>，就得到唯一的点 <strong><span class="tex">[0:1:0]</span></strong>。</p>
+<p>在实数上还可以直观地看这个过程。沿着 <span class="tex">y=b</span> 向右走，让 <span class="tex">x\to+\infty</span>，同一个点可以改写成</p>
+<div class="tex">[1:x:b]=[1/x:1:b/x]\longrightarrow[0:1:0].</div>
+<p>无论水平线的高度 <span class="tex">b</span> 是多少，<span class="tex">b/x</span> 都趋于 <span class="tex">0</span>。所以所有水平线都有同一个无穷远点，它代表<strong>水平方向</strong>。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>讲解 齐次多项式、齐次理想</p>
+<p><strong>回答</strong></p>
+<p><strong>齐次多项式</strong>要求一个多项式的每一项都有相同的总次数。<strong>齐次理想</strong>则要求，理想中的每个多项式按次数拆开后，每一部分仍然属于这个理想。</p>
+<p>这两个概念正好接上前面的齐次坐标。射影点可以用不同的坐标代表，因此，定义射影图形的方程需要在坐标整体缩放后保持同样的零点。</p>
+<h4>1. 什么是齐次多项式？</h4>
+<p>在多项式环 <span class="tex">S=k[X_0,X_1,X_2]</span> 中，单项式 <span class="tex">X_0^aX_1^bX_2^c</span> 的<strong>总次数</strong>是 <span class="tex">a+b+c</span>。</p>
+<p>例如，</p>
+<div class="tex">F=X_0X_2-X_1^2</div>
+<p>是 <strong>2 次齐次多项式</strong>，因为 <span class="tex">X_0X_2</span> 和 <span class="tex">X_1^2</span> 的总次数都是 <span class="tex">2</span>。而 <span class="tex">X_0+X_1^2</span> 的两项次数分别为 <span class="tex">1</span> 和 <span class="tex">2</span>，所以它不是齐次多项式。</p>
+<p>任意多项式都可以按总次数唯一地拆开。例如</p>
+<div class="tex">f=\underbrace{3}_{f_0}
+ +\underbrace{(X_0+2X_1)}_{f_1}
+ +\underbrace{(X_0X_2-X_1^2)}_{f_2}.</div>
+<p>这里的 <span class="tex">f_d</span> 叫作 <span class="tex">f</span> 的 <strong><span class="tex">d</span> 次齐次分量</strong>。若用 <span class="tex">S_d</span> 表示所有 <span class="tex">d</span> 次齐次多项式与零多项式组成的向量空间，这种分解就写成</p>
+<div class="tex">S=\bigoplus_{d\ge 0} S_d.</div>
+<p>乘法也和次数相容。一个 <span class="tex">d</span> 次齐次式乘一个 <span class="tex">e</span> 次齐次式，乘积属于 <span class="tex">S_{d+e}</span>。这就是多项式环按总次数的<strong>分次</strong>。</p>
+<h4>2. 为什么射影空间用齐次多项式？</h4>
+<p>如果 <span class="tex">F</span> 是 <span class="tex">d</span> 次齐次多项式，把所有坐标同时乘以 <span class="tex">\lambda</span>，每一项都恰好乘上 <span class="tex">\lambda^d</span>。所以</p>
+<div class="tex">F(\lambda X_0,\lambda X_1,\lambda X_2)
+=\lambda^d F(X_0,X_1,X_2).</div>
+<p>当 <span class="tex">\lambda\ne0</span> 时，<strong>多项式的值可能改变，但它是否等于零保持不变</strong>。因此，<span class="tex">F=0</span> 可以作为射影点 <span class="tex">[X_0:X_1:X_2]</span> 满足的方程。</p>
+<p>例如，仿射平面上的抛物线 <span class="tex">y=x^2</span>，在 <span class="tex">X_0\ne0</span> 的坐标片里满足</p>
+<div class="tex">\frac{X_2}{X_0}=\left(\frac{X_1}{X_0}\right)^2
+\quad\Longleftrightarrow\quad
+X_0X_2-X_1^2=0.</div>
+<p>右边就是一个齐次方程，可以用来定义射影平面中的曲线。令 <span class="tex">X_0=0</span>，得到 <span class="tex">X_1=0</span>，所以这条曲线有一个无穷远点 <span class="tex">[0:0:1]</span>。这和前面用 <span class="tex">X_2-bX_0=0</span> 求水平直线的无穷远点是同一种做法。</p>
+<h4>3. 什么是齐次理想？</h4>
+<p>多项式环中的理想 <span class="tex">I\subseteq S</span> 称为<strong>齐次理想</strong>，如果它满足</p>
+<div class="tex">f\in I,\qquad f=\sum_{d\ge 0}f_d
+\quad\Longrightarrow\quad
+\text{每个 }f_d\in I.</div>
+<p>等价地说，<strong><span class="tex">I</span> 可以由一组齐次多项式生成</strong>。这些生成元的次数可以不同。</p>
+<p>例如，</p>
+<div class="tex">I=(X_0,X_1^2)</div>
+<p>是齐次理想，因为两个生成元 <span class="tex">X_0</span> 和 <span class="tex">X_1^2</span> 都是齐次的。它也含有 <span class="tex">X_0+X_1^2</span> 这样的非齐次多项式。把这个元素按次数拆开，两部分 <span class="tex">X_0</span> 和 <span class="tex">X_1^2</span> 仍然都在 <span class="tex">I</span> 里。</p>
+<p>而</p>
+<div class="tex">J=(X_0-1)</div>
+<p>不是齐次理想。它含有 <span class="tex">X_0-1</span>，但其零次分量 <span class="tex">-1</span> 不在 <span class="tex">J</span> 中。因为 <span class="tex">J</span> 中的每个多项式在 <span class="tex">X_0=1</span> 时都等于零，而常数 <span class="tex">-1</span> 在那里仍然是 <span class="tex">-1</span>。</p>
+<h5>为什么两个定义等价？</h5>
+<p>如果 <span class="tex">I</span> 由齐次多项式 <span class="tex">g_i</span> 生成，那么 <span class="tex">I</span> 中任意元素都能写成有限和 <span class="tex">f=\sum_i a_i g_i</span>。把每个系数 <span class="tex">a_i</span> 按次数拆开，得到的每一项 <span class="tex">(a_i)_e g_i</span> 都是齐次的，并且仍在 <span class="tex">I</span> 里。把同次数的项相加，就得到 <span class="tex">f</span> 的齐次分量，所以每个分量也都在 <span class="tex">I</span> 里。</p>
+<p>反过来，如果 <span class="tex">I</span> 对取齐次分量封闭，那么 <span class="tex">I</span> 的每个元素都是 <strong><span class="tex">I</span> 自己的齐次元素</strong>之和。于是取 <span class="tex">I</span> 中所有的齐次元素，就得到一组齐次生成元。</p>
+<p>因此，在射影几何里，一组齐次方程 <span class="tex">F_1=0,\ldots,F_r=0</span> 所生成的理想 <span class="tex">(F_1,\ldots,F_r)</span> 自然就是齐次理想。一个射影点满足这组方程，当且仅当这个理想中的每个多项式在该点的坐标代表上都取零值。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>讲解  射影代数簇。</p>
+<p><strong>回答</strong></p>
+<p><strong>射影代数簇是射影空间中由齐次多项式方程定义的、不可约的几何对象。</strong> 例如，仿射平面中的抛物线 <span class="tex">y=x^2</span>，在射影平面里对应</p>
+<div class="tex">C=\{[X_0:X_1:X_2]\in\mathbb P^2\mid X_0X_2-X_1^2=0\}.</div>
+<p>在 <span class="tex">X_0\ne0</span> 的部分，它就是熟悉的抛物线。在 <span class="tex">X_0=0</span> 的部分，它还有一个点 <span class="tex">[0:0:1]</span>。这两部分合起来，构成一条射影曲线。</p>
+<p>下面采用经典代数几何的约定，设底域 <span class="tex">k</span> 是代数闭域，例如 <span class="tex">\mathbb C</span>。</p>
+<h4>1. 从齐次方程定义射影代数集</h4>
+<p>给定齐次多项式</p>
+<div class="tex">F_1,\ldots,F_r\in k[X_0,\ldots,X_n],</div>
+<p>它们的公共零点集</p>
+<div class="tex">V_+(F_1,\ldots,F_r)
+=
+\bigl\{[a_0:\cdots:a_n]\in\mathbb P^n(k)
+\mid F_i(a_0,\ldots,a_n)=0\ \text{对每个 }i\bigr\}</div>
+<p>叫作<strong>射影代数集</strong>。</p>
+<p>为什么要求方程是齐次的？因为 <span class="tex">(a_0,\ldots,a_n)</span> 和 <span class="tex">(\lambda a_0,\ldots,\lambda a_n)</span> 代表同一个射影点。若 <span class="tex">F_i</span> 的次数是 <span class="tex">d_i</span>，就有</p>
+<div class="tex">F_i(\lambda a)=\lambda^{d_i}F_i(a).</div>
+<p>只要 <span class="tex">\lambda\ne0</span>，<span class="tex">F_i(a)</span> 是否为零就与坐标代表的选择无关。各个方程的次数 <span class="tex">d_i</span> 可以不同。</p>
+<p>这也接上了前面讲的<strong>齐次理想</strong>。令 <span class="tex">I=(F_1,\ldots,F_r)</span>，就可以把同一个零点集写成 <span class="tex">V_+(I)</span>。一个点满足生成元给出的方程，就会满足它们的任意多项式组合给出的方程。</p>
+<h4>2. 从射影代数集到射影代数簇</h4>
+<p>射影代数集就是射影空间中 <strong>Zariski 拓扑的闭集</strong>。在本文采用的术语下，非空且<strong>不可约</strong>的射影代数集叫作<strong>射影代数簇</strong>。不可约的意思是，它不能写成两个真闭子集的并。</p>
+<p>例如，</p>
+<div class="tex">V_+(X_1X_2)=V_+(X_1)\cup V_+(X_2).</div>
+<p>因为 <span class="tex">X_1X_2=0</span> 意味着 <span class="tex">X_1=0</span> 或 <span class="tex">X_2=0</span>，这个集合就是两条射影直线的并。它是可约的射影代数集，两条直线各自是射影代数簇。也有教材把可约的对象称为代数簇，因此读书时可以留意作者的约定。</p>
+<h4>3. 用两个仿射坐标片看同一条曲线</h4>
+<p>再看开头的射影曲线 <span class="tex">C</span>。射影坐标的好处是，<strong>你可以在不同的区域选不同的坐标来观察同一个对象</strong>。</p>
+<p>在 <span class="tex">X_0\ne0</span> 的区域，令</p>
+<div class="tex">x=\frac{X_1}{X_0},\qquad y=\frac{X_2}{X_0}.</div>
+<p>把方程除以 <span class="tex">X_0^2</span>，得到 <span class="tex">y=x^2</span>。这就是通常画在平面上的抛物线。</p>
+<p>无穷远点 <span class="tex">[0:0:1]</span> 落在另一个区域 <span class="tex">X_2\ne0</span>。在这里令</p>
+<div class="tex">u=\frac{X_0}{X_2},\qquad v=\frac{X_1}{X_2}.</div>
+<p>把同一个齐次方程除以 <span class="tex">X_2^2</span>，得到 <span class="tex">u=v^2</span>。于是，<strong>在这套坐标里，无穷远点就是普通的原点 <span class="tex">(u,v)=(0,0)</span></strong>。在两套坐标都有效的地方，<span class="tex">v=x/y=1/x</span>。因此，当你沿第一张图上的抛物线走向远处时，在第二张图里就是 <span class="tex">v</span> 走向 <span class="tex">0</span>。</p>
+<p>一般地，在任意坐标片 <span class="tex">X_i\ne0</span> 中，都可以把 <span class="tex">X_i</span> 归一化为 <span class="tex">1</span>，把齐次方程化成普通的多项式方程。于是，<strong>射影代数簇可以用仿射坐标片逐块研究，坐标片在重叠处通过坐标比值衔接起来</strong>。所谓“无穷远”，是相对于你选定的那张仿射坐标片而言的。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>解释 仿射图与射影闭包。</p>
+<p><strong>回答</strong></p>
+<p><strong>仿射图</strong>是从射影空间里选一块，用普通的仿射坐标来描述。<strong>射影闭包</strong>是把一个仿射代数集放进射影空间后，取包含它的最小射影闭集。用前面的抛物线 <span class="tex">y=x^2</span>，可以把两个概念连起来。</p>
+<h4>1. 仿射图是怎么来的？</h4>
+<p>在射影平面 <span class="tex">\mathbb P^2</span> 中，选出第一坐标非零的所有点，记为</p>
+<div class="tex">U_0=\{[X_0:X_1:X_2]\mid X_0\ne0\}.</div>
+<p>因为齐次坐标可以同时除以 <span class="tex">X_0</span>，每个点都能<strong>唯一</strong>写成 <span class="tex">[1:x:y]</span>。于是有一对互逆的坐标变换</p>
+<div class="tex">[ X_0:X_1:X_2]
+\longmapsto
+\left(\frac{X_1}{X_0},\frac{X_2}{X_0}\right),
+\qquad
+(x,y)\longmapsto[1:x:y].</div>
+<p>因此，<span class="tex">U_0</span> 是射影平面中的一张<strong>仿射图</strong>，它与仿射平面 <span class="tex">\mathbb A^2</span> 同构。</p>
+<p>同样地，<span class="tex">U_1=\{X_1\ne0\}</span> 和 <span class="tex">U_2=\{X_2\ne0\}</span> 也是仿射图。每个射影点至少有一个坐标非零，所以三张图覆盖整个 <span class="tex">\mathbb P^2</span>。例如，<span class="tex">[0:0:1]</span> 位于 <span class="tex">U_0</span> 的无穷远直线 <span class="tex">X_0=0</span> 上，而在 <span class="tex">U_2</span> 的坐标 <span class="tex">(X_0/X_2,X_1/X_2)</span> 下，它就是原点 <span class="tex">(0,0)</span>。</p>
+<h4>2. 射影闭包是怎么来的？</h4>
+<p>设 <span class="tex">V\subseteq\mathbb A^n</span> 是一个仿射代数集。先通过标准嵌入</p>
+<div class="tex">(x_1,\ldots,x_n)\longmapsto[1:x_1:\cdots:x_n]</div>
+<p>把 <span class="tex">V</span> 放进 <span class="tex">\mathbb P^n</span> 的仿射图 <span class="tex">U_0</span>。它的<strong>射影闭包</strong> <span class="tex">\overline V</span> 就是包含这个像的最小 <strong>Zariski 闭集</strong>。</p>
+<p>因为 <span class="tex">V</span> 在 <span class="tex">U_0</span> 内已经是闭集，所以</p>
+<div class="tex">\overline V\cap U_0=V,</div>
+<p>这里把 <span class="tex">V</span> 与它的像视为同一个集合。<strong>取闭包所补入的点，只可能出现在 <span class="tex">X_0=0</span> 上。</strong> 具体补入哪些点，由原来的代数集决定。</p>
+<h5>例子：抛物线 <span class="tex">y=x^2</span></h5>
+<p>在 <span class="tex">U_0</span> 中，代入 <span class="tex">x=X_1/X_0</span>、<span class="tex">y=X_2/X_0</span>，然后乘以 <span class="tex">X_0^2</span>，得到齐次方程</p>
+<div class="tex">y-x^2=0
+\quad\longmapsto\quad
+X_0X_2-X_1^2=0.</div>
+<p>这个过程叫作<strong>齐次化</strong>。这条射影曲线在 <span class="tex">U_0</span> 中就是原抛物线。令 <span class="tex">X_0=0</span>，得到 <span class="tex">X_1=0</span>，所以它在无穷远直线上只有一个点 <span class="tex">[0:0:1]</span>。</p>
+<p>为什么这个点确实属于<strong>闭包</strong>？在 <span class="tex">U_2</span> 中令 <span class="tex">u=X_0/X_2</span>、<span class="tex">v=X_1/X_2</span>，曲线方程变成 <span class="tex">u=v^2</span>。原抛物线落在这一图中的部分对应 <span class="tex">v\ne0</span>，而无穷远点对应 <span class="tex">v=0</span>。以 <span class="tex">v</span> 为参数，这张图上的曲线就是一条仿射直线，去掉原点的部分在其中 Zariski 稠密，所以取闭包恰好把这个原点补回来。</p>
+<h4>3. 多个方程时，为什么要考虑整个理想？</h4>
+<p>如果 <span class="tex">I(V)</span> 是所有在 <span class="tex">V</span> 上消失的多项式组成的理想，那么求射影闭包的通用做法是：<strong>将 <span class="tex">I(V)</span> 中的所有多项式齐次化，再取它们的射影公共零点。</strong> 只对手头的一组生成元逐个齐次化，有时会在无穷远处多出点。</p>
+<p>例如，仿射方程</p>
+<div class="tex">x=0,\qquad (x+1)y=0</div>
+<p>只定义原点 <span class="tex">(0,0)</span>。逐个齐次化得到</p>
+<div class="tex">X_1=0,\qquad (X_1+X_0)X_2=0,</div>
+<p>这组方程还允许无穷远点 <span class="tex">[0:0:1]</span>。但原理想也包含</p>
+<div class="tex">y=(x+1)y-yx.</div>
+<p>把 <span class="tex">y</span> 齐次化后得到 <span class="tex">X_2=0</span>，它就排除了那个多出来的点。真正的射影闭包只有 <span class="tex">[1:0:0]</span>。这也说明了“<strong>最小</strong>闭集”在定义中的作用。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>仿射代数集的闭包 是他自己？</p>
+<p><strong>回答</strong></p>
+<p>是的。<strong>在原来的仿射空间 <span class="tex">\mathbb A^n</span> 中取 Zariski 闭包，仿射代数集的闭包就是它自己。</strong> 因为仿射代数集是多项式方程的公共零点集，而这些集合正是仿射空间的 Zariski 闭集。闭集取闭包，结果仍是自身。</p>
+<p>上一条说的<strong>射影闭包</strong>，是在另一个空间里取闭包。以抛物线 <span class="tex">V=\{(x,y)\mid y=x^2\}</span> 为例：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>在哪里取闭包</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仿射平面 <span class="tex">\mathbb A^2</span> 中</td>
+<td>原来的抛物线 <span class="tex">V</span></td>
+</tr>
+<tr>
+<td>通过 <span class="tex">(x,y)\mapsto[1:x:y]</span> 放进射影平面 <span class="tex">\mathbb P^2</span> 后</td>
+<td>原抛物线的像，加上无穷远点 <span class="tex">[0:0:1]</span></td>
+</tr>
+</tbody></table></div>
+<p>所以，<span class="tex">V</span> 在仿射图 <span class="tex">U_0=\{X_0\ne0\}</span> 内已经闭合。在整个射影平面中取闭包，再限制回这张图，得到的仍是原来的 <span class="tex">V</span>：</p>
+<div class="tex">\overline V^{\,\mathbb P^2}\cap U_0=V.</div>
+<hr>
+<p><strong>提问</strong></p>
+<p>讲解 有理函数、有理映射与双有理等价。射影几何里的</p>
+<p><strong>回答</strong></p>
+<p>在射影几何里，这三个概念都用到同一个做法：<strong>先在一个稠密开集上写出公式，再把在公共开集上一致的公式看作同一个对象。</strong></p>
+<ul>
+<li><strong>有理函数</strong>在点上给出一个数。</li>
+<li><strong>有理映射</strong>在点上给出另一个代数簇中的点。</li>
+<li><strong>双有理等价</strong>表示两个代数簇各自有一个稠密开集，这两块在代数意义下同构。</li>
+</ul>
+<p>下面沿用前面的约定，设 <span class="tex">k</span> 是代数闭域，所讨论的代数簇不可约。这样，任意两个非空 Zariski 开集都有非空交集，每个非空开集也都稠密。</p>
+<h4>1. 有理函数：同次数的齐次式相除</h4>
+<p>在仿射直线上，<span class="tex">1/x</span> 是一个有理函数。它在 <span class="tex">x\ne0</span> 的地方有定义。在射影空间里，还要考虑齐次坐标可以整体缩放。比如在 <span class="tex">\mathbb P^2</span> 上，</p>
+<div class="tex">f([X_0:X_1:X_2])=\frac{X_1}{X_0}</div>
+<p>在 <span class="tex">X_0\ne0</span> 的仿射图上有定义。坐标整体乘以 <span class="tex">\lambda\ne0</span> 时，分子和分母同时乘以 <span class="tex">\lambda</span>，所以比值不变。</p>
+<p>一般地，射影代数簇 <span class="tex">X\subseteq\mathbb P^n</span> 上的有理函数可以表示为</p>
+<div class="tex">f=\frac{F}{G},</div>
+<p>其中 <span class="tex">F,G</span> 是<strong>同次数的齐次多项式</strong>，且 <span class="tex">G</span> 在 <span class="tex">X</span> 上不恒为零。这个式子至少在 <span class="tex">X\cap\{G\ne0\}</span> 上有定义。</p>
+<p><strong>同一个有理函数可以有不同的分式。</strong> 例如在前面那条射影抛物线 <span class="tex">C=V_+(X_0X_2-X_1^2)</span> 上，</p>
+<div class="tex">\frac{X_1}{X_0}=\frac{X_2}{X_1}</div>
+<p>在两个分式都有定义的地方成立，因为 <span class="tex">X_1^2=X_0X_2</span>。所以它们表示同一个有理函数。在点 <span class="tex">[1:0:0]</span> 处，右边写成了 <span class="tex">0/0</span>，左边却能直接给出值 <span class="tex">0</span>。因此，判断一个有理函数在某点能否取值，要看<strong>能否换一个在那里有定义的表示</strong>。</p>
+<p><span class="tex">X</span> 上的有理函数组成一个域，记作 <span class="tex">k(X)</span>，叫作 <span class="tex">X</span> 的<strong>函数域</strong>。</p>
+<h4>2. 有理映射：在稠密开集上给出目标点</h4>
+<p>有理映射</p>
+<div class="tex">\varphi\colon X\dashrightarrow Y</div>
+<p>由某个非空开集 <span class="tex">U\subseteq X</span> 上的正则映射 <span class="tex">U\to Y</span> 给出。若两个这样的映射在某个公共的非空开集上一致，它们就代表同一个有理映射。这里用虚线箭头 <span class="tex">\dashrightarrow</span> 表示公式可能只能在 <span class="tex">X</span> 的一部分上定义。</p>
+<p>若目标是射影空间，典型写法是</p>
+<div class="tex">[X_0:\cdots:X_n]\longmapsto[F_0(X):\cdots:F_m(X)],</div>
+<p>其中各个 <span class="tex">F_i</span> 是同次数的齐次多项式。输入坐标缩放后，输出坐标整体乘上同一个因子，所以输出仍代表同一个射影点。只要 <span class="tex">F_i</span> 的值不全为零，这个公式就给出了一个点。</p>
+<p>例如，从射影平面投影到射影直线，</p>
+<div class="tex">\pi\colon\mathbb P^2\dashrightarrow\mathbb P^1,\qquad
+[X_0:X_1:X_2]\longmapsto[X_0:X_1].</div>
+<p>投影中心 <span class="tex">[0:0:1]</span> 处，两个输出坐标都为零。这里确实无法延拓，因为沿 <span class="tex">X_1=0</span> 的直线，投影恒为 <span class="tex">[1:0]</span>，而沿 <span class="tex">X_0=0</span> 的直线，投影恒为 <span class="tex">[0:1]</span>。两条线在投影中心相交，任何正则延拓都得同时满足这两个值。</p>
+<h4>3. 双有理等价：在稠密开集上互为逆映射</h4>
+<p>若 <span class="tex">X</span> 和 <span class="tex">Y</span> 分别有非空开集 <span class="tex">U\subseteq X</span> 和 <span class="tex">V\subseteq Y</span>，使得</p>
+<div class="tex">U\cong V,</div>
+<p>就称 <span class="tex">X</span> 和 <span class="tex">Y</span> <strong>双有理等价</strong>。也可以说，存在两个有理映射 <span class="tex">X\dashrightarrow Y</span> 和 <span class="tex">Y\dashrightarrow X</span>，它们在适当的稠密开集上互为逆。</p>
+<p>看一个射影曲线的例子。仿射尖点曲线 <span class="tex">y^2=x^3</span> 有参数式</p>
+<div class="tex">x=t^2,\qquad y=t^3.</div>
+<p>只要 <span class="tex">x\ne0</span>，就能反过来求出 <span class="tex">t=y/x</span>。它的射影闭包是</p>
+<div class="tex">C=V_+(X_0X_2^2-X_1^3)\subseteq\mathbb P^2,</div>
+<p>上述参数式给出两个方向的映射</p>
+<div class="tex">\begin{aligned}
+\mathbb P^1 &amp;\longrightarrow C,
+&amp;[s:t]&amp;\longmapsto[s^3:st^2:t^3],\\
+C &amp;\dashrightarrow \mathbb P^1,
+&amp;[X_0:X_1:X_2]&amp;\longmapsto[X_1:X_2].
+\end{aligned}</div>
+<p>在 <span class="tex">s,t\ne0</span> 对应的开集上，这两个公式互为逆，因为 <span class="tex">[st^2:t^3]=[s:t]</span>。所以 <span class="tex">C</span> 与 <span class="tex">\mathbb P^1</span> 双有理等价。它们的整体几何仍有区别：<span class="tex">C</span> 在 <span class="tex">[1:0:0]</span> 有一个尖点，<span class="tex">\mathbb P^1</span> 则处处光滑。</p>
+<p>从代数上看，<strong>双有理等价恰好对应函数域作为 <span class="tex">k</span>-代数同构</strong>。在这个例子里，曲线上的 <span class="tex">x,y</span> 都能用 <span class="tex">t</span> 表示，而 <span class="tex">t=y/x</span> 又能从曲线上的有理函数恢复出来，所以</p>
+<div class="tex">k(C)=k(t^2,t^3)=k(t)=k(\mathbb P^1).</div>
+<hr>
+<p><strong>提问</strong></p>
+<pre><code class="language-lean">variable (C) in
+/-- Stalks are functorial with respect to morphisms of presheaves over a fixed `X`. -/
+def stalkFunctor (x : X) : X.Presheaf C ⥤ C :=
+  (whiskeringLeft _ _ C).obj (OpenNhds.inclusion x).op ⋙ colim
+</code></pre>
+<p>解释这段 lean代码</p>
+<p><strong>回答</strong></p>
+<p>这段代码定义的是一个<strong>取茎函子</strong>。固定拓扑空间 <code>X</code> 和点 <code>x</code> 后，它把每个预层 <code>F</code> 送到茎 <span class="tex">F_x</span>，把每个预层态射 <code>η : F ⟶ G</code> 送到茎之间的态射 <span class="tex">F_x\to G_x</span>。</p>
+<pre><code class="language-lean">variable (C) in
+def stalkFunctor (x : X) : X.Presheaf C ⥤ C :=
+  (whiskeringLeft _ _ C).obj (OpenNhds.inclusion x).op ⋙ colim
+</code></pre>
+<p>右边的 <code>⋙</code> 表示函子复合，<strong>先做左边，再做右边</strong>。这里就是先把预层限制到 <span class="tex">x</span> 的开邻域，再对得到的图表取余极限。</p>
+<h4>1. <code>whiskeringLeft</code> 把预层限制到开邻域</h4>
+<p>预层 <code>F : X.Presheaf C</code> 本身就是一个函子</p>
+<div class="tex">F\colon(\operatorname{Opens}X)^{\mathrm{op}}\longrightarrow C.</div>
+<p>它把开集 <span class="tex">U</span> 送到 <span class="tex">F(U)</span>。若 <span class="tex">V\subseteq U</span>，开集范畴里有箭头 <span class="tex">V\to U</span>，取反范畴后箭头反向，所以预层给出限制态射</p>
+<div class="tex">F(U)\longrightarrow F(V).</div>
+<p><code>OpenNhds.inclusion x</code> 把 <span class="tex">x</span> 的开邻域范畴包含到所有开集的范畴中。代码对它取 <code>.op</code>，得到</p>
+<div class="tex">i_x^{\mathrm{op}}\colon
+(\operatorname{OpenNhds}x)^{\mathrm{op}}
+\longrightarrow
+(\operatorname{Opens}X)^{\mathrm{op}}.</div>
+<p><code>(whiskeringLeft _ _ C).obj (OpenNhds.inclusion x).op</code> 就是<strong>左复合函子</strong>。给它一个预层 <code>F</code>，它返回：</p>
+<pre><code class="language-lean">(OpenNhds.inclusion x).op ⋙ F
+</code></pre>
+<p>这张图表只包含 <span class="tex">x</span> 的开邻域 <span class="tex">U</span>、对应的 <span class="tex">F(U)</span>，以及它们之间的限制态射。两个 <code>_</code> 由 Lean 推断，分别是开邻域范畴和开集范畴的反范畴。</p>
+<h4>2. <code>colim</code> 对这张图表取余极限</h4>
+<p>把整行按类型拆开，就得到</p>
+<div class="tex">\underbrace{\mathrm{Presheaf}_C(X)}_{\text{输入预层 }F}
+\xrightarrow{\ \text{限制到 }x\text{ 的开邻域}\ }
+\underbrace{\bigl((\operatorname{OpenNhds}x)^{\mathrm{op}}\to C\bigr)}_{\text{图表范畴}}
+\xrightarrow{\ \mathrm{colim}\ }
+C.</div>
+<p>因此，在对象上，这个函子做的就是</p>
+<div class="tex">F\longmapsto F_x=\varinjlim_{U\ni x}F(U).</div>
+<p>mathlib 里的对象级定义正是 <code>(stalkFunctor C x).obj F</code>。这里 <code>colimit</code> 用于对一张图表取余极限，<code>colim</code> 则是把这项操作做成函子，因此也能作用在图表之间的自然变换上。<a href="https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Topology/Sheaves/Stalks.lean">mathlib 源码</a></p>
+<h4>3. 它怎样把预层态射送到茎态射？</h4>
+<p>预层态射 <code>η : F ⟶ G</code> 是自然变换。对于每个含 <span class="tex">x</span> 的开集 <span class="tex">U</span>，它给出一个态射 <span class="tex">\eta_U:F(U)\to G(U)</span>。自然性保证<strong>先限制再应用 <span class="tex">\eta</span></strong> 和 <strong>先应用 <span class="tex">\eta</span> 再限制</strong> 得到相同结果。于是这些态射能通过余极限诱导出</p>
+<div class="tex">(\mathrm{stalkFunctor}\ C\ x).\mathrm{map}(\eta)
+\colon F_x\longrightarrow G_x.</div>
+<p>如果 <code>C</code> 是集合范畴，这个操作就是把截面 <span class="tex">s\in F(U)</span> 在 <span class="tex">x</span> 处的芽 <span class="tex">[U,s]</span>，送到 <span class="tex">[U,\eta_U(s)]</span>。即使你先把 <span class="tex">s</span> 限制到更小的邻域，得到的仍是同一个芽。</p>
+<p>最后，<code>variable (C) in</code> 是 Lean 的参数写法。它只对紧接着的这个定义把已有的变量 <code>C</code> 设为<strong>显式参数</strong>，因此调用时写 <code>stalkFunctor C x</code>。定义所在的上下文还要求 <code>[Category C]</code> 和 <code>[HasColimits C]</code>，这样才能在 <code>C</code> 中取所需的余极限。</p>
+<h2>讲解有理映射概念</h2>
+<p><strong>提问</strong></p>
+<p>讲解 讲下  射影代数几何 里的有理函数 有理映射与双有理等价。像讲课那样</p>
+<p><strong>回答</strong></p>
+<h3>射影代数几何中的有理函数、有理映射与双有理等价</h3>
+<p>先从你学过的仿射图出发。取射影直线 <span class="tex">\mathbb P^1</span>，写齐次坐标 <span class="tex">[X:Z]</span>。在仿射图 <span class="tex">Z\neq 0</span> 上，每个点都能唯一地写成</p>
+<div class="tex">[X:Z]=[x:1],\qquad x=\frac XZ.</div>
+<p>这里的 <span class="tex">x</span> 是这张仿射图的坐标，也是一个<strong>定义在射影直线上的有理函数</strong>。它能在所有有限点取值，到无穷远点 <span class="tex">[1:0]</span> 时有一个极点。</p>
+<p>这节课的三个概念，可以从三个问题进入。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>要问的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有理函数 <span class="tex">f\in k(X)</span></td>
+<td>在 <span class="tex">X</span> 的某个稠密开集上，怎样正则地给每个点赋一个数？</td>
+</tr>
+<tr>
+<td>有理映射 <span class="tex">X\dashrightarrow Y</span></td>
+<td>在 <span class="tex">X</span> 的某个稠密开集上，怎样正则地把点映到 <span class="tex">Y</span>？</td>
+</tr>
+<tr>
+<td>双有理等价 <span class="tex">X\sim_{\mathrm{bir}}Y</span></td>
+<td>能否各取一个稠密开集，使这两个开集正则同构？</td>
+</tr>
+</tbody></table></div>
+<p>下面取 <span class="tex">k=\mathbb C</span>，并假设讨论的代数簇不可约。不可约性保证<strong>每个非空 Zariski 开集都稠密，任意两个非空开集都有交集</strong>。</p>
+<h4>一、有理函数</h4>
+<h5>1. 把定义在开集上的正则函数视为同一个有理函数</h5>
+<p>设 <span class="tex">X</span> 是不可约代数簇。取一个非空开集 <span class="tex">U\subseteq X</span>，再取一个正则函数</p>
+<div class="tex">f\colon U\longrightarrow \mathbb A^1.</div>
+<p>这对数据 <span class="tex">(U,f)</span> 就代表 <span class="tex">X</span> 上的一个有理函数。</p>
+<p>如果另一个代表 <span class="tex">(V,g)</span> 在公共定义域 <span class="tex">U\cap V</span> 上满足 <span class="tex">f=g</span>，两者就代表同一个有理函数。因此，把 <span class="tex">f</span> 限制到更小的非空开集，只会改变代表，得到的有理函数仍然是同一个。</p>
+<p>所有有理函数构成一个域，称为 <strong><span class="tex">X</span> 的函数域</strong>，记作 <span class="tex">k(X)</span>。例如，若 <span class="tex">f</span> 是非零有理函数，就能在它有定义且 <span class="tex">f\neq 0</span> 的非空开集上取 <span class="tex">1/f</span>。这给出了它在函数域里的逆元。</p>
+<h5>2. 用一张仿射图计算函数域</h5>
+<p>若 <span class="tex">U\subseteq X</span> 是非空仿射开集，记它的坐标环为 <span class="tex">k[U]</span>，则</p>
+<div class="tex">\boxed{k(X)=k(U)\cong \operatorname{Frac}(k[U]).}</div>
+<p>这和你前面学过的 <span class="tex">\mathcal O_U(U)=k[U]</span> 可以连起来理解。<strong>在整张仿射图 <span class="tex">U</span> 上正则</strong>，得到的是坐标环。<strong>允许在更小的非空开集上正则</strong>，就可以引入分母，得到分式域。</p>
+<p>例如，对 <span class="tex">\mathbb P^1</span> 取仿射图 <span class="tex">Z\neq 0</span>，它的坐标环是 <span class="tex">k[x]</span>，于是</p>
+<div class="tex">k(\mathbb P^1)=k(x),\qquad x=\frac XZ.</div>
+<p>换到另一张图 <span class="tex">X\neq 0</span>，坐标是 <span class="tex">u=Z/X</span>。在两图的交集上，<span class="tex">u=1/x</span>，所以也可以把同一个函数域写成 <span class="tex">k(u)</span>。</p>
+<h5>3. 为什么射影坐标中的分子、分母要同次？</h5>
+<p>射影点 <span class="tex">[X_0:\cdots:X_n]</span> 的坐标可以同时乘以任意非零标量 <span class="tex">\lambda</span>。因此，若想用齐次多项式的比值</p>
+<div class="tex">f([X_0:\cdots:X_n])=\frac{F(X_0,\ldots,X_n)}{G(X_0,\ldots,X_n)}</div>
+<p>给点赋一个数，取 <span class="tex">\deg F=\deg G=d</span>，缩放坐标时分子和分母就会同时乘以 <span class="tex">\lambda^d</span>，比值保持不变。</p>
+<p>反过来，仿射图中的分式也能写成这种形式。比如在 <span class="tex">\mathbb P^2</span> 的 <span class="tex">Z\neq 0</span> 图上，令 <span class="tex">x=X/Z,\ y=Y/Z</span>，则</p>
+<div class="tex">\frac{x^2+y}{x-1}
+=\frac{X^2+YZ}{Z(X-Z)}.</div>
+<p>右边的分子、分母都是二次齐次多项式。一般做法就是把仿射分式的分子和分母齐次化到同一个次数。</p>
+<h5>4. 公式的分母为零时，函数还能取值吗？</h5>
+<p>要看能否换一个代表，使函数在该点附近正则。例如在 <span class="tex">\mathbb P^1</span> 的函数域中，</p>
+<div class="tex">\frac{X^2}{XZ}=\frac XZ.</div>
+<p>在 <span class="tex">[0:1]</span> 处，左边的公式给出 <span class="tex">0/0</span>，右边却能正则地给出 <span class="tex">0</span>。</p>
+<p>再看无穷远点 <span class="tex">[1:0]</span>。在包含该点的仿射图上，用坐标 <span class="tex">u=Z/X</span>，函数 <span class="tex">X/Z</span> 写成 <span class="tex">1/u</span>。若它能在 <span class="tex">u=0</span> 附近正则延拓为 <span class="tex">g</span>，就会有 <span class="tex">ug=1</span>。代入 <span class="tex">u=0</span> 得 <span class="tex">0=1</span>，所以这里确实有极点。</p>
+<h4>二、有理映射</h4>
+<p>有理映射</p>
+<div class="tex">\phi\colon X\dashrightarrow Y</div>
+<p>由某个稠密开集上的正则映射 <span class="tex">\phi_U\colon U\to Y</span> 代表。两个代表在公共定义域上一致，就代表同一个有理映射。取 <span class="tex">Y=\mathbb A^1</span>，正好得到前面的有理函数。</p>
+<h5>1. 射影目标的齐次坐标写法</h5>
+<p>若目标是 <span class="tex">\mathbb P^m</span>，可以用同次的齐次多项式写成</p>
+<div class="tex">[X_0:\cdots:X_n]\longmapsto
+[F_0(X):F_1(X):\cdots:F_m(X)].</div>
+<p>源坐标缩放时，右边的所有分量乘上同一个因子，因此仍代表同一个射影点。</p>
+<p>在 <span class="tex">F_j\neq 0</span> 的地方，目标落在第 <span class="tex">j</span> 张仿射图，映射的坐标就是</p>
+<div class="tex">\frac{F_0}{F_j},\ldots,\frac{F_m}{F_j},</div>
+<p>其中第 <span class="tex">j</span> 项省去。这些比值在该开集上正则。于是，<strong>射影坐标写法的正则性，可以回到仿射图上检查</strong>。</p>
+<h5>2. 目标空间会影响哪些点可以取值</h5>
+<p>用同一对坐标 <span class="tex">X,Z</span>，比较下面两个映射。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>映射</th>
+<th>在 <span class="tex">[1:0]</span> 处的情况</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">[X:Z]\dashrightarrow X/Z\in\mathbb A^1</span></td>
+<td>有极点，无法正则延拓到该点</td>
+</tr>
+<tr>
+<td><span class="tex">[X:Z]\mapsto [X:Z]\in\mathbb P^1</span></td>
+<td>正则，像就是 <span class="tex">[1:0]</span></td>
+</tr>
+</tbody></table></div>
+<p>第二行在目标的无穷远点附近可以用坐标 <span class="tex">Z/X</span> 描述，该坐标在那里取 <span class="tex">0</span>。</p>
+<p>再看一个真正的<strong>不定点</strong>。从射影平面向射影直线投影，</p>
+<div class="tex">\pi\colon\mathbb P^2\dashrightarrow\mathbb P^1,
+\qquad [X:Y:Z]\longmapsto[X:Y].</div>
+<p>在中心 <span class="tex">O=[0:0:1]</span> 处，右边出现 <span class="tex">[0:0]</span>。能换一个公式把它补上吗？</p>
+<p>沿直线 <span class="tex">Y=0</span>，除去 <span class="tex">O</span> 后，映射恒取 <span class="tex">[1:0]</span>。沿直线 <span class="tex">X=0</span>，除去 <span class="tex">O</span> 后，映射恒取 <span class="tex">[0:1]</span>。若 <span class="tex">\pi</span> 在 <span class="tex">O</span> 附近有正则延拓，把它分别限制到这两条直线上，延拓在 <span class="tex">O</span> 的取值就必须同时等于这两个不同的点。因此 <span class="tex">O</span> 是真正的不定点。</p>
+<h4>三、双有理等价</h4>
+<p>若存在有理映射</p>
+<div class="tex">\phi\colon X\dashrightarrow Y,\qquad
+\psi\colon Y\dashrightarrow X</div>
+<p>使两个复合分别等于恒等有理映射，就称 <span class="tex">X</span> 与 <span class="tex">Y</span> <strong>双有理等价</strong>。这里的等式可以在合适的稠密开集上验证。</p>
+<p>等价地，存在稠密开集 <span class="tex">U\subseteq X</span>、<span class="tex">V\subseteq Y</span>，使得</p>
+<div class="tex">\boxed{U\cong V}</div>
+<p>是正则同构。这个条件给了我们一个计算办法。找出正向公式和反向公式，然后写清它们在哪些开集上互逆。</p>
+<h5>例子：一条有节点的射影三次曲线</h5>
+<p>考虑射影曲线</p>
+<div class="tex">C\colon Y^2Z=X^2(X+Z).</div>
+<p>在 <span class="tex">Z=1</span> 的仿射图里，它写作</p>
+<div class="tex">y^2=x^2(x+1).</div>
+<p>原点 <span class="tex">N=(0,0)</span> 是它的节点。</p>
+<p><strong>第一步，从曲线上的点求参数。</strong> 对 <span class="tex">x\neq 0</span> 的点 <span class="tex">P=(x,y)</span>，取连线 <span class="tex">NP</span> 的斜率</p>
+<div class="tex">t=\frac yx.</div>
+<p>这是 <span class="tex">C</span> 上的一个有理函数，在射影坐标中写作 <span class="tex">Y/X</span>。</p>
+<p><strong>第二步，从参数恢复曲线上的点。</strong> 把过节点的直线 <span class="tex">y=tx</span> 代入曲线方程，</p>
+<div class="tex">t^2x^2=x^2(x+1).</div>
+<p>在 <span class="tex">x\neq0</span> 的地方约去 <span class="tex">x^2</span>，得到</p>
+<div class="tex">\boxed{x=t^2-1,\qquad y=t(t^2-1).}</div>
+<p>图里画的是这条曲线在仿射图中的实点。把斜率调到 <span class="tex">t=-1</span> 和 <span class="tex">t=1</span>，可以看到两条不同的切线，对应的参数点都落在节点 <span class="tex">N</span>。</p>
+<p>:</p>
+<p><strong>第三步，写清楚在哪些地方互逆。</strong> 在参数直线 <span class="tex">\mathbb P^1</span> 上，去掉 <span class="tex">t=\infty,1,-1</span>。在曲线 <span class="tex">C</span> 上，取仿射图 <span class="tex">Z\neq0</span> 内满足 <span class="tex">x\neq0</span> 的开集。上面两个公式在这两个开集上互逆，因此</p>
+<div class="tex">C\cap\{XZ\neq0\}
+\;\cong\;
+\mathbb P^1\setminus\{\infty,1,-1\}.</div>
+<p>于是 <span class="tex">C</span> 与 <span class="tex">\mathbb P^1</span> 双有理等价。</p>
+<p>这个例子也说明双有理等价允许两边具有不同的局部结构。参数公式在 <span class="tex">t=1</span> 和 <span class="tex">t=-1</span> 都有值，两者给出同一个节点。曲线在节点处的最低次项为</p>
+<div class="tex">y^2-x^2=(y-x)(y+x),</div>
+<p>对应两条切线，节点是奇点。整个 <span class="tex">\mathbb P^1</span> 则处处光滑。正则同构保持光滑性，所以 <span class="tex">C</span> 和 <span class="tex">\mathbb P^1</span> <strong>双有理等价，但不同构</strong>。</p>
+<h4>四、从函数域看这三个概念</h4>
+<p>上面的例子里，曲线上的参数 <span class="tex">t=y/x</span> 生成整个函数域。因为 <span class="tex">t</span> 可以由 <span class="tex">x,y</span> 表示，而 <span class="tex">x,y</span> 又都能由 <span class="tex">t</span> 表示，所以</p>
+<div class="tex">k(C)=k(x,y)=k(t)\cong k(\mathbb P^1).</div>
+<p>这体现了一个一般定理。对不可约代数簇 <span class="tex">X,Y</span>，</p>
+<div class="tex">\boxed{X\sim_{\mathrm{bir}}Y
+\quad\Longleftrightarrow\quad
+k(X)\cong k(Y)\ \text{作为 }k\text{-域}.}</div>
+<p>其中有一个值得记住的方向。若 <span class="tex">\phi\colon X\dashrightarrow Y</span> 的像在 <span class="tex">Y</span> 中稠密，那么 <span class="tex">Y</span> 上的有理函数 <span class="tex">g</span> 可以通过复合变成 <span class="tex">X</span> 上的有理函数 <span class="tex">g\circ\phi</span>。这称为<strong>拉回</strong>，</p>
+<div class="tex">\phi^*\colon k(Y)\hookrightarrow k(X),
+\qquad g\longmapsto g\circ\phi.</div>
+<p>几何映射从 <span class="tex">X</span> 到 <span class="tex">Y</span>，函数域映射从 <span class="tex">k(Y)</span> 到 <span class="tex">k(X)</span>。当几何映射有有理逆映射时，两个拉回也互为逆映射。对节点三次曲线来说，<span class="tex">t=y/x</span> 和 <span class="tex">(x,y)=(t^2-1,t(t^2-1))</span> 正是这种互逆关系的具体公式。</p>
+</article>
+   <nav class="turn"><a href="nullstellensatz.html"><small>← 上一篇</small>希尔伯特零点定理</a><a href="schemes.html"><small>下一篇 →</small>概形的性质</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

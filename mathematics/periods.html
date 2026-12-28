@@ -116,6 +116,215 @@ A(P)=\left[\left(\int_{P_0}^P\omega_1,\ldots,
 </tbody></table></div>
 <p>最后一行的高亏格嵌入结论用到 Abel–Jacobi 嵌入定理，本文只证明了周期格和映射的良定义性。高亏格时曲线仍为复一维，雅可比簇却有复维数 <span class="tex">g</span>，所以嵌入不可能满射。</p>
 <p><strong>要点。</strong> 同调给出 <span class="tex">2g</span> 个生成元，全纯形式空间给出 <span class="tex">g</span> 个复坐标。最大值原理排除了周期向量间的实线性退化。椭圆曲线恰好让这套构造在一个复平面内完整实现。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>椭圆曲线与复环面</h2>
+<p><strong>提问</strong></p>
+<p>椭圆曲线 是同构于  复环面？他的图形和普通环面有什么区别</p>
+<p><strong>回答</strong></p>
+<p>是的。我们前面证明的 Abel–Jacobi 映射，实际上就说明了这一点。</p>
+<p>对于复数域上的椭圆曲线 <span class="tex">E</span>，有</p>
+<div class="tex">\boxed{E\cong\mathbb C/\Lambda}</div>
+<p>这里的同构是<strong>双全纯同构</strong>。如果选定椭圆曲线的原点，并将其映射到 <span class="tex">[0]</span>，那么它们还是复李群同构。</p>
+<p>但是，复环面与我们通常在三维空间中看到的甜甜圈形环面，究竟有什么区别呢？</p>
+<h4>一、普通环面</h4>
+<p>普通环面通常是指嵌入三维欧氏空间的曲面。</p>
+<p>它的参数方程为</p>
+<div class="tex">\begin{cases}
+x=(R+r\cos v)\cos u\\
+y=(R+r\cos v)\sin u\\
+z=r\sin v
+\end{cases}</div>
+<p>其中</p>
+<div class="tex">u,v\in[0,2\pi),\qquad R&gt;r&gt;0</div>
+<p>它是一个二维实流形，拓扑上有</p>
+<div class="tex">\boxed{T^2=S^1\times S^1}</div>
+<p>我们可以在三维空间中直接看到它的形状。</p>
+<h4>二、复环面</h4>
+<p>复环面定义为</p>
+<div class="tex">\boxed{\mathbb C/\Lambda}</div>
+<p>其中</p>
+<div class="tex">\Lambda=\mathbb Z\omega_1+\mathbb Z\omega_2</div>
+<p>且 <span class="tex">\omega_1,\omega_2</span> 在实数域上线性无关。</p>
+<p>例如，取</p>
+<div class="tex">\omega_1=1,\qquad \omega_2=i</div>
+<p>那么</p>
+<div class="tex">\Lambda=\mathbb Z+i\mathbb Z</div>
+<p>等价关系为</p>
+<div class="tex">z\sim z+m+ni</div>
+<p>其中 <span class="tex">m,n\in\mathbb Z</span>。</p>
+<p>我们可以取一个单位正方形作为基本域，将其左右两边粘合，再将上下两边粘合。</p>
+<p>最终得到的拓扑空间就是环面。</p>
+<p>因此</p>
+<div class="tex">\boxed{
+\mathbb C/\Lambda
+\cong_{\mathrm{diff}}
+S^1\times S^1
+}</div>
+<p>这里表示微分同胚。</p>
+<h4>三、它们在几何上有什么区别？</h4>
+<p>这是最值得注意的地方。</p>
+<p><strong>复环面具有自然的平坦度量，而普通甜甜圈环面的诱导度量具有弯曲。</strong></p>
+<p>复平面上有欧氏度量</p>
+<div class="tex">ds^2=dx^2+dy^2</div>
+<p>由于格子的平移保持这个度量，因此它可以自然地下降到商空间 <span class="tex">\mathbb C/\Lambda</span> 上。</p>
+<p>于是复环面的高斯曲率处处为零。</p>
+<div class="tex">\boxed{K=0}</div>
+<p>而普通甜甜圈环面的高斯曲率为</p>
+<div class="tex">K=\frac{\cos v}{r(R+r\cos v)}</div>
+<p>因此：</p>
+<ul>
+<li>外侧的高斯曲率大于零。</li>
+<li>内侧的高斯曲率小于零。</li>
+<li>最上方和最下方的两条圆周上，高斯曲率等于零。</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>性质</th>
+<th>复环面（自然平坦度量）</th>
+<th>普通环面（三维诱导度量）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实维数</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>拓扑类型</td>
+<td><span class="tex">S^1\times S^1</span></td>
+<td><span class="tex">S^1\times S^1</span></td>
+</tr>
+<tr>
+<td>亏格</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>紧致性</td>
+<td>紧致</td>
+<td>紧致</td>
+</tr>
+<tr>
+<td>基本群</td>
+<td><span class="tex">\mathbb Z^2</span></td>
+<td><span class="tex">\mathbb Z^2</span></td>
+</tr>
+<tr>
+<td>高斯曲率</td>
+<td>处处为零</td>
+<td>有正有负</td>
+</tr>
+<tr>
+<td>自然复结构</td>
+<td>有</td>
+<td>给定定向后可由度量诱导</td>
+</tr>
+<tr>
+<td>是否等距同构</td>
+<td>两种给定度量之间不等距</td>
+<td>两种给定度量之间不等距</td>
+</tr>
+</tbody></table></div>
+<p>这也意味着，我们把正方形粘合成三维空间中的甜甜圈时，必然发生某些拉伸或压缩。</p>
+<h4>四、复环面真正的形状是什么？</h4>
+<p>实际上，我们可以把一个正方形复环面<strong>等距嵌入四维欧氏空间</strong>。</p>
+<p>例如，考虑</p>
+<div class="tex">\mathbb C/(2\pi\mathbb Z+2\pi i\mathbb Z)</div>
+<p>定义映射</p>
+<div class="tex">\begin{aligned}
+F:\mathbb C/\Lambda&amp;\longrightarrow\mathbb R^4\\
+[x+iy]&amp;\longmapsto
+(\cos x,\sin x,\cos y,\sin y)
+\end{aligned}</div>
+<p>它的像满足</p>
+<div class="tex">\begin{cases}
+X_1^2+X_2^2=1\\
+X_3^2+X_4^2=1
+\end{cases}</div>
+<p>也就是两个圆的直积。</p>
+<p>这就是一种 <strong>Clifford 环面（Clifford torus）</strong>。</p>
+<p>计算其切向量：</p>
+<div class="tex">F_x=(-\sin x,\cos x,0,0)</div>
+<div class="tex">F_y=(0,0,-\sin y,\cos y)</div>
+<p>显然</p>
+<div class="tex">\begin{aligned}
+\langle F_x,F_x\rangle&amp;=1\\
+\langle F_y,F_y\rangle&amp;=1\\
+\langle F_x,F_y\rangle&amp;=0
+\end{aligned}</div>
+<p>因此其诱导度量恰好为</p>
+<div class="tex">\boxed{ds^2=dx^2+dy^2}</div>
+<p>完全保留了原来复平面上的度量。</p>
+<p>在四维空间中，两个圆可以分别位于两个相互正交的二维平面中。这是三维空间做不到的。</p>
+<h4>五、那么椭圆曲线的图形呢？</h4>
+<p>回到我们之前研究的椭圆曲线</p>
+<div class="tex">E:y^2=x(x-1)(x-2)</div>
+<p>注意，这里的 <span class="tex">x,y</span> 都是复数。</p>
+<p>令</p>
+<div class="tex">\begin{aligned}
+x&amp;=a+bi\\
+y&amp;=c+di
+\end{aligned}</div>
+<p>那么椭圆曲线方程相当于四个实变量满足两个实方程。</p>
+<p>因此它的仿射部分是</p>
+<div class="tex">E_{\mathrm{aff}}\subset\mathbb C^2
+\cong\mathbb R^4</div>
+<p>中的一个二维实曲面。</p>
+<p>再补上无穷远点，得到紧致的椭圆曲线 <span class="tex">E</span>。</p>
+<p>我们通过积分建立映射</p>
+<div class="tex">\boxed{
+\begin{aligned}
+F:E&amp;\longrightarrow\mathbb C/\Lambda\\
+P&amp;\longmapsto
+\left[\int_{P_0}^{P}\frac{dx}{y}\right]
+\end{aligned}
+}</div>
+<p>它将椭圆曲线双全纯地映射到复环面上。</p>
+<p>甚至还可以在椭圆曲线上定义度量</p>
+<div class="tex">\boxed{
+ds^2=\left|\frac{dx}{y}\right|^2
+}</div>
+<p>在这个度量下，Abel–Jacobi 映射还是一个等距同构。</p>
+<h4>六、从不同的数学层次理解它们</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学层次</th>
+<th>椭圆曲线与普通环面的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>拓扑空间</td>
+<td>同胚</td>
+</tr>
+<tr>
+<td>光滑流形</td>
+<td>微分同胚</td>
+</tr>
+<tr>
+<td>黎曼曲面</td>
+<td>赋予普通环面相应的复结构后双全纯同构</td>
+</tr>
+<tr>
+<td>黎曼流形</td>
+<td>是否等距取决于所选度量</td>
+</tr>
+<tr>
+<td>李群</td>
+<td>选定原点和相应群运算后可以同构</td>
+</tr>
+</tbody></table></div>
+<p>还有一个非常重要的问题。</p>
+<p>虽然所有一维复环面在拓扑上都是同一个甜甜圈，但它们在复结构上却可能完全不同。</p>
+<p>例如</p>
+<div class="tex">\mathbb C/(\mathbb Z+i\mathbb Z)</div>
+<p>和</p>
+<div class="tex">\mathbb C/(\mathbb Z+2i\mathbb Z)</div>
+<p>它们都是环面，也都是平坦的，但它们并不双全纯同构。</p>
+<p>这正是我们之前讲过的<strong>复环面的模空间</strong>所要研究的问题。</p>
+<p><strong>甜甜圈的形状只反映了拓扑结构，无法完整地反映椭圆曲线的复结构。</strong></p>
 </article><section class="experiment" id="experiment" data-studio="lab-lattice" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lattice">一个点的所有代表元</option><option value="abel-jacobi">Abel–Jacobi 映射与路径提升</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

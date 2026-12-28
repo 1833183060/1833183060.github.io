@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仿射代数簇 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item here" href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　02 </div>
+   <h1>仿射代数簇</h1>
+   <h2>讲解仿射代数簇</h2>
+<p><strong>提问</strong></p>
+<p>讲解仿射代数簇</p>
+<p><strong>回答</strong></p>
+<p><strong>仿射代数簇，可以先理解为：由多项式方程刻画、并用多项式函数来研究的几何空间。</strong></p>
+<p>比如直线、抛物线、圆，都可以用多项式方程描述。代数几何进一步问：能不能通过这些方程组成的代数结构，研究空间本身？</p>
+<p>我们围绕抛物线这个例子，把这个想法逐步讲清楚。</p>
+<p><strong>先从“满足约束的点”理解。</strong></p>
+<p>想象在平面上放置一个点，但要求它的位置满足：</p>
+<div class="tex">y=x^2.</div>
+<p>那么允许放置的位置组成一条抛物线：</p>
+<div class="tex">X=\{(a,b):b=a^2\}.</div>
+<p>这里有两个观察角度：</p>
+<ul>
+<li>从几何上看，<span class="tex">X</span> 是一条曲线；</li>
+<li>从代数上看，<span class="tex">X</span> 是方程 <span class="tex">y-x^2=0</span> 的全部解。</li>
+</ul>
+<p>仿射代数几何就是把这两个角度联系起来：<strong>用方程定义空间，再用空间上的函数研究空间。</strong></p>
+<p>不过，“仿射代数簇”并不要求形状光滑，也不要求能画在三维空间里。它可以有尖点，也可以有很高的维数。</p>
+<p><strong>把这个直觉写成定义。</strong></p>
+<p>下面固定一个代数闭域 <span class="tex">k</span>，最典型的例子是复数域 <span class="tex">\mathbb C</span>。代数闭的意思是：每个非常数的一元多项式在 <span class="tex">k</span> 中都有根。</p>
+<p>先定义仿射空间：</p>
+<div class="tex">\mathbb A_k^n=k^n.</div>
+<p>它的点是 <span class="tex">n</span> 元组：</p>
+<div class="tex">(a_1,\ldots,a_n),\qquad a_i\in k.</div>
+<p>这里的“仿射”可以暂时理解为：我们在通常的坐标空间中研究方程，没有额外加入射影几何中的“无穷远点”。</p>
+<p>设</p>
+<div class="tex">f_1,\ldots,f_r\in k[x_1,\ldots,x_n]</div>
+<p>是一些多项式。其中 <span class="tex">k[x_1,\ldots,x_n]</span> 表示系数属于 <span class="tex">k</span> 的多项式环。</p>
+<p>它们的公共零点集记为：</p>
+<div class="tex">V(f_1,\ldots,f_r)
+=
+\left\{
+a\in\mathbb A_k^n:
+f_1(a)=\cdots=f_r(a)=0
+\right\}.</div>
+<p>这样的集合叫作<strong>仿射代数集</strong>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直观说法</th>
+<th>数学表达</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点可以活动的整个空间</td>
+<td><span class="tex">\mathbb A_k^n</span></td>
+<td>所有 <span class="tex">n</span> 元组</td>
+</tr>
+<tr>
+<td>对点的位置施加约束</td>
+<td>多项式 <span class="tex">f_i</span></td>
+<td>每个约束都要求 <span class="tex">f_i=0</span></td>
+</tr>
+<tr>
+<td>同时满足全部约束的位置</td>
+<td><span class="tex">V(f_1,\ldots,f_r)</span></td>
+<td>多项式的公共零点集</td>
+</tr>
+<tr>
+<td>空间不能拆成两个更小的代数部分</td>
+<td>不可约性</td>
+<td>排除由几个代数部分拼成的情况</td>
+</tr>
+</tbody></table></div>
+<p><strong>这里有一个术语约定需要先说明：</strong></p>
+<p>有些教材把所有仿射代数集都叫“仿射代数簇”；另一些教材要求它必须<strong>不可约</strong>。下面采用后一种约定：</p>
+<div class="tex">\boxed{
+\text{仿射代数簇}
+=
+\text{非空、不可约的仿射代数集}
+}</div>
+<p>阅读不同教材时，要先确认作者采用哪种约定。</p>
+<p><strong>“不可约”是什么意思？</strong></p>
+<p>看这个方程：</p>
+<div class="tex">xy=0.</div>
+<p>它的解满足 <span class="tex">x=0</span> 或 <span class="tex">y=0</span>，所以：</p>
+<div class="tex">V(xy)=V(x)\cup V(y).</div>
+<p>也就是说，这个代数集是两条坐标轴的并。</p>
+<p>它可以拆成两个真子代数集，因此叫作<strong>可约的</strong>。</p>
+<p>严格地说，非空代数集 <span class="tex">X</span> 不可约，是指：</p>
+<div class="tex">X=X_1\cup X_2
+\quad\Longrightarrow\quad
+X=X_1\ \text{或}\ X=X_2,</div>
+<p>其中 <span class="tex">X_1,X_2</span> 都要求是 <span class="tex">X</span> 中的闭代数子集。</p>
+<p>“代数子集”这个限制很重要。我们不是说不能把点集任意分成两部分，而是说不能把它拆成两个更小的、仍由多项式方程刻画的闭部分。</p>
+<p>还要注意：</p>
+<blockquote>
+<p><strong>不可约不等于光滑。</strong></p>
+</blockquote>
+<p>例如尖点曲线</p>
+<div class="tex">y^2=x^3</div>
+<p>是不可约的，但它在原点有奇点。</p>
+<p><strong>接下来是关键：怎样把一个几何空间变成一个环？</strong></p>
+<p>仍然考虑抛物线：</p>
+<div class="tex">X=V(y-x^2).</div>
+<p>任意一个二元多项式，例如</p>
+<div class="tex">f(x,y)=x+y,</div>
+<p>都可以限制到 <span class="tex">X</span> 上，成为一个函数：</p>
+<div class="tex">f|_X:X\longrightarrow k.</div>
+<p>由于 <span class="tex">X</span> 上总有 <span class="tex">y=x^2</span>，所以在这条曲线上：</p>
+<div class="tex">x+y=x+x^2.</div>
+<p>这两个表达式在整个平面上不同，但在 <span class="tex">X</span> 上给出的函数相同。</p>
+<p>因此，描述 <span class="tex">X</span> 上的函数时，我们应该把它们视为同一个对象。</p>
+<p>一般地，定义：</p>
+<div class="tex">I(X)
+=
+\left\{
+f\in k[x_1,\ldots,x_n]:
+\forall p\in X,\ f(p)=0
+\right\}.</div>
+<p><span class="tex">I(X)</span> 收集了<strong>在 <span class="tex">X</span> 上处处为零的多项式</strong>，叫作 <span class="tex">X</span> 的消失理想。</p>
+<p>为什么它是理想？因为：</p>
+<ul>
+<li>两个处处为零的多项式相加，仍处处为零；</li>
+<li>一个处处为零的多项式乘以任意多项式，仍处处为零。</li>
+</ul>
+<p>两个多项式 <span class="tex">f,g</span> 在 <span class="tex">X</span> 上表示同一个函数，恰好意味着：</p>
+<div class="tex">f-g\in I(X).</div>
+<p>于是定义 <strong><span class="tex">X</span> 的坐标环</strong>：</p>
+<div class="tex">\boxed{
+k[X]=k[x_1,\ldots,x_n]/I(X)
+}</div>
+<p>这里的商环，正是在执行“把 <span class="tex">X</span> 上相同的函数合并”这个操作。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>几何上的说法</th>
+<th>坐标环中的说法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">f</span> 在 <span class="tex">X</span> 上处处为零</td>
+<td><span class="tex">[f]=0</span></td>
+</tr>
+<tr>
+<td><span class="tex">f,g</span> 在 <span class="tex">X</span> 上取值相同</td>
+<td><span class="tex">[f]=[g]</span></td>
+</tr>
+<tr>
+<td>曲线上满足 <span class="tex">y=x^2</span></td>
+<td>坐标环中满足 <span class="tex">[y]=[x]^2</span></td>
+</tr>
+<tr>
+<td>函数相加、相乘</td>
+<td>商环中的加法、乘法</td>
+</tr>
+</tbody></table></div>
+<p><strong>对抛物线，这个环尤其容易理解。</strong></p>
+<p>它的消失理想是：</p>
+<div class="tex">I(X)=(y-x^2),</div>
+<p>因此：</p>
+<div class="tex">k[X]=k[x,y]/(y-x^2).</div>
+<p>因为商环中有关系 <span class="tex">[y]=[x]^2</span>，任意元素都能写成只含 <span class="tex">[x]</span> 的多项式。例如：</p>
+<div class="tex">[x^2+xy+y^2]
+=
+[x^2+x^3+x^4].</div>
+<p>实际上：</p>
+<div class="tex">\boxed{
+k[X]\cong k[t]
+}</div>
+<p>其中 <span class="tex">[x]</span> 对应 <span class="tex">t</span>，<span class="tex">[y]</span> 对应 <span class="tex">t^2</span>。</p>
+<p>这意味着什么？</p>
+<p>几何上，抛物线可以通过一个参数完全描述：</p>
+<div class="tex">\varphi:\mathbb A_k^1\longrightarrow X,
+\qquad
+t\longmapsto(t,t^2).</div>
+<p>反过来取横坐标：</p>
+<div class="tex">\psi:X\longrightarrow\mathbb A_k^1,
+\qquad
+(x,y)\longmapsto x.</div>
+<p>这两个映射互为逆映射，并且都由多项式给出。因此：</p>
+<div class="tex">\boxed{
+X\cong\mathbb A_k^1
+}</div>
+<p><strong>抛物线作为抽象的仿射代数簇，与仿射直线同构。</strong></p>
+<p>我们在平面中看到它是弯曲的，描述的是它在平面里的嵌入方式；而同构关注的是空间自身的代数几何结构。这也说明，仿射代数簇的同构不要求保持距离或曲率。</p>
+<p><strong>几何映射为什么会对应一个方向相反的环同态？</strong></p>
+<p>给定一个多项式映射：</p>
+<div class="tex">\varphi:X\longrightarrow Y,</div>
+<p>如果 <span class="tex">f</span> 是 <span class="tex">Y</span> 上的多项式函数，就可以先把 <span class="tex">X</span> 中的点送到 <span class="tex">Y</span>，再计算 <span class="tex">f</span>：</p>
+<div class="tex">X\xrightarrow{\varphi}Y\xrightarrow{f}k.</div>
+<p>这样得到 <span class="tex">X</span> 上的函数 <span class="tex">f\circ\varphi</span>。这叫作函数的<strong>拉回</strong>：</p>
+<div class="tex">\varphi^*:k[Y]\longrightarrow k[X],
+\qquad
+f\longmapsto f\circ\varphi.</div>
+<p>所以方向反过来了：</p>
+<div class="tex">\text{空间： }X\longrightarrow Y,
+\qquad
+\text{函数环： }k[Y]\longrightarrow k[X].</div>
+<p>在抛物线的例子中，参数化映射是</p>
+<div class="tex">\varphi:\mathbb A_k^1\longrightarrow X,</div>
+<p>相应的拉回就是：</p>
+<div class="tex">\varphi^*:k[X]\longrightarrow k[t],
+\qquad
+[f(x,y)]\longmapsto f(t,t^2).</div>
+<p>下面这个交换图表示：先取函数的等价类再拉回，与直接代入参数，结果相同。</p>
+<div class="diagram"><img src="figures/dialogue-3c9b7d9aa554e095.svg" alt="" /><pre><code class="language-mermaid">flowchart LR
+    A[&quot;k[x,y]&quot;] --&gt;|&quot;S：代入 x=t，y=t²&quot;| B[&quot;k[t]&quot;]
+    A --&gt;|&quot;q：取模 (y−x²)&quot;| C[&quot;k[X]&quot;]
+    B --&gt;|&quot;恒等映射&quot;| D[&quot;k[t]&quot;]
+    C --&gt;|&quot;φ*：拉回曲线上的函数&quot;| D
+</code></pre></div>
+<p>四条箭头的动作分别是：</p>
+<ul>
+<li><span class="tex">S</span>：把二元多项式变为一元多项式 <span class="tex">f(t,t^2)</span>；</li>
+<li><span class="tex">q</span>：把多项式变为它在曲线上所代表的函数；</li>
+<li><span class="tex">\varphi^*</span>：把曲线上的函数沿参数化拉回；</li>
+<li>右侧箭头：保持一元多项式不变。</li>
+</ul>
+<p>交换性就是：</p>
+<div class="tex">\varphi^*\circ q=S.</div>
+<p>这里还有一个需要检查的地方：如果换了代表元，结果会不会变？</p>
+<p>不会。因为如果</p>
+<div class="tex">[f]=[g],</div>
+<p>那么 <span class="tex">f-g</span> 是 <span class="tex">y-x^2</span> 的倍数；代入 <span class="tex">x=t,y=t^2</span> 后，这个差就变成零。所以 <span class="tex">\varphi^*</span> 是良定义的。</p>
+<p><strong>“几何空间”和“代数结构”的对应，可以概括到什么程度？</strong></p>
+<p>在代数闭域 <span class="tex">k</span> 上，有下面这些重要对应：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>几何对象或性质</th>
+<th>代数对象或性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仿射代数集 <span class="tex">X</span></td>
+<td>有限生成、约化的交换 <span class="tex">k</span>-代数 <span class="tex">k[X]</span></td>
+</tr>
+<tr>
+<td><span class="tex">X</span> 不可约</td>
+<td><span class="tex">k[X]</span> 是整环</td>
+</tr>
+<tr>
+<td><span class="tex">X</span> 中的点 <span class="tex">p</span></td>
+<td>极大理想 <span class="tex">\mathfrak m_p=\{f:f(p)=0\}</span></td>
+</tr>
+<tr>
+<td>多项式映射 <span class="tex">X\to Y</span></td>
+<td><span class="tex">k</span>-代数同态 <span class="tex">k[Y]\to k[X]</span></td>
+</tr>
+</tbody></table></div>
+<p>这里“约化”是指：环中没有非零的幂零元素，即</p>
+<div class="tex">a^m=0\Longrightarrow a=0.</div>
+<p>为什么要出现这个条件？看一个很小的例子：</p>
+<div class="tex">V(x)=V(x^2)=\{0\}.</div>
+<p>方程 <span class="tex">x=0</span> 和 <span class="tex">x^2=0</span> 给出了同一个点集，但两个商环</p>
+<div class="tex">k[x]/(x),
+\qquad
+k[x]/(x^2)</div>
+<p>并不相同。第二个环中，<span class="tex">[x]\neq0</span>，却有 <span class="tex">[x]^2=0</span>。</p>
+<p>所以，**仅把空间看成多项式的零点集，会丢失这种幂零信息。**经典代数集的坐标环使用的是全部消失多项式组成的 <span class="tex">I(X)</span>，因而是约化的。这也是以后引入概形时会重新处理的一个问题。</p>
+<p>最后，还需要给代数簇配上适合它的拓扑：<strong>Zariski 拓扑</strong>。它把由额外多项式方程切出的子集规定为闭集。</p>
+<p>例如，在仿射直线 <span class="tex">\mathbb A_k^1</span> 上，真闭集只有有限点集，因为非零的一元多项式只有有限多个根。这种拓扑与通常的距离拓扑很不一样，却正好适合研究多项式方程。</p>
+<p>你可以先牢牢记住这两个表达式：</p>
+<div class="tex">\boxed{
+X=V(I)
+\quad\text{用方程得到几何空间}
+}</div>
+<div class="tex">\boxed{
+k[X]=k[x_1,\ldots,x_n]/I(X)
+\quad\text{用函数环记录几何空间}
+}</div>
+<p>检验一下理解：对于两条坐标轴组成的空间 <span class="tex">V(xy)</span>，它的坐标环是</p>
+<div class="tex">k[x,y]/(xy).</div>
+<p>这里 <span class="tex">[x]\neq0</span>、<span class="tex">[y]\neq0</span>，但 <span class="tex">[x][y]=0</span>。你能否把这个“两个非零元素相乘为零”的现象，与空间能拆成两条轴联系起来？</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>你列个 代数几何的学习大纲</p>
+<p><strong>回答</strong></p>
+<p>建议按 <strong>“具体方程与几何 → 坐标环与交换代数 → 层 → 概形 → 更深入的几何”</strong> 这条路线学习。</p>
+<p>你最近接触了多项式环、仿射代数簇、预层、芽和直接极限。下面把它们放进一个完整大纲中。<strong>接触过的内容可以边用边补，不必等所有基础学完才开始代数几何。</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>学习内容</th>
+<th>要达到的理解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. 基础语言</strong></td>
+<td>集合与映射；等价关系与商集；群、环、域；同态、同构</td>
+<td>理解“对象相同”“结构相同”与“取商”</td>
+</tr>
+<tr>
+<td><strong>2. 多项式环与理想</strong></td>
+<td>多元多项式环；理想及其生成；商环；素理想、极大理想、根理想</td>
+<td>理解如何把方程转化为环中的关系</td>
+</tr>
+<tr>
+<td><strong>3. 仿射代数集与代数簇</strong></td>
+<td>公共零点集 <span class="tex">V(I)</span>；消失理想 <span class="tex">I(X)</span>；Zariski 拓扑；不可约性；不可约分解</td>
+<td>理解多项式方程怎样定义几何空间</td>
+</tr>
+<tr>
+<td><strong>4. 坐标环与几何映射</strong></td>
+<td>坐标环；多项式映射；拉回同态；同构；Hilbert 零点定理</td>
+<td>掌握空间与环之间的反向对应</td>
+</tr>
+<tr>
+<td><strong>5. 交换代数基础</strong></td>
+<td>模；有限生成；Noether 环与模；Hilbert 基定理；局部化；局部环</td>
+<td>理解为什么代数几何需要研究理想、模和分式</td>
+</tr>
+<tr>
+<td><strong>6. 局部几何与奇点</strong></td>
+<td>点处的局部环；极大理想；切空间 <span class="tex">(\mathfrak m/\mathfrak m^2)^*</span>；维数；Jacobian 判据</td>
+<td>区分整体性质、局部性质、光滑点与奇点</td>
+</tr>
+<tr>
+<td><strong>7. 射影代数几何入门</strong></td>
+<td>射影空间；齐次坐标与齐次多项式；射影代数簇；仿射开覆盖；射影闭包</td>
+<td>理解如何加入无穷远点，以及如何用仿射部分研究整体</td>
+</tr>
+<tr>
+<td><strong>8. 预层、层与结构层</strong></td>
+<td>限制映射；局部性与粘合；芽与茎；层化；正则函数层；层的态射</td>
+<td>理解如何把不同开集上的函数组织成一个整体</td>
+</tr>
+<tr>
+<td><strong>9. 范畴语言与概形</strong></td>
+<td>函子、自然变换、万有性质；<span class="tex">\operatorname{Spec}A</span>；结构层；局部环空间；概形的粘合</td>
+<td>理解概形为何是“局部看起来像环的谱”的空间</td>
+</tr>
+<tr>
+<td><strong>10. 概形之间的关系</strong></td>
+<td>概形态射；开浸入与闭浸入；纤维积；基变换；纤维；约化性与整性</td>
+<td>理解几何对象怎样映射、相交，以及如何随参数变化</td>
+</tr>
+<tr>
+<td><strong>11. 函数、除子与向量丛</strong></td>
+<td>有理函数；函数域；双有理映射；线丛；Weil 除子与 Cartier 除子；微分层</td>
+<td>用函数、零点、极点和线性结构研究空间</td>
+</tr>
+<tr>
+<td><strong>12. 层上同调与深入方向</strong></td>
+<td>正合列；拟凝聚层与凝聚层；层上同调；曲线上的 Riemann–Roch</td>
+<td>理解从局部到整体的障碍，并进入具体研究方向</td>
+</tr>
+</tbody></table></div>
+<p>学习时，还应分清以下几条贯穿整个大纲的主线。</p>
+<p><strong>第一条是“方程与空间”的对应。</strong></p>
+<div class="tex">\text{多项式方程}
+\longrightarrow
+\text{零点集}
+\longrightarrow
+\text{坐标环}.</div>
+<p>重点问题是：哪些不同方程描述同一个空间？环中哪些性质对应几何性质？</p>
+<p>例如：</p>
+<div class="tex">X\text{ 不可约}
+\quad\Longleftrightarrow\quad
+k[X]\text{ 是整环}.</div>
+<p>先在代数闭域上的经典仿射代数集中理解这些对应，再推广到概形。</p>
+<p><strong>第二条是“整体与局部”的关系。</strong></p>
+<div class="tex">\text{开集上的函数}
+\longrightarrow
+\text{一点附近的函数信息}
+\longrightarrow
+\text{局部环}.</div>
+<p>你问过的概念正好位于这里：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>在代数几何中的作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>预层</td>
+<td>为每个开集安排函数等数据，并规定限制映射</td>
+</tr>
+<tr>
+<td>层</td>
+<td>保证相容的局部数据能够唯一粘合</td>
+</tr>
+<tr>
+<td>芽</td>
+<td>忽略远离某一点的差别，只保留该点附近的信息</td>
+</tr>
+<tr>
+<td>茎</td>
+<td>收集某一点处所有的芽</td>
+</tr>
+<tr>
+<td>直接极限</td>
+<td>严格构造茎，把不断缩小邻域中的数据联系起来</td>
+</tr>
+<tr>
+<td>局部化</td>
+<td>在代数上构造允许某些分母的环，用来描述开集或一点附近的函数</td>
+</tr>
+</tbody></table></div>
+<p><strong>第三条是“经典代数簇到概形”的推广。</strong></p>
+<p>经典代数簇主要从多项式的解集出发。概形则允许从更一般的交换环出发，并保留零点集合无法表达的信息。</p>
+<p>例如：</p>
+<div class="tex">k[x]/(x)
+\qquad\text{与}\qquad
+k[x]/(x^2)</div>
+<p>对应的经典零点集合相同，但概形能区分它们。这是理解概形动机的一个重要入口。</p>
+<p>学习过程中，建议反复研究下面几组例子，而不是每学一个概念都换对象：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>贯穿例子</th>
+<th>适合观察的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仿射直线 <span class="tex">\mathbb A_k^1</span></td>
+<td>多项式环、闭集、局部化、局部环</td>
+</tr>
+<tr>
+<td>抛物线 <span class="tex">y=x^2</span></td>
+<td>坐标环、参数化、同构、嵌入</td>
+</tr>
+<tr>
+<td>两条相交直线 <span class="tex">xy=0</span></td>
+<td>可约性、零因子、不可约分支</td>
+</tr>
+<tr>
+<td>尖点曲线 <span class="tex">y^2=x^3</span></td>
+<td>奇点、切空间、参数化与同构的区别</td>
+</tr>
+<tr>
+<td>双重点 <span class="tex">\operatorname{Spec}(k[\varepsilon]/(\varepsilon^2))</span></td>
+<td>幂零元与无穷小信息</td>
+</tr>
+<tr>
+<td>射影直线 <span class="tex">\mathbb P_k^1</span></td>
+<td>无穷远点、开覆盖、坐标变换与粘合</td>
+</tr>
+</tbody></table></div>
+<p>**按你目前的进度，下一步适合先完成第 2—4 阶段。**具体顺序是：</p>
+<ol>
+<li>理想与商环；</li>
+<li>素理想、极大理想、根理想；</li>
+<li><span class="tex">V(I)</span> 与 <span class="tex">I(X)</span>；</li>
+<li>Zariski 拓扑与不可约性；</li>
+<li>坐标环与多项式映射；</li>
+<li>Hilbert 零点定理。</li>
+</ol>
+<p>这部分扎实后，再学习<strong>局部化 → 局部环 → 结构层 → 概形</strong>，你之前接触的芽、茎和直接极限就会有明确的几何用途。</p>
+<h2>讲解仿射代数簇</h2>
+<p><strong>提问</strong></p>
+<p>讲解放射代数簇</p>
+<p><strong>回答</strong></p>
+<p>你说的“放射代数簇”，我先按<strong>仿射代数簇</strong>（affine algebraic variety）来讲。</p>
+<p>它的出发点很直观：</p>
+<blockquote>
+<p><strong>用多项式方程规定哪些点可以存在，再通过这些点上的多项式函数研究这个空间。</strong></p>
+</blockquote>
+<p>我们围绕抛物线这个例子，一步步从“方程的解集”走到“坐标环”。</p>
+<hr>
+<p>先想象你正在几何软件里搭建一个对象。</p>
+<p>起初，平面上的每个点都可以自由移动。现在加上一条约束：“纵坐标必须等于横坐标的平方。”满足约束的点就形成了一条抛物线。</p>
+<p>再增加方程，允许存在的点通常会变少。例如，同时要求纵坐标等于零，就只剩原点。</p>
+<p>这就是仿射代数几何最初的思路：<strong>把多项式方程视为几何约束，把共同满足约束的点组成的集合视为几何对象。</strong></p>
+<p>为什么特别要求“多项式”？因为多项式既可以相加、相乘，又可以代入、消元。这让几何问题有机会转化成可以系统研究的代数问题。</p>
+<p>这里先取复数域 <span class="tex">\mathbb C</span> 作为坐标取值的范围。使用复数的一个好处是：每个非常数的一元多项式都有根，方程与几何之间的对应更完整。下面画面上的“抛物线”直觉来自实数点，但正式讨论的是复数解。</p>
+<p>给定多项式</p>
+<div class="tex">f_1,\ldots,f_r\in\mathbb C[x_1,\ldots,x_n],</div>
+<p>记</p>
+<div class="tex">V(f_1,\ldots,f_r)
+=
+\left\{
+a\in\mathbb C^n:
+f_1(a)=\cdots=f_r(a)=0
+\right\}.</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">\mathbb C^n</span> 是所有复数坐标 <span class="tex">n</span> 元组组成的空间，称为<strong>仿射 <span class="tex">n</span> 维空间</strong>；</li>
+<li><span class="tex">\mathbb C[x_1,\ldots,x_n]</span> 是这些变量组成的多项式环；</li>
+<li><span class="tex">V</span> 表示这些方程的<strong>共同零点集</strong>。</li>
+</ul>
+<p>这样得到的集合，称为<strong>仿射代数集</strong>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直观说法</th>
+<th>数学表达</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点可以活动的整体空间</td>
+<td><span class="tex">\mathbb A^n_{\mathbb C}=\mathbb C^n</span></td>
+<td>提供坐标</td>
+</tr>
+<tr>
+<td>一条几何约束</td>
+<td><span class="tex">f_i=0</span></td>
+<td>限制允许出现的点</td>
+</tr>
+<tr>
+<td>同时满足全部约束</td>
+<td><span class="tex">V(f_1,\ldots,f_r)</span></td>
+<td>得到仿射代数集</td>
+</tr>
+<tr>
+<td>抛物线</td>
+<td><span class="tex">V(y-x^2)</span></td>
+<td>每个点满足 <span class="tex">y=x^2</span></td>
+</tr>
+<tr>
+<td>两条坐标轴的并</td>
+<td><span class="tex">V(xy)</span></td>
+<td>满足 <span class="tex">x=0</span> 或 <span class="tex">y=0</span></td>
+</tr>
+</tbody></table></div>
+<p>“仿射”并不意味着方程只能是一次的。抛物线、椭圆以及更高次方程给出的对象，都可以属于仿射代数几何。</p>
+<p>还要澄清“代数集”和“代数簇”的区别，因为不同教材的用词有差异。</p>
+<p>一种常见约定是：</p>
+<blockquote>
+<p><strong>仿射代数簇是非空、不可约的仿射代数集。</strong></p>
+</blockquote>
+<p>“不可约”意味着：不能把它拆成两个都严格小于它的代数集的并。</p>
+<p>例如</p>
+<div class="tex">V(xy)=V(x)\cup V(y).</div>
+<p>它就是两条坐标轴，所以是可约的。这里两个部分本身也必须是代数集；把一条曲线随意剪成两段，并不算这种分解。</p>
+<p>抛物线 <span class="tex">V(y-x^2)</span> 则是不可约的。</p>
+<p>有些教材也允许“代数簇”可约，所以阅读时要检查作者的约定。以下采用“代数簇要求不可约”的约定。</p>
+<hr>
+<p>到这里，你可能觉得：仿射代数簇不就是多项式方程的解集吗？</p>
+<p>从入门角度看，可以这样理解。但真正把代数几何建立起来的下一步，是研究：</p>
+<p><strong>在这个解集上，多项式究竟还能区分哪些信息？</strong></p>
+<p>继续考虑抛物线</p>
+<div class="tex">X=V(y-x^2).</div>
+<p>在整个平面上，下面两个多项式不同：</p>
+<div class="tex">f(x,y)=y,\qquad g(x,y)=x^2.</div>
+<p>但在抛物线上，它们的值永远一样，因为每个点都满足 <span class="tex">y=x^2</span>。</p>
+<p>类似地，</p>
+<div class="tex">x+y
+\quad\text{与}\quad
+x+x^2</div>
+<p>在抛物线上也定义同一个函数。</p>
+<p>因此，如果我们只研究 <span class="tex">X</span>，就应该把这些“在 <span class="tex">X</span> 上处处相等”的多项式视为同一个对象。</p>
+<p>怎样用代数表达“处处相等”呢？</p>
+<p>定义</p>
+<div class="tex">I(X)
+=
+\{f\in\mathbb C[x,y]:f(p)=0\text{，对每个 }p\in X\}.</div>
+<p>它收集了<strong>在 <span class="tex">X</span> 上恒等于零的所有多项式</strong>，称为 <span class="tex">X</span> 的<strong>消失理想</strong>。</p>
+<p>它确实是理想，因为：</p>
+<ul>
+<li>两个恒为零的多项式相加，仍然恒为零；</li>
+<li>一个恒为零的多项式乘任意多项式，仍然恒为零。</li>
+</ul>
+<p>而两个多项式在 <span class="tex">X</span> 上表示同一个函数，恰好意味着</p>
+<div class="tex">f-g\in I(X).</div>
+<p>因此自然得到一个商环：</p>
+<div class="tex">\boxed{\mathbb C[X]=\mathbb C[x,y]/I(X).}</div>
+<p>它叫作 <span class="tex">X</span> 的<strong>坐标环</strong>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>几何中的说法</th>
+<th>代数中的表达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">f</span> 在 <span class="tex">X</span> 上处处为零</td>
+<td><span class="tex">f\in I(X)</span></td>
+</tr>
+<tr>
+<td><span class="tex">f,g</span> 在 <span class="tex">X</span> 上表示同一个函数</td>
+<td><span class="tex">f-g\in I(X)</span></td>
+</tr>
+<tr>
+<td>忽略在 <span class="tex">X</span> 上无法区分的多项式差别</td>
+<td>对 <span class="tex">I(X)</span> 取商</td>
+</tr>
+<tr>
+<td><span class="tex">X</span> 上所有多项式函数组成的环</td>
+<td><span class="tex">\mathbb C[X]</span></td>
+</tr>
+</tbody></table></div>
+<p>所以，<strong>坐标环就是把这个几何对象上的全部多项式函数组织起来的代数结构。</strong></p>
+<p>对于抛物线，</p>
+<div class="tex">I(X)=(y-x^2),</div>
+<p>这里 <span class="tex">(y-x^2)</span> 表示所有形如</p>
+<div class="tex">h(x,y)(y-x^2)</div>
+<p>的多项式。</p>
+<p>于是</p>
+<div class="tex">\mathbb C[X]
+=
+\mathbb C[x,y]/(y-x^2).</div>
+<p>在这个商环中，关系</p>
+<div class="tex">[y]=[x]^2</div>
+<p>成立。方括号表示多项式在商环中的等价类。</p>
+<p>它意味着：在抛物线自己的函数世界里，<span class="tex">y</span> 已经可以用 <span class="tex">x</span> 表示，不再是一个独立的坐标。</p>
+<hr>
+<p>我们还可以进一步证明：</p>
+<div class="tex">\boxed{\mathbb C[X]\cong\mathbb C[t].}</div>
+<p>也就是说，<strong>抛物线的坐标环与一元多项式环同构。</strong></p>
+<p>这个同构来自代入：</p>
+<div class="tex">x\longmapsto t,\qquad y\longmapsto t^2.</div>
+<p>对应关系可以画成交换图：</p>
+<div class="diagram"><img src="figures/dialogue-c94f80f718715197.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;ℂ[x,y]&quot;] --&gt;|&quot;π：取商&quot;| B[&quot;ℂ[x,y] / (y − x²)&quot;]
+    A --&gt;|&quot;φ：代入 x=t，y=t²&quot;| C[&quot;ℂ[t]&quot;]
+    B --&gt;|&quot;φ̄：诱导同构&quot;| C
+</code></pre></div>
+<p>逐条看箭头：</p>
+<ul>
+<li><span class="tex">\pi</span> 把多项式 <span class="tex">f</span> 变成等价类 <span class="tex">[f]</span>；</li>
+<li><span class="tex">\varphi</span> 把 <span class="tex">f(x,y)</span> 变成 <span class="tex">f(t,t^2)</span>；</li>
+<li><span class="tex">\bar\varphi</span> 把 <span class="tex">[f]</span> 变成 <span class="tex">f(t,t^2)</span>。</li>
+</ul>
+<p>最后一条箭头为什么是良定义的？因为如果 <span class="tex">[f]=[g]</span>，那么 <span class="tex">f-g</span> 是 <span class="tex">y-x^2</span> 的倍数。代入 <span class="tex">x=t,y=t^2</span> 后，这个差就变成零。</p>
+<p>图的交换性就是</p>
+<div class="tex">\bar\varphi\circ\pi=\varphi.</div>
+<p>无论直接代入，还是先取商再代入，结果相同。</p>
+<p>为什么它还是同构？任何多项式 <span class="tex">f(x,y)</span> 都能写成</p>
+<div class="tex">f(x,y)=h(x,y)(y-x^2)+r(x).</div>
+<p>因此取商以后，每个元素都能唯一地由一个只含 <span class="tex">x</span> 的多项式表示。</p>
+<p>在几何上，这对应抛物线的参数化：</p>
+<div class="tex">t\longmapsto(t,t^2).</div>
+<p>它的逆映射是</p>
+<div class="tex">(x,y)\longmapsto x.</div>
+<p>两个方向都是多项式映射，所以抛物线与仿射直线作为代数簇是同构的。</p>
+<p>这给出了一个很有启发的结论：</p>
+<blockquote>
+<p><strong>抛物线在平面里看起来是弯的，但作为一个独立的代数簇，它与直线具有相同的代数结构。</strong></p>
+</blockquote>
+<p>它在平面中的摆放方式，和它自身的结构，是两个不同的问题。抛物线虽然用两个坐标描述，自身维数却是 <span class="tex">1</span>。</p>
+<hr>
+<p>现在回头看“不可约”，就能看出它为什么重要。</p>
+<p>对于两条坐标轴组成的代数集</p>
+<div class="tex">Y=V(xy),</div>
+<p>坐标环是</p>
+<div class="tex">\mathbb C[Y]=\mathbb C[x,y]/(xy).</div>
+<p>在这个环中，</p>
+<div class="tex">[x][y]=0,</div>
+<p>但</p>
+<div class="tex">[x]\neq0,\qquad[y]\neq0.</div>
+<p>原因是：<span class="tex">x</span> 并没有在整条横轴上恒为零，<span class="tex">y</span> 也没有在整条纵轴上恒为零；但它们的乘积在两条轴上处处为零。</p>
+<p>所以坐标环里出现了<strong>两个非零元素相乘等于零</strong>的现象，也就是零因子。</p>
+<p>事实上，对于非空仿射代数集，有一个重要对应：</p>
+<div class="tex">\boxed{
+X\text{ 不可约}
+\iff
+I(X)\text{ 是素理想}
+\iff
+\mathbb C[X]\text{ 是整环}.
+}</div>
+<p>几何中的“不能分成两个代数部分”，对应代数中的“没有非零零因子”。</p>
+<p>这正是代数几何的特色：<strong>几何性质能够被翻译成环的性质。</strong></p>
+<p>还有一个容易混淆的细节：定义对象时写出的方程，不一定包含它全部的代数关系。</p>
+<p>例如</p>
+<div class="tex">V(y-x^2)=V\bigl((y-x^2)^2\bigr).</div>
+<p>两个方程给出的点集完全一样。但理想</p>
+<div class="tex">(y-x^2)
+\quad\text{和}\quad
+((y-x^2)^2)</div>
+<p>不同。</p>
+<p>经典仿射代数簇的坐标环使用的是<strong>所有消失多项式构成的 <span class="tex">I(X)</span></strong>。更进一步的概形理论，则能够保留后一种理想所携带的额外信息。</p>
+<p>你现在可以先把三个概念分清：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>关注的对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仿射代数集</td>
+<td>多项式方程的共同解集，允许可约</td>
+</tr>
+<tr>
+<td>仿射代数簇</td>
+<td>按本文约定，是非空、不可约的仿射代数集</td>
+</tr>
+<tr>
+<td>坐标环</td>
+<td>这个空间上的多项式函数组成的环</td>
+</tr>
+</tbody></table></div>
+<p>最后用抛物线检查一下理解：</p>
+<p>设</p>
+<div class="tex">X=V(y-x^2).</div>
+<p>下面两个多项式在它的坐标环里是否相等？</p>
+<div class="tex">f=x^2+y,\qquad g=2y.</div>
+<p>可以先比较它们的差：</p>
+<div class="tex">f-g=x^2-y=-(y-x^2)\in I(X).</div>
+<p>所以它们虽然是不同的多项式，却在抛物线上定义同一个函数。<strong>理解“不同表达式如何变成同一个函数”，就是理解坐标环、进而理解仿射代数簇的重要一步。</strong></p>
+</article>
+   <nav class="turn"><a href="algebra-plan.html"><small>← 上一篇</small>代数几何学习大纲</a><a href="nullstellensatz.html"><small>下一篇 →</small>希尔伯特零点定理</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

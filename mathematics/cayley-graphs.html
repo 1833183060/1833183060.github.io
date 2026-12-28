@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凯莱图绘制工具 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item here" href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　11 </div>
+   <h1>凯莱图绘制工具</h1>
+   <p><strong>提问</strong></p>
+<p>有哪些工具可以画凯莱图的</p>
+<p><strong>回答</strong></p>
+<p>画凯莱图（Cayley Graph）的工具有不少，可以分为三类：专门的群论可视化工具、数学计算软件和通用图可视化库。</p>
+<h4>一、专门的凯莱图绘制工具</h4>
+<h5>1. Group Explorer ⭐ 最推荐</h5>
+<ul>
+<li><a href="https://nathancarter.github.io/group-explorer/">在线使用</a></li>
+<li><a href="https://github.com/nathancarter/group-explorer">GitHub 源码</a></li>
+</ul>
+<p>这是专门为抽象代数学教学设计的可视化软件，完全在浏览器中运行。</p>
+<p>支持以下功能：</p>
+<ul>
+<li>绘制二维、三维凯莱图</li>
+<li>选择和修改生成元</li>
+<li>用不同颜色表示不同生成元</li>
+<li>查看群乘法表</li>
+<li>查看子群和陪集</li>
+<li>群同态可视化</li>
+</ul>
+<p>内置所有阶数不超过 20 的群，以及部分更高阶的群。</p>
+<p>它的作者 Nathan Carter 还写了一本很值得阅读的书《Visual Group Theory》。</p>
+<h5>2. Cayleidoscope</h5>
+<ul>
+<li><a href="https://www.graph.monster/">在线使用</a></li>
+</ul>
+<p>提供交互式有限群可视化，可以通过不同颜色的箭头表示各个生成元的作用。</p>
+<h4>二、数学计算软件</h4>
+<h5>3. Mathematica ⭐</h5>
+<p>你之前使用过 Mathematica 学习微分几何，它也内置了凯莱图绘制函数。</p>
+<p><a href="https://reference.wolfram.com/language/ref/CayleyGraph.html">官方文档 CayleyGraph</a> </p>
+<p>例如绘制对称群 <span class="tex">S_3</span>：</p>
+<pre><code class="language-mathematica">CayleyGraph[SymmetricGroup[3],
+ VertexLabels -&gt; &quot;Name&quot;]
+</code></pre>
+<p>绘制二面体群 <span class="tex">D_4</span>（8 阶）：</p>
+<pre><code class="language-mathematica">CayleyGraph[DihedralGroup[4],
+ VertexLabels -&gt; &quot;Name&quot;]
+</code></pre>
+<p>绘制循环群 <span class="tex">\mathbb Z_8</span>：</p>
+<pre><code class="language-mathematica">CayleyGraph[CyclicGroup[8],
+ VertexLabels -&gt; &quot;Name&quot;]
+</code></pre>
+<p>优点是可以将群论计算和图形绘制结合起来。</p>
+<h5>4. SageMath ⭐</h5>
+<ul>
+<li><a href="https://www.sagemath.org/">官方网站</a></li>
+<li><a href="https://sagecell.sagemath.org/">在线运行 SageMathCell</a></li>
+<li><a href="https://doc.sagemath.org/html/en/reference/categories/sage/categories/semigroups.html">cayley_graph 文档</a></li>
+</ul>
+<p>开源数学计算系统，支持指定生成元构造凯莱图。</p>
+<pre><code class="language-python">G = SymmetricGroup(3)
+
+C = G.cayley_graph()
+
+C.show(
+    vertex_labels=True,
+    edge_labels=True,
+    color_by_label=True
+)
+</code></pre>
+<p>也可以自己指定生成元：</p>
+<pre><code class="language-python">G = SymmetricGroup(3)
+
+a = G(&quot;(1,2)&quot;)
+b = G(&quot;(1,2,3)&quot;)
+
+C = G.cayley_graph(generators=[a,b])
+
+C.show(color_by_label=True)
+</code></pre>
+<p>适合研究群的代数性质和图结构之间的关系。</p>
+<h4>三、用于自己开发的 JavaScript 库</h4>
+<p>如果你是想做一个可以部署在静态网站上的数学可视化系统，我更推荐考虑下面这些库。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>二维</th>
+<th>三维</th>
+<th>自动布局</th>
+<th>静态网站</th>
+<th>内置群运算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Group Explorer</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://js.cytoscape.org/">Cytoscape.js</a></td>
+<td>✅</td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://d3js.org/">D3.js</a></td>
+<td>✅</td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://threejs.org/">Three.js</a></td>
+<td>—</td>
+<td>✅</td>
+<td>—</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vasturiano/3d-force-graph">3d-force-graph</a></td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.sigmajs.org/">Sigma.js</a></td>
+<td>✅</td>
+<td>—</td>
+<td>需配合其他库</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://visjs.github.io/vis-network/">vis-network</a></td>
+<td>✅</td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<p>其中 Cytoscape.js 提供了丰富的图布局算法和交互功能。</p>
+<h4>四、其实自己实现凯莱图也很简单</h4>
+<p>凯莱图的数学定义非常适合编程实现。</p>
+<p>给定群 <span class="tex">G</span> 和生成元集合 <span class="tex">S</span>，定义</p>
+<div class="tex">\operatorname{Cay}(G,S)=(V,E)</div>
+<p>其中</p>
+<div class="tex">V=G</div>
+<div class="tex">E=\{(g,gs)\mid g\in G,\ s\in S\}</div>
+<p>采用右乘约定，核心代码只需要：</p>
+<pre><code class="language-javascript">function cayleyGraph(elements, generators, multiply) {
+    const nodes = [...elements];
+    const edges = [];
+
+    for (const g of elements) {
+        for (const s of generators) {
+            edges.push({
+                source: g,
+                target: multiply(g, s),
+                generator: s
+            });
+        }
+    }
+
+    return { nodes, edges };
+}
+</code></pre>
+<p>然后交给图形库绘制即可。</p>
+<p>真正值得研究的是<strong>如何布局，使得凯莱图能够直观地体现群的代数结构</strong>。</p>
+<p>例如：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>群</th>
+<th>典型布局（选取适当生成元）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\mathbb Z_n</span></td>
+<td>正多边形</td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb Z_m\times\mathbb Z_n</span></td>
+<td>环面网格</td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb Z_2^3</span></td>
+<td>立方体</td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb Z_2^4</span></td>
+<td>四维超立方体的投影</td>
+</tr>
+<tr>
+<td><span class="tex">D_n</span></td>
+<td>正棱柱</td>
+</tr>
+<tr>
+<td>自由群 <span class="tex">F_2</span></td>
+<td>无限四正则树</td>
+</tr>
+<tr>
+<td>模群 <span class="tex">\mathrm{PSL}(2,\mathbb Z)</span></td>
+<td>可结合双曲几何布局</td>
+</tr>
+</tbody></table></div>
+<h4>五、我的建议</h4>
+<p>结合你前面提到的 CayleyPy、静态网站，以及最近学习的模群，我推荐：</p>
+<ul>
+<li><strong>学习和观察有限群</strong>：Group Explorer。</li>
+<li><strong>数学计算与验证</strong>：SageMath、Mathematica。</li>
+<li><strong>开发二维交互式凯莱图</strong>：Cytoscape.js。</li>
+<li><strong>开发三维交互式凯莱图</strong>：Three.js、3d-force-graph。</li>
+<li><strong>研究无限群及双曲几何</strong>：自行实现群元素生成和几何布局。</li>
+</ul>
+<p>尤其是你最近学习的模群</p>
+<div class="tex">\mathrm{PSL}(2,\mathbb Z)
+\cong \mathbb Z_2*\mathbb Z_3</div>
+<p>可以将它的<strong>凯莱图、上半平面的基本域剖分、群作用</strong>放在同一个交互式网页里，联动展示。这对于理解模群和基本域之间的关系很有帮助。</p>
+</article>
+   <nav class="turn"><a href="ext-tor.html"><small>← 上一篇</small>Ext 与 Tor</a><a href="index.html#algebra">返回系列目录</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

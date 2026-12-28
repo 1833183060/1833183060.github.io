@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>希尔伯特零点定理 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item here" href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　03 </div>
+   <h1>希尔伯特零点定理</h1>
+   <h2>解释希尔伯特零点定理</h2>
+<p><strong>提问</strong></p>
+<p>解释 希尔伯特零点定理</p>
+<p><strong>回答</strong></p>
+<p><strong>希尔伯特零点定理回答的是：知道一组多项式方程的所有解，能反过来确定哪些多项式属于原来的理想吗？</strong></p>
+<p>它是代数几何的基础，因为它精确地连接了两个世界：</p>
+<ul>
+<li>几何：多项式方程的公共零点。</li>
+<li>代数：多项式环中的理想。</li>
+</ul>
+<p>我们先看一个小例子，再解释定理。</p>
+<p><strong>1．为什么需要这个定理？</strong></p>
+<p>把方程看成对一个点的“约束条件”。如果一个点满足原来的方程，那么把这些方程乘上多项式、再加在一起，得到的新方程也一定成立。</p>
+<p>例如，已知</p>
+<div class="tex">f_1(a)=0,\qquad f_2(a)=0,</div>
+<p>那么无论选择什么多项式 <span class="tex">h_1,h_2</span>，都有</p>
+<div class="tex">(h_1f_1+h_2f_2)(a)=0.</div>
+<p>因此，方程组自然对应一个理想</p>
+<div class="tex">I=(f_1,f_2),</div>
+<p>其中的元素就是所有</p>
+<div class="tex">h_1f_1+h_2f_2.</div>
+<p>现在反过来问：</p>
+<blockquote>
+<p>如果某个多项式在这组方程的所有解上都等于零，它一定属于这个理想吗？</p>
+</blockquote>
+<p><strong>不一定。</strong></p>
+<p>在 <span class="tex">\mathbb C[x]</span> 中，考虑</p>
+<div class="tex">I=(x^2).</div>
+<p>方程 <span class="tex">x^2=0</span> 的解只有 <span class="tex">x=0</span>。多项式 <span class="tex">x</span> 在这个解上当然也等于零，但是</p>
+<div class="tex">x\notin(x^2),</div>
+<p>因为 <span class="tex">x</span> 不是 <span class="tex">x^2</span> 的多项式倍数。</p>
+<p>不过，</p>
+<div class="tex">x^2\in(x^2).</div>
+<p>这提示我们：<strong>在所有解上为零，可能只能保证某个正整数次幂属于原理想。</strong></p>
+<p>零点定理说，在适当的条件下，这恰好就是完整答案。</p>
+<p><strong>2．先把几何和代数两种操作定义清楚</strong></p>
+<p>设 <span class="tex">k</span> 是一个<strong>代数闭域</strong>，例如 <span class="tex">\mathbb C</span>，并记</p>
+<div class="tex">R=k[x_1,\ldots,x_n].</div>
+<p>这里 <span class="tex">R</span> 是 <span class="tex">n</span> 元多项式环。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直观说法</th>
+<th>数学记号与定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一组方程及其多项式组合</td>
+<td>理想 <span class="tex">I\subseteq R</span></td>
+</tr>
+<tr>
+<td>满足这些方程的所有点</td>
+<td><span class="tex">V(I)=\{a\in k^n:\ f(a)=0\text{ 对所有 }f\in I\}</span></td>
+</tr>
+<tr>
+<td>在点集 <span class="tex">X</span> 上恒为零的所有多项式</td>
+<td><span class="tex">I(X)=\{f\in R:\ f(a)=0\text{ 对所有 }a\in X\}</span></td>
+</tr>
+<tr>
+<td>某个正整数次幂属于 <span class="tex">I</span> 的多项式</td>
+<td><span class="tex">\sqrt I=\{f\in R:\ \exists m\ge1,\ f^m\in I\}</span>，称为 <span class="tex">I</span> 的<strong>根理想</strong></td>
+</tr>
+</tbody></table></div>
+<p>注意，<span class="tex">I(X)</span> 中的字母 <span class="tex">I</span> 表示“取消失理想”的操作；单独写的 <span class="tex">I</span> 则通常表示某个给定理想，需要根据括号区分。</p>
+<p>这两个操作方向相反：</p>
+<div class="tex">\text{理想 }I
+\ \xrightarrow{\;\text{求公共零点}\;}
+V(I)
+\ \xrightarrow{\;\text{求所有消失多项式}\;}
+I(V(I)).</div>
+<p>问题就是：<strong>绕一圈以后，我们得到了什么？</strong></p>
+<p><strong>3．强零点定理：绕一圈得到根理想</strong></p>
+<p>希尔伯特零点定理的强形式是：</p>
+<blockquote>
+<p>若 <span class="tex">k</span> 是代数闭域，<span class="tex">I\subseteq k[x_1,\ldots,x_n]</span> 是任意理想，则</p>
+</blockquote>
+<div class="tex">&gt; \boxed{I(V(I))=\sqrt I.}
+&gt;</div>
+<p>逐字翻译就是：</p>
+<div class="tex">\boxed{
+f\text{ 在 }I\text{ 的所有公共零点上为零}
+\iff
+\exists m\ge1,\ f^m\in I.
+}</div>
+<p>如果</p>
+<div class="tex">I=(f_1,\ldots,f_r),</div>
+<p>那么右边还可以展开为</p>
+<div class="tex">f^m=h_1f_1+\cdots+h_rf_r</div>
+<p>，其中 <span class="tex">h_1,\ldots,h_r</span> 是一些多项式。</p>
+<p>这很有力量：<strong>“在所有解上为零”是一个几何条件，而右边给出了一个可以用多项式等式表达的代数证据。</strong></p>
+<p>回到贯穿例子：</p>
+<div class="tex">I=(x^2).</div>
+<p>我们依次得到</p>
+<div class="tex">V(I)=\{0\},
+\qquad
+I(\{0\})=(x),
+\qquad
+\sqrt{(x^2)}=(x).</div>
+<p>所以确实有</p>
+<div class="tex">I(V(I))=(x)=\sqrt I.</div>
+<p>也就是说，<span class="tex">(x)</span> 和 <span class="tex">(x^2)</span> 定义了相同的点集，<strong>单看零点，无法区分方程 <span class="tex">x=0</span> 和 <span class="tex">x^2=0</span> 所携带的代数信息。</strong></p>
+<p><strong>4．弱零点定理：真理想一定有公共零点</strong></p>
+<p>弱形式是：</p>
+<blockquote>
+<p>若 <span class="tex">k</span> 是代数闭域，且</p>
+</blockquote>
+<div class="tex">&gt; I\subsetneq k[x_1,\ldots,x_n],
+&gt;</div>
+<blockquote>
+<p>那么</p>
+</blockquote>
+<div class="tex">&gt; \boxed{V(I)\ne\varnothing.}
+&gt;</div>
+<p>这里“真理想”指 <span class="tex">I\ne R</span>，等价于 <span class="tex">1\notin I</span>。</p>
+<p>它的逆否命题尤其容易理解：</p>
+<div class="tex">\boxed{
+V(I)=\varnothing
+\iff
+I=R
+\iff
+1\in I.
+}</div>
+<p>因此，如果方程组</p>
+<div class="tex">f_1=\cdots=f_r=0</div>
+<p>没有公共解，那么存在多项式 <span class="tex">h_1,\ldots,h_r</span>，使</p>
+<div class="tex">\boxed{h_1f_1+\cdots+h_rf_r=1.}</div>
+<p>为什么这个等式能证明无解？假如存在公共解，把它代入，就会得到</p>
+<div class="tex">0=1,</div>
+<p>矛盾。</p>
+<p>例如，方程</p>
+<div class="tex">x=0,\qquad xy-1=0</div>
+<p>没有公共解，对应的代数证据就是</p>
+<div class="tex">yx-(xy-1)=1.</div>
+<p><strong>5．弱形式还说明：点对应极大理想</strong></p>
+<p>一个点</p>
+<div class="tex">a=(a_1,\ldots,a_n)\in k^n</div>
+<p>对应理想</p>
+<div class="tex">\mathfrak m_a=(x_1-a_1,\ldots,x_n-a_n).</div>
+<p>它恰好由在 <span class="tex">a</span> 点为零的多项式组成。</p>
+<p>考虑求值同态</p>
+<div class="tex">\operatorname{ev}_a:R\longrightarrow k,\qquad f\longmapsto f(a).</div>
+<p>把所有在 <span class="tex">a</span> 点为零的多项式商掉以后，求值就给出同构</p>
+<div class="tex">R/\mathfrak m_a\cong k.</div>
+<p>下面的图表达了这件事：</p>
+<div class="diagram"><img src="figures/dialogue-fd0b29f9b383e3be.svg" alt="" /><pre><code class="language-mermaid">flowchart LR
+    R[&quot;多项式环 R&quot;] --&gt;|&quot;求值 ev_a&quot;| K[&quot;域 k&quot;]
+    R --&gt;|&quot;商映射 q&quot;| Q[&quot;商环 R / m_a&quot;]
+    Q --&gt;|&quot;诱导同构 ev̄_a&quot;| K
+</code></pre></div>
+<p>两条路径的结果相同：</p>
+<div class="tex">\overline{\operatorname{ev}}_a(q(f))
+=\overline{\operatorname{ev}}_a([f])
+=f(a)
+=\operatorname{ev}_a(f).</div>
+<p>由于商环是域，<span class="tex">\mathfrak m_a</span> 是极大理想。而弱零点定理的一个等价表述是：</p>
+<div class="tex">\boxed{
+k[x_1,\ldots,x_n]\text{ 的每个极大理想，都具有上述形式。}
+}</div>
+<p>所以，在代数闭域上，<strong>仿射空间中的点可以用多项式环的极大理想来表示。</strong></p>
+<p><strong>6．为什么必须要求“代数闭”？证明又靠什么？</strong></p>
+<p>在 <span class="tex">\mathbb R[x]</span> 中，</p>
+<div class="tex">I=(x^2+1)</div>
+<p>是一个真理想，但没有实数公共零点。因此，弱形式在实数域上就已经不成立。</p>
+<p>代数闭的条件保证了：这些多项式约束只要没有在代数上推出矛盾，就能在 <span class="tex">k^n</span> 中找到公共解。</p>
+<p>证明的核心可以分成两步：</p>
+<ul>
+<li>**弱形式：**把真理想包含在一个极大理想中。利用 Zariski 引理，证明相应的商域在代数闭条件下只能是 <span class="tex">k</span>，从而得到一个点。</li>
+<li>**强形式：**若 <span class="tex">f</span> 在 <span class="tex">V(I)</span> 上为零，就引入一个新变量 <span class="tex">t</span>，考虑方程 <span class="tex">1-tf=0</span>。它与 <span class="tex">I</span> 中的方程没有公共解。弱形式于是给出一个等于 <span class="tex">1</span> 的多项式组合，再通过代入和清除分母，得到某个 <span class="tex">f^m\in I</span>。</li>
+</ul>
+<p>强形式中，容易的方向其实不需要代数闭：如果 <span class="tex">f^m\in I</span>，那么在公共零点 <span class="tex">a</span> 上</p>
+<div class="tex">f(a)^m=0,</div>
+<p>因而 <span class="tex">f(a)=0</span>。真正深刻的是反方向。</p>
+<p>最终，这个定理给出的精确对应是：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>几何对象</th>
+<th>对应的代数对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仿射代数集</td>
+<td>根理想</td>
+</tr>
+<tr>
+<td>不可约的仿射代数集</td>
+<td>素理想</td>
+</tr>
+<tr>
+<td>单个点</td>
+<td>极大理想</td>
+</tr>
+</tbody></table></div>
+<p>这些对应均在代数闭域上的多项式环中成立。特别地，两个理想具有相同的零点集，当且仅当它们的根理想相同。</p>
+<p>可以用一个小问题检查理解：在 <span class="tex">\mathbb C[x]</span> 中，令 <span class="tex">I=(x^3)</span>。那么 <span class="tex">V(I)</span>、<span class="tex">I(V(I))</span>、<span class="tex">\sqrt I</span> 分别是什么？这正好能检验你是否区分了“原理想”和“零点集能恢复的理想”。</p>
+</article>
+   <nav class="turn"><a href="affine-varieties.html"><small>← 上一篇</small>仿射代数簇</a><a href="projective-maps.html"><small>下一篇 →</small>射影空间与有理映射</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

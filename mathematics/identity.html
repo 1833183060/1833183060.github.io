@@ -28,6 +28,2987 @@
 <h3>多项式和群表示</h3>
 <p><span class="tex">R^{\mathbb N}</span> 是所有从自然数到 <span class="tex">R</span> 的映射。普通多项式要求系数序列只有有限个非零项，乘法为 <span class="tex">(ab)_n=\sum_{k=0}^na_kb_{n-k}</span>。在 <span class="tex">\mathbb F_2</span> 上 <span class="tex">X^2-X</span> 在每个元素上取零，却有非零系数。这又给出了两种相等关系。</p>
 <p>群表示是同态 <span class="tex">\rho:G\to GL(V)</span>。例如循环群 <span class="tex">\mathbb Z/4</span> 的生成元可以作用为平面旋转 <span class="tex">90^\circ</span>，四次复合回到恒等。表示允许不同群元素作用相同，单射表示称为忠实表示。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>解释Lean自动证明功能</h2>
+<p><strong>提问</strong></p>
+<p>最近 ai 解决数学问题时用了 lean做形式化验证，这个过程中是否用到了 lean的自动证明功能。</p>
+<p><strong>回答</strong></p>
+<p><strong>是的，而且 Lean 的自动证明功能在 AI 数学证明过程中起到了非常重要的作用。</strong></p>
+<p>Lean 在这个过程中同时承担了两个角色：</p>
+<ul>
+<li><strong>自动证明（Automated Theorem Proving）</strong>，帮助 AI 寻找和构造证明。</li>
+<li><strong>形式化验证（Formal Verification）</strong>，检查最终证明是否正确。</li>
+</ul>
+<p>这两个功能在 Lean 内部是分开的。</p>
+<h4>一、一个实际案例</h4>
+<p>在 Erdős 第 34 号问题的公开形式化证明中，形式化作者包括 Harmonic 的 AI 系统 Aristotle 和 Boris Alexeev。</p>
+<p>查看其 <a href="https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos34.lean">Lean 证明源代码</a>，可以看到大量使用 <code>omega</code>、<code>linarith</code> 等自动证明策略。</p>
+<p>这说明 AI 确实借助了 Lean 的自动推理能力。</p>
+<h4>二、Lean 自己有哪些自动证明能力？</h4>
+<p>Lean 和它的数学库 Mathlib 提供了大量自动证明策略（Tactic）。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>simp</code></td>
+<td>利用已有定理自动化简表达式</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td>自动证明交换环中的多项式恒等式</td>
+</tr>
+<tr>
+<td><code>field_simp</code></td>
+<td>消去分母</td>
+</tr>
+<tr>
+<td><code>linarith</code></td>
+<td>自动证明线性算术不等式</td>
+</tr>
+<tr>
+<td><code>nlinarith</code></td>
+<td>处理部分非线性算术问题</td>
+</tr>
+<tr>
+<td><code>omega</code></td>
+<td>自动证明整数、自然数的线性算术命题</td>
+</tr>
+<tr>
+<td><code>norm_num</code></td>
+<td>自动完成数值计算及证明</td>
+</tr>
+<tr>
+<td><code>aesop</code></td>
+<td>基于规则进行自动证明搜索</td>
+</tr>
+<tr>
+<td><code>grind</code></td>
+<td>综合等式推理、算术推理、定理应用等</td>
+</tr>
+<tr>
+<td><code>exact?</code></td>
+<td>搜索能够直接证明当前目标的定理</td>
+</tr>
+<tr>
+<td><code>apply?</code></td>
+<td>搜索可以应用的定理</td>
+</tr>
+</tbody></table></div>
+<p>其中 <code>grind</code> 已经具有相当强的综合自动推理能力。</p>
+<h4>三、AI 和 Lean 如何分工？</h4>
+<p>举一个简单的例子。</p>
+<p>要求证明</p>
+<div class="tex">\forall a,b\in\mathbb R,\quad
+a^2+b^2\geq 2ab</div>
+<p>AI 可以生成以下 Lean 代码。</p>
+<pre><code class="language-lean">import Mathlib
+
+theorem example1 (a b : ℝ) :
+    a^2 + b^2 ≥ 2*a*b := by
+
+  have h : (a - b)^2 ≥ 0 := by
+    exact sq_nonneg (a - b)
+
+  nlinarith
+</code></pre>
+<p>这里面实际上有三个层次。</p>
+<h5>第一层，AI 负责寻找证明思路</h5>
+<p>AI 意识到应该引入辅助命题</p>
+<div class="tex">(a-b)^2\geq 0</div>
+<p>这是数学上的构造和推理。</p>
+<h5>第二层，Lean 负责自动证明</h5>
+<p>AI 调用</p>
+<pre><code class="language-lean">nlinarith
+</code></pre>
+<p>Lean 自动完成相关代数推理，相当于利用</p>
+<div class="tex">(a-b)^2=a^2-2ab+b^2</div>
+<p>推导出</p>
+<div class="tex">a^2+b^2\geq 2ab</div>
+<p>AI 无须自己写出每一个代数变换步骤。</p>
+<h5>第三层，Lean 内核负责验证</h5>
+<p><code>nlinarith</code> 会构造一个证明项（Proof Term），Lean 内核（Kernel）再检查这个证明项的类型是否符合待证明的命题。</p>
+<p>即使自动证明策略的实现存在错误，只要内核正确、所依赖的公理可信，错误的证明项也无法通过检查。</p>
+<h4>四、AI 实际解决数学问题的工作流程</h4>
+<p>典型的交互式 AI 证明系统可以采用下面的流程。</p>
+<div class="diagram"><img src="figures/dialogue-27d769918a49fa76.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[数学问题] --&gt; B[AI 分析问题]
+    B --&gt; C[构造中间引理]
+    C --&gt; D[生成 Lean 证明代码]
+    D --&gt; E[调用 Lean 自动证明策略]
+    E --&gt; F{证明目标是否全部解决}
+    F --&gt;|否| G[返回剩余目标和错误信息]
+    G --&gt; B
+    F --&gt;|是| H[生成完整证明项]
+    H --&gt; I[Lean Kernel 验证]
+    I --&gt; J[形式化证明完成]
+</code></pre></div>
+<p>AI 可以反复读取 Lean 返回的证明状态（Proof State），再决定下一步使用什么策略、引入什么引理，甚至改变整个证明思路。</p>
+<h4>五、Lean 能不能完全自己证明？</h4>
+<p>对于某些问题，完全可以。</p>
+<p>例如证明</p>
+<div class="tex">(a+b)^3=a^3+3a^2b+3ab^2+b^3</div>
+<p>只需要</p>
+<pre><code class="language-lean">theorem example2 (a b : ℝ) :
+    (a+b)^3 =
+    a^3 + 3*a^2*b + 3*a*b^2 + b^3 := by
+  ring
+</code></pre>
+<p>整个证明由 Lean 自动完成，不需要 AI 参与推理。</p>
+<p>但对于我们之前讨论的椭圆曲线问题，例如证明 Abel–Jacobi 映射</p>
+<div class="tex">F:E\longrightarrow\mathbb C/\Lambda</div>
+<p>是双全纯映射，通常需要先建立一系列数学结论。</p>
+<ul>
+<li>映射的良定义性。</li>
+<li>映射的全纯性。</li>
+<li>微分处处非零。</li>
+<li>映射是局部双全纯映射。</li>
+<li>利用紧致性证明它是覆盖映射。</li>
+<li>利用基本群证明覆盖次数为 1。</li>
+</ul>
+<p>如何选择这条证明路线，就是 AI 或数学家需要解决的问题。其中大量局部推导可以交给 Lean 的自动证明策略。</p>
+<h4>六、从程序设计的角度理解</h4>
+<p>结合你之前想做的 Mathematical Object System，可以把整个系统分为三个层次。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>主要任务</th>
+<th>对应实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>智能推理层</td>
+<td>寻找思路、构造引理、选择策略</td>
+<td>大语言模型</td>
+</tr>
+<tr>
+<td>自动证明层</td>
+<td>表达式重写、规则匹配、证明搜索、代数求解</td>
+<td>Lean Tactic、Mathlib</td>
+</tr>
+<tr>
+<td>逻辑验证层</td>
+<td>检查证明项的正确性</td>
+<td>Lean Kernel</td>
+</tr>
+</tbody></table></div>
+<p>你之前设计的交换律、结合律、分配律以及表达式树重写规则，就属于第二层的基础设施。</p>
+<p><strong>现在 AI 数学证明中一个非常值得研究的方向，就是让大语言模型负责指导自动证明搜索。</strong> AI 决定往哪个方向探索，传统符号推理算法负责完成严格的数学推导，最终由一个相对小而可信的逻辑内核统一验证。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>但其实  ai用 lean的形式化验证 就够了，因为ai足够聪明</p>
+<p><strong>回答</strong></p>
+<p>从理论上讲，你的判断是成立的。<strong>如果 AI 足够聪明，能够直接构造完整的证明项，那么只需要 Lean 的形式化验证功能。</strong></p>
+<p>甚至可以完全绕过 Lean 的 Tactic 系统。</p>
+<h4>一、直接构造证明项</h4>
+<p>例如证明命题</p>
+<div class="tex">P\land Q\implies Q\land P</div>
+<p>使用自动证明：</p>
+<pre><code class="language-lean">theorem swap1 (P Q : Prop) :
+    P ∧ Q → Q ∧ P := by
+  aesop
+</code></pre>
+<p>使用手动证明策略：</p>
+<pre><code class="language-lean">theorem swap2 (P Q : Prop) :
+    P ∧ Q → Q ∧ P := by
+  intro h
+  constructor
+  · exact h.right
+  · exact h.left
+</code></pre>
+<p>直接构造证明项：</p>
+<pre><code class="language-lean">theorem swap3 (P Q : Prop) :
+    P ∧ Q → Q ∧ P :=
+  fun h =&gt; And.intro h.right h.left
+</code></pre>
+<p>第三种方式完全没有使用 Tactic。</p>
+<p>AI 直接给出了一个数学证明对象，Lean 在完成语法 elaboration（精化）后，由内核检查其类型。</p>
+<h4>二、系统架构可以非常简单</h4>
+<div class="diagram"><img src="figures/dialogue-9ade7ff70cf5e3a1.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[数学命题] --&gt; B[AI 数学推理]
+    B --&gt; C[AI 构造证明项]
+    C --&gt; D[Lean Kernel]
+    D --&gt; E{类型检查}
+    E --&gt;|通过| F[证明完成]
+    E --&gt;|失败| B
+</code></pre></div>
+<p>这里甚至可以让 AI 直接生成 Lean 内部的 <code>Expr</code> 表达式，进一步绕过语法精化过程。</p>
+<h4>三、为什么现在还要使用自动证明？</h4>
+<p>主要是计算效率问题。</p>
+<p>例如展开</p>
+<div class="tex">(x_1+x_2+\cdots+x_{10})^{20}</div>
+<p>即使 AI 完全理解多项式展开原理，让它逐步生成所有底层证明，也会消耗大量计算资源。</p>
+<p>而专门的符号计算算法可以更高效地完成这项工作。</p>
+<p>AI 的智能水平和执行具体计算的效率是两个不同的维度。</p>
+<h4>四、更本质的问题</h4>
+<p>按照 Curry–Howard 对应关系，</p>
+<div class="tex">\boxed{\text{命题即类型，证明即程序}}</div>
+<p>假设待证明的命题为 <span class="tex">P</span>，那么整个数学证明过程就是寻找一个对象 <span class="tex">p</span>，使得</p>
+<div class="tex">\boxed{p:P}</div>
+<p>其中：</p>
+<ul>
+<li>AI 负责寻找并构造 <span class="tex">p</span>。</li>
+<li>Lean 内核负责检查 <span class="tex">p:P</span> 是否成立。</li>
+</ul>
+<p>至于 AI 如何找到 <span class="tex">p</span>，可以是直觉、逻辑推理、模式识别、搜索，甚至完全随机的尝试。</p>
+<p>验证器根本不需要关心。</p>
+<p><strong>因此，从数学基础和系统架构上讲，AI 真正需要的是一个可靠的形式化证明验证器。自动证明器是一种可选的计算加速工具。</strong></p>
+<p>这也意味着，如果你自己开发 Mathematical Object System，完全可以优先考虑实现一个小型的、严格的证明检查内核，将证明的发现和构造工作交给 AI。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>我原来的思路是用 某种编程语言 实现，思路受编程语言的限制。现在的思路是 实现一套独立的东西，不受限于编程语言，或者说 发明一套 语言或思路，然后用编程语言去实现。</p>
+<p><strong>回答</strong></p>
+<p>我认为这个方向更适合你之前想做的 <strong>Mathematical Object System（数学对象系统）</strong>。</p>
+<p>你实际上是在从<strong>使用编程语言描述数学，转向设计一种描述数学的语言</strong>。</p>
+<p>这两种思路有非常本质的区别。</p>
+<h4>一、原来的思路</h4>
+<p>还记得你之前设计的这些 C# 接口：</p>
+<pre><code class="language-csharp">interface ISet&lt;T&gt; : IExpr
+{
+    bool Contains(T element);
+}
+</code></pre>
+<p>以及：</p>
+<pre><code class="language-csharp">class SemiGroup&lt;T&gt;
+{
+    public ISet&lt;T&gt; Set;
+    public BinaryOp&lt;T&gt; Operation;
+    public AssociativeProp&lt;T&gt; Associative;
+}
+</code></pre>
+<p>这种设计会迫使你不断思考：</p>
+<ul>
+<li>数学中的集合应该用什么类型表示？</li>
+<li>元素应该使用泛型还是基类？</li>
+<li>二元运算应该使用接口还是委托？</li>
+<li>群应该继承幺半群吗？</li>
+<li>如何解决泛型约束和循环依赖？</li>
+<li>数学命题应该使用 <code>bool</code> 表示吗？</li>
+</ul>
+<p>其中很多问题来自 C# 的类型系统，与数学本身没有必然关系。</p>
+<h4>二、现在的思路</h4>
+<p>我们可以先完全忘掉 C#、F#、Lean，甚至暂时忘掉计算机。</p>
+<p>先设计一套独立的数学语言。</p>
+<p>例如，假设我们发明了这样一种语言：</p>
+<pre><code class="language-text">structure Semigroup
+{
+    S : Set
+
+    mul : S × S → S
+
+    associative :
+        ∀ a, b, c ∈ S,
+        mul(mul(a,b),c) = mul(a,mul(b,c))
+}
+</code></pre>
+<p>定义幺半群：</p>
+<pre><code class="language-text">structure Monoid extends Semigroup
+{
+    e : S
+
+    identity :
+        ∀ a ∈ S,
+        mul(e,a) = a ∧ mul(a,e) = a
+}
+</code></pre>
+<p>定义群：</p>
+<pre><code class="language-text">structure Group extends Monoid
+{
+    inv : S → S
+
+    inverse :
+        ∀ a ∈ S,
+        mul(a,inv(a)) = e ∧ mul(inv(a),a) = e
+}
+</code></pre>
+<p>至于这些东西在计算机内部如何存储，完全可以以后再考虑。</p>
+<p>甚至这里的 <code>structure</code> 和 <code>extends</code> 也只是暂时借用的符号，我们可以重新设计它们的数学含义。</p>
+<h4>三、整个系统可以分成五个层次</h4>
+<div class="diagram"><img src="figures/dialogue-ffe29f9d16f3d288.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;数学表达语言&lt;br/&gt;Mathematical Language&quot;]
+    B[&quot;数学对象与表达式&lt;br/&gt;Mathematical Objects&quot;]
+    C[&quot;逻辑与推理规则&lt;br/&gt;Logic and Inference Rules&quot;]
+    D[&quot;形式化验证内核&lt;br/&gt;Proof Kernel&quot;]
+    E[&quot;底层程序实现&lt;br/&gt;C# / F# / Rust / C++&quot;]
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+
+    F[&quot;AI 数学推理&quot;] --&gt; A
+    F --&gt; B
+    F --&gt; C
+</code></pre></div>
+<p>前四层的规范都可以独立于具体编程语言。</p>
+<p>第五层才需要考虑泛型、继承、内存管理、数据结构、运行效率等问题。</p>
+<h4>四、首先应该考虑数学系统的基础</h4>
+<p>目前已经存在几种非常有代表性的思路。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>数学基础或核心思想</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ZFC</td>
+<td>集合论</td>
+</tr>
+<tr>
+<td>Lean</td>
+<td>依赖类型论</td>
+</tr>
+<tr>
+<td>Coq</td>
+<td>归纳构造演算</td>
+</tr>
+<tr>
+<td>Isabelle/HOL</td>
+<td>高阶逻辑</td>
+</tr>
+<tr>
+<td>Metamath</td>
+<td>通用形式化规则与符号替换</td>
+</tr>
+<tr>
+<td>Mathematica</td>
+<td>符号表达式与重写规则</td>
+</tr>
+<tr>
+<td>Agda</td>
+<td>依赖类型论</td>
+</tr>
+</tbody></table></div>
+<p>我觉得你尤其值得研究以下三种思想：</p>
+<ul>
+<li><strong>Lean</strong> 的证明即对象。</li>
+<li><strong>Mathematica</strong> 的统一符号表达式。</li>
+<li><strong>Metamath</strong> 的极简形式化验证机制。</li>
+</ul>
+<p>我们也可以综合这些思想，设计自己的系统。</p>
+<h4>五、甚至可以从更底层开始</h4>
+<p>假如我们暂时只承认一种基本概念：</p>
+<div class="tex">\boxed{\text{Object}}</div>
+<p>所有数学事物都是对象。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学事物</th>
+<th>系统中的表示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数字</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>集合</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>函数</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>运算</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>表达式</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>命题</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>证明</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>定理</td>
+<td>Object</td>
+</tr>
+<tr>
+<td>数学结构</td>
+<td>Object</td>
+</tr>
+</tbody></table></div>
+<p>然后引入一种基本构造方式，称为<strong>应用（Application）</strong>：</p>
+<div class="tex">\boxed{f(a)}</div>
+<p>其中 <span class="tex">f</span> 和 <span class="tex">a</span> 都是对象，应用的结果也是对象。</p>
+<p>例如：</p>
+<div class="tex">a+b</div>
+<p>可以表示为</p>
+<div class="tex">\operatorname{Add}(a,b)</div>
+<p>集合的隶属关系</p>
+<div class="tex">a\in S</div>
+<p>可以表示为</p>
+<div class="tex">\operatorname{Member}(a,S)</div>
+<p>等式</p>
+<div class="tex">a=b</div>
+<p>可以表示为</p>
+<div class="tex">\operatorname{Equal}(a,b)</div>
+<p>甚至交换律</p>
+<div class="tex">\forall a,b\in S,\quad a+b=b+a</div>
+<p>也可以构造成一个数学对象。</p>
+<p>当然，我们还需要定义变量绑定、作用域、合法性、推理规则等机制，才能使它成为一个严谨且避免逻辑悖论的形式系统。</p>
+<h4>六、考虑 AI 之后，系统的设计目标也发生了变化</h4>
+<p>过去设计数学软件，需要投入大量精力实现：</p>
+<ul>
+<li>自动寻找定理。</li>
+<li>自动选择重写规则。</li>
+<li>自动构造证明。</li>
+<li>自动寻找辅助命题。</li>
+<li>自动规划推理路径。</li>
+</ul>
+<p>现在这些工作有相当一部分可以交给 AI。</p>
+<p>因此，我们可以将系统的核心目标确定为：</p>
+<ol>
+<li><strong>能够精确地表达数学对象。</strong></li>
+<li><strong>能够精确地表达数学对象之间的关系。</strong></li>
+<li><strong>能够表达数学推理过程。</strong></li>
+<li><strong>能够严格地验证数学推理过程。</strong></li>
+<li><strong>能够让 AI 方便地构造、查询和操作数学对象。</strong></li>
+</ol>
+<p>至于自动证明，可以作为独立的扩展模块。</p>
+<hr>
+<h4>七、我建议我们重新开始设计 Mathematical Object System</h4>
+<p>第一阶段完全不写任何编程语言的代码，也暂时不确定采用集合论还是类型论。</p>
+<p>我们先解决以下几个最根本的问题：</p>
+<ul>
+<li>什么是数学对象？</li>
+<li>什么是表达式？</li>
+<li>什么是变量？</li>
+<li>什么是定义？</li>
+<li>什么是数学关系？</li>
+<li>什么是命题？</li>
+<li>什么是证明？</li>
+<li>什么是相等？</li>
+<li>什么是推理？</li>
+</ul>
+<p>然后从这些概念中寻找最少的一组原始概念（Primitive Concepts），使其他数学概念都能够由它们构造出来。</p>
+<p><strong>我甚至建议，第一步先不要设计集合、函数、群这些具体的数学对象。我们先研究数学对象本身是如何被构造、描述和识别的。</strong></p>
+<p>这才是整套语言的根基。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>那我们先从第一个问题开始，什么是数学对象？</p>
+<p><strong>回答</strong></p>
+<p>我们先完全抛开编程语言、数据结构，甚至暂时不采用集合论和类型论，从数学本身出发。</p>
+<h3>一、什么是数学对象？</h3>
+<p>先看一些例子。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学对象</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自然数</td>
+<td><span class="tex">1,2,3</span></td>
+</tr>
+<tr>
+<td>实数</td>
+<td><span class="tex">\pi,\sqrt{2}</span></td>
+</tr>
+<tr>
+<td>集合</td>
+<td><span class="tex">\mathbb R,\mathbb N</span></td>
+</tr>
+<tr>
+<td>有序对</td>
+<td><span class="tex">(a,b)</span></td>
+</tr>
+<tr>
+<td>函数</td>
+<td><span class="tex">f:x\mapsto x^2</span></td>
+</tr>
+<tr>
+<td>向量</td>
+<td><span class="tex">v</span></td>
+</tr>
+<tr>
+<td>矩阵</td>
+<td><span class="tex">A</span></td>
+</tr>
+<tr>
+<td>群</td>
+<td><span class="tex">(G,\cdot)</span></td>
+</tr>
+<tr>
+<td>拓扑空间</td>
+<td><span class="tex">(X,\mathcal T)</span></td>
+</tr>
+<tr>
+<td>流形</td>
+<td><span class="tex">M</span></td>
+</tr>
+<tr>
+<td>微分形式</td>
+<td><span class="tex">\omega</span></td>
+</tr>
+<tr>
+<td>映射</td>
+<td><span class="tex">F:M\to N</span></td>
+</tr>
+<tr>
+<td>算子</td>
+<td><span class="tex">D</span></td>
+</tr>
+</tbody></table></div>
+<p>这些东西显然都可以称为数学对象。</p>
+<p>那么，它们有什么共同之处？</p>
+<p>我们可以尝试给出一个初步的、非形式化的定义。</p>
+<blockquote>
+<p><strong>数学对象是数学中能够被指称、被讨论，并参与数学关系或数学构造的抽象实体。</strong></p>
+</blockquote>
+<p>但这个定义还不够深入。</p>
+<h3>二、数学对象和它的表达方式是两回事</h3>
+<p>考虑下面几个式子：</p>
+<div class="tex">2</div>
+<div class="tex">1+1</div>
+<div class="tex">\sqrt{4}</div>
+<div class="tex">\int_0^2 1\,dx</div>
+<div class="tex">\lim_{n\to\infty}\left(2+\frac1n\right)</div>
+<p>它们的表达方式完全不同，但是表示同一个数学对象。</p>
+<div class="diagram"><img src="figures/dialogue-0c0b87e7e0e6caca.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;2&quot;] --&gt; F[&quot;数学对象 2&quot;]
+    B[&quot;1 + 1&quot;] --&gt; F
+    C[&quot;√4&quot;] --&gt; F
+    D[&quot;定积分&quot;] --&gt; F
+    E[&quot;极限&quot;] --&gt; F
+</code></pre></div>
+<p>因此，我们首先需要区分两个概念。</p>
+<ul>
+<li><strong>数学对象（Mathematical Object）</strong></li>
+<li><strong>数学表达式（Mathematical Expression）</strong></li>
+</ul>
+<p>表达式是指称数学对象的一种方式。</p>
+<p>同一个数学对象可以有无穷多种不同的表达式。</p>
+<p>这对于我们将来设计数学系统非常重要。因为我们在计算机中直接操作的往往是表达式，而我们真正关心的是表达式所表示的数学对象。</p>
+<h3>三、数学对象是否必须具有内部结构？</h3>
+<p>考虑自然数 <span class="tex">2</span>。</p>
+<p>在集合论中，可以将它构造为</p>
+<div class="tex">0=\varnothing</div>
+<div class="tex">1=\{\varnothing\}</div>
+<div class="tex">2=\{\varnothing,\{\varnothing\}\}</div>
+<p>在皮亚诺算术中，可以写成</p>
+<div class="tex">2=S(S(0))</div>
+<p>其中 <span class="tex">S</span> 是后继运算。</p>
+<p>在其他数学基础中，还可以有完全不同的构造方式。</p>
+<p>那么，究竟哪个才是真正的 <span class="tex">2</span>？</p>
+<p>这就涉及数学哲学中的一个基本问题。</p>
+<p><strong>数学对象的本质究竟取决于它的内部构造，还是取决于它在数学结构中所处的位置及其与其他对象的关系？</strong></p>
+<p>例如，我们可以通过以下性质来理解自然数 <span class="tex">2</span>：</p>
+<div class="tex">2=S(1)</div>
+<div class="tex">2+0=2</div>
+<div class="tex">2+1=3</div>
+<div class="tex">2\times 2=4</div>
+<p>而无须知道它在底层是否由集合构成。</p>
+<p>这是一种接近数学结构主义（Mathematical Structuralism）的观点。</p>
+<p>对于我们的数学对象系统，我倾向于保留这种自由。</p>
+<h3>四、数学对象甚至可以没有已知的内部构造</h3>
+<p>例如，我们在群论中经常这样开始：</p>
+<p>设 <span class="tex">G</span> 是一个群，且</p>
+<div class="tex">a,b\in G</div>
+<p>此时我们并不知道：</p>
+<ul>
+<li><span class="tex">G</span> 具体包含哪些元素。</li>
+<li><span class="tex">a</span> 究竟是什么。</li>
+<li><span class="tex">b</span> 究竟是什么。</li>
+<li>群运算具体是如何计算的。</li>
+</ul>
+<p>但是我们仍然能够进行严格的数学推理。</p>
+<p>例如：</p>
+<div class="tex">(ab)^{-1}=b^{-1}a^{-1}</div>
+<p>整个证明过程只需要群公理。</p>
+<p>这说明，<strong>我们可以在不了解一个对象具体构造的情况下，仅凭它满足的条件对它进行推理。</strong></p>
+<p>这是数学抽象能力的重要来源。</p>
+<h3>五、数学对象之间有哪些基本联系？</h3>
+<p>观察数学中常见的语句。</p>
+<h5>1. 相等关系</h5>
+<div class="tex">a=b</div>
+<h5>2. 隶属关系</h5>
+<div class="tex">a\in A</div>
+<h5>3. 具有某种性质</h5>
+<div class="tex">\operatorname{Prime}(a)</div>
+<p>表示 <span class="tex">a</span> 是素数。</p>
+<h5>4. 对象之间的关系</h5>
+<div class="tex">a&lt;b</div>
+<h5>5. 由已有对象构造新的对象</h5>
+<div class="tex">c=a+b</div>
+<div class="tex">C=A\times B</div>
+<div class="tex">g=f\circ h</div>
+<div class="tex">\omega=df</div>
+<p>可以初步归纳为：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对象 Object</td>
+<td>被讨论的实体</td>
+</tr>
+<tr>
+<td>性质 Property</td>
+<td>对一个对象的断言</td>
+</tr>
+<tr>
+<td>关系 Relation</td>
+<td>对多个对象的断言</td>
+</tr>
+<tr>
+<td>构造 Construction</td>
+<td>从已有对象得到新的对象</td>
+</tr>
+</tbody></table></div>
+<p>不过，这些概念之间并没有绝对的界限。</p>
+<p>例如，关系本身也可以作为数学对象来研究。</p>
+<div class="tex">R\subseteq A\times B</div>
+<p>函数本身也可以作为另一个函数的输入。</p>
+<div class="tex">D:C^\infty(M)\longrightarrow\Omega^1(M)</div>
+<p>这里的微分算子 <span class="tex">D</span> 以函数为输入，以微分形式为输出。</p>
+<p>而 <span class="tex">D</span> 本身又是一个数学对象。</p>
+<p>这种层次可以不断向上延伸。</p>
+<h3>六、命题和证明是不是数学对象？</h3>
+<p>这是一个更值得我们思考的问题。</p>
+<p>例如命题</p>
+<div class="tex">P:\quad \forall n\in\mathbb N,\quad n+0=n</div>
+<p>我们可以对这个命题进行操作。</p>
+<p>例如：</p>
+<div class="tex">\neg P</div>
+<div class="tex">P\land Q</div>
+<div class="tex">P\implies Q</div>
+<p>既然命题可以被指称、被操作、被研究，那么我们完全可以在系统中将命题也作为一种数学对象。</p>
+<p>同样，假设 <span class="tex">p</span> 是 <span class="tex">P</span> 的一个证明，我们也可以研究这个证明，组合证明，变换证明。</p>
+<p>于是证明本身也可以作为数学对象。</p>
+<p>甚至数学表达式本身也可以成为数学研究的对象。</p>
+<p>这就引出了一个非常有意思的现象：</p>
+<p><strong>描述数学对象的东西，本身也可以成为数学对象。</strong></p>
+<p>当然，设计形式系统时需要谨慎处理这些层次，避免不受限制的自指所产生的逻辑悖论。</p>
+<h3>七、数学对象能否作为一个原始概念？</h3>
+<p>在欧几里得几何中，我们可以将点、直线作为原始概念。</p>
+<p>在集合论中，可以将集合及隶属关系作为原始概念。</p>
+<p>类似地，我们也可以考虑将数学对象作为我们系统中的原始概念（Primitive Concept）。</p>
+<p>记作</p>
+<div class="tex">\boxed{\mathrm{Object}}</div>
+<p>暂时不给它任何内部结构，也不规定它必须由什么东西构成。</p>
+<p>我们通过后续的规则来规定：</p>
+<ul>
+<li>如何引入一个对象。</li>
+<li>如何引用一个对象。</li>
+<li>如何由已有对象构造新的对象。</li>
+<li>如何描述对象的性质。</li>
+<li>如何描述对象之间的关系。</li>
+<li>如何判断或证明两个对象相等。</li>
+</ul>
+<p>这里的 <span class="tex">\mathrm{Object}</span> 暂时只是一个元语言中的概念，并不意味着存在一个包含所有数学对象的集合。</p>
+<hr>
+<h3>八、一个更深层的问题</h3>
+<p>假设我们现在拥有两个数学对象</p>
+<div class="tex">a,\quad b</div>
+<p>它们没有任何已知的内部结构，没有任何已知的性质，也没有任何已知的关系。</p>
+<p>那么：</p>
+<p><strong>我们凭什么说它们是两个不同的数学对象？</strong></p>
+<p>仅仅因为我们给它们取了两个不同的名字吗？</p>
+<p>显然，名字不同并不能说明对象不同。</p>
+<div class="tex">a=2,\qquad b=1+1</div>
+<p>就是一个例子。</p>
+<p>这意味着，在定义数学对象的时候，我们很快就会遇到一个比对象的内部结构更加根本的问题：</p>
+<div class="tex">\boxed{\text{数学对象的同一性（Identity）}}</div>
+<p>即一个数学对象之所以是它自身，以及两个数学对象在什么条件下是同一个对象。</p>
+<p>我认为这是我们接下来最值得深入研究的问题。它会直接影响整个数学对象系统的基础设计。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>继续讲下数学对象的同一性，如何定义两个数学对象相等？</p>
+<p><strong>回答</strong></p>
+<h3>一、什么叫两个数学对象相等？</h3>
+<p>假设有两个数学对象 <span class="tex">a,b</span>，我们写下</p>
+<div class="tex">a=b</div>
+<p>这句话究竟是什么意思？</p>
+<p>直观上，可以理解为 <span class="tex">a</span> 和 <span class="tex">b</span> 指称的是同一个数学对象。</p>
+<p>但如果我们要设计一套严格的数学系统，就需要进一步回答：</p>
+<p><strong>同一个数学对象，究竟由什么来确定？</strong></p>
+<p>数学上有几种不同的处理方式，我们逐一讨论。</p>
+<h3>二、通过性质定义相等——莱布尼茨原理</h3>
+<p>德国哲学家、数学家莱布尼茨提出过两个密切相关的原理。</p>
+<h4>2.1 同一者不可分辨</h4>
+<p>如果两个对象相等，那么它们具有完全相同的性质。</p>
+<p>用数学语言表达就是</p>
+<div class="tex">\boxed{
+a=b\implies\forall P,\quad P(a)\iff P(b)
+}</div>
+<p>其中 <span class="tex">P</span> 表示任意适用的性质。</p>
+<p>例如：</p>
+<div class="tex">a=2,\qquad b=1+1</div>
+<p>那么对于性质</p>
+<div class="tex">P(x): x&gt;0</div>
+<p>有</p>
+<div class="tex">P(a)\iff P(b)</div>
+<p>对于性质</p>
+<div class="tex">Q(x): x\text{ 是偶数}</div>
+<p>同样有</p>
+<div class="tex">Q(a)\iff Q(b)</div>
+<p>无论我们选择什么数学性质，都无法将它们区分开来。</p>
+<h4>2.2 不可分辨者同一</h4>
+<p>反过来，如果两个对象具有完全相同的性质，那么它们就是同一个对象。</p>
+<div class="tex">\boxed{
+(\forall P,\quad P(a)\iff P(b))
+\implies a=b
+}</div>
+<p>将两者结合起来，就可以尝试定义相等。</p>
+<div class="tex">\boxed{
+a=b
+\quad\overset{\mathrm{def}}{\iff}\quad
+\forall P,\ P(a)\iff P(b)
+}</div>
+<p>这称为<strong>莱布尼茨相等（Leibniz Equality）</strong>。</p>
+<p>更简洁的形式甚至只需要单向蕴含：</p>
+<div class="tex">\boxed{
+a=b
+\quad\overset{\mathrm{def}}{\iff}\quad
+\forall P,\ P(a)\implies P(b)
+}</div>
+<p>在允许对所有适当谓词量化的逻辑系统中，可以由此推导出相等的基本性质。</p>
+<p>不过这里有两个需要注意的问题。</p>
+<ul>
+<li>什么叫所有性质？</li>
+<li>如果性质的定义中已经使用了相等，会不会产生循环定义？</li>
+</ul>
+<p>因此，采用这种方案需要先明确我们的逻辑基础，以及允许量化的谓词范围。</p>
+<h3>三、通过公理规定相等</h3>
+<p>另一种思路是直接将相等作为原始关系，不再尝试用其他概念定义它。</p>
+<p>规定以下规则。</p>
+<h4>3.1 自反性（Reflexivity）</h4>
+<p>任何对象都等于自身。</p>
+<div class="tex">\boxed{\forall a,\quad a=a}</div>
+<h4>3.2 对称性（Symmetry）</h4>
+<div class="tex">\boxed{a=b\implies b=a}</div>
+<h4>3.3 传递性（Transitivity）</h4>
+<div class="tex">\boxed{a=b\land b=c\implies a=c}</div>
+<h4>3.4 替换性（Substitution）</h4>
+<div class="tex">\boxed{
+a=b\implies(P(a)\implies P(b))
+}</div>
+<p>即在任意适用的性质中，可以将相等的对象相互替换。</p>
+<p>例如，已知</p>
+<div class="tex">a=b</div>
+<p>可以推导出</p>
+<div class="tex">a+c=b+c</div>
+<div class="tex">a^2=b^2</div>
+<div class="tex">f(a)=f(b)</div>
+<div class="tex">a\in S\iff b\in S</div>
+<p><strong>其中，替换性是相等最核心的性质之一。</strong></p>
+<p>甚至只需要自反性和足够一般的替换性，就可以推导出对称性和传递性。</p>
+<hr>
+<h3>四、为什么仅有自反性、对称性、传递性还不够？</h3>
+<p>因为满足这三个性质的关系称为等价关系（Equivalence Relation）。</p>
+<p>例如，定义整数之间的关系：</p>
+<div class="tex">a\sim b
+\iff
+a\equiv b\pmod 3</div>
+<p>它满足：</p>
+<ul>
+<li>自反性。</li>
+<li>对称性。</li>
+<li>传递性。</li>
+</ul>
+<p>例如：</p>
+<div class="tex">2\sim 5</div>
+<p>但是</p>
+<div class="tex">2\ne 5</div>
+<p>考虑性质</p>
+<div class="tex">P(x):x&lt;3</div>
+<p>显然</p>
+<div class="tex">P(2)=\mathrm{True}</div>
+<div class="tex">P(5)=\mathrm{False}</div>
+<p>因此，我们不能在所有数学语境中将 <span class="tex">2</span> 替换为 <span class="tex">5</span>。</p>
+<p>但在商集</p>
+<div class="tex">\mathbb Z/3\mathbb Z</div>
+<p>中，却有</p>
+<div class="tex">[2]=[5]</div>
+<p>这又引出了一个非常重要的思想：</p>
+<p><strong>一个空间中的等价关系，可以成为另一个空间中的相等关系。</strong></p>
+<p>你之前学习的复环面就是一个非常典型的例子。</p>
+<p>在复平面中，假设</p>
+<div class="tex">z_1-z_2\in\Lambda</div>
+<p>我们定义</p>
+<div class="tex">z_1\sim z_2</div>
+<p>此时可能有</p>
+<div class="tex">z_1\ne z_2</div>
+<p>但是在复环面中</p>
+<div class="tex">\boxed{
+[z_1]=[z_2]\in\mathbb C/\Lambda
+}</div>
+<p>严格来说，成为相等的是它们所对应的等价类。</p>
+<h3>五、不同数学对象有不同的相等判据</h3>
+<p>现在考虑一个更加实际的问题。</p>
+<p>当我们面对不同种类的数学对象时，如何证明它们相等？</p>
+<h4>5.1 集合的相等</h4>
+<p>集合论通过外延公理规定：</p>
+<div class="tex">\boxed{
+A=B\iff
+\forall x,\quad x\in A\iff x\in B
+}</div>
+<p>集合由其拥有的元素确定。</p>
+<p>例如：</p>
+<div class="tex">\{1,2,3\}=\{3,2,1\}</div>
+<hr>
+<h4>5.2 有序对的相等</h4>
+<div class="tex">\boxed{
+(a,b)=(c,d)
+\iff
+a=c\land b=d
+}</div>
+<p>有序对由其各个分量及其顺序确定。</p>
+<hr>
+<h4>5.3 函数的相等</h4>
+<p>对于两个函数</p>
+<div class="tex">f,g:A\longrightarrow B</div>
+<p>函数外延性给出</p>
+<div class="tex">\boxed{
+f=g\iff
+\forall x\in A,\quad f(x)=g(x)
+}</div>
+<p>例如：</p>
+<div class="tex">f(x)=(x+1)^2</div>
+<div class="tex">g(x)=x^2+2x+1</div>
+<p>尽管它们的表达式不同，但作为实函数，它们相等。</p>
+<hr>
+<h4>5.4 矩阵的相等</h4>
+<p>对于两个同型矩阵：</p>
+<div class="tex">\boxed{
+A=B\iff
+\forall i,j,\quad A_{ij}=B_{ij}
+}</div>
+<hr>
+<h4>5.5 实数的相等</h4>
+<p>对于实数，可以证明：</p>
+<div class="tex">\boxed{
+a=b
+\iff
+\forall\varepsilon&gt;0,\quad
+|a-b|&lt;\varepsilon
+}</div>
+<hr>
+<h4>5.6 群的相等</h4>
+<p>假设群被定义为包含底集合、运算、单位元及逆运算的结构：</p>
+<div class="tex">G=(S,\mu,e,i)</div>
+<div class="tex">H=(T,\nu,u,j)</div>
+<p>在通常的结构外延意义下，它们相等需要对应的数据相等（必要时沿底集合的相等进行转换）。</p>
+<p>但两个群同构：</p>
+<div class="tex">G\cong H</div>
+<p>并不意味着</p>
+<div class="tex">G=H</div>
+<p>例如加法群</p>
+<div class="tex">(\mathbb R,+)</div>
+<p>与乘法群</p>
+<div class="tex">(\mathbb R_{&gt;0},\times)</div>
+<p>通过指数映射</p>
+<div class="tex">x\longmapsto e^x</div>
+<p>形成群同构。</p>
+<p>但在通常的集合论基础下，它们是两个不同的群对象。</p>
+<hr>
+<h3>六、内涵相等与外延相等</h3>
+<p>从数学系统设计的角度，我们还需要区分两个非常重要的概念。</p>
+<h4>6.1 内涵（Intension）</h4>
+<p>一个对象是如何被描述、定义或构造的。</p>
+<h4>6.2 外延（Extension）</h4>
+<p>一个对象表现出来的数学内容。</p>
+<p>例如：</p>
+<div class="tex">f(x)=x+x</div>
+<div class="tex">g(x)=2x</div>
+<p>它们的定义方式不同，计算过程也可能不同，但是对于任意实数 <span class="tex">x</span>，都有</p>
+<div class="tex">f(x)=g(x)</div>
+<p>因此它们的外延相同。</p>
+<p>这对于我们设计数学语言具有重要意义。系统需要能够保留不同的定义和表达方式，同时允许我们证明它们所表示的对象相等。</p>
+<h3>七、进一步区分三种相等</h3>
+<p>这也是我认为我们设计 Mathematical Object System 时必须解决的问题。</p>
+<h4>第一种：语法相等（Syntactic Equality）</h4>
+<p>两个表达式具有完全相同的语法结构。</p>
+<p>例如：</p>
+<div class="tex">x+1</div>
+<p>与</p>
+<div class="tex">x+1</div>
+<p>语法相等。</p>
+<p>但是</p>
+<div class="tex">x+1</div>
+<p>与</p>
+<div class="tex">1+x</div>
+<p>语法不相等。</p>
+<p>这种相等通常可以通过比较表达式树来确定。</p>
+<h4>第二种：定义相等（Definitional Equality）</h4>
+<p>两个表达式通过展开定义、计算、归约等操作，可以被系统直接识别为相同。</p>
+<p>例如定义</p>
+<div class="tex">f(x):=x+1</div>
+<p>那么</p>
+<div class="tex">f(2)\equiv 2+1</div>
+<p>进一步计算得到</p>
+<div class="tex">f(2)\equiv 3</div>
+<p>这种相等通常不需要用户提供显式的数学证明，具体取决于系统所规定的计算规则。</p>
+<h4>第三种：命题相等（Propositional Equality）</h4>
+<p>两个表达式之间的相等本身是一个需要证明的数学命题。</p>
+<p>例如一般自然数上的交换律：</p>
+<div class="tex">a+b=b+a</div>
+<p>又如：</p>
+<div class="tex">\sin^2x+\cos^2x=1</div>
+<p>系统通常不能仅仅通过展开定义就确认它们相等，需要使用定理和逻辑推理。</p>
+<div class="diagram"><img src="figures/dialogue-d54a5f0a600daa3e.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;两个表达式 a 和 b&quot;]
+    A --&gt; B{&quot;语法结构相同？&quot;}
+    B --&gt;|是| C[&quot;语法相等&quot;]
+    B --&gt;|否| D{&quot;按定义归约后相同？&quot;}
+    D --&gt;|是| E[&quot;定义相等&quot;]
+    D --&gt;|否| F{&quot;是否有相等的证明？&quot;}
+    F --&gt;|有| G[&quot;命题相等成立&quot;]
+    F --&gt;|暂无| H[&quot;相等性尚未确定&quot;]
+</code></pre></div>
+<p>注意，<strong>无法证明相等，并不意味着不相等。</strong></p>
+<p>要证明不相等，同样需要一个证明：</p>
+<div class="tex">a\ne b
+\overset{\mathrm{def}}{\iff}
+(a=b)\implies\bot</div>
+<h3>八、对于我们的数学对象系统，应该如何设计？</h3>
+<p>我倾向于采用一种非常精简的方案。</p>
+<p>将相等作为一个原始逻辑概念。</p>
+<p>对于两个同类型的对象</p>
+<div class="tex">a,b:A</div>
+<p>允许构造一个新的命题：</p>
+<div class="tex">\boxed{\operatorname{Eq}_A(a,b)}</div>
+<p>简写为</p>
+<div class="tex">a=b</div>
+<p>然后只规定两个基本的证明规则。</p>
+<h5>规则一：自反规则</h5>
+<div class="tex">\boxed{
+\frac{a:A}{a=a}
+}</div>
+<p>横线上方是前提，下方是结论。</p>
+<h5>规则二：替换规则</h5>
+<div class="tex">\boxed{
+\frac{a=b\qquad P(a)}
+{P(b)}
+}</div>
+<p>其中 <span class="tex">P</span> 是任意合法的、定义在 <span class="tex">A</span> 上的谓词。</p>
+<p>接下来，其他性质全部通过证明获得。</p>
+<p>例如，证明对称性。</p>
+<p>已知</p>
+<div class="tex">a=b</div>
+<p>构造性质</p>
+<div class="tex">P(x):=(x=a)</div>
+<p>根据自反性：</p>
+<div class="tex">P(a)</div>
+<p>即</p>
+<div class="tex">a=a</div>
+<p>根据替换规则：</p>
+<div class="tex">P(b)</div>
+<p>即</p>
+<div class="tex">\boxed{b=a}</div>
+<p>对称性就被证明了。</p>
+<p>再例如，证明传递性。</p>
+<p>已知</p>
+<div class="tex">a=b,\qquad b=c</div>
+<p>构造性质</p>
+<div class="tex">P(x):=(a=x)</div>
+<p>我们已经知道</p>
+<div class="tex">P(b)</div>
+<p>由 <span class="tex">b=c</span> 和替换规则得到</p>
+<div class="tex">P(c)</div>
+<p>即</p>
+<div class="tex">\boxed{a=c}</div>
+<p>传递性也被证明了。</p>
+<p>如此一来，整个系统只需要极少的原始规则，就能够逐步建立丰富的数学理论。</p>
+<h3>九、还有一个更加根本的问题</h3>
+<p>回到我们上一节提出的问题。</p>
+<p>假设我们引入两个数学对象：</p>
+<div class="tex">a:A,\qquad b:A</div>
+<p>除此以外，没有提供任何信息。</p>
+<p>那么它们相等吗？</p>
+<p>我们既不能断言</p>
+<div class="tex">a=b</div>
+<p>也不能断言</p>
+<div class="tex">a\ne b</div>
+<p>除非我们拥有额外的信息。</p>
+<p>这意味着，我们设计的数学系统必须能够区分以下几个概念：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对象的名字</td>
+<td>如何指称它</td>
+</tr>
+<tr>
+<td>对象的表达式</td>
+<td>如何描述或构造它</td>
+</tr>
+<tr>
+<td>对象的同一性</td>
+<td>是否指称同一个数学对象</td>
+</tr>
+<tr>
+<td>相等命题</td>
+<td>关于两个对象相等的断言</td>
+</tr>
+<tr>
+<td>相等证明</td>
+<td>确认该断言成立的依据</td>
+</tr>
+</tbody></table></div>
+<p>尤其是最后两项。</p>
+<div class="tex">\boxed{
+a=b
+}</div>
+<p>本身就是一个可以被构造、传递、假设、证明的数学命题。</p>
+<p>因此，我们不应该将数学上的相等局限为类似编程语言中的</p>
+<pre><code class="language-csharp">bool Equals(Object a, Object b)
+</code></pre>
+<p>更自然的抽象是</p>
+<div class="tex">\boxed{
+\operatorname{Eq}_A:A\times A\longrightarrow\operatorname{Prop}
+}</div>
+<p>它接收两个数学对象，产生一个数学命题。</p>
+<p>而这个命题是否成立，则是另外一个问题。</p>
+<p><strong>数学上的相等与计算机对相等的判定，是两个需要独立考虑的概念。</strong> 对于整个数学对象系统而言，这可能是我们目前得到的最重要的设计结论。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>关于相等 我的意见是：不存在 统一的 等同，数值相等就是数值相等，定义为就是定义为，同构就是同构，他们都可以是一个普通命题。不存在完全等同的对象，两个对象可以拿来对比本身就说明他们不一样，只不过 他们满足某个命题，比如 数值相等。</p>
+<p><strong>回答</strong></p>
+<p>你的观点实际上提出了一种不同的数学基础设计思路，值得认真推演。</p>
+<p>你希望将<strong>对象自身的同一性</strong>与<strong>对象之间满足的数学关系</strong>彻底分离开来。</p>
+<p>甚至可以考虑，在我们的数学语言中，根本不引入一个具有特殊地位的、普遍适用的相等关系。</p>
+<h3>一、重新理解 <span class="tex">1+1=2</span></h3>
+<p>按照你的思路，我们首先有两个对象：</p>
+<div class="tex">A:=1+1</div>
+<div class="tex">B:=2</div>
+<p>它们是分别构造出来的对象。</p>
+<p>然后我们可以讨论它们之间满足什么关系。</p>
+<div class="tex">\operatorname{NumericallyEqual}(A,B)</div>
+<p>即数值相等。</p>
+<p>除此之外，还可以讨论其他关系。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>命题</th>
+<th>是否成立</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数值相等</td>
+<td>是</td>
+</tr>
+<tr>
+<td>表达式结构相同</td>
+<td>否</td>
+</tr>
+<tr>
+<td>构造方式相同</td>
+<td>否</td>
+</tr>
+<tr>
+<td>计算结果相同</td>
+<td>是</td>
+</tr>
+<tr>
+<td>都表示自然数</td>
+<td>是</td>
+</tr>
+</tbody></table></div>
+<p>在这种思想下，传统数学中的等号实际上隐藏了我们所关心的具体关系。</p>
+<h3>二、各种相等都是普通的数学关系</h3>
+<p>我们可以将传统数学中的各种相等分别处理。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学表达</th>
+<th>实际讨论的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">1+1=2</span></td>
+<td>数值相等</td>
+</tr>
+<tr>
+<td><span class="tex">A=B</span></td>
+<td>集合外延相等</td>
+</tr>
+<tr>
+<td><span class="tex">f=g</span></td>
+<td>函数逐点相等</td>
+</tr>
+<tr>
+<td><span class="tex">M=N</span></td>
+<td>矩阵对应元素相等</td>
+</tr>
+<tr>
+<td><span class="tex">G\cong H</span></td>
+<td>群同构</td>
+</tr>
+<tr>
+<td><span class="tex">X\simeq Y</span></td>
+<td>空间同伦等价</td>
+</tr>
+<tr>
+<td><span class="tex">a\equiv b\pmod n</span></td>
+<td>模同余</td>
+</tr>
+<tr>
+<td><span class="tex">P\iff Q</span></td>
+<td>逻辑等价</td>
+</tr>
+</tbody></table></div>
+<p>它们在逻辑地位上可以是平等的，都可以作为普通的二元关系来研究。</p>
+<p>统一写成：</p>
+<div class="tex">\boxed{R(a,b)}</div>
+<p>其中 <span class="tex">R</span> 本身也是一个数学对象。</p>
+<p>我们甚至可以不在数学语言的核心中预设等号。</p>
+<h3>三、两个对象能够拿来比较，是否意味着它们不同？</h3>
+<p>你提出的这句话非常关键。</p>
+<blockquote>
+<p>两个对象可以拿来对比，本身就说明它们不一样。</p>
+</blockquote>
+<p>这里我想进一步区分三个层次。</p>
+<p>假设我们写下：</p>
+<div class="tex">a=a</div>
+<p>这里存在：</p>
+<ul>
+<li>两个符号出现的位置。</li>
+<li>一个被重复使用的名字 <span class="tex">a</span>。</li>
+<li>可能只有一个被指称的对象。</li>
+</ul>
+<p>因此，能够比较，严格来说只能说明存在两个参数位置，尚不能推出所指对象不同。</p>
+<p>例如：</p>
+<div class="tex">R(a,a)</div>
+<p>完全可以将同一个对象传入一个二元关系的两个参数位置。</p>
+<p>不过，我们可以将你的观点进一步发展为一条设计原则：</p>
+<blockquote>
+<p><strong>分别引入或构造的对象，可以始终保留各自独立的身份。即使证明了它们之间存在某种相等关系，也不必将它们合并为一个对象。</strong></p>
+</blockquote>
+<p>我认为这条原则对于数学对象系统非常有价值。</p>
+<h3>四、采用这种思路后，替换规则也必须重新考虑</h3>
+<p>这是你的方案带来的一个重要变化。</p>
+<p>传统逻辑中有：</p>
+<div class="tex">a=b\implies P(a)\iff P(b)</div>
+<p>但如果我们取消统一的相等关系，这条普遍的替换规则也就失去了基础。</p>
+<p>例如：</p>
+<div class="tex">A:=1+1</div>
+<div class="tex">B:=2</div>
+<p>已知</p>
+<div class="tex">\operatorname{NumericallyEqual}(A,B)</div>
+<p>考虑性质：</p>
+<div class="tex">P(x): x\text{ 的数值大于 }0</div>
+<p>那么可以替换。</p>
+<p>但如果性质是：</p>
+<div class="tex">Q(x): x\text{ 的表达式中含有加法运算}</div>
+<p>就不能替换。</p>
+<p>所以，我们需要引入一个更加一般的概念。</p>
+<h4>关系的保持性（Preservation）</h4>
+<p>设有关系 <span class="tex">R</span> 和性质 <span class="tex">P</span>。</p>
+<p>如果</p>
+<div class="tex">\boxed{
+\forall a,b,\quad
+R(a,b)\implies\big(P(a)\iff P(b)\big)
+}</div>
+<p>那么称性质 <span class="tex">P</span> 在关系 <span class="tex">R</span> 下具有不变性。</p>
+<p>对于函数，也可以定义：</p>
+<div class="tex">\boxed{
+R(a,b)\implies S(f(a),f(b))
+}</div>
+<p>即函数 <span class="tex">f</span> 将关系 <span class="tex">R</span> 保持为关系 <span class="tex">S</span>。</p>
+<p>例如：</p>
+<ul>
+<li>加法保持数值相等。</li>
+<li>求导保持可微函数的逐点相等。</li>
+<li>群同构保持元素的阶。</li>
+<li>同胚保持空间的紧致性。</li>
+<li>等距映射保持距离。</li>
+</ul>
+<p>这样一来，替换就成为一件需要数学依据的事情。</p>
+<p><strong>我们需要证明某个操作保持某种关系，才能进行相应的替换。</strong></p>
+<p>这比无条件地使用统一等号更加精细。</p>
+<h3>五、这种思想与现代数学中的一些观点很接近</h3>
+<p>例如，在数学结构主义、范畴论以及 Setoid 理论中，都可以看到相关思想。</p>
+<p>尤其是 Setoid（配备等价关系的类型或集合）。</p>
+<p>它通常表示为：</p>
+<div class="tex">(A,\sim)</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">A</span> 是底层载体。</li>
+<li><span class="tex">\sim</span> 是指定的等价关系。</li>
+</ul>
+<p>同一个底层载体完全可以配备多种不同的等价关系。</p>
+<p>例如整数集合：</p>
+<div class="tex">(\mathbb Z,\equiv_2)</div>
+<div class="tex">(\mathbb Z,\equiv_3)</div>
+<div class="tex">(\mathbb Z,\equiv_5)</div>
+<p>研究者可以根据需要选择所关心的等价关系。</p>
+<p>不过，你的想法还可以更进一步，允许各种关系共存，也不要求所有关系都具有等价关系的性质。</p>
+<h3>六、关于「定义为」</h3>
+<p>这里还有一点需要单独研究。</p>
+<p>例如：</p>
+<div class="tex">a:=b+c</div>
+<p>你认为它也可以是一个普通的命题。</p>
+<p>我们可以尝试构造关系：</p>
+<div class="tex">\operatorname{DefinedAs}(a,b+c)</div>
+<p>它和数值相等显然具有不同的性质。</p>
+<p>例如：</p>
+<div class="tex">\operatorname{DefinedAs}(a,b+c)</div>
+<p>一般不能推出：</p>
+<div class="tex">\operatorname{DefinedAs}(b+c,a)</div>
+<p>它具有方向性。</p>
+<p>不过，还需要区分两个动作：</p>
+<ul>
+<li>引入一个新对象，并赋予它定义。</li>
+<li>陈述某个对象已经具有某个定义。</li>
+</ul>
+<p>后者可以自然地表示为命题，前者还涉及数学语言如何引入新对象。这一点我们可以留到讨论「定义」时深入研究。</p>
+<h3>七、重新设计我们的数学系统</h3>
+<p>按照你的思路，我们暂时可以取消以下预设：</p>
+<ul>
+<li>不预设统一的相等关系。</li>
+<li>不预设所有对象都必须具有某种相等判据。</li>
+<li>不预设普遍适用的相等替换规则。</li>
+<li>不因为某种相等关系成立就合并两个对象。</li>
+</ul>
+<p>整个系统可以从下面几个概念出发：</p>
+<div class="diagram"><img src="figures/dialogue-5f8885d35049da84.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;数学对象 Object&quot;]
+    B[&quot;关系 Relation&quot;]
+    C[&quot;命题 Proposition&quot;]
+    D[&quot;证明 Proof&quot;]
+
+    A --&gt; B
+    B --&gt;|&quot;作用于对象&quot;| C
+    D --&gt;|&quot;证明其成立&quot;| C
+    B -.-&gt;|&quot;本身也可以是&quot;| A
+    C -.-&gt;|&quot;本身也可以是&quot;| A
+    D -.-&gt;|&quot;本身也可以是&quot;| A
+</code></pre></div>
+<p>例如，数值相等可以写为：</p>
+<div class="tex">\operatorname{NumEq}(a,b)</div>
+<p>集合外延相等可以写为：</p>
+<div class="tex">\operatorname{SetEq}(A,B)</div>
+<p>函数逐点相等可以写为：</p>
+<div class="tex">\operatorname{FunEq}(f,g)</div>
+<p>同构可以写为：</p>
+<div class="tex">\operatorname{Isomorphic}(G,H)</div>
+<p>这些关系都可以拥有自己的定义、性质和定理。</p>
+<p>甚至哪些关系具有自反性、对称性、传递性，也都可以通过普通的数学命题来表述和证明。</p>
+<hr>
+<h3>八、还有一个更深刻的问题</h3>
+<p>如果我们沿着你的思路继续走，甚至可以重新审视上一节中提出的「数学对象与数学表达式」的区别。</p>
+<p>之前我们认为：</p>
+<div class="tex">1+1,\quad 2,\quad \sqrt4</div>
+<p>是三个不同的表达式，指称同一个数学对象。</p>
+<p>现在，我们可以尝试另一种理解。</p>
+<p><strong>它们就是三个独立的数学对象，只不过这三个对象之间具有数值相等的关系。</strong></p>
+<div class="diagram"><img src="figures/dialogue-f43ba2034c8c8b39.svg" alt="" /><pre><code class="language-mermaid">graph TD
+    A[&quot;1 + 1&quot;]
+    B[&quot;2&quot;]
+    C[&quot;√4&quot;]
+
+    A &lt;--&gt;|数值相等| B
+    B &lt;--&gt;|数值相等| C
+    A &lt;--&gt;|数值相等| C
+</code></pre></div>
+<p>这种设计甚至可以不要求在三个表达式背后，额外存在一个共同的、抽象的数值实体。</p>
+<p>当然，我们还需要进一步给出数值相等的独立定义，避免偷偷地在定义中重新引入统一的相等概念。</p>
+<p>这就引出了我认为接下来最值得讨论的一个问题：</p>
+<p><strong>我们是否有必要区分数学对象和数学表达式？或者说，数学表达式本身就是数学对象，而数学的全部内容都可以通过这些对象之间的关系来建立？</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>补充下，我的意思是 相等 不是凌驾于 其他命题之上的，他也是一个命题，需要具体分析。不同的对象有不同的判定实现</p>
+<p><strong>回答</strong></p>
+<p>明白了。你的核心观点是：<strong>相等也只是一个普通的数学命题，它没有特殊的逻辑地位。其含义及判定方式由具体的数学对象及相关理论决定。</strong></p>
+<p>我们可以保留“相等”这个概念，甚至保留 <span class="tex">=</span> 这个统一的数学符号，但不必预先赋予它统一的语义和推理规则。</p>
+<h4>一、相等是一个普通的二元谓词</h4>
+<p>例如：</p>
+<div class="tex">\operatorname{Equal}(a,b)</div>
+<p>与下面这些命题具有相同的逻辑地位：</p>
+<div class="tex">\operatorname{Greater}(a,b)</div>
+<div class="tex">\operatorname{Contains}(A,b)</div>
+<div class="tex">\operatorname{Parallel}(a,b)</div>
+<div class="tex">\operatorname{Isomorphic}(G,H)</div>
+<p>它们都接收两个对象，构造出一个命题。</p>
+<p>至于命题是否成立，需要根据各自的定义进行分析。</p>
+<h4>二、不同对象具有不同的相等定义</h4>
+<h5>1. 有序对</h5>
+<div class="tex">\begin{aligned}
+&amp;\operatorname{Equal}_{\mathrm{Pair}}((a,b),(c,d))\\
+&amp;\quad\overset{\mathrm{def}}{\iff}
+\operatorname{Equal}(a,c)
+\land\operatorname{Equal}(b,d)
+\end{aligned}</div>
+<h5>2. 集合</h5>
+<div class="tex">\begin{aligned}
+&amp;\operatorname{Equal}_{\mathrm{Set}}(A,B)\\
+&amp;\quad\overset{\mathrm{def}}{\iff}
+\forall x,\quad x\in A\iff x\in B
+\end{aligned}</div>
+<h5>3. 函数</h5>
+<p>对于定义域、陪域相同的函数：</p>
+<div class="tex">\begin{aligned}
+&amp;\operatorname{Equal}_{\mathrm{Function}}(f,g)\\
+&amp;\quad\overset{\mathrm{def}}{\iff}
+\forall x,\quad\operatorname{Equal}(f(x),g(x))
+\end{aligned}</div>
+<h5>4. 矩阵</h5>
+<p>对于同型矩阵：</p>
+<div class="tex">\begin{aligned}
+&amp;\operatorname{Equal}_{\mathrm{Matrix}}(A,B)\\
+&amp;\quad\overset{\mathrm{def}}{\iff}
+\forall i,j,\quad\operatorname{Equal}(A_{ij},B_{ij})
+\end{aligned}</div>
+<p>这里有一个很重要的特点，<strong>复杂对象的相等定义可以建立在其他对象的相等定义之上。</strong></p>
+<p>例如，两个实矩阵相等的判定可以逐层展开。</p>
+<div class="diagram"><img src="figures/dialogue-8b415e9ceb44a349.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;两个实矩阵相等&quot;]
+    A --&gt; B[&quot;所有对应元素相等&quot;]
+    B --&gt; C[&quot;两个实数相等&quot;]
+    C --&gt; D[&quot;根据实数的相等定义进一步展开&quot;]
+    D --&gt; E[&quot;更基础的数学命题&quot;]
+</code></pre></div>
+<h4>三、相等的性质也需要证明</h4>
+<p>既然相等只是一个普通命题，那么以下性质就无需在逻辑内核中统一规定。</p>
+<ul>
+<li>自反性</li>
+<li>对称性</li>
+<li>传递性</li>
+<li>替换性</li>
+</ul>
+<p>它们可以根据具体的相等定义分别证明。</p>
+<p>例如集合相等的自反性：</p>
+<div class="tex">\operatorname{Equal}_{\mathrm{Set}}(A,A)</div>
+<p>根据定义展开：</p>
+<div class="tex">\forall x,\quad x\in A\iff x\in A</div>
+<p>根据逻辑规则即可证明。</p>
+<p>甚至可以将自反性本身定义为一个关于关系的谓词：</p>
+<div class="tex">\operatorname{Reflexive}(R)
+\overset{\mathrm{def}}{\iff}
+\forall x,\ R(x,x)</div>
+<p>于是</p>
+<div class="tex">\operatorname{Reflexive}(\operatorname{Equal}_{\mathrm{Set}})</div>
+<p>本身也是一个普通的数学命题。</p>
+<h4>四、定义、判定和证明需要分开</h4>
+<p>对于你所说的「不同的对象有不同的判定实现」，我建议进一步区分三个概念。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>解决的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>定义 Definition</td>
+<td>什么情况下称为相等</td>
+</tr>
+<tr>
+<td>判定 Decision</td>
+<td>是否存在算法确定它们相等或不相等</td>
+</tr>
+<tr>
+<td>证明 Proof</td>
+<td>如何证明某个具体的相等命题成立</td>
+</tr>
+</tbody></table></div>
+<p>例如两个函数相等：</p>
+<div class="tex">f=g\iff\forall x,\ f(x)=g(x)</div>
+<p>它的定义非常明确，但对于一般的程序所表示的函数，不存在普遍适用且总能终止的相等判定算法。</p>
+<p>这并不妨碍我们证明某两个具体函数相等。</p>
+<p>因此，数学系统可以允许一个谓词具有明确的定义，却没有自动判定方法。</p>
+<h4>五、对我们系统设计的影响</h4>
+<p>我们可以暂时确立以下设计原则：</p>
+<ol>
+<li><strong>相等是普通谓词。</strong></li>
+<li>每种数学对象可以拥有自己的相等定义。</li>
+<li>同一种数学对象也可以拥有多种不同的比较关系。</li>
+<li>相等关系的各种性质可以通过证明获得。</li>
+<li>相等的判定算法是可选的。</li>
+<li>相等关系不享有无条件替换的特权。</li>
+</ol>
+<p>另外，系统内部仍然需要识别变量引用、符号和表达式结构，这属于描述语言自身的机制，可以与数学中的相等谓词分开处理。</p>
+<hr>
+<p>这样一来，我们实际上消除了一个原本以为必须存在的基础概念。</p>
+<p><strong>相等可以从数学系统的原始逻辑概念中移除，放到具体的数学理论中定义。</strong></p>
+<p>而接下来，真正需要研究的可能是比相等更加基础的东西：</p>
+<div class="tex">\boxed{\text{什么是命题（Proposition）？}}</div>
+<p>因为相等、隶属、包含、大小、同构、连续、可微等，都可以通过命题来表达。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>命题   是不是可以认为 是一个 映射，一个值域为 真假的映射？命题只是个统称，它包含形形色色的 谓词</p>
+<p><strong>回答</strong></p>
+<p>可以。这个思路非常自然。不过我们需要仔细区分**谓词（Predicate）、命题（Proposition）和真值（Truth Value）**之间的关系。</p>
+<h4>一、谓词可以看作一种特殊的映射</h4>
+<p>假设我们引入一个真值集合：</p>
+<div class="tex">\mathbb B=\{\mathrm{True},\mathrm{False}\}</div>
+<p>那么，谓词就可以定义为陪域为真值集合的映射。</p>
+<h5>一元谓词</h5>
+<p>例如，判断一个自然数是否为素数：</p>
+<div class="tex">\begin{aligned}
+\operatorname{Prime}:\mathbb N&amp;\longrightarrow\mathbb B\\
+n&amp;\longmapsto
+\begin{cases}
+\mathrm{True}&amp;n\text{ 是素数}\\
+\mathrm{False}&amp;n\text{ 不是素数}
+\end{cases}
+\end{aligned}</div>
+<h5>二元谓词</h5>
+<p>例如，两个实数的大小关系：</p>
+<div class="tex">\operatorname{Greater}:
+\mathbb R\times\mathbb R\longrightarrow\mathbb B</div>
+<p>两个集合的相等关系：</p>
+<div class="tex">\operatorname{SetEqual}:
+\mathcal P(X)\times\mathcal P(X)
+\longrightarrow\mathbb B</div>
+<h5>三元谓词</h5>
+<p>例如，平面上三个点是否共线：</p>
+<div class="tex">\operatorname{Collinear}:
+\mathbb R^2\times\mathbb R^2\times\mathbb R^2
+\longrightarrow\mathbb B</div>
+<p>一般地，<span class="tex">n</span> 元谓词可以表示为：</p>
+<div class="tex">\boxed{
+P:A_1\times A_2\times\cdots\times A_n
+\longrightarrow\mathbb B
+}</div>
+<p>这是经典二值逻辑中对谓词的一种标准语义解释。</p>
+<h4>二、那么什么是命题？</h4>
+<p>考虑以下三个东西：</p>
+<div class="tex">\operatorname{Prime}</div>
+<div class="tex">\operatorname{Prime}(7)</div>
+<div class="tex">\mathrm{True}</div>
+<p>它们分别代表：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\operatorname{Prime}</span></td>
+<td>谓词</td>
+</tr>
+<tr>
+<td><span class="tex">\operatorname{Prime}(7)</span></td>
+<td>命题</td>
+</tr>
+<tr>
+<td><span class="tex">\mathrm{True}</span></td>
+<td>命题的真值</td>
+</tr>
+</tbody></table></div>
+<p>这与普通函数非常相似。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>普通函数</th>
+<th>谓词</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">f</span></td>
+<td><span class="tex">P</span></td>
+</tr>
+<tr>
+<td><span class="tex">f(x)</span></td>
+<td><span class="tex">P(x)</span></td>
+</tr>
+<tr>
+<td><span class="tex">f(3)</span></td>
+<td><span class="tex">P(3)</span></td>
+</tr>
+<tr>
+<td>数值结果</td>
+<td>真值结果</td>
+</tr>
+</tbody></table></div>
+<p>按照通常的逻辑学术语，谓词作用于确定的参数之后，就可以形成一个命题。</p>
+<p>例如：</p>
+<div class="tex">\underbrace{\operatorname{Greater}}_{\text{谓词}}
+\underbrace{(5,3)}_{\text{参数}}</div>
+<p>整体构成一个命题。</p>
+<p>这里还有一种统一的处理方式，<strong>可以将封闭命题看成零元谓词</strong>。</p>
+<div class="tex">P:\{()\}\longrightarrow\mathbb B</div>
+<p>它不需要任何额外的输入。</p>
+<p>如此一来，零元谓词、一元谓词、二元谓词、多元谓词就可以纳入同一个框架。</p>
+<h4>三、逻辑运算也可以统一为映射</h4>
+<p>沿着这个思路继续走，会发现很多逻辑概念都可以通过映射描述。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>逻辑运算</th>
+<th>映射</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>非</td>
+<td><span class="tex">\neg:\mathbb B\to\mathbb B</span></td>
+</tr>
+<tr>
+<td>与</td>
+<td><span class="tex">\land:\mathbb B\times\mathbb B\to\mathbb B</span></td>
+</tr>
+<tr>
+<td>或</td>
+<td><span class="tex">\lor:\mathbb B\times\mathbb B\to\mathbb B</span></td>
+</tr>
+<tr>
+<td>蕴含</td>
+<td><span class="tex">\implies:\mathbb B\times\mathbb B\to\mathbb B</span></td>
+</tr>
+<tr>
+<td>等价</td>
+<td><span class="tex">\iff:\mathbb B\times\mathbb B\to\mathbb B</span></td>
+</tr>
+</tbody></table></div>
+<p>甚至量词也可以看作映射。</p>
+<h5>全称量词</h5>
+<div class="tex">\boxed{
+\forall_A:(A\to\mathbb B)\longrightarrow\mathbb B
+}</div>
+<p>它接收一个谓词，返回一个真值。</p>
+<div class="tex">\forall_A(P)\quad\text{表示}\quad
+\forall x\in A,\ P(x)</div>
+<h5>存在量词</h5>
+<div class="tex">\boxed{
+\exists_A:(A\to\mathbb B)\longrightarrow\mathbb B
+}</div>
+<div class="tex">\exists_A(P)\quad\text{表示}\quad
+\exists x\in A,\ P(x)</div>
+<p>这两个量词实际上都是<strong>高阶映射</strong>。</p>
+<p>它们的输入本身就是映射。</p>
+<h4>四、甚至集合也可以通过映射描述</h4>
+<p>假设有一个集合</p>
+<div class="tex">A\subseteq X</div>
+<p>我们可以定义它的特征函数（Characteristic Function）：</p>
+<div class="tex">\chi_A:X\longrightarrow\mathbb B</div>
+<p>满足</p>
+<div class="tex">\chi_A(x)=
+\begin{cases}
+\mathrm{True}&amp;x\in A\\
+\mathrm{False}&amp;x\notin A
+\end{cases}</div>
+<p>这样，在经典数学中，<span class="tex">X</span> 的子集与 <span class="tex">X</span> 上的谓词就具有一一对应关系。</p>
+<div class="tex">\boxed{
+\mathcal P(X)\cong (X\to\mathbb B)
+}</div>
+<p>集合运算也可以转化成逻辑运算。</p>
+<div class="tex">\chi_{A\cap B}(x)
+=
+\chi_A(x)\land\chi_B(x)</div>
+<div class="tex">\chi_{A\cup B}(x)
+=
+\chi_A(x)\lor\chi_B(x)</div>
+<div class="tex">\chi_{X\setminus A}(x)
+=
+\neg\chi_A(x)</div>
+<p>这就非常有意思了。</p>
+<p>我们原来认为需要分别设计的很多基础概念，现在都有可能统一到映射之下。</p>
+<div class="diagram"><img src="figures/dialogue-55566631f751415b.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;映射 Mapping&quot;]
+    A --&gt; B[&quot;普通函数&quot;]
+    A --&gt; C[&quot;谓词&quot;]
+    A --&gt; D[&quot;高阶映射&quot;]
+    C --&gt; E[&quot;性质&quot;]
+    C --&gt; F[&quot;关系&quot;]
+    C --&gt; G[&quot;集合的特征函数&quot;]
+    C --&gt; H[&quot;零元谓词&quot;]
+    D --&gt; I[&quot;量词&quot;]
+    D --&gt; J[&quot;算子&quot;]
+    H --&gt; K[&quot;封闭命题&quot;]
+</code></pre></div>
+<h4>五、但是对于我们的系统，有一个非常关键的问题</h4>
+<p>假设一个命题：</p>
+<div class="tex">P:\quad \text{存在无穷多对孪生素数}</div>
+<p>在经典二值逻辑的语义下，它具有一个真值。</p>
+<p>但是，假如我们现在不知道它的真值，系统应该如何表示它？</p>
+<p>如果我们只保留映射求值后的结果，就无法保留这个命题本身。</p>
+<p>更重要的是，即使两个命题具有相同的真值，例如：</p>
+<div class="tex">2+3=5</div>
+<div class="tex">7\text{ 是素数}</div>
+<p>它们都是 <span class="tex">\mathrm{True}</span>，但它们显然具有不同的数学内容和证明。</p>
+<p>因此，我建议我们的系统明确区分：</p>
+<div class="tex">\boxed{
+\text{命题}\qquad
+\text{命题的真值}\qquad
+\text{命题的证明}
+}</div>
+<p>并且允许映射具有数学定义而没有可执行的求值算法。</p>
+<p>这与你之前提出的相等判定问题完全一致。</p>
+<h4>六、重新思考系统的基础概念</h4>
+<p>经过这几轮讨论，我们已经有可能将原始概念进一步精简。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原有概念</th>
+<th>可能的统一方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>相等</td>
+<td>特定的谓词</td>
+</tr>
+<tr>
+<td>性质</td>
+<td>一元谓词</td>
+</tr>
+<tr>
+<td>关系</td>
+<td>多元谓词</td>
+</tr>
+<tr>
+<td>谓词</td>
+<td>真值映射</td>
+</tr>
+<tr>
+<td>命题</td>
+<td>封闭的谓词应用或零元谓词</td>
+</tr>
+<tr>
+<td>逻辑运算</td>
+<td>真值之间的映射</td>
+</tr>
+<tr>
+<td>量词</td>
+<td>高阶映射</td>
+</tr>
+<tr>
+<td>子集</td>
+<td>特征函数</td>
+</tr>
+<tr>
+<td>运算</td>
+<td>多元映射</td>
+</tr>
+<tr>
+<td>算子</td>
+<td>作用于函数等对象的映射</td>
+</tr>
+</tbody></table></div>
+<p>现在，<strong>映射（Mapping）似乎比我们之前想象的更加基础。</strong></p>
+<p>甚至可以尝试将整个数学对象系统建立在两个核心概念之上：</p>
+<div class="tex">\boxed{\text{Object}\qquad\text{Mapping}}</div>
+<p>而映射本身也是一种数学对象。</p>
+<p>但这里又产生了一个更加根本的问题。</p>
+<p>传统数学通常将映射定义为满足特定条件的二元关系，而关系又可以定义为谓词，谓词又被我们定义为映射。</p>
+<p>这就形成了循环定义。</p>
+<p>所以，如果我们决定沿着当前这条路线继续发展，我认为可以考虑<strong>将映射及其应用（Application）作为原始概念</strong>，然后再由它们构造谓词、关系、集合等数学概念。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>如果 将映射 定义为 关系 也未尝不可，只不过讲关系定义为最底层。现在的关键就是 确定谁是最底层</p>
+<p><strong>回答</strong></p>
+<p>是的。我们现在真正需要解决的是<strong>数学系统的原始概念（Primitive Concepts）如何选取</strong>。</p>
+<p>我们需要寻找一组尽可能基础的概念，使其他数学概念能够由它们构造出来，并且避免循环定义。</p>
+<p>目前至少有四种值得研究的方案。</p>
+<h3>一、以集合为基础</h3>
+<p>这是传统集合论的路线。</p>
+<p>原始概念主要包括集合和隶属关系 <span class="tex">\in</span>，另外需要逻辑规则。</p>
+<p>在此基础上逐步定义其他对象。</p>
+<div class="diagram"><img src="figures/dialogue-333cc2466e95a67d.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;集合与隶属关系&quot;] --&gt; B[&quot;有序对&quot;]
+    B --&gt; C[&quot;笛卡尔积&quot;]
+    C --&gt; D[&quot;关系&quot;]
+    D --&gt; E[&quot;映射&quot;]
+    E --&gt; F[&quot;运算&quot;]
+    F --&gt; G[&quot;代数结构&quot;]
+    E --&gt; H[&quot;谓词的特征函数&quot;]
+</code></pre></div>
+<p>例如：</p>
+<p>有序对可以定义为</p>
+<div class="tex">(a,b):=\{\{a\},\{a,b\}\}</div>
+<p>二元关系可以定义为</p>
+<div class="tex">R\subseteq A\times B</div>
+<p>映射可以定义为满足存在性和唯一性的关系。</p>
+<div class="tex">\forall a\in A,\quad
+\exists!b\in B,\quad R(a,b)</div>
+<p>这套方案已经非常成熟。</p>
+<p>但是，集合论仍然需要预先引入隶属关系以及相应的逻辑机制。</p>
+<h3>二、以映射为基础</h3>
+<p>这与刚才讨论的思路一致。</p>
+<p>我们首先承认对象、映射以及映射的应用。</p>
+<div class="tex">f(x)</div>
+<p>然后引入真值对象，并逐步构造其他概念。</p>
+<div class="diagram"><img src="figures/dialogue-24cf5e2f5be59d80.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;对象、映射与应用&quot;] --&gt; B[&quot;真值映射&quot;]
+    A --&gt; C[&quot;运算&quot;]
+    B --&gt; D[&quot;谓词&quot;]
+    D --&gt; E[&quot;关系&quot;]
+    D --&gt; F[&quot;集合的特征函数&quot;]
+    D --&gt; G[&quot;命题&quot;]
+</code></pre></div>
+<p>这种方案与 λ 演算、函数式语言以及部分类型论的基础思想有相似之处。</p>
+<p>它的优势在于构造和计算非常自然。</p>
+<p>但我们需要解释：</p>
+<ul>
+<li>映射自身是什么？</li>
+<li>什么是映射的应用？</li>
+<li>如何确定映射的输入是否合法？</li>
+<li>映射的结果为什么是确定的？</li>
+</ul>
+<p>这些都需要通过原始规则来规定。</p>
+<h3>三、以关系为基础</h3>
+<p>这是你刚刚提出的方案，我认为非常值得深入研究。</p>
+<p>我们首先承认两种原始概念：</p>
+<div class="tex">\boxed{\text{Object}\qquad\text{Relation}}</div>
+<p>关系可以直接作用于若干对象：</p>
+<div class="tex">R(a_1,a_2,\ldots,a_n)</div>
+<p>不需要预先将关系解释为集合或者映射。</p>
+<h4>3.1 性质</h4>
+<p>性质是一元关系。</p>
+<div class="tex">P(a)</div>
+<p>例如：</p>
+<div class="tex">\operatorname{Prime}(7)</div>
+<h4>3.2 隶属</h4>
+<p>隶属是一种二元关系。</p>
+<div class="tex">\operatorname{Member}(a,A)</div>
+<p>也就是</p>
+<div class="tex">a\in A</div>
+<h4>3.3 相等</h4>
+<p>相等也是某种二元关系。</p>
+<div class="tex">\operatorname{Equal}(a,b)</div>
+<p>具体含义由相应的数学理论规定。</p>
+<h4>3.4 映射</h4>
+<p>映射可以通过一种特殊的关系来描述。</p>
+<p>设</p>
+<div class="tex">R(a,b)</div>
+<p>表示输入 <span class="tex">a</span> 对应输出 <span class="tex">b</span>。</p>
+<p>如果满足以下两个条件：</p>
+<p><strong>存在性</strong></p>
+<div class="tex">\forall a\in A,\quad
+\exists b\in B,\quad R(a,b)</div>
+<p><strong>唯一性</strong></p>
+<div class="tex">\forall a\in A,\quad
+\forall b,c\in B,\quad
+R(a,b)\land R(a,c)
+\implies b=_B c</div>
+<p>那么 <span class="tex">R</span> 就描述了一个映射，其中 <span class="tex">=_B</span> 是输出对象所采用的相等关系。</p>
+<p>此时可以引入简写：</p>
+<div class="tex">b=f(a)</div>
+<h4>3.5 运算</h4>
+<p>加法可以表示为三元关系：</p>
+<div class="tex">\operatorname{Add}(a,b,c)</div>
+<p>表示 <span class="tex">a</span> 与 <span class="tex">b</span> 相加得到 <span class="tex">c</span>。</p>
+<p>例如：</p>
+<div class="tex">\operatorname{Add}(2,3,5)</div>
+<p>乘法也是如此：</p>
+<div class="tex">\operatorname{Mul}(2,3,6)</div>
+<p>甚至表达式</p>
+<div class="tex">a+b\times c=d</div>
+<p>也可以完全转化为关系的形式：</p>
+<div class="tex">\boxed{
+\exists t,\quad
+\operatorname{Mul}(b,c,t)
+\land
+\operatorname{Add}(a,t,d)
+}</div>
+<p>在这个例子中，连函数应用的语法都可以消除。</p>
+<h4>3.6 部分映射与多值对应</h4>
+<p>关系还有一个很自然的优势。</p>
+<p>考虑：</p>
+<div class="tex">y^2=x</div>
+<p>我们直接定义关系</p>
+<div class="tex">R(x,y)</div>
+<p>对于实数：</p>
+<ul>
+<li>当 <span class="tex">x&gt;0</span> 时，有两个对应的 <span class="tex">y</span>。</li>
+<li>当 <span class="tex">x=0</span> 时，有一个对应的 <span class="tex">y</span>。</li>
+<li>当 <span class="tex">x&lt;0</span> 时，没有对应的 <span class="tex">y</span>。</li>
+</ul>
+<p>完全不需要预先要求一个输入只能对应一个输出。</p>
+<p>映射只是关系满足某些附加条件之后形成的特殊情形。</p>
+<h3>四、以命题为基础</h3>
+<p>还有一种值得考虑的方案。</p>
+<p>我们首先承认某些基本命题，以及从已有命题推导出新命题的规则。</p>
+<p>例如：</p>
+<div class="tex">P</div>
+<div class="tex">P\implies Q</div>
+<p>由此推导：</p>
+<div class="tex">Q</div>
+<p>然后通过带有自由变量的公式描述关系。</p>
+<div class="tex">P(x)</div>
+<div class="tex">R(x,y)</div>
+<p>再进一步构造映射、集合及其他数学结构。</p>
+<p>这种方案把数学推理本身放在了非常基础的位置。</p>
+<h3>五、四种方案的比较</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>比较项目</th>
+<th>集合为基础</th>
+<th>映射为基础</th>
+<th>关系为基础</th>
+<th>命题为基础</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>基本表达</td>
+<td><span class="tex">a\in A</span></td>
+<td><span class="tex">f(a)</span></td>
+<td><span class="tex">R(a,b)</span></td>
+<td><span class="tex">P</span></td>
+</tr>
+<tr>
+<td>集合</td>
+<td>基础对象</td>
+<td>可通过特征函数表示</td>
+<td>可通过隶属关系刻画</td>
+<td>可通过条件刻画</td>
+</tr>
+<tr>
+<td>映射</td>
+<td>特殊集合</td>
+<td>基础概念</td>
+<td>特殊关系</td>
+<td>可通过公式描述</td>
+</tr>
+<tr>
+<td>关系</td>
+<td>元组集合</td>
+<td>真值映射</td>
+<td>基础概念</td>
+<td>带参数公式</td>
+</tr>
+<tr>
+<td>多值对应</td>
+<td>自然</td>
+<td>需要额外构造</td>
+<td>自然</td>
+<td>自然</td>
+</tr>
+<tr>
+<td>计算</td>
+<td>需要构造</td>
+<td>自然</td>
+<td>需要求解关系</td>
+<td>需要推理</td>
+</tr>
+</tbody></table></div>
+<p>这些方案仍然需要各自配套的逻辑、变量和构造规则。</p>
+<h3>六、关系是否还能进一步简化？</h3>
+<p>现在我们暂时选择以关系为基础，继续向下追问。</p>
+<p>考虑：</p>
+<div class="tex">R(a,b)</div>
+<p>这里实际上出现了三个对象：</p>
+<div class="tex">R,\quad a,\quad b</div>
+<p>假如我们允许关系本身也是一个数学对象，那么可以进一步思考：</p>
+<p>关系与普通数学对象究竟有什么本质区别？</p>
+<p>例如：</p>
+<div class="tex">\operatorname{Member}(a,A)</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">a</span> 是一个数学对象。</li>
+<li><span class="tex">A</span> 是一个数学对象。</li>
+<li><span class="tex">\operatorname{Member}</span> 也可以是一个数学对象。</li>
+<li>整个 <span class="tex">\operatorname{Member}(a,A)</span> 也可以作为一个数学对象来研究。</li>
+</ul>
+<p>那么，或许我们的系统只需要一种对象，以及一种将对象组合起来的基本机制。</p>
+<div class="tex">\boxed{\text{Object}+\text{Application}}</div>
+<p>例如：</p>
+<div class="tex">\operatorname{Apply}(R,a,b)</div>
+<p>构造出一个命题对象。</p>
+<div class="tex">\operatorname{Apply}(f,a)</div>
+<p>构造出一个函数应用表达式。</p>
+<p>这里的 Application 暂时只表示一种语法构造机制，不要求它具备数学映射的性质。</p>
+<h3>七、一个容易被忽略的问题</h3>
+<p>无论我们选择关系还是映射为基础，都很难完全绕开逻辑规则。</p>
+<p>刚才我们通过关系定义映射时，已经使用了：</p>
+<div class="tex">\forall,\quad\exists,\quad\land,\quad\implies,\quad =_B</div>
+<p>所以，关系虽然可以作为数学概念的基础，却不能单独支撑整个形式系统。</p>
+<p>我建议将最底层分为两个相对独立的部分。</p>
+<div class="diagram"><img src="figures/dialogue-171cefdf1b8c2843.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;数学形式系统&quot;]
+    A --&gt; B[&quot;对象与表达式的构造&quot;]
+    A --&gt; C[&quot;逻辑与推理&quot;]
+    B --&gt; D[&quot;原始对象&quot;]
+    B --&gt; E[&quot;变量与绑定&quot;]
+    B --&gt; F[&quot;应用与组合&quot;]
+    C --&gt; G[&quot;命题&quot;]
+    C --&gt; H[&quot;逻辑连接词与量词&quot;]
+    C --&gt; I[&quot;推理规则&quot;]
+    F --&gt; J[&quot;数学理论&quot;]
+    I --&gt; J
+    J --&gt; K[&quot;集合、关系、映射、代数结构等&quot;]
+</code></pre></div>
+<h3>八、我的初步建议</h3>
+<p>结合你希望独立设计数学语言、由 AI 构造证明、由系统验证证明的目标，我目前更倾向于优先研究<strong>以关系为基础的方案</strong>。</p>
+<p>但先不急于确定最终方案。</p>
+<p>我们可以尝试从以下三个基本概念开始：</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;\text{对象（Object）}\\
+&amp;\text{关系（Relation）}\\
+&amp;\text{断言（Assertion）}
+\end{aligned}
+}</div>
+<p>举一个例子：</p>
+<div class="tex">\operatorname{Greater}(5,3)</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">5,3</span> 是对象。</li>
+<li><span class="tex">\operatorname{Greater}</span> 是关系。</li>
+<li><span class="tex">\operatorname{Greater}(5,3)</span> 是一个命题。</li>
+<li>宣称这个命题成立，是一个断言。</li>
+<li>给出其成立的理由，是一个证明。</li>
+</ul>
+<p>这样，我们暂时不需要预设集合、映射、统一的相等关系，甚至不需要预设真值集合。</p>
+<p>不过，在确定关系为原始概念之前，我认为还有一个更加根本的问题需要讨论：</p>
+<p><strong>关系是否必须独立于参与关系的对象而存在？</strong></p>
+<p>例如：</p>
+<div class="tex">a&lt;b</div>
+<p>究竟是先有 <span class="tex">a,b</span> 和一个独立存在的关系 <span class="tex">&lt;</span>，再将它们组合成命题？</p>
+<p>还是我们首先拥有一个整体事实 <span class="tex">a&lt;b</span>，然后才从中抽象出对象 <span class="tex">a,b</span> 以及关系 <span class="tex">&lt;</span>？</p>
+<p>这两种出发点可能产生截然不同的数学语言设计。</p>
+<h2>解释多项式环</h2>
+<p><strong>提问</strong></p>
+<p>解释下多项式环</p>
+<p><strong>回答</strong></p>
+<p><strong>多项式环，就是把所有系数来自某个环的多项式放在一起，用通常的多项式加法和乘法来运算。</strong></p>
+<p>例如，你熟悉的整系数多项式：</p>
+<div class="tex">3+2x,\qquad x^2-5,\qquad 2x^3+x+7</div>
+<p>它们全体构成一个环，记作：</p>
+<div class="tex">\boxed{\mathbb Z[x]}</div>
+<p>这里 <span class="tex">\mathbb Z</span> 表示“系数取自整数环”，<span class="tex">[x]</span> 表示“允许使用一个不定元 <span class="tex">x</span>”。</p>
+<hr>
+<p>一般地，给定一个交换环 <span class="tex">R</span>，定义：</p>
+<div class="tex">R[x]=
+\left\{
+a_0+a_1x+\cdots+a_nx^n
+\;\middle|\;
+n\geq 0,\ a_i\in R
+\right\}.</div>
+<p><strong>每个多项式都只有有限个非零项，但次数可以任意高。</strong></p>
+<p>例如：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>多项式环</th>
+<th>允许的系数</th>
+<th>元素的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\mathbb Z[x]</span></td>
+<td>整数</td>
+<td><span class="tex">2x^2-3x+1</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb Q[x]</span></td>
+<td>有理数</td>
+<td><span class="tex">\frac12x^2+\frac35</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb R[x]</span></td>
+<td>实数</td>
+<td><span class="tex">\sqrt2x^2+\pi x-1</span></td>
+</tr>
+</tbody></table></div>
+<p>所以 <span class="tex">\frac12x+1</span> 属于 <span class="tex">\mathbb Q[x]</span>，但不属于 <span class="tex">\mathbb Z[x]</span>。</p>
+<hr>
+<p>它为什么是一个“环”？因为可以做加法、减法、乘法，而且结果仍然是这样的多项式。例如，在 <span class="tex">\mathbb Z[x]</span> 中：</p>
+<div class="tex">(1+2x)+(3+x)=4+3x,</div>
+<div class="tex">(1+2x)(3+x)=3+7x+2x^2.</div>
+<p>这些运算满足环的运算规律：加法交换律、结合律、乘法结合律、分配律等。</p>
+<p>其中：</p>
+<ul>
+<li>零元素是零多项式 <span class="tex">0</span>；</li>
+<li>乘法单位元是常数多项式 <span class="tex">1</span>；</li>
+<li><span class="tex">a_0+\cdots+a_nx^n</span> 的加法逆元是 <span class="tex">-a_0-\cdots-a_nx^n</span>。</li>
+</ul>
+<p><strong>环不要求能做除法。</strong> 例如 <span class="tex">x\in\mathbb Z[x]</span>，但 <span class="tex">1/x\notin\mathbb Z[x]</span>。</p>
+<hr>
+<p>关键是：<strong>这里的 <span class="tex">x</span> 是“不定元”，不是一个已经选定的数。</strong></p>
+<p>在 <span class="tex">\mathbb Z[x]</span> 中，</p>
+<div class="tex">x^2+1</div>
+<p>本身就是一个元素。我们不需要先决定 <span class="tex">x=2</span> 还是 <span class="tex">x=3</span>。</p>
+<p>两个多项式相等，指的是<strong>对应次数的系数全部相等</strong>。例如：</p>
+<div class="tex">ax^2+bx+c=3x^2+2x+1</div>
+<p>当且仅当</p>
+<div class="tex">a=3,\qquad b=2,\qquad c=1.</div>
+<p>给 <span class="tex">x</span> 代入某个值，是之后可以进行的另一个操作。例如代入 <span class="tex">x=2</span>，把多项式 <span class="tex">x^2+1</span> 变成整数 <span class="tex">5</span>。</p>
+<hr>
+<p>还可以从“扩充环”的角度理解它：</p>
+<div class="tex">R\subseteq R[x].</div>
+<p>原来 <span class="tex">R</span> 中的元素，都可以看成常数多项式。例如：</p>
+<div class="tex">3=3+0x+0x^2+\cdots.</div>
+<p>现在加入一个新的不定元 <span class="tex">x</span>，再允许有限次加、减、乘，就得到：</p>
+<div class="tex">a_0+a_1x+\cdots+a_nx^n.</div>
+<p>因此，<strong><span class="tex">R[x]</span> 可以理解为：从 <span class="tex">R</span> 出发，自由地加入一个不定元 <span class="tex">x</span> 所得到的环。</strong> “自由”指没有额外规定 <span class="tex">x^2=1</span>、<span class="tex">x^2=-1</span> 等关系。</p>
+<p>同样，加入两个不定元，就得到二元多项式环：</p>
+<div class="tex">R[x,y],</div>
+<p>其中的元素例如：</p>
+<div class="tex">3x^2y+2xy^3-y+5.</div>
+<hr>
+<p><strong>提问</strong></p>
+<p>什么是多项式呢</p>
+<p><strong>回答</strong></p>
+<p><strong>多项式，就是把有限个“系数 × 不定元的非负整数次幂”相加得到的式子。</strong></p>
+<p>例如：</p>
+<div class="tex">\boxed{3x^2+2x+5}</div>
+<p>把它拆开看：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>系数</th>
+<th><span class="tex">x</span> 的次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">3x^2</span></td>
+<td><span class="tex">3</span></td>
+<td><span class="tex">2</span></td>
+</tr>
+<tr>
+<td><span class="tex">2x</span></td>
+<td><span class="tex">2</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">5</span></td>
+<td><span class="tex">5</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+</tbody></table></div>
+<p>常数项 <span class="tex">5</span> 可以理解为 <span class="tex">5x^0</span>。</p>
+<p>一般的一元多项式写成：</p>
+<div class="tex">\boxed{a_0+a_1x+a_2x^2+\cdots+a_nx^n}</div>
+<p>这里有两个关键限制：</p>
+<ul>
+<li><strong>项数有限</strong>：可以有很多项，但不能有无限多个非零项。</li>
+<li><strong><span class="tex">x</span> 的指数是非负整数</strong>：只能是 <span class="tex">0,1,2,\ldots</span>。</li>
+</ul>
+<p>例如：</p>
+<div class="tex">x^3-2x+1</div>
+<p>是多项式，因为它也可以写成：</p>
+<div class="tex">1+(-2)x+0x^2+1x^3.</div>
+<p>而下面这些不属于通常所说的多项式：</p>
+<div class="tex">\frac1x=x^{-1}
+\quad\text{（指数为负数）},</div>
+<div class="tex">\sqrt{x}=x^{1/2}
+\quad\text{（指数不是整数）},</div>
+<div class="tex">1+x+x^2+x^3+\cdots
+\quad\text{（有无限多个非零项）}.</div>
+<p>虽然名字叫“多项式”，但只有一项也可以：<strong><span class="tex">3x^2</span>、<span class="tex">x</span>、<span class="tex">5</span>，以及 <span class="tex">0</span>，都算多项式。</strong></p>
+<p>这里的 <span class="tex">x</span> 叫作<strong>不定元</strong>：我们可以先保留这个符号，进行加法和乘法；也可以之后给它代入具体的值。例如：</p>
+<div class="tex">3x^2+2x+5
+\quad\xrightarrow{x=2}\quad
+3\cdot2^2+2\cdot2+5=21.</div>
+<p>回到“多项式环”：<strong>一个多项式是其中的一个元素；把系数取自 <span class="tex">R</span> 的所有多项式放在一起，就得到 <span class="tex">R[x]</span>。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>多项式环的严格定义</p>
+<p><strong>回答</strong></p>
+<p>设 <span class="tex">R</span> 是一个<strong>交换含幺环</strong>。多项式环 <span class="tex">R[x]</span> 可以从“有限支撑的序列”严格构造出来，全程不需要预先定义多项式。</p>
+<p>首先，定义集合：</p>
+<div class="tex">\boxed{
+R[x]=
+\left\{
+(a_0,a_1,a_2,\ldots)\in R^{\mathbb N}
+\;\middle|\;
+\text{只有有限个 }a_i\ne 0
+\right\}
+}</div>
+<p>其中 <span class="tex">\mathbb N=\{0,1,2,\ldots\}</span>。“有限支撑”就是指只有有限个非零分量。</p>
+<p>两个元素相等，定义为各个分量分别相等：</p>
+<div class="tex">(a_0,a_1,\ldots)=(b_0,b_1,\ldots)
+\iff
+\forall n\in\mathbb N,\ a_n=b_n.</div>
+<p>在这个集合上，定义两种运算。设 <span class="tex">a=(a_n)</span>、<span class="tex">b=(b_n)</span>，则：</p>
+<div class="tex">\boxed{(a+b)_n=a_n+b_n}</div>
+<p>以及</p>
+<div class="tex">\boxed{
+(ab)_n=\sum_{i+j=n}a_i b_j
+=\sum_{i=0}^{n}a_i b_{n-i}
+}</div>
+<p>即：<strong>加法逐项进行，乘法采用卷积。</strong></p>
+<p>这两种运算的结果仍然只有有限个非零分量。由 <span class="tex">R</span> 的环公理，可以验证它们满足交换环的公理，其中零元、单位元分别是：</p>
+<div class="tex">0_{R[x]}=(0,0,0,\ldots),
+\qquad
+1_{R[x]}=(1,0,0,\ldots).</div>
+<p><strong>这个集合连同上述运算，就是多项式环。</strong></p>
+<hr>
+<p>接着说明，通常的多项式写法是怎样从这个定义中产生的。</p>
+<p>首先，通过映射</p>
+<div class="tex">\iota:R\longrightarrow R[x],
+\qquad
+r\longmapsto(r,0,0,\ldots),</div>
+<p>把 <span class="tex">R</span> 嵌入 <span class="tex">R[x]</span>。于是可以把 <span class="tex">r</span> 与序列 <span class="tex">(r,0,0,\ldots)</span> 视为同一个元素。</p>
+<p>然后，<strong>定义不定元 <span class="tex">x</span></strong> 为特定的序列：</p>
+<div class="tex">\boxed{x=(0,1,0,0,\ldots)}.</div>
+<p>根据前面的乘法定义：</p>
+<div class="tex">x^2=(0,0,1,0,\ldots),
+\qquad
+x^3=(0,0,0,1,\ldots),</div>
+<p>一般地，<span class="tex">x^n</span> 的第 <span class="tex">n</span> 个分量为 <span class="tex">1</span>，其余分量为 <span class="tex">0</span>。</p>
+<p>因此，任意有限支撑序列都可以唯一地写成：</p>
+<div class="tex">(a_0,a_1,\ldots,a_N,0,\ldots)
+=
+\iota(a_0)+\iota(a_1)x+\cdots+\iota(a_N)x^N.</div>
+<p>省略嵌入符号 <span class="tex">\iota</span>，就得到熟悉的写法：</p>
+<div class="tex">\boxed{a_0+a_1x+\cdots+a_Nx^N}.</div>
+<p>例如：</p>
+<div class="tex">(5,2,3,0,0,\ldots)=5+2x+3x^2.</div>
+<p>所以，严格来说，<strong>一个形式多项式就是一个有限支撑的系数序列；多项式环就是这些序列在逐项加法和卷积乘法下构成的环。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>RN指的是N到R的所有映射吗</p>
+<p><strong>回答</strong></p>
+<p>是的。这里的 <span class="tex">R^{\mathbb N}</span> 表示<strong>从 <span class="tex">\mathbb N</span> 到 <span class="tex">R</span> 的所有映射组成的集合</strong>：</p>
+<div class="tex">R^{\mathbb N}=\{f\mid f:\mathbb N\to R\}.</div>
+<p>因为 <span class="tex">\mathbb N=\{0,1,2,\ldots\}</span>，每个映射 <span class="tex">f</span> 都可以写成一个序列：</p>
+<div class="tex">\bigl(f(0),f(1),f(2),\ldots\bigr).</div>
+<p>令 <span class="tex">a_n=f(n)</span>，就得到之前的写法：</p>
+<div class="tex">(a_0,a_1,a_2,\ldots).</div>
+<p>而 <span class="tex">R[x]</span> 只取其中<strong>有限支撑</strong>的映射，即：</p>
+<div class="tex">\boxed{
+R[x]=
+\left\{
+f:\mathbb N\to R
+\;\middle|\;
+\{n\in\mathbb N:f(n)\ne0\}\text{ 是有限集}
+\right\}.
+}</div>
+<p>例如，在 <span class="tex">R=\mathbb Z</span> 时：</p>
+<ul>
+<li><span class="tex">(3,2,1,0,0,\ldots)</span> 属于 <span class="tex">\mathbb Z[x]</span>，对应 <span class="tex">3+2x+x^2</span>；</li>
+<li><span class="tex">(1,1,1,1,\ldots)</span> 属于 <span class="tex">\mathbb Z^{\mathbb N}</span>，但不属于 <span class="tex">\mathbb Z[x]</span>，因为它有无限多个非零分量。</li>
+</ul>
+<h2>表达式树变换实现</h2>
+<p><strong>提问</strong></p>
+<p>我想定义一个 诸如交换律，结合律，分配律等的变换，对表达式树进行变换。用c#该怎么实现</p>
+<p><strong>回答</strong></p>
+<p>明白了，你想实现的是类似<strong>代数表达式的等价变换系统</strong>，比如：</p>
+<ul>
+<li><span class="tex">a + b = b + a</span>（交换律）</li>
+<li><span class="tex">(a + b) + c = a + (b + c)</span>（结合律）</li>
+<li><span class="tex">a \times (b + c) = a \times b + a \times c</span>（分配律）</li>
+</ul>
+<p>然后对一个表达式树进行这些规则的匹配和变换。这个可以用<strong>表达式树 + 规则匹配 + 递归替换</strong>来实现。下面我给你一个比较完整的 C# 实现思路：</p>
+<hr>
+<h5>1. 定义表达式树结构</h5>
+<pre><code class="language-csharp">public abstract class Expr
+{
+    public abstract override string ToString();
+}
+
+public class Constant : Expr
+{
+    public double Value { get; }
+    public Constant(double value) =&gt; Value = value;
+    public override string ToString() =&gt; Value.ToString();
+}
+
+public class Variable : Expr
+{
+    public string Name { get; }
+    public Variable(string name) =&gt; Name = name;
+    public override string ToString() =&gt; Name;
+}
+
+public class BinaryOp : Expr
+{
+    public string Op { get; }  // &quot;+&quot;, &quot;*&quot;, etc.
+    public Expr Left { get; set; }
+    public Expr Right { get; set; }
+
+    public BinaryOp(string op, Expr left, Expr right)
+    {
+        Op = op;
+        Left = left;
+        Right = right;
+    }
+
+    public override string ToString() =&gt; $&quot;({Left} {Op} {Right})&quot;;
+}
+</code></pre>
+<hr>
+<h5>2. 定义变换规则接口</h5>
+<p>每个规则都是一个<strong>匹配+替换</strong>的函数：</p>
+<pre><code class="language-csharp">public interface IRewriteRule
+{
+    bool TryApply(Expr expr, out Expr result);
+}
+</code></pre>
+<hr>
+<h5>3. 实现几个规则</h5>
+<p><strong>交换律（加法）</strong></p>
+<pre><code class="language-csharp">public class AddCommutativeRule : IRewriteRule
+{
+    public bool TryApply(Expr expr, out Expr result)
+    {
+        result = expr;
+
+        if (expr is BinaryOp bin &amp;&amp; bin.Op == &quot;+&quot;)
+        {
+            // 交换左右子树
+            result = new BinaryOp(&quot;+&quot;, bin.Right, bin.Left);
+            return true;
+        }
+
+        return false;
+    }
+}
+</code></pre>
+<p><strong>结合律（加法）</strong></p>
+<pre><code class="language-csharp">public class AddAssociativeRule : IRewriteRule
+{
+    public bool TryApply(Expr expr, out Expr result)
+    {
+        result = expr;
+
+        // (a + b) + c =&gt; a + (b + c)
+        if (expr is BinaryOp bin1 &amp;&amp; bin1.Op == &quot;+&quot; &amp;&amp; bin1.Left is BinaryOp bin2 &amp;&amp; bin2.Op == &quot;+&quot;)
+        {
+            result = new BinaryOp(&quot;+&quot;, bin2.Left, new BinaryOp(&quot;+&quot;, bin2.Right, bin1.Right));
+            return true;
+        }
+
+        return false;
+    }
+}
+</code></pre>
+<p><strong>分配律</strong></p>
+<pre><code class="language-csharp">public class DistributiveRule : IRewriteRule
+{
+    public bool TryApply(Expr expr, out Expr result)
+    {
+        result = expr;
+
+        // a * (b + c) =&gt; a*b + a*c
+        if (expr is BinaryOp bin &amp;&amp; bin.Op == &quot;*&quot; &amp;&amp; bin.Right is BinaryOp add &amp;&amp; add.Op == &quot;+&quot;)
+        {
+            result = new BinaryOp(&quot;+&quot;,
+                new BinaryOp(&quot;*&quot;, bin.Left, add.Left),
+                new BinaryOp(&quot;*&quot;, bin.Left, add.Right));
+            return true;
+        }
+
+        return false;
+    }
+}
+</code></pre>
+<hr>
+<h5>4. 应用规则到整个树</h5>
+<pre><code class="language-csharp">public static class Rewriter
+{
+    public static Expr Rewrite(Expr expr, IEnumerable&lt;IRewriteRule&gt; rules)
+    {
+        foreach (var rule in rules)
+        {
+            if (rule.TryApply(expr, out var newExpr))
+            {
+                // 应用成功则递归继续
+                return Rewrite(newExpr, rules);
+            }
+        }
+
+        // 如果是二叉操作符，递归子树
+        if (expr is BinaryOp bin)
+        {
+            bin.Left = Rewrite(bin.Left, rules);
+            bin.Right = Rewrite(bin.Right, rules);
+        }
+
+        return expr;
+    }
+}
+</code></pre>
+<hr>
+<h5>5. 使用示例</h5>
+<pre><code class="language-csharp">var expr = new BinaryOp(&quot;*&quot;, new Variable(&quot;x&quot;), new BinaryOp(&quot;+&quot;, new Variable(&quot;y&quot;), new Variable(&quot;z&quot;)));
+
+var rules = new IRewriteRule[]
+{
+    new AddCommutativeRule(),
+    new AddAssociativeRule(),
+    new DistributiveRule()
+};
+
+var newExpr = Rewriter.Rewrite(expr, rules);
+Console.WriteLine(newExpr); // ((x*y) + (x*z))
+</code></pre>
+<hr>
+<p>这样就实现了一个<strong>可扩展的表达式树变换系统</strong>，你可以随意增加：</p>
+<ul>
+<li>乘法交换律</li>
+<li>减法或除法的特例</li>
+<li>结合/分配组合</li>
+</ul>
+<hr>
+<p>我可以，这样规则不用手写左右匹配，直接写成 <code>a*(b+c) =&gt; a*b + a*c</code> 的形式，非常接近数学符号化操作。  </p>
+<p>你希望我帮你升级到这个版本吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<pre><code class="language-csharp">public interface IRewriteRule
+{
+    bool TryApply(ref Expr expr);
+}
+</code></pre>
+<p>这样是不是更好？</p>
+<p><strong>回答</strong></p>
+<p>是的，你的这个设计思路是合理的，而且在某些情况下更方便。不过要注意一些<strong>细节差异</strong>和<strong>潜在影响</strong>。我们来仔细分析一下：  </p>
+<hr>
+<h5>1. 你的写法</h5>
+<pre><code class="language-csharp">public interface IRewriteRule
+{
+    bool TryApply(ref Expr expr);
+}
+</code></pre>
+<p>这里使用了 <code>ref Expr expr</code>：</p>
+<ul>
+<li><code>ref</code> 允许在方法内部<strong>直接修改调用方的引用</strong>，而不必返回新的对象。</li>
+<li>调用方法时，你可以直接写：</li>
+</ul>
+<pre><code class="language-csharp">Expr e = ...;
+rule.TryApply(ref e);
+</code></pre>
+<p>而不必写 <code>e = rule.TryApply(e)</code> 或使用 <code>out</code>。</p>
+<hr>
+<h5>2. 与 <code>out Expr result</code> 的区别</h5>
+<p>原来的写法：</p>
+<pre><code class="language-csharp">bool TryApply(Expr expr, out Expr result);
+</code></pre>
+<p>特点：</p>
+<ul>
+<li>函数保持了原对象 <code>expr</code> 不被修改（函数式风格）。</li>
+<li>返回值与原对象完全分离，更安全，不会意外修改原对象。</li>
+<li>支持“链式尝试多个规则”，更容易回滚。</li>
+</ul>
+<p>你的 <code>ref</code> 版本：</p>
+<ul>
+<li>会直接修改原对象，操作更直接，但有可能在<strong>失败或部分匹配时</strong>改变原对象。</li>
+<li>如果你在递归中同时修改左右子树，<code>ref</code> 可能让逻辑更复杂。</li>
+</ul>
+<hr>
+<h5>3. 递归应用规则的差别</h5>
+<p>使用 <code>out</code>：</p>
+<pre><code class="language-csharp">if (rule.TryApply(expr, out var newExpr))
+{
+    expr = newExpr; // 安全地替换
+}
+</code></pre>
+<p>使用 <code>ref</code>：</p>
+<pre><code class="language-csharp">if (rule.TryApply(ref expr))
+{
+    // expr 已经被修改
+}
+</code></pre>
+<ul>
+<li><code>ref</code> 的写法更紧凑，但也更容易<strong>不小心破坏原树</strong>。</li>
+<li>如果你想在回溯或多个规则尝试失败时保留原值，<code>out</code> 更安全。</li>
+</ul>
+<hr>
+<h5>✅ 总结建议</h5>
+<ul>
+<li><strong>追求纯函数式安全和可组合性</strong> → <code>out Expr result</code> 更好。</li>
+<li><strong>追求性能和直接修改</strong>，且你确信每次规则尝试成功才会替换 → <code>ref Expr expr</code> 可以用。</li>
+</ul>
+<p>我个人建议：</p>
+<ul>
+<li>对于<strong>表达式树变换系统</strong>，通常选择 <code>out</code> 更容易调试和组合规则。</li>
+<li>如果你确定整个系统都采用“就地修改”的方式，<code>ref</code> 也可以，但需要小心递归时可能改变原树导致的意外结果。</li>
+</ul>
+<hr>
+<p>我可以帮你把之前的 <code>Rewrite</code> 函数改成 <strong><code>ref</code> 风格的完整版本</strong>，递归和规则应用都安全。  </p>
+<p>你希望我帮你改吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>Expr 应该 是泛型的</p>
+<p><strong>回答</strong></p>
+<p>明白了，你希望 <code>Expr</code> 支持泛型，这样可以更灵活地表示不同类型的值或运算。比如你可能想写 <code>Expr&lt;int&gt;</code>、<code>Expr&lt;double&gt;</code>，或者更抽象地支持符号表达式。  </p>
+<p>这里我给你一个设计思路：</p>
+<hr>
+<h5>1. 泛型表达式树</h5>
+<pre><code class="language-csharp">public abstract class Expr&lt;T&gt;
+{
+    public abstract override string ToString();
+}
+
+public class Constant&lt;T&gt; : Expr&lt;T&gt;
+{
+    public T Value { get; }
+    public Constant(T value) =&gt; Value = value;
+    public override string ToString() =&gt; Value.ToString();
+}
+
+public class Variable&lt;T&gt; : Expr&lt;T&gt;
+{
+    public string Name { get; }
+    public Variable(string name) =&gt; Name = name;
+    public override string ToString() =&gt; Name;
+}
+
+public class BinaryOp&lt;T&gt; : Expr&lt;T&gt;
+{
+    public string Op { get; }   // &quot;+&quot;, &quot;*&quot;, etc.
+    public Expr&lt;T&gt; Left { get; set; }
+    public Expr&lt;T&gt; Right { get; set; }
+
+    public BinaryOp(string op, Expr&lt;T&gt; left, Expr&lt;T&gt; right)
+    {
+        Op = op;
+        Left = left;
+        Right = right;
+    }
+
+    public override string ToString() =&gt; $&quot;({Left} {Op} {Right})&quot;;
+}
+</code></pre>
+<p>这样你的表达式树可以灵活地表示不同类型的数据。  </p>
+<hr>
+<h5>2. 泛型规则接口</h5>
+<pre><code class="language-csharp">public interface IRewriteRule&lt;T&gt;
+{
+    bool TryApply(ref Expr&lt;T&gt; expr);
+}
+</code></pre>
+<p>或者如果你想保持函数式风格：</p>
+<pre><code class="language-csharp">public interface IRewriteRule&lt;T&gt;
+{
+    bool TryApply(Expr&lt;T&gt; expr, out Expr&lt;T&gt; result);
+}
+</code></pre>
+<hr>
+<h5>3. 泛型规则示例（加法交换律）</h5>
+<pre><code class="language-csharp">public class AddCommutativeRule&lt;T&gt; : IRewriteRule&lt;T&gt;
+{
+    public bool TryApply(ref Expr&lt;T&gt; expr)
+    {
+        if (expr is BinaryOp&lt;T&gt; bin &amp;&amp; bin.Op == &quot;+&quot;)
+        {
+            expr = new BinaryOp&lt;T&gt;(&quot;+&quot;, bin.Right, bin.Left);
+            return true;
+        }
+        return false;
+    }
+}
+</code></pre>
+<hr>
+<h5>4. 泛型递归重写</h5>
+<pre><code class="language-csharp">public static class Rewriter
+{
+    public static void Rewrite&lt;T&gt;(ref Expr&lt;T&gt; expr, IEnumerable&lt;IRewriteRule&lt;T&gt;&gt; rules)
+    {
+        foreach (var rule in rules)
+        {
+            if (rule.TryApply(ref expr))
+                Rewrite(ref expr, rules);
+        }
+
+        if (expr is BinaryOp&lt;T&gt; bin)
+        {
+            Rewrite(ref bin.Left, rules);
+            Rewrite(ref bin.Right, rules);
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>5. 使用示例</h5>
+<pre><code class="language-csharp">Expr&lt;int&gt; expr = new BinaryOp&lt;int&gt;(
+    &quot;*&quot;,
+    new Variable&lt;int&gt;(&quot;x&quot;),
+    new BinaryOp&lt;int&gt;(&quot;+&quot;, new Variable&lt;int&gt;(&quot;y&quot;), new Variable&lt;int&gt;(&quot;z&quot;))
+);
+
+var rules = new IRewriteRule&lt;int&gt;[]
+{
+    new AddCommutativeRule&lt;int&gt;(),
+};
+
+Rewriter.Rewrite(ref expr, rules);
+Console.WriteLine(expr);  // 输出: (x * (y + z)) 或 ((y + z) * x) 取决于规则
+</code></pre>
+<hr>
+<p>这种设计的好处：</p>
+<ol>
+<li><strong>类型安全</strong>：编译期保证运算的类型一致。</li>
+<li><strong>可扩展</strong>：可以针对不同类型实现不同规则。</li>
+<li><strong>支持符号化和数值化</strong>：<code>Expr&lt;double&gt;</code> 可以做数值计算，<code>Expr&lt;string&gt;</code> 可以做符号化变换。</li>
+</ol>
+<hr>
+<p>如果你想，我可以帮你设计一个<strong>更高级的泛型规则系统</strong>，支持模式匹配（比如 <code>a*(b+c) =&gt; a*b + a*c</code>）并且类型安全。  </p>
+<p>你希望我直接做这个吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>如果 BinaryOp 是interface，该怎么办</p>
+<p><strong>回答</strong></p>
+<p>明白了，你想把 <code>BinaryOp</code> 设计成接口而不是具体类，这样表达式树可以更灵活地扩展不同类型的二元操作，比如加法、乘法、逻辑运算等。我们可以用 <strong>接口 + 泛型 + 抽象工厂/实现类</strong> 的模式来做。  </p>
+<p>我给你一个完整设计方案：</p>
+<hr>
+<h5>1. 定义表达式接口</h5>
+<pre><code class="language-csharp">public interface IExpr&lt;T&gt;
+{
+    string ToString();
+}
+</code></pre>
+<p>所有表达式类型都实现这个接口。</p>
+<hr>
+<h5>2. 定义常量和变量</h5>
+<pre><code class="language-csharp">public class Constant&lt;T&gt; : IExpr&lt;T&gt;
+{
+    public T Value { get; }
+    public Constant(T value) =&gt; Value = value;
+    public override string ToString() =&gt; Value.ToString();
+}
+
+public class Variable&lt;T&gt; : IExpr&lt;T&gt;
+{
+    public string Name { get; }
+    public Variable(string name) =&gt; Name = name;
+    public override string ToString() =&gt; Name;
+}
+</code></pre>
+<hr>
+<h5>3. 定义二元操作接口</h5>
+<pre><code class="language-csharp">public interface IBinaryOp&lt;T&gt; : IExpr&lt;T&gt;
+{
+    string Op { get; }              // 操作符，比如 &quot;+&quot;, &quot;*&quot;
+    IExpr&lt;T&gt; Left { get; set; }
+    IExpr&lt;T&gt; Right { get; set; }
+}
+</code></pre>
+<p>这里 <code>IBinaryOp&lt;T&gt;</code> 是接口，表示二元运算的通用类型。</p>
+<hr>
+<h5>4. 提供默认实现（可选）</h5>
+<pre><code class="language-csharp">public class BinaryOp&lt;T&gt; : IBinaryOp&lt;T&gt;
+{
+    public string Op { get; }
+    public IExpr&lt;T&gt; Left { get; set; }
+    public IExpr&lt;T&gt; Right { get; set; }
+
+    public BinaryOp(string op, IExpr&lt;T&gt; left, IExpr&lt;T&gt; right)
+    {
+        Op = op;
+        Left = left;
+        Right = right;
+    }
+
+    public override string ToString() =&gt; $&quot;({Left} {Op} {Right})&quot;;
+}
+</code></pre>
+<p>这样你可以：</p>
+<ul>
+<li>用接口引用（灵活扩展）</li>
+<li>用默认类实例化（简单使用）</li>
+</ul>
+<hr>
+<h5>5. 泛型规则接口</h5>
+<pre><code class="language-csharp">public interface IRewriteRule&lt;T&gt;
+{
+    bool TryApply(ref IExpr&lt;T&gt; expr);
+}
+</code></pre>
+<hr>
+<h5>6. 泛型规则示例（加法交换律）</h5>
+<pre><code class="language-csharp">public class AddCommutativeRule&lt;T&gt; : IRewriteRule&lt;T&gt;
+{
+    public bool TryApply(ref IExpr&lt;T&gt; expr)
+    {
+        if (expr is IBinaryOp&lt;T&gt; bin &amp;&amp; bin.Op == &quot;+&quot;)
+        {
+            expr = new BinaryOp&lt;T&gt;(&quot;+&quot;, bin.Right, bin.Left);
+            return true;
+        }
+        return false;
+    }
+}
+</code></pre>
+<hr>
+<h5>7. 泛型递归重写</h5>
+<pre><code class="language-csharp">public static class Rewriter
+{
+    public static void Rewrite&lt;T&gt;(ref IExpr&lt;T&gt; expr, IEnumerable&lt;IRewriteRule&lt;T&gt;&gt; rules)
+    {
+        foreach (var rule in rules)
+        {
+            if (rule.TryApply(ref expr))
+            {
+                Rewrite(ref expr, rules); // 重新尝试应用规则
+            }
+        }
+
+        if (expr is IBinaryOp&lt;T&gt; bin)
+        {
+            Rewrite(ref bin.Left, rules);
+            Rewrite(ref bin.Right, rules);
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>8. 使用示例</h5>
+<pre><code class="language-csharp">IExpr&lt;int&gt; expr = new BinaryOp&lt;int&gt;(
+    &quot;*&quot;,
+    new Variable&lt;int&gt;(&quot;x&quot;),
+    new BinaryOp&lt;int&gt;(&quot;+&quot;, new Variable&lt;int&gt;(&quot;y&quot;), new Variable&lt;int&gt;(&quot;z&quot;))
+);
+
+var rules = new IRewriteRule&lt;int&gt;[]
+{
+    new AddCommutativeRule&lt;int&gt;(),
+};
+
+Rewriter.Rewrite(ref expr, rules);
+Console.WriteLine(expr);  // 输出: ((y + z) * x)
+</code></pre>
+<hr>
+<p>✅ <strong>优点</strong>：</p>
+<ol>
+<li><code>IBinaryOp&lt;T&gt;</code> 是接口，可扩展不同操作类型。</li>
+<li><code>BinaryOp&lt;T&gt;</code> 是默认实现，可直接使用。</li>
+<li>所有规则和递归都是针对 <code>IExpr&lt;T&gt;</code> 接口写的，非常通用。</li>
+<li>保留泛型支持类型安全。</li>
+</ol>
+<hr>
+<p>如果你愿意，我可以帮你再升级到<strong>模式匹配式规则</strong>，这样写 <code>a*(b+c) =&gt; a*b + a*c</code> 就像在数学符号里一样，非常直观，而且完全支持接口和泛型。  </p>
+<p>你希望我直接做这个吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<pre><code class="language-csharp">/// &lt;summary&gt;
+/// 半群
+/// &lt;/summary&gt;
+/// &lt;typeparam name=&quot;T&quot;&gt;&lt;/typeparam&gt;
+public class SemiGroup&lt;T&gt;&#32;
+{
+   public Core.ISet&lt;T&gt; Set { get; set; } = null!;
+   public Func&lt;T,T,T&gt; OperationFunc { get; set; } = null!;
+}
+</code></pre>
+<p>半群我是这么定义的，我要规定其元素满足结合律，该怎么定义</p>
+<p><strong>回答</strong></p>
+<p>明白，你现在的 <code>SemiGroup&lt;T&gt;</code> 定义了一个集合和一个二元操作函数，但是<strong>如何在类型层面或运行时保证结合律</strong>呢？这是代数建模里最核心的部分。C# 并没有直接的类型约束来强制“满足结合律”，所以通常有两种方法：<strong>文档/约定 + 运行时检查</strong> 或 <strong>使用表达式/策略验证</strong>。我给你详细分析和实现方案。</p>
+<hr>
+<h5>1. 你的当前定义</h5>
+<pre><code class="language-csharp">public class SemiGroup&lt;T&gt;
+{
+    public Core.ISet&lt;T&gt; Set { get; set; } = null!;
+    public Func&lt;T,T,T&gt; OperationFunc { get; set; } = null!;
+}
+</code></pre>
+<p>这里 <code>OperationFunc(a,b)</code> 定义了半群的二元操作，但没有保证结合律：</p>
+<div class="tex">(a * b) * c = a * (b * c)</div>
+<hr>
+<h5>2. 方法一：构造时验证结合律（运行时检查）</h5>
+<p>可以在构造函数中<strong>枚举所有元素组合</strong>验证结合律：</p>
+<pre><code class="language-csharp">public class SemiGroup&lt;T&gt;
+{
+    public Core.ISet&lt;T&gt; Set { get; init; }
+    public Func&lt;T, T, T&gt; OperationFunc { get; init; }
+
+    public SemiGroup(Core.ISet&lt;T&gt; set, Func&lt;T,T,T&gt; op)
+    {
+        Set = set;
+        OperationFunc = op;
+
+        // 检查结合律
+        if (!CheckAssociative())
+            throw new ArgumentException(&quot;Operation does not satisfy associativity.&quot;);
+    }
+
+    private bool CheckAssociative()
+    {
+        var list = Set.ToList();
+        foreach (var a in list)
+            foreach (var b in list)
+                foreach (var c in list)
+                {
+                    var left = OperationFunc(OperationFunc(a,b), c);
+                    var right = OperationFunc(a, OperationFunc(b,c));
+                    if (!EqualityComparer&lt;T&gt;.Default.Equals(left,right))
+                        return false;
+                }
+        return true;
+    }
+}
+</code></pre>
+<p>✅ 优点：</p>
+<ul>
+<li>简单直观。</li>
+<li>可以确保半群实例<strong>真正满足结合律</strong>。</li>
+</ul>
+<p>⚠️ 缺点：</p>
+<ul>
+<li>如果集合很大（甚至无限），无法枚举。</li>
+<li>对无限或动态集合不可行。</li>
+</ul>
+<hr>
+<h5>3. 方法二：只做约束/文档 + 依赖用户保证</h5>
+<pre><code class="language-csharp">public class SemiGroup&lt;T&gt;
+{
+    /// &lt;summary&gt;
+    /// 用户保证：OperationFunc 满足结合律
+    /// &lt;/summary&gt;
+    public Core.ISet&lt;T&gt; Set { get; set; } = null!;
+    public Func&lt;T,T,T&gt; OperationFunc { get; set; } = null!;
+}
+</code></pre>
+<ul>
+<li>用文档注明 <strong>结合律是必须的</strong>。</li>
+<li>在使用时，结合律检查可以通过单元测试验证。</li>
+</ul>
+<p>这是很多抽象代数库实际做法（比如 MathNet 或 Lean/C# 数学库）。</p>
+<hr>
+<h5>4. 方法三：符号化或泛型验证</h5>
+<p>如果你的 <code>T</code> 是 <strong>表达式树类型</strong>（比如 <code>Expr&lt;T&gt;</code>），你可以在构造 <code>SemiGroup</code> 时不枚举元素，而是<strong>符号化验证结合律</strong>：</p>
+<pre><code class="language-csharp">// a * (b * c) == (a * b) * c
+Expr&lt;T&gt; a = ...;
+Expr&lt;T&gt; b = ...;
+Expr&lt;T&gt; c = ...;
+
+var left = op(a, op(b,c));
+var right = op(op(a,b), c);
+
+Rewrite(ref left, rules);
+Rewrite(ref right, rules);
+
+if (!left.Equals(right)) throw new Exception(&quot;不满足结合律&quot;);
+</code></pre>
+<ul>
+<li>这种方法可处理“无限集合”或符号化半群。</li>
+<li>需要你已经有表达式树 + 规则变换系统。</li>
+</ul>
+<hr>
+<h5>✅ 总结</h5>
+<ul>
+<li><strong>有限集合</strong> → 构造时枚举验证结合律。</li>
+<li><strong>无限集合或泛型符号系统</strong> → 用规则/表达式树验证。</li>
+<li><strong>普通开发</strong> → 文档/约定 + 单元测试。</li>
+</ul>
+<hr>
+<p>我可以帮你改造你的 <code>SemiGroup&lt;T&gt;</code> 类，使它<strong>支持泛型表达式 + 结合律自动验证</strong>，直接跟你的表达式树结合规则系统一起用。  </p>
+<p>你希望我帮你写这个吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<pre><code class="language-csharp">public class SemiGroup&lt;T&gt;
+{
+	public Core.ISet&lt;T&gt; Set { get; set; } = null!;
+	public BinaryOp&lt;T&gt; OperationFunc { get; set; } = null!;
+	public AssociativeProp&lt;T&gt; AssociativeProp = new AssociativeProp&lt;T&gt;(OperationFunc);
+}
+</code></pre>
+<p>我想这么用，但不行，该怎么办</p>
+<p><strong>回答</strong></p>
+<p>我明白你的问题了，你想在 <strong>属性初始化时直接依赖另一个属性</strong>（<code>OperationFunc</code>）来创建 <code>AssociativeProp&lt;T&gt;</code>，但是在 C# 中 <strong>实例字段初始化顺序</strong>和 <strong>对象构造顺序</strong>是有限制的。  </p>
+<p>具体原因：</p>
+<ol>
+<li>C# 先初始化字段（按定义顺序），再执行构造函数。</li>
+<li><code>OperationFunc</code> 还没有被赋值时，你就用它去初始化 <code>AssociativeProp&lt;T&gt;</code>，所以会得到 <code>null</code>。</li>
+</ol>
+<hr>
+<h5>解决方案</h5>
+<h6>方法 1：在构造函数里初始化</h6>
+<pre><code class="language-csharp">public class SemiGroup&lt;T&gt;
+{
+    public Core.ISet&lt;T&gt; Set { get; set; } = null!;
+    public BinaryOp&lt;T&gt; OperationFunc { get; set; } = null!;
+    public AssociativeProp&lt;T&gt; AssociativeProp { get; private set; }
+
+    public SemiGroup(Core.ISet&lt;T&gt; set, BinaryOp&lt;T&gt; operation)
+    {
+        Set = set;
+        OperationFunc = operation;
+        AssociativeProp = new AssociativeProp&lt;T&gt;(OperationFunc);
+    }
+}
+</code></pre>
+<ul>
+<li>这样可以确保 <code>OperationFunc</code> 已经被赋值。</li>
+<li><code>AssociativeProp</code> 可以改成 <code>private set</code> 或只读 <code>readonly</code>，保证安全。</li>
+</ul>
+<hr>
+<h6>方法 2：使用懒加载（Lazy）</h6>
+<p>如果你不想在构造函数里初始化，可以用 <code>Lazy&lt;T&gt;</code>：</p>
+<pre><code class="language-csharp">public class SemiGroup&lt;T&gt;
+{
+    public Core.ISet&lt;T&gt; Set { get; set; } = null!;
+    public BinaryOp&lt;T&gt; OperationFunc { get; set; } = null!;
+    private Lazy&lt;AssociativeProp&lt;T&gt;&gt; _associativeProp;
+
+    public AssociativeProp&lt;T&gt; AssociativeProp =&gt; _associativeProp.Value;
+
+    public SemiGroup()
+    {
+        _associativeProp = new Lazy&lt;AssociativeProp&lt;T&gt;&gt;(() =&gt; new AssociativeProp&lt;T&gt;(OperationFunc));
+    }
+}
+</code></pre>
+<ul>
+<li>只有第一次访问 <code>AssociativeProp</code> 时，才会使用 <code>OperationFunc</code>。</li>
+<li>更安全，适合你以后想允许先赋值 <code>OperationFunc</code> 再使用。</li>
+</ul>
+<hr>
+<h6>方法 3：直接在 <code>OperationFunc</code> 的 <code>set</code> 里赋值</h6>
+<pre><code class="language-csharp">private BinaryOp&lt;T&gt; _operationFunc;
+public BinaryOp&lt;T&gt; OperationFunc
+{
+    get =&gt; _operationFunc;
+    set
+    {
+        _operationFunc = value;
+        AssociativeProp = new AssociativeProp&lt;T&gt;(_operationFunc);
+    }
+}
+public AssociativeProp&lt;T&gt; AssociativeProp { get; private set; } = null!;
+</code></pre>
+<ul>
+<li>当你赋值 <code>OperationFunc</code> 时，<code>AssociativeProp</code> 会自动创建。</li>
+<li>适合动态修改 <code>OperationFunc</code> 的情况。</li>
+</ul>
+<hr>
+<p>💡 <strong>总结</strong></p>
+<ul>
+<li>在 C# 中，字段初始化不能依赖同一个对象的其他字段（除非是常量或静态）。</li>
+<li>解决方案：<strong>构造函数初始化</strong>、<strong>懒加载</strong>或<strong>属性 <code>set</code> 初始化</strong>。</li>
+</ul>
+<hr>
+<p>如果你希望，我可以帮你把你的 <code>SemiGroup&lt;T&gt;</code> 改写成 <strong>完整可运行的泛型半群类</strong>，带 <strong>结合律验证</strong> 和 <strong>表达式树/规则系统</strong>。  </p>
+<p>你希望我直接写吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<pre><code class="language-csharp">/// &lt;summary&gt;
+/// 半群
+/// &lt;/summary&gt;
+/// &lt;typeparam name=&quot;T&quot;&gt;&lt;/typeparam&gt;
+public class SemiGroup&lt;T&gt;
+{
+	public Core.ISet&lt;T&gt; Set { get; set; } = null!;
+	public BinaryOp&lt;T&gt; OperationFunc { get; set; } = null!;
+
+	AssociativeProp&lt;T&gt; _AssociativeProp = null;
+	public AssociativeProp&lt;T&gt; AssociativeProp
+	{
+		get
+		{
+			if (_AssociativeProp == null)
+			{
+				_AssociativeProp = new AssociativeProp&lt;T&gt;(OperationFunc);
+			}
+			return _AssociativeProp;
+		}
+	}
+
+	//public SemiGroup(Core.ISet&lt;T&gt; set, BinaryOp&lt;T&gt; operationFunc, AssociativeProp&lt;T&gt; associativeProp)
+	//{
+	//	Set = set;
+	//	OperationFunc = operationFunc;
+	//	AssociativeProp = associativeProp;
+	//}
+
+}
+</code></pre>
+<p>半群这么定义的话，幺半群和群怎么定义</p>
+<p><strong>回答</strong></p>
+<p>明白了，你现在已经用 <strong>懒加载</strong>实现了半群的 <strong>结合律属性</strong>，下一步就是在这个基础上定义 <strong>幺半群（Monoid）</strong> 和 <strong>群（Group）</strong>。  </p>
+<p>在抽象代数里：</p>
+<ol>
+<li><p><strong>半群 (Semigroup)</strong>  </p>
+<ul>
+<li>有一个集合 <span class="tex">S</span>  </li>
+<li>有一个二元操作 <span class="tex">*</span>  </li>
+<li>满足结合律：<span class="tex">(a*b)*c = a*(b*c)</span></li>
+</ul>
+</li>
+<li><p><strong>幺半群 (Monoid)</strong>  </p>
+<ul>
+<li>在半群基础上  </li>
+<li>有单位元 <span class="tex">e \in S</span>，满足 <span class="tex">e*a = a*e = a</span></li>
+</ul>
+</li>
+<li><p><strong>群 (Group)</strong>  </p>
+<ul>
+<li>在幺半群基础上  </li>
+<li>每个元素有逆元 <span class="tex">a^{-1}</span>，满足 <span class="tex">a*a^{-1} = a^{-1}*a = e</span></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h5>1. 定义幺半群（Monoid）</h5>
+<pre><code class="language-csharp">public class Monoid&lt;T&gt; : SemiGroup&lt;T&gt;
+{
+    public T Identity { get; set; }
+
+    public Monoid(Core.ISet&lt;T&gt; set, BinaryOp&lt;T&gt; operationFunc, T identity)
+    {
+        Set = set;
+        OperationFunc = operationFunc;
+        Identity = identity;
+
+        // 可选：检查单位元性质
+        foreach (var x in Set)
+        {
+            if (!EqualityComparer&lt;T&gt;.Default.Equals(OperationFunc.Apply(x, Identity), x) ||
+                !EqualityComparer&lt;T&gt;.Default.Equals(OperationFunc.Apply(Identity, x), x))
+            {
+                throw new ArgumentException(&quot;Identity element does not satisfy monoid law.&quot;);
+            }
+        }
+    }
+}
+</code></pre>
+<ul>
+<li><code>BinaryOp&lt;T&gt;</code> 我假设有一个 <code>Apply(T a, T b)</code> 方法执行操作。</li>
+<li>单位元必须对集合内每个元素成立，否则抛异常。</li>
+</ul>
+<hr>
+<h5>2. 定义群（Group）</h5>
+<pre><code class="language-csharp">public class Group&lt;T&gt; : Monoid&lt;T&gt;
+{
+    public Func&lt;T, T&gt; InverseFunc { get; set; }
+
+    public Group(Core.ISet&lt;T&gt; set, BinaryOp&lt;T&gt; operationFunc, T identity, Func&lt;T,T&gt; inverseFunc)
+        : base(set, operationFunc, identity)
+    {
+        InverseFunc = inverseFunc;
+
+        // 可选：检查逆元
+        foreach (var x in Set)
+        {
+            var inv = InverseFunc(x);
+            if (!EqualityComparer&lt;T&gt;.Default.Equals(OperationFunc.Apply(x, inv), Identity) ||
+                !EqualityComparer&lt;T&gt;.Default.Equals(OperationFunc.Apply(inv, x), Identity))
+            {
+                throw new ArgumentException($&quot;Element {x} does not have a valid inverse.&quot;);
+            }
+        }
+    }
+}
+</code></pre>
+<ul>
+<li><code>InverseFunc</code> 为每个元素提供逆元。</li>
+<li>构造函数里可检查每个元素是否满足群的定义。</li>
+</ul>
+<hr>
+<h5>3. 总结继承关系</h5>
+<pre><code class="language-text">SemiGroup&lt;T&gt;  --(添加 Identity)--&gt; Monoid&lt;T&gt; --(添加 InverseFunc)--&gt; Group&lt;T&gt;
+</code></pre>
+<ul>
+<li>半群：结合律</li>
+<li>幺半群：结合律 + 单位元</li>
+<li>群：结合律 + 单位元 + 逆元</li>
+</ul>
+<hr>
+<h5>4. 与你现有 <code>AssociativeProp&lt;T&gt;</code> 配合</h5>
+<ul>
+<li><code>SemiGroup&lt;T&gt;</code> 已经用 <code>AssociativeProp&lt;T&gt;</code> 验证结合律  </li>
+<li><code>Monoid&lt;T&gt;</code> 和 <code>Group&lt;T&gt;</code> 可以在构造时验证单位元和逆元</li>
+</ul>
+<p>这样就形成一个<strong>完整的代数结构层次</strong>。</p>
+<hr>
+<p>我可以，。  </p>
+<p>你希望我直接帮你写吗？</p>
 </article><section class="experiment" id="experiment" data-studio="lab-expression" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-expression">相等的表达式能否替换</option><option value="lab-polynomial">有限域上两种相等</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

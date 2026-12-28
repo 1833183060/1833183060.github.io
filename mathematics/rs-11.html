@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全纯微分、局部原函数与周期 · 鸟哥的数学手记</title>
+<title>全纯 1-形式与周期 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,30 +11,65 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item " href="rs-01.html"><em>01</em><span>黎曼曲面与局部坐标</span><i>实验</i></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与投影的分歧点</span><i>实验</i></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item " href="rs-04.html"><em>04</em><span>解析延拓与分支割线</span><i>实验</i></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张曲面</span><i>实验</i></a><a class="item " href="rs-06.html"><em>06</em><span>对数的无穷多层</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>黎曼–赫尔维茨公式与种数</span><i>实验</i></a><a class="item " href="rs-08.html"><em>08</em><span>全纯函数与亚纯函数</span><i>实验</i></a><a class="item " href="rs-09.html"><em>09</em><span>零点、极点与除子</span><i>实验</i></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理</span><i>实验</i></a><a class="item here" href="rs-11.html"><em>11</em><span>全纯微分、局部原函数与周期</span><i>实验</i></a><a class="item " href="rs-12.html"><em>12</em><span>从两个周期到复环面</span><i>实验</i></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数与椭圆积分的反演</span><i>实验</i></a><a class="item " href="rs-14.html"><em>14</em><span>同一种数可以有不同复结构</span><i>实验</i></a><a class="item " href="rs-15.html"><em>15</em><span>模空间与基本域</span><i>实验</i></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理与万有覆盖</span><i>实验</i></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数二的曲面</span><i>实验</i></a><a class="item " href="rs-18.html"><em>18</em><span>基本群记录闭路的次序</span><i>实验</i></a><a class="item " href="rs-19.html"><em>19</em><span>第一同调群与周期向量</span><i>实验</i></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇与阿贝尔–雅可比映射</span><i>实验</i></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理与直线交点</span><i>实验</i></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演</span><i>实验</i></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系与反演的全部解</span><i>实验</i></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群</span><i>实验</i></a><a class="item " href="rs-25.html"><em>25</em><span>线丛、局部基底与除子 <span class="tex">2O</span></span><i>实验</i></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛</span><i>实验</i></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射</span><i>实验</i></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面与典范嵌入</span><i>实验</i></a><a class="item " href="rs-29.html"><em>29</em><span>用更高次数的除子嵌入曲面</span><i>实验</i></a><a class="item " href="rs-30.html"><em>30</em><span>正规化与奇点</span><i>实验</i></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域</span><i>实验</i></a><a class="item " href="rs-32.html"><em>32</em><span>绕行作用与覆盖变换</span><i>实验</i></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包</span><i>实验</i></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面与中间覆盖</span><i>实验</i></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子与分歧指数</span><i>实验</i></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界与克莱因四次曲线</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item " href="rs-01.html"><em>01</em><span>什么是黎曼曲面？</span><i>实验</i></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与分歧</span><i>实验</i></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item " href="rs-04.html"><em>04</em><span>解析延拓</span><i>实验</i></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张黎曼曲面</span><i>实验</i></a><a class="item " href="rs-06.html"><em>06</em><span>对数的黎曼曲面</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>怎样从分歧点算出曲面的种数？</span><i>实验</i></a><a class="item " href="rs-08.html"><em>08</em><span>黎曼曲面上的全纯函数与亚纯函数</span><i>实验</i></a><a class="item " href="rs-09.html"><em>09</em><span>除子：怎样记录零点和极点？</span><i>实验</i></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理：有多少函数满足给定的极点限制？</span><i>实验</i></a><a class="item here" href="rs-11.html"><em>11</em><span>全纯 <span class="tex">1</span>-形式与周期</span><i>实验</i></a><a class="item " href="rs-12.html"><em>12</em><span>用周期把椭圆曲线变成复环面</span><i>实验</i></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数：把曲面上的函数搬回复平面</span><i>实验</i></a><a class="item " href="rs-14.html"><em>14</em><span>同样是环面，复结构可以不同</span><i>实验</i></a><a class="item " href="rs-15.html"><em>15</em><span>复环面的模空间与基本域</span><i>实验</i></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理：黎曼曲面的三种万有覆盖</span><i>实验</i></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数为 <span class="tex">2</span> 的曲面</span><i>实验</i></a><a class="item " href="rs-18.html"><em>18</em><span>基本群怎样记录八边形的粘法？</span><i>实验</i></a><a class="item " href="rs-19.html"><em>19</em><span>从基本群到同调：哪些闭路会给出相同的积分？</span><i>实验</i></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇：把周期向量变成一个空间</span><i>实验</i></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理：指定的零点和极点能凑成一个函数吗？</span><i>实验</i></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演：从积分值找回曲面上的点</span><i>实验</i></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系：为什么雅可比反演有时有无穷多解？</span><i>实验</i></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群：把线性等价的除子归为一类</span><i>实验</i></a><a class="item " href="rs-25.html"><em>25</em><span>线丛：有极点的函数怎么成为全纯截面？</span><i>实验</i></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛：<span class="tex">dt</span> 是哪一个线丛的基底？</span><i>实验</i></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射：两个 <span class="tex">1</span>-形式的比值能告诉我们什么？</span><i>实验</i></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面：典范映射什么时候会合并两个点？</span><i>实验</i></a><a class="item " href="rs-29.html"><em>29</em><span>怎样把任意紧致黎曼曲面嵌入射影空间？</span><i>实验</i></a><a class="item " href="rs-30.html"><em>30</em><span>正规化：怎样从有奇点的曲线得到黎曼曲面？</span><i>实验</i></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域：正规化保留了什么？</span><i>实验</i></a><a class="item " href="rs-32.html"><em>32</em><span>覆盖的对称性与伽罗瓦群</span><i>实验</i></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包：让三种根的所有排列都成为覆盖变换</span><i>实验</i></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面：选择不同的对称，就得到不同的中间覆盖</span><i>实验</i></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子：从对称性读出分歧</span><i>实验</i></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界：一张黎曼曲面最多有多少个对称？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article class="lesson">
    <div class="eyebrow"><a href="index.html#riemann">黎曼曲面 36 课</a>　/　11　<a href="riemann.html">合订本</a>　<a href="riemann.html#notation">记号约定</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>第二篇　从分歧到椭圆积分</h2>
-<h3>第 11 课　全纯微分、局部原函数与周期</h3>
-<p>在复坐标 <span class="tex">t</span> 里，全纯 <span class="tex">1</span>-形式写成 <span class="tex">\omega=a(t)\,dt</span>。沿分段光滑路径 <span class="tex">\gamma</span> 的积分由拉回定义。在单张图里令 <span class="tex">z(s)=t(\gamma(s))</span>，则</p>
-<div class="tex">\int_\gamma\omega=\int_\alpha^\beta a(z(s))z'(s)\,ds.</div>
-<p>换坐标时链式法则保证结果相同。闭路上的积分叫作周期。</p>
-<h4>在哪里能给 <span class="tex">dx/y</span> 求原函数？</h4>
-<p>在 <span class="tex">y\ne0</span> 附近选 <span class="tex">x</span> 作坐标，选定经过当前点的分支 <span class="tex">Y(x)</span>，则在小圆盘内</p>
-<div class="tex">F(x)=\int_{x_0}^x\frac{ds}{Y(s)},\qquad dF=dx/y.</div>
-<p>在 <span class="tex">(0,0)</span> 改用 <span class="tex">y</span>。微分方程 <span class="tex">2y\,dy=p'(x)\,dx</span> 给出</p>
-<div class="tex">\omega=\frac{2\,dy}{p'(x(y))},\qquad
-F(y)=\int_0^y\frac{2\,ds}{p'(x(s))}.</div>
-<p>因为 <span class="tex">x(y)=y^2/2+O(y^4)</span>，被积函数为 <span class="tex">1+3y^2/2+O(y^4)</span>，逐项积分得到 <span class="tex">F(y)=y+y^3/2+O(y^5)</span>。其他两个有限分歧点同理。在 <span class="tex">O</span>，<span class="tex">x\sim u^{-2},y\sim u^{-3}</span>，所以 <span class="tex">dx/y</span> 的首项是 <span class="tex">-2\,du</span>。这也验证了第 10 课选取的形式处处非零。</p>
-<h4>为什么局部原函数接不成全局单值函数？</h4>
-<p>从 <span class="tex">(0,0)</span> 沿 <span class="tex">y=+\sqrt{p(x)}</span> 走到 <span class="tex">(1,0)</span>，沿负根返回。去程与回程在曲面上经过不同的点。回程方向和根的符号同时反转，因此</p>
-<div class="tex">A=\oint_\gamma\frac{dx}{y}
-=\int_0^1\frac{dx}{\sqrt{p(x)}}+\int_1^0\frac{dx}{-\sqrt{p(x)}}
-=2\int_0^1\frac{dx}{\sqrt{p(x)}}&gt;0.</div>
-<p>若 <span class="tex">\omega=dF</span> 在全局成立，闭路积分必为零。这里的周期给出了明确的障碍。</p>
+<h3>第十一课　全纯 <span class="tex">1</span>-形式与周期</h3>
+<p>上一课用到了椭圆曲线上的 <span class="tex">1</span>-形式 <span class="tex">\omega=dx/y</span>。现在来看它能做什么：<strong>沿着曲面上的一条闭路积分，走回出发点，积分仍然可以不等于零。</strong> 这个积分值叫作<strong>周期</strong>。</p>
+<h4>1. 曲面上的 <span class="tex">1</span>-形式怎么写？</h4>
+<p>在一个复坐标 <span class="tex">t</span> 里，全纯 <span class="tex">1</span>-形式写成</p>
+<div class="tex">\omega=a(t)\,dt,</div>
+<p>其中 <span class="tex">a(t)</span> 是全纯函数。换到另一个坐标 <span class="tex">s</span>，就按链式法则写成 <span class="tex">a(t(s))\,t'(s)\,ds</span>。这样，即使一条路径经过好几张坐标图，也可以分段积分再相加。</p>
+<p>回到椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span>。记右边的多项式为 <span class="tex">p(x)</span>。你可能会问：<strong>在 <span class="tex">y=0</span> 的点，<span class="tex">dx/y</span> 为什么还能用？</strong> 对方程求微分，</p>
+<div class="tex">2y\,dy=p'(x)\,dx.</div>
+<p>在 <span class="tex">y=0</span> 附近，<span class="tex">y</span> 可以作局部坐标，而且那里 <span class="tex">p'(x)\ne0</span>，所以同一个形式可以写成</p>
+<div class="tex">\omega=\frac{2}{p'(x)}\,dy.</div>
+<p>这样就能直接看出，它在这些点也全纯。</p>
+<h4>2. 在椭圆曲线上走一条闭路</h4>
+<p>从曲面上的点 <span class="tex">(0,0)</span> 出发：</p>
+<ol>
+<li><strong>去程</strong>让 <span class="tex">x</span> 从 <span class="tex">0</span> 增加到 <span class="tex">1</span>，一路取 <span class="tex">y=+\sqrt{p(x)}</span>，走到 <span class="tex">(1,0)</span>。</li>
+<li><strong>回程</strong>让 <span class="tex">x</span> 从 <span class="tex">1</span> 减少到 <span class="tex">0</span>，一路取 <span class="tex">y=-\sqrt{p(x)}</span>，回到 <span class="tex">(0,0)</span>。</li>
+</ol>
+<p>从 <span class="tex">x</span> 平面看，你沿同一条线段来回走。在曲面上，去程和回程走的是<strong>不同的点</strong>，只有两端接在一起。沿这条闭路 <span class="tex">\gamma</span> 积分，</p>
+<div class="tex">\oint_\gamma \frac{dx}{y}
+=
+\int_0^1\frac{dx}{+\sqrt{p(x)}}
++
+\int_1^0\frac{dx}{-\sqrt{p(x)}}
+=
+2\int_0^1\frac{dx}{\sqrt{p(x)}}&gt;0.</div>
+<p><strong>回程里，积分方向反了，<span class="tex">y</span> 也变号了。两个负号抵消，所以去程和回程的积分相加。</strong></p>
+<h4>3. 非零周期告诉我们什么？</h4>
+<p>你以前问过 <span class="tex">df</span>。如果 <span class="tex">\omega</span> 是整张曲面上某个单值函数 <span class="tex">f</span> 的微分，那么沿闭路积分只会得到「终点的 <span class="tex">f</span> 减去起点的 <span class="tex">f</span>」，结果必为零。</p>
+<p>因此，上面算出的非零周期说明：<strong><span class="tex">dx/y</span> 在小块区域里可以求原函数，但这些局部原函数无法拼成整张曲面上的一个单值函数。</strong> 这和前面跟踪复对数的现象很相似：沿闭路走回来，点回到了原处，沿路累积的值却增加了一个周期。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p><strong><span class="tex">dx/y</span> 在小块区域里可以求原函数</strong>    怎么求的</p>
+<p><strong>回答</strong></p>
+<p><strong>先选一个局部坐标，把 <span class="tex">dx/y</span> 写成 <span class="tex">a(t)\,dt</span>，再对全纯函数 <span class="tex">a(t)</span> 积分。</strong> 求出的原函数 <span class="tex">F</span> 满足 <span class="tex">dF=dx/y</span>。</p>
+<p>还是用椭圆曲线</p>
+<div class="tex">y^2=p(x),\qquad p(x)=x(x-1)(x-2).</div>
+<h5>在 <span class="tex">y\ne0</span> 的点附近，用 <span class="tex">x</span> 积分</h5>
+<p>选定曲面上一点 <span class="tex">P_0=(x_0,y_0)</span>，其中 <span class="tex">y_0\ne0</span>。在它附近，<span class="tex">x</span> 可以作局部坐标，<span class="tex">y</span> 可以写成 <span class="tex">x</span> 的全纯函数 <span class="tex">Y(x)</span>，满足 <span class="tex">Y(x_0)=y_0</span>。于是原函数就是</p>
+<div class="tex">F(x)=\int_{x_0}^{x}\frac{ds}{Y(s)}.</div>
+<p>积分可以沿 <span class="tex">x</span> 坐标小圆盘里从 <span class="tex">x_0</span> 到 <span class="tex">x</span> 的直线段取。由复分析中的积分基本定理，<span class="tex">F'(x)=1/Y(x)</span>，所以 <span class="tex">dF=dx/y</span>。</p>
+<h5>在 <span class="tex">(0,0)</span> 附近，改用 <span class="tex">y</span> 积分</h5>
+<p>这里 <span class="tex">y=0</span>，<span class="tex">x</span> 在该点附近也不能作局部坐标。我们用 <span class="tex">y</span> 作坐标，把 <span class="tex">x</span> 写成 <span class="tex">x(y)</span>。对方程求微分得</p>
+<div class="tex">2y\,dy=p'(x)\,dx,
+\qquad
+\frac{dx}{y}=\frac{2}{p'(x(y))}\,dy.</div>
+<p>因为 <span class="tex">p'(0)=2</span>，右边的系数在 <span class="tex">y=0</span> 处也全纯。于是可以直接从 <span class="tex">0</span> 积起：</p>
+<div class="tex">F(y)=\int_0^y \frac{2}{p'(x(s))}\,ds.</div>
+<p>如果想把这个原函数具体写出来，就在 <span class="tex">y=0</span> 附近展开。由 <span class="tex">y^2=2x-3x^2+x^3</span> 得 <span class="tex">x(y)=\tfrac12 y^2+O(y^4)</span>，所以</p>
+<div class="tex">\frac{2}{p'(x(y))}=1+\frac32y^2+O(y^4).</div>
+<p>逐项积分，就得到</p>
+<div class="tex">\boxed{F(y)=y+\frac12y^3+O(y^5).}</div>
+<p>所以，<strong>小块区域里的原函数可以用积分定义，也可以用泰勒级数一项项算出来</strong>。上一课的非零周期说明的是，当你把这些局部原函数沿闭路一路接下去，回到起点时可能多出一个常数。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-residue" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-residue">极点穿过积分路径</option><option value="abel-jacobi">Abel–Jacobi 映射与路径提升</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>
-   <nav class="turn"><a href="rs-10.html"><small>← 上一篇</small>黎曼–罗赫定理</a><a href="rs-12.html"><small>下一篇 →</small>从两个周期到复环面</a></nav></div></main>
+   <nav class="turn"><a href="rs-10.html"><small>← 上一篇</small>黎曼–罗赫定理：有多少函数满足给定的极点限制？</a><a href="rs-12.html"><small>下一篇 →</small>用周期把椭圆曲线变成复环面</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

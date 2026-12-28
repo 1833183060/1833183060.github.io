@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黎曼曲面与局部坐标 · 鸟哥的数学手记</title>
+<title>什么是黎曼曲面？ · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,20 +11,44 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item here" href="rs-01.html"><em>01</em><span>黎曼曲面与局部坐标</span><i>实验</i></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与投影的分歧点</span><i>实验</i></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item " href="rs-04.html"><em>04</em><span>解析延拓与分支割线</span><i>实验</i></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张曲面</span><i>实验</i></a><a class="item " href="rs-06.html"><em>06</em><span>对数的无穷多层</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>黎曼–赫尔维茨公式与种数</span><i>实验</i></a><a class="item " href="rs-08.html"><em>08</em><span>全纯函数与亚纯函数</span><i>实验</i></a><a class="item " href="rs-09.html"><em>09</em><span>零点、极点与除子</span><i>实验</i></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理</span><i>实验</i></a><a class="item " href="rs-11.html"><em>11</em><span>全纯微分、局部原函数与周期</span><i>实验</i></a><a class="item " href="rs-12.html"><em>12</em><span>从两个周期到复环面</span><i>实验</i></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数与椭圆积分的反演</span><i>实验</i></a><a class="item " href="rs-14.html"><em>14</em><span>同一种数可以有不同复结构</span><i>实验</i></a><a class="item " href="rs-15.html"><em>15</em><span>模空间与基本域</span><i>实验</i></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理与万有覆盖</span><i>实验</i></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数二的曲面</span><i>实验</i></a><a class="item " href="rs-18.html"><em>18</em><span>基本群记录闭路的次序</span><i>实验</i></a><a class="item " href="rs-19.html"><em>19</em><span>第一同调群与周期向量</span><i>实验</i></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇与阿贝尔–雅可比映射</span><i>实验</i></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理与直线交点</span><i>实验</i></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演</span><i>实验</i></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系与反演的全部解</span><i>实验</i></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群</span><i>实验</i></a><a class="item " href="rs-25.html"><em>25</em><span>线丛、局部基底与除子 <span class="tex">2O</span></span><i>实验</i></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛</span><i>实验</i></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射</span><i>实验</i></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面与典范嵌入</span><i>实验</i></a><a class="item " href="rs-29.html"><em>29</em><span>用更高次数的除子嵌入曲面</span><i>实验</i></a><a class="item " href="rs-30.html"><em>30</em><span>正规化与奇点</span><i>实验</i></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域</span><i>实验</i></a><a class="item " href="rs-32.html"><em>32</em><span>绕行作用与覆盖变换</span><i>实验</i></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包</span><i>实验</i></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面与中间覆盖</span><i>实验</i></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子与分歧指数</span><i>实验</i></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界与克莱因四次曲线</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item here" href="rs-01.html"><em>01</em><span>什么是黎曼曲面？</span><i>实验</i></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与分歧</span><i>实验</i></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item " href="rs-04.html"><em>04</em><span>解析延拓</span><i>实验</i></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张黎曼曲面</span><i>实验</i></a><a class="item " href="rs-06.html"><em>06</em><span>对数的黎曼曲面</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>怎样从分歧点算出曲面的种数？</span><i>实验</i></a><a class="item " href="rs-08.html"><em>08</em><span>黎曼曲面上的全纯函数与亚纯函数</span><i>实验</i></a><a class="item " href="rs-09.html"><em>09</em><span>除子：怎样记录零点和极点？</span><i>实验</i></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理：有多少函数满足给定的极点限制？</span><i>实验</i></a><a class="item " href="rs-11.html"><em>11</em><span>全纯 <span class="tex">1</span>-形式与周期</span><i>实验</i></a><a class="item " href="rs-12.html"><em>12</em><span>用周期把椭圆曲线变成复环面</span><i>实验</i></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数：把曲面上的函数搬回复平面</span><i>实验</i></a><a class="item " href="rs-14.html"><em>14</em><span>同样是环面，复结构可以不同</span><i>实验</i></a><a class="item " href="rs-15.html"><em>15</em><span>复环面的模空间与基本域</span><i>实验</i></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理：黎曼曲面的三种万有覆盖</span><i>实验</i></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数为 <span class="tex">2</span> 的曲面</span><i>实验</i></a><a class="item " href="rs-18.html"><em>18</em><span>基本群怎样记录八边形的粘法？</span><i>实验</i></a><a class="item " href="rs-19.html"><em>19</em><span>从基本群到同调：哪些闭路会给出相同的积分？</span><i>实验</i></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇：把周期向量变成一个空间</span><i>实验</i></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理：指定的零点和极点能凑成一个函数吗？</span><i>实验</i></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演：从积分值找回曲面上的点</span><i>实验</i></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系：为什么雅可比反演有时有无穷多解？</span><i>实验</i></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群：把线性等价的除子归为一类</span><i>实验</i></a><a class="item " href="rs-25.html"><em>25</em><span>线丛：有极点的函数怎么成为全纯截面？</span><i>实验</i></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛：<span class="tex">dt</span> 是哪一个线丛的基底？</span><i>实验</i></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射：两个 <span class="tex">1</span>-形式的比值能告诉我们什么？</span><i>实验</i></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面：典范映射什么时候会合并两个点？</span><i>实验</i></a><a class="item " href="rs-29.html"><em>29</em><span>怎样把任意紧致黎曼曲面嵌入射影空间？</span><i>实验</i></a><a class="item " href="rs-30.html"><em>30</em><span>正规化：怎样从有奇点的曲线得到黎曼曲面？</span><i>实验</i></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域：正规化保留了什么？</span><i>实验</i></a><a class="item " href="rs-32.html"><em>32</em><span>覆盖的对称性与伽罗瓦群</span><i>实验</i></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包：让三种根的所有排列都成为覆盖变换</span><i>实验</i></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面：选择不同的对称，就得到不同的中间覆盖</span><i>实验</i></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子：从对称性读出分歧</span><i>实验</i></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界：一张黎曼曲面最多有多少个对称？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article class="lesson">
    <div class="eyebrow"><a href="index.html#riemann">黎曼曲面 36 课</a>　/　01　<a href="riemann.html">合订本</a>　<a href="riemann.html#notation">记号约定</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>第一篇　从复坐标到多值函数</h2>
-<h3>第 1 课　黎曼曲面与局部坐标</h3>
-<p>黎曼曲面是复一维流形。一个复数 <span class="tex">z=a+bi</span> 包含两个实参数，因此曲面的实维数是二。曲面可以抽象定义，定义中无需选定三维环境空间。</p>
-<p>局部坐标就是流形的坐标。取点 <span class="tex">P</span> 的开邻域 <span class="tex">U</span>，坐标是同胚 <span class="tex">z:U\to z(U)\subseteq\mathbb C</span>，像为开集。通常平移坐标使 <span class="tex">z(P)=0</span>。若另一张图用 <span class="tex">w</span>，则在重叠处先由编号找回点，再读出新编号，换算公式为 <span class="tex">w\circ z^{-1}</span>。要求这些换算及逆换算全纯。</p>
-<p><strong>为什么要求全纯？</strong> 实光滑变换 <span class="tex">F(a+bi)=2a+bi</span> 在水平方向的复差商为 <span class="tex">2</span>，在竖直方向为 <span class="tex">1</span>，因而在原点没有复导数。采用全纯的坐标转换后，若 <span class="tex">f\circ z^{-1}</span> 全纯，则</p>
-<div class="tex">f\circ w^{-1}=(f\circ z^{-1})\circ(z\circ w^{-1})</div>
-<p>也全纯。这样，全纯性成为曲面上函数自身的性质。</p>
-<p><strong>黎曼球面。</strong> 在 <span class="tex">\mathbb C</span> 上补一个点 <span class="tex">\infty</span>。有限点用 <span class="tex">z</span>，在另一张图上用 <span class="tex">w=1/z</span>，规定 <span class="tex">w(\infty)=0</span>。例如 <span class="tex">|z|&gt;10</span> 加上 <span class="tex">\infty</span> 对应 <span class="tex">|w|&lt;0.1</span>，这是一个完整的复圆盘。两图在重叠处双全纯。</p>
+<h3>第一课：什么是黎曼曲面？</h3>
+<p>黎曼曲面的出发点和你熟悉的微分流形一样。<strong>先有曲面上的点，再用坐标描述它。</strong> 在普通曲面上，一点附近可以用两个实数 <span class="tex">(a,b)</span> 作坐标。在黎曼曲面上，我们把这两个数写成一个复数 <span class="tex">z=a+bi</span>，并要求<strong>换坐标的公式是全纯的</strong>。</p>
+<p>这个要求有什么用？我们从「同一个点可以有两套坐标」讲起。</p>
+<h4>1. 同一个点，两套坐标</h4>
+<p>想象一张球面。你可以用一张地图描述北极附近，用另一张地图描述南极附近。两张地图覆盖的区域可以有重叠。重叠处的同一个点 <span class="tex">p</span>，在第一张地图上有一个编号 <span class="tex">z(p)</span>，在第二张地图上有另一个编号 <span class="tex">w(p)</span>。</p>
+<p>在黎曼曲面上，这些编号是复数。一张<strong>复坐标图</strong>把曲面上的一小块区域 <span class="tex">U</span>，一一对应到复平面里的一个开区域。只要知道 <span class="tex">z(p)</span>，就能通过 <span class="tex">z^{-1}</span> 找回 <span class="tex">p</span>。</p>
+<p>因此，同一个点从 <span class="tex">z</span> 坐标换到 <span class="tex">w</span> 坐标，做的是</p>
+<div class="tex">\underbrace{z(p)}_{\text{第一张地图的编号}}
+\ \xrightarrow{\ z^{-1}\ }\&#32;
+\underbrace{p}_{\text{曲面上的点}}
+\ \xrightarrow{\ w\ }\&#32;
+\underbrace{w(p)}_{\text{第二张地图的编号}}.</div>
+<p>这个换算公式就是 <span class="tex">w\circ z^{-1}</span>。<strong>如果整张曲面能被这样的坐标图覆盖，并且每次换坐标及其逆换算都全纯，它就是一张黎曼曲面。</strong></p>
+<h4>2. 「全纯」比「光滑」多要求了什么？</h4>
+<p>看一个具体的换算。把平面上的横坐标拉长两倍，纵坐标照旧：</p>
+<div class="tex">F(a+bi)=2a+bi.</div>
+<p>作为实平面上的变换，它当然是光滑的。但要在原点求<strong>复导数</strong>，我们得看</p>
+<div class="tex">\lim_{h\to 0}\frac{F(h)-F(0)}{h},</div>
+<p>其中 <span class="tex">h</span> 可以从复平面的任意方向趋近 <span class="tex">0</span>。</p>
+<ul>
+<li>沿水平方向取 <span class="tex">h=t</span>，差商是 <span class="tex">2t/t=2</span>。</li>
+<li>沿竖直方向取 <span class="tex">h=it</span>，差商是 <span class="tex">it/(it)=1</span>。</li>
+</ul>
+<p>两个方向给出不同的答案，所以这个复导数不存在。可见，<strong>把两个实坐标合写成 <span class="tex">a+bi</span> 还只是记法。全纯换坐标才让这些地图共享同一种复分析结构。</strong> 例如，一个函数在 <span class="tex">z</span> 坐标里全纯，换到 <span class="tex">w</span> 坐标后也全纯，因为它只是再与一个全纯的坐标转换复合。</p>
+<h4>3. 第一张用两套坐标拼起来的曲面：黎曼球面</h4>
+<p>从普通复平面开始，加上一个点 <span class="tex">\infty</span>。有限点继续用原来的坐标 <span class="tex">z</span>。现在的问题是：<strong>怎样给 <span class="tex">\infty</span> 附近的点编号？</strong></p>
+<p>用倒数作第二套坐标：</p>
+<div class="tex">w=\frac1z,\qquad w(\infty)=0.</div>
+<p>例如，<span class="tex">|z|&gt;10</span> 的点都满足 <span class="tex">0&lt;|w|&lt;0.1</span>。再加上代表 <span class="tex">\infty</span> 的 <span class="tex">w=0</span>，正好得到整个小圆盘 <span class="tex">|w|&lt;0.1</span>。</p>
+<p>这就是「<strong>无穷远点附近</strong>」的具体含义。在第一张地图里，取模很大的 <span class="tex">z</span>。在第二张地图里，这些点就在 <span class="tex">w=0</span> 附近。两张地图重叠的地方通过 <span class="tex">w=1/z</span> 和 <span class="tex">z=1/w</span> 换算，两者都全纯。这样，我们就给整张黎曼球面装上了复坐标。</p>
+<p>回到前面的 <span class="tex">y^2=x</span>。在曲面上，知道 <span class="tex">y</span> 就知道唯一的点 <span class="tex">(y^2,y)</span>，所以 <span class="tex">y</span> 可以作坐标。只知道 <span class="tex">x</span> 时，附近的 <span class="tex">y</span> 和 <span class="tex">-y</span> 会给出相同的 <span class="tex">x</span>，所以 <span class="tex">x</span> 在原点附近不能作坐标。<strong>判断一个量能否作局部坐标，先问它能否在这一小块里唯一确定一个点。</strong> 这也是理解后面「分歧」的起点。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-sphere" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-sphere">球极投影与无穷远点</option><option value="lab-cr">复导数为什么与方向无关</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>
-   <nav class="turn"><a href="index.html#riemann">返回系列目录</a><a href="rs-02.html"><small>下一篇 →</small>全纯映射与投影的分歧点</a></nav></div></main>
+   <nav class="turn"><a href="index.html#riemann">返回系列目录</a><a href="rs-02.html"><small>下一篇 →</small>全纯映射与分歧</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

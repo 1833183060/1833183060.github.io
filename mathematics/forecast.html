@@ -49,6 +49,220 @@
 </tr>
 </tbody></table></div>
 <p>固定 <span class="tex">k</span> 时，大样本近似为 <span class="tex">2\sigma/\sqrt N</span>。若预测一次新的独立观测，方差还要加 <span class="tex">\sigma^2</span>。若给出的是二维点位均方根误差，同一线性组合在各点误差独立且同协方差时仍使用表中倍率。先做正交拟合再沿单位方向延伸固定物理距离会引入方向归一化，不能直接套用。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>外推点精度计算</h2>
+<p><strong>提问</strong></p>
+<p>我在直线段上有N个点，这些点的间距相等，都是d。我测量了这N个点的坐标，用最小二乘法拟合出一条直线段，然后，将该直线段向一侧延伸二分之一d的距离，那么，我延伸出来的这个点的精度是多少？</p>
+<p><strong>回答</strong></p>
+<p>设这 <span class="tex">N</span> 个点的间距均为 <span class="tex">d</span>，每个点的测量误差相互独立、无偏，且具有相同的中误差（标准差）<span class="tex">\sigma</span>。</p>
+<p>假设各点沿直线的里程已知，采用最小二乘法拟合坐标，然后从最后一个拟合点向外延伸 <span class="tex">\frac d2</span>。</p>
+<p>那么，<strong>外推点的坐标中误差为</strong></p>
+<div class="tex">\boxed{
+\sigma_P=\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}
+}</div>
+<p>当 <span class="tex">N</span> 比较大时，可以近似为</p>
+<div class="tex">\boxed{\sigma_P\approx\frac{2\sigma}{\sqrt N}}</div>
+<h4>一、不同点数对应的外推精度</h4>
+<p>假设每个点的测量中误差为 <span class="tex">1</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th align="right">点数 <span class="tex">N</span></th>
+<th align="right">外推点中误差</th>
+<th align="right">相对原始中误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">2</td>
+<td align="right">1.5811</td>
+<td align="right">158.11%</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">1.2076</td>
+<td align="right">120.76%</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">1.0247</td>
+<td align="right">102.47%</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">0.9083</td>
+<td align="right">90.83%</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">0.8252</td>
+<td align="right">82.52%</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right">0.7113</td>
+<td align="right">71.13%</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right">0.6348</td>
+<td align="right">63.48%</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td align="right">0.4476</td>
+<td align="right">44.76%</td>
+</tr>
+<tr>
+<td align="right">50</td>
+<td align="right">0.2829</td>
+<td align="right">28.29%</td>
+</tr>
+<tr>
+<td align="right">100</td>
+<td align="right">0.2000</td>
+<td align="right">20.00%</td>
+</tr>
+</tbody></table></div>
+<p>可以看到，<strong>当 <span class="tex">N\geq5</span> 时，外推点的精度已经优于单个原始测量点的精度。</strong></p>
+<p>其中 <span class="tex">N=2</span> 时，就是你上一个问题的结果：</p>
+<div class="tex">\sigma_P=\sqrt{2.5}\sigma\approx1.5811\sigma</div>
+<h4>二、公式推导</h4>
+<p>为方便计算，以第一个点为里程起点，设各点的里程为</p>
+<div class="tex">x_i=id,\qquad i=0,1,\ldots,N-1</div>
+<p>拟合直线方程</p>
+<div class="tex">y=ax+b</div>
+<p>观测模型为</p>
+<div class="tex">y_i=ax_i+b+\varepsilon_i</div>
+<p>其中</p>
+<div class="tex">E(\varepsilon_i)=0,\qquad
+\operatorname{Var}(\varepsilon_i)=\sigma^2</div>
+<h5>1. 最小二乘拟合</h5>
+<p>拟合直线可以写成</p>
+<div class="tex">\hat y(x)=\bar y+\hat a(x-\bar x)</div>
+<p>其中</p>
+<div class="tex">\bar x=\frac{N-1}{2}d</div>
+<div class="tex">\hat a=
+\frac{\sum_{i=0}^{N-1}(x_i-\bar x)y_i}
+{\sum_{i=0}^{N-1}(x_i-\bar x)^2}</div>
+<p>根据最小二乘法的误差传播公式，拟合直线上任意位置的方差为</p>
+<div class="tex">\boxed{
+\operatorname{Var}(\hat y(x))
+=
+\sigma^2\left[
+\frac1N+
+\frac{(x-\bar x)^2}
+{\sum_{i=0}^{N-1}(x_i-\bar x)^2}
+\right]
+}</div>
+<p>这个公式有非常直观的几何意义：</p>
+<ul>
+<li>第一项是直线整体平移产生的误差。</li>
+<li>第二项是直线方向偏差产生的误差。</li>
+</ul>
+<p>距离点列中心越远，方向误差的影响就越大。</p>
+<h5>2. 计算等间距点的离差平方和</h5>
+<p>由于各点等间距分布，</p>
+<div class="tex">\begin{aligned}
+\sum_{i=0}^{N-1}(x_i-\bar x)^2
+&amp;=d^2\sum_{i=0}^{N-1}
+\left(i-\frac{N-1}{2}\right)^2\\
+&amp;=\frac{N(N^2-1)}{12}d^2
+\end{aligned}</div>
+<h5>3. 计算外推点的位置</h5>
+<p>最后一个点的里程为</p>
+<div class="tex">x_{N-1}=(N-1)d</div>
+<p>向外延伸半个间距，得到</p>
+<div class="tex">x_P=\left(N-\frac12\right)d</div>
+<p>它距离点列中心的距离为</p>
+<div class="tex">x_P-\bar x=\frac N2d</div>
+<h5>4. 代入误差公式</h5>
+<div class="tex">\begin{aligned}
+\sigma_P^2
+&amp;=\sigma^2\left[
+\frac1N+
+\frac{\frac{N^2}{4}d^2}
+{\frac{N(N^2-1)}{12}d^2}
+\right]\\
+&amp;=\sigma^2\left[
+\frac1N+\frac{3N}{N^2-1}
+\right]\\
+&amp;=\sigma^2\frac{4N^2-1}{N(N^2-1)}
+\end{aligned}</div>
+<p>因此得到</p>
+<div class="tex">\boxed{
+\sigma_P=\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}
+}</div>
+<p>值得注意的是，<strong>间距 <span class="tex">d</span> 被消掉了</strong>。因为间距增大虽然提高了方向估计的精度，但外推距离也同比例增大了。</p>
+<h4>三、推广到任意外推距离</h4>
+<p>如果向外延伸 <span class="tex">kd</span>，那么可以得到更一般的公式：</p>
+<div class="tex">\boxed{
+\sigma_P
+=
+\sigma\sqrt{
+\frac1N+
+\frac{3(N-1+2k)^2}{N(N^2-1)}
+}
+}</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">k=0</span>：拟合线段的末端点。</li>
+<li><span class="tex">k=0.5</span>：向外延伸半个间距。</li>
+<li><span class="tex">k=1</span>：向外延伸一个间距。</li>
+<li><span class="tex">k=2</span>：向外延伸两个间距。</li>
+</ul>
+<p>例如 <span class="tex">N=10</span> 时：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>外推距离</th>
+<th align="right">中误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点列中心</td>
+<td align="right"><span class="tex">0.3162\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">0</span></td>
+<td align="right"><span class="tex">0.5878\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">0.5d</span></td>
+<td align="right"><span class="tex">0.6348\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">d</span></td>
+<td align="right"><span class="tex">0.6831\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">2d</span></td>
+<td align="right"><span class="tex">0.7824\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">5d</span></td>
+<td align="right"><span class="tex">1.0927\sigma</span></td>
+</tr>
+</tbody></table></div>
+<h4>四、对于实际二维坐标测量，需要注意</h4>
+<p>如果你测量的是二维坐标</p>
+<div class="tex">P_i=(X_i,Y_i)</div>
+<p>且 <span class="tex">X,Y</span> 坐标均存在测量误差，那么需要区分拟合方式。</p>
+<p><strong>方式一：利用已知等间距条件进行参数化最小二乘拟合。</strong></p>
+<div class="tex">\mathbf P_i=\mathbf A+i\mathbf B+\boldsymbol\varepsilon_i</div>
+<p>外推点为</p>
+<div class="tex">\hat{\mathbf P}_P=\hat{\mathbf A}
++\left(N-\frac12\right)\hat{\mathbf B}</div>
+<p>这种方式下，上述误差公式对两个坐标分量分别精确成立，对点位中误差也具有相同的放大系数。这里没有额外强制 <span class="tex">\|\mathbf B\|=d</span>。</p>
+<p><strong>方式二：采用正交最小二乘法（TLS、PCA）拟合直线，然后将最后一个实测点投影到拟合直线上，再延伸固定距离 <span class="tex">d/2</span>。</strong></p>
+<p>这种情况下，在测量误差相对间距很小时，若每个坐标的中误差均为 <span class="tex">\sigma</span>，一阶近似为</p>
+<div class="tex">\begin{cases}
+\displaystyle \sigma_{\perp}
+\approx\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}\\[8pt]
+\displaystyle \sigma_{\parallel}\approx\sigma
+\end{cases}</div>
+<p>即横向精度随点数增加而提高，纵向精度仍然受最后一个实测点的影响。</p>
+<p><strong>因此，如果你是在做之前提到的多段线识别、直线段提取及延伸，并且主要关心外推点偏离真实直线的距离，那么直接使用本文的横向误差公式即可。</strong></p>
 </article><section class="experiment" id="experiment" data-studio="lab-error" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-error">外推会放大多少误差</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

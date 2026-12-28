@@ -22,6 +22,1491 @@
 <p>上式针对单个坐标。取 <span class="tex">N=2</span> 可核对前式。强制 <span class="tex">|b|=d</span>、按正交距离拟合或存在测量相关性时，须另算协方差。</p>
 <p><strong>如何避免 RDP 把长直段中部选为折点？</strong> 可以把候选分割与最终拟合分开。滑窗估计方向和曲率，在变化处保留候选区间。用垂距拟合直线，用径向残差拟合圆弧。以残差平方和加段数惩罚选分段，再联合优化公共端点和相切条件。相邻共线直段合并。短弧的弓高若与噪声同量级，应标注直线与大半径圆弧难以区分。</p>
 <p><strong>凹域或带孔域的 T 样条插值。</strong> 先选择裁剪表示或贴合边界的多片参数域，再确定基函数和参数点。固定权重时解 <span class="tex">\sum_j R_j(u_i,v_i)P_j=Q_i</span>。检查秩、边界误差和跨片连续性。裁剪决定显示范围，边界插值仍需额外约束。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>外推误差计算</h2>
+<p><strong>提问</strong></p>
+<p>我测量两个点，然后将其连线，再外推两点间距离的二分之一，如果点位测量的误差为1，那么，外推出来的这个点的误差是多少？</p>
+<p><strong>回答</strong></p>
+<p>假设测量得到两个点 <span class="tex">A,B</span>，沿着 <span class="tex">AB</span> 方向外推两点间距离的二分之一，得到点 <span class="tex">C</span>。</p>
+<div class="tex">\overrightarrow{BC}=\frac12\overrightarrow{AB}</div>
+<p>那么</p>
+<div class="tex">C=B+\frac12(B-A)=\frac32B-\frac12A</div>
+<p>设两个测量点的误差向量分别为 <span class="tex">\Delta A,\Delta B</span>，则外推点的误差向量为</p>
+<div class="tex">\boxed{\Delta C=\frac32\Delta B-\frac12\Delta A}</div>
+<p>具体误差取决于你所说的误差为 1 是什么含义。</p>
+<h4>1. 最大误差</h4>
+<p>如果两个点的点位误差均不超过 1，即</p>
+<div class="tex">\|\Delta A\|\leq 1,\qquad \|\Delta B\|\leq 1</div>
+<p>根据三角不等式，</p>
+<div class="tex">\begin{aligned}
+\|\Delta C\|
+&amp;\leq\frac32\|\Delta B\|+\frac12\|\Delta A\|\\
+&amp;\leq 2
+\end{aligned}</div>
+<p>当两个测量点的误差方向完全相反且大小均为 1 时，达到最大值。</p>
+<p><strong>最大误差为 2。</strong></p>
+<h4>2. 中误差（测量学中常用）</h4>
+<p>如果两个点的点位中误差均为 1，并且测量误差相互独立、均值为零，根据误差传播定律，</p>
+<div class="tex">\begin{aligned}
+m_C
+&amp;=\sqrt{\left(\frac32\right)^2m_B^2+
+\left(-\frac12\right)^2m_A^2}\\
+&amp;=\sqrt{\frac94+\frac14}\\
+&amp;=\sqrt{2.5}\\
+&amp;\approx1.581
+\end{aligned}</div>
+<p><strong>点位中误差约为 1.581。</strong></p>
+<h4>3. 推广到任意外推距离</h4>
+<p>设</p>
+<div class="tex">k=\frac{|BC|}{|AB|}</div>
+<p>则</p>
+<div class="tex">C=(1+k)B-kA</div>
+<p>假设两个测量点的误差大小均为 <span class="tex">m</span>，分别按上述两种误差定义，有</p>
+<ul>
+<li>最大误差</li>
+</ul>
+<div class="tex">\boxed{E_{\max}=(1+2k)m}</div>
+<ul>
+<li>独立、零均值条件下的中误差</li>
+</ul>
+<div class="tex">\boxed{m_C=\sqrt{1+2k+2k^2}\,m}</div>
+<p>当 <span class="tex">m=1</span> 时：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th align="right">外推距离与原长度之比</th>
+<th align="right">最大误差</th>
+<th align="right">中误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">1.000</td>
+</tr>
+<tr>
+<td align="right">0.1</td>
+<td align="right">1.2</td>
+<td align="right">1.105</td>
+</tr>
+<tr>
+<td align="right">0.25</td>
+<td align="right">1.5</td>
+<td align="right">1.275</td>
+</tr>
+<tr>
+<td align="right"><strong>0.5</strong></td>
+<td align="right"><strong>2</strong></td>
+<td align="right"><strong>1.581</strong></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">3</td>
+<td align="right">2.236</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">5</td>
+<td align="right">3.606</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">11</td>
+<td align="right">7.810</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right">21</td>
+<td align="right">14.866</td>
+</tr>
+</tbody></table></div>
+<h4>4. 如果两个测量点的误差存在相关性</h4>
+<p>这一点在实际工程测量中也很重要。</p>
+<p>假如两个点受到相同的系统偏移影响，即</p>
+<div class="tex">\Delta A=\Delta B</div>
+<p>那么</p>
+<div class="tex">\Delta C=\frac32\Delta B-\frac12\Delta A=\Delta B</div>
+<p>此时外推点的误差仍然为 <strong>1</strong>，没有放大。</p>
+<p>因此，如果你是在进行工程测量精度估算，通常可以采用 <strong>1.581</strong>；如果是进行最不利情况下的几何误差控制，则应采用 <strong>2</strong>。</p>
+<p>以上推导对二维和三维空间均成立。</p>
+<h2>查找直子列方法</h2>
+<p><strong>提问</strong></p>
+<p>有什么办法快速找出 一个点列中比较直的子列</p>
+<p><strong>回答</strong></p>
+<p>有。<strong>如果点已经排好顺序，你要找的是“连续的一段点，整体比较直”，通常可以用 RDP 算法（Douglas–Peucker）来分段。</strong> 它常用于折线简化，也能找出近似直线段。</p>
+<p>关键是先规定“比较直”的标准。例如：</p>
+<blockquote>
+<p>这一段中，所有点到首尾连线的距离，都不超过容差 <span class="tex">\varepsilon</span>。</p>
+</blockquote>
+<p>假设点列为 <span class="tex">P_0,P_1,\dots,P_{n-1}</span>，有以下几种办法：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>适合的需求</th>
+<th>主要特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>相邻线段夹角判断</td>
+<td>快速找局部转弯位置</td>
+<td>很快，但容易把缓慢弯曲的长弧判断为直线</td>
+</tr>
+<tr>
+<td><strong>RDP 分段</strong></td>
+<td>把点列划分成近似直线的连续段</td>
+<td>能控制整段的最大偏差，通常是首选</td>
+</tr>
+<tr>
+<td>滑动窗口＋直线拟合</td>
+<td>点存在噪声，需要拟合趋势</td>
+<td>比较平滑，但需要明确误差标准</td>
+</tr>
+<tr>
+<td>RANSAC</td>
+<td>点没有顺序，要找共线点群</td>
+<td>可以处理离群点，结果不要求连续</td>
+</tr>
+</tbody></table></div>
+<p><strong>1. 推荐方案：用 RDP 找近似直线段</strong></p>
+<p>对一段点列 <span class="tex">P_i,\dots,P_j</span>：</p>
+<ol>
+<li>用首尾点 <span class="tex">P_i,P_j</span> 确定一条线段。</li>
+<li>找出中间距离这条线段最远的点 <span class="tex">P_k</span>，距离记为 <span class="tex">d_{\max}</span>。</li>
+<li>如果 <span class="tex">d_{\max}\leq\varepsilon</span>，就认为这一整段足够直。</li>
+<li>否则，在 <span class="tex">P_k</span> 处拆成两段，分别继续判断。</li>
+</ol>
+<p>伪代码：</p>
+<pre><code class="language-text">查找直线段(i, j):
+    如果 j &lt;= i + 1:
+        记录 [i, j]
+        返回
+
+    找到距离线段 PiPj 最远的中间点 Pk
+    得到最大距离 dMax
+
+    如果 dMax &lt;= 容差:
+        记录 [i, j]
+    否则:
+        查找直线段(i, k)
+        查找直线段(k, j)
+</code></pre>
+<p>最终得到的可以直接是原始点列的索引范围：</p>
+<pre><code class="language-text">[0, 15]
+[15, 38]
+[38, 62]
+...
+</code></pre>
+<p>每一段都满足你指定的误差要求。相邻段共享一个转折点。</p>
+<p>分割较均匀时，时间复杂度为 <span class="tex">O(n\log n)</span>，最坏为 <span class="tex">O(n^2)</span>。如果整条点列本来就比较直，只需扫描一次，就是 <span class="tex">O(n)</span>。</p>
+<p><strong>注意：RDP 给出的是一种有效分段，不保证找出点列中最长的近似直线子列，也不保证段数最少。</strong></p>
+<p><strong>2. 为什么不能只看相邻夹角？</strong></p>
+<p>因为“每一步都转得很少”，不代表“整体很直”。</p>
+<p>例如一个很大的圆弧，相邻两条短线段可能只差 <span class="tex">0.1^\circ</span>，但累积起来，整段已经明显弯曲。</p>
+<p>所以：</p>
+<ul>
+<li>相邻夹角适合判断局部是否有尖角。</li>
+<li>点到整段连线的距离适合判断整段是否近似直线。</li>
+</ul>
+<p>对于测量数据或地形剖面，通常后者更符合需求。</p>
+<p><strong>3. 误差阈值之外，最好再加一个长度条件</strong></p>
+<p>假设你的坐标单位是米，可以规定：</p>
+<div class="tex">d_{\max}\leq 0.05\text{ m},
+\qquad
+\|P_j-P_i\|\geq 5\text{ m}.</div>
+<p>意思是：</p>
+<blockquote>
+<p>找出最大偏差不超过 5 厘米、首尾距离至少 5 米的连续点段。</p>
+</blockquote>
+<p>否则两个相邻点永远能形成直线，会产生很多没有实际意义的短段。</p>
+<p>另外，如果点列可能沿直线来回折返，还需要检查各点在线段方向上的投影是否依次前进；单凭距离小，无法排除折返。</p>
+<p><strong>对于你常处理的多段线、剖面点列，我建议先采用“RDP 分段＋最大偏差容差＋最小段长”。</strong> 如果你的目标是“只找最长的一段”，则需要针对最长段单独设计算法。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>rdp有个问题，就是有时会把 很直的一段点的中部的点作为折点</p>
+<p><strong>回答</strong></p>
+<p>对，这是 RDP 用来“识别直线段”时的一个明显局限：</p>
+<p><strong>RDP 选出的是“偏离当前首尾连线最远的点”，这个点不一定是实际的转弯点。</strong> 所以，一段本来很直的点列，可能因为它在整条曲线中的位置，以及少量噪声，被从中间切开。</p>
+<p>你的需求更适合用 <strong>自底向上的直线段合并</strong>。</p>
+<p>可以这样做：</p>
+<ol>
+<li><p><strong>从短段开始</strong><br>最简单的是把每两个相邻点作为一段。</p>
+</li>
+<li><p><strong>尝试合并相邻的两段</strong><br>例如两段分别包含 <span class="tex">P_i,\dots,P_j</span> 和 <span class="tex">P_j,\dots,P_k</span>，就对合并后的全部点 <span class="tex">P_i,\dots,P_k</span> 拟合一条直线。</p>
+</li>
+<li><p><strong>检查合并后是否足够直</strong><br>计算所有点到拟合直线的最大距离：</p>
+</li>
+</ol>
+<div class="tex">E(i,k)=\max_{i\leq t\leq k}d(P_t,L_{i,k}).</div>
+<p>   如果 <span class="tex">E(i,k)\leq\varepsilon</span>，这两段就可以合并。这里的 <span class="tex">L_{i,k}</span> 建议用<strong>正交最小二乘拟合直线</strong>，这样竖直方向也能正常处理。</p>
+<ol start="4">
+<li><strong>优先合并误差最小的一对</strong><br>每次合并后，只更新它与左右邻段的合并候选，直到没有可以合并的相邻段。</li>
+</ol>
+<p>这样，<strong>同一条直线上的点会倾向于逐步合成一整段</strong>，也就更符合你要找“直的子列”的目的。它仍然是贪心算法，边界可能受噪声和合并顺序影响，但判断依据直接对应“这些点整体是否共线”。</p>
+<p>如果想继续使用已有的 RDP 代码，也可以先加一个很简单的修正：<strong>分段完成后，再合并相邻的近似共线段。</strong></p>
+<pre><code class="language-text">RDP 得到各段
+    ↓
+检查相邻两段的全部原始点
+    ↓
+合并后仍满足直线误差容差？
+    是：合并，并重新检查附近
+    否：保留边界
+</code></pre>
+<p>注意必须检查<strong>全部原始点</strong>，只看两段的夹角可能漏掉整体弯曲。</p>
+<p>不过，这个后处理只能删除冗余分界；如果 RDP 已经把真正的直线段两端分别混入其他弯曲部分，单靠合并就未必能恢复。<strong>如果重点是识别较长的直线点段，我更建议直接采用自底向上的合并方法。</strong></p>
+<h2>识别圆弧方法</h2>
+<p><strong>提问</strong></p>
+<p>我有一些点，他们可能构成 直线段 或圆弧，怎么把圆弧的找出来</p>
+<p><strong>回答</strong></p>
+<p>如果这些点是<strong>按多段线的顺序采样的</strong>，可以用<strong>滑动窗口 + 直线与圆的拟合比较</strong>找出圆弧。先定位圆弧的中间部分，再向两端确定它的起止点。</p>
+<h4>1. 在一个窗口里，分别拟合直线和圆</h4>
+<p>取一段连续的点 <span class="tex">P_i,\ldots,P_j</span>，计算两种拟合误差。</p>
+<ul>
+<li><strong>直线误差 <span class="tex">E_{\text{line}}</span></strong>：每个点到拟合直线的垂直距离的均方根。可以用 PCA 拟合直线。</li>
+<li><strong>圆误差 <span class="tex">E_{\text{circle}}</span></strong>：每个点到圆心的距离与半径之差的均方根。对于圆心 <span class="tex">C</span>、半径 <span class="tex">R</span>，单点残差是 <span class="tex">\|P_k-C\|-R</span>。</li>
+</ul>
+<p>用同一个距离容差 <span class="tex">\varepsilon</span> 作初筛。容差可以从一段已知直线的拟合残差估计。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>窗口中的拟合结果</th>
+<th>怎么处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直线误差在容差内</td>
+<td>这个窗口内，直线已经能解释这些点。可以扩大窗口，看看弯曲是否显现</td>
+</tr>
+<tr>
+<td>直线误差明显超出容差，圆误差在容差内</td>
+<td>标为圆弧候选</td>
+</tr>
+<tr>
+<td>两种误差都超出容差</td>
+<td>窗口可能跨越了两段的交界，也可能包含异常点</td>
+</tr>
+</tbody></table></div>
+<p>圆弧候选再检查一项：<strong>点是否按采样顺序沿圆周朝同一方向前进</strong>。计算各点相对圆心的极角，展开跨过 <span class="tex">\pm\pi</span> 的跳变，再检查角度的总体变化方向。允许噪声引起的小幅回退。</p>
+<h4>2. 窗口长度决定你能发现多缓的圆弧</h4>
+<p>半径为 <span class="tex">R</span>、弦长为 <span class="tex">L</span> 的圆弧，弧中点到弦的距离叫<strong>弓高</strong>。当弧比较平缓时，</p>
+<div class="tex">h=R-\sqrt{R^2-(L/2)^2}\approx\frac{L^2}{8R}.</div>
+<p>例如，半径为 <strong>100 米</strong> 的圆弧，在 <strong>2 米</strong>长的窗口里，弓高只有约 <strong>5 毫米</strong>。如果采样有几毫米误差，单个窗口里很难稳定区分。窗口加长到 <strong>5 米</strong>，弓高就增大到约 <strong>31 毫米</strong>。</p>
+<p>所以，<strong>优先按实际距离选窗口长度</strong>。如果采样间距不均匀，固定取 20 个点，在密集处和稀疏处会对应完全不同的检测尺度。对于很长的点列，可以先用两三种窗口长度扫描，并在直线拟合已经满足容差时跳过该窗口的圆拟合。</p>
+<h4>3. 合并候选，再找起止点</h4>
+<ol>
+<li><strong>合并重叠的候选窗口。</strong> 把合并区间的全部点重新拟合一次圆。整体仍满足误差容差，且角度方向一致，就保留为同一段圆弧。</li>
+<li><strong>向两端细化。</strong> 如果圆弧旁边接的是与它相切的直线，就在候选端点附近试几个分割位置，一侧拟合直线，另一侧拟合圆，选择整体误差最小的位置。还可以检查拟合直线到圆心的距离是否接近半径，利用相切条件约束端点。</li>
+</ol>
+<p>相切处的点可能同时贴近直线和圆，所以<strong>用端点两侧的一段数据共同定边界</strong>，比逐点看“这个点更靠近哪一个模型”更稳。最终每段圆弧可以输出<strong>起止点下标、圆心、半径和扫过的角度</strong>。</p>
+<p>如果你的点是<strong>无序散点</strong>，滑动窗口就用不上。可以用三点 RANSAC 找出支持同一个圆的点，再按圆周角排序，检查这些点是否形成连续的弧段。</p>
+<h2>多段线结构确定</h2>
+<p><strong>提问</strong></p>
+<p>我有一段多段线，可能有直线和圆弧，相邻直线和圆弧相切，相邻直线段必共线，我如何根据 在多段线上的取样点 确定多段线的结构。取样可能有误差。多段线很长，取样点也很多</p>
+<p><strong>回答</strong></p>
+<p>假设采样点已经按行进方向排列，而且多段线在同一平面内。这个问题可以做成<strong>曲率分段 + 相切约束拟合</strong>。先快速找出可能的换段区域，再用原始点拟合每段的几何参数和实际接点。</p>
+<p>你前面提到 RDP 有时会在很直的一段中间选折点。这里更合适的分段依据是<strong>切线方向沿里程的变化率</strong>。直线接圆弧时，切线方向连续，但变化率从 <span class="tex">0</span> 变为 <span class="tex">\pm 1/R</span>。先按曲率变化找候选接点、再通过几何拟合细化，是已有的直线与圆弧分段思路。</p>
+<h4>1. 快速扫描，找出候选换段区域</h4>
+<p>沿采样点建立里程 <span class="tex">s</span>。有原始采样里程就直接用。如果只有坐标，可用累计弦长作初值。采样很密、点间距又接近定位误差时，先按距离抽稀再建立粗略里程，避免把逐点抖动累计成长度。</p>
+<p>每隔一段里程，用附近一个<strong>固定物理长度</strong>的窗口做二维正交直线拟合，取主方向作为切线方向，方向符号按点序统一。对角度做展开，再在局部窗口内估计 <span class="tex">\theta</span> 对 <span class="tex">s</span> 的斜率。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>几何段</th>
+<th>切线角 <span class="tex">\theta(s)</span></th>
+<th>有符号曲率 <span class="tex">\kappa=d\theta/ds</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直线</td>
+<td>近似水平</td>
+<td>近似 <span class="tex">0</span></td>
+</tr>
+<tr>
+<td>左转圆弧</td>
+<td>近似匀速上升</td>
+<td>近似 <span class="tex">+1/R</span></td>
+</tr>
+<tr>
+<td>右转圆弧</td>
+<td>近似匀速下降</td>
+<td>近似 <span class="tex">-1/R</span></td>
+</tr>
+<tr>
+<td>相切接点</td>
+<td>角度连续，斜率改变</td>
+<td>从一个平台过渡到另一个平台</td>
+</tr>
+</tbody></table></div>
+<p>用<strong>短、长两种窗口</strong>扫描。长窗口帮助识别大半径缓弧，短窗口帮助保留短弧和靠得很近的接点。把曲率平台之间的过渡区记为候选范围。窗口跨过接点时会把曲率突变摊开，所以接点还要用原始点重新定位。</p>
+<h4>2. 用原始点验证每一段，再联合求切点</h4>
+<p>先对候选区间分别做正交直线拟合和圆拟合。圆拟合可以用 Taubin 法求初值，再用几何距离精修。选段型时，用坐标单位下的<strong>几何误差</strong>比较。若直线已满足工程容差，且局部没有持续的同侧偏差，可以保留为直线。若直线有连续、系统性的弯曲偏差，圆弧能把偏差压回容差内，就采用圆弧。少量异常点可以用 Huber 损失降权。</p>
+<p><strong>以“直线—圆弧—直线”为例，两侧切点应和中间圆弧一起求。</strong> 一个适合编程实现的参数化是：</p>
+<ul>
+<li>每段由起点 <span class="tex">Q</span>、起始单位切向 <span class="tex">T</span>、长度 <span class="tex">L</span> 和有符号曲率 <span class="tex">\kappa</span> 决定。</li>
+<li>直线段取 <span class="tex">\kappa=0</span>。圆弧段的圆心为 <span class="tex">C=Q+N/\kappa</span>，其中 <span class="tex">N</span> 是 <span class="tex">T</span> 向左旋转 <span class="tex">90^\circ</span> 得到的单位法向。圆弧走完后，切向转过 <span class="tex">\kappa L</span>。</li>
+<li>下一段直接继承上一段的终点和终点切向。优化时调整段长、圆弧曲率以及整组的起始位置和方向，使采样点到对应<strong>有限线段或有限圆弧</strong>的距离尽量小。接点附近的点可以随接点移动重新归段，并保持沿线顺序。</li>
+</ul>
+<p>这样，相切由参数化直接保证，切点坐标可以落在两个采样点之间。相邻共线直线直接合并。如果圆弧与圆弧也保证相切，可用同样的方式连接，只需允许曲率从一个非零值跳到另一个。若圆弧之间允许折角，则保留切线方向突变这一类接点。</p>
+<h4>3. 点很多时，把精算集中在接点附近</h4>
+<ul>
+<li><strong>粗扫用抽稀点。</strong> 滑动窗口的直线拟合可以维护 <span class="tex">\sum x,\sum y,\sum x^2,\sum xy,\sum y^2</span>，窗口进出点时增量更新。固定几种窗口尺度，粗扫可做到线性时间。</li>
+<li><strong>段内用原始点验证。</strong> 每个候选段先拟合一次。长直线跨越很多窗口时，把它作为一个区间处理。遇到连续超差的位置，再回到局部用更细窗口补查，避免抽稀漏掉短弧。</li>
+<li><strong>接点按组精修。</strong> 一段圆弧两头都接直线时，把两个接点放在同一组优化。长多段线可以先分组求解，再复核组间接点的残差和切向。最终用原始点按顺序扫一遍，检查整条线的误差。</li>
+</ul>
+<p>还有一个实际的分辨率限制。对弦长为 <span class="tex">c</span>、半径为 <span class="tex">R</span> 的浅弧，弓高约为 <span class="tex">c^2/(8R)</span>。例如，弦长 <span class="tex">10\,\mathrm m</span>、半径 <span class="tex">1000\,\mathrm m</span> 的圆弧，弓高只有约 <span class="tex">12.5\,\mathrm{mm}</span>。如果这个量级已经接近工程容差或测量的系统误差，这一段就可能同时支持直线和圆弧两种解释，半径也会对噪声很敏感。这里用<strong>拟合容差和沿程残差</strong>来判断，比规定一个全线通用的“最大圆弧半径”更合适。</p>
+<h2>T样条插值构建曲面</h2>
+<p><strong>提问</strong></p>
+<p>T-spline如何实现 插值方式构建曲面？</p>
+<p><strong>回答</strong></p>
+<p>T-spline 采用“插值方式”构建曲面时，核心不是把数据点直接当成控制点，而是：</p>
+<div class="tex">\boxed{
+\text{先确定 T-mesh、参数坐标和基函数，再反求控制点位置。}
+}</div>
+<p>也就是说，设希望曲面通过空间点</p>
+<div class="tex">Q_k\in\mathbb R^3,
+\qquad k=1,\ldots,m,</div>
+<p>需要求出 T-spline 控制点</p>
+<div class="tex">P_i\in\mathbb R^3,
+\qquad i=1,\ldots,n,</div>
+<p>使得曲面满足</p>
+<div class="tex">S(u_k,v_k)=Q_k.</div>
+<hr>
+<h4>1. T-spline 曲面公式</h4>
+<p>设控制点为</p>
+<div class="tex">P_i=(x_i,y_i,z_i)\in\mathbb R^3,</div>
+<p>对应权重为</p>
+<div class="tex">w_i&gt;0.</div>
+<p>第 <span class="tex">i</span> 个控制点对应的 T-spline 基函数记为</p>
+<div class="tex">B_i(u,v).</div>
+<p>有理 T-spline 基函数为</p>
+<div class="tex">R_i(u,v)
+=
+\frac{w_iB_i(u,v)}
+{\displaystyle\sum_{j=1}^{n}w_jB_j(u,v)}.</div>
+<p>曲面定义为</p>
+<div class="tex">\boxed{
+S(u,v)=\sum_{i=1}^{n}R_i(u,v)P_i.
+}</div>
+<p>如果权重全部固定为</p>
+<div class="tex">w_i=1,</div>
+<p>那么</p>
+<div class="tex">R_i(u,v)
+=
+\frac{B_i(u,v)}
+{\displaystyle\sum_{j=1}^{n}B_j(u,v)}.</div>
+<p>对于满足单位分解性质的有效 T-spline 基函数，还有</p>
+<div class="tex">\sum_{j=1}^{n}B_j(u,v)=1,</div>
+<p>因而</p>
+<div class="tex">R_i(u,v)=B_i(u,v).</div>
+<hr>
+<h4>2. 插值条件如何变成线性方程</h4>
+<p>假设第 <span class="tex">k</span> 个空间数据点</p>
+<div class="tex">Q_k=(q_{kx},q_{ky},q_{kz})</div>
+<p>对应参数域中的点</p>
+<div class="tex">(u_k,v_k).</div>
+<p>插值条件是</p>
+<div class="tex">S(u_k,v_k)=Q_k.</div>
+<p>代入曲面公式：</p>
+<div class="tex">\sum_{i=1}^{n}
+R_i(u_k,v_k)P_i
+=
+Q_k.</div>
+<p>定义矩阵</p>
+<div class="tex">A\in\mathbb R^{m\times n}</div>
+<p>的元素为</p>
+<div class="tex">\boxed{
+A_{ki}=R_i(u_k,v_k).
+}</div>
+<p>把全部控制点坐标分别组成向量：</p>
+<div class="tex">P_x=
+\begin{pmatrix}
+x_1\\
+\vdots\\
+x_n
+\end{pmatrix},
+\qquad
+P_y=
+\begin{pmatrix}
+y_1\\
+\vdots\\
+y_n
+\end{pmatrix},
+\qquad
+P_z=
+\begin{pmatrix}
+z_1\\
+\vdots\\
+z_n
+\end{pmatrix}.</div>
+<p>数据点坐标组成：</p>
+<div class="tex">Q_x=
+\begin{pmatrix}
+q_{1x}\\
+\vdots\\
+q_{mx}
+\end{pmatrix},
+\qquad
+Q_y=
+\begin{pmatrix}
+q_{1y}\\
+\vdots\\
+q_{my}
+\end{pmatrix},
+\qquad
+Q_z=
+\begin{pmatrix}
+q_{1z}\\
+\vdots\\
+q_{mz}
+\end{pmatrix}.</div>
+<p>于是插值问题变成三个线性系统：</p>
+<div class="tex">\boxed{
+AP_x=Q_x,\qquad
+AP_y=Q_y,\qquad
+AP_z=Q_z.
+}</div>
+<p>矩阵 <span class="tex">A</span> 只需要构造一次，三个空间坐标分别求解。</p>
+<hr>
+<h4>3. 为什么不能直接令 <span class="tex">P_i=Q_i</span></h4>
+<p>通常有</p>
+<div class="tex">S(u_i,v_i)
+=
+\sum_{j=1}^{n}R_j(u_i,v_i)P_j.</div>
+<p>曲面点是附近多个控制点的加权组合，并不等于单个控制点。因此即使令</p>
+<div class="tex">P_i=Q_i,</div>
+<p>一般也不能得到</p>
+<div class="tex">S(u_i,v_i)=Q_i.</div>
+<p>只有当基函数在该参数点满足特殊的 Kronecker 条件</p>
+<div class="tex">R_j(u_i,v_i)=
+\begin{cases}
+1,&amp;j=i,\\
+0,&amp;j\ne i,
+\end{cases}</div>
+<p>才可以直接用数据点作为控制点。普通 B-spline 和 T-spline 基函数一般不具有这种插值性质。</p>
+<hr>
+<h3>4. 完整实现流程</h3>
+<h4>4.1 输入数据点</h4>
+<p>输入可以是规则点阵：</p>
+<div class="tex">Q_{ab}\in\mathbb R^3,</div>
+<p>也可以是散乱点：</p>
+<div class="tex">Q_k\in\mathbb R^3.</div>
+<p>规则点阵比较容易，因为可以自然地建立二维参数坐标。散乱点必须先完成曲面参数化。</p>
+<hr>
+<h4>4.2 给数据点分配参数坐标</h4>
+<p>每个空间点必须对应参数域中的一个点：</p>
+<div class="tex">Q_k\longleftrightarrow(u_k,v_k).</div>
+<p>曲面插值实际上不是只给出空间点集合，而是给出带参数的数据：</p>
+<div class="tex">\left\{
+\bigl((u_k,v_k),Q_k\bigr)
+\right\}_{k=1}^{m}.</div>
+<h5>规则点阵</h5>
+<p>假设数据点排列为</p>
+<div class="tex">Q_{ab},
+\qquad
+a=0,\ldots,r,
+\quad
+b=0,\ldots,s.</div>
+<p>最简单的均匀参数化是</p>
+<div class="tex">u_a=\frac{a}{r},
+\qquad
+v_b=\frac{b}{s}.</div>
+<p>更好的方法是使用弦长参数化。例如在固定 <span class="tex">b</span> 的方向上：</p>
+<div class="tex">u_{a,b}
+=
+\frac{
+\displaystyle\sum_{\ell=1}^{a}
+\left\|Q_{\ell,b}-Q_{\ell-1,b}\right\|
+}{
+\displaystyle\sum_{\ell=1}^{r}
+\left\|Q_{\ell,b}-Q_{\ell-1,b}\right\|
+}.</div>
+<p>然后对不同的 <span class="tex">b</span> 取平均，得到公共参数 <span class="tex">u_a</span>。</p>
+<p>另一个方向同理得到 <span class="tex">v_b</span>。</p>
+<h5>散乱点</h5>
+<p>散乱点没有天然二维顺序，需要先构造参数化，例如：</p>
+<ul>
+<li>投影到拟合平面；</li>
+<li>PCA 平面参数化；</li>
+<li>三角网格参数化；</li>
+<li>调和参数化；</li>
+<li>LSCM 参数化；</li>
+<li>从已有曲面获得初始 <span class="tex">(u_k,v_k)</span>。</li>
+</ul>
+<p>如果参数化不合理，即使所有数据点都被严格插值，曲面也可能折叠、自交或出现严重振荡。</p>
+<hr>
+<h4>4.3 构造初始 T-mesh</h4>
+<p>T-mesh 位于二维参数域中。每个控制点对应一个锚点，例如：</p>
+<div class="tex">a_i=(\xi_i,\eta_i).</div>
+<p>与普通张量积 B-spline 网格不同，T-mesh 允许出现 T-junction：</p>
+<pre><code class="language-text">●────●────●────●
+│    │    │    │
+●────●────●────●
+     │
+     ●────●
+     │
+●────●────●────●
+</code></pre>
+<p>T-junction 允许只对局部区域加密，而不必把新增网格线延伸到整个参数域。</p>
+<p>实际实现时最好使用：</p>
+<div class="tex">\boxed{\text{analysis-suitable T-spline}}</div>
+<p>或其他具有线性无关性和完备理论保证的 T-spline 变体。任意构造的 T-mesh 可能导致：</p>
+<ul>
+<li>基函数线性相关；</li>
+<li>插值矩阵秩亏；</li>
+<li>曲面不满足单位分解；</li>
+<li>局部加密后旧曲面不能精确保持。</li>
+</ul>
+<hr>
+<h4>4.4 从 T-mesh 提取局部节点向量</h4>
+<p>以三次 T-spline 为例，每个锚点需要两个局部节点向量：</p>
+<div class="tex">\Xi_i^u=
+\left(
+\xi_{i,0},
+\xi_{i,1},
+\xi_{i,2},
+\xi_{i,3},
+\xi_{i,4}
+\right),</div>
+<div class="tex">\Xi_i^v=
+\left(
+\eta_{i,0},
+\eta_{i,1},
+\eta_{i,2},
+\eta_{i,3},
+\eta_{i,4}
+\right).</div>
+<p>三次基函数次数为</p>
+<div class="tex">p=q=3,</div>
+<p>因此每个方向通常需要 <span class="tex">p+2=5</span> 个局部节点值。</p>
+<p>这些节点值通过从锚点沿 T-mesh 的水平方向和竖直方向发射射线，寻找相邻网格线得到。边界处需要按照开放节点规则重复端点。</p>
+<p>然后定义：</p>
+<div class="tex">B_i(u,v)
+=
+N_{i,p}(u)M_{i,q}(v),</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">N_{i,p}(u)</span> 由 <span class="tex">\Xi_i^u</span> 定义；</li>
+<li><span class="tex">M_{i,q}(v)</span> 由 <span class="tex">\Xi_i^v</span> 定义。</li>
+</ul>
+<p>一维 B-spline 基函数可以通过 Cox–de Boor 递推计算。</p>
+<p>零次基函数：</p>
+<div class="tex">N_{j,0}(u)=
+\begin{cases}
+1,
+&amp;
+\xi_j\leq u&lt;\xi_{j+1},\\
+0,
+&amp;
+\text{其他情况}.
+\end{cases}</div>
+<p>高次基函数：</p>
+<div class="tex">N_{j,p}(u)
+=
+\frac{u-\xi_j}{\xi_{j+p}-\xi_j}
+N_{j,p-1}(u)
++
+\frac{\xi_{j+p+1}-u}
+{\xi_{j+p+1}-\xi_{j+1}}
+N_{j+1,p-1}(u).</div>
+<p>分母为零时，对应项定义为零。</p>
+<hr>
+<h4>4.5 构造稀疏插值矩阵</h4>
+<p>对每个参数点</p>
+<div class="tex">(u_k,v_k),</div>
+<p>只需要计算支撑域包含该参数点的基函数：</p>
+<div class="tex">R_i(u_k,v_k)\ne 0.</div>
+<p>然后设置</p>
+<div class="tex">A_{ki}=R_i(u_k,v_k).</div>
+<p>T-spline 基函数具有局部支撑，因此矩阵 <span class="tex">A</span> 通常是稀疏矩阵。</p>
+<p>伪代码如下：</p>
+<pre><code class="language-cpp">for (int k = 0; k &lt; sampleCount; ++k)
+{
+    const double u = samples[k].u;
+    const double v = samples[k].v;
+
+    const auto activeAnchors =
+        tMesh.findAnchorsWhoseSupportContains(u, v);
+
+    double denominator = 0.0;
+
+    for (AnchorId anchorId : activeAnchors)
+    {
+        const double B =
+            evaluateBasis(anchorId, u, v);
+
+        const double weightedBasis =
+            anchors[anchorId].weight * B;
+
+        temporaryValues[anchorId] = weightedBasis;
+        denominator += weightedBasis;
+    }
+
+    for (AnchorId anchorId : activeAnchors)
+    {
+        const double R =
+            temporaryValues[anchorId] / denominator;
+
+        matrix.insert(k, anchorId) = R;
+    }
+}
+</code></pre>
+<p>需要显式检查：</p>
+<div class="tex">\left|
+\sum_iR_i(u_k,v_k)-1
+\right|
+&lt;\varepsilon.</div>
+<p>否则说明基函数构造、T-mesh 有效性或者边界处理可能存在问题。</p>
+<hr>
+<h3>5. 三种线性系统情况</h3>
+<h4>5.1 控制点数量等于数据点数量</h4>
+<p>如果</p>
+<div class="tex">m=n</div>
+<p>并且矩阵 <span class="tex">A</span> 非奇异，那么可以直接求解：</p>
+<div class="tex">P_x=A^{-1}Q_x,
+\qquad
+P_y=A^{-1}Q_y,
+\qquad
+P_z=A^{-1}Q_z.</div>
+<p>实现中不应显式计算 <span class="tex">A^{-1}</span>，而应使用：</p>
+<ul>
+<li>Sparse LU；</li>
+<li>Sparse QR；</li>
+<li>带主元分解；</li>
+<li>其他稀疏线性求解器。</li>
+</ul>
+<hr>
+<h4>5.2 数据点多于控制点</h4>
+<p>如果</p>
+<div class="tex">m&gt;n,</div>
+<p>通常无法严格满足全部插值条件。此时得到的是最小二乘拟合：</p>
+<div class="tex">\min_{P}
+\|AP-Q\|_2^2.</div>
+<p>正规方程为</p>
+<div class="tex">A^{\mathsf T}AP=A^{\mathsf T}Q.</div>
+<p>但直接形成正规方程会放大条件数，更推荐使用 QR 或 SVD。</p>
+<p>如果必须严格通过所有点，就需要对 T-mesh 加密，增加控制点数量和基函数数量。</p>
+<hr>
+<h4>5.3 控制点多于数据点</h4>
+<p>如果</p>
+<div class="tex">n&gt;m,</div>
+<p>满足</p>
+<div class="tex">AP=Q</div>
+<p>的控制点可能不唯一。此时可以在严格插值条件下，选择最光滑的曲面。</p>
+<p>例如最小化薄板能量：</p>
+<div class="tex">E(S)
+=
+\int_\Omega
+\left(
+\|S_{uu}\|^2
++
+2\|S_{uv}\|^2
++
+\|S_{vv}\|^2
+\right)
+\,du\,dv.</div>
+<p>离散后写成：</p>
+<div class="tex">E(P)=P^{\mathsf T}HP,</div>
+<p>其中 <span class="tex">H</span> 是公平化矩阵。</p>
+<p>于是求解约束优化问题：</p>
+<div class="tex">\boxed{
+\min_P\frac12P^{\mathsf T}HP
+\quad
+\text{满足}
+\quad
+AP=Q.
+}</div>
+<p>对应 KKT 方程：</p>
+<div class="tex">\boxed{
+\begin{pmatrix}
+H&amp;A^{\mathsf T}\\
+A&amp;0
+\end{pmatrix}
+\begin{pmatrix}
+P\\
+\lambda
+\end{pmatrix}
+=
+\begin{pmatrix}
+0\\
+Q
+\end{pmatrix}.
+}</div>
+<p>其中 <span class="tex">\lambda</span> 是拉格朗日乘子。</p>
+<p>这个方法特别适合：</p>
+<ul>
+<li>数据点较少；</li>
+<li>控制点较多；</li>
+<li>既要求严格插值，又要求避免波纹。</li>
+</ul>
+<hr>
+<h3>6. 边界、切向和法向约束</h3>
+<p>只约束位置：</p>
+<div class="tex">S(u_k,v_k)=Q_k</div>
+<p>通常不足以完全控制曲面形状。还可以加入切向约束：</p>
+<div class="tex">S_u(u_k,v_k)=T_k^u,</div>
+<div class="tex">S_v(u_k,v_k)=T_k^v.</div>
+<p>因为</p>
+<div class="tex">S_u(u,v)
+=
+\sum_i
+\frac{\partial R_i}{\partial u}(u,v)P_i,</div>
+<p>所以仍然是关于控制点的线性方程：</p>
+<div class="tex">\sum_i
+\frac{\partial R_i}{\partial u}(u_k,v_k)P_i
+=
+T_k^u.</div>
+<p>法向约束为</p>
+<div class="tex">S_u(u_k,v_k)\times S_v(u_k,v_k)
+\parallel N_k.</div>
+<p>这个约束包含叉积，一般对控制点是非线性的。实际实现中常把它改成两个线性正交约束：</p>
+<div class="tex">N_k\cdot S_u(u_k,v_k)=0,</div>
+<div class="tex">N_k\cdot S_v(u_k,v_k)=0.</div>
+<p>不过这里的未知量仍然是三维控制点，因此需要以块矩阵形式联立三个坐标，而不能再完全独立地求解 <span class="tex">x,y,z</span>。</p>
+<hr>
+<h3>7. 使用局部加密实现自适应插值</h3>
+<p>T-spline 相比普通张量积 B-spline 的核心优势是局部加密。</p>
+<p>基本循环为：</p>
+<ol>
+<li>使用较粗的 T-mesh 求解曲面；</li>
+<li>计算每个数据点的误差</li>
+</ol>
+<div class="tex">e_k=\|S(u_k,v_k)-Q_k\|;</div>
+<ol start="3">
+<li>找出误差过大的参数区域；</li>
+<li>在对应的 T-mesh 单元中插入局部网格线；</li>
+<li>延伸必要的 T-junction extension；</li>
+<li>生成新的基函数；</li>
+<li>重新求解控制点；</li>
+<li>重复直到满足误差要求。</li>
+</ol>
+<p>对于严格插值，理论上应当达到</p>
+<div class="tex">e_k\leq\varepsilon_{\mathrm{numerical}},</div>
+<p>其中 <span class="tex">\varepsilon_{\mathrm{numerical}}</span> 是数值求解容差，而不是几何拟合容差。</p>
+<p>但要注意：</p>
+<div class="tex">\boxed{
+\text{基函数具有局部支撑，不等于插值解一定只产生局部变化。}
+}</div>
+<p>求解</p>
+<div class="tex">AP=Q</div>
+<p>是一个联立系统，矩阵的逆通常不是局部的。因此新增一个插值条件仍可能改变较大范围内的控制点。要实现更强的局部编辑性质，需要配合：</p>
+<ul>
+<li>分区约束；</li>
+<li>局部公平化；</li>
+<li>分层 T-spline；</li>
+<li>局部最小二乘；</li>
+<li>固定旧区域控制点。</li>
+</ul>
+<hr>
+<h3>8. 推荐的 C++ 数据结构</h3>
+<pre><code class="language-cpp">struct ParameterPoint
+{
+    double u;
+    double v;
+};
+
+struct DataPoint
+{
+    ParameterPoint parameter;
+    Eigen::Vector3d position;
+};
+
+struct LocalKnotVectors
+{
+    std::vector&lt;double&gt; uKnots;
+    std::vector&lt;double&gt; vKnots;
+};
+
+struct TSplineAnchor
+{
+    int id;
+    ParameterPoint parameter;
+    LocalKnotVectors knots;
+    double weight;
+    Eigen::Vector3d controlPoint;
+};
+
+class TSplineBasisEvaluator
+{
+public:
+    double evaluatePolynomialBasis(
+        const TSplineAnchor&amp; anchor,
+        double u,
+        double v) const;
+
+    double evaluateRationalBasis(
+        int anchorId,
+        double u,
+        double v) const;
+};
+
+class TSplineInterpolator
+{
+public:
+    void buildInterpolationMatrix(
+        const std::vector&lt;DataPoint&gt;&amp; samples,
+        Eigen::SparseMatrix&lt;double&gt;&amp; matrix) const;
+
+    bool solveControlPoints(
+        const std::vector&lt;DataPoint&gt;&amp; samples,
+        std::vector&lt;TSplineAnchor&gt;&amp; anchors);
+};
+</code></pre>
+<p>求解部分可以写成：</p>
+<pre><code class="language-cpp">Eigen::SparseQR&lt;
+    Eigen::SparseMatrix&lt;double&gt;,
+    Eigen::COLAMDOrdering&lt;int&gt;
+&gt; solver;
+
+solver.compute(A);
+
+if (solver.info() != Eigen::Success)
+{
+    return false;
+}
+
+const Eigen::VectorXd px = solver.solve(qx);
+const Eigen::VectorXd py = solver.solve(qy);
+const Eigen::VectorXd pz = solver.solve(qz);
+</code></pre>
+<p>然后组合：</p>
+<pre><code class="language-cpp">for (int i = 0; i &lt; controlPointCount; ++i)
+{
+    anchors[i].controlPoint =
+        Eigen::Vector3d(px[i], py[i], pz[i]);
+}
+</code></pre>
+<hr>
+<h3>9. 最适合你的开发顺序</h3>
+<p>如果从零实现，不建议一开始就做任意拓扑、奇异点和散乱点插值。比较稳妥的顺序是：</p>
+<ol>
+<li>实现一维 B-spline 基函数及其导数；</li>
+<li>实现张量积 B-spline 曲面；</li>
+<li>实现规则点阵插值；</li>
+<li>实现弦长参数化；</li>
+<li>实现稀疏矩阵求控制点；</li>
+<li>把全局节点向量改成每个控制点的局部节点向量；</li>
+<li>引入 T-mesh 和 T-junction；</li>
+<li>实现 analysis-suitable T-spline 有效性检查；</li>
+<li>实现局部加密；</li>
+<li>最后处理散乱点、边界曲线和非常规顶点。</li>
+</ol>
+<p>最关键的总体结构可以概括为：</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;\text{空间数据点}
+\\
+&amp;\longrightarrow\text{参数化}
+\\
+&amp;\longrightarrow\text{建立 T-mesh}
+\\
+&amp;\longrightarrow\text{提取局部节点向量}
+\\
+&amp;\longrightarrow\text{计算 T-spline 基函数}
+\\
+&amp;\longrightarrow\text{建立 }AP=Q
+\\
+&amp;\longrightarrow\text{求出控制点}
+\\
+&amp;\longrightarrow\text{误差检查与局部加密}.
+\end{aligned}
+}</div>
+<p>因此，“T-spline 插值构面”最本质的一步就是：</p>
+<div class="tex">\boxed{
+A_{ki}=R_i(u_k,v_k),
+\qquad
+AP=Q.
+}</div>
+<p>T-mesh 决定基函数，参数化决定数据点对应的矩阵行，线性求解器最终决定控制点位置。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>带孔的和凹的怎么实现</p>
+<p><strong>回答</strong></p>
+<p>带孔和凹边界的 T-spline 曲面，首先要区分三种情况：</p>
+<ol>
+<li>曲面形状向内凹，例如碗形、鞍形；</li>
+<li>曲面的外轮廓是凹多边形；</li>
+<li>曲面内部真正存在孔洞。</li>
+</ol>
+<p>第一种不需要特殊处理；第二、第三种通常通过“参数域裁剪”实现。</p>
+<hr>
+<h3>1. 曲面形状本身向内凹</h3>
+<p>如果“凹”是指曲面的几何形状，例如：</p>
+<ul>
+<li>凹坑；</li>
+<li>碗形；</li>
+<li>波谷；</li>
+<li>鞍形；</li>
+<li>局部负曲率；</li>
+</ul>
+<p>那么仍然使用普通插值方程：</p>
+<div class="tex">S(u_k,v_k)=Q_k.</div>
+<p>也就是：</p>
+<div class="tex">AP_x=Q_x,\qquad
+AP_y=Q_y,\qquad
+AP_z=Q_z.</div>
+<p>控制点经过求解以后可以位于任意空间位置，因此 T-spline 曲面本身可以自然形成凹形，不需要改变 T-mesh 的拓扑。</p>
+<p>这种“凹”只是空间几何形状，不是参数域边界问题。</p>
+<hr>
+<h3>2. 外轮廓为凹形</h3>
+<p>例如希望曲面最终具有下面这种外轮廓：</p>
+<pre><code class="language-text">┌─────────────┐
+│             │
+│       ┌─────┘
+│       │
+│       └─────┐
+│             │
+└─────────────┘
+</code></pre>
+<p>标准 T-spline 曲面通常定义在一个矩形参数域上：</p>
+<div class="tex">D=[u_{\min},u_{\max}]
+\times
+[v_{\min},v_{\max}].</div>
+<p>但是凹轮廓对应的有效参数域不是整个矩形，而是矩形中的一个凹区域：</p>
+<div class="tex">\Omega\subset D.</div>
+<p>最终曲面定义为：</p>
+<div class="tex">\boxed{
+M=
+\left\{
+S(u,v):(u,v)\in\Omega
+\right\}.
+}</div>
+<p>也就是说：</p>
+<ul>
+<li>T-spline 曲面 <span class="tex">S</span> 仍然定义在完整矩形参数域 <span class="tex">D</span> 上；</li>
+<li>只把 <span class="tex">\Omega</span> 内的部分看作有效曲面；</li>
+<li><span class="tex">\Omega</span> 外的部分被裁剪掉。</li>
+</ul>
+<p>这称为：</p>
+<div class="tex">\boxed{\text{trimmed T-spline surface}}</div>
+<p>即裁剪 T-spline 曲面。</p>
+<hr>
+<h3>3. 带孔曲面的数学表示</h3>
+<p>设参数域外边界是闭合曲线</p>
+<div class="tex">C_0\subset\mathbb R^2,</div>
+<p>内部有 <span class="tex">r</span> 个孔洞，其边界分别是</p>
+<div class="tex">C_1,C_2,\ldots,C_r.</div>
+<p>那么有效参数域是：</p>
+<div class="tex">\boxed{
+\Omega
+=
+\operatorname{Interior}(C_0)
+\setminus
+\bigcup_{j=1}^{r}
+\operatorname{Interior}(C_j).
+}</div>
+<p>最终曲面为：</p>
+<div class="tex">\boxed{
+M=S(\Omega).
+}</div>
+<p>例如一个带圆孔的矩形参数域可以写成：</p>
+<div class="tex">\Omega
+=
+[0,1]^2
+\setminus
+\left\{
+(u,v):
+(u-u_c)^2+(v-v_c)^2&lt;r^2
+\right\}.</div>
+<p>对应的曲面是：</p>
+<div class="tex">M=
+\left\{
+S(u,v):
+(u,v)\in[0,1]^2,\quad
+(u-u_c)^2+(v-v_c)^2\geq r^2
+\right\}.</div>
+<p>这里的孔首先定义在参数域中，然后通过曲面映射 <span class="tex">S</span> 变成三维孔洞。</p>
+<hr>
+<h3>4. 推荐实现方法：先构造完整曲面，再裁剪</h3>
+<p>对于第一版实现，最可靠的方案是：</p>
+<div class="tex">\boxed{
+\text{完整 T-spline 曲面}
++
+\text{二维参数域裁剪环}
+}</div>
+<p>完整流程如下。</p>
+<h4>4.1 拟合或插值完整覆盖曲面</h4>
+<p>首先构造一个能够覆盖目标区域的 T-spline 曲面：</p>
+<div class="tex">S:D\to\mathbb R^3.</div>
+<p>其中</p>
+<div class="tex">D=[0,1]\times[0,1].</div>
+<p>即使最终曲面带孔，底层曲面也可以暂时跨过孔洞区域。</p>
+<hr>
+<h4>4.2 定义外边界</h4>
+<p>在参数域中定义一条闭合曲线：</p>
+<div class="tex">C_0:[0,1]\to D,</div>
+<p>满足：</p>
+<div class="tex">C_0(0)=C_0(1).</div>
+<p>它可以由以下形式表示：</p>
+<ul>
+<li>二维折线；</li>
+<li>二维 B-spline 曲线；</li>
+<li>二维 NURBS 曲线；</li>
+<li>圆弧和直线组成的闭合线框。</li>
+</ul>
+<p>例如：</p>
+<pre><code class="language-cpp">struct ParamPoint
+{
+    double u;
+    double v;
+};
+
+struct TrimCurve2D
+{
+    std::vector&lt;ParamPoint&gt; controlPoints;
+    int degree;
+    std::vector&lt;double&gt; knots;
+    std::vector&lt;double&gt; weights;
+};
+</code></pre>
+<p>外边界可以是凹的，但必须满足：</p>
+<ul>
+<li>闭合；</li>
+<li>不自交；</li>
+<li>顶点顺序一致；</li>
+<li>曲线位于 T-spline 参数域内部。</li>
+</ul>
+<hr>
+<h4>4.3 定义内部孔洞</h4>
+<p>每个孔洞用一条内部闭合曲线表示：</p>
+<div class="tex">C_j:[0,1]\to D.</div>
+<p>例如圆孔：</p>
+<div class="tex">C_1(\theta)
+=
+\left(
+u_c+r\cos\theta,
+v_c+r\sin\theta
+\right),
+\qquad
+0\leq\theta\leq2\pi.</div>
+<p>孔的三维边界就是：</p>
+<div class="tex">\boxed{
+\Gamma_1(\theta)
+=
+S(C_1(\theta)).
+}</div>
+<p>如果写出坐标：</p>
+<div class="tex">C_1(\theta)
+=
+\bigl(u(\theta),v(\theta)\bigr),</div>
+<p>那么</p>
+<div class="tex">\Gamma_1(\theta)
+=
+S\bigl(u(\theta),v(\theta)\bigr).</div>
+<p>因此，三维孔边界不是独立生成的，它是二维裁剪曲线经过曲面映射后的像。</p>
+<hr>
+<h3>5. 裁剪环的方向</h3>
+<p>在可定向曲面的参数域中，通常采用：</p>
+<ul>
+<li>外边界：逆时针；</li>
+<li>内孔边界：顺时针。</li>
+</ul>
+<p>如果采用相反约定也可以，但整个系统必须一致。</p>
+<p>例如：</p>
+<pre><code class="language-cpp">enum class TrimLoopType
+{
+    OuterBoundary,
+    InnerHole
+};
+
+struct TrimLoop
+{
+    TrimLoopType type;
+    std::vector&lt;TrimCurve2D&gt; curves;
+};
+</code></pre>
+<p>判断有效区域时可以使用绕数：</p>
+<div class="tex">W_{C}(u,v).</div>
+<p>参数点 <span class="tex">(u,v)</span> 有效的条件可以写成：</p>
+<div class="tex">W_{C_0}(u,v)\ne0</div>
+<p>并且</p>
+<div class="tex">W_{C_j}(u,v)=0,
+\qquad
+j=1,\ldots,r.</div>
+<p>对于折线边界，可以使用：</p>
+<ul>
+<li>winding number；</li>
+<li>even–odd rule；</li>
+<li>射线相交算法。</li>
+</ul>
+<p>对复杂曲线，通常先把二维裁剪曲线自适应离散成折线，再进行点内判断。</p>
+<hr>
+<h3>6. 曲面求值和裁剪是两件事</h3>
+<p>T-spline 曲面求值函数仍然是：</p>
+<pre><code class="language-cpp">Eigen::Vector3d evaluateSurface(double u, double v);
+</code></pre>
+<p>裁剪判断是另一个函数：</p>
+<pre><code class="language-cpp">bool isInsideTrimmedDomain(double u, double v);
+</code></pre>
+<p>使用时：</p>
+<pre><code class="language-cpp">if (!trimmedDomain.isInside(u, v))
+{
+    return std::nullopt;
+}
+
+return surface.evaluate(u, v);
+</code></pre>
+<p>因此裁剪不会修改 T-spline 基函数公式：</p>
+<div class="tex">S(u,v)=\sum_iR_i(u,v)P_i.</div>
+<p>它只是限制允许使用的参数点集合：</p>
+<div class="tex">(u,v)\in\Omega.</div>
+<hr>
+<h3>7. 三角网格生成不能只删除顶点</h3>
+<p>最终显示 T-spline 曲面时，一般需要生成三角网格。</p>
+<p>错误的简单方法是：</p>
+<ol>
+<li>对矩形参数域均匀采样；</li>
+<li>删除孔洞内部的顶点；</li>
+<li>删除包含这些顶点的三角形。</li>
+</ol>
+<p>这样会导致：</p>
+<ul>
+<li>孔边界锯齿严重；</li>
+<li>三角形可能穿过裁剪边界；</li>
+<li>凹角处出现缺口；</li>
+<li>狭窄区域被错误删除。</li>
+</ul>
+<p>正确方法是在参数域中进行约束三角剖分。</p>
+<p>输入：</p>
+<ul>
+<li>外边界 <span class="tex">C_0</span>；</li>
+<li>内边界 <span class="tex">C_1,\ldots,C_r</span>；</li>
+<li>内部采样点；</li>
+<li>T-spline knot line 采样点。</li>
+</ul>
+<p>在二维参数域中生成：</p>
+<div class="tex">\mathcal T_\Omega</div>
+<p>即区域 <span class="tex">\Omega</span> 的约束三角剖分。</p>
+<p>每个二维三角形顶点</p>
+<div class="tex">(u_a,v_a),\quad
+(u_b,v_b),\quad
+(u_c,v_c)</div>
+<p>通过 T-spline 曲面映射到三维：</p>
+<div class="tex">S(u_a,v_a),\quad
+S(u_b,v_b),\quad
+S(u_c,v_c).</div>
+<p>流程为：</p>
+<div class="tex">\boxed{
+\text{二维裁剪区域}
+\longrightarrow
+\text{约束三角剖分}
+\longrightarrow
+\text{顶点经过 }S\text{ 映射到三维}.
+}</div>
+<p>可用的三角剖分算法包括：</p>
+<ul>
+<li>constrained Delaunay triangulation；</li>
+<li>ear clipping，适合简单凹多边形；</li>
+<li>带孔多边形三角剖分；</li>
+<li>advancing front。</li>
+</ul>
+<p>对于带曲线边界，需要先按照曲率和三维误差自适应离散裁剪曲线。</p>
+<hr>
+<h3>8. 三维边界已知时，怎样得到二维裁剪线</h3>
+<p>实际工程中经常给出的不是参数域曲线，而是三维孔边界：</p>
+<div class="tex">\Gamma_k(t)\in\mathbb R^3.</div>
+<p>这时需要求参数曲线：</p>
+<div class="tex">C_k(t)=\bigl(u_k(t),v_k(t)\bigr)</div>
+<p>使得</p>
+<div class="tex">S\bigl(u_k(t),v_k(t)\bigr)
+\approx
+\Gamma_k(t).</div>
+<p>对三维边界采样点</p>
+<div class="tex">G_j=\Gamma_k(t_j),</div>
+<p>逐点求解最近点问题：</p>
+<div class="tex">\boxed{
+(u_j,v_j)
+=
+\operatorname*{arg\,min}_{(u,v)\in D}
+\left\|
+S(u,v)-G_j
+\right\|^2.
+}</div>
+<p>然后用二维 B-spline 曲线插值或拟合：</p>
+<div class="tex">(u_j,v_j).</div>
+<p>得到参数曲线：</p>
+<div class="tex">C_k(t)=\bigl(u_k(t),v_k(t)\bigr).</div>
+<p>CAD 中通常同时保存：</p>
+<ul>
+<li>三维边界曲线；</li>
+<li>曲面参数域中的二维曲线，即 p-curve；</li>
+<li>二者之间的对应关系。</li>
+</ul>
+<p>理想情况下满足：</p>
+<div class="tex">\Gamma_k(t)
+=
+S\bigl(C_k(t)\bigr).</div>
+<hr>
+<h3>9. 如果要求孔边界精确通过指定点</h3>
+<p>单纯裁剪只能保证“在已有曲面上切一个孔”。它不能自动保证孔边界经过任意给定的三维曲线。</p>
+<p>如果要求：</p>
+<div class="tex">S(u_k,v_k)=Q_k</div>
+<p>且这些点位于孔边界上，就需要把它们加入插值约束：</p>
+<div class="tex">\sum_iR_i(u_k,v_k)P_i=Q_k.</div>
+<p>如果还要求边缘切向，则加入：</p>
+<div class="tex">\sum_i
+\frac{\partial R_i}{\partial t}(u_k,v_k)P_i
+=
+T_k.</div>
+<p>参数曲线为</p>
+<div class="tex">C(t)=\bigl(u(t),v(t)\bigr)</div>
+<p>时，三维边界曲线为</p>
+<div class="tex">\Gamma(t)=S(u(t),v(t)).</div>
+<p>根据链式法则：</p>
+<div class="tex">\boxed{
+\Gamma'(t)
+=
+S_u(u(t),v(t))u'(t)
++
+S_v(u(t),v(t))v'(t).
+}</div>
+<p>因此边界切向约束仍然可以写成关于控制点的线性条件。</p>
+<p>如果孔边界附近误差较大，可以只在孔周围局部细化 T-mesh。</p>
+<hr>
+<h3>10. 裁剪孔与真正拓扑孔的区别</h3>
+<p>裁剪法构造的孔，在几何和边界表示层面确实是孔。但是底层 T-spline 函数仍然跨过孔洞连续存在。</p>
+<p>也就是说：</p>
+<div class="tex">S:D\to\mathbb R^3</div>
+<p>仍然可以在孔内求值，只是这些值不属于最终有效曲面。</p>
+<p>这类似 NURBS CAD 中的 trimmed surface。</p>
+<p>优点是：</p>
+<ul>
+<li>实现简单；</li>
+<li>可以处理任意凹边界；</li>
+<li>可以处理多个孔；</li>
+<li>T-spline 基函数不需要改变；</li>
+<li>容易与 B-Rep 系统结合。</li>
+</ul>
+<p>缺点是：</p>
+<ul>
+<li>孔内仍然存在无效的隐藏曲面；</li>
+<li>基函数可能跨越孔洞；</li>
+<li>孔的一侧修改控制点，可能影响孔的另一侧；</li>
+<li>后续布尔运算和网格划分必须识别裁剪边界。</li>
+</ul>
+<hr>
+<h3>11. 真正具有孔洞拓扑的 T-mesh</h3>
+<p>另一种方法是让 T-mesh 本身具有多个边界环：</p>
+<div class="tex">\partial\Omega
+=
+C_0\cup C_1\cup\cdots\cup C_r.</div>
+<p>此时孔洞不是裁剪得到的，而是 T-spline 参数网格本身就不存在该区域。</p>
+<p>这种方法需要解决：</p>
+<ul>
+<li>孔边界附近的基函数定义；</li>
+<li>局部节点向量提取；</li>
+<li>T-junction extension；</li>
+<li>基函数线性无关性；</li>
+<li>单位分解；</li>
+<li>extraordinary vertex；</li>
+<li>局部细化后的嵌套性；</li>
+<li>边界处重复节点；</li>
+<li>多边界参数域的有效性。</li>
+</ul>
+<p>这通常需要使用更一般的技术，例如：</p>
+<ul>
+<li>manifold T-spline；</li>
+<li>unstructured T-spline；</li>
+<li>generalized T-spline；</li>
+<li>AST-spline 的多块组合；</li>
+<li>spline over hierarchical T-mesh；</li>
+<li>subdivision surface。</li>
+</ul>
+<p>它比“矩形 T-spline 加裁剪环”复杂很多，不适合作为第一版实现。</p>
+<hr>
+<h3>12. 凹参数域的参数化问题</h3>
+<p>如果输入数据本身位于一个凹区域或带孔区域，不能简单地把它强行一一映射到矩形而不考虑畸变。</p>
+<p>推荐流程是：</p>
+<ol>
+<li>根据输入点构造三角网格；</li>
+<li>识别外边界和孔边界；</li>
+<li>在二维中建立带孔参数域；</li>
+<li>对内部顶点计算参数坐标；</li>
+<li>在该参数域上构造覆盖 T-spline；</li>
+<li>使用外边界和孔边界作为裁剪环。</li>
+</ol>
+<p>需要注意：经典调和参数化在边界映射到凸多边形时更容易保证无翻转。把边界直接固定成凹多边形时，内部参数化可能产生三角形翻转。</p>
+<p>因此对于复杂凹区域，可以采用：</p>
+<ul>
+<li>先参数化到圆盘或矩形；</li>
+<li>再使用裁剪曲线表示真实边界；</li>
+<li>或把凹区域分割成多个近似凸子区域；</li>
+<li>或沿合适路径切开孔洞，使参数域变成单连通区域。</li>
+</ul>
+<hr>
+<h3>13. 多块方式</h3>
+<p>对于非常深的凹口、狭窄区域或多个复杂孔洞，也可以把曲面分成多个 T-spline patch：</p>
+<div class="tex">M=M_1\cup M_2\cup\cdots\cup M_s.</div>
+<p>相邻曲面块之间施加连续性条件。</p>
+<p>位置连续：</p>
+<div class="tex">S_a(u,1)=S_b(u,0).</div>
+<p>这称为 <span class="tex">C^0</span> 连续。</p>
+<p>一阶参数连续可以要求：</p>
+<div class="tex">\frac{\partial S_a}{\partial v}(u,1)
+=
+\lambda(u)
+\frac{\partial S_b}{\partial v}(u,0),</div>
+<p>其中</p>
+<div class="tex">\lambda(u)&gt;0.</div>
+<p>如果只要求几何切平面连续，则使用 <span class="tex">G^1</span> 连续条件。</p>
+<p>多块方法适合：</p>
+<ul>
+<li>非常复杂的拓扑；</li>
+<li>大量孔洞；</li>
+<li>分支形状；</li>
+<li>单一参数域严重扭曲；</li>
+<li>需要孔两侧完全独立编辑。</li>
+</ul>
+<hr>
+<h3>14. 建议的程序结构</h3>
+<pre><code class="language-cpp">struct ParamPoint
+{
+    double u;
+    double v;
+};
+
+class TrimCurve2D
+{
+public:
+    virtual ~TrimCurve2D() = default;
+
+    virtual ParamPoint evaluate(double t) const = 0;
+};
+
+class TrimLoop
+{
+public:
+    enum class Type
+    {
+        Outer,
+        Hole
+    };
+
+    Type type() const;
+
+    bool isClosed(double tolerance) const;
+    bool contains(const ParamPoint&amp; point) const;
+
+    std::vector&lt;std::unique_ptr&lt;TrimCurve2D&gt;&gt; curves;
+};
+
+class TrimmedDomain
+{
+public:
+    bool contains(double u, double v) const;
+
+    TrimLoop outerBoundary;
+    std::vector&lt;TrimLoop&gt; holes;
+};
+
+class TrimmedTSplineSurface
+{
+public:
+    std::optional&lt;Eigen::Vector3d&gt; evaluate(
+        double u,
+        double v) const
+    {
+        if (!domain.contains(u, v))
+        {
+            return std::nullopt;
+        }
+
+        return surface.evaluate(u, v);
+    }
+
+private:
+    TSplineSurface surface;
+    TrimmedDomain domain;
+};
+</code></pre>
+<p>其中 <code>contains</code> 的逻辑是：</p>
+<pre><code class="language-cpp">bool TrimmedDomain::contains(double u, double v) const
+{
+    const ParamPoint point{u, v};
+
+    if (!outerBoundary.contains(point))
+    {
+        return false;
+    }
+
+    for (const TrimLoop&amp; hole : holes)
+    {
+        if (hole.contains(point))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+</code></pre>
+<p>还需要单独处理：</p>
+<ul>
+<li>点恰好位于裁剪边界；</li>
+<li>数值容差；</li>
+<li>两个孔相切；</li>
+<li>孔与外边界相交；</li>
+<li>裁剪曲线自交；</li>
+<li>极窄区域；</li>
+<li>周期曲面参数接缝。</li>
+</ul>
+<hr>
+<h3>15. 与 OCCT 结合时的实现思路</h3>
+<p>如果你后面准备用 OCCT 做 B-Rep，可以采用：</p>
+<div class="tex">\boxed{
+\text{T-spline}
+\longrightarrow
+\text{B-spline/NURBS 曲面表示}
+\longrightarrow
+\text{OCCT Face + Wire}
+}</div>
+<p>基本结构是：</p>
+<ul>
+<li>底层曲面：<code>Geom_BSplineSurface</code>；</li>
+<li>外边界：一个闭合 <code>TopoDS_Wire</code>；</li>
+<li>孔洞：其他闭合 <code>TopoDS_Wire</code>；</li>
+<li>边界在曲面上具有二维 p-curve；</li>
+<li>最后通过 <code>BRepBuilderAPI_MakeFace</code> 建立面。</li>
+</ul>
+<p>一个面可以包含：</p>
+<ul>
+<li>一个外环；</li>
+<li>零个或多个内环。</li>
+</ul>
+<p>需要注意，OCCT 原生主要处理 B-spline/NURBS，而不是直接处理通用 T-spline。通常要先：</p>
+<ul>
+<li>把 T-spline 分解为 Bézier patches；</li>
+<li>或转换为等价的多个 B-spline patches；</li>
+<li>再进入 OCCT 的 B-Rep 系统。</li>
+</ul>
+<hr>
+<h3>16. 最推荐的第一版方案</h3>
+<p>对于你的实现，建议采用：</p>
+<div class="tex">\boxed{
+\text{T-spline 覆盖曲面}
++
+\text{二维凹外环}
++
+\text{二维孔洞环}
++
+\text{约束三角剖分}
+}</div>
+<p>具体顺序是：</p>
+<ol>
+<li>插值或拟合出完整 T-spline 曲面；</li>
+<li>在参数域定义凹外边界；</li>
+<li>在参数域定义一个或多个孔洞；</li>
+<li>检查所有裁剪环闭合且不自交；</li>
+<li>对有效参数域进行约束 Delaunay 三角剖分；</li>
+<li>把二维网格顶点通过 <span class="tex">S(u,v)</span> 映射到三维；</li>
+<li>需要精确孔边界时，把边界点加入插值约束；</li>
+<li>需要进入 OCCT 时，转换成 B-spline patch 和 B-Rep 裁剪面。</li>
+</ol>
+<p>最重要的区别是：</p>
+<div class="tex">\boxed{
+\text{插值决定曲面的空间形状，裁剪决定曲面的有效拓扑区域。}
+}</div>
+<p>带孔和凹轮廓主要属于第二个问题，不需要重新发明一套 T-spline 插值方程。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-error" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-error">外推会放大多少误差</option><option value="lab-pca">点列的正交直线拟合</option><option value="nurbs">NURBS 曲面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ext 与 Tor · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item here" href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　10 </div>
+   <h1>Ext 与 Tor</h1>
+   <h2>讲解 Ext Tor</h2>
+<p><strong>提问</strong></p>
+<p>讲解 <span class="tex">\operatorname{Ext}</span>、<span class="tex">\operatorname{Tor}</span></p>
+<p><strong>回答</strong></p>
+<p><span class="tex">\operatorname{Ext}</span> 和 <span class="tex">\operatorname{Tor}</span> 是在研究模的正合序列时自然出现的。你前面学过的投射模、内射模和张量积的右正合性，正好都能在这里用上。</p>
+<ul>
+<li><span class="tex">\operatorname{Ext}</span> 来自 <span class="tex">\operatorname{Hom}</span>。它的第一阶 <span class="tex">\operatorname{Ext}^1</span> 可以描述短正合序列 <span class="tex">0\to B\to E\to A\to0</span> 的扩张类。</li>
+<li><span class="tex">\operatorname{Tor}</span> 来自张量积。它的第一阶 <span class="tex">\operatorname{Tor}_1</span> 可以告诉我们，原来的单射在张量之后会产生多大的核。</li>
+</ul>
+<p>以下用交换环 <span class="tex">R</span> 上的模来讲。</p>
+<h4>1. 从一条短正合序列看出问题</h4>
+<p>取 <span class="tex">n\ge 2</span>，考虑</p>
+<div class="tex">0\longrightarrow\mathbb Z
+\xrightarrow{\times n}\mathbb Z
+\longrightarrow\mathbb Z/n\mathbb Z
+\longrightarrow0.</div>
+<p><strong>先做 <span class="tex">\operatorname{Hom}_{\mathbb Z}(-,\mathbb Z)</span>。</strong> 这个函子把箭头反过来。你前面问过，<span class="tex">\mathbb Z/n\mathbb Z\to\mathbb Z</span> 的模同态只有零映射。又因为 <span class="tex">\operatorname{Hom}_{\mathbb Z}(\mathbb Z,\mathbb Z)\cong\mathbb Z</span>，应用函子后得到</p>
+<div class="tex">0\longrightarrow0\longrightarrow
+\mathbb Z\xrightarrow{\times n}\mathbb Z.</div>
+<p>最后这个映射的像是 <span class="tex">n\mathbb Z</span>，所以它离满射差了一个商群 <span class="tex">\mathbb Z/n\mathbb Z</span>。这个商群就是这里的 <span class="tex">\operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/n\mathbb Z,\mathbb Z)</span>。</p>
+<p><strong>再做 <span class="tex">-\otimes_{\mathbb Z}\mathbb Z/n\mathbb Z</span>。</strong> 原来的单射 <span class="tex">\mathbb Z\xrightarrow{\times n}\mathbb Z</span> 变成了</p>
+<div class="tex">\mathbb Z/n\mathbb Z
+\xrightarrow{\times n=0}
+\mathbb Z/n\mathbb Z.</div>
+<p>现在它的核是整个 <span class="tex">\mathbb Z/n\mathbb Z</span>。这个核就是这里的 <span class="tex">\operatorname{Tor}^{\mathbb Z}_1(\mathbb Z/n\mathbb Z,\mathbb Z/n\mathbb Z)</span>。</p>
+<h4>2. 同一条投射分解，两种计算</h4>
+<p>对任意 <span class="tex">R</span>-模 <span class="tex">A</span>，取一条<strong>投射分解</strong></p>
+<div class="tex">\cdots \xrightarrow{d_3}P_2\xrightarrow{d_2}P_1
+\xrightarrow{d_1}P_0\twoheadrightarrow A\longrightarrow0.</div>
+<p>这是一条正合序列，每个 <span class="tex">P_i</span> 都是投射模。实际计算时，可以用自由模来构造它。<span class="tex">P_0</span> 给出 <span class="tex">A</span> 的生成元，<span class="tex">P_1</span> 给出这些生成元之间的关系，<span class="tex">P_2</span> 再给出关系之间的关系。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>要计算的对象</th>
+<th>对投射分解逐项做什么</th>
+<th>取什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\operatorname{Ext}^i_R(A,B)</span></td>
+<td>做 <span class="tex">\operatorname{Hom}_R(-,B)</span>，箭头反向</td>
+<td>第 <span class="tex">i</span> 阶上同调 <span class="tex">H^i</span></td>
+</tr>
+<tr>
+<td><span class="tex">\operatorname{Tor}^R_i(A,B)</span></td>
+<td>做 <span class="tex">-\otimes_R B</span>，箭头方向保留</td>
+<td>第 <span class="tex">i</span> 阶同调 <span class="tex">H_i</span></td>
+</tr>
+</tbody></table></div>
+<p>两种计算都只对 <span class="tex">P_0,P_1,P_2,\ldots</span> 组成的复形取同调。<strong>同调和上同调都是在对应位置计算「出去的箭头的核」除以「进来的箭头的像」。</strong> 如果该处仍然正合，这个商就是零。不同的投射分解会给出自然同构的结果。</p>
+<p>对于 <span class="tex">A=\mathbb Z/n\mathbb Z</span>，上面那条短正合序列已经给出一条自由分解。对任意阿贝尔群 <span class="tex">B</span>，两种计算都归结为乘 <span class="tex">n</span> 的映射 <span class="tex">B\xrightarrow{\times n}B</span>，区别在于它的两个 <span class="tex">B</span> 分别处在什么次数。</p>
+<div class="tex">\begin{aligned}
+\operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/n\mathbb Z,B)
+&amp;\cong \operatorname{coker}(B\xrightarrow{\times n}B)
+= B/nB,\\[4pt]
+\operatorname{Tor}^{\mathbb Z}_1(\mathbb Z/n\mathbb Z,B)
+&amp;\cong \ker(B\xrightarrow{\times n}B)
+= \{b\in B\mid nb=0\}.
+\end{aligned}</div>
+<p>例如取 <span class="tex">B=\mathbb Z</span>。每个整数都能对 <span class="tex">n\mathbb Z</span> 取余，所以 <span class="tex">\operatorname{Ext}^1\cong\mathbb Z/n\mathbb Z</span>。而整数里只有 <span class="tex">0</span> 被 <span class="tex">n</span> 乘成 <span class="tex">0</span>，所以 <span class="tex">\operatorname{Tor}_1=0</span>。这两个公式之所以可以直接取余核和核，是因为这条分解只有 <span class="tex">P_0,P_1</span> 两项。</p>
+<h4>3. <span class="tex">\operatorname{Ext}^1</span> 为什么叫「扩张」</h4>
+<p><span class="tex">\operatorname{Ext}^1_R(A,B)</span> 的每个元素对应一类短正合序列</p>
+<div class="tex">0\longrightarrow B\longrightarrow E\longrightarrow A\longrightarrow0.</div>
+<p>这里 <span class="tex">B</span> 是 <span class="tex">E</span> 的一个子模，商模是 <span class="tex">A</span>。两个扩张等价，意思是它们的中间模之间有一个同构，并且这个同构与两边给定的嵌入、商映射相容。</p>
+<p><strong>零元素对应分裂扩张。</strong> 这时可以在 <span class="tex">E</span> 中选出一个 <span class="tex">A</span> 的副本，使 <span class="tex">E</span> 按照给定的嵌入和商映射分解成 <span class="tex">B\oplus A</span>。</p>
+<p>在 <span class="tex">\mathbb Z/n\mathbb Z</span> 的例子中，甚至可以直接看出为什么扩张类是 <span class="tex">B/nB</span>。给定一个扩张，选 <span class="tex">e\in E</span> 映到 <span class="tex">\overline 1\in\mathbb Z/n\mathbb Z</span>。因为 <span class="tex">n\overline 1=0</span>，所以 <span class="tex">ne</span> 落在 <span class="tex">B</span> 里。如果把 <span class="tex">e</span> 换成另一个原像 <span class="tex">e+b</span>，那么 <span class="tex">ne</span> 就变成 <span class="tex">ne+nb</span>。因此，扩张记录的是 <span class="tex">ne</span> 在 <span class="tex">B/nB</span> 中的余类。</p>
+<p>这个余类为零，恰好意味着可以调整 <span class="tex">e</span>，使 <span class="tex">ne=0</span>。这样就能定义一个截面 <span class="tex">\overline 1\mapsto e</span>，短正合序列也就分裂了。</p>
+<h4>4. <span class="tex">\operatorname{Tor}_1</span> 怎样接到张量积左边</h4>
+<p>给定短正合序列 <span class="tex">0\to A'\xrightarrow{u}A\to A''\to0</span>，固定 <span class="tex">B</span> 后，有一段长正合序列</p>
+<div class="tex">\operatorname{Tor}_1^R(A,B)
+\longrightarrow \operatorname{Tor}_1^R(A'',B)
+\xrightarrow{\delta} A'\otimes_R B
+\xrightarrow{u\otimes 1} A\otimes_R B
+\longrightarrow A''\otimes_R B
+\longrightarrow0.</div>
+<p>右端三项是你学过的张量积的右正合性。左边补上的部分给出</p>
+<div class="tex">\ker(u\otimes 1)=\operatorname{im}\delta.</div>
+<p>所以，<strong>张量后新增的核，恰好是连接映射 <span class="tex">\delta</span> 的像</strong>。若 <span class="tex">A</span> 是投射模，第一项 <span class="tex">\operatorname{Tor}_1^R(A,B)</span> 为零，此时这个核就同构于 <span class="tex">\operatorname{Tor}_1^R(A'',B)</span>。第 1 节里 <span class="tex">A=\mathbb Z</span> 的例子正是这种情况。</p>
+<p>投射模、内射模和平坦模在这里各有一个对应的消失结论。对所有 <span class="tex">i&gt;0</span>，</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>消失的群</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">A</span> 是投射模</td>
+<td><span class="tex">\operatorname{Ext}^i_R(A,B)=0</span>，且 <span class="tex">\operatorname{Tor}^R_i(A,B)=0</span></td>
+</tr>
+<tr>
+<td><span class="tex">B</span> 是内射模</td>
+<td><span class="tex">\operatorname{Ext}^i_R(A,B)=0</span></td>
+</tr>
+<tr>
+<td><span class="tex">B</span> 是平坦模，即 <span class="tex">-\otimes_R B</span> 保持正合</td>
+<td><span class="tex">\operatorname{Tor}^R_i(A,B)=0</span></td>
+</tr>
+</tbody></table></div>
+<p>第零阶则恢复原来的函子，<span class="tex">\operatorname{Ext}^0_R(A,B)\cong\operatorname{Hom}_R(A,B)</span>，而 <span class="tex">\operatorname{Tor}^R_0(A,B)\cong A\otimes_R B</span>。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p><span class="tex">\operatorname{Hom}_{\mathbb Z}(-,\mathbb Z)</span> 这个函子的作用是啥 ，为什么 应用后 会是 </p>
+<div class="tex">0\longrightarrow0\longrightarrow
+\mathbb Z\xrightarrow{\times n}\mathbb Z.</div>
+<p><strong>回答</strong></p>
+<p><span class="tex">\operatorname{Hom}_{\mathbb Z}(-,\mathbb Z)</span> 做两件事：<strong>把每个模换成「从它到 <span class="tex">\mathbb Z</span> 的同态组成的群」，把每个箭头换成一个反向的箭头。</strong> 这里的「<span class="tex">-</span>」是留给定义域的空位，值域固定为 <span class="tex">\mathbb Z</span>。</p>
+<h4>1. 为什么箭头会反过来？</h4>
+<p>给定一个模同态 <span class="tex">u:A\to B</span>，如果手里有一个同态 <span class="tex">f:B\to\mathbb Z</span>，就可以先走 <span class="tex">u</span>，再走 <span class="tex">f</span>：</p>
+<div class="tex">A\xrightarrow{u}B\xrightarrow{f}\mathbb Z.</div>
+<p>这样就从一个 <strong><span class="tex">B</span> 到 <span class="tex">\mathbb Z</span></strong> 的同态，得到一个 <strong><span class="tex">A</span> 到 <span class="tex">\mathbb Z</span></strong> 的同态。因此，新箭头是</p>
+<div class="tex">u^*:\operatorname{Hom}_{\mathbb Z}(B,\mathbb Z)
+\longrightarrow\operatorname{Hom}_{\mathbb Z}(A,\mathbb Z),
+\qquad f\longmapsto f\circ u.</div>
+<p>这个操作叫<strong>预复合</strong>。箭头反向说的是两个 <span class="tex">\operatorname{Hom}</span> 群之间的方向。</p>
+<h4>2. 把它用到原序列上</h4>
+<p>原序列是</p>
+<div class="tex">0\longrightarrow \mathbb Z
+\xrightarrow{u=\times n}\mathbb Z
+\xrightarrow{q}\mathbb Z/n\mathbb Z
+\longrightarrow0.</div>
+<p>把箭头反过来，再从左往右写，得到</p>
+<div class="tex">0\longrightarrow
+\operatorname{Hom}_{\mathbb Z}(\mathbb Z/n\mathbb Z,\mathbb Z)
+\xrightarrow{q^*}
+\operatorname{Hom}_{\mathbb Z}(\mathbb Z,\mathbb Z)
+\xrightarrow{u^*}
+\operatorname{Hom}_{\mathbb Z}(\mathbb Z,\mathbb Z).</div>
+<p>接下来分别看这些群和最后一个箭头。</p>
+<ul>
+<li><strong>第一项是零群。</strong> 若 <span class="tex">g:\mathbb Z/n\mathbb Z\to\mathbb Z</span>，则 <span class="tex">n\,g(\overline 1)=g(n\overline 1)=g(0)=0</span>。所以 <span class="tex">g(\overline 1)=0</span>，而 <span class="tex">\overline 1</span> 生成整个群，因此 <span class="tex">g=0</span>。</li>
+<li><strong>后两项都可以认作 <span class="tex">\mathbb Z</span>。</strong> 同态 <span class="tex">f:\mathbb Z\to\mathbb Z</span> 由 <span class="tex">f(1)</span> 唯一决定。如果 <span class="tex">f(1)=k</span>，那么 <span class="tex">f(m)=mk</span>。因此用整数 <span class="tex">k</span> 就能表示这个同态。</li>
+<li><strong>最后的箭头是乘 <span class="tex">n</span>。</strong> <span class="tex">u^*</span> 把 <span class="tex">f</span> 变成 <span class="tex">f\circ u</span>。新同态对应的整数是它在 <span class="tex">1</span> 处的值：</li>
+</ul>
+<div class="tex">(f\circ u)(1)=f(u(1))=f(n)=n f(1)=nk.</div>
+<p>  所以，换成整数来写，<span class="tex">u^*</span> 就是 <span class="tex">k\mapsto nk</span>。</p>
+<p>合起来就是</p>
+<div class="tex">0\longrightarrow 0\longrightarrow
+\mathbb Z\xrightarrow{\times n}\mathbb Z.</div>
+<p><strong>右边为什么没写 <span class="tex">\to 0</span>？</strong> 如果把原序列最左边的 <span class="tex">0</span> 也逐项代入函子，右边确实会多出一个 <span class="tex">\mathbb Z\to\operatorname{Hom}_{\mathbb Z}(0,\mathbb Z)=0</span>。上面的式子只写保有正合性的那一段。对 <span class="tex">n\ge 2</span>，乘 <span class="tex">n</span> 的像是 <span class="tex">n\mathbb Z</span>，而 <span class="tex">\mathbb Z\to0</span> 的核是整个 <span class="tex">\mathbb Z</span>，因此补上这个箭头后，在最后一个 <span class="tex">\mathbb Z</span> 处失去正合性。两者相差的商 <span class="tex">\mathbb Z/n\mathbb Z</span>，就是上次算出的 <span class="tex">\operatorname{Ext}^1</span>。</p>
+</article>
+   <nav class="turn"><a href="projective-modules.html"><small>← 上一篇</small>投射模与内射模</a><a href="cayley-graphs.html"><small>下一篇 →</small>凯莱图绘制工具</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

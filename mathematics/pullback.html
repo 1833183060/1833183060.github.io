@@ -124,6 +124,498 @@ H^*\omega
 =\int_D d(H^*\omega)
 =\int_D H^*(d\omega)=0.</div>
 <p>当 <span class="tex">H</span> 描述两条固定端点路径之间的光滑同伦时，两条端点边映成常值曲线，积分为零。另两条边的边界方向相反，因此两条路径的积分相等。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>修正微分映射定义</h2>
+<p><strong>提问</strong></p>
+<h4>从微分几何的角度理解</h4>
+<p>设 <span class="tex">V</span> 是一个有限维实向量空间。</p>
+<div class="tex">f:V\to\mathbb R</div>
+<p>那么在任意一点 <span class="tex">x</span> 的微分属于对偶空间。</p>
+<div class="tex">df_x\in V^*</div>
+<p>因此可以定义映射</p>
+<div class="tex">\begin{aligned}
+\mathcal F_f:V&amp;\longrightarrow V^*\\
+x&amp;\longmapsto df_x
+\end{aligned}</div>
+<p> 这里不对</p>
+<p><strong>回答</strong></p>
+<p>你指出的这里确实需要更严谨地处理。按照微分几何的定义，假设 <span class="tex">f</span> 光滑，那么</p>
+<div class="tex">\boxed{df_x\in T_x^*V}</div>
+<p>这里的 <span class="tex">T_x^*V</span> 是 <span class="tex">V</span> 在点 <span class="tex">x</span> 处的余切空间。</p>
+<p>那么为什么可以写成 <span class="tex">df_x\in V^*</span> 呢？</p>
+<h4>1. 严格按照微分几何的定义</h4>
+<p>设 <span class="tex">M</span> 是光滑流形，</p>
+<div class="tex">f:M\longrightarrow\mathbb R</div>
+<p>则</p>
+<div class="tex">df_x:T_xM\longrightarrow\mathbb R</div>
+<p>是一个线性映射，因此</p>
+<div class="tex">df_x\in T_x^*M</div>
+<p>于是微分 <span class="tex">df</span> 是余切丛的一个截面。</p>
+<div class="tex">\begin{aligned}
+df:M&amp;\longrightarrow T^*M\\
+x&amp;\longmapsto df_x
+\end{aligned}</div>
+<p>并且满足</p>
+<div class="tex">\pi\circ df=\operatorname{id}_M</div>
+<p>其中 <span class="tex">\pi:T^*M\to M</span> 是余切丛的自然投影。</p>
+<h4>2. 向量空间的特殊性</h4>
+<p>当 <span class="tex">M=V</span> 是向量空间时，存在一个<strong>典范同构</strong>（canonical isomorphism）。</p>
+<div class="tex">\boxed{T_xV\cong V}</div>
+<p>具体来说，定义</p>
+<div class="tex">\begin{aligned}
+\iota_x:V&amp;\longrightarrow T_xV\\
+v&amp;\longmapsto
+\left.\frac{d}{dt}\right|_{t=0}(x+tv)
+\end{aligned}</div>
+<p>也就是将向量 <span class="tex">v</span> 对应到经过 <span class="tex">x</span>、速度为 <span class="tex">v</span> 的直线所确定的切向量。</p>
+<p>取对偶后得到</p>
+<div class="tex">\begin{aligned}
+\iota_x^*:T_x^*V&amp;\longrightarrow V^*\\
+\alpha&amp;\longmapsto\alpha\circ\iota_x
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{T_x^*V\cong V^*}</div>
+<p>这个同构不需要选择基底，也不需要引入内积。</p>
+<h4>3. 严格定义勒让德映射</h4>
+<p>因此，之前的映射严格地应该写成</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\mathcal F_f:V&amp;\longrightarrow V^*\\
+x&amp;\longmapsto\iota_x^*(df_x)
+\end{aligned}
+}</div>
+<p>换句话说，对于任意 <span class="tex">v\in V</span>，有</p>
+<div class="tex">\boxed{
+\mathcal F_f(x)(v)
+=
+\left.\frac{d}{dt}\right|_{t=0}f(x+tv)
+}</div>
+<p>这时 <span class="tex">\mathcal F_f(x)</span> 确实是一个作用在 <span class="tex">V</span> 上的线性泛函。</p>
+<h4>4. 从余切丛的角度来看</h4>
+<p>由于向量空间的余切丛具有典范平凡化，</p>
+<div class="tex">T^*V\cong V\times V^*</div>
+<p>在这个同构下，微分截面可以表示为</p>
+<div class="tex">\begin{aligned}
+df:V&amp;\longrightarrow V\times V^*\\
+x&amp;\longmapsto(x,\mathcal F_f(x))
+\end{aligned}</div>
+<p>而勒让德映射是取其中的第二个分量。</p>
+<div class="tex">\boxed{\mathcal F_f=\operatorname{pr}_2\circ df}</div>
+<p>这里已经使用了上述典范平凡化。</p>
+<p>因此需要区分以下几个数学对象。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学对象</th>
+<th>所属空间或映射类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x</span></td>
+<td><span class="tex">V</span></td>
+</tr>
+<tr>
+<td><span class="tex">df_x</span></td>
+<td><span class="tex">T_x^*V</span></td>
+</tr>
+<tr>
+<td><span class="tex">df</span></td>
+<td><span class="tex">\Gamma(T^*V)</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathcal F_f(x)</span></td>
+<td><span class="tex">V^*</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathcal F_f</span></td>
+<td><span class="tex">V\to V^*</span></td>
+</tr>
+</tbody></table></div>
+<p><strong>之前的写法省略了 <span class="tex">T_x^*V\cong V^*</span> 这个典范同构。</strong> 在向量空间上这是常见的简写，但对于一般的光滑流形，就不能直接这样处理了。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>取对偶后得到</p>
+<div class="tex">\begin{aligned}
+\iota_x^*:T_x^*V&amp;\longrightarrow V^*\\
+\alpha&amp;\longmapsto\alpha\circ\iota_x
+\end{aligned}</div>
+<p>  谁的对偶</p>
+<p><strong>回答</strong></p>
+<p>取的是<strong>线性映射 <span class="tex">\iota_x</span> 的对偶映射</strong>（dual map）。</p>
+<h4>1. 线性映射的对偶</h4>
+<p>设 <span class="tex">U,W</span> 是两个向量空间，给定一个线性映射</p>
+<div class="tex">L:U\longrightarrow W</div>
+<p>可以自然地诱导出一个方向相反的线性映射</p>
+<div class="tex">\boxed{
+\begin{aligned}
+L^*:W^*&amp;\longrightarrow U^*\\
+\alpha&amp;\longmapsto\alpha\circ L
+\end{aligned}
+}</div>
+<p>称为 <span class="tex">L</span> 的对偶映射。</p>
+<p>为什么这样定义？</p>
+<p>因为对于任意 <span class="tex">\alpha\in W^*</span>，按照对偶空间的定义，有</p>
+<div class="tex">\alpha:W\longrightarrow\mathbb R</div>
+<p>于是可以进行映射复合。</p>
+<div class="tex">U\xrightarrow{L}W\xrightarrow{\alpha}\mathbb R</div>
+<p>得到</p>
+<div class="tex">\alpha\circ L:U\longrightarrow\mathbb R</div>
+<p>由于两个线性映射的复合仍然是线性映射，所以</p>
+<div class="tex">\alpha\circ L\in U^*</div>
+<p>因此，对于任意 <span class="tex">u\in U</span>，有</p>
+<div class="tex">\boxed{(L^*\alpha)(u)=\alpha(L(u))}</div>
+<h4>2. 应用到刚才的例子</h4>
+<p>我们之前定义了一个线性同构</p>
+<div class="tex">\iota_x:V\longrightarrow T_xV</div>
+<p>将它代入上述一般定义。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>一般情形</th>
+<th>当前情形</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">U</span></td>
+<td><span class="tex">V</span></td>
+</tr>
+<tr>
+<td><span class="tex">W</span></td>
+<td><span class="tex">T_xV</span></td>
+</tr>
+<tr>
+<td><span class="tex">L</span></td>
+<td><span class="tex">\iota_x</span></td>
+</tr>
+<tr>
+<td><span class="tex">U^*</span></td>
+<td><span class="tex">V^*</span></td>
+</tr>
+<tr>
+<td><span class="tex">W^*</span></td>
+<td><span class="tex">T_x^*V</span></td>
+</tr>
+<tr>
+<td><span class="tex">L^*</span></td>
+<td><span class="tex">\iota_x^*</span></td>
+</tr>
+</tbody></table></div>
+<p>于是得到</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\iota_x^*:T_x^*V&amp;\longrightarrow V^*\\
+\alpha&amp;\longmapsto\alpha\circ\iota_x
+\end{aligned}
+}</div>
+<p>具体的复合过程为</p>
+<div class="tex">V\xrightarrow{\iota_x}T_xV
+\xrightarrow{\alpha}\mathbb R</div>
+<p>特别地，取 <span class="tex">\alpha=df_x</span>，就得到</p>
+<div class="tex">V\xrightarrow{\iota_x}T_xV
+\xrightarrow{df_x}\mathbb R</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\iota_x^*(df_x)=df_x\circ\iota_x\in V^*
+}</div>
+<h4>3. 与微分几何中拉回的关系</h4>
+<p>你之前学过微分形式的拉回（Pullback），其点态定义正是利用了线性映射的对偶。</p>
+<p>给定光滑映射</p>
+<div class="tex">F:M\longrightarrow N</div>
+<p>其切映射为</p>
+<div class="tex">dF_x:T_xM\longrightarrow T_{F(x)}N</div>
+<p>取这个线性映射的对偶，得到</p>
+<div class="tex">(dF_x)^*:T_{F(x)}^*N\longrightarrow T_x^*M</div>
+<p>对于微分 <span class="tex">1</span>-形式 <span class="tex">\omega</span>，有</p>
+<div class="tex">\boxed{
+(F^*\omega)_x=(dF_x)^*(\omega_{F(x)})
+}</div>
+<p>所以，<strong>线性映射的对偶是微分形式拉回的线性代数基础。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>具体来说，定义</p>
+<div class="tex">\begin{aligned}
+\iota_x:V&amp;\longrightarrow T_xV\\
+v&amp;\longmapsto
+\left.\frac{d}{dt}\right|_{t=0}(x+tv)
+\end{aligned}</div>
+<p> 这个为什么对</p>
+<p><strong>回答</strong></p>
+<p>这里的关键是理解<strong>切向量的定义</strong>，以及为什么向量空间 <span class="tex">V</span> 中的每个向量，都可以自然地对应到任意一点 <span class="tex">x</span> 处的切向量。</p>
+<h4>1. 从切向量的定义出发</h4>
+<p>设 <span class="tex">M</span> 是一个光滑流形，<span class="tex">x\in M</span>。</p>
+<p>取一条经过 <span class="tex">x</span> 的光滑曲线</p>
+<div class="tex">\gamma:(-\varepsilon,\varepsilon)\longrightarrow M</div>
+<p>满足</p>
+<div class="tex">\gamma(0)=x</div>
+<p>那么这条曲线在 <span class="tex">t=0</span> 处的速度就是一个切向量。</p>
+<div class="tex">\boxed{\dot\gamma(0)\in T_xM}</div>
+<p>如果采用导子（derivation）的定义，则这个切向量作用在任意光滑函数 <span class="tex">f\in C^\infty(M)</span> 上的结果为</p>
+<div class="tex">\boxed{
+\dot\gamma(0)(f)
+=
+\left.\frac{d}{dt}\right|_{t=0}f(\gamma(t))
+}</div>
+<p>这是切向量的基本定义。</p>
+<h4>2. 当流形本身是向量空间时</h4>
+<p>现在令</p>
+<div class="tex">M=V</div>
+<p>固定一点 <span class="tex">x\in V</span>，任取一个向量 <span class="tex">v\in V</span>。</p>
+<p>由于向量空间具有加法和数乘运算，我们可以直接构造一条直线</p>
+<div class="tex">\begin{aligned}
+\gamma_v:\mathbb R&amp;\longrightarrow V\\
+t&amp;\longmapsto x+tv
+\end{aligned}</div>
+<p>显然</p>
+<div class="tex">\gamma_v(0)=x</div>
+<p>因此根据切向量的定义，</p>
+<div class="tex">\dot\gamma_v(0)\in T_xV</div>
+<p>也就是说，每给定一个 <span class="tex">v\in V</span>，我们就构造出了一个属于 <span class="tex">T_xV</span> 的切向量。</p>
+<p>于是自然可以定义映射</p>
+<div class="tex">\boxed{
+\begin{aligned}
+\iota_x:V&amp;\longrightarrow T_xV\\
+v&amp;\longmapsto\dot\gamma_v(0)
+\end{aligned}
+}</div>
+<p>展开就是之前的公式</p>
+<div class="tex">\boxed{
+\iota_x(v)=
+\left.\frac{d}{dt}\right|_{t=0}(x+tv)
+}</div>
+<h4>3. 这里求导的结果不就是 <span class="tex">v</span> 吗？</h4>
+<p>这是一个非常值得注意的问题。</p>
+<p>按照普通向量值函数求导，确实有</p>
+<div class="tex">\frac{d}{dt}(x+tv)=v</div>
+<p>但是从微分几何的角度，我们暂时要区分两个数学对象。</p>
+<ul>
+<li><span class="tex">v\in V</span>，向量空间中的向量。</li>
+<li><span class="tex">\dot\gamma_v(0)\in T_xV</span>，曲线在 <span class="tex">x</span> 处确定的切向量。</li>
+</ul>
+<p>为了避免混淆，我们完全可以采用导子的定义来书写 <span class="tex">\iota_x</span>。</p>
+<div class="tex">\boxed{
+\iota_x(v)(f)
+=
+\left.\frac{d}{dt}\right|_{t=0}f(x+tv)
+}</div>
+<p>其中</p>
+<div class="tex">f\in C^\infty(V)</div>
+<p>这样就非常清楚了。</p>
+<ul>
+<li><span class="tex">v</span> 是一个向量。</li>
+<li><span class="tex">\iota_x(v)</span> 是一个作用在光滑函数上的微分算子。</li>
+<li><span class="tex">\iota_x(v)(f)</span> 是一个实数。</li>
+</ul>
+<h4>4. 举一个具体例子</h4>
+<p>设</p>
+<div class="tex">V=\mathbb R^2</div>
+<p>取</p>
+<div class="tex">x=(1,2),\qquad v=(3,4)</div>
+<p>构造曲线</p>
+<div class="tex">\gamma_v(t)=(1+3t,2+4t)</div>
+<p>对于任意光滑函数 <span class="tex">f:\mathbb R^2\to\mathbb R</span>，有</p>
+<div class="tex">\begin{aligned}
+\iota_x(v)(f)
+&amp;=\left.\frac{d}{dt}\right|_{t=0}
+f(1+3t,2+4t)\\
+&amp;=3\frac{\partial f}{\partial x_1}(1,2)
++4\frac{\partial f}{\partial x_2}(1,2)
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\iota_{(1,2)}((3,4))
+=
+3\left.\frac{\partial}{\partial x_1}\right|_{(1,2)}
++
+4\left.\frac{\partial}{\partial x_2}\right|_{(1,2)}
+}</div>
+<p>左边输入的是一个普通向量，右边得到的是一个切向量。</p>
+<h4>5. 为什么这个映射是线性同构？</h4>
+<p>一般地，选取 <span class="tex">V</span> 的一组基</p>
+<div class="tex">e_1,\ldots,e_n</div>
+<p>以及相应的线性坐标 <span class="tex">x_1,\ldots,x_n</span>。</p>
+<p>设</p>
+<div class="tex">v=\sum_{i=1}^n v_i e_i</div>
+<p>根据链式法则，</p>
+<div class="tex">\begin{aligned}
+\iota_x(v)(f)
+&amp;=\left.\frac{d}{dt}\right|_{t=0}f(x+tv)\\
+&amp;=\sum_{i=1}^n v_i
+\frac{\partial f}{\partial x_i}(x)
+\end{aligned}</div>
+<p>所以</p>
+<div class="tex">\boxed{
+\iota_x\left(\sum_{i=1}^n v_i e_i\right)
+=
+\sum_{i=1}^n v_i
+\left.\frac{\partial}{\partial x_i}\right|_x
+}</div>
+<p>特别地，</p>
+<div class="tex">\iota_x(e_i)
+=
+\left.\frac{\partial}{\partial x_i}\right|_x</div>
+<p>它将 <span class="tex">V</span> 的一组基映射到了 <span class="tex">T_xV</span> 的一组基，并保持线性组合，因此是线性同构。</p>
+<div class="tex">\boxed{V\cong T_xV}</div>
+<h4>6. 为什么称为典范同构？</h4>
+<p>虽然我们在证明过程中选取了基底，但是映射本身的定义</p>
+<div class="tex">\iota_x(v)(f)
+=
+\left.\frac{d}{dt}\right|_{t=0}f(x+tv)</div>
+<p>完全没有用到基底、坐标或者内积。</p>
+<p>只用到了向量空间自身具有的加法和数乘结构。</p>
+<p>这也是为什么对于一般的光滑流形 <span class="tex">M</span>，我们不能照搬这个构造。因为一般流形上的点没有天然的加法和数乘运算，表达式</p>
+<div class="tex">x+tv</div>
+<p>通常没有定义。</p>
+<p><strong>向量空间自身的线性结构，使得它在每一点的切空间都能与自身建立典范同构。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>x和v都是V里的元素？</p>
+<p><strong>回答</strong></p>
+<p>是的，<strong><span class="tex">x</span> 和 <span class="tex">v</span> 都是同一个向量空间 <span class="tex">V</span> 中的元素</strong>。</p>
+<div class="tex">x\in V,\qquad v\in V</div>
+<p>只是在表达式</p>
+<div class="tex">\gamma(t)=x+tv</div>
+<p>中，它们扮演的角色不同。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>符号</th>
+<th>所属空间</th>
+<th>几何意义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x</span></td>
+<td><span class="tex">V</span></td>
+<td>曲线经过的点</td>
+</tr>
+<tr>
+<td><span class="tex">v</span></td>
+<td><span class="tex">V</span></td>
+<td>方向及速度</td>
+</tr>
+<tr>
+<td><span class="tex">t</span></td>
+<td><span class="tex">\mathbb R</span></td>
+<td>曲线参数</td>
+</tr>
+<tr>
+<td><span class="tex">x+tv</span></td>
+<td><span class="tex">V</span></td>
+<td>曲线上的点</td>
+</tr>
+<tr>
+<td><span class="tex">\iota_x(v)</span></td>
+<td><span class="tex">T_xV</span></td>
+<td>在 <span class="tex">x</span> 处的切向量</td>
+</tr>
+</tbody></table></div>
+<p>例如，取 <span class="tex">V=\mathbb R^2</span>，</p>
+<div class="tex">x=(1,2),\qquad v=(3,4)</div>
+<p>则</p>
+<div class="tex">\gamma(t)=(1+3t,2+4t)</div>
+<p>这是经过点 <span class="tex">(1,2)</span>，方向为 <span class="tex">(3,4)</span> 的直线。</p>
+<p>这里体现了向量空间的一个特殊性质：</p>
+<p><strong>向量空间既可以作为点的集合，又可以作为描述点之间位移的向量集合。</strong></p>
+<p>因此，我们可以利用同一个 <span class="tex">v\in V</span>，在不同的点构造切向量。</p>
+<div class="tex">\begin{aligned}
+\iota_x(v)&amp;\in T_xV\\
+\iota_y(v)&amp;\in T_yV\\
+\iota_z(v)&amp;\in T_zV
+\end{aligned}</div>
+<p>它们具有相同的方向和大小（若给定范数），但基点不同，属于不同的切空间。</p>
+<p>这也正是为什么整个切丛具有典范同构</p>
+<div class="tex">\boxed{TV\cong V\times V}</div>
+<p>其中第一个 <span class="tex">V</span> 描述基点，第二个 <span class="tex">V</span> 描述切向量的方向和速度。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>dfx的x是啥</p>
+<p><strong>回答</strong></p>
+<p><span class="tex">df_x</span> 中的下标 <span class="tex">x</span> 就是函数 <span class="tex">f</span> 的定义域中的一个点，即<strong>求微分的位置</strong>。</p>
+<p>设</p>
+<div class="tex">f:V\longrightarrow\mathbb R</div>
+<p>那么</p>
+<div class="tex">\boxed{x\in V}</div>
+<h4>1. 区分 <span class="tex">f(x)</span>、<span class="tex">df</span> 和 <span class="tex">df_x</span></h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>数学对象</th>
+<th>所属空间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x</span></td>
+<td>一个点</td>
+<td><span class="tex">V</span></td>
+</tr>
+<tr>
+<td><span class="tex">f(x)</span></td>
+<td>函数在 <span class="tex">x</span> 处的值</td>
+<td><span class="tex">\mathbb R</span></td>
+</tr>
+<tr>
+<td><span class="tex">df</span></td>
+<td>微分 <span class="tex">1</span>-形式</td>
+<td><span class="tex">\Gamma(T^*V)</span></td>
+</tr>
+<tr>
+<td><span class="tex">df_x</span></td>
+<td>微分在 <span class="tex">x</span> 处的值</td>
+<td><span class="tex">T_x^*V</span></td>
+</tr>
+<tr>
+<td><span class="tex">df_x(w)</span></td>
+<td>微分作用在切向量上的结果</td>
+<td><span class="tex">\mathbb R</span></td>
+</tr>
+</tbody></table></div>
+<p>实际上，<span class="tex">df_x</span> 也可以写成</p>
+<div class="tex">\boxed{df_x=(df)(x)}</div>
+<p>它本身是一个线性映射</p>
+<div class="tex">df_x:T_xV\longrightarrow\mathbb R</div>
+<h4>2. 举个例子</h4>
+<p>设</p>
+<div class="tex">f:\mathbb R^2\longrightarrow\mathbb R</div>
+<div class="tex">f(x_1,x_2)=x_1^2+x_2^2</div>
+<p>那么</p>
+<div class="tex">df=2x_1\,dx_1+2x_2\,dx_2</div>
+<p>现在取一个点</p>
+<div class="tex">x=(1,3)</div>
+<p>则</p>
+<div class="tex">\boxed{
+df_{(1,3)}
+=2\,dx_1|_{(1,3)}+6\,dx_2|_{(1,3)}
+}</div>
+<p>再取一个切向量</p>
+<div class="tex">w=
+4\left.\frac{\partial}{\partial x_1}\right|_{(1,3)}
++
+5\left.\frac{\partial}{\partial x_2}\right|_{(1,3)}</div>
+<p>于是</p>
+<div class="tex">df_{(1,3)}(w)=2\times4+6\times5=38</div>
+<h4>3. 回到之前的讨论</h4>
+<p>之前有</p>
+<div class="tex">\iota_x:V\longrightarrow T_xV</div>
+<p>以及</p>
+<div class="tex">df_x:T_xV\longrightarrow\mathbb R</div>
+<p>这里两个下标 <span class="tex">x</span> <strong>完全是同一个点</strong>。</p>
+<p>将两个映射复合，</p>
+<div class="tex">V\xrightarrow{\iota_x}T_xV
+\xrightarrow{df_x}\mathbb R</div>
+<p>得到</p>
+<div class="tex">\boxed{
+df_x(\iota_x(v))
+=
+\left.\frac{d}{dt}\right|_{t=0}f(x+tv)
+}</div>
+<p>其中</p>
+<ul>
+<li><span class="tex">x\in V</span> 决定<strong>在哪里求导</strong>。</li>
+<li><span class="tex">v\in V</span> 决定<strong>沿哪个方向、以什么速度求导</strong>。</li>
+</ul>
+<p>固定 <span class="tex">x</span>，让 <span class="tex">v</span> 变化，就得到了一个关于 <span class="tex">v</span> 的线性泛函，即 <span class="tex">V^*</span> 中的一个元素。这正是勒让德映射所需要的数学对象。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-pullback" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-pullback">沿着抛物面上升</option><option value="lab-jacobian">雅可比与有向面积</option><option value="pullback">拉回度量</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

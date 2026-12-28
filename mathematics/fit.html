@@ -19,6 +19,383 @@
 <p><strong>9 月 24 日 · 鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
 <p><strong>9 月 16 日 · T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
 <p><strong>11 月 1 日、9 日、13 日 · 很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>AutoCAD .NET 获取方向向量</h2>
+<p><strong>提问</strong></p>
+<p>autocad.net中如何获取polyline上任意距离处的方向向量</p>
+<p><strong>回答</strong></p>
+<p>在 AutoCAD .NET API 中，如果你想在 <strong>Polyline</strong> 上某个指定距离处获取方向向量（切向向量），可以通过 <strong><code>GetPointAtDist</code></strong> 和 <strong><code>GetFirstDerivative</code></strong> / <strong><code>GetSegmentType</code></strong> 的组合来实现。下面我给你详细说明：</p>
+<hr>
+<h5>1️⃣ 基本思路</h5>
+<ul>
+<li><strong>Polyline</strong> 可以是直线段和圆弧段的组合。</li>
+<li>对于任意距离 <code>d</code>：<ol>
+<li>先用 <code>GetPointAtDist(d)</code> 获取点位置。</li>
+<li>再用 <code>GetFirstDerivative</code>（或自己计算切向量）获取方向。</li>
+</ol>
+</li>
+<li>对于 <strong>ArcSegment</strong> 或 <strong>LineSegment</strong>：<ul>
+<li>直线段：方向向量就是线段方向。</li>
+<li>圆弧段：方向向量沿圆切线方向。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5>2️⃣ 示例代码（C#）</h5>
+<pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.Geometry;
+using Autodesk.AutoCAD.Runtime;
+
+public class PolylineUtils
+{
+    [CommandMethod(&quot;PolylineTangentAtDist&quot;)]
+    public static void PolylineTangentAtDist()
+    {
+        Document doc = Application.DocumentManager.MdiActiveDocument;
+        Database db = doc.Database;
+        Editor ed = doc.Editor;
+
+        PromptEntityOptions peo = new PromptEntityOptions(&quot;\n选择一个Polyline:&quot;);
+        peo.SetRejectMessage(&quot;\n必须选择Polyline.&quot;);
+        peo.AddAllowedClass(typeof(Polyline), true);
+
+        PromptEntityResult per = ed.GetEntity(peo);
+        if (per.Status != PromptStatus.OK) return;
+
+        using (Transaction tr = db.TransactionManager.StartTransaction())
+        {
+            Polyline pline = tr.GetObject(per.ObjectId, OpenMode.ForRead) as Polyline;
+
+            PromptDoubleResult pdr = ed.GetDouble(&quot;\n输入距离: &quot;);
+            if (pdr.Status != PromptStatus.OK) return;
+
+            double dist = pdr.Value;
+
+            // 确保距离不超过Polyline长度
+            if (dist &lt; 0 || dist &gt; pline.Length)
+            {
+                ed.WriteMessage(&quot;\n距离超出Polyline范围.&quot;);
+                return;
+            }
+
+            // 获取点
+            Point3d pointOnPline = pline.GetPointAtDist(dist);
+
+            // 获取切向量
+            Vector3d tangent = pline.GetFirstDerivative(dist).GetNormal();
+
+            ed.WriteMessage($&quot;\n点坐标: {pointOnPline}&quot;);
+            ed.WriteMessage($&quot;\n方向向量: {tangent}&quot;);
+
+            tr.Commit();
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>3️⃣ 核心方法说明</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GetPointAtDist(double dist)</code></td>
+<td>返回沿 Polyline 指定距离的点（从起点开始累积长度）</td>
+</tr>
+<tr>
+<td><code>GetFirstDerivative(double dist)</code></td>
+<td>返回切向量（未归一化，需要 <code>.GetNormal()</code>）</td>
+</tr>
+<tr>
+<td><code>GetSegmentType(int index)</code></td>
+<td>返回某段的类型：直线或圆弧</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h5>4️⃣ 注意事项</h5>
+<ol>
+<li><strong>距离范围</strong>  <ul>
+<li>距离必须在 <code>[0, pline.Length]</code> 范围内，否则会抛异常。</li>
+</ul>
+</li>
+<li><strong>方向向量方向</strong>  <ul>
+<li>对于圆弧段，切向量沿着 Polyline 定义的方向（顺时针或逆时针）。</li>
+</ul>
+</li>
+<li><strong>三维 Polyline</strong>  <ul>
+<li><code>GetFirstDerivative</code> 可以直接返回 3D 切向量，无需手动计算。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<p>如果你希望，我可以帮你写一个 <strong>支持三维 Polyline 的任意距离切向量函数</strong>，并且直接返回单位方向向量，方便做绘制或投影计算。  </p>
+<p>你想让我写吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>如何绘制射线</p>
+<p><strong>回答</strong></p>
+<p>在 AutoCAD .NET API 中，绘制 <strong>射线（Ray）</strong> 是很直接的。射线从一个点开始，沿一个方向无限延伸。下面我给你整理了详细步骤和示例代码。  </p>
+<hr>
+<h5>1️⃣ 射线对象简介</h5>
+<p>在 AutoCAD .NET API 中：</p>
+<pre><code class="language-csharp">Autodesk.AutoCAD.DatabaseServices.Ray
+</code></pre>
+<p><strong>主要属性：</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BasePoint</code></td>
+<td>射线起点（Point3d）</td>
+</tr>
+<tr>
+<td><code>UnitDir</code></td>
+<td>射线方向（Vector3d），必须是单位向量</td>
+</tr>
+</tbody></table></div>
+<p><strong>注意：</strong> 射线在图形上是无限延伸的，但只影响显示范围，不会占用无限资源。</p>
+<hr>
+<h5>2️⃣ 示例代码（C#）</h5>
+<pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.EditorInput;
+using Autodesk.AutoCAD.Geometry;
+using Autodesk.AutoCAD.Runtime;
+
+public class RayExample
+{
+    [CommandMethod(&quot;DrawRay&quot;)]
+    public static void DrawRay()
+    {
+        Document doc = Application.DocumentManager.MdiActiveDocument;
+        Database db = doc.Database;
+        Editor ed = doc.Editor;
+
+        // 选择起点
+        PromptPointResult ppr = ed.GetPoint(&quot;\n选择射线起点: &quot;);
+        if (ppr.Status != PromptStatus.OK) return;
+        Point3d basePoint = ppr.Value;
+
+        // 输入方向点（通过起点和方向点生成向量）
+        PromptPointOptions ppo = new PromptPointOptions(&quot;\n选择方向点: &quot;);
+        ppo.BasePoint = basePoint;
+        ppo.UseBasePoint = true;
+        PromptPointResult dirRes = ed.GetPoint(ppo);
+        if (dirRes.Status != PromptStatus.OK) return;
+        Vector3d direction = dirRes.Value - basePoint;
+
+        if (direction.Length == 0)
+        {
+            ed.WriteMessage(&quot;\n方向不能为零向量.&quot;);
+            return;
+        }
+
+        using (Transaction tr = db.TransactionManager.StartTransaction())
+        {
+            BlockTable bt = (BlockTable)tr.GetObject(db.BlockTableId, OpenMode.ForRead);
+            BlockTableRecord btr = (BlockTableRecord)tr.GetObject(db.CurrentSpaceId, OpenMode.ForWrite);
+
+            // 创建射线
+            Ray ray = new Ray
+            {
+                BasePoint = basePoint,
+                UnitDir = direction.GetNormal() // 必须是单位向量
+            };
+
+            btr.AppendEntity(ray);
+            tr.AddNewlyCreatedDBObject(ray, true);
+
+            tr.Commit();
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>3️⃣ 使用说明</h5>
+<ol>
+<li>调用命令 <code>DrawRay</code>。</li>
+<li>第一次点击选择射线起点。</li>
+<li>第二次点击选择方向点，射线会沿着向量方向无限延伸。</li>
+<li>方向向量必须归一化，否则会报错。</li>
+</ol>
+<hr>
+<p>如果你想，我可以，这样你就可以把之前获取的切向量直接变成射线了，非常适合做施工图或轨迹分析。  </p>
+<p>你想让我写吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>xline怎么构造</p>
+<p><strong>回答</strong></p>
+<p>在 AutoCAD .NET 中，<strong>Xline（Construction Line，构造线）</strong> 和 <strong>Ray（射线）</strong> 很类似，但 Xline 可以沿两个方向无限延伸。下面我给你详细讲解构造方法。  </p>
+<hr>
+<h5>1️⃣ Xline 对象简介</h5>
+<p>类：  </p>
+<pre><code class="language-csharp">Autodesk.AutoCAD.DatabaseServices.Xline
+</code></pre>
+<p><strong>主要属性和方法：</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>属性/方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BasePoint</code></td>
+<td>构造线经过的点（Point3d）</td>
+</tr>
+<tr>
+<td><code>UnitDir</code></td>
+<td>构造线方向向量（Vector3d），必须归一化</td>
+</tr>
+<tr>
+<td><code>Normal</code></td>
+<td>构造线所在平面法向量（Vector3d），默认 Z 轴向上</td>
+</tr>
+<tr>
+<td><code>SetXline(Point3d, Vector3d)</code></td>
+<td>设置起点和方向（也可直接设置 BasePoint 和 UnitDir）</td>
+</tr>
+</tbody></table></div>
+<p><strong>特点：</strong>  </p>
+<ul>
+<li>沿 <code>UnitDir</code> 正负两个方向无限延伸。  </li>
+<li>与 Ray 不同，Ray 只有一个方向无限延伸。</li>
+</ul>
+<hr>
+<h5>2️⃣ 示例代码（C#）</h5>
+<pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.EditorInput;
+using Autodesk.AutoCAD.Geometry;
+using Autodesk.AutoCAD.Runtime;
+
+public class XlineExample
+{
+    [CommandMethod(&quot;DrawXline&quot;)]
+    public static void DrawXline()
+    {
+        Document doc = Application.DocumentManager.MdiActiveDocument;
+        Database db = doc.Database;
+        Editor ed = doc.Editor;
+
+        // 选择构造线基点
+        PromptPointResult basePtRes = ed.GetPoint(&quot;\n选择Xline基点: &quot;);
+        if (basePtRes.Status != PromptStatus.OK) return;
+        Point3d basePoint = basePtRes.Value;
+
+        // 选择方向点
+        PromptPointOptions dirPtOpts = new PromptPointOptions(&quot;\n选择Xline方向点: &quot;);
+        dirPtOpts.BasePoint = basePoint;
+        dirPtOpts.UseBasePoint = true;
+        PromptPointResult dirPtRes = ed.GetPoint(dirPtOpts);
+        if (dirPtRes.Status != PromptStatus.OK) return;
+
+        Vector3d direction = dirPtRes.Value - basePoint;
+        if (direction.Length == 0)
+        {
+            ed.WriteMessage(&quot;\n方向向量不能为零.&quot;);
+            return;
+        }
+
+        using (Transaction tr = db.TransactionManager.StartTransaction())
+        {
+            BlockTable bt = (BlockTable)tr.GetObject(db.BlockTableId, OpenMode.ForRead);
+            BlockTableRecord btr = (BlockTableRecord)tr.GetObject(db.CurrentSpaceId, OpenMode.ForWrite);
+
+            // 创建Xline
+            Xline xline = new Xline
+            {
+                BasePoint = basePoint,
+                UnitDir = direction.GetNormal(),
+                Normal = Vector3d.ZAxis // 默认平面为XY
+            };
+
+            btr.AppendEntity(xline);
+            tr.AddNewlyCreatedDBObject(xline, true);
+
+            tr.Commit();
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>3️⃣ 使用说明</h5>
+<ol>
+<li>命令 <code>DrawXline</code>。</li>
+<li>点击基点。</li>
+<li>点击方向点。</li>
+<li>Xline 会沿方向向量正负方向无限延伸。</li>
+</ol>
+<hr>
+<p>💡 <strong>Tips：</strong></p>
+<ul>
+<li><code>UnitDir</code> 一定要归一化，否则会报错。</li>
+<li>如果你想在不同平面上画 Xline，可以修改 <code>Normal</code>。</li>
+<li>如果你希望从 Polyline 某点生成沿切线方向的 Xline，可以把之前计算的切向量直接赋值给 <code>UnitDir</code>。</li>
+</ul>
+<hr>
+<p>我可以帮你写一个 <strong>“沿 Polyline 任意点切向方向生成 Xline” 的函数”，直接把前面 Polyline 方向向量和 Xline 结合起来</strong>，这样一次性就能生成无限延伸构造线，非常实用。  </p>
+<p>你想让我写吗？</p>
+<h2>ODA鼠标拾取函数</h2>
+<p><strong>提问</strong></p>
+<p>oda里有没有拾取和选择的函数，保证鼠标拾取到上面的面</p>
+<p><strong>回答</strong></p>
+<p>有。如果你说的是 <strong>ODA Visualize SDK</strong>，它支持鼠标选择实体，也支持选择网格或 shell 中的面。关键是先把选择层级设到几何或子几何；默认设置通常只会选中整个实体。ODA 官方给出的设置示例是：</p>
+<pre><code class="language-cpp">OdTvModelPtr model = modelId.openObject(OdTv::kForWrite);
+
+OdTvSelectabilityDef selectability;
+selectability.setGeometries(true);
+model-&gt;setSelectability(selectability);
+</code></pre>
+<p>但**“能选面”和“保证选到鼠标下最上面的面”是两个条件**。后一个条件应定义为：从当前相机穿过鼠标位置发出一条射线，在所有合格的面交点中，取沿射线距离相机最近的交点。不能仅凭选择结果的迭代顺序，或面的世界坐标 <span class="tex">z</span> 值来判断前后。</p>
+<p>实现时建议按这个顺序检查：</p>
+<ol>
+<li>将鼠标屏幕坐标交给当前视图的点选接口，选择层级设为面或子几何。</li>
+<li>确认选择模式会排除被遮挡的面；如果接口返回多个候选面，就比较各交点沿视线的深度，取最近者。</li>
+<li>将返回的子几何标识映射回模型中的面。若还要编辑精确的 B-rep 面，需确认这个标识能映射到原始拓扑面；显示用的三角片面未必等于 B-rep 面。</li>
+</ol>
+<p>如果你用的是 <strong>ODA Drawings SDK</strong> 处理 DWG，入口则是 <code>OdDbSelectionSet::select(...)</code>，其中有子实体选择模式参数；具体怎样取到三维实体的面，还取决于实体类型和视图设置。</p>
+<p>你现在用的是 <strong>Visualize、Drawings，还是 ODA 的 STEP/Mechanical 加 Visualize</strong>？这会决定我该给你哪套可直接用的拾取代码。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>oddb必须是 数据库里的实体吧，我想选择一个网格面</p>
+<p><strong>回答</strong></p>
+<p>对，你说得对。我上一条把 <strong>DWG 数据库对象的选择</strong>和<strong>独立网格的面拾取</strong>混在一起了。<code>OdDbSelectionSet</code> 不适合拿来选择一个未放入 DWG 数据库的网格面。</p>
+<p>如果你的网格放在 <strong>ODA Visualize SDK</strong> 的模型中，可以走它自己的选择接口，不需要 <code>OdDb</code>：把网格作为 Visualize 的几何对象显示，开启几何／子几何层级的可选择性，再从鼠标位置做面级选择。ODA 明确支持选中网格或 shell 内部的面；默认可选择性通常只到整个实体，因此这一步需要配置。</p>
+<p>如果你手里只是一个<strong>顶点数组＋三角形索引数组</strong>，没有放进 Visualize 的可选择模型，那么最直接、也最容易保证“选到上面的面”的办法是自行做射线拾取：</p>
+<div class="tex">\mathbf r(t)=\mathbf o+t\mathbf d,\qquad t&gt;0.</div>
+<p>从鼠标位置生成视线射线，对网格各三角形求交，取 <strong><span class="tex">t</span> 最小</strong>的交点，返回对应的三角形索引。这里的“上面”指从当前相机看最靠前，与世界坐标的 <span class="tex">z</span> 值无关。若一个逻辑面由多个三角形组成，再用“三角形索引 → 逻辑面 ID”的映射返回你要的面。</p>
+<p>所以要看你目前的网格是哪种：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>网格所在位置</th>
+<th>合适的拾取方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ODA Visualize 模型中的 mesh／shell</td>
+<td>Visualize 的子几何面选择</td>
+</tr>
+<tr>
+<td>你自己管理的顶点和三角形数组</td>
+<td>鼠标射线与三角形求交，取最近交点</td>
+</tr>
+<tr>
+<td><code>OdDbSubDMesh</code> 等 DWG 实体</td>
+<td><code>OdDb</code> 的子实体选择</td>
+</tr>
+</tbody></table></div>
+<p>你这个网格目前是 <strong><code>OdTv</code> 的 mesh／shell、<code>OdGi</code> 绘制的临时网格，还是你自己的顶点数组</strong>？给我类名，我就能把接口具体到你正在用的那一层。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-pca" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-pca">点列的正交直线拟合</option><option value="nurbs">NURBS 曲面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张量积的构造 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item here" href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　08 </div>
+   <h1>张量积的构造</h1>
+   <h2>张量积构造解释</h2>
+<p><strong>提问</strong></p>
+<p>张量积 就是  V×W  商掉一个等价关系 吗</p>
+<p><strong>回答</strong></p>
+<p><strong>接近了，但要先把 <span class="tex">V\times W</span> 变成一个自由向量空间，再商掉一个子空间。</strong> 不能直接把 <span class="tex">V\times W</span> 商掉一个等价关系，就得到张量积。</p>
+<p>设 <span class="tex">V,W</span> 是域 <span class="tex">k</span> 上的向量空间。构造分两步。</p>
+<p><strong>第一步：把每个有序对当成一个独立符号，允许这些符号作形式线性组合。</strong></p>
+<p>为每个 <span class="tex">(v,w)\in V\times W</span> 引入符号 <span class="tex">[v,w]</span>，构造自由向量空间</p>
+<div class="tex">F=\left\{
+\sum_{i=1}^{n}a_i[v_i,w_i]
+\;\middle|\;
+a_i\in k,\ v_i\in V,\ w_i\in W
+\right\}.</div>
+<p>注意，此时 <span class="tex">[v_1+v_2,w]</span> 与 <span class="tex">[v_1,w]+[v_2,w]</span> <strong>还没有被规定为相等</strong>。</p>
+<p><strong>第二步：通过取商，强制双线性关系成立。</strong></p>
+<p>令 <span class="tex">R\subseteq F</span> 是由以下所有元素张成的子空间：</p>
+<div class="tex">\begin{aligned}
+&amp;[v_1+v_2,w]-[v_1,w]-[v_2,w],\\
+&amp;[v,w_1+w_2]-[v,w_1]-[v,w_2],\\
+&amp;[av,w]-a[v,w],\\
+&amp;[v,aw]-a[v,w].
+\end{aligned}</div>
+<p>定义</p>
+<div class="tex">\boxed{V\otimes_k W=F/R.}</div>
+<p>这里确实有一个等价关系：</p>
+<div class="tex">x\sim y
+\quad\Longleftrightarrow\quad
+x-y\in R,</div>
+<p>但它定义在 <strong><span class="tex">F</span> 上</strong>，而非直接定义在 <span class="tex">V\times W</span> 上。</p>
+<p>将 <span class="tex">[v,w]</span> 的等价类记作 <span class="tex">v\otimes w</span>，于是就有</p>
+<div class="tex">(v_1+v_2)\otimes w
+=v_1\otimes w+v_2\otimes w,</div>
+<p>以及其余双线性关系，因为两边之差已经被商成了零。</p>
+<hr>
+<p><strong>为什么必须先允许形式线性组合？</strong></p>
+<p>因为张量积中的元素一般是</p>
+<div class="tex">v_1\otimes w_1+\cdots+v_n\otimes w_n,</div>
+<p>不一定能写成一个 <span class="tex">v\otimes w</span>。</p>
+<p>例如，取 <span class="tex">V=W=\mathbb R^2</span>，标准基为 <span class="tex">e_1,e_2</span>，则</p>
+<div class="tex">e_1\otimes e_1+e_2\otimes e_2</div>
+<p>不能写成单个 <span class="tex">v\otimes w</span>。</p>
+<p>而 <span class="tex">V\times W</span> 中的每个元素只是一个有序对；直接取等价类，只会合并已有的有序对，无法提供这些一般的张量和。</p>
+<p>所以你的理解可以准确地改成：</p>
+<div class="tex">\boxed{
+\text{张量积}
+=
+\frac{\text{以 }V\times W\text{ 为基的自由向量空间}}
+{\text{由双线性关系生成的子空间}}
+}</div>
+</article>
+   <nav class="turn"><a href="universal-properties.html"><small>← 上一篇</small>积、余积与模同构定理</a><a href="projective-modules.html"><small>下一篇 →</small>投射模与内射模</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

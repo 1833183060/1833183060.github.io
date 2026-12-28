@@ -18,6 +18,282 @@
 <p><strong>9 月 5 日 · 三维球面。</strong> 第四卷讨论了切片。若直接舍去单位三维球面的第四坐标，像是闭单位球。内部每点 <span class="tex">p</span> 对应 <span class="tex">x_4=\pm\sqrt{1-\|p\|^2}</span> 两个原像，边界上合为一个。可用两种颜色显示两层。若要保留一一对应关系，去掉北极后使用立体投影 <span class="tex">p=(x_1,x_2,x_3)/(1-x_4)</span>，其逆为</p>
 <div class="tex">p\longmapsto\left(\frac{2p}{1+\|p\|^2},\frac{\|p\|^2-1}{1+\|p\|^2}\right).</div>
 <p>前一种画法丢失层的区别，后一种把接近北极的区域送得很远。切片、投影和坐标图回答的是三个不同的观察问题。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>三维曲面绘制方法</h2>
+<p><strong>提问</strong></p>
+<p>有什么办法可以绘制出三维的曲面，注意不是二维曲面嵌入到三维欧氏空间</p>
+<p><strong>回答</strong></p>
+<p>可以。你说的对象在微分几何中通常不再称为“曲面”，而称为：</p>
+<div class="tex">\boxed{\text{三维流形}}</div>
+<p>如果它嵌入四维欧氏空间，并且余维为 <span class="tex">1</span>，也可以称为：</p>
+<div class="tex">\boxed{\mathbb R^4\text{ 中的三维超曲面}}</div>
+<p>它不能像球面那样直接完整地显示在普通三维屏幕中，因为屏幕所模拟的空间只有三个空间维度。必须通过投影、切片、坐标图或颜色编码来表现。</p>
+<h4>1. 典型例子：三维球面 <span class="tex">S^3</span></h4>
+<p>三维球面不是通常画出的球壳 <span class="tex">S^2</span>。</p>
+<p>二维球面是：</p>
+<div class="tex">S^2
+=
+\left\{
+(x_1,x_2,x_3)\in\mathbb R^3:
+x_1^2+x_2^2+x_3^2=R^2
+\right\}.</div>
+<p>它是嵌入 <span class="tex">\mathbb R^3</span> 的二维流形。</p>
+<p>三维球面则是：</p>
+<div class="tex">S^3
+=
+\left\{
+(x_1,x_2,x_3,x_4)\in\mathbb R^4:
+x_1^2+x_2^2+x_3^2+x_4^2=R^2
+\right\}.</div>
+<p>它是嵌入 <span class="tex">\mathbb R^4</span> 的三维流形。</p>
+<p>这里的“四维”是四个空间坐标：</p>
+<div class="tex">(x_1,x_2,x_3,x_4),</div>
+<p>并不是“三维空间加时间”。</p>
+<hr>
+<h4>2. 为什么不能把三维流形直接画成三维空间中的一张“皮”</h4>
+<p>三维流形 <span class="tex">M</span> 的每一点附近都类似于三维开球：</p>
+<div class="tex">B_\varepsilon(0)\subseteq\mathbb R^3.</div>
+<p>而通常所谓的三维空间中的曲面，其局部只类似于：</p>
+<div class="tex">B_\varepsilon(0)\subseteq\mathbb R^2.</div>
+<p>因此：</p>
+<ul>
+<li>二维流形在三维空间中表现为一层面；</li>
+<li>三维流形在三维空间中会占据体积；</li>
+<li>四维空间中的三维超曲面，投影到三维空间以后可能填满一个区域，而不再是一层外壳。</li>
+</ul>
+<p>例如，直接丢掉 <span class="tex">S^3</span> 的第四个坐标：</p>
+<div class="tex">\pi:S^3\longrightarrow\mathbb R^3,
+\qquad
+\pi(x_1,x_2,x_3,x_4)=(x_1,x_2,x_3).</div>
+<p>像集是三维闭球：</p>
+<div class="tex">\pi(S^3)
+=
+\left\{
+(x_1,x_2,x_3)\in\mathbb R^3:
+x_1^2+x_2^2+x_3^2\leq R^2
+\right\}.</div>
+<p>因为第四个坐标满足：</p>
+<div class="tex">x_4
+=
+\pm\sqrt{
+R^2-x_1^2-x_2^2-x_3^2
+}.</div>
+<p>所以闭球内部的大多数投影点实际上对应 <span class="tex">S^3</span> 上两个不同的点。三维投影把它们重叠了。</p>
+<hr>
+<h3>3. 方法一：用三维切片动画表示</h3>
+<p>固定第四个坐标：</p>
+<div class="tex">x_4=t.</div>
+<p>那么 <span class="tex">S^3</span> 的切片满足：</p>
+<div class="tex">x_1^2+x_2^2+x_3^2
+=
+R^2-t^2.</div>
+<p>只要：</p>
+<div class="tex">-R\leq t\leq R,</div>
+<p>该切片就是一个二维球面：</p>
+<div class="tex">S_t^2
+=
+\left\{
+(x_1,x_2,x_3)\in\mathbb R^3:
+x_1^2+x_2^2+x_3^2=R^2-t^2
+\right\}.</div>
+<p>其半径为：</p>
+<div class="tex">r(t)=\sqrt{R^2-t^2}.</div>
+<p>当 <span class="tex">t</span> 从 <span class="tex">-R</span> 变化到 <span class="tex">R</span> 时：</p>
+<div class="tex">\text{点}
+\longrightarrow
+\text{逐渐变大的二维球面}
+\longrightarrow
+\text{最大二维球面}
+\longrightarrow
+\text{逐渐缩小}
+\longrightarrow
+\text{点}.</div>
+<p>这种方法非常适合动画。滑块控制 <span class="tex">t</span>，三维窗口显示对应的二维切片。</p>
+<p>不过要注意：</p>
+<div class="tex">\boxed{\text{单个切片不是整个 }S^3}</div>
+<p>整个 <span class="tex">S^3</span> 是全部切片组成的族。</p>
+<hr>
+<h3>4. 方法二：投影到三维空间并编码第四坐标</h3>
+<p>仍然使用投影：</p>
+<div class="tex">(x_1,x_2,x_3,x_4)
+\longmapsto
+(x_1,x_2,x_3).</div>
+<p>然后使用颜色、透明度或者粒子属性表示 <span class="tex">x_4</span>：</p>
+<ul>
+<li>红色表示 <span class="tex">x_4&gt;0</span>；</li>
+<li>蓝色表示 <span class="tex">x_4&lt;0</span>；</li>
+<li>颜色亮度表示 <span class="tex">\lvert x_4\rvert</span>；</li>
+<li>透明度表示点离赤道 <span class="tex">x_4=0</span> 的距离。</li>
+</ul>
+<p>这种画法得到一个三维球体，而不是球壳。</p>
+<p>缺点是两个点</p>
+<div class="tex">(x_1,x_2,x_3,x_4)
+\quad\text{和}\quad
+(x_1,x_2,x_3,-x_4)</div>
+<p>会落到同一个三维位置，因此需要颜色或分层显示来区分它们。</p>
+<hr>
+<h3>5. 方法三：立体投影</h3>
+<p>从 <span class="tex">S^3</span> 去掉一个点，例如：</p>
+<div class="tex">N=(0,0,0,1)\in S^3,</div>
+<p>然后定义立体投影：</p>
+<div class="tex">\sigma:S^3\setminus\{N\}\longrightarrow\mathbb R^3,</div>
+<div class="tex">\sigma(x_1,x_2,x_3,x_4)
+=
+\left(
+\frac{x_1}{1-x_4},
+\frac{x_2}{1-x_4},
+\frac{x_3}{1-x_4}
+\right).</div>
+<p>这是一个一一对应的光滑坐标表示。它把：</p>
+<div class="tex">S^3\setminus\{N\}</div>
+<p>表示为整个三维空间 <span class="tex">\mathbb R^3</span>。</p>
+<p>被去掉的点 <span class="tex">N</span> 对应三维空间中的“无穷远处”。</p>
+<p>这时：</p>
+<div class="tex">\boxed{S^3\cong\mathbb R^3\cup\{\infty\}}</div>
+<p>但这里不是说 <span class="tex">S^3</span> 就是普通欧氏空间。立体投影以后，<span class="tex">S^3</span> 的标准度量会变成：</p>
+<div class="tex">g
+=
+\frac{4}{(1+\lVert y\rVert^2)^2}
+\left(
+dy^1\otimes dy^1
++
+dy^2\otimes dy^2
++
+dy^3\otimes dy^3
+\right),</div>
+<p>其中：</p>
+<div class="tex">y=(y^1,y^2,y^3)\in\mathbb R^3.</div>
+<p>因此可以在普通三维空间中画：</p>
+<ul>
+<li>测地线；</li>
+<li>正交标架；</li>
+<li>测地球；</li>
+<li>向量场；</li>
+<li>平行移动；</li>
+<li>体积密度；</li>
+<li>曲率相关量。</li>
+</ul>
+<p>这样显示的重点不再是“外形”，而是 <span class="tex">S^3</span> 的内蕴几何。</p>
+<hr>
+<h3>6. 方法四：用多个三维坐标图表示</h3>
+<p>一般三维流形 <span class="tex">M</span> 可以通过坐标图表示。</p>
+<p>对开集 <span class="tex">U_\alpha\subseteq M</span>，使用坐标映射：</p>
+<div class="tex">\varphi_\alpha:
+U_\alpha\longrightarrow
+\varphi_\alpha(U_\alpha)\subseteq\mathbb R^3.</div>
+<p>每个坐标图都可以在三维窗口中显示。坐标图重叠时还要显示转移映射：</p>
+<div class="tex">\varphi_\beta\circ\varphi_\alpha^{-1}:
+\varphi_\alpha(U_\alpha\cap U_\beta)
+\longrightarrow
+\varphi_\beta(U_\alpha\cap U_\beta).</div>
+<p>这最符合流形的定义，但看起来更像“多个三维空间块如何粘合”，而不是一个单独物体。</p>
+<hr>
+<h3>7. 方法五：基本区域与边界粘合</h3>
+<p>例如三维环面：</p>
+<div class="tex">T^3
+=
+S^1\times S^1\times S^1</div>
+<p>也可以写成：</p>
+<div class="tex">T^3
+=
+\mathbb R^3/(2\pi\mathbb Z)^3.</div>
+<p>可以绘制一个立方体：</p>
+<div class="tex">[0,2\pi]^3,</div>
+<p>并把三对相对面分别粘合：</p>
+<div class="tex">(0,y,z)\sim(2\pi,y,z),</div>
+<div class="tex">(x,0,z)\sim(x,2\pi,z),</div>
+<div class="tex">(x,y,0)\sim(x,y,2\pi).</div>
+<p>这个立方体不是 <span class="tex">T^3</span> 嵌入三维欧氏空间后的形状，而是它的基本区域。立方体的边界并不是流形的真正边界，因为相对面已经被识别。</p>
+<p>这种方法特别适合表现：</p>
+<ul>
+<li>商空间；</li>
+<li>周期边界条件；</li>
+<li>流形的拓扑粘合结构；</li>
+<li>测地线穿过一面并从相对面重新进入。</li>
+</ul>
+<hr>
+<h3>8. 方法六：先嵌入更高维，再投影到三维</h3>
+<p>例如可以把三维环面嵌入 <span class="tex">\mathbb R^6</span>：</p>
+<div class="tex">F:T^3\longrightarrow\mathbb R^6,</div>
+<div class="tex">F(\theta_1,\theta_2,\theta_3)
+=
+(
+\cos\theta_1,\sin\theta_1,
+\cos\theta_2,\sin\theta_2,
+\cos\theta_3,\sin\theta_3
+).</div>
+<p>再选择线性投影：</p>
+<div class="tex">P:\mathbb R^6\longrightarrow\mathbb R^3.</div>
+<p>最终显示：</p>
+<div class="tex">P\circ F:T^3\longrightarrow\mathbb R^3.</div>
+<p>这种投影一般会产生：</p>
+<ul>
+<li>自交；</li>
+<li>重叠；</li>
+<li>尺度畸变；</li>
+<li>不同点投影到同一位置。</li>
+</ul>
+<p>因此投影图不能被误认为真正的嵌入。</p>
+<p>对于任意光滑三维流形，Whitney 嵌入定理保证至少可以嵌入：</p>
+<div class="tex">\mathbb R^6.</div>
+<p>但是把它投影到三维空间时，信息仍然会损失。</p>
+<hr>
+<h4>9. 实际上应该画什么</h4>
+<p>三维流形本身已经具有三个内在方向，因此最好不要只追求“外壳”。更有效的是同时显示它上面的几何结构：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>合适方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>表现四维超曲面的形状</td>
+<td>三维切片动画</td>
+</tr>
+<tr>
+<td>表现第四坐标</td>
+<td>三维投影加颜色或透明度</td>
+</tr>
+<tr>
+<td>表现 <span class="tex">S^3</span> 的整体拓扑</td>
+<td>立体投影加无穷远点</td>
+</tr>
+<tr>
+<td>表现一般三维流形</td>
+<td>多个三维坐标图及转移映射</td>
+</tr>
+<tr>
+<td>表现 <span class="tex">T^3</span> 等商空间</td>
+<td>基本区域加边界粘合</td>
+</tr>
+<tr>
+<td>表现黎曼度量</td>
+<td>测地线、测地球、体积和标架</td>
+</tr>
+<tr>
+<td>表现高维嵌入</td>
+<td>高维旋转后投影到三维</td>
+</tr>
+<tr>
+<td>表现内部结构</td>
+<td>三维体绘制和剖切</td>
+</tr>
+</tbody></table></div>
+<p>如果用于你的数学可视化软件，我最推荐的基本框架是：</p>
+<div class="tex">\boxed{
+\text{三维流形}
++
+\text{可调切片}
++
+\text{高维投影}
++
+\text{颜色编码}
++
+\text{测地线与标架}
+}</div>
+<p>第一项具体示例可以从 <span class="tex">S^3</span> 开始：一边播放 <span class="tex">x_4=t</span> 的二维球面切片，一边显示立体投影下的三维测地线。这样才能真正表现“三维流形”，而不只是再画一个普通球壳。</p>
 </article><section class="experiment" id="experiment" data-studio="manifold3" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="manifold3">三维流形</option><option value="lab-sphere">球极投影与无穷远点</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>解析延拓与分支割线 · 鸟哥的数学手记</title>
+<title>解析延拓 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,20 +11,59 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item " href="rs-01.html"><em>01</em><span>黎曼曲面与局部坐标</span><i>实验</i></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与投影的分歧点</span><i>实验</i></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item here" href="rs-04.html"><em>04</em><span>解析延拓与分支割线</span><i>实验</i></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张曲面</span><i>实验</i></a><a class="item " href="rs-06.html"><em>06</em><span>对数的无穷多层</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>黎曼–赫尔维茨公式与种数</span><i>实验</i></a><a class="item " href="rs-08.html"><em>08</em><span>全纯函数与亚纯函数</span><i>实验</i></a><a class="item " href="rs-09.html"><em>09</em><span>零点、极点与除子</span><i>实验</i></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理</span><i>实验</i></a><a class="item " href="rs-11.html"><em>11</em><span>全纯微分、局部原函数与周期</span><i>实验</i></a><a class="item " href="rs-12.html"><em>12</em><span>从两个周期到复环面</span><i>实验</i></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数与椭圆积分的反演</span><i>实验</i></a><a class="item " href="rs-14.html"><em>14</em><span>同一种数可以有不同复结构</span><i>实验</i></a><a class="item " href="rs-15.html"><em>15</em><span>模空间与基本域</span><i>实验</i></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理与万有覆盖</span><i>实验</i></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数二的曲面</span><i>实验</i></a><a class="item " href="rs-18.html"><em>18</em><span>基本群记录闭路的次序</span><i>实验</i></a><a class="item " href="rs-19.html"><em>19</em><span>第一同调群与周期向量</span><i>实验</i></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇与阿贝尔–雅可比映射</span><i>实验</i></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理与直线交点</span><i>实验</i></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演</span><i>实验</i></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系与反演的全部解</span><i>实验</i></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群</span><i>实验</i></a><a class="item " href="rs-25.html"><em>25</em><span>线丛、局部基底与除子 <span class="tex">2O</span></span><i>实验</i></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛</span><i>实验</i></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射</span><i>实验</i></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面与典范嵌入</span><i>实验</i></a><a class="item " href="rs-29.html"><em>29</em><span>用更高次数的除子嵌入曲面</span><i>实验</i></a><a class="item " href="rs-30.html"><em>30</em><span>正规化与奇点</span><i>实验</i></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域</span><i>实验</i></a><a class="item " href="rs-32.html"><em>32</em><span>绕行作用与覆盖变换</span><i>实验</i></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包</span><i>实验</i></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面与中间覆盖</span><i>实验</i></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子与分歧指数</span><i>实验</i></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界与克莱因四次曲线</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item " href="rs-01.html"><em>01</em><span>什么是黎曼曲面？</span><i>实验</i></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与分歧</span><i>实验</i></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item here" href="rs-04.html"><em>04</em><span>解析延拓</span><i>实验</i></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张黎曼曲面</span><i>实验</i></a><a class="item " href="rs-06.html"><em>06</em><span>对数的黎曼曲面</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>怎样从分歧点算出曲面的种数？</span><i>实验</i></a><a class="item " href="rs-08.html"><em>08</em><span>黎曼曲面上的全纯函数与亚纯函数</span><i>实验</i></a><a class="item " href="rs-09.html"><em>09</em><span>除子：怎样记录零点和极点？</span><i>实验</i></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理：有多少函数满足给定的极点限制？</span><i>实验</i></a><a class="item " href="rs-11.html"><em>11</em><span>全纯 <span class="tex">1</span>-形式与周期</span><i>实验</i></a><a class="item " href="rs-12.html"><em>12</em><span>用周期把椭圆曲线变成复环面</span><i>实验</i></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数：把曲面上的函数搬回复平面</span><i>实验</i></a><a class="item " href="rs-14.html"><em>14</em><span>同样是环面，复结构可以不同</span><i>实验</i></a><a class="item " href="rs-15.html"><em>15</em><span>复环面的模空间与基本域</span><i>实验</i></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理：黎曼曲面的三种万有覆盖</span><i>实验</i></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数为 <span class="tex">2</span> 的曲面</span><i>实验</i></a><a class="item " href="rs-18.html"><em>18</em><span>基本群怎样记录八边形的粘法？</span><i>实验</i></a><a class="item " href="rs-19.html"><em>19</em><span>从基本群到同调：哪些闭路会给出相同的积分？</span><i>实验</i></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇：把周期向量变成一个空间</span><i>实验</i></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理：指定的零点和极点能凑成一个函数吗？</span><i>实验</i></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演：从积分值找回曲面上的点</span><i>实验</i></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系：为什么雅可比反演有时有无穷多解？</span><i>实验</i></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群：把线性等价的除子归为一类</span><i>实验</i></a><a class="item " href="rs-25.html"><em>25</em><span>线丛：有极点的函数怎么成为全纯截面？</span><i>实验</i></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛：<span class="tex">dt</span> 是哪一个线丛的基底？</span><i>实验</i></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射：两个 <span class="tex">1</span>-形式的比值能告诉我们什么？</span><i>实验</i></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面：典范映射什么时候会合并两个点？</span><i>实验</i></a><a class="item " href="rs-29.html"><em>29</em><span>怎样把任意紧致黎曼曲面嵌入射影空间？</span><i>实验</i></a><a class="item " href="rs-30.html"><em>30</em><span>正规化：怎样从有奇点的曲线得到黎曼曲面？</span><i>实验</i></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域：正规化保留了什么？</span><i>实验</i></a><a class="item " href="rs-32.html"><em>32</em><span>覆盖的对称性与伽罗瓦群</span><i>实验</i></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包：让三种根的所有排列都成为覆盖变换</span><i>实验</i></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面：选择不同的对称，就得到不同的中间覆盖</span><i>实验</i></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子：从对称性读出分歧</span><i>实验</i></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界：一张黎曼曲面最多有多少个对称？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article class="lesson">
    <div class="eyebrow"><a href="index.html#riemann">黎曼曲面 36 课</a>　/　04　<a href="riemann.html">合订本</a>　<a href="riemann.html#notation">记号约定</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>第一篇　从复坐标到多值函数</h2>
-<h3>第 4 课　解析延拓与分支割线</h3>
-<p>在 <span class="tex">w=2</span> 附近选 <span class="tex">g(w)^2=w-1</span> 且 <span class="tex">g(2)=1</span> 的全纯分支。沿避开 <span class="tex">1</span> 的路径排一串重叠圆盘，下一盘选在交叠处与前一盘相同的分支。恒等定理保证接续的唯一性。路径提升跟踪点的值，解析延拓还跟踪每段路径附近的函数芽。走一圈后函数芽变为 <span class="tex">-g</span>，这种沿闭路产生的置换叫绕行作用（monodromy）。</p>
+<h3>第四课　解析延拓</h3>
+<p>上一课的<strong>路径提升</strong>告诉我们，<span class="tex">w</span> 沿着一条路径走时，怎样连续跟踪一个原像 <span class="tex">z</span>。<strong>解析延拓</strong>多做了一步：在路径上的每个位置，我们还要知道，<span class="tex">w</span> 在附近稍微变动时，怎样用一个全纯函数算出对应的 <span class="tex">z</span>。</p>
+<h4>1. 先在一小块区域里选一个平方根</h4>
+<p>继续用</p>
+<div class="tex">w=z^2+1.</div>
+<p>在 <span class="tex">w=2</span> 附近取一个小圆盘。每个 <span class="tex">w</span> 都有两个原像，一个靠近 <span class="tex">z=1</span>，另一个靠近 <span class="tex">z=-1</span>。</p>
+<p>我们选靠近 <span class="tex">z=1</span> 的那个。这样，整个小圆盘里的每个 <span class="tex">w</span> 都有了一个确定的答案 <span class="tex">z=g(w)</span>，而且 <span class="tex">g</span> 是全纯的。它满足</p>
+<div class="tex">g(w)^2=w-1,\qquad g(2)=1.</div>
+<p>这个 <span class="tex">g</span> 就叫平方根的一个<strong>局部分支</strong>。如果一开始选 <span class="tex">g(2)=-1</span>，得到的就是另一个分支。</p>
+<h4>2. 沿着路径，把相邻的分支接起来</h4>
+<p>现在让 <span class="tex">w</span> 沿一条避开 <span class="tex">1</span> 的路径离开 <span class="tex">2</span>。把路径分成若干小段，每一小段都放在一个小圆盘里，相邻的圆盘有重叠。</p>
+<p>走到第二个圆盘时，它也有两个平方根分支。<strong>我们选在重叠处和原来的 <span class="tex">g</span> 一致的那个</strong>。这样，两个圆盘里的公式在交接处给出同样的答案。然后用同样的办法接到第三个圆盘、第四个圆盘，一直接到终点。</p>
+<p>这就叫<strong>沿路径解析延拓</strong>。路径提升在每一时刻给出一个原像 <span class="tex">z</span>，解析延拓还给出这一时刻附近的一小块区域上的<strong>全纯函数</strong>。</p>
+<h4>3. 绕完一圈，延拓得到的是哪个函数？</h4>
+<p>让 <span class="tex">w</span> 从 <span class="tex">2</span> 出发，绕 <span class="tex">1</span> 一圈后回到 <span class="tex">2</span>。我们已经算过，若从 <span class="tex">z=1</span> 开始连续跟踪，回到 <span class="tex">w=2</span> 时就到了 <span class="tex">z=-1</span>。</p>
+<p>所以，回到起点附近的同一个小圆盘后，<strong>延拓得到的函数是 <span class="tex">-g</span></strong>。一开始的分支在 <span class="tex">w=2</span> 取值 <span class="tex">1</span>，绕一圈后的分支在 <span class="tex">w=2</span> 取值 <span class="tex">-1</span>。绕一圈交换两个分支，这种绕行产生的作用叫 <strong>monodromy</strong>。</p>
+<p>这也给出一个结论：<strong>在整个 <span class="tex">\mathbb C\setminus\{1\}</span> 上，无法选出一个处处全纯的平方根函数</strong>。如果真有这样一个函数，那么沿任何闭路跟踪它，回到同一个 <span class="tex">w</span> 时就必须读到同一个值。刚才那一圈却把值变了号。</p>
+<p>如果从 <span class="tex">w=1</span> 向左切掉整条实轴射线 <span class="tex">(-\infty,1]</span>，剩下的区域就可以统一选出一个分支：<strong>对每个 <span class="tex">w</span>，都取实部为正的那个平方根</strong>。这条被切掉的射线就叫<strong>分支割线</strong>。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>画个图</p>
+<p><strong>回答</strong></p>
+<p>两幅图画的都是 <strong><span class="tex">w</span> 平面</strong>。蓝色圆路表示 <span class="tex">w</span> 怎么走，<span class="tex">z</span> 是沿途跟踪的平方根。</p>
 <figure><img src="figures/analytic-continuation.png" alt="图｜闭路上的解析延拓与向左的割线"><figcaption>图｜闭路上的解析延拓与向左的割线</figcaption></figure>
-<p><strong>为什么要割开？</strong> 若在整个穿孔平面上有连续平方根，回到同一个 <span class="tex">w</span> 应得到同一个值。上面的闭路给出矛盾。沿 <span class="tex">(-\infty,1]</span> 切开后，可以取 <span class="tex">-\pi&lt;\theta=\arg(w-1)&lt;\pi</span>，令</p>
-<div class="tex">g(w)=\sqrt{|w-1|}\,e^{i\theta/2}.</div>
-<p>这条分支的实部为正。沿割线内部从上方趋近 <span class="tex">w=0</span>，<span class="tex">\theta\to\pi</span>，根趋向 <span class="tex">i</span>。从下方趋近，<span class="tex">\theta\to-\pi</span>，根趋向 <span class="tex">-i</span>。两侧不能补成同一个连续值。端点 <span class="tex">w=1</span> 两侧的根都趋于 <span class="tex">0</span>，但在包含端点的整个小圆盘上仍无法全纯开方。</p>
-<p><strong>割线可以朝任意方向。</strong> 若从 <span class="tex">1</span> 朝右上方 <span class="tex">30^\circ</span> 切开，要求 <span class="tex">g(2)=1</span>，则选 <span class="tex">-330^\circ&lt;\theta&lt;30^\circ</span>。根的角度介于 <span class="tex">-165^\circ</span> 与 <span class="tex">15^\circ</span> 之间，即落在过原点、倾角 <span class="tex">15^\circ</span> 的直线下方。例如 <span class="tex">w=1+i</span> 时取 <span class="tex">\theta=-270^\circ</span>，得到 <span class="tex">g(w)=-(1+i)/\sqrt2</span>。另一分支整体取反。向右切时可选虚部为正的根，此时 <span class="tex">2</span> 已在割线上。</p>
+<ul>
+<li><strong>左图</strong>　从 <span class="tex">w=2</span> 出发，先选 <span class="tex">z=1</span>。每走进一个新的小圆盘，就选与上一个圆盘在重叠处一致的平方根分支。绕一圈回到 <span class="tex">w=2</span> 时，跟踪到的根变成了 <span class="tex">z=-1</span>。</li>
+<li><strong>右图</strong>　红线是从 <span class="tex">w=1</span> 向左切开的割线。原来的圆路走到 <span class="tex">w=0</span> 就会碰到割线（红叉处），所以沿这条路走不完一圈。在切开后的区域里，可以一直取<strong>实部为正</strong>的那个平方根。</li>
+</ul>
+<hr>
+<p><strong>提问</strong></p>
+<p>分支割线 是不是可以是任何方向</p>
+<p><strong>回答</strong></p>
+<p><strong>可以。</strong> 对 <span class="tex">z^2=w-1</span>，分支割线可以沿<strong>任意方向</strong>，只要这条射线从分歧值 <span class="tex">w=1</span> 出发，一直延伸到无穷远。</p>
+<p>例如，向左切是 <span class="tex">(-\infty,1]</span>，向右切是 <span class="tex">[1,\infty)</span>，也可以从 <span class="tex">1</span> 竖直向上切。原因是：<strong>任何绕 <span class="tex">1</span> 一圈的闭路，都必然穿过从 <span class="tex">1</span> 发出的这条射线。</strong> 删掉射线以后，<span class="tex">w-1</span> 的角度就能在一个固定的 <span class="tex">360^\circ</span> 区间内连续选取。把这个角度除以二，就得到一个单值的平方根分支。</p>
+<p>割线的方向也会影响你怎么选根。<strong>向左切</strong>时，可以统一选<strong>实部为正</strong>的根。<strong>向右切</strong>时，可以统一选<strong>虚部为正</strong>的根，不过之前用的起点 <span class="tex">w=2</span> 就落在割线上了。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>如果 选一条 右方向上30度的分支割线，选出的 连续分支是什么</p>
+<p><strong>回答</strong></p>
+<p>沿用 <span class="tex">z^2=w-1</span>，把割线从 <span class="tex">w=1</span> 朝<strong>正实轴上方 <span class="tex">30^\circ</span></strong> 的方向画出去。割线确定了定义域，<strong>再选定 <span class="tex">w=2</span> 时取哪个根</strong>，就能确定一条连续分支。</p>
+<p>如果沿用之前的选择 <strong><span class="tex">w=2</span> 时取 <span class="tex">z=1</span></strong>，就把 <span class="tex">w-1</span> 的角度 <span class="tex">\theta</span> 统一取在</p>
+<div class="tex">-330^\circ&lt;\theta&lt;30^\circ.</div>
+<p>这样 <span class="tex">w=2</span> 时，<span class="tex">w-1=1</span> 的角度就是 <span class="tex">0^\circ</span>。对其他 <span class="tex">w</span>，同样先在这个范围里读出角度，再<strong>把角度减半，把模开平方</strong>。所以选出的根 <span class="tex">z</span> 的角度总在</p>
+<div class="tex">-165^\circ&lt;\arg z&lt;15^\circ.</div>
+<p><strong>在 <span class="tex">z</span> 平面上，可以这样选根：画一条过原点、倾斜 <span class="tex">15^\circ</span> 的直线，每次取落在直线下方的那个根。</strong> 比如 <span class="tex">w=1+i</span> 时，<span class="tex">w-1=i</span> 的角度在所选范围内要写成 <span class="tex">-270^\circ</span>，减半得到 <span class="tex">-135^\circ</span>，因此取 <span class="tex">z=-(1+i)/\sqrt2</span>。</p>
+<p>如果起点改选 <span class="tex">z=-1</span>，另一条连续分支就在每一点取上述结果的相反数。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-lift" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lift">平方根的两层</option><option value="continuation">解析延拓</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>
-   <nav class="turn"><a href="rs-03.html"><small>← 上一篇</small>覆盖与路径提升</a><a href="rs-05.html"><small>下一篇 →</small>把两张割开的平面粘成一张曲面</a></nav></div></main>
+   <nav class="turn"><a href="rs-03.html"><small>← 上一篇</small>覆盖与路径提升</a><a href="rs-05.html"><small>下一篇 →</small>把两张割开的平面粘成一张黎曼曲面</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

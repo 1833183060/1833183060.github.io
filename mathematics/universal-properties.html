@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>积、余积与模同构定理 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item here" href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　07 </div>
+   <h1>积、余积与模同构定理</h1>
+   <h2>范畴论积与余积解释</h2>
+<p><strong>提问</strong></p>
+<p>范畴论里的积和余积   可以看成直积和直和  也可以看成 笛卡尔积和不交并，你解释下</p>
+<p><strong>回答</strong></p>
+<p>可以，但要加上一个关键条件：<strong>积和余积在不同范畴中，会表现为不同的具体构造。</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>所在的范畴</th>
+<th>积</th>
+<th>余积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>集合范畴 <span class="tex">\mathbf{Set}</span></td>
+<td>笛卡尔积</td>
+<td>不交并</td>
+</tr>
+<tr>
+<td><span class="tex">R</span>-模范畴 <span class="tex">R\text{-}\mathbf{Mod}</span></td>
+<td>模的直积</td>
+<td>模的直和</td>
+</tr>
+<tr>
+<td>向量空间范畴 <span class="tex">\mathbf{Vect}_k</span></td>
+<td>向量空间的直积</td>
+<td>向量空间的直和</td>
+</tr>
+</tbody></table></div>
+<p>它们能统一起来，是因为范畴论关心的是：<strong>这个对象与其他对象之间的映射，满足什么性质。</strong></p>
+<p>下面把这个共同性质讲清楚。</p>
+<hr>
+<p><strong>一、先抓住两个相反的方向</strong></p>
+<p>先不考虑具体怎么构造，只看它们要解决的问题。</p>
+<ul>
+<li><strong>积</strong>：如果一个对象分别映射到两个对象，能不能把这两条映射合成一条？</li>
+<li><strong>余积</strong>：如果两个对象分别映射到同一个对象，能不能把这两条映射合成一条？</li>
+</ul>
+<p>所以，关键区别是：</p>
+<blockquote>
+<p>积处理“分别映射进去”；余积处理“分别映射出来”。</p>
+</blockquote>
+<p>注意这里“进去、出来”，指的是原来的两个对象。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直观问题</th>
+<th>给定的映射</th>
+<th>要找的统一映射</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>积：同时给出两个分量</td>
+<td><span class="tex">f:X\to A,\ g:X\to B</span></td>
+<td><span class="tex">h:X\to A\times B</span></td>
+</tr>
+<tr>
+<td>余积：分别指定两部分的作用</td>
+<td><span class="tex">f:A\to X,\ g:B\to X</span></td>
+<td><span class="tex">u:A\amalg B\to X</span></td>
+</tr>
+</tbody></table></div>
+<p>这里 <span class="tex">X</span> 是任意测试对象；<span class="tex">\amalg</span> 是余积的常用记号。</p>
+<p>**“合成一条”还不够，必须能唯一地合成。**这就是万有性质中的“存在唯一”。</p>
+<hr>
+<p><strong>二、积：为什么笛卡尔积和模的直积都符合？</strong></p>
+<p>积不仅是一个对象 <span class="tex">P</span>，还带有两条指定的映射：</p>
+<div class="tex">p_A:P\to A,\qquad p_B:P\to B,</div>
+<p>叫作<strong>投影</strong>。</p>
+<p>它要求：对任意对象 <span class="tex">X</span> 和任意两条态射 <span class="tex">f:X\to A</span>、<span class="tex">g:X\to B</span>，存在唯一态射 <span class="tex">h:X\to P</span>，使下图交换：</p>
+<div class="diagram"><img src="figures/dialogue-cc6ca2c1f2347b43.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    X[&quot;任意对象 X&quot;] --&gt;|&quot;f&quot;| A[&quot;A&quot;]
+    X --&gt;|&quot;g&quot;| B[&quot;B&quot;]
+    X -.-&gt;|&quot;唯一的 h&quot;| P[&quot;积 P&quot;]
+    P --&gt;|&quot;p_A&quot;| A
+    P --&gt;|&quot;p_B&quot;| B
+</code></pre></div>
+<p>“交换”的准确含义是：</p>
+<div class="tex">p_A\circ h=f,\qquad p_B\circ h=g.</div>
+<p>也就是：先经过 <span class="tex">h</span>，再取某个分量，与直接沿原来的映射走，结果相同。</p>
+<p><strong>在集合范畴里：</strong></p>
+<p>取笛卡尔积</p>
+<div class="tex">P=A\times B=\{(a,b):a\in A,\ b\in B\}.</div>
+<p>投影就是取坐标：</p>
+<div class="tex">p_A(a,b)=a,\qquad p_B(a,b)=b.</div>
+<p>给定 <span class="tex">f,g</span>，所需的映射只能是</p>
+<div class="tex">\boxed{h(x)=(f(x),g(x)).}</div>
+<p>它存在，因为右边确实是一个有序对；它唯一，因为一个有序对的两个坐标确定后，整个有序对就确定了。</p>
+<p>所以，<strong>笛卡尔积满足积的万有性质。</strong></p>
+<p><strong>在模范畴里：</strong></p>
+<p>取模的直积 <span class="tex">M\times N</span>，底层集合仍然是有序对，运算按分量进行：</p>
+<div class="tex">(m,n)+(m',n')=(m+m',n+n'),</div>
+<div class="tex">r(m,n)=(rm,rn).</div>
+<p>如果 <span class="tex">f:X\to M</span>、<span class="tex">g:X\to N</span> 都是模同态，那么</p>
+<div class="tex">h(x)=(f(x),g(x))</div>
+<p>也是模同态，并且仍然唯一。</p>
+<p>所以，<strong>模的直积也满足积的万有性质，只是这里允许的映射必须是模同态。</strong></p>
+<hr>
+<p><strong>三、余积：为什么集合里是不交并？</strong></p>
+<p>把积的定义中所有箭头反过来，就得到余积。</p>
+<p>余积是一个对象 <span class="tex">C</span>，带有两条指定态射：</p>
+<div class="tex">i_A:A\to C,\qquad i_B:B\to C.</div>
+<p>它要求：对任意对象 <span class="tex">X</span> 和任意两条态射 <span class="tex">f:A\to X</span>、<span class="tex">g:B\to X</span>，存在唯一态射 <span class="tex">u:C\to X</span>，使下图交换：</p>
+<div class="diagram"><img src="figures/dialogue-3dd582cb4973c368.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;A&quot;] --&gt;|&quot;i_A&quot;| C[&quot;余积 C&quot;]
+    B[&quot;B&quot;] --&gt;|&quot;i_B&quot;| C
+    A --&gt;|&quot;f&quot;| X[&quot;任意对象 X&quot;]
+    B --&gt;|&quot;g&quot;| X
+    C -.-&gt;|&quot;唯一的 u&quot;| X
+</code></pre></div>
+<p>即：</p>
+<div class="tex">u\circ i_A=f,\qquad u\circ i_B=g.</div>
+<p>意思是：统一映射 <span class="tex">u</span> 在两部分上的作用，分别就是原先指定的 <span class="tex">f</span> 和 <span class="tex">g</span>。</p>
+<p>在一般范畴里，<span class="tex">i_A,i_B</span> 叫作余积的典范态射，<strong>不能一概认定为集合意义上的包含映射</strong>。不过在下面的集合、模的例子中，它们确实都是单射。</p>
+<p>对于集合，可以取<strong>带来源标签的并集</strong>：</p>
+<div class="tex">A\amalg B
+=
+(A\times\{0\})\cup(B\times\{1\}).</div>
+<p>相应地，</p>
+<div class="tex">i_A(a)=(a,0),\qquad i_B(b)=(b,1).</div>
+<p>给定任意函数 <span class="tex">f:A\to X</span>、<span class="tex">g:B\to X</span>，定义：</p>
+<div class="tex">\boxed{
+u(a,0)=f(a),\qquad u(b,1)=g(b).
+}</div>
+<p>这显然存在，并且每个元素的像都已经指定，所以唯一。</p>
+<p><strong>为什么不能直接用普通并集？</strong></p>
+<p>例如：</p>
+<div class="tex">A=\{a,b\},\qquad B=\{b,c\}.</div>
+<p>普通并集会把两个来源中的 <span class="tex">b</span> 认作同一个元素。但 <span class="tex">f(b)</span> 与 <span class="tex">g(b)</span> 完全可能不同，这时统一函数就无法定义。</p>
+<p>不交并把它们保留为</p>
+<div class="tex">(b,0)\neq(b,1),</div>
+<p>于是可以分别赋值，互不冲突。</p>
+<p>所以：</p>
+<blockquote>
+<p><strong>集合的余积要保留每个元素的来源，让两边的函数能够任意、独立地指定。</strong></p>
+</blockquote>
+<hr>
+<p><strong>四、为什么到了模范畴，余积就成了直和？</strong></p>
+<p>因为模不仅有元素，还要求能做加法和数乘；态射也必须保持这些运算。</p>
+<p>设 <span class="tex">M,N</span> 是两个 <span class="tex">R</span>-模。它们的直和有典范映射：</p>
+<div class="tex">i_M(m)=(m,0),\qquad i_N(n)=(0,n).</div>
+<p>现在给定模同态</p>
+<div class="tex">f:M\to X,\qquad g:N\to X.</div>
+<p>如果要有一个模同态</p>
+<div class="tex">u:M\oplus N\to X</div>
+<p>同时延伸 <span class="tex">f,g</span>，那么由于</p>
+<div class="tex">(m,n)=(m,0)+(0,n),</div>
+<p>保持加法就迫使：</p>
+<div class="tex">\begin{aligned}
+u(m,n)
+&amp;=u(m,0)+u(0,n)\\
+&amp;=f(m)+g(n).
+\end{aligned}</div>
+<p>因此所需映射只能是：</p>
+<div class="tex">\boxed{u(m,n)=f(m)+g(n).}</div>
+<p>这个公式确实定义了模同态，所以存在；又因为它被上面的等式完全确定，所以唯一。</p>
+<p>这正好满足余积的万有性质。</p>
+<p>对照一下两种余积：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>范畴</th>
+<th>余积的构造</th>
+<th>从余积出发的统一映射</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>集合</td>
+<td>保留来源的不交并</td>
+<td>分情况：<span class="tex">u(a,0)=f(a)</span>，<span class="tex">u(b,1)=g(b)</span></td>
+</tr>
+<tr>
+<td>模</td>
+<td>允许不同来源的元素相加的直和</td>
+<td><span class="tex">u(m,n)=f(m)+g(n)</span></td>
+</tr>
+</tbody></table></div>
+<p><strong>集合中，只要保留两份元素就够了；模中，还必须容纳它们的和与数乘。</strong></p>
+<p>这就是同一个抽象要求，在不同结构中产生不同构造的原因。</p>
+<hr>
+<p><strong>五、模的直积和直和为什么有时又是同一个？</strong></p>
+<p>对于<strong>有限个模</strong>，直积和直和的底层构造相同：</p>
+<div class="tex">M\oplus N\cong M\times N.</div>
+<p>同一个对象，配上投影，就满足积的性质；配上典范嵌入，就满足余积的性质。</p>
+<p>但对应的映射方向和公式不同：</p>
+<div class="tex">\begin{array}{ll}
+\text{积：}&amp;
+X\to M\times N,\quad x\mapsto(f(x),g(x)),\\[4pt]
+\text{余积：}&amp;
+M\oplus N\to X,\quad(m,n)\mapsto f(m)+g(n).
+\end{array}</div>
+<p>这种同时兼具积和余积、并且两套结构相容的构造，称为<strong>双积</strong>。</p>
+<p>对于<strong>无限个模</strong>，则需要区别：</p>
+<div class="tex">\prod_{i\in I}M_i
+=
+\{(m_i):m_i\in M_i\},</div>
+<p>而</p>
+<div class="tex">\bigoplus_{i\in I}M_i
+=
+\{(m_i):\text{只有有限个 }m_i\neq0\}.</div>
+<p>直和要求有限支撑，正是为了能够对任意一族模同态 <span class="tex">f_i:M_i\to X</span>，定义：</p>
+<div class="tex">u((m_i))=\sum_{i\in I}f_i(m_i).</div>
+<p>右边只有有限个非零项，因此普通模里就能求和。无限直积允许无限多个非零分量，而一般的模没有“任意无限求和”的运算。</p>
+<p>最后可以用一个问题检查理解：</p>
+<blockquote>
+<p>为什么定义积时使用的是“投影”，定义余积时使用的是“各部分进入整体的映射”？</p>
+</blockquote>
+<p>因为<strong>积要让“到整体的映射”由各个输出分量唯一确定；余积要让“从整体出发的映射”由它在各部分上的作用唯一确定。</strong></p>
+<h2>讲解模同构定理</h2>
+<p><strong>提问</strong></p>
+<p>讲解 模的三个同构定理</p>
+<p><strong>回答</strong></p>
+<p>模的三个同构定理，都在回答同一类问题：</p>
+<blockquote>
+<p><strong>把模中的某些元素视为相同之后，得到的商模，能否用另一个更容易理解的模来描述？</strong></p>
+</blockquote>
+<p>先建立三个直觉：</p>
+<ul>
+<li><strong>第一同构定理</strong>：同态会丢失一些信息；把这些信息除掉，剩下的就恰好是像。</li>
+<li><strong>第二同构定理</strong>：把两个子模相加后，再把其中一个除掉，剩下的来自另一个子模，但要扣掉两者的交。</li>
+<li><strong>第三同构定理</strong>：先除掉一个小子模，再除掉一个相应的子模，等于直接除掉较大的子模。</li>
+</ul>
+<p>下面默认 <span class="tex">R</span> 是有单位元的环，所有模都是左 <span class="tex">R</span>-模，同态都是 <span class="tex">R</span>-模同态。</p>
+<p>先回忆商模的含义。若 <span class="tex">N\subseteq M</span> 是子模，则</p>
+<div class="tex">M/N=\{m+N:m\in M\},</div>
+<p>其中</p>
+<div class="tex">m+N=m'+N
+\iff
+m-m'\in N.</div>
+<p>也就是说，<strong>两个元素只要相差一个 <span class="tex">N</span> 中的元素，在商模里就无法区分。</strong></p>
+<p>三个定理可以先放在一起看：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>定理</th>
+<th>条件与公式</th>
+<th>直观含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一同构定理</td>
+<td><span class="tex">f:M\to P</span>，则 <span class="tex">M/\ker f\cong\operatorname{im}f</span></td>
+<td>除掉同态无法察觉的差别，得到像</td>
+</tr>
+<tr>
+<td>第二同构定理</td>
+<td><span class="tex">A,B\subseteq M</span> 是子模，则 <span class="tex">A/(A\cap B)\cong(A+B)/B</span></td>
+<td>除掉 <span class="tex">B</span> 后，<span class="tex">A</span> 中消失的恰好是 <span class="tex">A\cap B</span></td>
+</tr>
+<tr>
+<td>第三同构定理</td>
+<td><span class="tex">N\subseteq L\subseteq M</span>，则 <span class="tex">(M/N)/(L/N)\cong M/L</span></td>
+<td>分两步取商，等于直接取商</td>
+</tr>
+</tbody></table></div>
+<p>这里的“<span class="tex">\cong</span>”表示<strong>作为 <span class="tex">R</span>-模同构</strong>：不但元素一一对应，而且对应保持加法和标量乘法。</p>
+<hr>
+<p><strong>第一同构定理说：同态的像，就是定义域除以核。</strong></p>
+<p>设</p>
+<div class="tex">f:M\longrightarrow P</div>
+<p>是模同态。它的核与像分别是</p>
+<div class="tex">\ker f=\{m\in M:f(m)=0\},
+\qquad
+\operatorname{im}f=\{f(m):m\in M\}.</div>
+<p>为什么核决定了该怎样取商？因为</p>
+<div class="tex">\begin{aligned}
+f(m)=f(m')
+&amp;\iff f(m-m')=0\\
+&amp;\iff m-m'\in\ker f.
+\end{aligned}</div>
+<p>这句话非常关键：</p>
+<blockquote>
+<p><strong>两个元素被 <span class="tex">f</span> 映到同一个地方，当且仅当它们相差一个核中的元素。</strong></p>
+</blockquote>
+<p>因此，<span class="tex">f</span> 对元素的区分方式，恰好与商模 <span class="tex">M/\ker f</span> 的区分方式一致。</p>
+<p>于是得到</p>
+<div class="tex">\boxed{M/\ker f\cong\operatorname{im}f}.</div>
+<p>同构不是抽象地“存在”，而是可以直接写出来：</p>
+<div class="tex">\overline f:M/\ker f\longrightarrow\operatorname{im}f,
+\qquad
+\boxed{\overline f(m+\ker f)=f(m)}.</div>
+<p>我们检查这个公式为什么成立。</p>
+<ol>
+<li><strong>良定义</strong>：如果 <span class="tex">m+\ker f=m'+\ker f</span>，就有 <span class="tex">f(m)=f(m')</span>，所以换代表元不会改变结果。</li>
+<li><strong>保持模运算</strong>：例如</li>
+</ol>
+<div class="tex">\overline f\bigl(r(m+\ker f)\bigr)
+   =f(rm)=rf(m).</div>
+<p>   加法也类似。
+3. <strong>单射</strong>：若 <span class="tex">\overline f(m+\ker f)=0</span>，则 <span class="tex">m\in\ker f</span>，所以 <span class="tex">m+\ker f</span> 就是商模的零元。
+4. <strong>满射</strong>：像中的每个元素，本来就能写成 <span class="tex">f(m)</span>。</p>
+<p>这个关系可以画成交换图：</p>
+<div class="diagram"><img src="figures/dialogue-09b81d2900b9b751.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    M[&quot;M&quot;] --&gt;|&quot;f₀：m ↦ f(m)&quot;| I[&quot;im f&quot;]
+    M --&gt;|&quot;q：m ↦ m + ker f&quot;| Q[&quot;M / ker f&quot;]
+    Q --&gt;|&quot;f̄：m + ker f ↦ f(m)，同构&quot;| I
+</code></pre></div>
+<p>这里：</p>
+<ul>
+<li><span class="tex">f_0:M\to\operatorname{im}f</span> 是把 <span class="tex">f</span> 的陪域限制为它的像。</li>
+<li><span class="tex">q:M\to M/\ker f</span> 是取陪集的商映射。</li>
+<li><span class="tex">\overline f</span> 是上面构造的同构。</li>
+</ul>
+<p>交换性就是</p>
+<div class="tex">f_0=\overline f\circ q.</div>
+<p>直接把 <span class="tex">m</span> 映到 <span class="tex">f(m)</span>，与先取陪集、再映到 <span class="tex">f(m)</span>，结果相同。</p>
+<p>例如，把整数看作 <span class="tex">\mathbb Z</span>-模，取</p>
+<div class="tex">f:\mathbb Z\longrightarrow\mathbb Z/4\mathbb Z,
+\qquad
+n\longmapsto n+4\mathbb Z.</div>
+<p>它的核是 <span class="tex">4\mathbb Z</span>，而且满射。因此</p>
+<div class="tex">\mathbb Z/4\mathbb Z\cong\operatorname{im}f
+=\mathbb Z/4\mathbb Z.</div>
+<p>这个例子中，<span class="tex">1</span> 和 <span class="tex">5</span> 的像相同，原因正是它们相差的 <span class="tex">4</span> 属于核。</p>
+<p>注意：一般情况下结论是与 <strong><span class="tex">\operatorname{im}f</span></strong> 同构；只有当 <span class="tex">f</span> 满射时，才有</p>
+<div class="tex">M/\ker f\cong P.</div>
+<hr>
+<p><strong>第二同构定理说：把 <span class="tex">A+B</span> 中的 <span class="tex">B</span> 除掉，等于把 <span class="tex">A</span> 中的 <span class="tex">A\cap B</span> 除掉。</strong></p>
+<p>设 <span class="tex">A,B</span> 是 <span class="tex">M</span> 的两个子模。它们不必互相包含。</p>
+<p>回忆</p>
+<div class="tex">A+B=\{a+b:a\in A,\ b\in B\}.</div>
+<p>在 <span class="tex">(A+B)/B</span> 中，所有 <span class="tex">B</span> 中的元素都变成零，所以</p>
+<div class="tex">(a+b)+B=a+B.</div>
+<p>因此，<strong>这个商模中的每个元素，都可以用 <span class="tex">A</span> 中的元素来代表。</strong></p>
+<p>但 <span class="tex">A</span> 中不同的元素，也可能给出同一个陪集：</p>
+<div class="tex">a+B=a'+B
+\iff a-a'\in B.</div>
+<p>由于 <span class="tex">a,a'\in A</span>，它们的差本来就在 <span class="tex">A</span> 中，于是</p>
+<div class="tex">a+B=a'+B
+\iff a-a'\in A\cap B.</div>
+<p>这正好给出</p>
+<div class="tex">\boxed{A/(A\cap B)\cong(A+B)/B}.</div>
+<p>对应的同构是</p>
+<div class="tex">\boxed{a+(A\cap B)\longmapsto a+B}.</div>
+<p>证明可以直接使用第一同构定理。构造</p>
+<div class="tex">g:A\longrightarrow(A+B)/B,
+\qquad
+g(a)=a+B.</div>
+<p>由刚才的讨论：</p>
+<ul>
+<li><span class="tex">g</span> 满射，因为 <span class="tex">(a+b)+B=a+B</span>。</li>
+<li><span class="tex">\ker g=A\cap B</span>，因为</li>
+</ul>
+<div class="tex">g(a)=0
+  \iff a\in B,</div>
+<p>  而定义域已经要求 <span class="tex">a\in A</span>。</p>
+<p>所以第一同构定理立即给出所需结论。</p>
+<div class="diagram"><img src="figures/dialogue-0c6efff34644a1c0.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;A&quot;] --&gt;|&quot;g：a ↦ a + B&quot;| T[&quot;(A + B) / B&quot;]
+    A --&gt;|&quot;q：a ↦ a + (A ∩ B)&quot;| Q[&quot;A / (A ∩ B)&quot;]
+    Q --&gt;|&quot;ḡ：a + (A ∩ B) ↦ a + B，同构&quot;| T
+</code></pre></div>
+<p>图中的 <span class="tex">q</span> 是商映射，<span class="tex">g</span> 把 <span class="tex">A</span> 中的元素送入 <span class="tex">(A+B)/B</span>，而 <span class="tex">\overline g</span> 是诱导的同构。交换性是</p>
+<div class="tex">g=\overline g\circ q.</div>
+<p>继续用整数模作例子，取</p>
+<div class="tex">A=4\mathbb Z,\qquad B=6\mathbb Z.</div>
+<p>那么</p>
+<div class="tex">A+B=2\mathbb Z,\qquad A\cap B=12\mathbb Z.</div>
+<p>这里：</p>
+<ul>
+<li><span class="tex">4\mathbb Z+6\mathbb Z=2\mathbb Z</span>，因为所有这样的和都是偶数，并且 <span class="tex">2=6-4</span>。</li>
+<li><span class="tex">4\mathbb Z\cap6\mathbb Z=12\mathbb Z</span>，因为同时被 <span class="tex">4</span> 和 <span class="tex">6</span> 整除，等价于被 <span class="tex">12</span> 整除。</li>
+</ul>
+<p>第二同构定理给出</p>
+<div class="tex">\boxed{4\mathbb Z/12\mathbb Z\cong2\mathbb Z/6\mathbb Z}.</div>
+<p>具体对应是：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">4\mathbb Z/12\mathbb Z</span> 中的元素</th>
+<th><span class="tex">2\mathbb Z/6\mathbb Z</span> 中的元素</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0+12\mathbb Z</span></td>
+<td><span class="tex">0+6\mathbb Z</span></td>
+</tr>
+<tr>
+<td><span class="tex">4+12\mathbb Z</span></td>
+<td><span class="tex">4+6\mathbb Z</span></td>
+</tr>
+<tr>
+<td><span class="tex">8+12\mathbb Z</span></td>
+<td><span class="tex">8+6\mathbb Z=2+6\mathbb Z</span></td>
+</tr>
+</tbody></table></div>
+<p>两边都有三个元素。但定理比“元素个数相同”更强：上面的对应保持模运算。</p>
+<hr>
+<p><strong>第三同构定理说：商模再取商，可以合并成一次取商。</strong></p>
+<p>设</p>
+<div class="tex">N\subseteq L\subseteq M</div>
+<p>都是子模。</p>
+<p>先取商 <span class="tex">M/N</span>。由于 <span class="tex">N\subseteq L</span>，可以把</p>
+<div class="tex">L/N=\{\ell+N:\ell\in L\}</div>
+<p>看成 <span class="tex">M/N</span> 的子模，因此可以继续取商</p>
+<div class="tex">(M/N)/(L/N).</div>
+<p>直观上：</p>
+<ul>
+<li>第一步除以 <span class="tex">N</span>：把相差一个 <span class="tex">N</span> 中元素的元素视为相同。</li>
+<li>第二步除以 <span class="tex">L/N</span>：进一步把来自 <span class="tex">L</span> 的差别也消除。</li>
+<li>因为 <span class="tex">N\subseteq L</span>，最终消除的差别，恰好就是整个 <span class="tex">L</span>。</li>
+</ul>
+<p>所以</p>
+<div class="tex">\boxed{(M/N)/(L/N)\cong M/L}.</div>
+<p>同构公式是</p>
+<div class="tex">\boxed{(m+N)+(L/N)\longmapsto m+L}.</div>
+<p>左边的写法有两层：</p>
+<ul>
+<li><span class="tex">m+N</span> 是 <span class="tex">M/N</span> 中的元素；</li>
+<li><span class="tex">(m+N)+(L/N)</span> 是它在第二次取商后得到的陪集。</li>
+</ul>
+<p>为了证明，构造</p>
+<div class="tex">h:M/N\longrightarrow M/L,
+\qquad
+h(m+N)=m+L.</div>
+<p><strong>这里 <span class="tex">N\subseteq L</span> 非常重要。</strong> 如果 <span class="tex">m+N=m'+N</span>，则</p>
+<div class="tex">m-m'\in N\subseteq L,</div>
+<p>所以 <span class="tex">m+L=m'+L</span>。这保证 <span class="tex">h</span> 不依赖代表元。</p>
+<p>这个映射显然满射，而且</p>
+<div class="tex">\begin{aligned}
+\ker h
+&amp;=\{m+N:m+L=L\}\\
+&amp;=\{m+N:m\in L\}\\
+&amp;=L/N.
+\end{aligned}</div>
+<p>对 <span class="tex">h</span> 使用第一同构定理，就得到第三同构定理。</p>
+<div class="diagram"><img src="figures/dialogue-90dcfce646394900.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    Q[&quot;M / N&quot;] --&gt;|&quot;h：m + N ↦ m + L&quot;| T[&quot;M / L&quot;]
+    Q --&gt;|&quot;p：对 L / N 取商&quot;| D[&quot;(M / N) / (L / N)&quot;]
+    D --&gt;|&quot;h̄：(m + N) + (L / N) ↦ m + L，同构&quot;| T
+</code></pre></div>
+<p>这里 <span class="tex">p</span> 是第二次取商的商映射，<span class="tex">\overline h</span> 是所得同构，交换性是</p>
+<div class="tex">h=\overline h\circ p.</div>
+<p>也就是：从 <span class="tex">m+N</span> 出发，直接送到 <span class="tex">m+L</span>，与再取一次商后沿同构过去，结果相同。</p>
+<p>例如，取</p>
+<div class="tex">M=\mathbb Z,\qquad N=12\mathbb Z,\qquad L=4\mathbb Z.</div>
+<p>注意包含关系是</p>
+<div class="tex">12\mathbb Z\subseteq4\mathbb Z\subseteq\mathbb Z.</div>
+<p>第三同构定理给出</p>
+<div class="tex">\boxed{
+(\mathbb Z/12\mathbb Z)/(4\mathbb Z/12\mathbb Z)
+\cong\mathbb Z/4\mathbb Z
+}.</div>
+<p>在模 <span class="tex">12</span> 的整数中，第二次取商把相差 <span class="tex">0,4,8</span> 的元素归为同一类：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>第二次取商后的一类，以模 <span class="tex">12</span> 的代表元表示</th>
+<th>对应的模 <span class="tex">4</span> 余数类</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\{0,4,8\}</span></td>
+<td><span class="tex">0+4\mathbb Z</span></td>
+</tr>
+<tr>
+<td><span class="tex">\{1,5,9\}</span></td>
+<td><span class="tex">1+4\mathbb Z</span></td>
+</tr>
+<tr>
+<td><span class="tex">\{2,6,10\}</span></td>
+<td><span class="tex">2+4\mathbb Z</span></td>
+</tr>
+<tr>
+<td><span class="tex">\{3,7,11\}</span></td>
+<td><span class="tex">3+4\mathbb Z</span></td>
+</tr>
+</tbody></table></div>
+<p>这就具体展示了为什么“两次取商”最终得到模 <span class="tex">4</span> 的结构。</p>
+<hr>
+<p>三个定理的证明其实有同一个方法：<strong>构造一个合适的满同态，再计算它的核。</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>想得到的结论</th>
+<th>构造的满同态</th>
+<th>它的核</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一同构定理</td>
+<td><span class="tex">M\to\operatorname{im}f,\ m\mapsto f(m)</span></td>
+<td><span class="tex">\ker f</span></td>
+</tr>
+<tr>
+<td>第二同构定理</td>
+<td><span class="tex">A\to(A+B)/B,\ a\mapsto a+B</span></td>
+<td><span class="tex">A\cap B</span></td>
+</tr>
+<tr>
+<td>第三同构定理</td>
+<td><span class="tex">M/N\to M/L,\ m+N\mapsto m+L</span></td>
+<td><span class="tex">L/N</span></td>
+</tr>
+</tbody></table></div>
+<p>所以学习时，最值得掌握的是第一同构定理背后的判断：</p>
+<div class="tex">\boxed{\text{哪些元素会被映成零？哪些元素会被映到同一个地方？}}</div>
+<p>最后用第二同构定理检查一下理解：如果 <span class="tex">A\cap B=\{0\}</span>，那么公式简化为</p>
+<div class="tex">(A+B)/B\cong A.</div>
+<p>你可以试着解释：<strong>为什么这时除掉 <span class="tex">B</span>，不会把 <span class="tex">A</span> 中任何两个不同的元素合并？</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>解释直和与直积</p>
+<p><strong>回答</strong></p>
+<p>在模论中，<strong>直积允许每个分量任意取值；直和要求只有有限多个分量非零。</strong></p>
+<p>因此：</p>
+<ul>
+<li><strong>有限个模时，直和与直积自然同构。</strong></li>
+<li><strong>无限多个模时，两者通常不同。</strong></li>
+</ul>
+<p>此外，“子模的和是直和”还强调：<strong>每个元素的分解是唯一的。</strong> 我们把这些关系逐步讲清楚。</p>
+<hr>
+<p>先从两个模开始。设 <span class="tex">A,B</span> 都是 <span class="tex">R</span>-模，我们想把它们组合成一个新的模。</p>
+<p>最直接的办法，是让新元素同时记录一个 <span class="tex">A</span> 中的元素和一个 <span class="tex">B</span> 中的元素：</p>
+<div class="tex">(a,b),\qquad a\in A,\ b\in B.</div>
+<p>把所有这样的有序对放在一起，得到<strong>直积</strong></p>
+<div class="tex">A\times B=\{(a,b):a\in A,\ b\in B\}.</div>
+<p>运算按分量进行：</p>
+<div class="tex">(a,b)+(a',b')=(a+a',b+b'),</div>
+<div class="tex">r(a,b)=(ra,rb),\qquad r\in R.</div>
+<p>例如，把 <span class="tex">\mathbb Z</span> 看成 <span class="tex">\mathbb Z</span>-模，则</p>
+<div class="tex">\mathbb Z\times\mathbb Z</div>
+<p>就是所有整数对组成的模：</p>
+<div class="tex">(2,3)+(-1,4)=(1,7),\qquad
+5(2,3)=(10,15).</div>
+<p>对于两个模，<strong>外直和 <span class="tex">A\oplus B</span> 也可以用完全相同的有序对和运算来构造</strong>，所以有自然同构</p>
+<div class="tex">\boxed{A\oplus B\cong A\times B}.</div>
+<p>很多教材在采用相同的具体构造时，直接把它们看成同一个模。为什么还要保留两种名称？区别在无限多个模时就显现了。</p>
+<hr>
+<p><strong>考虑无限多个模时，直和增加了“有限支撑”的限制。</strong></p>
+<p>设有一族 <span class="tex">R</span>-模</p>
+<div class="tex">(M_i)_{i\in I},</div>
+<p>其中 <span class="tex">I</span> 是指标集，可以有限，也可以无限。</p>
+<p>它们的<strong>直积</strong>定义为</p>
+<div class="tex">\boxed{
+\prod_{i\in I}M_i
+=
+\{(m_i)_{i\in I}:m_i\in M_i\}.
+}</div>
+<p>一个元素需要为每个位置 <span class="tex">i</span> 指定一个分量 <span class="tex">m_i</span>，分量可以有无限多个非零。</p>
+<p>它们的<strong>直和</strong>定义为</p>
+<div class="tex">\boxed{
+\bigoplus_{i\in I}M_i
+=
+\left\{
+(m_i)_{i\in I}\in\prod_{i\in I}M_i:
+\text{只有有限多个 }m_i\ne0
+\right\}.
+}</div>
+<p>这里，“支撑”指非零分量所在位置的集合：</p>
+<div class="tex">\operatorname{supp}(m)
+=\{i\in I:m_i\ne0\}.</div>
+<p>所以直和中的元素也称为<strong>有限支撑的元素族</strong>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>直观说法</th>
+<th>数学表达</th>
+<th>条件的作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每个位置放一个对应模中的元素</td>
+<td><span class="tex">m_i\in M_i</span></td>
+<td>指定各分量的取值范围</td>
+</tr>
+<tr>
+<td>直积允许任意多个位置非零</td>
+<td><span class="tex">(m_i)\in\prod_iM_i</span></td>
+<td>不限制支撑大小</td>
+</tr>
+<tr>
+<td>直和只允许有限多个位置非零</td>
+<td><span class="tex">\operatorname{supp}(m)</span> 有限</td>
+<td>保证元素可写成有限个分量之和</td>
+</tr>
+<tr>
+<td>加法、标量乘法都逐分量进行</td>
+<td><span class="tex">(m_i)+(n_i)=(m_i+n_i)</span>，<span class="tex">r(m_i)=(rm_i)</span></td>
+<td>赋予它们模结构</td>
+</tr>
+</tbody></table></div>
+<p>直和确实是直积的子模：两个有限支撑元素相加，非零位置仍然只可能出现在有限多个位置；标量乘法也不会引入新的非零位置。因此有自然包含</p>
+<div class="tex">\bigoplus_{i\in I}M_i
+\subseteq
+\prod_{i\in I}M_i.</div>
+<p>如果 <span class="tex">I</span> 有限，那么每个元素自动只有有限多个非零分量，限制不起作用。这就是有限直和与有限直积一致的原因。</p>
+<hr>
+<p><strong>用整数序列，就能直接看见无限直和与无限直积的区别。</strong></p>
+<p>考虑可数多个 <span class="tex">\mathbb Z</span>：</p>
+<div class="tex">\prod_{n=1}^{\infty}\mathbb Z
+\qquad\text{和}\qquad
+\bigoplus_{n=1}^{\infty}\mathbb Z.</div>
+<p>前者是<strong>所有整数序列</strong>，后者是<strong>只有有限项非零的整数序列</strong>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>序列</th>
+<th>属于直积？</th>
+<th>属于直和？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">(3,0,-2,0,0,\ldots)</span></td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><span class="tex">(0,0,0,\ldots)</span></td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><span class="tex">(1,1,1,1,\ldots)</span></td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td><span class="tex">(1,2,3,4,\ldots)</span></td>
+<td>是</td>
+<td>否</td>
+</tr>
+</tbody></table></div>
+<p>令</p>
+<div class="tex">e_1=(1,0,0,\ldots),\qquad
+e_2=(0,1,0,\ldots),\quad\ldots</div>
+<p>那么直和中的每个元素都能唯一写成</p>
+<div class="tex">a_1e_1+\cdots+a_ke_k</div>
+<p>这样的有限和，其中允许某些 <span class="tex">a_i=0</span>。</p>
+<p>但 <span class="tex">(1,1,1,\ldots)</span> 无法写成有限多个 <span class="tex">e_i</span> 的线性组合。</p>
+<p>这里要特别注意：<strong>直积中的无限序列，本身是一个元素，不需要解释成某个无穷级数的和。</strong> 普通模没有预先定义无穷求和或收敛，所以不能直接把它当作</p>
+<div class="tex">e_1+e_2+e_3+\cdots</div>
+<p>来运算。</p>
+<hr>
+<p><strong>“两个子模的和是直和”，强调的是分解唯一。</strong></p>
+<p>前面我们把多个模组合成一个新模，这叫<strong>外直和</strong>。</p>
+<p>现在换一个情形：<span class="tex">A,B</span> 已经是同一个模 <span class="tex">M</span> 的子模。我们希望每个 <span class="tex">m\in M</span> 都能唯一写成</p>
+<div class="tex">m=a+b,\qquad a\in A,\ b\in B.</div>
+<p>如果可以，就称 <span class="tex">M</span> 是 <span class="tex">A,B</span> 的<strong>内直和</strong>，记作</p>
+<div class="tex">M=A\oplus B.</div>
+<p>对于两个子模，等价条件是</p>
+<div class="tex">\boxed{
+M=A+B
+\quad\text{且}\quad
+A\cap B=\{0\}.
+}</div>
+<p>这两个条件分工不同：</p>
+<ul>
+<li><span class="tex">M=A+B</span>：保证分解<strong>存在</strong>。</li>
+<li><span class="tex">A\cap B=\{0\}</span>：保证分解<strong>唯一</strong>。</li>
+</ul>
+<p>为什么交为零能保证唯一？假设</p>
+<div class="tex">a+b=a'+b',</div>
+<p>则</p>
+<div class="tex">a-a'=b'-b.</div>
+<p>左边属于 <span class="tex">A</span>，右边属于 <span class="tex">B</span>，所以这个共同元素属于 <span class="tex">A\cap B</span>。若交只有零，就有</p>
+<div class="tex">a=a',\qquad b=b'.</div>
+<p>例如，在实向量空间 <span class="tex">\mathbb R^2</span> 中，取</p>
+<div class="tex">A=\{(x,0):x\in\mathbb R\},\qquad
+B=\{(0,y):y\in\mathbb R\}.</div>
+<p>每个向量唯一分解为</p>
+<div class="tex">(x,y)=(x,0)+(0,y),</div>
+<p>所以</p>
+<div class="tex">\mathbb R^2=A\oplus B.</div>
+<p>更一般地，对于多个子模 <span class="tex">M_i\subseteq M</span>，内直和要求：</p>
+<blockquote>
+<p>每个 <span class="tex">m\in M</span> 都能唯一写成有限和 <span class="tex">\sum_i m_i</span>，其中 <span class="tex">m_i\in M_i</span>。</p>
+</blockquote>
+<p><strong>三个及以上子模时，仅仅“两两交为零”并不足以保证是直和。</strong> 例如平面中的 <span class="tex">x</span> 轴、<span class="tex">y</span> 轴与直线 <span class="tex">y=x</span>，两两交为零，但</p>
+<div class="tex">(1,1)=(1,0)+(0,1)</div>
+<p>让分解不再唯一。</p>
+<hr>
+<p><strong>内直和与外直和，通过一个自然映射联系起来。</strong></p>
+<p>对 <span class="tex">M</span> 的两个子模 <span class="tex">A,B</span>，构造</p>
+<div class="tex">s:A\oplus B\longrightarrow A+B,
+\qquad
+s(a,b)=a+b.</div>
+<p>这里定义域是外直和：它的元素是有序对。</p>
+<p>这个映射总是满射。它的核为</p>
+<div class="tex">\ker s
+=
+\{(c,-c):c\in A\cap B\}.</div>
+<p>于是，你刚学过的第一同构定理给出</p>
+<div class="tex">\boxed{
+\frac{A\oplus B}{\{(c,-c):c\in A\cap B\}}
+\cong A+B.
+}</div>
+<p>特别地，若 <span class="tex">A\cap B=\{0\}</span>，那么 <span class="tex">s</span> 就是同构。这解释了：</p>
+<blockquote>
+<p><strong>当分解唯一时，内部的“元素相加”与外部的“记录各分量”描述的是同一个模结构。</strong></p>
+</blockquote>
+<hr>
+<p><strong>从同态来看，直积与直和分别解决两个方向相反的问题。</strong></p>
+<p>这也是两个名称在有限情形下仍然值得保留的原因。</p>
+<p>对于直积，问题是：<strong>已经知道一个元素在每个分量中的像，能否把这些像收集起来？</strong></p>
+<p>设 <span class="tex">X</span> 是任意 <span class="tex">R</span>-模，并且对每个 <span class="tex">i</span> 都给定同态</p>
+<div class="tex">f_i:X\longrightarrow M_i.</div>
+<p>那么存在唯一同态</p>
+<div class="tex">f:X\longrightarrow\prod_iM_i,
+\qquad
+f(x)=(f_i(x))_{i\in I}.</div>
+<div class="diagram"><img src="figures/dialogue-7a84f3d747f92a1d.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    X[&quot;X&quot;] --&gt;|&quot;f：收集所有分量，唯一&quot;| P[&quot;∏ Mᵢ&quot;]
+    P --&gt;|&quot;πᵢ：取第 i 个分量&quot;| M[&quot;Mᵢ&quot;]
+    X --&gt;|&quot;fᵢ：给定的同态&quot;| M
+</code></pre></div>
+<p>图中 <span class="tex">\pi_i:\prod_jM_j\to M_i</span> 是投影。对每个 <span class="tex">i</span>，都有</p>
+<div class="tex">\pi_i\circ f=f_i.</div>
+<p>也就是说，先收集所有像，再取第 <span class="tex">i</span> 个分量，与直接应用 <span class="tex">f_i</span> 相同。所有分量都被指定后，<span class="tex">f</span> 也就被唯一确定。</p>
+<p>对于直和，问题反过来：<strong>已经知道每个分量怎样映到同一个模，能否把它们合并起来？</strong></p>
+<p>设 <span class="tex">X</span> 是任意 <span class="tex">R</span>-模，并且对每个 <span class="tex">i</span> 都给定同态</p>
+<div class="tex">g_i:M_i\longrightarrow X.</div>
+<p>那么存在唯一同态</p>
+<div class="tex">g:\bigoplus_iM_i\longrightarrow X,
+\qquad
+\boxed{g((m_i))=\sum_i g_i(m_i)}.</div>
+<p>这个公式有意义，正是因为 <span class="tex">(m_i)</span> 只有有限多个分量非零，右边实际上是有限和。</p>
+<div class="diagram"><img src="figures/dialogue-108fc0be285b9a42.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    M[&quot;Mᵢ&quot;] --&gt;|&quot;ιᵢ：放入第 i 个位置，其余为零&quot;| S[&quot;⊕ Mᵢ&quot;]
+    S --&gt;|&quot;g：合并各分量的像，唯一&quot;| X[&quot;X&quot;]
+    M --&gt;|&quot;gᵢ：给定的同态&quot;| X
+</code></pre></div>
+<p>这里 <span class="tex">\iota_i:M_i\to\bigoplus_jM_j</span> 是自然嵌入。对每个 <span class="tex">i</span>，都有</p>
+<div class="tex">g\circ\iota_i=g_i.</div>
+<p>先把元素放入直和的第 <span class="tex">i</span> 个位置，再应用 <span class="tex">g</span>，与直接应用 <span class="tex">g_i</span> 相同。又因为直和中的每个元素都是这些分量的有限和，所以 <span class="tex">g</span> 被唯一确定。</p>
+<p>这两个性质分别称为直积和直和的<strong>万有性质</strong>。</p>
+<p>最后可以用一个小问题检查理解：令所有分量都是 <span class="tex">\mathbb Z</span>，并让每个</p>
+<div class="tex">g_i:\mathbb Z\to\mathbb Z</div>
+<p>都是恒等映射。它们诱导的同态是</p>
+<div class="tex">g:\bigoplus_{i=1}^{\infty}\mathbb Z\longrightarrow\mathbb Z,
+\qquad
+(a_i)\longmapsto\sum_i a_i.</div>
+<p>这个公式为什么在直和上总有意义，却不能直接用于直积中的 <span class="tex">(1,1,1,\ldots)</span>？关键就在于：<strong>前者只需有限求和，后者需要额外定义的无穷求和。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>直和与直积的万有性质，没明白</p>
+<p><strong>回答</strong></p>
+<p>这里最容易卡住的是：<strong>“存在唯一的映射”到底是指什么映射？又为什么唯一？</strong></p>
+<p>先把“万有性质”翻译成一句普通话：</p>
+<blockquote>
+<p><strong>给定一些映射后，能不能把它们组合成一个映射，并且组合方式只有一种？</strong></p>
+</blockquote>
+<p>直积与直和，分别对应两种组合方式。我们先只看两个模，用具体数字算出来。</p>
+<hr>
+<p><strong>先看直积：把“两个输出”打包成“一个有序对输出”。</strong></p>
+<p>假设有两个同态：</p>
+<div class="tex">f_1:\mathbb Z\to\mathbb Z,\qquad f_1(n)=2n,</div>
+<div class="tex">f_2:\mathbb Z\to\mathbb Z,\qquad f_2(n)=3n.</div>
+<p>它们接收同一个输入，但分别给出一个输出。例如输入 <span class="tex">5</span> 时：</p>
+<div class="tex">f_1(5)=10,\qquad f_2(5)=15.</div>
+<p>现在我们希望把这两个结果一起输出。自然定义</p>
+<div class="tex">f:\mathbb Z\longrightarrow\mathbb Z\times\mathbb Z,
+\qquad
+\boxed{f(n)=(2n,3n)}.</div>
+<p>比如</p>
+<div class="tex">f(5)=(10,15).</div>
+<p>为了表达“这个新映射保留了原来的两个输出”，引入两个<strong>投影映射</strong>：</p>
+<div class="tex">p_1(a,b)=a,\qquad p_2(a,b)=b.</div>
+<p>它们都是从 <span class="tex">\mathbb Z\times\mathbb Z</span> 到 <span class="tex">\mathbb Z</span> 的同态，分别提取第一、第二个分量。</p>
+<p>我们的要求就是</p>
+<div class="tex">\boxed{p_1\circ f=f_1,\qquad p_2\circ f=f_2}.</div>
+<p>意思是：</p>
+<ul>
+<li>打包之后取出第一项，必须得到原来的 <span class="tex">f_1</span>。</li>
+<li>打包之后取出第二项，必须得到原来的 <span class="tex">f_2</span>。</li>
+</ul>
+<p><strong>为什么这样的 <span class="tex">f</span> 唯一？</strong></p>
+<p>假设另一个映射 <span class="tex">h</span> 也满足要求。那么对每个 <span class="tex">n</span>：</p>
+<ul>
+<li><span class="tex">h(n)</span> 的第一项必须是 <span class="tex">2n</span>；</li>
+<li><span class="tex">h(n)</span> 的第二项必须是 <span class="tex">3n</span>。</li>
+</ul>
+<p>所以只能有</p>
+<div class="tex">h(n)=(2n,3n)=f(n).</div>
+<p>有序对的两个分量都确定了，有序对本身就确定了。这就是唯一性的来源。</p>
+<p>把整数换成任意 <span class="tex">R</span>-模，就得到正式陈述：</p>
+<blockquote>
+<p>对任意 <span class="tex">R</span>-模 <span class="tex">X</span>，以及任意给定的同态</p>
+</blockquote>
+<div class="tex">&gt; f_1:X\to A,\qquad f_2:X\to B,
+&gt;</div>
+<blockquote>
+<p>存在唯一同态</p>
+</blockquote>
+<div class="tex">&gt; f:X\to A\times B
+&gt;</div>
+<blockquote>
+<p>满足 <span class="tex">p_1\circ f=f_1</span>、<span class="tex">p_2\circ f=f_2</span>。</p>
+</blockquote>
+<p>这个唯一同态就是</p>
+<div class="tex">\boxed{f(x)=(f_1(x),f_2(x))}.</div>
+<div class="diagram"><img src="figures/dialogue-2e3e5ed58bc723ed.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    X[&quot;X：共同的输入来源&quot;] --&gt;|&quot;f：待构造，唯一&quot;| P[&quot;A × B&quot;]
+    P --&gt;|&quot;p₁：取第一项&quot;| A[&quot;A&quot;]
+    P --&gt;|&quot;p₂：取第二项&quot;| B[&quot;B&quot;]
+    X --&gt;|&quot;f₁：已给定&quot;| A
+    X --&gt;|&quot;f₂：已给定&quot;| B
+</code></pre></div>
+<p>图中的两条路径必须给出相同结果。例如从 <span class="tex">X</span> 到 <span class="tex">A</span>，直接走 <span class="tex">f_1</span>，与先走 <span class="tex">f</span>、再走 <span class="tex">p_1</span>，结果相同。这就是“图交换”。</p>
+<hr>
+<p><strong>再看直和：把“分别定义的两个规则”合并成“处理两个分量的一个规则”。</strong></p>
+<p>仍然用整数，但现在给定的映射所扮演的角色变了：</p>
+<div class="tex">g_1:\mathbb Z\to\mathbb Z,\qquad g_1(a)=2a,</div>
+<div class="tex">g_2:\mathbb Z\to\mathbb Z,\qquad g_2(b)=3b.</div>
+<p>这里，第一个规则处理来自第一个模的元素，第二个规则处理来自第二个模的元素；它们的输出落在同一个模里。</p>
+<p>我们想构造一个同态</p>
+<div class="tex">g:\mathbb Z\oplus\mathbb Z\longrightarrow\mathbb Z,</div>
+<p>让它在两个分量上分别遵守给定的规则：</p>
+<div class="tex">g(a,0)=2a,\qquad g(0,b)=3b.</div>
+<p>那么 <span class="tex">g(a,b)</span> 应该是多少？</p>
+<p>因为</p>
+<div class="tex">(a,b)=(a,0)+(0,b),</div>
+<p>而同态必须保持加法，所以</p>
+<div class="tex">\begin{aligned}
+g(a,b)
+&amp;=g(a,0)+g(0,b)\\
+&amp;=2a+3b.
+\end{aligned}</div>
+<p>因此只能定义为</p>
+<div class="tex">\boxed{g(a,b)=2a+3b}.</div>
+<p>这个公式确实给出一个同态，所以它存在；而推导表明任何符合要求的同态都只能这样取值，所以它唯一。</p>
+<p>为了正式表达“在两个分量上分别遵守规则”，引入两个<strong>自然嵌入</strong>：</p>
+<div class="tex">\iota_1:A\to A\oplus B,\qquad a\mapsto(a,0),</div>
+<div class="tex">\iota_2:B\to A\oplus B,\qquad b\mapsto(0,b).</div>
+<p>于是直和的万有性质是：</p>
+<blockquote>
+<p>对任意 <span class="tex">R</span>-模 <span class="tex">X</span>，以及任意给定的同态</p>
+</blockquote>
+<div class="tex">&gt; g_1:A\to X,\qquad g_2:B\to X,
+&gt;</div>
+<blockquote>
+<p>存在唯一同态</p>
+</blockquote>
+<div class="tex">&gt; g:A\oplus B\to X
+&gt;</div>
+<blockquote>
+<p>满足 <span class="tex">g\circ\iota_1=g_1</span>、<span class="tex">g\circ\iota_2=g_2</span>。</p>
+</blockquote>
+<p>这个唯一同态就是</p>
+<div class="tex">\boxed{g(a,b)=g_1(a)+g_2(b)}.</div>
+<div class="diagram"><img src="figures/dialogue-745231d18fa614ef.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;A&quot;] --&gt;|&quot;ι₁：a ↦ (a,0)&quot;| S[&quot;A ⊕ B&quot;]
+    B[&quot;B&quot;] --&gt;|&quot;ι₂：b ↦ (0,b)&quot;| S
+    S --&gt;|&quot;g：待构造，唯一&quot;| X[&quot;X：共同的输出目标&quot;]
+    A --&gt;|&quot;g₁：已给定&quot;| X
+    B --&gt;|&quot;g₂：已给定&quot;| X
+</code></pre></div>
+<p>例如从 <span class="tex">A</span> 到 <span class="tex">X</span>，直接应用 <span class="tex">g_1</span>，与先嵌入直和、再应用 <span class="tex">g</span>，结果相同：</p>
+<div class="tex">g(\iota_1(a))=g(a,0)=g_1(a).</div>
+<hr>
+<p><strong>把这两种构造并排看，区别就在箭头的方向。</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>直积的万有性质</th>
+<th>直和的万有性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已知映射</td>
+<td><span class="tex">X\to A</span>、<span class="tex">X\to B</span></td>
+<td><span class="tex">A\to X</span>、<span class="tex">B\to X</span></td>
+</tr>
+<tr>
+<td>要构造的映射</td>
+<td><span class="tex">X\to A\times B</span></td>
+<td><span class="tex">A\oplus B\to X</span></td>
+</tr>
+<tr>
+<td>构造公式</td>
+<td><span class="tex">x\mapsto(f_1(x),f_2(x))</span></td>
+<td><span class="tex">(a,b)\mapsto g_1(a)+g_2(b)</span></td>
+</tr>
+<tr>
+<td>为什么唯一？</td>
+<td>所有输出分量已经确定</td>
+<td>每个元素都是两个嵌入分量之和，其像已被确定</td>
+</tr>
+</tbody></table></div>
+<p>特别注意：<strong>“唯一”始终带着条件。</strong></p>
+<p>它不是说从 <span class="tex">X</span> 到 <span class="tex">A\times B</span> 只有一个同态，而是说：</p>
+<blockquote>
+<p>在 <span class="tex">f_1,f_2</span> 已经给定，并且要求投影后还原它们的前提下，只有一个符合要求的同态。</p>
+</blockquote>
+<p>“万有”则强调：这件事对<strong>任意 <span class="tex">X</span></strong>、<strong>任意给定的那组同态</strong>都成立，不局限于刚才乘以 <span class="tex">2</span>、乘以 <span class="tex">3</span> 的例子。</p>
+<hr>
+<p><strong>无限多个模时，这两种构造也解释了为什么要区分直积和直和。</strong></p>
+<p>对于直积，给定所有</p>
+<div class="tex">f_i:X\to M_i,</div>
+<p>只需把结果收集成一个元素族：</p>
+<div class="tex">f(x)=(f_i(x))_{i\in I}.</div>
+<p>各分量有无限多个非零也没关系，因为这里不需要求和。</p>
+<p>对于直和，给定所有</p>
+<div class="tex">g_i:M_i\to X,</div>
+<p>合并规则是</p>
+<div class="tex">g((m_i))=\sum_i g_i(m_i).</div>
+<p><strong>有限支撑保证右边实际上是有限和。</strong> 而且</p>
+<div class="tex">(m_i)=\sum_i\iota_i(m_i)</div>
+<p>也是有限和，所以各分量上的规则足以唯一决定整个映射。</p>
+<p>你可以用这两个小计算检查自己是否抓住了区别：</p>
+<ul>
+<li>直积：若 <span class="tex">f_1(5)=10</span>、<span class="tex">f_2(5)=15</span>，那么打包后的 <span class="tex">f(5)</span> 必须是 <strong><span class="tex">(10,15)</span></strong>。</li>
+<li>直和：若 <span class="tex">g_1(2)=4</span>、<span class="tex">g_2(3)=9</span>，那么合并后的 <span class="tex">g(2,3)</span> 必须是 <strong><span class="tex">4+9=13</span></strong>。</li>
+</ul>
+<hr>
+<p><strong>提问</strong></p>
+<p>范畴论里的直和和直积怎么定义的</p>
+<p><strong>回答</strong></p>
+<p>在范畴论中，基本概念叫做<strong>积（product）<strong>和</strong>余积（coproduct）</strong>。</p>
+<p>在模范畴里：</p>
+<ul>
+<li><strong>积就是模的直积。</strong></li>
+<li><strong>余积就是模的直和。</strong></li>
+</ul>
+<p>而“直和”在一般范畴中还可能特指<strong>双积（biproduct）</strong>，这一点最后说明。</p>
+<p>范畴论的做法是：<strong>先不规定对象里面有哪些元素，而是用“它与其他对象之间的态射应满足什么性质”来定义它。</strong></p>
+<hr>
+<p><strong>积的定义：所有“同时映向各个对象”的态射，都能唯一地通过它。</strong></p>
+<p>设 <span class="tex">\mathcal C</span> 是一个范畴，<span class="tex">(A_i)_{i\in I}</span> 是其中一族对象，<span class="tex">I</span> 是指标集。</p>
+<p>这族对象的<strong>积</strong>，由以下数据组成：</p>
+<ol>
+<li>一个对象 <span class="tex">P</span>；</li>
+<li>对每个 <span class="tex">i\in I</span>，一个态射</li>
+</ol>
+<div class="tex">\pi_i:P\longrightarrow A_i,</div>
+<p>   称为投影。</p>
+<p>这些数据必须满足：</p>
+<blockquote>
+<p>对任意对象 <span class="tex">X</span>，以及任意一族态射</p>
+</blockquote>
+<div class="tex">&gt; f_i:X\longrightarrow A_i,
+&gt;</div>
+<blockquote>
+<p>都存在唯一态射</p>
+</blockquote>
+<div class="tex">&gt; u:X\longrightarrow P,
+&gt;</div>
+<blockquote>
+<p>使得对每个 <span class="tex">i\in I</span>，都有</p>
+</blockquote>
+<div class="tex">&gt; \boxed{\pi_i\circ u=f_i}.
+&gt;</div>
+<div class="diagram"><img src="figures/dialogue-5491d35b7dbc9611.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    X[&quot;任意对象 X&quot;] --&gt;|&quot;u：存在且唯一&quot;| P[&quot;积对象 P&quot;]
+    P --&gt;|&quot;πᵢ：给定的投影&quot;| A[&quot;Aᵢ&quot;]
+    X --&gt;|&quot;fᵢ：给定的态射&quot;| A
+</code></pre></div>
+<p>这个图对每个 <span class="tex">i</span> 都要交换：从 <span class="tex">X</span> 出发，直接走 <span class="tex">f_i</span>，与先走 <span class="tex">u</span>、再走 <span class="tex">\pi_i</span>，结果相同。</p>
+<p>注意哪些东西是先给定的：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>所扮演的角色</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">A_i</span></td>
+<td>我们想求积的那族对象</td>
+</tr>
+<tr>
+<td><span class="tex">P,\pi_i</span></td>
+<td>候选的积及其投影</td>
+</tr>
+<tr>
+<td><span class="tex">X,f_i</span></td>
+<td>用来检验候选者的任意对象和态射族</td>
+</tr>
+<tr>
+<td><span class="tex">u</span></td>
+<td>必须存在且唯一的态射</td>
+</tr>
+</tbody></table></div>
+<p>满足这些条件时，记作</p>
+<div class="tex">P=\prod_{i\in I}A_i.</div>
+<p><strong>严格来说，积是“对象连同投影”的结构，而不只是一个孤立的对象。</strong></p>
+<p>在集合范畴 <span class="tex">\mathbf{Set}</span> 中，通常的笛卡尔积就满足这个定义：</p>
+<div class="tex">P=\prod_iA_i,\qquad \pi_i((a_j)_j)=a_i.</div>
+<p>给定所有 <span class="tex">f_i:X\to A_i</span>，唯一可能的 <span class="tex">u</span> 是</p>
+<div class="tex">u(x)=(f_i(x))_{i\in I}.</div>
+<p>但在一般范畴里，未必能谈论这种“元素”。<strong>定义本身只需要对象、态射和复合。</strong></p>
+<hr>
+<p><strong>余积的定义：所有“从各个对象映出”的态射，都能唯一地通过它。</strong></p>
+<p>把积定义中的所有箭头反向，就得到余积。</p>
+<p>这族对象 <span class="tex">(A_i)_{i\in I}</span> 的<strong>余积</strong>，由以下数据组成：</p>
+<ol>
+<li>一个对象 <span class="tex">S</span>；</li>
+<li>对每个 <span class="tex">i\in I</span>，一个态射</li>
+</ol>
+<div class="tex">\iota_i:A_i\longrightarrow S,</div>
+<p>   称为余积的结构态射。</p>
+<p>它们必须满足：</p>
+<blockquote>
+<p>对任意对象 <span class="tex">X</span>，以及任意一族态射</p>
+</blockquote>
+<div class="tex">&gt; g_i:A_i\longrightarrow X,
+&gt;</div>
+<blockquote>
+<p>都存在唯一态射</p>
+</blockquote>
+<div class="tex">&gt; v:S\longrightarrow X,
+&gt;</div>
+<blockquote>
+<p>使得对每个 <span class="tex">i\in I</span>，都有</p>
+</blockquote>
+<div class="tex">&gt; \boxed{v\circ\iota_i=g_i}.
+&gt;</div>
+<div class="diagram"><img src="figures/dialogue-1afc31d0d1a7cae0.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    A[&quot;Aᵢ&quot;] --&gt;|&quot;ιᵢ：给定的结构态射&quot;| S[&quot;余积对象 S&quot;]
+    S --&gt;|&quot;v：存在且唯一&quot;| X[&quot;任意对象 X&quot;]
+    A --&gt;|&quot;gᵢ：给定的态射&quot;| X
+</code></pre></div>
+<p>这个图也对每个 <span class="tex">i</span> 都要交换：直接从 <span class="tex">A_i</span> 走 <span class="tex">g_i</span>，与先走 <span class="tex">\iota_i</span>、再走 <span class="tex">v</span>，结果相同。</p>
+<p>余积通常记作</p>
+<div class="tex">S=\coprod_{i\in I}A_i.</div>
+<p>一般范畴中，不能仅凭这个定义就把 <span class="tex">\iota_i</span> 称为“嵌入”；在集合、模等熟悉的范畴中，它们才有相应的具体嵌入形式。</p>
+<p>对比两个定义：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>积</th>
+<th>余积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自带的态射</td>
+<td><span class="tex">P\to A_i</span></td>
+<td><span class="tex">A_i\to S</span></td>
+</tr>
+<tr>
+<td>任意给定的态射</td>
+<td><span class="tex">X\to A_i</span></td>
+<td><span class="tex">A_i\to X</span></td>
+</tr>
+<tr>
+<td>唯一产生的态射</td>
+<td><span class="tex">X\to P</span></td>
+<td><span class="tex">S\to X</span></td>
+</tr>
+<tr>
+<td>交换条件</td>
+<td><span class="tex">\pi_i u=f_i</span></td>
+<td><span class="tex">v\iota_i=g_i</span></td>
+</tr>
+</tbody></table></div>
+<p>这里“任意”很重要：<strong>不是对某一个 <span class="tex">X</span> 成立就够，而是对每个 <span class="tex">X</span>、每一族相应的态射都成立。</strong></p>
+<hr>
+<p><strong>为什么模的余积恰好是直和？因为有限支撑让所需的态射总能定义。</strong></p>
+<p>在 <span class="tex">R</span>-模范畴 <span class="tex">R\text{-}\mathbf{Mod}</span> 中，取</p>
+<div class="tex">S=\bigoplus_iM_i,</div>
+<p>并定义</p>
+<div class="tex">\iota_i:M_i\longrightarrow S</div>
+<p>为“把元素放在第 <span class="tex">i</span> 个位置，其余位置为零”。</p>
+<p>给定任意一族模同态</p>
+<div class="tex">g_i:M_i\longrightarrow X,</div>
+<p>定义</p>
+<div class="tex">v((m_i))=\sum_i g_i(m_i).</div>
+<p>由于直和元素只有有限多个非零分量，右边是有限和，因此确实定义了一个模同态，而且</p>
+<div class="tex">v\circ\iota_i=g_i.</div>
+<p>又因为每个直和元素都能写成有限和</p>
+<div class="tex">(m_i)=\sum_i\iota_i(m_i),</div>
+<p>任何满足要求的同态都必须有</p>
+<div class="tex">v((m_i))=\sum_i g_i(m_i).</div>
+<p>所以它唯一。</p>
+<p>这就验证了：<strong>模的直和满足余积的定义。</strong></p>
+<p>但换一个范畴，余积的具体形式就可能变：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>范畴</th>
+<th>两个对象的积</th>
+<th>两个对象的余积</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>集合</td>
+<td>笛卡尔积 <span class="tex">A\times B</span></td>
+<td>不交并 <span class="tex">A\sqcup B</span></td>
+</tr>
+<tr>
+<td><span class="tex">R</span>-模</td>
+<td>直积 <span class="tex">A\times B</span></td>
+<td>直和 <span class="tex">A\oplus B</span></td>
+</tr>
+<tr>
+<td>群</td>
+<td>群的直积 <span class="tex">G\times H</span></td>
+<td>自由积 <span class="tex">G*H</span></td>
+</tr>
+</tbody></table></div>
+<p>所以，<strong>余积是一个抽象定义；直和是它在模范畴中的具体实现。</strong></p>
+<hr>
+<p><strong>“直和”还有一种更严格的范畴论含义：双积。</strong></p>
+<p>在模范畴中，对于有限个对象，直和同时满足积与余积的万有性质。</p>
+<p>例如 <span class="tex">A\oplus B</span> 同时有四个自然态射：</p>
+<div class="tex">\iota_A:A\to A\oplus B,\qquad
+\iota_B:B\to A\oplus B,</div>
+<div class="tex">p_A:A\oplus B\to A,\qquad
+p_B:A\oplus B\to B.</div>
+<p>它们满足</p>
+<div class="tex">p_A\iota_A=1_A,\qquad p_B\iota_B=1_B,</div>
+<div class="tex">p_A\iota_B=0,\qquad p_B\iota_A=0,</div>
+<p>以及</p>
+<div class="tex">\boxed{\iota_Ap_A+\iota_Bp_B=1_{A\oplus B}}.</div>
+<p>最后一个公式的意思是：对一个元素先分别取出两个分量，再放回去相加，就得到原元素：</p>
+<div class="tex">(a,0)+(0,b)=(a,b).</div>
+<p>在态射之间可以相加的<strong>加性范畴</strong>中，这种兼容的积与余积结构称为<strong>双积</strong>，通常也记为 <span class="tex">A\oplus B</span>，称作直和。</p>
+<p>因此，阅读时可以这样区分：</p>
+<ul>
+<li>讨论模、向量空间的任意族“直和”时，通常指<strong>余积</strong>。</li>
+<li>讨论加性范畴中的有限“直和”时，通常指<strong>双积</strong>。</li>
+</ul>
+<p>最后再澄清一种唯一性：万有性质中的 <span class="tex">u,v</span> 是<strong>严格唯一</strong>的；而满足定义的积对象或余积对象，则是<strong>在保持结构态射的唯一同构意义下唯一</strong>的，不要求它们作为具体对象完全相等。</p>
+</article>
+   <nav class="turn"><a href="base-change.html"><small>← 上一篇</small>基变换、参数空间与坐标</a><a href="tensor-products.html"><small>下一篇 →</small>张量积的构造</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

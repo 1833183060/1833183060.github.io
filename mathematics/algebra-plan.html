@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代数几何学习大纲 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item here" href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　01 </div>
+   <h1>代数几何学习大纲</h1>
+   <p><strong>提问</strong></p>
+<p>给出代数几何的学习大纲</p>
+<p><strong>回答</strong></p>
+<p>代数几何的核心，是研究<strong>多项式方程定义的几何空间，以及这些空间与交换环之间的对应关系</strong>。</p>
+<p>建议沿着这条主线学习：</p>
+<div class="tex">\text{多项式与理想}
+\;\longrightarrow\;
+\text{仿射代数簇}
+\;\longrightarrow\;
+\text{局部化与局部性质}
+\;\longrightarrow\;
+\text{层与概形}
+\;\longrightarrow\;
+\text{上同调及专题}</div>
+<p>学习时，最好让<strong>代数计算与几何例子交替出现</strong>。交换代数可以随着几何问题逐步补充。</p>
+<p><strong>第一阶段：准备基础知识</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>需要掌握的内容</th>
+<th>在代数几何中的用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性代数</td>
+<td>线性映射、对偶空间、张量积</td>
+<td>切空间、微分、向量丛</td>
+</tr>
+<tr>
+<td>抽象代数</td>
+<td>环、域、理想、商环、环同态</td>
+<td>用代数描述方程与空间</td>
+</tr>
+<tr>
+<td>多项式理论</td>
+<td>多项式环、因式分解、不可约多项式</td>
+<td>研究方程及其分支</td>
+</tr>
+<tr>
+<td>一般拓扑</td>
+<td>开闭集、连续映射、紧性、不可约空间</td>
+<td>理解 Zariski 拓扑</td>
+</tr>
+<tr>
+<td>模论</td>
+<td>模、子模、商模、正合列</td>
+<td>层、微分、上同调的代数基础</td>
+</tr>
+<tr>
+<td>范畴语言</td>
+<td>对象、态射、函子、万有性质</td>
+<td>组织空间与环之间的对应</td>
+</tr>
+</tbody></table></div>
+<p>其中，<strong>环、理想、商环、多项式环</strong>应当先掌握；张量积、正合列和范畴语言可以在后续阶段逐步学习。</p>
+<p><strong>第二阶段：仿射代数几何——建立代数与几何的字典</strong></p>
+<p>先在代数闭域上学习，例如复数域 <span class="tex">\mathbb C</span>。</p>
+<p>主要内容：</p>
+<ul>
+<li>仿射空间与多项式方程组。</li>
+<li>代数集、消失理想、零点集。</li>
+<li>Zariski 拓扑。</li>
+<li>根理想、素理想、极大理想。</li>
+<li>Hilbert 基定理与 Hilbert 零点定理。</li>
+<li>不可约分解与不可约分支。</li>
+<li>坐标环、正则函数与正则映射。</li>
+</ul>
+<p>这一阶段最重要的是理解下面的对应：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>几何对象或性质</th>
+<th>对应的代数对象或性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仿射代数集</td>
+<td>根理想</td>
+</tr>
+<tr>
+<td>不可约仿射代数集</td>
+<td>素理想</td>
+</tr>
+<tr>
+<td>仿射代数集中的点</td>
+<td>坐标环中的极大理想</td>
+</tr>
+<tr>
+<td>空间上的正则函数</td>
+<td>坐标环中的元素</td>
+</tr>
+<tr>
+<td>几何映射</td>
+<td>方向相反的坐标环同态</td>
+</tr>
+</tbody></table></div>
+<p>前两项对应是在固定多项式环中讨论的；点与极大理想的对应使用了代数闭域假设。</p>
+<p><strong>贯穿例子：抛物线</strong></p>
+<div class="tex">X=V(y-x^2)\subseteq\mathbb A^2_{\mathbb C}.</div>
+<p>它的坐标环是</p>
+<div class="tex">\mathbb C[X]
+=
+\frac{\mathbb C[x,y]}{(y-x^2)}
+\cong \mathbb C[t].</div>
+<p>这说明：虽然抛物线在平面里是弯的，<strong>作为仿射代数簇，它与仿射直线同构</strong>。</p>
+<p>阶段目标：能够在“方程、点集、理想、坐标环”四种描述之间转换。</p>
+<p><strong>第三阶段：交换代数与局部几何</strong></p>
+<p>这一阶段回答：<strong>怎样只研究一个点附近的几何？</strong></p>
+<p>主要内容：</p>
+<ul>
+<li>环与模的局部化。</li>
+<li>局部环、极大理想与剩余域。</li>
+<li>Noether 环与有限生成模。</li>
+<li>素理想链与 Krull 维数。</li>
+<li>整扩张、整闭环与正规化。</li>
+<li>切空间、正则局部环。</li>
+<li>光滑点与奇异点，以及它们在不同底域下的区别。</li>
+</ul>
+<p>建议重点比较三个例子：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>曲线</th>
+<th>几何现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">y=x^2</span></td>
+<td>光滑</td>
+</tr>
+<tr>
+<td><span class="tex">xy=0</span></td>
+<td>原点处两条分支相交</td>
+</tr>
+<tr>
+<td><span class="tex">y^2=x^3</span></td>
+<td>原点处出现尖点</td>
+</tr>
+</tbody></table></div>
+<p>例如，原点附近的抛物线由局部环</p>
+<div class="tex">\mathcal O_{X,0}
+\cong
+\mathbb C[t]_{(t)}</div>
+<p>描述。其元素可以写为 <span class="tex">f(t)/g(t)</span>，其中 <span class="tex">g(0)\ne0</span>：分母在原点不为零，所以这个函数在原点附近有意义。</p>
+<p>阶段目标：理解<strong>局部化为什么能提取一个点附近的信息</strong>，并能计算简单曲线的切空间。</p>
+<p><strong>第四阶段：射影代数几何</strong></p>
+<p>这一阶段回答：<strong>如何加入无穷远处，使几何空间更完整？</strong></p>
+<p>主要内容：</p>
+<ul>
+<li>射影空间与齐次坐标。</li>
+<li>齐次多项式、齐次理想。</li>
+<li>射影代数簇。</li>
+<li>仿射图与射影闭包。</li>
+<li>有理函数、有理映射与双有理等价。</li>
+<li>射影曲线的次数与交点。</li>
+<li>Bézout 定理的初步理解。</li>
+</ul>
+<p>需要分清：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>主要区别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仿射空间与射影空间</td>
+<td>射影空间包含无穷远方向</td>
+</tr>
+<tr>
+<td>正则映射与有理映射</td>
+<td>有理映射最初只需定义在稠密开集上</td>
+</tr>
+<tr>
+<td>同构与双有理等价</td>
+<td>双有理等价只要求稠密开集之间同构</td>
+</tr>
+</tbody></table></div>
+<p>阶段目标：会把仿射方程齐次化，找到无穷远点，并理解为什么交点计数需要考虑重数。</p>
+<p><strong>第五阶段：预层、层与局部到整体</strong></p>
+<p>这一阶段回答：<strong>怎样把不同开集上的函数组织起来，并把相容的局部数据粘合？</strong></p>
+<p>推荐顺序：</p>
+<ol>
+<li>预层与限制映射。</li>
+<li>层的局部唯一性与粘合公理。</li>
+<li>函数的芽与茎。</li>
+<li>茎作为直接极限。</li>
+<li>层化。</li>
+<li>环层、模层与结构层。</li>
+<li>环化空间与局部环化空间。</li>
+</ol>
+<p>这几个概念可以放在同一张表里理解：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>它记录什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\mathcal O_X(U)</span></td>
+<td>开集 <span class="tex">U</span> 上的正则函数</td>
+</tr>
+<tr>
+<td>限制映射</td>
+<td>把函数限制到更小的开集</td>
+</tr>
+<tr>
+<td>函数芽</td>
+<td>函数在某点附近的局部行为</td>
+</tr>
+<tr>
+<td>茎 <span class="tex">\mathcal O_{X,p}</span></td>
+<td>点 <span class="tex">p</span> 处所有函数芽组成的环</td>
+</tr>
+<tr>
+<td>层公理</td>
+<td>局部函数相容时，可以唯一粘合</td>
+</tr>
+</tbody></table></div>
+<p>阶段目标：能清楚地区分<strong>截面、芽、茎和层</strong>，并理解局部环为何自然出现在结构层中。</p>
+<p><strong>第六阶段：概形——从一般交换环构造几何</strong></p>
+<p>这一阶段是现代代数几何的核心。</p>
+<p>主要内容：</p>
+<ul>
+<li>素谱 <span class="tex">\operatorname{Spec}A</span>。</li>
+<li>Zariski 拓扑与基本开集 <span class="tex">D(f)</span>。</li>
+<li>素谱上的结构层。</li>
+<li>仿射概形与一般概形。</li>
+<li>概形的粘合与概形态射。</li>
+<li>纤维积与基变换。</li>
+<li>约化、不可约、整、正规、正则等性质。</li>
+<li>分离、有限型、固有等态射性质。</li>
+<li>射影概形与 <span class="tex">\operatorname{Proj}</span>。</li>
+</ul>
+<p>重点研究这些例子：</p>
+<div class="tex">\operatorname{Spec}\mathbb C[t],\qquad
+\operatorname{Spec}\mathbb Z,\qquad
+\operatorname{Spec}\bigl(\mathbb C[\varepsilon]/(\varepsilon^2)\bigr).</div>
+<p>它们分别帮助理解：</p>
+<ul>
+<li>仿射直线中的闭点与泛点。</li>
+<li>整数环所定义的算术空间。</li>
+<li>幂零元所保存的无穷小结构。</li>
+</ul>
+<p>例如，<span class="tex">x=0</span> 与 <span class="tex">x^2=0</span> 的经典零点集相同，但相应概形不同。<strong>概形能够保存单靠点集看不到的代数结构。</strong></p>
+<p>阶段目标：理解为什么概形需要同时包含<strong>拓扑空间与结构层</strong>。</p>
+<p><strong>第七阶段：层上同调与整体几何</strong></p>
+<p>主要内容：</p>
+<ul>
+<li>拟凝聚层与凝聚层。</li>
+<li>向量丛与局部自由层。</li>
+<li>线丛、除子与 Picard 群。</li>
+<li>Kähler 微分。</li>
+<li>Čech 上同调与层上同调。</li>
+<li>上同调长正合列。</li>
+<li>代数曲线的亏格。</li>
+<li>Riemann–Roch 定理与 Serre 对偶。</li>
+</ul>
+<p>这一阶段的核心问题是：</p>
+<blockquote>
+<p>局部可以做到的事情，为什么在整个空间上可能做不到？怎样计算这种整体障碍？</p>
+</blockquote>
+<p>建议先在射影直线和光滑射影曲线上学习，再推广到高维空间。</p>
+<p><strong>第八阶段：选择进阶方向</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代数曲线</td>
+<td>除子、亏格、Riemann–Roch、曲线的映射</td>
+</tr>
+<tr>
+<td>计算代数几何</td>
+<td>Gröbner 基、消元、方程求解、计算机代数</td>
+</tr>
+<tr>
+<td>双有理几何</td>
+<td>有理映射、爆破、极小模型</td>
+</tr>
+<tr>
+<td>算术几何</td>
+<td>数域、有限域、椭圆曲线、算术概形</td>
+</tr>
+<tr>
+<td>复代数几何</td>
+<td>复流形、解析空间、Hodge 理论</td>
+</tr>
+<tr>
+<td>模空间</td>
+<td>参数族、对象分类、变形理论</td>
+</tr>
+</tbody></table></div>
+<p>对初学阶段，建议先把<strong>第二阶段与第三阶段作为近期重点</strong>。判断自己是否掌握，可以尝试回答：</p>
+<ol>
+<li>为什么 <span class="tex">V(I)=V(\sqrt I)</span>？</li>
+<li>为什么 <span class="tex">xy=0</span> 对应两条分支，而其坐标环中会出现零因子？</li>
+<li>为什么局部环允许分母在指定点以外的地方为零？</li>
+</ol>
+<p>这三个问题串起了代数几何最初的主线：<strong>方程如何定义空间，环如何记录几何，局部化如何观察一个点附近。</strong></p>
+</article>
+   <nav class="turn"><a href="index.html#algebra">返回系列目录</a><a href="affine-varieties.html"><small>下一篇 →</small>仿射代数簇</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

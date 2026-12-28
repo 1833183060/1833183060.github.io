@@ -20,7 +20,7 @@
 <p>把三个复数拆成六个实数，得到实向量空间同构 <span class="tex">\mathbb C^3\cong\mathbb R^6</span>。每两个实数能组合回一个复数，信息全部保留。单位球面则是其中一个子集</p>
 <div class="tex">S^5=\{(X,Y,Z)\in\mathbb C^3:|X|^2+|Y|^2+|Z|^2=1\}.</div>
 <p>六个实坐标满足一个正则实方程，留下五个实维度。</p>
-<div class="diagram"><img src="figures/projective-1.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+<div class="diagram"><img src="figures/dialogue-42b91b2c3f1a612e.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
  A[&quot;非零复三维向量 · 实维数 6&quot;] --&gt;|&quot;单位化，去掉长度&quot;| B[&quot;单位球面 S⁵ · 实维数 5&quot;]
  B --&gt;|&quot;识别整体相位&quot;| C[&quot;复射影平面 CP² · 实维数 4&quot;]
  A --&gt;|&quot;识别所有非零复数倍&quot;| C
@@ -58,7 +58,7 @@ v\mapsto(v/\|v\|,\|v\|),\quad (u,r)\mapsto ru.</div>
 <p>因为每个非零复数都能写成 <span class="tex">re^{i\theta}</span>，两步合起来恰好实现射影等价关系。把每条相位圆当作一个点后，诱导映射给出同胚 <span class="tex">S^5/S^1\cong\mathbb{CP}^2</span>。映射 <span class="tex">q</span> 是霍普夫纤维化的一个例子。</p>
 <h2>2. 为什么连续满射就能证明紧性？</h2>
 <p>紧性指每个开覆盖都有有限子覆盖。投影 <span class="tex">q</span> 是连续的，因为它是射影商映射在单位球面上的限制。每个射影点都能选取单位代表元，故 <span class="tex">q</span> 是满射。</p>
-<div class="diagram"><img src="figures/projective-2.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+<div class="diagram"><img src="figures/dialogue-4e70efdb356ffb9d.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
  A[&quot;取 CP² 的任意开覆盖&quot;] --&gt;|&quot;q 连续，原像是开集&quot;| B[&quot;得到 S⁵ 的开覆盖&quot;]
  C[&quot;S⁵ 在实六维空间中闭且有界&quot;] --&gt;|&quot;海涅–博雷尔定理&quot;| D[&quot;S⁵ 紧&quot;]
  B --&gt; E[&quot;选出有限个原像覆盖 S⁵&quot;]
@@ -75,7 +75,7 @@ S=\{[X:Y:Z]:F(X,Y,Z)=0\}.</div>
 <p>同一个射影点换一个代表元，<span class="tex">F</span> 的数值可能改变。为严格证明零点集闭，构造连续函数</p>
 <div class="tex">h([v])=\frac{|F(v)|^2}{\|v\|^6}.</div>
 <p>由 <span class="tex">F(\lambda v)=\lambda^3 F(v)</span>，分子分母都乘以 <span class="tex">|\lambda|^6</span>，因此 <span class="tex">h</span> 与代表元无关。</p>
-<div class="diagram"><img src="figures/projective-3.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+<div class="diagram"><img src="figures/dialogue-98a03360e889cb3a.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
  A[&quot;h 连续，单点集 {0} 闭&quot;] --&gt; B[&quot;S 是 {0} 的原像，因此闭&quot;]
  B --&gt; C[&quot;S 是紧空间的闭子集&quot;]
  D[&quot;CP² 紧&quot;] --&gt; C
@@ -87,7 +87,7 @@ S=\{[X:Y:Z]:F(X,Y,Z)=0\}.</div>
 <p>投影到 <span class="tex">x</span> 是二重分歧覆盖，绕一个简单分支值一圈会交换两层，因此曲面连通。有限分支值为 <span class="tex">0,1,2</span>。在无穷远附近令 <span class="tex">u=1/x,\ v=y/x^2</span>，则</p>
 <div class="tex">v^2=u(1-u)(1-2u).</div>
 <p>由隐函数定理，<span class="tex">v</span> 是局部坐标，<span class="tex">u=v^2+O(v^4)</span>，所以无穷远处也有一次简单分歧。</p>
-<div class="diagram"><img src="figures/projective-4.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+<div class="diagram"><img src="figures/dialogue-3c475e287bd36b4b.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
  A[&quot;光滑、连通且紧&quot;] --&gt; B[&quot;紧连通黎曼曲面&quot;]
  C[&quot;投影到球面，次数为 2&quot;] --&gt; D[&quot;黎曼–赫尔维茨公式&quot;]
  E[&quot;四个分歧点，指数均为 2&quot;] --&gt; D

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投射模与内射模 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item " href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item here" href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　09 </div>
+   <h1>投射模与内射模</h1>
+   <h2>讲解投射模</h2>
+<p><strong>提问</strong></p>
+<p>讲解下投射模</p>
+<p><strong>回答</strong></p>
+<p><strong>投射模（projective module，也常称“投影模”）可以理解为：具有自由模的一部分良好性质、但不一定有基的模。</strong></p>
+<p>它最核心的性质是：<strong>当一个映射的目标来自某个商模时，这个映射总能提升到取商之前。</strong> 我们先把这句话讲清楚。</p>
+<p>以下设 <span class="tex">R</span> 是有单位元的环，所有模都是左 <span class="tex">R</span>-模。</p>
+<h5>1. 从自由模的一个性质讲起</h5>
+<p>设 <span class="tex">F</span> 是自由模，有一组基 <span class="tex">\{e_i\}_{i\in I}</span>。给定：</p>
+<ul>
+<li>一个满射 <span class="tex">q:M\twoheadrightarrow N</span>；</li>
+<li>一个模同态 <span class="tex">f:F\to N</span>。</li>
+</ul>
+<p>我们想找到模同态</p>
+<div class="tex">g:F\to M,</div>
+<p>使得</p>
+<div class="tex">q\circ g=f.</div>
+<p>也就是说，原来直接把 <span class="tex">F</span> 映到 <span class="tex">N</span>，现在希望先映到 <span class="tex">M</span>，再通过 <span class="tex">q</span> 到达 <span class="tex">N</span>，结果相同。</p>
+<p><strong>对于自由模，这总能做到。</strong></p>
+<p>因为 <span class="tex">q</span> 是满射，对每个基向量 <span class="tex">e_i</span>，都可以选取 <span class="tex">m_i\in M</span>，使</p>
+<div class="tex">q(m_i)=f(e_i).</div>
+<p>然后规定</p>
+<div class="tex">g(e_i)=m_i,</div>
+<p>再线性延拓：</p>
+<div class="tex">g\left(\sum_i r_i e_i\right)=\sum_i r_i m_i.</div>
+<p>由于自由模中元素的基展开唯一，这样定义没有矛盾，并且</p>
+<div class="tex">q(g(e_i))=f(e_i),</div>
+<p>所以 <span class="tex">qg=f</span>。</p>
+<p><strong>投射模就是把自由模的这个“提升性质”抽取出来定义的。</strong></p>
+<h5>2. 投射模的正式定义</h5>
+<p>一个 <span class="tex">R</span>-模 <span class="tex">P</span> 称为<strong>投射模</strong>，如果对任意满射</p>
+<div class="tex">q:M\twoheadrightarrow N</div>
+<p>以及任意模同态</p>
+<div class="tex">f:P\to N,</div>
+<p>都存在模同态</p>
+<div class="tex">g:P\to M,</div>
+<p>满足</p>
+<div class="tex">\boxed{q\circ g=f.}</div>
+<p>这里 <span class="tex">g</span> 称为 <span class="tex">f</span> 沿着 <span class="tex">q</span> 的一个<strong>提升</strong>。</p>
+<p>注意两点：</p>
+<ol>
+<li>要求对<strong>所有</strong>这样的 <span class="tex">q,f</span> 都成立。</li>
+<li>只要求提升存在，不要求唯一。</li>
+</ol>
+<p>为什么一般的模不具有这个性质？因为一般模的生成元之间存在关系，而随意选取的原像可能不满足这些关系。</p>
+<p>例如，若在 <span class="tex">P</span> 中有</p>
+<div class="tex">rp=0,</div>
+<p>那么任何模同态 <span class="tex">g:P\to M</span> 都必须满足</p>
+<div class="tex">r\,g(p)=g(rp)=0.</div>
+<p>因此，不能仅仅找一个满足 <span class="tex">q(m)=f(p)</span> 的 <span class="tex">m</span>，还必须保证 <span class="tex">rm=0</span>。这就可能做不到。</p>
+<h5>3. 一个反例：<span class="tex">\mathbb Z/n\mathbb Z</span> 不是投射模</h5>
+<p>把阿贝尔群看作 <span class="tex">\mathbb Z</span>-模，取 <span class="tex">n\ge 2</span>。</p>
+<p>考虑自然满射</p>
+<div class="tex">q:\mathbb Z\twoheadrightarrow\mathbb Z/n\mathbb Z.</div>
+<p>如果 <span class="tex">P=\mathbb Z/n\mathbb Z</span> 是投射模，那么它的恒等映射</p>
+<div class="tex">\operatorname{id}_P:P\to P</div>
+<p>应当可以提升为</p>
+<div class="tex">g:P\to\mathbb Z,</div>
+<p>满足</p>
+<div class="tex">qg=\operatorname{id}_P.</div>
+<p>设 <span class="tex">g(\overline 1)=k</span>。由于 <span class="tex">n\overline1=0</span>，必有</p>
+<div class="tex">nk=g(n\overline1)=g(0)=0.</div>
+<p>在 <span class="tex">\mathbb Z</span> 中，这意味着 <span class="tex">k=0</span>。</p>
+<p>但这样就有</p>
+<div class="tex">q(g(\overline1))=\overline0\ne\overline1,</div>
+<p>矛盾。</p>
+<p>所以</p>
+<div class="tex">\boxed{\mathbb Z/n\mathbb Z\text{ 不是投射 }\mathbb Z\text{-模。}}</div>
+<p>这里障碍非常具体：<span class="tex">\overline1</span> 满足关系 <span class="tex">n\overline1=0</span>，但它在 <span class="tex">\mathbb Z</span> 中的原像没有一个能满足相应关系。</p>
+<h5>4. 最重要的等价刻画：自由模的直和因子</h5>
+<p>下面这个定理，是理解投射模的关键：</p>
+<div class="tex">\boxed{
+P\text{ 是投射模}
+\iff
+\text{存在模 }Q,\text{ 使 }P\oplus Q\text{ 是自由模。}
+}</div>
+<p>这样的 <span class="tex">P</span> 称为自由模的<strong>直和因子</strong>。</p>
+<p>注意，这比“<span class="tex">P</span> 是自由模的子模”强：不仅要求嵌入，还要求存在一个互补的子模。</p>
+<p>我们证明一下。</p>
+<p><strong>先证明：投射模一定是自由模的直和因子。</strong></p>
+<p>任何模都可以由生成元得到一个自由模满射，因此存在</p>
+<div class="tex">q:F\twoheadrightarrow P,</div>
+<p>其中 <span class="tex">F</span> 自由。</p>
+<p>利用 <span class="tex">P</span> 的投射性，将 <span class="tex">\operatorname{id}_P</span> 提升，得到</p>
+<div class="tex">s:P\to F,
+\qquad qs=\operatorname{id}_P.</div>
+<p>这个 <span class="tex">s</span> 把 <span class="tex">P</span> 嵌入 <span class="tex">F</span>。而且每个 <span class="tex">x\in F</span> 都可以写成</p>
+<div class="tex">x=s(q(x))+\bigl(x-s(q(x))\bigr).</div>
+<p>其中第一项属于 <span class="tex">s(P)</span>，第二项属于 <span class="tex">\ker q</span>，并且</p>
+<div class="tex">s(P)\cap\ker q=0.</div>
+<p>于是</p>
+<div class="tex">F=s(P)\oplus\ker q
+\cong P\oplus\ker q.</div>
+<p><strong>反过来：自由模的直和因子一定投射。</strong></p>
+<p>设 <span class="tex">F=P\oplus Q</span> 自由，给定满射 <span class="tex">q:M\to N</span> 和映射 <span class="tex">f:P\to N</span>。</p>
+<p>先把 <span class="tex">f</span> 扩充到 <span class="tex">F</span>：</p>
+<div class="tex">\widetilde f(p,u)=f(p).</div>
+<p>因为 <span class="tex">F</span> 自由，<span class="tex">\widetilde f</span> 有一个提升 <span class="tex">h:F\to M</span>。把 <span class="tex">h</span> 限制在 <span class="tex">P</span> 上，就得到 <span class="tex">f</span> 的提升。</p>
+<h5>5. 另一个等价刻画：以它为商模的短正合列都分裂</h5>
+<p>投射模还可以这样识别：</p>
+<div class="tex">\boxed{
+P\text{ 投射}
+\iff
+\text{每条 }0\to K\to M\xrightarrow{q}P\to0
+\text{ 都分裂。}
+}</div>
+<p>“分裂”是说，存在模同态</p>
+<div class="tex">s:P\to M,
+\qquad qs=\operatorname{id}_P.</div>
+<p>因此</p>
+<div class="tex">M\cong K\oplus P.</div>
+<p>所以投射性有一个很直观的解释：</p>
+<blockquote>
+<p><strong>当投射模出现在短正合列的最右端时，中间的模一定能拆成核与这个投射模的直和。</strong></p>
+</blockquote>
+<p>这里要注意位置：<strong>投射模在最右端</strong>才保证分裂。</p>
+<h5>6. 投射模不一定自由</h5>
+<p>我们已经知道</p>
+<div class="tex">\text{自由模}\Longrightarrow\text{投射模}.</div>
+<p>反过来一般不成立。</p>
+<p>取一个域 <span class="tex">k</span>，令</p>
+<div class="tex">R=k\times k.</div>
+<p>考虑 <span class="tex">R</span> 的两个理想</p>
+<div class="tex">P=k\times\{0\},
+\qquad
+Q=\{0\}\times k.</div>
+<p>显然</p>
+<div class="tex">R=P\oplus Q.</div>
+<p>而 <span class="tex">R</span> 是秩为 <span class="tex">1</span> 的自由 <span class="tex">R</span>-模，因此 <span class="tex">P</span> 是投射模。</p>
+<p>但 <span class="tex">P</span> 不是自由 <span class="tex">R</span>-模。原因是，非零环元素</p>
+<div class="tex">e=(0,1)</div>
+<p>会把 <span class="tex">P</span> 中每个元素都变成零：</p>
+<div class="tex">(0,1)(a,0)=(0,0).</div>
+<p>然而在任意非零自由 <span class="tex">R</span>-模中，若 <span class="tex">b</span> 是一个基向量，则</p>
+<div class="tex">eb\ne0,</div>
+<p>因为它的对应坐标就是非零元素 <span class="tex">e</span>。</p>
+<p>因此 <span class="tex">P</span> 投射，却不自由。</p>
+<p>另外，<strong>投射性取决于基环</strong>。例如，上面的 <span class="tex">\mathbb Z/n\mathbb Z</span>：</p>
+<ul>
+<li>作为 <span class="tex">\mathbb Z</span>-模，它不投射；</li>
+<li>作为 <span class="tex">\mathbb Z/n\mathbb Z</span>-模，它是秩 <span class="tex">1</span> 的自由模，因此投射。</li>
+</ul>
+<h5>7. 与正合性、平坦模的关系</h5>
+<p>对固定的模 <span class="tex">P</span>，函子</p>
+<div class="tex">\operatorname{Hom}_R(P,-)</div>
+<p>总是左正合的。即从短正合列</p>
+<div class="tex">0\to A\to B\xrightarrow{q}C\to0</div>
+<p>可以得到</p>
+<div class="tex">0\to\operatorname{Hom}_R(P,A)
+\to\operatorname{Hom}_R(P,B)
+\to\operatorname{Hom}_R(P,C).</div>
+<p>最后一个箭头不一定满射。</p>
+<p>它满射意味着：任意 <span class="tex">f:P\to C</span>，都能找到 <span class="tex">g:P\to B</span>，使</p>
+<div class="tex">qg=f.</div>
+<p>这恰好就是投射性的定义。因此</p>
+<div class="tex">\boxed{
+P\text{ 投射}
+\iff
+\operatorname{Hom}_R(P,-)\text{ 是正合函子。}
+}</div>
+<p>联系你前面学的张量积右正合性，可以把两种性质放在一起看：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>模的性质</th>
+<th>相应函子</th>
+<th>一般已经具有的性质</th>
+<th>额外保证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">P</span> 投射</td>
+<td><span class="tex">\operatorname{Hom}_R(P,-)</span></td>
+<td>左正合</td>
+<td>保持满射，从而正合</td>
+</tr>
+<tr>
+<td><span class="tex">P</span> 平坦</td>
+<td><span class="tex">-\otimes_R P</span></td>
+<td>右正合</td>
+<td>保持单射，从而正合</td>
+</tr>
+</tbody></table></div>
+<p>对于非交换环，表中的张量积函子作用在右 <span class="tex">R</span>-模上。</p>
+<p>它们之间有蕴含关系：</p>
+<div class="tex">\boxed{
+\text{自由模}\Longrightarrow
+\text{投射模}\Longrightarrow
+\text{平坦模}.
+}</div>
+<p>两个逆命题一般都不成立。</p>
+<p>学习时，可以先牢牢记住投射模的三个等价视角：</p>
+<div class="tex">\boxed{
+\begin{aligned}
+&amp;\text{映到商模的同态总能提升；}\\
+&amp;\text{它是某个自由模的直和因子；}\\
+&amp;\text{以它为商模的短正合列总是分裂。}
+\end{aligned}
+}</div>
+<hr>
+<p><strong>提问</strong></p>
+<p><span class="tex">\mathbb Z/n\mathbb Z</span> 到 Z的模同态 只能是 零映射吗</p>
+<p><strong>回答</strong></p>
+<p>是的，<strong>当 <span class="tex">n\ge1</span> 时，任何 <span class="tex">\mathbb Z</span>-模同态</strong></p>
+<div class="tex">f:\mathbb Z/n\mathbb Z\to\mathbb Z</div>
+<p><strong>都只能是零映射。</strong></p>
+<p>因为对任意 <span class="tex">\overline a\in\mathbb Z/n\mathbb Z</span>，都有</p>
+<div class="tex">n\overline a=\overline0.</div>
+<p>利用模同态的性质，</p>
+<div class="tex">n f(\overline a)=f(n\overline a)=f(\overline0)=0.</div>
+<p>而整数中只有 <span class="tex">0</span> 乘以非零整数 <span class="tex">n</span> 才会得到 <span class="tex">0</span>，所以</p>
+<div class="tex">f(\overline a)=0.</div>
+<p>本质上，<strong>源模中的每个元素都被 <span class="tex">n</span> 消去，而目标模 <span class="tex">\mathbb Z</span> 没有非零元素能被 <span class="tex">n</span> 消去。</strong></p>
+<p>更一般地，对于任意 <span class="tex">\mathbb Z</span>-模 <span class="tex">M</span>，同态</p>
+<div class="tex">f:\mathbb Z/n\mathbb Z\to M</div>
+<p>完全由 <span class="tex">m=f(\overline1)</span> 决定，而这个 <span class="tex">m</span> 必须满足 <span class="tex">nm=0</span>。反过来，每个满足 <span class="tex">nm=0</span> 的元素都确定一个同态：</p>
+<div class="tex">f(\overline a)=am.</div>
+<p>因此</p>
+<div class="tex">\boxed{\operatorname{Hom}_{\mathbb Z}(\mathbb Z/n\mathbb Z,M)
+\cong \{m\in M:nm=0\}.}</div>
+<hr>
+<p><strong>提问</strong></p>
+<p>讲解 内射模</p>
+<p><strong>回答</strong></p>
+<p><strong>内射模（injective module）是投射模的对偶概念：投射模让映射沿满射“提升”，内射模让映射沿单射“延拓”。</strong></p>
+<p>以下设 <span class="tex">R</span> 是有单位元的环，所有模都是左 <span class="tex">R</span>-模。</p>
+<p><strong>1. 从“延拓映射”的问题开始</strong></p>
+<p>设 <span class="tex">A</span> 是 <span class="tex">B</span> 的一个子模，已经有模同态</p>
+<div class="tex">f:A\to E.</div>
+<p>我们想知道：能否把 <span class="tex">f</span> 的定义域从 <span class="tex">A</span> 扩大到整个 <span class="tex">B</span>，得到</p>
+<div class="tex">g:B\to E,</div>
+<p>并且在 <span class="tex">A</span> 上保持原来的取值，即</p>
+<div class="tex">g|_A=f?</div>
+<p>例如，假设</p>
+<div class="tex">A=2\mathbb Z\subseteq\mathbb Z=B,</div>
+<p>定义</p>
+<div class="tex">f:2\mathbb Z\to\mathbb Q,\qquad f(2k)=k.</div>
+<p>这个映射可以延拓为</p>
+<div class="tex">g:\mathbb Z\to\mathbb Q,\qquad g(k)=\frac{k}{2}.</div>
+<p>但如果把目标改成 <span class="tex">\mathbb Z</span>，仍然规定</p>
+<div class="tex">f:2\mathbb Z\to\mathbb Z,\qquad f(2k)=k,</div>
+<p>就无法延拓为 <span class="tex">g:\mathbb Z\to\mathbb Z</span>。因为必须有</p>
+<div class="tex">2g(1)=g(2)=f(2)=1,</div>
+<p>而整数中没有这样的 <span class="tex">g(1)</span>。</p>
+<p><strong>内射性要求：只要目标模固定为 <span class="tex">E</span>，这样的延拓对任意子模包含都能做到。</strong></p>
+<p><strong>2. 内射模的正式定义</strong></p>
+<p>一个 <span class="tex">R</span>-模 <span class="tex">E</span> 称为<strong>内射模</strong>，如果对任意单射</p>
+<div class="tex">i:A\hookrightarrow B</div>
+<p>以及任意模同态</p>
+<div class="tex">f:A\to E,</div>
+<p>都存在模同态</p>
+<div class="tex">g:B\to E,</div>
+<p>使得</p>
+<div class="tex">\boxed{g\circ i=f.}</div>
+<p>当 <span class="tex">i</span> 就是子模的包含映射时，这个等式就是</p>
+<div class="tex">g|_A=f.</div>
+<p>注意，<strong>“内射”描述的是模 <span class="tex">E</span> 的延拓性质，不是说映入 <span class="tex">E</span> 的同态必须是单射。</strong> 定义中的 <span class="tex">f</span> 和 <span class="tex">g</span> 都可以不是单射，延拓也不要求唯一。</p>
+<p>和投射模比较：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>性质</th>
+<th>投射模 <span class="tex">P</span></th>
+<th>内射模 <span class="tex">E</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>给定的映射</td>
+<td><span class="tex">P\to N</span></td>
+<td><span class="tex">A\to E</span></td>
+</tr>
+<tr>
+<td>配合的映射</td>
+<td>满射 <span class="tex">M\twoheadrightarrow N</span></td>
+<td>单射 <span class="tex">A\hookrightarrow B</span></td>
+</tr>
+<tr>
+<td>要找的映射</td>
+<td>提升 <span class="tex">P\to M</span></td>
+<td>延拓 <span class="tex">B\to E</span></td>
+</tr>
+<tr>
+<td>固定模的位置</td>
+<td>定义域</td>
+<td>值域</td>
+</tr>
+</tbody></table></div>
+<p><strong>3. 为什么延拓会遇到障碍？</strong></p>
+<p>从 <span class="tex">A</span> 扩大到 <span class="tex">B</span>，就需要给新增的元素指定像。但这些新增元素可能与 <span class="tex">A</span> 中的元素存在关系。</p>
+<p>例如，若 <span class="tex">b\in B</span> 满足</p>
+<div class="tex">rb=a\in A,</div>
+<p>那么延拓 <span class="tex">g</span> 必须满足</p>
+<div class="tex">r\,g(b)=g(rb)=g(a)=f(a).</div>
+<p>因此，必须能在 <span class="tex">E</span> 中解方程</p>
+<div class="tex">rx=f(a).</div>
+<p>前面 <span class="tex">2\mathbb Z\subseteq\mathbb Z</span> 的例子，障碍正是方程</p>
+<div class="tex">2x=1</div>
+<p>在目标模中有没有解。</p>
+<p>一般情况下，还需要同时满足多个关系。内射性保证这些延拓问题总能解决。</p>
+<p><strong>4. 一个重要刻画：包含它的短正合列都分裂</strong></p>
+<p>内射性等价于：</p>
+<div class="tex">\boxed{
+E\text{ 内射}
+\iff
+\text{每条 }0\to E\xrightarrow{i}M\xrightarrow{q}C\to0
+\text{ 都分裂。}
+}</div>
+<p>这里“分裂”意味着存在模同态</p>
+<div class="tex">r:M\to E,\qquad ri=\operatorname{id}_E.</div>
+<p>这样的 <span class="tex">r</span> 称为一个<strong>收缩映射</strong>。</p>
+<p>为什么内射性会给出这个 <span class="tex">r</span>？只需把</p>
+<div class="tex">\operatorname{id}_E:E\to E</div>
+<p>沿着单射 <span class="tex">i:E\hookrightarrow M</span> 延拓，就得到它。</p>
+<p>于是</p>
+<div class="tex">M=i(E)\oplus\ker r,</div>
+<p>进而</p>
+<div class="tex">M\cong E\oplus C.</div>
+<p>所以可以这样理解：</p>
+<blockquote>
+<p><strong>内射模作为子模嵌入任何模时，都能找到一个互补子模。</strong></p>
+</blockquote>
+<p>反过来，这种“每次嵌入都能分裂”的性质也能推出内射性；证明可以通过推出构造，把一般的延拓问题转化为一次包含 <span class="tex">E</span> 的嵌入。</p>
+<p>和投射模对应起来：</p>
+<ul>
+<li><strong>投射模在短正合列最右端</strong>，保证分裂。</li>
+<li><strong>内射模在短正合列最左端</strong>，保证分裂。</li>
+</ul>
+<p><strong>5. 对于 <span class="tex">\mathbb Z</span>-模：内射恰好等于可除</strong></p>
+<p><span class="tex">\mathbb Z</span>-模就是阿贝尔群。在这里，内射性有一个特别具体的刻画：</p>
+<div class="tex">\boxed{
+E\text{ 是内射 }\mathbb Z\text{-模}
+\iff
+E\text{ 是可除阿贝尔群。}
+}</div>
+<p>“可除”是说：对任意 <span class="tex">a\in E</span> 和任意正整数 <span class="tex">n</span>，方程</p>
+<div class="tex">nx=a</div>
+<p>在 <span class="tex">E</span> 中都有解。</p>
+<p>我们先证明“内射 <span class="tex">\Rightarrow</span> 可除”。</p>
+<p>给定 <span class="tex">a\in E</span>，定义</p>
+<div class="tex">f:n\mathbb Z\to E,\qquad f(nk)=ka.</div>
+<p>因为 <span class="tex">E</span> 内射，可以把它延拓为</p>
+<div class="tex">g:\mathbb Z\to E.</div>
+<p>令 <span class="tex">x=g(1)</span>，便有</p>
+<div class="tex">nx=g(n)=f(n)=a.</div>
+<p>所以 <span class="tex">E</span> 可除。</p>
+<p>逆方向也成立，下面的 Baer 判别法会解释原因。</p>
+<p>由此得到几个例子：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">\mathbb Z</span>-模</th>
+<th>是否内射</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\mathbb Q</span></td>
+<td>是</td>
+<td><span class="tex">nx=a</span> 可以取 <span class="tex">x=a/n</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb Q/\mathbb Z</span></td>
+<td>是</td>
+<td>对 <span class="tex">a+\mathbb Z</span>，取 <span class="tex">a/n+\mathbb Z</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb Z</span></td>
+<td>否</td>
+<td><span class="tex">2x=1</span> 无解</td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb Z/n\mathbb Z</span>，<span class="tex">n\ge2</span></td>
+<td>否</td>
+<td>所有元素乘以 <span class="tex">n</span> 都为零，无法得到 <span class="tex">\overline1</span></td>
+</tr>
+</tbody></table></div>
+<p>特别地，<span class="tex">\mathbb Q/\mathbb Z</span> 中每个元素都有有限阶，但它仍然是内射模。<strong>有挠性并不妨碍内射性。</strong></p>
+<p>同时，<span class="tex">\mathbb Z</span> 是自由模，因此是投射模，却不是内射模。这说明投射性和内射性确实是不同的性质。</p>
+<p><strong>6. Baer 判别法：只检查环的左理想就够了</strong></p>
+<p>内射性的定义涉及所有模 <span class="tex">A,B</span>，直接检验似乎很困难。<strong>Baer 判别法</strong>把范围大幅缩小：</p>
+<div class="tex">\boxed{
+E\text{ 内射}
+\iff
+\text{对每个左理想 }I\subseteq R,
+\text{任意 }f:I\to E
+\text{ 都能延拓到 }R\to E.
+}</div>
+<p>也就是说，只需要检查</p>
+<div class="tex">I\hookrightarrow R</div>
+<p>这些特定的子模包含。</p>
+<p>对于左 <span class="tex">R</span>-模，一个同态</p>
+<div class="tex">g:R\to E</div>
+<p>完全由 <span class="tex">x=g(1)</span> 决定，因为</p>
+<div class="tex">g(r)=rx.</div>
+<p>所以判别法也可以表述为：对任意 <span class="tex">f:I\to E</span>，都存在 <span class="tex">x\in E</span>，使</p>
+<div class="tex">f(a)=ax\qquad(a\in I).</div>
+<p>现在来看为什么可除阿贝尔群一定内射。</p>
+<p><span class="tex">\mathbb Z</span> 的每个理想都形如 <span class="tex">n\mathbb Z</span>。给定</p>
+<div class="tex">f:n\mathbb Z\to E,\qquad n&gt;0,</div>
+<p>只需选择 <span class="tex">x\in E</span> 满足</p>
+<div class="tex">nx=f(n),</div>
+<p>就能定义延拓</p>
+<div class="tex">g:\mathbb Z\to E,\qquad g(k)=kx.</div>
+<p>可除性恰好保证这样的 <span class="tex">x</span> 存在；零理想的情形则直接取零映射。</p>
+<p>于是由 Baer 判别法，<span class="tex">E</span> 内射。</p>
+<p><strong>7. 用 Hom 函子描述内射性</strong></p>
+<p>给定短正合列</p>
+<div class="tex">0\to A\xrightarrow{i}B\xrightarrow{q}C\to0,</div>
+<p>应用反变函子 <span class="tex">\operatorname{Hom}_R(-,E)</span>，总能得到正合列</p>
+<div class="tex">0\to\operatorname{Hom}_R(C,E)
+\xrightarrow{q^*}\operatorname{Hom}_R(B,E)
+\xrightarrow{i^*}\operatorname{Hom}_R(A,E).</div>
+<p>这里</p>
+<div class="tex">i^*(g)=g\circ i.</div>
+<p>如果 <span class="tex">i</span> 是包含映射，这就是把 <span class="tex">g</span> 限制到 <span class="tex">A</span>。</p>
+<p>因此，最后这个箭头满射，恰好意味着：</p>
+<blockquote>
+<p>每个 <span class="tex">A\to E</span> 的同态，都能延拓成 <span class="tex">B\to E</span> 的同态。</p>
+</blockquote>
+<p>所以</p>
+<div class="tex">\boxed{
+E\text{ 内射}
+\iff
+\operatorname{Hom}_R(-,E)\text{ 是正合函子。}
+}</div>
+<p>这里要记得：它是<strong>反变</strong>的，因此会反转箭头方向。</p>
+<p>投射性考察的是 <span class="tex">\operatorname{Hom}_R(P,-)</span>，内射性考察的是 <span class="tex">\operatorname{Hom}_R(-,E)</span>。一个固定定义域，一个固定值域，分别对应提升与延拓。</p>
+</article>
+   <nav class="turn"><a href="tensor-products.html"><small>← 上一篇</small>张量积的构造</a><a href="ext-tor.html"><small>下一篇 →</small>Ext 与 Tor</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

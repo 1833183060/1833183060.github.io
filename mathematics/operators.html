@@ -27,6 +27,273 @@
 FullSimplify[-Inverse[metric][[1, 1]] D[metric[[2, 2]], u]/2,
   Assumptions -&gt; r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi]
 </code></pre>
+<hr>
+<h2>原始问答</h2>
+<h2>Mathematica学习微分几何例子</h2>
+<p><strong>提问</strong></p>
+<p>我想用mathematica学习微分几何，给个例子</p>
+<p><strong>回答</strong></p>
+<p>我们从<strong>半径为 <span class="tex">r&gt;0</span> 的球面</strong>入手。这个例子能把微分几何中的一条计算链走完：</p>
+<div class="tex">\text{度量 }g
+\;\longrightarrow\;
+\text{Christoffel 符号 }\Gamma^i{}_{jk}
+\;\longrightarrow\;
+\text{曲率 }K.</div>
+<p>取球坐标 <span class="tex">u\in(0,\pi)</span>、<span class="tex">v\in(0,2\pi)</span>，其中 <span class="tex">u</span> 是从北极量起的角度，<span class="tex">v</span> 是经度。在这个坐标区域内，</p>
+<div class="tex">g=r^2\,du\otimes du+r^2\sin^2u\,dv\otimes dv,
+\qquad
+(g_{ij})=
+\begin{pmatrix}
+r^2&amp;0\\
+0&amp;r^2\sin^2u
+\end{pmatrix}.</div>
+<p>将下面整段复制到 Mathematica 的一个输入单元运行：</p>
+<pre><code class="language-wolfram">Clear[u, v, r, coord, g, gInv, christoffel, riemann, rLower, gaussK];
+
+coord = {u, v};
+assumptions = r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi;
+
+(* g[[i,j]] 表示度量分量 g_ij *)
+g = {{r^2, 0}, {0, r^2 Sin[u]^2}};
+gInv = FullSimplify[Inverse[g], assumptions];
+
+(* christoffel[[i,j,k]] 表示 Γ^i_jk *)
+christoffel = FullSimplify[
+  Table[
+    1/2 Sum[
+      gInv[[i, m]] (
+        D[g[[m, k]], coord[[j]]] +
+        D[g[[m, j]], coord[[k]]] -
+        D[g[[j, k]], coord[[m]]]
+      ),
+      {m, 2}
+    ],
+    {i, 2}, {j, 2}, {k, 2}
+  ],
+  assumptions
+];
+
+(* riemann[[i,j,k,l]] 表示 R^i_jkl *)
+riemann = FullSimplify[
+  Table[
+    D[christoffel[[i, l, j]], coord[[k]]] -
+    D[christoffel[[i, k, j]], coord[[l]]] +
+    Sum[
+      christoffel[[i, k, m]] christoffel[[m, l, j]] -
+      christoffel[[i, l, m]] christoffel[[m, k, j]],
+      {m, 2}
+    ],
+    {i, 2}, {j, 2}, {k, 2}, {l, 2}
+  ],
+  assumptions
+];
+
+(* R_1212 = g_1m R^m_212；二维时 K = R_1212/det(g) *)
+rLower = FullSimplify[
+  Sum[g[[1, m]] riemann[[m, 2, 1, 2]], {m, 2}],
+  assumptions
+];
+
+gaussK = FullSimplify[rLower/Det[g], assumptions];
+
+{
+  christoffel[[1, 2, 2]],
+  christoffel[[2, 1, 2]],
+  rLower,
+  gaussK,
+  gaussK /. r -&gt; 2
+}
+</code></pre>
+<p>最后一行依次得到</p>
+<pre><code class="language-wolfram">{-Sin[u] Cos[u], Cot[u], r^2 Sin[u]^2, 1/r^2, 1/4}
+</code></pre>
+<p>前两项说的是
+<span class="tex">\Gamma^1{}_{22}=-\sin u\cos u</span> 和
+<span class="tex">\Gamma^2{}_{12}=\cot u</span>；第四项说的是<strong>球面每一点的高斯曲率都是 <span class="tex">1/r^2</span></strong>。因此半径为 <span class="tex">2</span> 时，曲率恰好是 <span class="tex">1/4</span>。</p>
+<p>这里最值得观察的是：Christoffel 符号随坐标 <span class="tex">u</span> 变化，而计算得到的高斯曲率却是常数。这段代码用到的 <code>D</code>、<code>Table</code> 和带假设的 <code>FullSimplify</code> 均是 Wolfram Language 的内置函数。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>能把输入和结果图形化吗</p>
+<p><strong>回答</strong></p>
+<p>可以。下面这个 Mathematica 单元把<strong>输入</strong>做成滑块，把<strong>结果</strong>同时显示在三维球面和数值面板中。红点是所选位置；蓝色、橙色箭头分别表示该点的两个坐标切向量。拖动滑块时，图和计算结果会一起更新。<code>Manipulate</code> 用于生成交互控件，<code>Graphics3D</code> 用于绘制球面、点和箭头。</p>
+<pre><code class="language-wolfram">Manipulate[
+ Module[
+  {p, xu, xv, metric, gamma122, gamma212, curvature},
+
+  (* 球面上的点 X(u,v) *)
+  p = radius {
+     Sin[theta] Cos[phi],
+     Sin[theta] Sin[phi],
+     Cos[theta]
+  };
+
+  (* 坐标切向量：分别对 u、v 求偏导 *)
+  xu = radius {
+     Cos[theta] Cos[phi],
+     Cos[theta] Sin[phi],
+     -Sin[theta]
+  };
+
+  xv = radius {
+     -Sin[theta] Sin[phi],
+      Sin[theta] Cos[phi],
+      0
+  };
+
+  metric = {
+     {radius^2, 0},
+     {0, radius^2 Sin[theta]^2}
+  };
+
+  gamma122 = -Sin[theta] Cos[theta];
+  gamma212 = Cot[theta];
+  curvature = 1/radius^2;
+
+  Column[{
+    Graphics3D[
+     {
+      {Opacity[0.35, LightBlue], Sphere[{0, 0, 0}, radius]},
+      {Red, PointSize[0.025], Point[p]},
+      {Blue, Thick, Arrow[{p, p + (2/5) xu}]},
+      {Orange, Thick, Arrow[{p, p + (2/5) xv}]}
+     },
+     Boxed -&gt; False,
+     PlotRange -&gt; {{-4, 4}, {-4, 4}, {-4, 4}},
+     SphericalRegion -&gt; True,
+     ViewPoint -&gt; {2.4, 2.4, 1.5},
+     ImageSize -&gt; 450
+    ],
+
+    Grid[
+     {
+      {&quot;红点坐标 X(u,v)&quot;, p},
+      {&quot;蓝色箭头&quot;, &quot;(2/5) ∂X/∂u&quot;},
+      {&quot;橙色箭头&quot;, &quot;(2/5) ∂X/∂v&quot;},
+      {&quot;度量矩阵 (g_ij)&quot;, MatrixForm[metric]},
+      {&quot;Γ¹₂₂&quot;, gamma122},
+      {&quot;Γ²₁₂&quot;, gamma212},
+      {&quot;高斯曲率 K&quot;, curvature}
+     },
+     Alignment -&gt; Left,
+     Spacings -&gt; {2, 1},
+     Frame -&gt; All
+    ]
+  }]
+ ],
+
+ {{radius, 2, &quot;半径 r&quot;}, 1/2, 3, 1/4},
+ {{theta, Pi/3, &quot;余纬 u&quot;}, Pi/12, 11 Pi/12, Pi/12},
+ {{phi, Pi/4, &quot;经度 v&quot;}, 0, 2 Pi, Pi/12}
+]
+</code></pre>
+<p><strong>观察时先固定 <span class="tex">r=2</span>，只移动 <span class="tex">u,v</span></strong>：红点和两个箭头会变化，度量分量 <span class="tex">g_{22}=r^2\sin^2u</span> 也会变化，但高斯曲率始终是 <span class="tex">K=1/4</span>。再改变半径，就能看到曲率按 <span class="tex">K=1/r^2</span> 变化。</p>
+<p>图中的箭头画的是 <span class="tex">\frac25\,\partial X/\partial u</span> 和 <span class="tex">\frac25\,\partial X/\partial v</span>；系数 <span class="tex">\frac25</span> 只用于控制显示长度。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>演示下导数算符</p>
+<p><strong>回答</strong></p>
+<p>可以。沿用上一例的球面，我们演示<strong>导数算符作用在向量场上</strong>。取</p>
+<div class="tex">X(u,v)=r(\sin u\cos v,\ \sin u\sin v,\ \cos u),
+\qquad
+Y=\frac{\partial}{\partial v}.</div>
+<p><span class="tex">Y</span> 在坐标基下的分量始终是 <span class="tex">(0,1)</span>，所以分量对 <span class="tex">v</span> 的普通偏导数为零。但沿经度方向移动时，坐标基向量 <span class="tex">\partial/\partial v</span> 自身会改变。球面上的协变导数为</p>
+<div class="tex">\nabla_{\partial/\partial v}Y
+=-\sin u\cos u\,\frac{\partial}{\partial u}.</div>
+<p>下面先让 Mathematica <strong>通过求导和切向投影算出它</strong>，再画图。将整段放进一个输入单元运行：</p>
+<pre><code class="language-wolfram">Clear[embed, u, v, r, du, dv, ambient, normal, tangent];
+
+(* 球面在三维空间中的参数表示 *)
+embed[a_, b_, radius_] := radius {
+   Sin[a] Cos[b],
+   Sin[a] Sin[b],
+   Cos[a]
+};
+
+(* 两个坐标切向量 *)
+du = D[embed[u, v, r], u];
+dv = D[embed[u, v, r], v];
+
+(* 沿 v 方向对向量场 Y = ∂/∂v 求三维空间中的导数 *)
+ambient = D[dv, v];
+
+(* 从该导数中去掉垂直于球面的部分 *)
+normal = embed[u, v, r]/r;
+tangent = FullSimplify[
+   ambient - (ambient.normal) normal,
+   r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi
+];
+
+(* 验证切向部分等于协变导数的坐标公式 *)
+FullSimplify[
+ tangent == -Sin[u] Cos[u] du,
+ r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi
+]
+</code></pre>
+<p>最后得到 <code>True</code>。这里 <code>D</code> 真正计算的是参数表示在三维空间中的导数；把结果投影到球面的切平面，才得到球面上这个向量场的协变导数。</p>
+<p>接着运行这个交互图：</p>
+<pre><code class="language-wolfram">Manipulate[
+ Module[{rules, p, y, ordinary, covariant, perpendicular},
+
+  rules = {u -&gt; theta, v -&gt; phi, r -&gt; radius};
+
+  p = embed[theta, phi, radius];
+  y = dv /. rules;
+  ordinary = ambient /. rules;
+  covariant = tangent /. rules;
+  perpendicular = ordinary - covariant;
+
+  Column[{
+    Graphics3D[
+     {
+      {Opacity[0.25, LightBlue], Sphere[{0, 0, 0}, radius]},
+
+      (* 固定 u，画出点随 v 移动的纬线 *)
+      {Black, Thick,
+       Line[Table[
+         embed[theta, angle, radius],
+         {angle, 0, 2 Pi, Pi/60}
+       ]]},
+
+      {Red, PointSize[0.025], Point[p]},
+
+      {Blue, Thick, Arrow[{p, p + (2/5) y}]},
+      {Purple, Thick, Arrow[{p, p + (2/5) ordinary}]},
+      {Orange, Thick, Arrow[{p, p + (2/5) covariant}]},
+      {GrayLevel[0.35], Thick,
+       Arrow[{p, p + (2/5) perpendicular}]}
+     },
+     Boxed -&gt; False,
+     PlotRange -&gt; {{-5, 5}, {-5, 5}, {-5, 5}},
+     SphericalRegion -&gt; True,
+     ViewPoint -&gt; {2.4, 2.4, 1.5},
+     ImageSize -&gt; 470
+    ],
+
+    Grid[
+     {
+      {&quot;蓝色&quot;, &quot;向量场 Y = ∂/∂v&quot;},
+      {&quot;紫色&quot;, &quot;三维空间中的导数&quot;},
+      {&quot;橙色&quot;, &quot;切向部分，即 ∇_(∂/∂v) Y&quot;},
+      {&quot;灰色&quot;, &quot;垂直于球面的部分&quot;},
+      {&quot;协变导数的坐标分量&quot;,
+       {-Sin[theta] Cos[theta], 0}}
+     },
+     Frame -&gt; All,
+     Alignment -&gt; Left,
+     Spacings -&gt; {2, 1}
+    ]
+  }]
+ ],
+
+ {{radius, 2, &quot;半径 r&quot;}, 1/2, 3, 1/4},
+ {{theta, Pi/3, &quot;余纬 u&quot;}, Pi/12, 11 Pi/12, Pi/12},
+ {{phi, Pi/4, &quot;经度 v&quot;}, 0, 2 Pi, Pi/12}
+]
+</code></pre>
+<p>看图时，重点比较<strong>紫色箭头</strong>和<strong>橙色箭头</strong>：紫色是三维空间中的变化，它一般不在球面的切平面里；橙色是保留其切向部分后的结果。在默认位置 <span class="tex">u=\pi/3</span>，</p>
+<div class="tex">\nabla_{\partial/\partial v}Y
+=-\frac{\sqrt3}{4}\frac{\partial}{\partial u}.</div>
+<p>这也说明符号上的区别：<span class="tex">\nabla Y</span> 仍保留一个“沿哪个方向求导”的输入位置；写成 <span class="tex">\nabla_{\partial/\partial v}Y</span>，才是给这个位置指定方向后得到的向量场。<code>Manipulate</code> 的滑块和 <code>Graphics3D</code> 的箭头会让这个方向变化可见。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-circulation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-circulation">Green 公式与环流</option><option value="connection">环境导数与协变导数</option><option value="lie-bracket">向量场与李括号</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

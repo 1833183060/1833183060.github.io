@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概形的性质 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>代数与代数几何对话 · 11 篇</summary><div><a class="item " href="algebra-plan.html"><em>01</em><span>代数几何学习大纲</span></a><a class="item " href="affine-varieties.html"><em>02</em><span>仿射代数簇</span></a><a class="item " href="nullstellensatz.html"><em>03</em><span>希尔伯特零点定理</span></a><a class="item " href="projective-maps.html"><em>04</em><span>射影空间与有理映射</span></a><a class="item here" href="schemes.html"><em>05</em><span>概形的性质</span></a><a class="item " href="base-change.html"><em>06</em><span>基变换、参数空间与坐标</span></a><a class="item " href="universal-properties.html"><em>07</em><span>积、余积与模同构定理</span></a><a class="item " href="tensor-products.html"><em>08</em><span>张量积的构造</span></a><a class="item " href="projective-modules.html"><em>09</em><span>投射模与内射模</span></a><a class="item " href="ext-tor.html"><em>10</em><span>Ext 与 Tor</span></a><a class="item " href="cayley-graphs.html"><em>11</em><span>凯莱图绘制工具</span></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#algebra">代数与代数几何对话</a>　/　05 </div>
+   <h1>概形的性质</h1>
+   <h2>讲解概形性质</h2>
+<p><strong>提问</strong></p>
+<p>讲解概形论里的 约化、不可约、整、正规、正则等性质</p>
+<p><strong>回答</strong></p>
+<p>在概形论中，<strong>约化（reduced）、不可约（irreducible）、整（integral）、正规（normal）、正则（regular）</strong> 是描述概形性质的几个核心概念。</p>
+<p>它们彼此联系，但关注的数学结构并不相同：</p>
+<ul>
+<li><strong>约化</strong>：有没有非零的幂零函数？</li>
+<li><strong>不可约</strong>：底层拓扑空间能不能分成两个真闭子集？</li>
+<li><strong>整</strong>：既不可约又约化。</li>
+<li><strong>正规</strong>：局部函数环是否在自己的分式域中整闭？</li>
+<li><strong>正则</strong>：局部环的维数与极小生成元个数是否一致？直观上有没有代数意义上的奇点？</li>
+</ul>
+<p>我们从定义出发，再通过具体例子理解这些区别。</p>
+<h3>一、先建立基本框架</h3>
+<p>概形是一个局部赋环空间：</p>
+<div class="tex">X=(|X|,\mathcal O_X)</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">|X|</span> 是拓扑空间；</li>
+<li><span class="tex">\mathcal O_X</span> 是结构层；</li>
+<li>对每个点 <span class="tex">x\in X</span>，有局部环 <span class="tex">\mathcal O_{X,x}</span>。</li>
+</ul>
+<p>对仿射概形</p>
+<div class="tex">X=\operatorname{Spec}A</div>
+<p>有如下对应：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>几何对象</th>
+<th>代数对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>概形中的点 <span class="tex">x</span></td>
+<td>素理想 <span class="tex">\mathfrak p\subset A</span></td>
+</tr>
+<tr>
+<td>点 <span class="tex">x</span> 的局部环</td>
+<td><span class="tex">A_{\mathfrak p}</span></td>
+</tr>
+<tr>
+<td>整个仿射概形</td>
+<td>环 <span class="tex">A</span></td>
+</tr>
+<tr>
+<td>闭子集 <span class="tex">V(I)</span></td>
+<td>包含理想 <span class="tex">I</span> 的所有素理想</td>
+</tr>
+</tbody></table></div>
+<p><strong>理解这些概形性质的关键，就是研究环 <span class="tex">A</span> 和它在各个素理想处的局部化 <span class="tex">A_{\mathfrak p}</span>。</strong></p>
+<h3>二、约化（Reduced）</h3>
+<h4>1. 代数定义</h4>
+<p>设 <span class="tex">A</span> 是交换环。</p>
+<p>如果</p>
+<div class="tex">a^n=0\quad(n\geq1)</div>
+<p>一定能够推出</p>
+<div class="tex">a=0,</div>
+<p>则称 <span class="tex">A</span> 是约化环。</p>
+<p>换句话说，环中不存在非零幂零元。</p>
+<p>一个环所有幂零元组成的理想叫作幂零根基：</p>
+<div class="tex">\sqrt{(0)}
+=
+\{a\in A:\exists n\geq1,\ a^n=0\}.</div>
+<p>因此：</p>
+<div class="tex">\boxed{A\text{ 约化}\iff\sqrt{(0)}=(0)}</div>
+<p>对于一般概形，定义为：</p>
+<div class="tex">\boxed{
+X\text{ 约化}
+\iff
+\forall x\in X,\quad
+\mathcal O_{X,x}\text{ 约化}
+}</div>
+<p>而对于仿射概形：</p>
+<div class="tex">\operatorname{Spec}A\text{ 约化}
+\iff A\text{ 约化}.</div>
+<h4>2. 例子：双重点</h4>
+<p>考虑</p>
+<div class="tex">A=k[x]/(x^2).</div>
+<p>令 <span class="tex">\varepsilon=\overline{x}</span>，则</p>
+<div class="tex">A=k[\varepsilon]/(\varepsilon^2).</div>
+<p>这里</p>
+<div class="tex">\varepsilon\neq0,\qquad \varepsilon^2=0.</div>
+<p>因此 <span class="tex">A</span> 不是约化环。</p>
+<p>注意它的素理想只有一个：</p>
+<div class="tex">\mathfrak p=(\varepsilon).</div>
+<p>所以</p>
+<div class="tex">\operatorname{Spec}A</div>
+<p>的底层拓扑空间只有一个点，与</p>
+<div class="tex">\operatorname{Spec}k</div>
+<p>的底层拓扑空间相同。</p>
+<p>但是它们不是同一个概形，因为结构层不同。</p>
+<div class="diagram"><img src="figures/dialogue-d0720a7bff952233.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 160 95&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;circle cx=&quot;80&quot; cy=&quot;42&quot; r=&quot;7&quot; fill=&quot;#0D9488&quot; /&gt;&lt;text x=&quot;80&quot; y=&quot;76&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;Spec k&lt;/text&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>普通点</p>
+<p>结构环是 k</p>
+<div class="diagram"><img src="figures/dialogue-6691c7c81a339de8.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 160 95&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;circle cx=&quot;80&quot; cy=&quot;42&quot; r=&quot;15&quot; fill=&quot;#0D9488&quot; opacity=&quot;.13&quot; /&gt;&lt;circle cx=&quot;80&quot; cy=&quot;42&quot; r=&quot;11&quot; stroke=&quot;#0D9488&quot; stroke-width=&quot;1.5&quot; stroke-dasharray=&quot;3 2&quot; fill=&quot;none&quot; /&gt;&lt;circle cx=&quot;80&quot; cy=&quot;42&quot; r=&quot;5&quot; fill=&quot;#0D9488&quot; /&gt;&lt;text x=&quot;80&quot; y=&quot;76&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot; text-anchor=&quot;middle&quot;&gt;Spec k[ε]/(ε²)&lt;/text&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>非约化点</p>
+<p>含有非零幂零元</p>
+<p>第二个点常被形象地称为一个带有“无穷小厚度”的点。</p>
+<p>这里的厚度不是底层拓扑空间中的额外点，而是编码在结构层之中。</p>
+<h4>3. 概形的约化化</h4>
+<p>任何概形 <span class="tex">X</span> 都有一个对应的约化概形：</p>
+<div class="tex">X_{\mathrm{red}}.</div>
+<p>在仿射情况下：</p>
+<div class="tex">\boxed{
+(\operatorname{Spec}A)_{\mathrm{red}}
+=
+\operatorname{Spec}(A/\sqrt{(0)})
+}</div>
+<p>约化化保持底层拓扑空间不变，只消除结构层中的幂零元。</p>
+<p>例如：</p>
+<div class="tex">\operatorname{Spec}k[x]/(x^2)
+\longrightarrow
+\operatorname{Spec}k</div>
+<p>这里作为闭浸入的规范箭头实际上是从右边的约化概形指向左边的原概形；两者在拓扑上相同。</p>
+<h3>三、不可约（Irreducible）</h3>
+<p>不可约首先是一个<strong>拓扑性质</strong>，不依赖结构层。</p>
+<h4>1. 严格定义</h4>
+<p>拓扑空间 <span class="tex">X</span> 称为不可约，如果：</p>
+<ol>
+<li><span class="tex">X\neq\varnothing</span>；</li>
+<li>如果 <span class="tex">X=F_1\cup F_2</span>，其中 <span class="tex">F_1,F_2</span> 都是闭集，那么必有 <span class="tex">F_1=X</span> 或 <span class="tex">F_2=X</span>。</li>
+</ol>
+<p>也就是说：</p>
+<div class="tex">\boxed{
+X\text{ 不能写为两个真闭子集的并}
+}</div>
+<p>等价地，任意两个非空开集都有非空交集。</p>
+<h4>2. 几何例子：两条相交直线</h4>
+<p>考虑</p>
+<div class="tex">A=k[x,y]/(xy).</div>
+<p>对应的平面代数集合：</p>
+<div class="tex">xy=0.</div>
+<div class="diagram"><img src="figures/dialogue-4a0420cf33f3540c.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 215&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;35&quot; y1=&quot;108&quot; x2=&quot;307&quot; y2=&quot;108&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;.28&quot; /&gt;&lt;line x1=&quot;170&quot; y1=&quot;12&quot; x2=&quot;170&quot; y2=&quot;201&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;.28&quot; /&gt;&lt;line x1=&quot;45&quot; y1=&quot;108&quot; x2=&quot;295&quot; y2=&quot;108&quot; stroke=&quot;#0D9488&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; /&gt;&lt;line x1=&quot;170&quot; y1=&quot;21&quot; x2=&quot;170&quot; y2=&quot;192&quot; stroke=&quot;#DC7C34&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; /&gt;&lt;circle cx=&quot;170&quot; cy=&quot;108&quot; r=&quot;5&quot; fill=&quot;currentColor&quot; /&gt;&lt;text x=&quot;300&quot; y=&quot;96&quot; fill=&quot;#0D9488&quot; font-size=&quot;13&quot;&gt;y = 0&lt;/text&gt;&lt;text x=&quot;184&quot; y=&quot;28&quot; fill=&quot;#DC7C34&quot; font-size=&quot;13&quot;&gt;x = 0&lt;/text&gt;&lt;text x=&quot;182&quot; y=&quot;125&quot; fill=&quot;currentColor&quot; font-size=&quot;12&quot;&gt;(0,0)&lt;/text&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>代数集合 V(xy) 是两条直线的并，因此可约。</p>
+<p>因为</p>
+<div class="tex">V(xy)=V(x)\cup V(y),</div>
+<p>其中两者都是真闭子集。</p>
+<p>所以 <span class="tex">\operatorname{Spec}A</span> 是可约概形。</p>
+<p>但注意，这个例子中的环其实是约化的。</p>
+<p>因为</p>
+<div class="tex">(xy)=(x)\cap(y)</div>
+<p>是根理想，所以</p>
+<div class="tex">k[x,y]/(xy)</div>
+<p>没有非零幂零元。</p>
+<p>因此：</p>
+<div class="tex">\boxed{\text{约化不一定不可约}}</div>
+<h4>3. 用素理想理解不可约</h4>
+<p>对于仿射概形：</p>
+<div class="tex">X=\operatorname{Spec}A,</div>
+<p>有一个很重要的结论：</p>
+<div class="tex">\boxed{
+X\text{ 不可约}
+\iff
+\sqrt{(0)}\text{ 是素理想}
+}</div>
+<p>等价地，<span class="tex">A</span> 只有一个极小素理想。</p>
+<p>例如：</p>
+<div class="tex">A=k[x]/(x^2).</div>
+<p>其幂零根基</p>
+<div class="tex">\sqrt{(0)}=(x)/(x^2)</div>
+<p>是素理想，因为</p>
+<div class="tex">A/\sqrt{(0)}\cong k</div>
+<p>是整环。</p>
+<p>因此这个非约化概形仍然是不可约的。</p>
+<p>所以：</p>
+<div class="tex">\boxed{\text{不可约不一定约化}}</div>
+<h3>四、整概形（Integral Scheme）</h3>
+<p>整（integral）把前面两个性质结合起来。</p>
+<h4>1. 定义</h4>
+<p>非空概形 <span class="tex">X</span> 称为整概形，如果：</p>
+<div class="tex">\boxed{
+X\text{ 不可约且约化}
+}</div>
+<p>对于仿射概形，有更简单的等价条件：</p>
+<div class="tex">\boxed{
+\operatorname{Spec}A\text{ 是整概形}
+\iff
+A\text{ 是整环}
+}</div>
+<p>整环指满足</p>
+<div class="tex">ab=0\implies a=0\text{ 或 }b=0</div>
+<p>的非零交换环。</p>
+<p>为什么会得到这个对应？</p>
+<p>因为：</p>
+<div class="tex">A\text{ 是整环}
+\iff
+(0)\text{ 是素理想}.</div>
+<p>而：</p>
+<ul>
+<li>约化意味着 <span class="tex">\sqrt{(0)}=(0)</span>；</li>
+<li>不可约意味着 <span class="tex">\sqrt{(0)}</span> 是素理想。</li>
+</ul>
+<p>两者合起来，恰好意味着 <span class="tex">(0)</span> 是素理想。</p>
+<h4>2. 整概形的重要几何特征</h4>
+<p>设</p>
+<div class="tex">X=\operatorname{Spec}A</div>
+<p>是整仿射概形。</p>
+<p>因为 <span class="tex">(0)</span> 是素理想，所以它本身对应一个点：</p>
+<div class="tex">\eta=(0)\in\operatorname{Spec}A.</div>
+<p>这个点非常特殊：</p>
+<div class="tex">\overline{\{\eta\}}=X.</div>
+<p>称为<strong>泛点（generic point）</strong>。</p>
+<p>同时：</p>
+<div class="tex">\mathcal O_{X,\eta}
+=
+A_{(0)}
+=
+\operatorname{Frac}(A).</div>
+<p>所以整概形的泛点处的局部环是一个域，叫作函数域：</p>
+<div class="tex">K(X)=\operatorname{Frac}(A).</div>
+<p>例如：</p>
+<div class="tex">X=\operatorname{Spec}k[x]</div>
+<p>的函数域是：</p>
+<div class="tex">K(X)=k(x).</div>
+<p>这里 <span class="tex">k(x)</span> 是有理函数域，即形如 <span class="tex">f(x)/g(x)</span> 的有理函数组成的域，其中 <span class="tex">f,g\in k[x]</span>，<span class="tex">g\neq0</span>。</p>
+<p>对于一般整概形，所有非空仿射开子集得到的函数域都可以自然识别为同一个域。</p>
+<h3>五、正规（Normal）</h3>
+<p>正规比整所要求的代数性质更强，但它本质上是一个<strong>局部性质</strong>。</p>
+<h4>1. 首先解释什么是整闭</h4>
+<p>设 <span class="tex">A</span> 是整环：</p>
+<div class="tex">K=\operatorname{Frac}(A).</div>
+<p>取一个 <span class="tex">u\in K</span>。</p>
+<p>如果 <span class="tex">u</span> 满足某个首一多项式方程：</p>
+<div class="tex">u^n+a_{n-1}u^{n-1}+\cdots+a_0=0,
+\qquad a_i\in A,</div>
+<p>那么称 <span class="tex">u</span> 在 <span class="tex">A</span> 上整（integral over <span class="tex">A</span>）。</p>
+<p>如果每个在 <span class="tex">A</span> 上整的 <span class="tex">u\in K</span> 实际上都属于 <span class="tex">A</span>，则称 <span class="tex">A</span> 在 <span class="tex">K</span> 中整闭。</p>
+<p>即：</p>
+<div class="tex">\boxed{
+A\text{ 整闭}
+\iff
+\left.
+\begin{array}{c}
+u\in\operatorname{Frac}(A)\\
+u\text{ 在 }A\text{ 上整}
+\end{array}
+\right\}
+\implies u\in A
+}</div>
+<p>注意：“整环”和“整闭”是完全不同的概念。</p>
+<h4>2. 正规概形的定义</h4>
+<p>概形 <span class="tex">X</span> 称为正规，如果：</p>
+<div class="tex">\boxed{
+\forall x\in X,\quad
+\mathcal O_{X,x}
+\text{ 是整闭整环}
+}</div>
+<p>也就是说，正规要求每一点的局部环都是整闭整环。</p>
+<p>正规概形一定约化，但不一定在整体上不可约。例如两个正规概形的不交并仍然正规。</p>
+<h4>3. 重要例子：尖点曲线</h4>
+<p>考虑：</p>
+<div class="tex">A=k[x,y]/(y^2-x^3).</div>
+<p>对应平面曲线：</p>
+<div class="tex">y^2=x^3.</div>
+<p>尖点曲线：不可约、约化、整，但不正规。</p>
+<p>利用参数</p>
+<div class="tex">x=t^2,\qquad y=t^3,</div>
+<p>可以得到环同构：</p>
+<div class="tex">A\cong k[t^2,t^3]\subset k[t].</div>
+<p>它是整环，所以相应概形是整概形。</p>
+<p>但是考虑分式域中的元素：</p>
+<div class="tex">t=\frac{t^3}{t^2}=\frac yx.</div>
+<p>显然：</p>
+<div class="tex">t\notin k[t^2,t^3].</div>
+<p>然而 <span class="tex">t</span> 满足：</p>
+<div class="tex">T^2-x=0.</div>
+<p>这是一个系数属于 <span class="tex">A</span> 的首一多项式方程。</p>
+<p>因此 <span class="tex">t</span> 在 <span class="tex">A</span> 上整，却不属于 <span class="tex">A</span>。</p>
+<p>所以：</p>
+<div class="tex">\boxed{
+k[t^2,t^3]\text{ 不是整闭环}
+}</div>
+<p>对应的曲线不是正规概形。</p>
+<h4>4. 正规化（Normalization）</h4>
+<p>对这个例子，<span class="tex">A</span> 在其分式域中的整闭包为：</p>
+<div class="tex">\overline A=k[t].</div>
+<p>得到态射：</p>
+<div class="tex">\operatorname{Spec}k[t]
+\longrightarrow
+\operatorname{Spec}k[t^2,t^3].</div>
+<p>它在坐标上的表达是：</p>
+<div class="tex">t\longmapsto(t^2,t^3).</div>
+<p>几何上，这相当于通过一条仿射直线对尖点曲线进行正规化。</p>
+<p>正规化不是简单地删除奇点，而是用一个正规概形对原概形作特定的有限双有理修正（在这里是有限双有理态射）。</p>
+<h3>六、正则（Regular）</h3>
+<p>正规并不意味着没有奇点。</p>
+<p>正则是更强的一种局部条件。</p>
+<h4>1. 正则局部环</h4>
+<p>设 <span class="tex">(A,\mathfrak m)</span> 是一个 Noether 局部环。</p>
+<p>令</p>
+<div class="tex">\kappa=A/\mathfrak m</div>
+<p>为剩余域。</p>
+<p>定义两个数：</p>
+<div class="tex">d=\dim A</div>
+<p>和</p>
+<div class="tex">e=\dim_{\kappa}(\mathfrak m/\mathfrak m^2).</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">d</span> 是 Krull 维数；</li>
+<li><span class="tex">e</span> 是极大理想的极小生成元个数，也叫嵌入维数（embedding dimension）。</li>
+</ul>
+<p>总有</p>
+<div class="tex">d\leq e.</div>
+<p>如果：</p>
+<div class="tex">\boxed{
+\dim A
+=
+\dim_{\kappa}(\mathfrak m/\mathfrak m^2)
+}</div>
+<p>则称 <span class="tex">A</span> 为正则局部环。</p>
+<p>概形 <span class="tex">X</span> 称为正则，如果每个点 <span class="tex">x</span> 的局部环 <span class="tex">\mathcal O_{X,x}</span> 都是正则局部环。</p>
+<h4>2. 正则的几何含义</h4>
+<p>对于代数闭域上的有限型概形，正则性与切空间维数密切相关。</p>
+<p>在闭点 <span class="tex">p</span>：</p>
+<div class="tex">\dim_{\kappa(p)}T_pX
+=
+\dim_{\kappa(p)}
+(\mathfrak m_p/\mathfrak m_p^2).</div>
+<p>如果切空间的维数大于局部维数，就说明这个点不正则。</p>
+<p>例如尖点曲线</p>
+<div class="tex">y^2=x^3.</div>
+<p>它在原点的局部维数为：</p>
+<div class="tex">\dim\mathcal O_{X,0}=1.</div>
+<p>而其极大理想</p>
+<div class="tex">\mathfrak m=(x,y)</div>
+<p>满足</p>
+<div class="tex">\dim_k(\mathfrak m/\mathfrak m^2)=2.</div>
+<p>因此：</p>
+<div class="tex">1\neq2.</div>
+<p>原点不是正则点。</p>
+<h4>3. 正规但不正则：二次锥</h4>
+<p>考虑：</p>
+<div class="tex">X=\operatorname{Spec}
+\frac{k[x,y,z]}{(xy-z^2)}.</div>
+<p>它对应一个二维二次锥面。</p>
+<p>这个概形具有：</p>
+<div class="tex">\dim X=2.</div>
+<p>在原点处：</p>
+<div class="tex">\dim_k(\mathfrak m/\mathfrak m^2)=3.</div>
+<p>所以原点不正则。</p>
+<p>但是这个环是整闭的，因此它是正规概形。</p>
+<p>为什么正规？</p>
+<p>可以利用 Serre 判别准则：</p>
+<div class="tex">\boxed{
+\text{正规}\iff(R_1)+(S_2)
+}</div>
+<p>这里假设环为 Noether 环。</p>
+<ul>
+<li><span class="tex">R_1</span>：所有余维不超过 1 的点都是正则点。</li>
+<li><span class="tex">S_2</span>：对每个素理想 <span class="tex">\mathfrak p</span>，有</li>
+</ul>
+<div class="tex">\operatorname{depth}A_{\mathfrak p}
+  \geq \min(2,\dim A_{\mathfrak p}).</div>
+<p>二次锥是超曲面，满足 <span class="tex">S_2</span>；其唯一非正则点是原点，余维为 2，因此满足 <span class="tex">R_1</span>。</p>
+<p>所以它正规，但不正则。</p>
+<p>这说明：</p>
+<div class="tex">\boxed{
+\text{正规不意味着正则}
+}</div>
+<p>特别重要的结论是：<strong>正规概形允许某些较高余维的奇点，但不允许余维 1 的非正则点。</strong>（Noether 情形。）</p>
+<h3>七、各性质之间的关系</h3>
+<p>对于非空、不可约、局部 Noether 的概形，可以得到：</p>
+<p>上述链条需要不可约等假设；对一般概形，正规或正则都不保证整体不可约。</p>
+<p>更一般地，不加不可约假设，始终有：</p>
+<div class="tex">\boxed{
+\text{正则}\Longrightarrow
+\text{正规}\Longrightarrow
+\text{约化}
+}</div>
+<p>并且：</p>
+<div class="tex">\boxed{
+\text{整}\iff
+\text{不可约}+\text{约化}
+}</div>
+<p>下面用几个典型例子进行对照。</p>
+<h4>例子总结</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th><strong>概形</strong></th>
+<th><strong>约化</strong></th>
+<th><strong>不可约</strong></th>
+<th><strong>正规</strong></th>
+<th><strong>正则</strong></th>
+</tr>
+</thead>
+</table></div>
+<p>表中 k 为域。所有列出的概形均为有限型仿射概形。</p>
+<h3>八、正则和光滑（Smooth）又有什么区别？</h3>
+<p>这两个概念尤其容易混淆。</p>
+<p>正则是概形自身的局部环性质，而光滑是<strong>态射的性质</strong>。</p>
+<p>例如，给定域 <span class="tex">k</span>，讨论</p>
+<div class="tex">f:X\to\operatorname{Spec}k</div>
+<p>是否光滑。</p>
+<p>对于有限型 <span class="tex">k</span>-概形：</p>
+<ul>
+<li>若 <span class="tex">X</span> 在 <span class="tex">k</span> 上光滑，则 <span class="tex">X</span> 正则。</li>
+<li>若 <span class="tex">k</span> 是完全域（例如特征 0 的域、有限域或代数闭域），则 <span class="tex">X</span> 正则当且仅当 <span class="tex">X</span> 在 <span class="tex">k</span> 上光滑。</li>
+<li>对于不完全域，正则不一定意味着在 <span class="tex">k</span> 上光滑。</li>
+</ul>
+<p>例如取特征 <span class="tex">p&gt;0</span> 的不完全域：</p>
+<div class="tex">k=\mathbb F_p(s).</div>
+<p>考虑：</p>
+<div class="tex">A=k[x]/(x^p-s).</div>
+<p>因为 <span class="tex">s</span> 在 <span class="tex">k</span> 中没有 <span class="tex">p</span> 次根，所以 <span class="tex">x^p-s</span> 不可约，<span class="tex">A</span> 是一个域。</p>
+<p>因此：</p>
+<div class="tex">X=\operatorname{Spec}A</div>
+<p>是正则的零维概形。</p>
+<p>但扩张 <span class="tex">A/k</span> 纯不可分，因而</p>
+<div class="tex">X\to\operatorname{Spec}k</div>
+<p>不是光滑态射。</p>
+<p>这表明，光滑除了要求局部正则之外，还包含对基域扩张的良好表现。</p>
+<h3>九、一个统一的理解方式</h3>
+<p>这些性质实际上处于三个不同层次。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>性质</th>
+<th>研究什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>拓扑结构</td>
+<td>不可约</td>
+<td>空间是否由多个不可约部分组成</td>
+</tr>
+<tr>
+<td>结构层中的代数</td>
+<td>约化</td>
+<td>是否存在非零幂零元</td>
+</tr>
+<tr>
+<td>拓扑 + 代数</td>
+<td>整</td>
+<td>不可约且约化</td>
+</tr>
+<tr>
+<td>局部环的整性</td>
+<td>正规</td>
+<td>是否缺少本应属于环的整元素</td>
+</tr>
+<tr>
+<td>局部环的维数</td>
+<td>正则</td>
+<td>局部结构是否像正则参数空间</td>
+</tr>
+<tr>
+<td>相对于基的性质</td>
+<td>光滑</td>
+<td>是否是良好的相对几何族</td>
+</tr>
+</tbody></table></div>
+<p>其中正规和正则还有更深的联系：</p>
+<p>对于 Noether 整概形，</p>
+<ul>
+<li>正规可以用 <span class="tex">R_1+S_2</span> 刻画；</li>
+<li>正则要求所有局部环均正则；</li>
+<li>一维 Noether 正规局部整环必为正则局部环（更具体地，维数 1 时它是离散赋值环）。</li>
+</ul>
+<p>因此，一维 Noether 整概形有：</p>
+<div class="tex">\boxed{
+\text{正规}\iff\text{正则}
+}</div>
+<p>但从维数 2 开始，这个等价关系不再成立，前面的二次锥就是反例。</p>
+<hr>
+<h4>最后给出一个更重要的学习建议</h4>
+<p>理解这些性质时，可以始终使用同一套研究方法。给定仿射概形</p>
+<div class="tex">X=\operatorname{Spec}A,</div>
+<p>依次问：</p>
+<ol>
+<li><span class="tex">\sqrt{(0)}</span> 是否为零？——判断约化。</li>
+<li><span class="tex">\sqrt{(0)}</span> 是否为素理想？——判断不可约。</li>
+<li><span class="tex">(0)</span> 是否为素理想？——判断整。</li>
+<li>对每个素理想 <span class="tex">\mathfrak p</span>，<span class="tex">A_{\mathfrak p}</span> 是否整闭？——判断正规。</li>
+<li><h1>对每个素理想 <span class="tex">\mathfrak p</span>，是否有</h1>
+</li>
+</ol>
+<div class="tex">\dim A_{\mathfrak p}
+&#32;&#32;&#32;
+   \dim_{\kappa(\mathfrak p)}
+   \frac{\mathfrak pA_{\mathfrak p}}
+   {(\mathfrak pA_{\mathfrak p})^2}?</div>
+<p>   ——判断正则。</p>
+<p><strong>最值得进一步深入的是：为什么“正规”采用整闭环来定义，以及为什么这种纯代数条件能够反映几何奇点的性质。</strong> 这涉及整闭包、赋值环、正规化和余维，是理解现代代数几何的重要桥梁。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>整个仿射概形</p>
+<p>环 <span class="tex">A</span>  整个仿射概形 怎么会对应 环A呢</p>
+<p><strong>回答</strong></p>
+<p>这里我之前说“整个仿射概形对应环 <span class="tex">A</span>”不够严谨。更准确地说：</p>
+<blockquote>
+<p><strong>仿射概形 <span class="tex">X=\operatorname{Spec}A</span> 的全局正则函数环 <span class="tex">\Gamma(X,\mathcal O_X)</span> 自然同构于 <span class="tex">A</span>。</strong></p>
+</blockquote>
+<p>即：</p>
+<div class="tex">\boxed{
+\Gamma(\operatorname{Spec}A,\mathcal O_{\operatorname{Spec}A})
+\cong A
+}</div>
+<p>我们从概形的定义来解释。</p>
+<h4>一、仿射概形不仅仅是一个点集</h4>
+<p>给定交换环 <span class="tex">A</span>，构造仿射概形：</p>
+<div class="tex">X=\operatorname{Spec}A.</div>
+<p>严格来说，它是一个局部赋环空间：</p>
+<div class="tex">X=(|\operatorname{Spec}A|,\mathcal O_X).</div>
+<p>由两部分组成：</p>
+<ol>
+<li><strong>拓扑空间</strong> <span class="tex">|X|</span>：其点是 <span class="tex">A</span> 的所有素理想 <span class="tex">\mathfrak p</span>。</li>
+<li><strong>结构层</strong> <span class="tex">\mathcal O_X</span>：它为每个开集 <span class="tex">U\subseteq X</span> 指定一个环 <span class="tex">\mathcal O_X(U)</span>。</li>
+</ol>
+<p>其中 <span class="tex">\mathcal O_X(U)</span> 可以理解为定义在开集 <span class="tex">U</span> 上的正则函数组成的环。</p>
+<p>特别地，取整个空间 <span class="tex">U=X</span>，得到：</p>
+<div class="tex">\mathcal O_X(X).</div>
+<p>这个环也记为：</p>
+<div class="tex">\Gamma(X,\mathcal O_X).</div>
+<p>它称为<strong>全局截面环（global sections ring）</strong>。</p>
+<p>对于仿射概形，恰好有：</p>
+<div class="tex">\boxed{\mathcal O_X(X)\cong A}</div>
+<p>这才是“整个仿射概形对应环 <span class="tex">A</span>”的准确含义。</p>
+<h4>二、为什么全局截面环等于 <span class="tex">A</span>？</h4>
+<p>我们先看结构层是如何构造的。</p>
+<p>对于任意 <span class="tex">f\in A</span>，定义基本开集：</p>
+<div class="tex">D(f)=\{\mathfrak p\in\operatorname{Spec}A:f\notin\mathfrak p\}.</div>
+<p>仿射概形结构层的一个基本性质是：</p>
+<div class="tex">\boxed{
+\mathcal O_X(D(f))\cong A_f
+}</div>
+<p>其中 <span class="tex">A_f</span> 是把 <span class="tex">f</span> 的所有非负整数次幂作为分母进行局部化得到的环。</p>
+<p>现在令：</p>
+<div class="tex">f=1.</div>
+<p>由于任何素理想都不包含 <span class="tex">1</span>，所以：</p>
+<div class="tex">D(1)=\operatorname{Spec}A=X.</div>
+<p>于是：</p>
+<div class="tex">\mathcal O_X(X)
+=
+\mathcal O_X(D(1))
+\cong A_1.</div>
+<p>而对 <span class="tex">1</span> 进行局部化不会引入新的元素：</p>
+<div class="tex">A_1\cong A.</div>
+<p>因此：</p>
+<div class="tex">\boxed{
+\mathcal O_X(X)\cong A
+}</div>
+<p>这是直接由仿射概形结构层的构造得到的。</p>
+<h4>三、举例：仿射直线</h4>
+<p>取：</p>
+<div class="tex">A=k[x].</div>
+<p>构造：</p>
+<div class="tex">X=\operatorname{Spec}k[x].</div>
+<p>这里要注意三个不同的对象。</p>
+<p><strong>1. 概形的点</strong></p>
+<p>它们是 <span class="tex">k[x]</span> 的素理想。</p>
+<p>假设 <span class="tex">k</span> 是代数闭域，则包括：</p>
+<div class="tex">(x-a),\quad a\in k</div>
+<p>以及泛点：</p>
+<div class="tex">(0).</div>
+<p><strong>2. 概形上的全局正则函数</strong></p>
+<p>例如多项式：</p>
+<div class="tex">f=x^2+3x+1</div>
+<p>（假设系数域中有相应的元素）。</p>
+<p>它对应结构层的一个全局截面：</p>
+<div class="tex">f\in\mathcal O_X(X).</div>
+<p>事实上，所有全局截面恰好构成：</p>
+<div class="tex">\mathcal O_X(X)\cong k[x].</div>
+<p><strong>3. 函数在概形点处的值</strong></p>
+<p>对于一个点 <span class="tex">\mathfrak p</span>，截面 <span class="tex">f</span> 在该点的值属于剩余域：</p>
+<div class="tex">f(\mathfrak p)\in\kappa(\mathfrak p).</div>
+<p>例如在闭点：</p>
+<div class="tex">\mathfrak p=(x-a),</div>
+<p>有：</p>
+<div class="tex">\kappa(\mathfrak p)\cong k</div>
+<p>并且：</p>
+<div class="tex">f(\mathfrak p)=a^2+3a+1.</div>
+<p>但在泛点 <span class="tex">\eta=(0)</span>：</p>
+<div class="tex">\kappa(\eta)=k(x).</div>
+<p>因此：</p>
+<div class="tex">f(\eta)=x^2+3x+1\in k(x).</div>
+<p>这里的 <span class="tex">x</span> 不是一个固定的数，而是有理函数域 <span class="tex">k(x)</span> 中的元素。</p>
+<p>所以概形上的“函数”不同于通常的 <span class="tex">X\to k</span> 的集合映射：它在不同点上的值，可以落在不同的剩余域中。</p>
+<h4>四、这种对应还有更深的含义</h4>
+<p>事实上，环与仿射概形之间不仅存在全局截面环的对应，而且存在一个范畴反等价：</p>
+<div class="tex">\boxed{
+\mathbf{AffSch}\simeq\mathbf{CRing}^{\mathrm{op}}
+}</div>
+<p>意思是：</p>
+<ul>
+<li>每个交换环 <span class="tex">A</span>，对应一个仿射概形 <span class="tex">\operatorname{Spec}A</span>。</li>
+<li>每个仿射概形 <span class="tex">X</span>，可以通过全局截面环 <span class="tex">\Gamma(X,\mathcal O_X)</span> 恢复其对应的环。</li>
+<li>每个环同态</li>
+</ul>
+<div class="tex">\varphi:A\to B</div>
+<p>  对应一个方向相反的概形态射</p>
+<div class="tex">\operatorname{Spec}B\to\operatorname{Spec}A.</div>
+<p>更精确地说，存在自然双射：</p>
+<div class="tex">\boxed{
+\operatorname{Hom}_{\mathbf{Sch}}
+(\operatorname{Spec}B,\operatorname{Spec}A)
+\cong
+\operatorname{Hom}_{\mathbf{CRing}}(A,B)
+}</div>
+<p>所以，我们通常把 <span class="tex">A</span> 称为仿射概形 <span class="tex">\operatorname{Spec}A</span> 的<strong>坐标环（coordinate ring）</strong>。</p>
+<p>不过需要注意：</p>
+<p>对于一般的非仿射概形 <span class="tex">X</span>，虽然也有全局截面环</p>
+<div class="tex">\Gamma(X,\mathcal O_X),</div>
+<p>但通常不能通过它恢复整个概形。</p>
+<p>例如：</p>
+<div class="tex">X=\mathbb P_k^1</div>
+<p>满足：</p>
+<div class="tex">\Gamma(X,\mathcal O_X)=k,</div>
+<p>而</p>
+<div class="tex">\operatorname{Spec}k</div>
+<p>的全局截面环也是 <span class="tex">k</span>。</p>
+<p>显然：</p>
+<div class="tex">\mathbb P_k^1\not\cong\operatorname{Spec}k.</div>
+<p>因此，<strong>“整个概形可以从全局截面环恢复”是仿射概形特有的重要性质。</strong></p>
+<hr>
+<p>可以把这些关系整理为：</p>
+<div class="tex">\begin{aligned}
+A
+&amp;\longleftrightarrow X=\operatorname{Spec}A,\\[4pt]
+A_f
+&amp;\longleftrightarrow \mathcal O_X(D(f)),\\[4pt]
+A_{\mathfrak p}
+&amp;\longleftrightarrow \mathcal O_{X,\mathfrak p},\\[4pt]
+A/\mathfrak p
+&amp;\longrightarrow \kappa(\mathfrak p)
+=\operatorname{Frac}(A/\mathfrak p).
+\end{aligned}</div>
+<p>其中第一行的对应，需要通过</p>
+<div class="tex">A\cong\Gamma(X,\mathcal O_X)</div>
+<p>来理解。</p>
+<p><strong>核心区别是：<span class="tex">A</span> 不是概形的点集，也不是概形本身；它是仿射概形的全局正则函数环，而且对仿射概形而言，这个环包含了足以恢复整个概形的信息。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<h4><strong>2. 例子：双重点</strong></h4>
+<p>考虑</p>
+<div class="tex">A=k[x]/(x^2).</div>
+<p>令 <span class="tex">\varepsilon=\overline{x}</span>，则</p>
+<div class="tex">A=k[\varepsilon]/(\varepsilon^2).</div>
+<p>  没懂</p>
+<p><strong>回答</strong></p>
+<p>这里涉及三个概念：<strong>多项式环、商环、等价类</strong>。尤其需要理解：</p>
+<div class="tex">A=k[x]/(x^2)</div>
+<p>中的 <span class="tex">x</span> 和</p>
+<div class="tex">\varepsilon=\overline{x}</div>
+<p>究竟有什么区别。</p>
+<p>我们一步一步来。</p>
+<h4>一、先理解 <span class="tex">k[x]/(x^2)</span></h4>
+<p>假设 <span class="tex">k=\mathbb R</span>，即实数域。</p>
+<p>那么</p>
+<div class="tex">\mathbb R[x]</div>
+<p>表示所有以 <span class="tex">x</span> 为不定元的多项式组成的环，例如：</p>
+<div class="tex">3+2x+5x^2,\qquad 1+x^3.</div>
+<p>这里 <span class="tex">x</span> 是一个形式不定元，没有规定它的具体数值。</p>
+<p>现在考虑理想：</p>
+<div class="tex">(x^2)=\{x^2g(x):g(x)\in\mathbb R[x]\}.</div>
+<p>也就是说，它包含所有能够被 <span class="tex">x^2</span> 整除的多项式：</p>
+<div class="tex">x^2,\quad 3x^2,\quad x^3,\quad x^2+5x^4,\ldots</div>
+<p>构造商环：</p>
+<div class="tex">A=\mathbb R[x]/(x^2).</div>
+<p>其含义是：<strong>将相差一个 <span class="tex">x^2</span> 的倍数的两个多项式视为相同的元素。</strong></p>
+<p>严格地说：</p>
+<div class="tex">f(x)\sim g(x)
+\iff
+f(x)-g(x)\in(x^2).</div>
+<p>例如：</p>
+<div class="tex">1+2x+3x^2\sim1+2x</div>
+<p>因为两者之差为 <span class="tex">3x^2</span>。</p>
+<p>同样：</p>
+<div class="tex">x^2\sim0,\qquad x^3\sim0.</div>
+<p>所以，在商环 <span class="tex">A</span> 中：</p>
+<div class="tex">\boxed{\overline{x^2}=\overline 0}</div>
+<p>但是：</p>
+<div class="tex">\boxed{\overline x\neq\overline0}</div>
+<p>因为 <span class="tex">x\notin(x^2)</span>。</p>
+<h4>二、为什么引入 <span class="tex">\varepsilon=\overline{x}</span>？</h4>
+<p>在商环中，元素不是原来的多项式，而是多项式的等价类。</p>
+<p>例如：</p>
+<div class="tex">\overline{x}=x+(x^2)</div>
+<p>表示所有与 <span class="tex">x</span> 等价的多项式组成的集合：</p>
+<div class="tex">\overline{x}
+=
+\{x+x^2g(x):g(x)\in k[x]\}.</div>
+<p>为了不混淆原来多项式环中的 <span class="tex">x</span> 和商环中的 <span class="tex">\overline{x}</span>，我们引入一个新符号：</p>
+<div class="tex">\boxed{\varepsilon=\overline{x}}</div>
+<p>于是：</p>
+<div class="tex">\varepsilon^2
+=
+\overline{x}\cdot\overline{x}
+=
+\overline{x^2}
+=
+0.</div>
+<p>但是：</p>
+<div class="tex">\varepsilon\neq0.</div>
+<p>这就是所谓的非零幂零元。</p>
+<p>注意这并不矛盾，因为在一般交换环中：</p>
+<div class="tex">a^2=0</div>
+<p>不一定能够推出 <span class="tex">a=0</span>。</p>
+<p>只有在整环等特殊类型的环中，才能这样推导。</p>
+<h4>三、商环中的元素到底长什么样？</h4>
+<p>因为 <span class="tex">x^2=0</span> 在商环中成立，所以任意多项式</p>
+<div class="tex">f(x)=a_0+a_1x+a_2x^2+\cdots+a_nx^n</div>
+<p>在商环中都等价于：</p>
+<div class="tex">a_0+a_1x.</div>
+<p>因此，商环里的每个元素都可以唯一写成：</p>
+<div class="tex">\boxed{a+b\varepsilon,\qquad a,b\in k}</div>
+<p>两个元素的加法为：</p>
+<div class="tex">(a+b\varepsilon)+(c+d\varepsilon)
+=
+(a+c)+(b+d)\varepsilon.</div>
+<p>乘法为：</p>
+<div class="tex">\begin{aligned}
+(a+b\varepsilon)(c+d\varepsilon)
+&amp;=ac+(ad+bc)\varepsilon+bd\varepsilon^2\\
+&amp;=ac+(ad+bc)\varepsilon.
+\end{aligned}</div>
+<p>因为：</p>
+<div class="tex">\varepsilon^2=0.</div>
+<p>例如：</p>
+<div class="tex">(2+3\varepsilon)(4+5\varepsilon)
+=
+8+22\varepsilon.</div>
+<p>所以这个环非常具体：它可以看作所有二元组 <span class="tex">(a,b)</span>，其乘法定义为</p>
+<div class="tex">(a,b)(c,d)=(ac,ad+bc).</div>
+<p>这类环也叫作<strong>对偶数环（dual numbers）</strong>。</p>
+<h4>四、那为什么写成 <span class="tex">k[\varepsilon]/(\varepsilon^2)</span>？</h4>
+<p>这里有一个需要纠正的记号细节。</p>
+<p>如果已经定义：</p>
+<div class="tex">\varepsilon=\overline{x}\in A,</div>
+<p>那么严格来说：</p>
+<div class="tex">\boxed{A=k[\varepsilon]}</div>
+<p>因为 <span class="tex">\varepsilon</span> 已经是商环中的元素，并且满足 <span class="tex">\varepsilon^2=0</span>。</p>
+<p>而写成：</p>
+<div class="tex">A\cong k[\varepsilon]/(\varepsilon^2)</div>
+<p>时，右侧的 <span class="tex">\varepsilon</span> 通常被当作<strong>一个新的形式不定元</strong>，然后再通过商环强制其平方为零。</p>
+<p>这是数学中常见的符号复用，但对于初学者容易造成混淆。</p>
+<p>我们可以使用不同的字母来严格区分：</p>
+<div class="tex">\begin{aligned}
+A&amp;=k[x]/(x^2),\\
+\varepsilon&amp;=\overline{x}\in A,\\
+A&amp;=k[\varepsilon],\\
+A&amp;\cong k[t]/(t^2).
+\end{aligned}</div>
+<p>最后一个同构把：</p>
+<div class="tex">\overline{t}\longmapsto\varepsilon.</div>
+<h4>五、为什么这个环对应一个“双重点”？</h4>
+<p>现在回到概形论。</p>
+<p>考虑：</p>
+<div class="tex">X=\operatorname{Spec}A,
+\qquad A=k[\varepsilon],\quad \varepsilon^2=0.</div>
+<p>根据定义，<span class="tex">X</span> 的点是 <span class="tex">A</span> 的素理想。</p>
+<p>对于任意素理想 <span class="tex">\mathfrak p</span>，因为：</p>
+<div class="tex">\varepsilon^2=0\in\mathfrak p,</div>
+<p>而素理想满足：</p>
+<div class="tex">ab\in\mathfrak p\implies a\in\mathfrak p\text{ 或 }b\in\mathfrak p,</div>
+<p>所以：</p>
+<div class="tex">\varepsilon\in\mathfrak p.</div>
+<p>因此每个素理想都包含 <span class="tex">(\varepsilon)</span>。</p>
+<p>又因为：</p>
+<div class="tex">A/(\varepsilon)\cong k</div>
+<p>是一个域，所以 <span class="tex">(\varepsilon)</span> 是极大理想，也是唯一的素理想。</p>
+<p>于是：</p>
+<div class="tex">\boxed{
+\operatorname{Spec}A=\{(\varepsilon)\}
+}</div>
+<p>它只有一个点。</p>
+<p>但是这个点的局部环是：</p>
+<div class="tex">\mathcal O_{X,(\varepsilon)}
+\cong A
+=
+k[\varepsilon].</div>
+<p>它不是域 <span class="tex">k</span>，因为其中还有非零元素 <span class="tex">\varepsilon</span>，且：</p>
+<div class="tex">\varepsilon^2=0.</div>
+<p>因此，虽然：</p>
+<div class="tex">\operatorname{Spec}k
+\quad\text{和}\quad
+\operatorname{Spec}k[\varepsilon]</div>
+<p>都只有一个拓扑点，但它们的结构层不同。</p>
+<p>这就是把后者称为“双重点”的原因：它在拓扑上只有一个点，但结构层还记录了一阶无穷小信息。</p>
+<hr>
+<p><strong>最重要的是区分这三个对象：</strong></p>
+<div class="tex">\underbrace{x}_{k[x]\text{ 中的不定元}}
+\quad\longrightarrow\quad
+\underbrace{\overline{x}}_{k[x]/(x^2)\text{ 中的等价类}}
+\quad=\quad
+\underbrace{\varepsilon}_{\text{为等价类起的新名字}}.</div>
+<p>原来的 <span class="tex">x^2\neq0</span>，而商环中的</p>
+<div class="tex">\overline{x}^{\,2}=\varepsilon^2=0.</div>
+<p>这正是通过商环引入非零幂零元的过程。</p>
+</article>
+   <nav class="turn"><a href="projective-maps.html"><small>← 上一篇</small>射影空间与有理映射</a><a href="base-change.html"><small>下一篇 →</small>基变换、参数空间与坐标</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>

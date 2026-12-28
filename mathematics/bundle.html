@@ -119,6 +119,795 @@ V\in\mathcal T_L
 <p>在赤道上，<span class="tex">e(P)=k</span>。在南北两极，<span class="tex">e(P)=0</span>。因此它在去掉两极的开集上给出了一个标架。改用水平方向的固定向量，又能得到覆盖两极的另一张局部标架。</p>
 <p>这个计算只说明当前选法在两极失效。要断言所有选法都会遇到零点，需要用到毛球定理。该定理说明球面上的每个连续切向量场都有零点。因此球面的切丛局部平凡，却没有全局连续标架。</p>
 <p><strong>回到最初的问题。</strong> 每条复直线都能完整地用一个复数坐标描述。线丛的全局平凡性要求这些坐标能在整个底空间上连续地选取。研究全纯线丛时，还要区分连续与全纯。全纯局部平凡化要求转移函数全纯，全纯平凡化对应处处非零的全纯标架。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>解释二阶极点形式</h2>
+<p><strong>提问</strong></p>
+<p>在无穷远点 <span class="tex">O</span> 附近取局部坐标 <span class="tex">u</span>，令 <span class="tex">u(O)=0</span>。一个至多有二阶极点的函数可以写成</p>
+<div class="tex">f(u)=u^{-2}h(u),\qquad h(u)=u^2f(u)\ \text{全纯}.</div>
+<p> 解释</p>
+<p><strong>回答</strong></p>
+<p>我们先从<strong>极点的定义</strong>讲起，再理解为什么要写成这种形式，以及它与前面讲的线丛 <span class="tex">\mathcal O(2O)</span> 有什么关系。</p>
+<h4>1. 把黎曼曲面上的函数转换为复平面上的函数</h4>
+<p>设 <span class="tex">E</span> 是椭圆曲线，<span class="tex">O\in E</span> 是无穷远点。</p>
+<p>取 <span class="tex">O</span> 的一个开邻域 <span class="tex">U</span>，以及局部坐标映射</p>
+<div class="tex">u:U\longrightarrow V\subseteq\mathbb C,
+\qquad u(O)=0.</div>
+<p>设 <span class="tex">f</span> 是 <span class="tex">E</span> 上的亚纯函数。</p>
+<p>利用局部坐标，可以得到复平面上的亚纯函数</p>
+<div class="tex">\widetilde f=f\circ u^{-1}.</div>
+<p>也就是</p>
+<div class="tex">\widetilde f(u(P))=f(P).</div>
+<p>为了简化记号，通常直接写成 <span class="tex">f(u)</span>。</p>
+<p>这样，研究 <span class="tex">f</span> 在无穷远点 <span class="tex">O</span> 附近的性质，就转化为研究一个复变函数在 <span class="tex">0</span> 附近的性质。</p>
+<h4>2. 什么叫至多有二阶极点？</h4>
+<p>根据洛朗展开，亚纯函数在 <span class="tex">u=0</span> 附近可以写成</p>
+<div class="tex">f(u)=\sum_{n=-m}^{\infty}a_nu^n.</div>
+<p>如果至多有二阶极点，就意味着不存在低于 <span class="tex">-2</span> 次的项。</p>
+<p>因此</p>
+<div class="tex">\boxed{
+f(u)=
+\frac{a_{-2}}{u^2}
++\frac{a_{-1}}{u}
++a_0+a_1u+a_2u^2+\cdots
+}</div>
+<p>其中 <span class="tex">a_{-2}</span>、<span class="tex">a_{-1}</span> 都允许为零。</p>
+<p>具体有以下几种情况。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th><span class="tex">f</span> 在 <span class="tex">O</span> 处的性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">a_{-2}\neq 0</span></td>
+<td>二阶极点</td>
+</tr>
+<tr>
+<td><span class="tex">a_{-2}=0,\ a_{-1}\neq 0</span></td>
+<td>一阶极点</td>
+</tr>
+<tr>
+<td><span class="tex">a_{-2}=a_{-1}=0</span></td>
+<td>全纯</td>
+</tr>
+</tbody></table></div>
+<p>这就是“至多”的含义。</p>
+<h4>3. 为什么可以写成 <span class="tex">u^{-2}h(u)</span>？</h4>
+<p>将上面的洛朗展开提取公因子 <span class="tex">u^{-2}</span>，得到</p>
+<div class="tex">\begin{aligned}
+f(u)
+&amp;=\frac{a_{-2}}{u^2}
++\frac{a_{-1}}{u}
++a_0+a_1u+\cdots\\[4pt]
+&amp;=u^{-2}
+\left(
+a_{-2}
++a_{-1}u
++a_0u^2
++a_1u^3+\cdots
+\right).
+\end{aligned}</div>
+<p>令</p>
+<div class="tex">\boxed{
+h(u)=a_{-2}+a_{-1}u+a_0u^2+a_1u^3+\cdots
+}</div>
+<p>注意，<span class="tex">h</span> 的展开式中已经没有负指数项了，它是一个收敛的普通幂级数。</p>
+<p>因此 <span class="tex">h</span> 在 <span class="tex">u=0</span> 附近全纯。</p>
+<p>于是</p>
+<div class="tex">\boxed{f(u)=u^{-2}h(u)}</div>
+<p>或者等价地写成</p>
+<div class="tex">\boxed{h(u)=u^2f(u)}.</div>
+<p><strong>乘以 <span class="tex">u^2</span> 的作用，就是消去 <span class="tex">f</span> 可能存在的至多二阶的极点。</strong></p>
+<h4>4. 在 <span class="tex">u=0</span> 处，<span class="tex">u^2f(u)</span> 怎么计算？</h4>
+<p>这里有一个需要特别注意的严谨性问题。</p>
+<p>如果 <span class="tex">f</span> 在 <span class="tex">0</span> 处有极点，那么直接代入会出现</p>
+<div class="tex">0^2\cdot\infty</div>
+<p>这样的未定式。</p>
+<p>所以严格来说，我们先在去心邻域上定义</p>
+<div class="tex">h(u)=u^2f(u),\qquad u\neq 0.</div>
+<p>然后通过极限定义</p>
+<div class="tex">h(0)=\lim_{u\to0}u^2f(u)=a_{-2}.</div>
+<p>即</p>
+<div class="tex">\boxed{
+h(u)=
+\begin{cases}
+u^2f(u),&amp;u\neq0,\\[4pt]
+a_{-2},&amp;u=0.
+\end{cases}
+}</div>
+<p>这就叫作<strong>全纯延拓</strong>，此时 <span class="tex">h</span> 在整个局部坐标邻域上全纯。</p>
+<h4>5. 举几个具体例子</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">f(u)</span></th>
+<th><span class="tex">h(u)=u^2f(u)</span></th>
+<th><span class="tex">h(0)</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\dfrac{3}{u^2}+\dfrac{2}{u}+1</span></td>
+<td><span class="tex">3+2u+u^2</span></td>
+<td><span class="tex">3</span></td>
+</tr>
+<tr>
+<td><span class="tex">\dfrac{1}{u}</span></td>
+<td><span class="tex">u</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">1</span></td>
+<td><span class="tex">u^2</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">u</span></td>
+<td><span class="tex">u^3</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">\dfrac{1}{u^3}</span></td>
+<td><span class="tex">\dfrac1u</span></td>
+<td>无法全纯延拓</td>
+</tr>
+</tbody></table></div>
+<p>最后一个例子说明，如果极点超过二阶，乘以 <span class="tex">u^2</span> 就不够了。</p>
+<p>用之前讲过的零极点阶数来表达，就是</p>
+<div class="tex">\operatorname{ord}_O(f)\geq-2.</div>
+<p>由于局部坐标 <span class="tex">u</span> 在 <span class="tex">O</span> 有一阶零点，所以</p>
+<div class="tex">\operatorname{ord}_O(u)=1.</div>
+<p>于是</p>
+<div class="tex">\begin{aligned}
+\operatorname{ord}_O(h)
+&amp;=\operatorname{ord}_O(u^2f)\\
+&amp;=2+\operatorname{ord}_O(f)\\
+&amp;\geq 0.
+\end{aligned}</div>
+<p>这正意味着 <span class="tex">h</span> 在 <span class="tex">O</span> 处全纯。</p>
+<h4>6. 这与线丛 <span class="tex">\mathcal O(2O)</span> 有什么关系？</h4>
+<p>这是我们前面构造线丛的关键。</p>
+<p>取两个开集</p>
+<div class="tex">U_0=E\setminus\{O\},</div>
+<div class="tex">U_1=O\text{ 的一个局部坐标邻域}.</div>
+<p>假设 <span class="tex">f</span> 在 <span class="tex">O</span> 处至多有二阶极点，在其他地方全纯。</p>
+<p>我们可以构造两个局部全纯函数。</p>
+<p>在 <span class="tex">U_0</span> 上取</p>
+<div class="tex">f_0(P)=f(P).</div>
+<p>在 <span class="tex">U_1</span> 上取</p>
+<div class="tex">f_1(P)=u(P)^2f(P),</div>
+<p>并在 <span class="tex">O</span> 处作全纯延拓。</p>
+<p>那么在两个开集的交集上，就有</p>
+<div class="tex">\boxed{
+f_1(P)=u(P)^2f_0(P).
+}</div>
+<p>你会发现，这正好就是我们前面构造线丛时的粘合关系</p>
+<div class="tex">\boxed{
+(P,z)_0\sim(P,u(P)^2z)_1.
+}</div>
+<p>因此，这两个局部全纯函数恰好可以拼成线丛 <span class="tex">\mathcal O(2O)</span> 的一个全局全纯截面。</p>
+<p>这也是为什么要引入这个线丛。</p>
+<p><strong>通过线丛的粘合规则，我们可以把允许具有特定极点的亚纯函数，转化为线丛上的全纯截面。</strong></p>
+<p>最终得到向量空间的自然同构</p>
+<div class="tex">\boxed{
+H^0(E,\mathcal O(2O))
+\cong
+\left\{
+f\in\mathcal M(E)
+\ \middle|\
+\operatorname{div}(f)+2O\geq0
+\right\}\cup\{0\}.
+}</div>
+<p>其中左边是线丛的全局全纯截面空间，右边是只允许在 <span class="tex">O</span> 处出现至多二阶极点的亚纯函数空间。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>两套局部基底只差一个全纯且非零的因子 。局部基底是什么</p>
+<p><strong>回答</strong></p>
+<p>我们从<strong>线丛中每一个点所对应的向量空间</strong>开始理解局部基底。</p>
+<h4>1. 每条纤维都有自己的基底</h4>
+<p>设有一个复线丛</p>
+<div class="tex">\pi:L\longrightarrow E.</div>
+<p>对于任意一点 <span class="tex">P\in E</span>，它对应的纤维为</p>
+<div class="tex">L_P=\pi^{-1}(\{P\}).</div>
+<p>根据复线丛的定义，<span class="tex">L_P</span> 是一个一维复向量空间。</p>
+<p>因此，只要选取一个非零向量</p>
+<div class="tex">e_P\in L_P,\qquad e_P\neq 0,</div>
+<p>那么单元素集合</p>
+<div class="tex">\{e_P\}</div>
+<p>就是向量空间 <span class="tex">L_P</span> 的一组基底。</p>
+<p>任意向量 <span class="tex">v\in L_P</span> 都可以唯一地表示为</p>
+<div class="tex">v=z e_P,\qquad z\in\mathbb C.</div>
+<p>这就是普通线性代数中的基底。</p>
+<h4>2. 什么是局部基底？</h4>
+<p>现在考虑底空间上的一个开集</p>
+<div class="tex">U\subseteq E.</div>
+<p>对于其中的<strong>每一个点</strong> <span class="tex">P\in U</span>，我们都为它对应的向量空间 <span class="tex">L_P</span> 选取一组基底。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>底空间中的点</th>
+<th>对应的向量空间</th>
+<th>选取的基底</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">P_1</span></td>
+<td><span class="tex">L_{P_1}</span></td>
+<td><span class="tex">\{e(P_1)\}</span></td>
+</tr>
+<tr>
+<td><span class="tex">P_2</span></td>
+<td><span class="tex">L_{P_2}</span></td>
+<td><span class="tex">\{e(P_2)\}</span></td>
+</tr>
+<tr>
+<td><span class="tex">P_3</span></td>
+<td><span class="tex">L_{P_3}</span></td>
+<td><span class="tex">\{e(P_3)\}</span></td>
+</tr>
+<tr>
+<td><span class="tex">\vdots</span></td>
+<td><span class="tex">\vdots</span></td>
+<td><span class="tex">\vdots</span></td>
+</tr>
+<tr>
+<td><span class="tex">P</span></td>
+<td><span class="tex">L_P</span></td>
+<td><span class="tex">\{e(P)\}</span></td>
+</tr>
+</tbody></table></div>
+<p>这样就得到一个映射</p>
+<div class="tex">e:U\longrightarrow L.</div>
+<p>我们进一步要求这些基底随 <span class="tex">P</span> 全纯地变化。</p>
+<p><strong>这样的一族基底就称为局部全纯标架（local holomorphic frame），也常称为局部基底。</strong></p>
+<p>严格地说，复线丛的局部全纯标架是一个满足以下三个条件的映射 <span class="tex">e:U\to L</span>。</p>
+<ul>
+<li><span class="tex">e</span> 是全纯映射。</li>
+<li><span class="tex">\pi\circ e=\operatorname{id}_U</span>。</li>
+<li>对任意 <span class="tex">P\in U</span>，都有 <span class="tex">e(P)\neq 0_{L_P}</span>。</li>
+</ul>
+<p>前两个条件说明 <span class="tex">e</span> 是一个全纯截面，第三个条件保证每个 <span class="tex">e(P)</span> 都能构成相应纤维的一组基底。</p>
+<p>因此，对于复线丛，</p>
+<div class="tex">\boxed{
+\text{局部全纯标架}
+=
+\text{处处非零的局部全纯截面}
+}</div>
+<h4>3. 局部基底与局部平凡化的关系</h4>
+<p>假设已经有一个局部平凡化</p>
+<div class="tex">\Phi:\pi^{-1}(U)\longrightarrow U\times\mathbb C.</div>
+<p>那么可以自然地选取</p>
+<div class="tex">\boxed{
+e(P)=\Phi^{-1}(P,1)
+}</div>
+<p>作为局部标架。</p>
+<p>因为每个纤维上的限制</p>
+<div class="tex">\Phi_P:L_P\longrightarrow\mathbb C</div>
+<p>（取平凡化的第二个分量）都是复线性同构，而 <span class="tex">\{1\}</span> 是 <span class="tex">\mathbb C</span> 作为一维复向量空间的一组基底。</p>
+<p>反过来，给定局部标架 <span class="tex">e</span>，也可以构造局部平凡化</p>
+<div class="tex">\begin{aligned}
+\Phi:\pi^{-1}(U)&amp;\longrightarrow U\times\mathbb C\\
+z e(P)&amp;\longmapsto(P,z).
+\end{aligned}</div>
+<p>所以，<strong>选取一个局部全纯标架与选取一个局部全纯平凡化是等价的。</strong></p>
+<h4>4. 为什么两套局部基底只差一个全纯且非零的因子？</h4>
+<p>假设我们在同一个开集 <span class="tex">U</span> 上选取了两个局部全纯标架</p>
+<div class="tex">e:U\longrightarrow L,</div>
+<div class="tex">\widetilde e:U\longrightarrow L.</div>
+<p>对于任意固定的 <span class="tex">P\in U</span>，都有</p>
+<div class="tex">e(P),\widetilde e(P)\in L_P.</div>
+<p>由于 <span class="tex">L_P</span> 是一维复向量空间，两个非零向量一定成比例。</p>
+<p>因此存在唯一的非零复数 <span class="tex">g(P)</span>，使得</p>
+<div class="tex">\widetilde e(P)=g(P)e(P).</div>
+<p>让 <span class="tex">P</span> 在整个 <span class="tex">U</span> 上变化，就得到了一个函数</p>
+<div class="tex">g:U\longrightarrow\mathbb C^\times.</div>
+<p>其中</p>
+<div class="tex">\mathbb C^\times=\mathbb C\setminus\{0\}.</div>
+<p>为什么 <span class="tex">g</span> 是全纯的？</p>
+<p>取由 <span class="tex">e</span> 确定的局部平凡化 <span class="tex">\Phi</span>，那么</p>
+<div class="tex">\Phi(e(P))=(P,1),</div>
+<p>而</p>
+<div class="tex">\Phi(\widetilde e(P))=(P,g(P)).</div>
+<p>因此</p>
+<div class="tex">g=\operatorname{pr}_2\circ\Phi\circ\widetilde e.</div>
+<p>右边是三个全纯映射的复合，所以 <span class="tex">g</span> 全纯。</p>
+<p>最终得到</p>
+<div class="tex">\boxed{
+\widetilde e=g\,e,\qquad
+g\in\mathcal O(U)^\times.
+}</div>
+<p>这里的 <span class="tex">\mathcal O(U)^\times</span> 表示 <span class="tex">U</span> 上所有处处非零的全纯函数组成的乘法群。</p>
+<h4>5. 回到我们正在研究的 <span class="tex">\mathcal O(2O)</span></h4>
+<p>之前我们取了两个开集</p>
+<div class="tex">U_0=E\setminus\{O\},\qquad
+U_1=O\text{ 的一个坐标邻域}.</div>
+<p>粘合关系为</p>
+<div class="tex">(P,z)_0\sim(P,u(P)^2z)_1.</div>
+<p>在两个开集上分别选取局部标架</p>
+<div class="tex">e_0(P)=[(P,1)_0],</div>
+<div class="tex">e_1(P)=[(P,1)_1].</div>
+<p>方括号表示粘合之后的等价类。</p>
+<p>根据粘合关系，在交集 <span class="tex">U_0\cap U_1</span> 上有</p>
+<div class="tex">\begin{aligned}
+e_0(P)
+&amp;=[(P,1)_0]\\
+&amp;=[(P,u(P)^2)_1]\\
+&amp;=u(P)^2e_1(P).
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{e_0=u^2e_1.}</div>
+<p>或者</p>
+<div class="tex">\boxed{e_1=u^{-2}e_0.}</div>
+<p>注意，交集 <span class="tex">U_0\cap U_1</span> 不包含 <span class="tex">O</span>，因此 <span class="tex">u^2</span> 和 <span class="tex">u^{-2}</span> 在交集上都是处处非零的全纯函数。</p>
+<p>这就是“两套局部基底只差一个全纯且非零的因子”的具体例子。</p>
+<h4>6. 基底变化与坐标变化</h4>
+<p>假设 <span class="tex">s</span> 是这个线丛的一个全局全纯截面，在两套局部标架下分别表示为</p>
+<div class="tex">s(P)=f_0(P)e_0(P),</div>
+<div class="tex">s(P)=f_1(P)e_1(P).</div>
+<p>由于</p>
+<div class="tex">e_0(P)=u(P)^2e_1(P),</div>
+<p>因此</p>
+<div class="tex">s(P)=f_0(P)u(P)^2e_1(P).</div>
+<p>比较系数得到</p>
+<div class="tex">\boxed{f_1=u^2f_0.}</div>
+<p>这也解释了前面为什么会出现</p>
+<div class="tex">h(u)=u^2f(u).</div>
+<p>总结一下这几个对象之间的关系。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学对象</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">L_P</span></td>
+<td>点 <span class="tex">P</span> 对应的一维复向量空间</td>
+</tr>
+<tr>
+<td><span class="tex">e_0(P),e_1(P)</span></td>
+<td>同一个向量空间中的两个基向量（在交集上）</td>
+</tr>
+<tr>
+<td><span class="tex">e_0,e_1</span></td>
+<td>两个局部全纯标架</td>
+</tr>
+<tr>
+<td><span class="tex">s(P)</span></td>
+<td>纤维中的一个向量</td>
+</tr>
+<tr>
+<td><span class="tex">f_0(P),f_1(P)</span></td>
+<td>同一个向量在两组基底下的坐标</td>
+</tr>
+<tr>
+<td><span class="tex">u(P)^2</span></td>
+<td>两套标架之间的转换因子</td>
+</tr>
+</tbody></table></div>
+<p><strong>整个过程与线性代数中的换基完全一致，只不过这里的向量空间、基底以及换基因子都随着底空间中的点 <span class="tex">P</span> 变化。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>线丛 <span class="tex">\mathcal O(2O)</span>  里的 元素是什么</p>
+<p><strong>回答</strong></p>
+<p>这个问题需要区分<strong>线丛的元素、纤维的元素、截面以及截面空间的元素</strong>。</p>
+<p>我们从之前构造的具体线丛 <span class="tex">\mathcal O(2O)</span> 来看。</p>
+<h4>1. 线丛 <span class="tex">\mathcal O(2O)</span> 的元素是什么？</h4>
+<p>设椭圆曲线为 <span class="tex">E</span>，无穷远点为 <span class="tex">O</span>。</p>
+<p>取两个开集</p>
+<div class="tex">U_0=E\setminus\{O\},
+\qquad
+U_1=O\text{ 的一个坐标邻域}.</div>
+<p>在 <span class="tex">U_1</span> 上取局部坐标</p>
+<div class="tex">u:U_1\to\mathbb C,\qquad u(O)=0.</div>
+<p>我们先构造两个平凡线丛</p>
+<div class="tex">L_0=U_0\times\mathbb C,</div>
+<div class="tex">L_1=U_1\times\mathbb C.</div>
+<p>然后在它们的不交并上定义等价关系</p>
+<div class="tex">(P,z)_0\sim(P,u(P)^2z)_1,
+\qquad P\in U_0\cap U_1.</div>
+<p>取商集，得到线丛的总空间</p>
+<div class="tex">\boxed{
+L=\mathcal O(2O)
+=
+\frac{
+(U_0\times\mathbb C)
+\sqcup
+(U_1\times\mathbb C)
+}{\sim}
+}</div>
+<p>因此，<strong>这个线丛总空间里的每一个元素，都是一个等价类。</strong></p>
+<p>具有如下形式</p>
+<div class="tex">\boxed{
+[(P,z)_i]
+}</div>
+<p>其中</p>
+<ul>
+<li><span class="tex">i\in\{0,1\}</span> 表示使用哪个局部平凡化。</li>
+<li><span class="tex">P\in U_i</span> 是椭圆曲线上的一个点。</li>
+<li><span class="tex">z\in\mathbb C</span> 是纤维中的向量在相应局部基底下的坐标。</li>
+</ul>
+<h4>2. 具体看看这些元素</h4>
+<p>分三种情况。</p>
+<h5>情况一：<span class="tex">P\in U_0\setminus U_1</span></h5>
+<p>此时元素的等价类只有一个代表元。</p>
+<div class="tex">[(P,3)_0]=\{(P,3)_0\}.</div>
+<h5>情况二：<span class="tex">P\in U_0\cap U_1</span></h5>
+<p>假设</p>
+<div class="tex">u(P)=\frac12.</div>
+<p>根据粘合关系</p>
+<div class="tex">(P,3)_0
+\sim
+\left(P,\frac34\right)_1.</div>
+<p>因此</p>
+<div class="tex">\boxed{
+[(P,3)_0]
+=
+\left[
+\left(P,\frac34\right)_1
+\right]
+}</div>
+<p>这个等价类具体就是</p>
+<div class="tex">\left\{
+(P,3)_0,
+\left(P,\frac34\right)_1
+\right\}.</div>
+<p>它们表示线丛中的<strong>同一个元素</strong>，只是使用了不同的局部坐标。</p>
+<h5>情况三：<span class="tex">P=O</span></h5>
+<p>因为 <span class="tex">O\notin U_0</span>，所以只能使用第二套局部平凡化。</p>
+<p>例如</p>
+<div class="tex">[(O,3)_1]=\{(O,3)_1\}.</div>
+<p>同样，</p>
+<div class="tex">[(O,0)_1],\quad
+[(O,1)_1],\quad
+[(O,i)_1]</div>
+<p>都是线丛中的元素。</p>
+<h4>3. 纤维又是什么？</h4>
+<p>定义投影映射</p>
+<div class="tex">\begin{aligned}
+\pi:L&amp;\longrightarrow E\\
+[(P,z)_i]&amp;\longmapsto P.
+\end{aligned}</div>
+<p>固定一个点 <span class="tex">P</span>，所有投影到 <span class="tex">P</span> 的元素构成纤维</p>
+<div class="tex">\boxed{
+L_P=\pi^{-1}(\{P\})
+=\{[(P,z)_i]\mid z\in\mathbb C\}
+}</div>
+<p>这里选取任意满足 <span class="tex">P\in U_i</span> 的 <span class="tex">i</span> 即可。</p>
+<p>例如无穷远点上的纤维为</p>
+<div class="tex">L_O=\{[(O,z)_1]\mid z\in\mathbb C\}.</div>
+<p>在这个集合上定义向量加法和数乘</p>
+<div class="tex">[(O,z)_1]+[(O,w)_1]
+=[(O,z+w)_1],</div>
+<div class="tex">\lambda[(O,z)_1]=[(O,\lambda z)_1].</div>
+<p>于是 <span class="tex">L_O</span> 成为一个一维复向量空间。</p>
+<p>而整个线丛总空间就是所有纤维的不交并</p>
+<div class="tex">\boxed{
+L=\bigsqcup_{P\in E}L_P.
+}</div>
+<p>注意，整个 <span class="tex">L</span> 一般没有自然的向量空间结构，只有每条纤维具有向量空间结构。</p>
+<h4>4. 那么之前讲的亚纯函数属于哪里？</h4>
+<p>这是很容易混淆的地方。</p>
+<p>假设有一个亚纯函数</p>
+<div class="tex">f=x,</div>
+<p>其中 <span class="tex">x</span> 是椭圆曲线</p>
+<div class="tex">y^2=x(x-1)(x-2)</div>
+<p>上的坐标函数，在 <span class="tex">O</span> 处具有二阶极点。</p>
+<p>它对应于一个全局全纯截面</p>
+<div class="tex">s_x:E\longrightarrow L.</div>
+<p>具体定义为</p>
+<div class="tex">s_x(P)=
+\begin{cases}
+[(P,x(P))_0],&amp;P\in U_0,\\[4pt]
+[(P,h(P))_1],&amp;P\in U_1,
+\end{cases}</div>
+<p>其中 <span class="tex">h=u^2x</span> 在 <span class="tex">O</span> 处作全纯延拓。</p>
+<p>根据粘合关系，这两个表达式在交集上给出相同的元素。</p>
+<p>因此</p>
+<div class="tex">\boxed{s_x(P)\in L_P\subseteq L}</div>
+<p>而截面本身满足</p>
+<div class="tex">\boxed{s_x\in H^0(E,L)}.</div>
+<p>也就是说，截面是一个映射，它为每条纤维选取一个向量。</p>
+<h4>5. 四种对象的区别</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th>数学对象</th>
+<th>元素是什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>底空间 <span class="tex">E</span></td>
+<td>椭圆曲线上的点 <span class="tex">P</span></td>
+</tr>
+<tr>
+<td>线丛总空间 <span class="tex">L</span></td>
+<td>等价类 <span class="tex">[(P,z)_i]</span></td>
+</tr>
+<tr>
+<td>纤维 <span class="tex">L_P</span></td>
+<td>固定 <span class="tex">P</span> 的等价类 <span class="tex">[(P,z)_i]</span></td>
+</tr>
+<tr>
+<td>全局全纯截面空间 <span class="tex">H^0(E,L)</span></td>
+<td>满足 <span class="tex">\pi\circ s=\operatorname{id}_E</span> 的全纯映射 <span class="tex">s:E\to L</span></td>
+</tr>
+</tbody></table></div>
+<p>它们之间的关系是</p>
+<div class="tex">\begin{gathered}
+P\in E,\\[4pt]
+s(P)\in L_P\subseteq L,\\[4pt]
+s\in H^0(E,L).
+\end{gathered}</div>
+<h4>6. 关于符号 <span class="tex">\mathcal O(2O)</span> 的一个重要说明</h4>
+<p>在代数几何和复几何中，<span class="tex">\mathcal O(2O)</span> 这个符号还经常用来表示与这个线丛对应的<strong>可逆层（invertible sheaf）</strong>。</p>
+<p>按照层的定义，对于每个开集 <span class="tex">U\subseteq E</span>，有</p>
+<div class="tex">\mathcal O(2O)(U)
+=
+\left\{
+f\in\mathcal M(U)
+\;\middle|\;
+\operatorname{div}(f)+(2O)|_U\geq0
+\right\}\cup\{0\}.</div>
+<p>此时，<span class="tex">\mathcal O(2O)(U)</span> 中的元素确实是亚纯函数。</p>
+<p>所以同一个符号在不同语境下可能表示两种密切相关的数学对象。</p>
+<ul>
+<li><strong>作为线丛</strong>，其总空间的元素是纤维中的向量。</li>
+<li><strong>作为层</strong>，它给每个开集指定一个局部截面空间，其元素可以用满足极点条件的亚纯函数表示。</li>
+</ul>
+<p>我们之前通过粘合构造的，是第一种意义下的线丛。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>我问的就是 当前上下文的意思，不要跟我扯别的。这个线丛跟2O有什么关系</p>
+<p><strong>回答</strong></p>
+<p><span class="tex">2O</span> 是一个除子，表示点 <span class="tex">O</span> 的系数为 <span class="tex">2</span>。</p>
+<p><strong>这个除子直接决定了线丛的粘合方式。</strong></p>
+<p>我们之前构造线丛时，定义了等价关系</p>
+<div class="tex">\boxed{(P,z)_0\sim(P,u(P)^2z)_1.}</div>
+<p>这里的两个信息都来自除子 <span class="tex">2O</span>。</p>
+<ul>
+<li><span class="tex">O</span> 决定在哪个点附近选取局部坐标 <span class="tex">u</span>，使得 <span class="tex">u(O)=0</span>。</li>
+<li>系数 <span class="tex">2</span> 决定粘合函数中 <span class="tex">u</span> 的指数。</li>
+</ul>
+<p>如果换一个除子，粘合关系也随之改变。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>除子</th>
+<th>线丛</th>
+<th>粘合关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span></td>
+<td><span class="tex">\mathcal O(0)</span></td>
+<td><span class="tex">(P,z)_0\sim(P,z)_1</span></td>
+</tr>
+<tr>
+<td><span class="tex">O</span></td>
+<td><span class="tex">\mathcal O(O)</span></td>
+<td><span class="tex">(P,z)_0\sim(P,uz)_1</span></td>
+</tr>
+<tr>
+<td><span class="tex">2O</span></td>
+<td><span class="tex">\mathcal O(2O)</span></td>
+<td><span class="tex">(P,z)_0\sim(P,u^2z)_1</span></td>
+</tr>
+<tr>
+<td><span class="tex">3O</span></td>
+<td><span class="tex">\mathcal O(3O)</span></td>
+<td><span class="tex">(P,z)_0\sim(P,u^3z)_1</span></td>
+</tr>
+<tr>
+<td><span class="tex">-2O</span></td>
+<td><span class="tex">\mathcal O(-2O)</span></td>
+<td><span class="tex">(P,z)_0\sim(P,u^{-2}z)_1</span></td>
+</tr>
+</tbody></table></div>
+<p>那么为什么这样定义？</p>
+<p>因为我们希望这个线丛的全纯截面能够对应于在 <span class="tex">O</span> 处至多具有二阶极点、其他地方全纯的亚纯函数。</p>
+<p>这样的函数恰好满足</p>
+<div class="tex">u^2f\quad\text{在 }O\text{ 附近全纯}.</div>
+<p>所以将粘合关系设计为</p>
+<div class="tex">z_1=u^2z_0.</div>
+<p>这样就可以把 <span class="tex">f</span> 和 <span class="tex">u^2f</span> 作为同一个截面在两套局部平凡化下的坐标。</p>
+<p><strong>因此，除子 <span class="tex">2O</span> 决定了线丛的粘合规则，进而决定了它的全纯截面所允许的极点条件。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>还是不明白，重讲</p>
+<p><strong>回答</strong></p>
+<p>我们重新来，从除子 <span class="tex">2O</span> 出发，一步一步构造这个线丛，看看为什么要这样构造。</p>
+<h4>1. 我们现在有什么？</h4>
+<p>有一条椭圆曲线 <span class="tex">E</span>，其中有一个特殊的点 <span class="tex">O</span>，即无穷远点。</p>
+<p>现在给定一个除子</p>
+<div class="tex">D=2O.</div>
+<p>按照除子的定义，它可以理解为一个整数值函数</p>
+<div class="tex">D:E\longrightarrow\mathbb Z</div>
+<p>满足</p>
+<div class="tex">D(P)=
+\begin{cases}
+2,&amp;P=O,\\
+0,&amp;P\neq O.
+\end{cases}</div>
+<p>到目前为止，还没有引入任何线丛。</p>
+<h4>2. 用全纯函数表示这个除子</h4>
+<p>我们希望找一个全纯函数，使得它在 <span class="tex">O</span> 处有二阶零点，在其他地方没有零点。</p>
+<p>也就是希望</p>
+<div class="tex">\operatorname{div}(g)=2O.</div>
+<p>但是，紧黎曼曲面上的全局全纯函数都是常数，所以这样的全局全纯函数不存在。</p>
+<p><strong>不过，我们可以在局部做到这一点。</strong></p>
+<p>取两个开集覆盖 <span class="tex">E</span>：</p>
+<div class="tex">U_0=E\setminus\{O\},
+\qquad
+U_1=O\text{ 的一个坐标邻域}.</div>
+<p>在 <span class="tex">U_0</span> 上定义</p>
+<div class="tex">g_0(P)=1.</div>
+<p>因为 <span class="tex">U_0</span> 不包含 <span class="tex">O</span>，所以这个函数恰好满足要求。</p>
+<p>在 <span class="tex">U_1</span> 上取局部坐标 <span class="tex">u</span>，满足 <span class="tex">u(O)=0</span>，定义</p>
+<div class="tex">g_1(P)=u(P)^2.</div>
+<p>因为局部坐标 <span class="tex">u</span> 在 <span class="tex">O</span> 处有一阶零点，所以 <span class="tex">u^2</span> 有二阶零点。</p>
+<p>于是</p>
+<div class="tex">\begin{aligned}
+\operatorname{div}(g_0)&amp;=D|_{U_0},\\
+\operatorname{div}(g_1)&amp;=D|_{U_1}.
+\end{aligned}</div>
+<p>现在，我们已经用两个局部全纯函数表示了除子 <span class="tex">2O</span>。</p>
+<h4>3. 这两个局部函数能拼成一个全局函数吗？</h4>
+<p>在交集 <span class="tex">U_0\cap U_1</span> 上，</p>
+<div class="tex">g_0(P)=1,</div>
+<div class="tex">g_1(P)=u(P)^2.</div>
+<p>一般来说，</p>
+<div class="tex">g_0(P)\neq g_1(P).</div>
+<p>所以它们无法直接拼成一个全局函数。</p>
+<p>但是，它们满足</p>
+<div class="tex">\boxed{
+g_1(P)=u(P)^2g_0(P).
+}</div>
+<p>而且 <span class="tex">u(P)^2</span> 在交集上全纯且处处非零。</p>
+<p>现在产生一个想法：</p>
+<p><strong>能不能让这两个不同的复数，成为同一个向量在两组不同基底下的坐标？</strong></p>
+<h4>4. 引入线丛</h4>
+<p>我们为每个点 <span class="tex">P\in E</span> 配备一个一维复向量空间 <span class="tex">L_P</span>。</p>
+<p>在 <span class="tex">U_0</span> 上选取局部标架 <span class="tex">e_0</span>，在 <span class="tex">U_1</span> 上选取局部标架 <span class="tex">e_1</span>。</p>
+<p>我们希望</p>
+<div class="tex">g_0(P)e_0(P)=g_1(P)e_1(P).</div>
+<p>代入前面定义的两个函数，得到</p>
+<div class="tex">1\cdot e_0(P)=u(P)^2e_1(P).</div>
+<p>因此，我们要求两套局部标架满足</p>
+<div class="tex">\boxed{
+e_0(P)=u(P)^2e_1(P).
+}</div>
+<p>这就确定了线丛的粘合关系</p>
+<div class="tex">\boxed{
+(P,z)_0\sim(P,u(P)^2z)_1.
+}</div>
+<p>通过这个粘合关系构造出来的线丛，就记作</p>
+<div class="tex">\boxed{\mathcal O(2O)}.</div>
+<h4>5. 现在我们得到了什么？</h4>
+<p>现在可以定义一个全局全纯截面</p>
+<div class="tex">s(P)=
+\begin{cases}
+e_0(P),&amp;P\in U_0,\\[4pt]
+u(P)^2e_1(P),&amp;P\in U_1.
+\end{cases}</div>
+<p>由于我们特意设计了上述粘合关系，所以在交集上两个表达式完全相等。</p>
+<p>看看这个截面的零点。</p>
+<p><strong>当 <span class="tex">P\neq O</span> 时</strong></p>
+<div class="tex">s(P)=e_0(P)\neq 0.</div>
+<p><strong>当 <span class="tex">P=O</span> 时</strong></p>
+<div class="tex">s(O)=u(O)^2e_1(O)=0.</div>
+<p>而且由于 <span class="tex">e_1</span> 是处处非零的局部标架，截面 <span class="tex">s</span> 在 <span class="tex">O</span> 处的零点阶数恰好为 <span class="tex">2</span>。</p>
+<p>因此</p>
+<div class="tex">\boxed{\operatorname{div}(s)=2O.}</div>
+<p>这就是这个线丛与除子 <span class="tex">2O</span> 最直接的关系。</p>
+<hr>
+<p>我们最初希望找到一个全局全纯函数，其零点除子恰好是 <span class="tex">2O</span>，但做不到。</p>
+<p>于是我们扩大研究对象，构造了一个线丛，使得它拥有一个全局全纯截面，其零点除子恰好是 <span class="tex">2O</span>。</p>
+<p>整个构造过程可以概括为</p>
+<div class="tex">\boxed{
+\begin{gathered}
+\text{除子 }2O\\
+\downarrow\\
+\text{局部函数 }1,\ u^2\\
+\downarrow\\
+\text{转换函数 }\dfrac{u^2}{1}=u^2\\
+\downarrow\\
+\text{线丛 }\mathcal O(2O)\\
+\downarrow\\
+\text{全局全纯截面 }s\\
+\operatorname{div}(s)=2O
+\end{gathered}
+}</div>
+<p><strong>除子 <span class="tex">2O</span> 被实现为了这个线丛上一个特定全纯截面的零点除子。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>e0和e1是不同向量空间的向量吧，怎么比较</p>
+<p><strong>回答</strong></p>
+<p>你的疑问很关键。这里需要区分<strong>粘合之前和粘合之后</strong>。</p>
+<h4>1. 粘合之前，确实属于不同的向量空间</h4>
+<p>我们有两个平凡线丛</p>
+<div class="tex">L_0=U_0\times\mathbb C,
+\qquad
+L_1=U_1\times\mathbb C.</div>
+<p>取一个固定的点</p>
+<div class="tex">P\in U_0\cap U_1.</div>
+<p>此时存在两个不同的向量空间</p>
+<div class="tex">(L_0)_P=\{P\}\times\mathbb C\quad\text{（第一份）},</div>
+<div class="tex">(L_1)_P=\{P\}\times\mathbb C\quad\text{（第二份）}.</div>
+<p>分别选取基向量</p>
+<div class="tex">\widehat e_0(P)=(P,1)_0,</div>
+<div class="tex">\widehat e_1(P)=(P,1)_1.</div>
+<p>确实有</p>
+<div class="tex">\widehat e_0(P)\in (L_0)_P,
+\qquad
+\widehat e_1(P)\in (L_1)_P.</div>
+<p>它们属于不同的向量空间，此时不能直接讨论它们的倍数关系。</p>
+<h4>2. 我们人为定义一个向量空间同构</h4>
+<p>定义</p>
+<div class="tex">\begin{aligned}
+\varphi_P:(L_0)_P&amp;\longrightarrow (L_1)_P\\
+(P,z)_0&amp;\longmapsto(P,u(P)^2z)_1.
+\end{aligned}</div>
+<p>由于 <span class="tex">u(P)\neq0</span>，所以这是一个复线性同构。</p>
+<p>此时可以严格地写成</p>
+<div class="tex">\boxed{
+\varphi_P(\widehat e_0(P))
+=u(P)^2\widehat e_1(P).
+}</div>
+<p>等式两边都属于 <span class="tex">(L_1)_P</span>，因此可以比较。</p>
+<h4>3. 粘合之后，它们属于同一个向量空间</h4>
+<p>利用这个同构定义等价关系</p>
+<div class="tex">v\sim\varphi_P(v).</div>
+<p>然后取商集</p>
+<div class="tex">L_P=\frac{(L_0)_P\sqcup(L_1)_P}{\sim}.</div>
+<p>这样就得到了一个新的向量空间 <span class="tex">L_P</span>，其向量运算由原来的向量空间自然诱导。</p>
+<p>现在定义</p>
+<div class="tex">e_0(P)=[\widehat e_0(P)],</div>
+<div class="tex">e_1(P)=[\widehat e_1(P)].</div>
+<p>注意，此时</p>
+<div class="tex">\boxed{
+e_0(P),e_1(P)\in L_P.
+}</div>
+<p>它们已经属于同一个向量空间了。</p>
+<p>根据等价关系</p>
+<div class="tex">\begin{aligned}
+e_0(P)
+&amp;=[(P,1)_0]\\
+&amp;=[(P,u(P)^2)_1]\\
+&amp;=u(P)^2[(P,1)_1]\\
+&amp;=u(P)^2e_1(P).
+\end{aligned}</div>
+<p>因此才有</p>
+<div class="tex">\boxed{e_0(P)=u(P)^2e_1(P).}</div>
+<h4>4. 举个简单的线性代数例子</h4>
+<p>假设有两个不同的一维实向量空间 <span class="tex">V,W</span>，分别具有基向量 <span class="tex">a,b</span>。</p>
+<p>人为定义一个线性同构</p>
+<div class="tex">\begin{aligned}
+\varphi:V&amp;\longrightarrow W\\
+xa&amp;\longmapsto 2xb.
+\end{aligned}</div>
+<p>于是</p>
+<div class="tex">\varphi(a)=2b.</div>
+<p>现在按照这个同构进行粘合，构造</p>
+<div class="tex">H=(V\sqcup W)/{\sim}.</div>
+<p>其中</p>
+<div class="tex">xa\sim 2xb.</div>
+<p>那么在新的向量空间 <span class="tex">H</span> 中，就有</p>
+<div class="tex">[a]=[2b]=2[b].</div>
+<p>这与我们构造线丛时的操作完全一样。</p>
+<hr>
+<p>回到之前的讲解，我直接写出</p>
+<div class="tex">e_0(P)=u(P)^2e_1(P)</div>
+<p>确实省略了一个重要的构造步骤。</p>
+<p>严格的逻辑顺序应该是</p>
+<ul>
+<li><strong>粘合前</strong>，有两个不同的向量空间。</li>
+<li><strong>定义同构</strong>，指定两个向量空间中的向量如何对应。</li>
+<li><strong>取商粘合</strong>，得到一个共同的向量空间。</li>
+<li><strong>粘合后</strong>，才能直接比较两个基向量的倍数关系。</li>
+</ul>
+<p>而构造 <span class="tex">\mathcal O(2O)</span> 的关键，正是由除子 <span class="tex">2O</span> 来指定第二步中的同构。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-bundle" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-bundle">过渡函数与绕数</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

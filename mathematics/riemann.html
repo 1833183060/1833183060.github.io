@@ -16,537 +16,1511 @@
 <p id="notation"><strong>记号约定</strong>　<span class="tex">\mathbb P^n=\mathbb{CP}^n</span>，<span class="tex">\widehat{\mathbb C}=\mathbb P^1</span>，<span class="tex">\mathbb C^*=\mathbb C\setminus\{0\}</span>。本文的黎曼曲面均连通。讨论种数、除子次数、黎曼–罗赫与有限次映射的整体计数时，默认曲面紧致。用仿射方程指代紧致曲面时，取其光滑射影模型。<span class="tex">O</span> 表示指定的无穷远点。</p>
 <h2>分课目录</h2>
 <ul>
-<li><a href="#lesson-1">第 1 课　黎曼曲面与局部坐标</a></li>
-<li><a href="#lesson-2">第 2 课　全纯映射与投影的分歧点</a></li>
-<li><a href="#lesson-3">第 3 课　覆盖与路径提升</a></li>
-<li><a href="#lesson-4">第 4 课　解析延拓与分支割线</a></li>
-<li><a href="#lesson-5">第 5 课　把两张割开的平面粘成一张曲面</a></li>
-<li><a href="#lesson-6">第 6 课　对数的无穷多层</a></li>
-<li><a href="#lesson-7">第 7 课　黎曼–赫尔维茨公式与种数</a></li>
-<li><a href="#lesson-8">第 8 课　全纯函数与亚纯函数</a></li>
-<li><a href="#lesson-9">第 9 课　零点、极点与除子</a></li>
-<li><a href="#lesson-10">第 10 课　黎曼–罗赫定理</a></li>
-<li><a href="#lesson-11">第 11 课　全纯微分、局部原函数与周期</a></li>
-<li><a href="#lesson-12">第 12 课　从两个周期到复环面</a></li>
-<li><a href="#lesson-13">第 13 课　椭圆函数与椭圆积分的反演</a></li>
-<li><a href="#lesson-14">第 14 课　同一种数可以有不同复结构</a></li>
-<li><a href="#lesson-15">第 15 课　模空间与基本域</a></li>
-<li><a href="#lesson-16">第 16 课　一致化定理与万有覆盖</a></li>
-<li><a href="#lesson-17">第 17 课　用双曲八边形粘出种数二的曲面</a></li>
-<li><a href="#lesson-18">第 18 课　基本群记录闭路的次序</a></li>
-<li><a href="#lesson-19">第 19 课　第一同调群与周期向量</a></li>
-<li><a href="#lesson-20">第 20 课　雅可比簇与阿贝尔–雅可比映射</a></li>
-<li><a href="#lesson-21">第 21 课　阿贝尔定理与直线交点</a></li>
-<li><a href="#lesson-22">第 22 课　雅可比反演</a></li>
-<li><a href="#lesson-23">第 23 课　完全线性系与反演的全部解</a></li>
-<li><a href="#lesson-24">第 24 课　Picard 群</a></li>
-<li><a href="#lesson-25">第 25 课　线丛、局部基底与除子 <span class="tex">2O</span></a></li>
-<li><a href="#lesson-26">第 26 课　典范线丛</a></li>
-<li><a href="#lesson-27">第 27 课　典范映射</a></li>
-<li><a href="#lesson-28">第 28 课　超椭圆曲面与典范嵌入</a></li>
-<li><a href="#lesson-29">第 29 课　用更高次数的除子嵌入曲面</a></li>
-<li><a href="#lesson-30">第 30 课　正规化与奇点</a></li>
-<li><a href="#lesson-31">第 31 课　亚纯函数域</a></li>
-<li><a href="#lesson-32">第 32 课　绕行作用与覆盖变换</a></li>
-<li><a href="#lesson-33">第 33 课　伽罗瓦闭包</a></li>
-<li><a href="#lesson-34">第 34 课　商曲面与中间覆盖</a></li>
-<li><a href="#lesson-35">第 35 课　稳定子与分歧指数</a></li>
-<li><a href="#lesson-36">第 36 课　赫尔维茨上界与克莱因四次曲线</a></li>
+<li><a href="#lesson-1">第一课：什么是黎曼曲面？</a></li>
+<li><a href="#lesson-2">第二课　全纯映射与分歧</a></li>
+<li><a href="#lesson-3">第三课　覆盖与路径提升</a></li>
+<li><a href="#lesson-4">第四课　解析延拓</a></li>
+<li><a href="#lesson-5">第五课　把两张割开的平面粘成一张黎曼曲面</a></li>
+<li><a href="#lesson-6">第六课　对数的黎曼曲面</a></li>
+<li><a href="#lesson-7">第七课　怎样从分歧点算出曲面的种数？</a></li>
+<li><a href="#lesson-8">第八课　黎曼曲面上的全纯函数与亚纯函数</a></li>
+<li><a href="#lesson-9">第九课　除子：怎样记录零点和极点？</a></li>
+<li><a href="#lesson-10">第十课　黎曼–罗赫定理：有多少函数满足给定的极点限制？</a></li>
+<li><a href="#lesson-11">第十一课　全纯 <span class="tex">1</span>-形式与周期</a></li>
+<li><a href="#lesson-12">第十二课　用周期把椭圆曲线变成复环面</a></li>
+<li><a href="#lesson-13">第十三课　椭圆函数：把曲面上的函数搬回复平面</a></li>
+<li><a href="#lesson-14">第十四课　同样是环面，复结构可以不同</a></li>
+<li><a href="#lesson-15">第十五课　复环面的模空间与基本域</a></li>
+<li><a href="#lesson-16">第十六课　一致化定理：黎曼曲面的三种万有覆盖</a></li>
+<li><a href="#lesson-17">第十七课　用双曲八边形粘出种数为 <span class="tex">2</span> 的曲面</a></li>
+<li><a href="#lesson-18">第十八课　基本群怎样记录八边形的粘法？</a></li>
+<li><a href="#lesson-19">第十九课　从基本群到同调：哪些闭路会给出相同的积分？</a></li>
+<li><a href="#lesson-20">第二十课　雅可比簇：把周期向量变成一个空间</a></li>
+<li><a href="#lesson-21">第二十一课　阿贝尔定理：指定的零点和极点能凑成一个函数吗？</a></li>
+<li><a href="#lesson-22">第二十二课　雅可比反演：从积分值找回曲面上的点</a></li>
+<li><a href="#lesson-23">第二十三课　完全线性系：为什么雅可比反演有时有无穷多解？</a></li>
+<li><a href="#lesson-24">第二十四课　Picard 群：把线性等价的除子归为一类</a></li>
+<li><a href="#lesson-25">第二十五课　线丛：有极点的函数怎么成为全纯截面？</a></li>
+<li><a href="#lesson-26">第二十六课　典范线丛：<span class="tex">dt</span> 是哪一个线丛的基底？</a></li>
+<li><a href="#lesson-27">第二十七课　典范映射：两个 <span class="tex">1</span>-形式的比值能告诉我们什么？</a></li>
+<li><a href="#lesson-28">第二十八课　超椭圆曲面：典范映射什么时候会合并两个点？</a></li>
+<li><a href="#lesson-29">第二十九课　怎样把任意紧致黎曼曲面嵌入射影空间？</a></li>
+<li><a href="#lesson-30">第三十课　正规化：怎样从有奇点的曲线得到黎曼曲面？</a></li>
+<li><a href="#lesson-31">第三十一课　亚纯函数域：正规化保留了什么？</a></li>
+<li><a href="#lesson-32">第三十二课　覆盖的对称性与伽罗瓦群</a></li>
+<li><a href="#lesson-33">第三十三课　伽罗瓦闭包：让三种根的所有排列都成为覆盖变换</a></li>
+<li><a href="#lesson-34">第三十四课　商曲面：选择不同的对称，就得到不同的中间覆盖</a></li>
+<li><a href="#lesson-35">第三十五课　稳定子：从对称性读出分歧</a></li>
+<li><a href="#lesson-36">第三十六课　赫尔维茨上界：一张黎曼曲面最多有多少个对称？</a></li>
 </ul>
-<h2>第一篇　从复坐标到多值函数</h2>
-<h3 id="lesson-1">第 1 课　黎曼曲面与局部坐标</h3>
-<p>黎曼曲面是复一维流形。一个复数 <span class="tex">z=a+bi</span> 包含两个实参数，因此曲面的实维数是二。曲面可以抽象定义，定义中无需选定三维环境空间。</p>
-<p>局部坐标就是流形的坐标。取点 <span class="tex">P</span> 的开邻域 <span class="tex">U</span>，坐标是同胚 <span class="tex">z:U\to z(U)\subseteq\mathbb C</span>，像为开集。通常平移坐标使 <span class="tex">z(P)=0</span>。若另一张图用 <span class="tex">w</span>，则在重叠处先由编号找回点，再读出新编号，换算公式为 <span class="tex">w\circ z^{-1}</span>。要求这些换算及逆换算全纯。</p>
-<p><strong>为什么要求全纯？</strong> 实光滑变换 <span class="tex">F(a+bi)=2a+bi</span> 在水平方向的复差商为 <span class="tex">2</span>，在竖直方向为 <span class="tex">1</span>，因而在原点没有复导数。采用全纯的坐标转换后，若 <span class="tex">f\circ z^{-1}</span> 全纯，则</p>
-<div class="tex">f\circ w^{-1}=(f\circ z^{-1})\circ(z\circ w^{-1})</div>
-<p>也全纯。这样，全纯性成为曲面上函数自身的性质。</p>
-<p><strong>黎曼球面。</strong> 在 <span class="tex">\mathbb C</span> 上补一个点 <span class="tex">\infty</span>。有限点用 <span class="tex">z</span>，在另一张图上用 <span class="tex">w=1/z</span>，规定 <span class="tex">w(\infty)=0</span>。例如 <span class="tex">|z|&gt;10</span> 加上 <span class="tex">\infty</span> 对应 <span class="tex">|w|&lt;0.1</span>，这是一个完整的复圆盘。两图在重叠处双全纯。</p>
-<h3 id="lesson-2">第 2 课　全纯映射与投影的分歧点</h3>
-<p>设 <span class="tex">F:S\to T</span>。在源点和像点附近分别用 <span class="tex">z,w</span> 作坐标，检查 <span class="tex">w\circ F\circ z^{-1}</span> 是否全纯，就能判断 <span class="tex">F</span> 的局部全纯性。</p>
-<p>实数方程 <span class="tex">y^2=x</span> 给出一条抛物线，<span class="tex">y</span> 可以给它上的点编号。让 <span class="tex">y</span> 取任意复数，就得到</p>
-<div class="tex">S=\{(x,y)\in\mathbb C^2:y^2=x\},\qquad
-\phi(x,y)=y,\qquad \phi^{-1}(t)=(t^2,t).</div>
-<p><span class="tex">\phi</span> 和逆映射连续，这一张图就覆盖了 <span class="tex">S</span>。这里源曲面用 <span class="tex">y</span> 标识后是整个复平面，目标 <span class="tex">T=\mathbb C_x</span> 也是整个复平面。投影 <span class="tex">\pi_x(x,y)=x</span> 在坐标里就是 <span class="tex">y\mapsto y^2</span>。在映射 <span class="tex">w=p(z)</span> 里，<span class="tex">w</span> 是像，所有满足 <span class="tex">p(z)=w</span> 的 <span class="tex">z</span> 构成原像集合。</p>
-<p><strong>判断分歧的核心问题</strong>　已知点就在 <span class="tex">P</span> 附近，投影值能否唯一确定它？在 <span class="tex">(1,1)</span> 附近可以选 <span class="tex">|y-1|&lt;1/2</span>，其中不会同时出现一对相反数。整体上 <span class="tex">(1,-1)</span> 也投到 <span class="tex">1</span>，仍不妨碍局部可逆。在 <span class="tex">(0,0)</span> 的任意邻域中，<span class="tex">(\varepsilon^2,\pm\varepsilon)</span> 却同时出现。因此原点是 <span class="tex">\pi_x</span> 的分歧点。另一投影 <span class="tex">\pi_y</span> 处处可逆。</p>
-<h4>局部标准形与分歧指数</h4>
-<p>设 <span class="tex">\pi:X\to Y</span> 非恒定全纯，<span class="tex">u(P)=v(\pi(P))=0</span>。把局部表达写成</p>
-<div class="tex">v\circ\pi\circ u^{-1}(s)=s^e h(s),\qquad h(0)\ne0.</div>
-<p>缩小圆盘，选全纯的 <span class="tex">e</span> 次根 <span class="tex">b^e=h</span>。令 <span class="tex">t=s b(s)</span>，因 <span class="tex">t'(0)=b(0)\ne0</span>，这是一次有效换坐标。新坐标下精确地有 <span class="tex">v=t^e</span>。</p>
+<h2>课前对话</h2>
+<p><strong>提问</strong></p>
+<p>讲解 黎曼曲面</p>
+<p><strong>回答</strong></p>
+<p><strong>黎曼曲面是一维复流形。</strong> 在每个点附近，你可以用一个复数 <span class="tex">z=x+iy</span> 给点编号。一个复坐标包含两个实坐标，所以它在实数意义下是二维曲面。它的特征是 <strong>局部复坐标之间必须通过全纯函数转换</strong>。有了这个条件，复分析就可以从复平面推广到整个曲面。</p>
+<h4>1. 从你熟悉的流形定义出发</h4>
+<p>设 <span class="tex">S</span> 是一个曲面，在两个重叠的区域 <span class="tex">U,V</span> 上分别选取复坐标</p>
+<div class="tex">z\colon U\to\mathbb C,\qquad w\colon V\to\mathbb C.</div>
+<p>它们分别把各自的区域映到复平面的开集。对重叠区域里的同一个点 <span class="tex">p</span>，两套编号之间的关系是</p>
+<div class="tex">w(p)=(w\circ z^{-1})(z(p)).</div>
+<p>普通光滑曲面要求坐标转换关于两个实变量光滑。黎曼曲面要求 <span class="tex">w\circ z^{-1}</span> 及其逆映射都全纯，也就是它们作为<strong>复变量</strong>的函数可微。</p>
+<p>这个条件让我们能定义曲面上的全纯函数。给定 <span class="tex">f\colon S\to\mathbb C</span>，在坐标 <span class="tex">z</span> 中检查 <span class="tex">f\circ z^{-1}</span> 是否全纯。换成坐标 <span class="tex">w</span> 时，</p>
+<div class="tex">f\circ w^{-1}=(f\circ z^{-1})\circ(z\circ w^{-1}).</div>
+<p>全纯函数的复合仍全纯，所以“<span class="tex">f</span> 在这个点是否全纯”与选哪张坐标图无关。</p>
+<h4>2. 例子：给复平面加一个无穷远点</h4>
+<p>黎曼球面是</p>
+<div class="tex">\mathbb{CP}^{1}=\mathbb C\cup\{\infty\}.</div>
 <ul>
-<li><span class="tex">e=1</span>，投影局部双全纯。</li>
-<li><span class="tex">e\ge2</span>，<span class="tex">P</span> 是分歧点，<span class="tex">\pi(P)</span> 是分歧值，<span class="tex">e</span> 为分歧指数，计数贡献为 <span class="tex">e-1</span>。</li>
-<li>例如 <span class="tex">w=z^2+1</span> 在源点 <span class="tex">z=0</span> 分歧，对应目标值 <span class="tex">w=1</span>。若扩充到两个球面，在无限远用 <span class="tex">s=1/z,v=1/w</span>，得到 <span class="tex">v=s^2/(1+s^2)</span>，故无穷远也分歧。</li>
+<li>在有限点附近，用通常的坐标 <span class="tex">z</span>。</li>
+<li>在无穷远点附近，用 <span class="tex">w=1/z</span>，并规定 <span class="tex">w(\infty)=0</span>。</li>
 </ul>
-<h4>隐式曲线如何找分歧点</h4>
-<p>在 <span class="tex">F(x,y)=0</span> 的有限光滑点，假定梯度非零且 <span class="tex">\pi_x</span> 在所在分支非常值。切向量 <span class="tex">(\xi,\eta)</span> 满足</p>
-<div class="tex">F_x\xi+F_y\eta=0,\qquad d\pi_x(\xi,\eta)=\xi.</div>
-<p>若 <span class="tex">F_y\ne0</span>，由隐函数定理可用 <span class="tex">x</span> 作坐标。若 <span class="tex">F_y=0</span>，则 <span class="tex">F_x\ne0</span>，所有切向量都有 <span class="tex">\xi=0</span>。先解 <span class="tex">F=F_y=0</span>，再用 <span class="tex">y-y(P)</span> 展开 <span class="tex">x-x(P)</span> 读出指数。若两个偏导数同时为零，应先检查方程和局部分支，见第 30 课。无穷远需另算，见第 7 课。</p>
-<h3 id="lesson-3">第 3 课　覆盖与路径提升</h3>
-<p>连续满射 <span class="tex">p:E\to B</span> 是覆盖映射，指每个 <span class="tex">b\in B</span> 都有开邻域 <span class="tex">U</span>，使</p>
-<div class="tex">p^{-1}(U)=\bigsqcup_\alpha V_\alpha,\qquad p|_{V_\alpha}:V_\alpha\to U</div>
-<p>逐片为同胚，各片开且互不相交。对 <span class="tex">p(z)=z^2+1</span>，圆盘 <span class="tex">|w-2|&lt;1/2</span> 的两份原像分别在 <span class="tex">1,-1</span> 附近。删去源点 <span class="tex">0</span> 和目标值 <span class="tex">1</span> 后，得到 <span class="tex">\mathbb C^*\to\mathbb C\setminus\{1\}</span> 的二重覆盖。</p>
-<p>给定 <span class="tex">f:A\to B</span>，连续映射 <span class="tex">\widetilde f:A\to E</span> 若满足 <span class="tex">p\circ\widetilde f=f</span>，就叫提升。取 <span class="tex">A=[0,1]</span> 就是路径提升。覆盖的路径提升定理保证，指定起点的一个原像之后，提升存在且唯一。一般映射的提升还需要额外条件。</p>
-<p><strong>绕一圈的含义。</strong> 在 <span class="tex">x=y^2</span> 中，让 <span class="tex">x=e^{2\pi it}</span> 从 <span class="tex">1</span> 经 <span class="tex">i,-1,-i</span> 回到 <span class="tex">1</span>。从 <span class="tex">y=1</span> 开始跟踪，得到 <span class="tex">y=e^{\pi it}</span>，只走了上半圆。下表同时列出平移后的例子 <span class="tex">w=1+z^2</span>。</p>
+<p>当 <span class="tex">|z|</span> 很大时，<span class="tex">|w|</span> 很小。因此，<span class="tex">z</span> 平面上圆盘外部的区域，加上 <span class="tex">\infty</span>，在 <span class="tex">w</span> 坐标里就是一个以 <span class="tex">0</span> 为中心的小圆盘。两套坐标在重叠区域通过 <span class="tex">w=1/z</span> 转换，满足全纯条件。</p>
+<p>这里可以看到<strong>无穷远点的局部坐标</strong>是什么意思。我们用一个普通的有限坐标值 <span class="tex">w=0</span> 表示无穷远点，然后在它附近照常做复分析。</p>
+<h4>3. 例子：平方根为什么会引出一张曲面</h4>
+<p>在 <span class="tex">x</span> 平面上，给定 <span class="tex">x\ne 0</span>，方程 <span class="tex">y^2=x</span> 有两个解。如果沿着</p>
+<div class="tex">x(t)=re^{it},\qquad 0\le t\le 2\pi</div>
+<p>连续跟踪其中一个解，就得到 <span class="tex">y(t)=\sqrt r\,e^{it/2}</span>。<span class="tex">x</span> 绕一圈回到原处，<span class="tex">y</span> 却从 <span class="tex">\sqrt r</span> 变成了 <span class="tex">-\sqrt r</span>。</p>
+<p>把两个解都纳入空间，得到</p>
+<div class="tex">S=\{(x,y)\in\mathbb C^2:y^2=x\}.</div>
+<p>现在，<span class="tex">x=1</span> 对应曲面上两个不同的点 <span class="tex">(1,1)</span> 和 <span class="tex">(1,-1)</span>。函数</p>
+<div class="tex">f\colon S\to\mathbb C,\qquad f(x,y)=y</div>
+<p>在每个点都有唯一的取值。实际上，<span class="tex">y\mapsto(y^2,y)</span> 给出了整张曲面的复坐标。</p>
+<p>这里最值得看的是<strong>原点附近</strong>。在曲面上，<span class="tex">y</span> 是正常的局部坐标，原点附近就是一个复圆盘。而投影到 <span class="tex">x</span> 平面的映射，在这个坐标中写成 <span class="tex">x=y^2</span>。它在 <span class="tex">y=0</span> 处导数为零，附近的 <span class="tex">y</span> 和 <span class="tex">-y</span> 会投到同一个 <span class="tex">x</span>。因此，<span class="tex">(0,0)</span> 是这个<strong>投影的分歧点</strong>，曲面本身在那里仍然光滑。</p>
+<h4>4. 和椭圆曲线的关系</h4>
+<p>同样的思路可以用在</p>
+<div class="tex">y^2=(x-a)(x-b)(x-c),\qquad a,b,c\ \text{互不相同}.</div>
+<p>把满足方程的 <span class="tex">(x,y)</span> 当作点，并补上无穷远点，就得到一张紧致黎曼曲面。投影到 <span class="tex">x</span> 所在的黎曼球面，通常一个 <span class="tex">x</span> 对应两个点，在 <span class="tex">a,b,c,\infty</span> 处各有一个分歧点。这张曲面的底层拓扑是环面。</p>
+<p>这也说明了为什么研究椭圆曲线无穷远点时要另找<strong>局部参数</strong>。<span class="tex">x</span> 可以作为曲面上的函数来研究，但能否用它给某点附近的点唯一编号，需要在那个点单独判断。平方根曲面里的 <span class="tex">x=y^2</span> 就是最容易算清楚的例子。</p>
+<p><strong>提问</strong></p>
+<ol start="3">
+<li>例子：平方根为什么会引出一张曲面  这个完全没明白</li>
+</ol>
+<p><strong>回答</strong></p>
+<p>先把 <span class="tex">x,y</span> 都当成<strong>实数</strong>。方程 <span class="tex">y^2=x</span> 在平面上画出一条向右开的抛物线。</p>
+<p>取 <span class="tex">x=1</span>，抛物线上有两个点 <span class="tex">(1,1)</span> 和 <span class="tex">(1,-1)</span>。它们的横坐标相同，但各自的纵坐标是确定的。现在反过来，<strong>用 <span class="tex">y</span> 给抛物线上的点编号</strong>：你告诉我 <span class="tex">y=2</span>，我就知道你指的是 <span class="tex">(4,2)</span>。任何一个实数 <span class="tex">y</span> 都唯一确定一个点，所以这条抛物线可以用一个实数走遍，是一条一维曲线。</p>
+<h4>把 <span class="tex">y</span> 换成复数，曲线就变成了曲面</h4>
+<p>现在让 <span class="tex">x,y</span> 都取复数，仍然用同一个规则生成点</p>
+<div class="tex">y\longmapsto (y^2,y).</div>
+<p>比如，<span class="tex">y=1</span> 给出 <span class="tex">(1,1)</span>，<span class="tex">y=-1</span> 给出 <span class="tex">(1,-1)</span>，<span class="tex">y=i</span> 给出 <span class="tex">(-1,i)</span>。</p>
+<p><strong>这些点组成的空间，可以用 <span class="tex">y</span> 这一个复数来编号。</strong> 而 <span class="tex">y=a+bi</span> 有两个可以独立变化的实数 <span class="tex">a,b</span>。所以，这次得到的空间是<strong>实二维的曲面</strong>。<span class="tex">y</span> 本身就是整张曲面的复坐标，因此它也是一张黎曼曲面。你可以直接把它想成一张 <strong><span class="tex">y</span> 平面</strong>，只是我们给平面上的每个点额外贴了一个标签 <span class="tex">x=y^2</span>。</p>
+<h4>平方根在这张曲面上变成了什么？</h4>
+<p>你问“<span class="tex">1</span> 的平方根是多少”，只给了标签 <span class="tex">x=1</span>，对应曲面上的两个点。你若指定的是曲面上的点 <span class="tex">(1,-1)</span>，直接读出它的 <span class="tex">y</span>，答案就是 <span class="tex">-1</span>。所以，<strong>一个 <span class="tex">x</span> 可以对应两个点，但每个曲面上的点只有一个 <span class="tex">y</span></strong>。</p>
+<p>这样也能看懂上一条说的“绕一圈”。让 <span class="tex">y</span> 在自己的平面上沿单位圆的上半圆，从 <span class="tex">1</span> 经过 <span class="tex">i</span> 走到 <span class="tex">-1</span>。因为平方会让角度加倍，<span class="tex">x=y^2</span> 同时走了<strong>一整圈</strong>。</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>路程</th>
-<th>出发</th>
-<th>四分之一圈</th>
-<th>半圈</th>
-<th>四分之三圈</th>
-<th>一整圈</th>
+<th>走到哪里</th>
+<th align="right">起点</th>
+<th align="right">半途</th>
+<th align="right">终点</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="tex">x=w-1</span></td>
-<td><span class="tex">1</span></td>
-<td><span class="tex">i</span></td>
-<td><span class="tex">-1</span></td>
-<td><span class="tex">-i</span></td>
-<td><span class="tex">1</span></td>
+<td>曲面上的坐标 <span class="tex">y</span></td>
+<td align="right"><span class="tex">1</span></td>
+<td align="right"><span class="tex">i</span></td>
+<td align="right"><span class="tex">-1</span></td>
 </tr>
 <tr>
-<td><span class="tex">w</span></td>
-<td><span class="tex">2</span></td>
-<td><span class="tex">1+i</span></td>
-<td><span class="tex">0</span></td>
-<td><span class="tex">1-i</span></td>
-<td><span class="tex">2</span></td>
-</tr>
-<tr>
-<td><span class="tex">y=z</span></td>
-<td><span class="tex">1</span></td>
-<td><span class="tex">(1+i)/\sqrt2</span></td>
-<td><span class="tex">i</span></td>
-<td><span class="tex">(-1+i)/\sqrt2</span></td>
-<td><span class="tex">-1</span></td>
+<td>对应的标签 <span class="tex">x=y^2</span></td>
+<td align="right"><span class="tex">1</span></td>
+<td align="right"><span class="tex">-1</span></td>
+<td align="right"><span class="tex">1</span></td>
 </tr>
 </tbody></table></div>
+<p>所以，从 <span class="tex">x</span> 平面看，你绕了一圈回到 <span class="tex">1</span>。从曲面上看，你是从 <span class="tex">(1,1)</span> 走到了另一个点 <span class="tex">(1,-1)</span>。所谓“平方根绕一圈变号”，说的就是同一条路在这两个空间里的样子。</p>
+<p><strong>提问</strong></p>
+<p>绕一圈 ，不明白是啥</p>
+<p><strong>回答</strong></p>
+<p><strong>“绕一圈”是说，让复数 <span class="tex">x</span> 对应的点在复平面上绕原点 <span class="tex">0</span> 走一圈。</strong> 先只看下图左边。把手指放在最右边的 <span class="tex">1</span>，沿蓝色圆周逆时针划过去：</p>
+<div class="tex">1\ \longrightarrow\ i\ \longrightarrow\ -1\ \longrightarrow\ -i\ \longrightarrow\ 1.</div>
+<p>这四个数是沿途的路标，中间的圆弧也都经过。最后手指回到出发点，这就叫“绕原点一圈”。</p>
 <figure><img src="figures/square-root-loop.png" alt="图｜平方映射下，目标点走一圈，提升只走半圈"><figcaption>图｜平方映射下，目标点走一圈，提升只走半圈</figcaption></figure>
-<p>更一般地，<span class="tex">v=t^e</span> 的局部逆像为 <span class="tex">t_k=r^{1/e}\exp(i(\theta+2\pi k)/e)</span>。<span class="tex">\theta</span> 增加 <span class="tex">2\pi</span> 时，原像从第 <span class="tex">k</span> 个走到第 <span class="tex">k+1</span> 个，编号按 <span class="tex">e</span> 取模。</p>
-<h3 id="lesson-4">第 4 课　解析延拓与分支割线</h3>
-<p>在 <span class="tex">w=2</span> 附近选 <span class="tex">g(w)^2=w-1</span> 且 <span class="tex">g(2)=1</span> 的全纯分支。沿避开 <span class="tex">1</span> 的路径排一串重叠圆盘，下一盘选在交叠处与前一盘相同的分支。恒等定理保证接续的唯一性。路径提升跟踪点的值，解析延拓还跟踪每段路径附近的函数芽。走一圈后函数芽变为 <span class="tex">-g</span>，这种沿闭路产生的置换叫绕行作用（monodromy）。</p>
-<figure><img src="figures/analytic-continuation.png" alt="图｜闭路上的解析延拓与向左的割线"><figcaption>图｜闭路上的解析延拓与向左的割线</figcaption></figure>
-<p><strong>为什么要割开？</strong> 若在整个穿孔平面上有连续平方根，回到同一个 <span class="tex">w</span> 应得到同一个值。上面的闭路给出矛盾。沿 <span class="tex">(-\infty,1]</span> 切开后，可以取 <span class="tex">-\pi&lt;\theta=\arg(w-1)&lt;\pi</span>，令</p>
-<div class="tex">g(w)=\sqrt{|w-1|}\,e^{i\theta/2}.</div>
-<p>这条分支的实部为正。沿割线内部从上方趋近 <span class="tex">w=0</span>，<span class="tex">\theta\to\pi</span>，根趋向 <span class="tex">i</span>。从下方趋近，<span class="tex">\theta\to-\pi</span>，根趋向 <span class="tex">-i</span>。两侧不能补成同一个连续值。端点 <span class="tex">w=1</span> 两侧的根都趋于 <span class="tex">0</span>，但在包含端点的整个小圆盘上仍无法全纯开方。</p>
-<p><strong>割线可以朝任意方向。</strong> 若从 <span class="tex">1</span> 朝右上方 <span class="tex">30^\circ</span> 切开，要求 <span class="tex">g(2)=1</span>，则选 <span class="tex">-330^\circ&lt;\theta&lt;30^\circ</span>。根的角度介于 <span class="tex">-165^\circ</span> 与 <span class="tex">15^\circ</span> 之间，即落在过原点、倾角 <span class="tex">15^\circ</span> 的直线下方。例如 <span class="tex">w=1+i</span> 时取 <span class="tex">\theta=-270^\circ</span>，得到 <span class="tex">g(w)=-(1+i)/\sqrt2</span>。另一分支整体取反。向右切时可选虚部为正的根，此时 <span class="tex">2</span> 已在割线上。</p>
-<h3 id="lesson-5">第 5 课　把两张割开的平面粘成一张曲面</h3>
-<p>沿左向割线切开两份 <span class="tex">w</span> 平面，A 层取实部为正的根，B 层取实部为负的根。在 <span class="tex">w=0</span> 附近比较边缘极限。</p>
+<p>现在看右边。我们在 <span class="tex">x=1</span> 时选 <span class="tex">y=1</span> 作为起点，然后让 <span class="tex">y</span> <strong>连续地</strong>跟着 <span class="tex">x</span> 变化，始终满足 <span class="tex">y^2=x</span>。因为<strong>平方会把角度乘以二</strong>，所以：</p>
+<ul>
+<li>当 <span class="tex">x</span> 走了 <span class="tex">180^\circ</span>，到达 <span class="tex">-1</span>，<span class="tex">y</span> 走了 <span class="tex">90^\circ</span>，到达 <span class="tex">i</span>。此时 <span class="tex">i^2=-1</span>。</li>
+<li>当 <span class="tex">x</span> 走了 <span class="tex">360^\circ</span>，回到 <span class="tex">1</span>，<span class="tex">y</span> 只走了 <span class="tex">180^\circ</span>，到达 <span class="tex">-1</span>。此时 <span class="tex">(-1)^2=1</span>。</li>
+</ul>
+<p>所以，<strong>绕一整圈的是 <span class="tex">x</span>。从 <span class="tex">1</span> 走到 <span class="tex">-1</span> 的是一路连续跟踪的平方根 <span class="tex">y</span></strong>。</p>
+<p><strong>提问</strong></p>
+<p>黎曼曲面 都有哪些内容</p>
+<p><strong>回答</strong></p>
+<p>黎曼曲面主要研究三个问题。<strong>多值函数能否在合适的曲面上变成单值函数？怎样在整张曲面上做复分析？曲面的复结构可以怎样分类？</strong> 前面讲的平方根 <span class="tex">y^2=x</span> 就属于第一个问题，也会引出第二、第三个问题。</p>
+<h4>主要内容</h4>
 <div class="table"><table>
 <thead>
 <tr>
-<th>靠近方向</th>
-<th>A 层</th>
-<th>B 层</th>
+<th>内容</th>
+<th>研究什么</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>上方</td>
-<td><span class="tex">i</span></td>
-<td><span class="tex">-i</span></td>
+<td><strong>1. 复结构与局部坐标</strong></td>
+<td>怎样用复坐标描述曲面，怎样判断坐标转换是全纯的。基本例子有复平面、黎曼球面 <span class="tex">\mathbb C\cup\{\infty\}</span>、复环面 <span class="tex">\mathbb C/\Lambda</span>。</td>
 </tr>
 <tr>
-<td>下方</td>
-<td><span class="tex">-i</span></td>
-<td><span class="tex">i</span></td>
+<td><strong>2. 解析延拓与多值函数</strong></td>
+<td>从一个小区域里的平方根或对数出发，沿路径把它延伸出去。为什么沿不同路径走到同一点，可能得到不同的值？绕闭路引起的这种变化叫作<strong>单值化群作用</strong>，常用英文术语 <em>monodromy</em>。</td>
+</tr>
+<tr>
+<td><strong>3. 覆盖、分歧与拓扑</strong></td>
+<td>一个曲面映到另一个曲面时，一个目标点通常有几个原像？哪些点附近的映射像 <span class="tex">z\mapsto z^2</span>？用<strong>黎曼–赫尔维茨公式</strong>，可以由映射的次数和分歧情况算出曲面的种数 <span class="tex">g</span>。球面 <span class="tex">g=0</span>，环面 <span class="tex">g=1</span>。</td>
+</tr>
+<tr>
+<td><strong>4. 亚纯函数与黎曼–罗赫定理</strong></td>
+<td>在紧致连通黎曼曲面上，全纯函数只能是常数。允许有极点以后，就可以问：只准在指定的点出现极点，并限制极点的阶数，这样的函数有多少个线性独立的？<strong>除子</strong>用来记录这些点和阶数，<strong>黎曼–罗赫定理</strong>给出维数关系。</td>
+</tr>
+<tr>
+<td><strong>5. 微分形式、积分与周期</strong></td>
+<td>在复坐标里，全纯 <span class="tex">1</span>-形式写成 <span class="tex">f(z)\,dz</span>。把它沿闭路积分，得到的数叫作<strong>周期</strong>。研究这些周期会引出椭圆积分、阿贝尔定理和雅可比簇。</td>
+</tr>
+<tr>
+<td><strong>6. 代数曲线</strong></td>
+<td>从多项式方程构造黎曼曲面，研究怎样加上无穷远点、怎样处理奇点。椭圆曲线是贯穿这一部分的例子。进一步会用到线丛、层与上同调。</td>
+</tr>
+<tr>
+<td><strong>7. 一致化与模空间</strong></td>
+<td><strong>一致化定理</strong>说，每张连通黎曼曲面的万有覆盖是黎曼球面、复平面或单位圆盘之一。<strong>模空间</strong>则问：固定底层拓扑，比如固定为环面，可以赋予它多少种彼此不等价的复结构？</td>
 </tr>
 </tbody></table></div>
-<p>把极限相同的边缘接起来。A 上接 B 下，A 下接 B 上。走过接缝时 <span class="tex">z</span> 连续，绕 <span class="tex">1</span> 一圈换一层，再走一圈回到原层。在端点补 <span class="tex">(1,0)</span>，用 <span class="tex">z</span> 作坐标。得到的正是 <span class="tex">S=\{(w,z):w=1+z^2\}</span>。在这张曲面上，读第二个分量是单值全纯函数。</p>
-<h3 id="lesson-6">第 6 课　对数的无穷多层</h3>
-<p>解 <span class="tex">e^z=w</span>。若 <span class="tex">z=a+ib</span>，则</p>
-<div class="tex">a=\ln|w|,\qquad b=\theta+2\pi k,\quad k\in\mathbb Z.</div>
-<p>沿 <span class="tex">w=e^{it}</span> 从 <span class="tex">t=0</span> 到 <span class="tex">2\pi</span>，从零起步的提升为 <span class="tex">z=it</span>，终点为 <span class="tex">2\pi i</span>。每逆时针绕一圈就上升一层。</p>
-<p>沿负实轴切开，取 <span class="tex">-\pi&lt;\theta&lt;\pi</span>。第 <span class="tex">k</span> 层的上缘与第 <span class="tex">k+1</span> 层的下缘有相同虚部 <span class="tex">(2k+1)\pi</span>。粘好后得到整张 <span class="tex">z</span> 平面，投影是 <span class="tex">\exp:\mathbb C\to\mathbb C^*</span>。当 <span class="tex">w\to0</span> 时，<span class="tex">\operatorname{Re}z\to-\infty</span>，没有有限的 <span class="tex">z</span> 可补作原像。</p>
-<h2>第二篇　从分歧到椭圆积分</h2>
-<h3 id="lesson-7">第 7 课　黎曼–赫尔维茨公式与种数</h3>
-<p>紧致定向曲面的欧拉示性数为 <span class="tex">\chi=V-E+F=2-2g</span>。设 <span class="tex">\pi:X\to Y</span> 是次数为 <span class="tex">d</span> 的非恒定全纯映射。将所有分歧值放到目标曲面的三角网格顶点上。面和边的内部各有 <span class="tex">d</span> 份，每个局部指数为 <span class="tex">e_P</span> 的点让顶点计数少 <span class="tex">e_P-1</span>。因此</p>
-<div class="tex">2g_X-2=d(2g_Y-2)+\sum_{P\in X}(e_P-1).</div>
-<p>目标是球面的二重覆盖若有 <span class="tex">m</span> 个分歧值，就有 <span class="tex">\chi(X)=4-m</span>。例如平方映射在球面上的分歧值为 <span class="tex">0,\infty</span>，源曲面种数为零。</p>
-<h4>完整例题：椭圆曲线的投影</h4>
-<p>从这里起固定</p>
-<div class="tex">E:\quad y^2=p(x)=x(x-1)(x-2),\qquad \pi_x:E\to\mathbb P^1.</div>
-<p>给定有限点 <span class="tex">P=(a,b)</span>，<span class="tex">x(P)=a</span>、<span class="tex">y(P)=b</span>。这两个函数由一个方程约束，局部只有一个独立的复参数。<span class="tex">y\ne0</span> 时可以用 <span class="tex">x</span> 作参数。在 <span class="tex">P_a=(a,0)</span> 处，<span class="tex">a=0,1,2</span>，有 <span class="tex">p'(a)\ne0</span>，可以用 <span class="tex">y</span> 作参数。把 <span class="tex">p(x)</span> 写成 <span class="tex">(x-a)q_a(x)</span>，于是</p>
-<div class="tex">x-a=\frac{y^2}{q_a(x)}=\frac{y^2}{p'(a)}+O(y^4).</div>
-<p><strong>无穷远点为什么用 <span class="tex">u=y/x^2</span>？</strong> 在目标取 <span class="tex">v=1/x</span>，则 <span class="tex">y^2=v^{-3}(1-v)(1-2v)</span>。乘 <span class="tex">v^4</span> 后左边恰好是 <span class="tex">(yv^2)^2</span>，右边含一次因子 <span class="tex">v</span>。令 <span class="tex">u=yv^2</span>，得到</p>
-<div class="tex">u^2=v(1-v)(1-2v).</div>
-<p>在 <span class="tex">(0,0)</span> 右边对 <span class="tex">v</span> 的导数是 <span class="tex">1</span>，隐函数定理给出唯一的局部解 <span class="tex">v=v(u)=u^2+O(u^4)</span>。对 <span class="tex">u\ne0</span>，由 <span class="tex">x=1/v,\ y=u/v^2</span> 还原曲面点。补上 <span class="tex">u=0</span> 就得到 <span class="tex">O</span>。同一个大 <span class="tex">x</span> 上方的两个 <span class="tex">y</span> 对应相反的 <span class="tex">u</span>，因而能分清这两个点。</p>
+<h4>用平方根把前几部分连起来</h4>
+<p>你刚弄清楚的 <span class="tex">y^2=x</span> 里，<strong><span class="tex">x</span> 绕 <span class="tex">0</span> 一圈，连续跟踪的 <span class="tex">y</span> 从一个平方根走到另一个</strong>。这是第 2 部分关心的路径现象。从第 3 部分看，映射是 <span class="tex">y\mapsto x=y^2</span>，它在 <span class="tex">y=0</span> 处发生分歧。</p>
+<p>接着把方程换成</p>
+<div class="tex">y^2=x(x-1)(x-\lambda),\qquad \lambda\ne 0,1.</div>
+<p>补上无穷远点后，一般的 <span class="tex">x</span> 仍然对应两个 <span class="tex">y</span>，但现在有四个分歧值 <span class="tex">0,1,\lambda,\infty</span>。黎曼–赫尔维茨公式给出这张曲面的种数 <span class="tex">g=1</span>，所以它在拓扑上是一个环面。接下来研究曲面上的微分形式 <span class="tex">\frac{dx}{y}</span>，沿环面的两条基本闭路积分，就得到两个周期。这又把同一个方程带到了第 5 部分。</p>
+<p>按知识之间的依赖关系，入门主线可以排成 <strong>复坐标与黎曼球面 → 平方根和对数的解析延拓 → 覆盖与分歧 → 用黎曼–赫尔维茨公式算种数 → 亚纯函数、除子与黎曼–罗赫</strong>。前半段是<strong>从函数构造曲面</strong>，后半段是<strong>给定曲面，研究它上面有哪些函数</strong>。</p>
+<h2>第一篇　从复坐标到多值函数</h2>
+<h3 id="lesson-1">第一课：什么是黎曼曲面？</h3>
+<p>黎曼曲面的出发点和你熟悉的微分流形一样。<strong>先有曲面上的点，再用坐标描述它。</strong> 在普通曲面上，一点附近可以用两个实数 <span class="tex">(a,b)</span> 作坐标。在黎曼曲面上，我们把这两个数写成一个复数 <span class="tex">z=a+bi</span>，并要求<strong>换坐标的公式是全纯的</strong>。</p>
+<p>这个要求有什么用？我们从「同一个点可以有两套坐标」讲起。</p>
+<h4>1. 同一个点，两套坐标</h4>
+<p>想象一张球面。你可以用一张地图描述北极附近，用另一张地图描述南极附近。两张地图覆盖的区域可以有重叠。重叠处的同一个点 <span class="tex">p</span>，在第一张地图上有一个编号 <span class="tex">z(p)</span>，在第二张地图上有另一个编号 <span class="tex">w(p)</span>。</p>
+<p>在黎曼曲面上，这些编号是复数。一张<strong>复坐标图</strong>把曲面上的一小块区域 <span class="tex">U</span>，一一对应到复平面里的一个开区域。只要知道 <span class="tex">z(p)</span>，就能通过 <span class="tex">z^{-1}</span> 找回 <span class="tex">p</span>。</p>
+<p>因此，同一个点从 <span class="tex">z</span> 坐标换到 <span class="tex">w</span> 坐标，做的是</p>
+<div class="tex">\underbrace{z(p)}_{\text{第一张地图的编号}}
+\ \xrightarrow{\ z^{-1}\ }\&#32;
+\underbrace{p}_{\text{曲面上的点}}
+\ \xrightarrow{\ w\ }\&#32;
+\underbrace{w(p)}_{\text{第二张地图的编号}}.</div>
+<p>这个换算公式就是 <span class="tex">w\circ z^{-1}</span>。<strong>如果整张曲面能被这样的坐标图覆盖，并且每次换坐标及其逆换算都全纯，它就是一张黎曼曲面。</strong></p>
+<h4>2. 「全纯」比「光滑」多要求了什么？</h4>
+<p>看一个具体的换算。把平面上的横坐标拉长两倍，纵坐标照旧：</p>
+<div class="tex">F(a+bi)=2a+bi.</div>
+<p>作为实平面上的变换，它当然是光滑的。但要在原点求<strong>复导数</strong>，我们得看</p>
+<div class="tex">\lim_{h\to 0}\frac{F(h)-F(0)}{h},</div>
+<p>其中 <span class="tex">h</span> 可以从复平面的任意方向趋近 <span class="tex">0</span>。</p>
+<ul>
+<li>沿水平方向取 <span class="tex">h=t</span>，差商是 <span class="tex">2t/t=2</span>。</li>
+<li>沿竖直方向取 <span class="tex">h=it</span>，差商是 <span class="tex">it/(it)=1</span>。</li>
+</ul>
+<p>两个方向给出不同的答案，所以这个复导数不存在。可见，<strong>把两个实坐标合写成 <span class="tex">a+bi</span> 还只是记法。全纯换坐标才让这些地图共享同一种复分析结构。</strong> 例如，一个函数在 <span class="tex">z</span> 坐标里全纯，换到 <span class="tex">w</span> 坐标后也全纯，因为它只是再与一个全纯的坐标转换复合。</p>
+<h4>3. 第一张用两套坐标拼起来的曲面：黎曼球面</h4>
+<p>从普通复平面开始，加上一个点 <span class="tex">\infty</span>。有限点继续用原来的坐标 <span class="tex">z</span>。现在的问题是：<strong>怎样给 <span class="tex">\infty</span> 附近的点编号？</strong></p>
+<p>用倒数作第二套坐标：</p>
+<div class="tex">w=\frac1z,\qquad w(\infty)=0.</div>
+<p>例如，<span class="tex">|z|&gt;10</span> 的点都满足 <span class="tex">0&lt;|w|&lt;0.1</span>。再加上代表 <span class="tex">\infty</span> 的 <span class="tex">w=0</span>，正好得到整个小圆盘 <span class="tex">|w|&lt;0.1</span>。</p>
+<p>这就是「<strong>无穷远点附近</strong>」的具体含义。在第一张地图里，取模很大的 <span class="tex">z</span>。在第二张地图里，这些点就在 <span class="tex">w=0</span> 附近。两张地图重叠的地方通过 <span class="tex">w=1/z</span> 和 <span class="tex">z=1/w</span> 换算，两者都全纯。这样，我们就给整张黎曼球面装上了复坐标。</p>
+<p>回到前面的 <span class="tex">y^2=x</span>。在曲面上，知道 <span class="tex">y</span> 就知道唯一的点 <span class="tex">(y^2,y)</span>，所以 <span class="tex">y</span> 可以作坐标。只知道 <span class="tex">x</span> 时，附近的 <span class="tex">y</span> 和 <span class="tex">-y</span> 会给出相同的 <span class="tex">x</span>，所以 <span class="tex">x</span> 在原点附近不能作坐标。<strong>判断一个量能否作局部坐标，先问它能否在这一小块里唯一确定一个点。</strong> 这也是理解后面「分歧」的起点。</p>
+<h3 id="lesson-2">第二课　全纯映射与分歧</h3>
+<p>上一课我们用复坐标描述曲面上的点。这一课看<strong>一个点怎样从一张曲面映到另一张曲面</strong>。用前面的平方根曲面来说，问题就是：把点 <span class="tex">(x,y)</span> 映到它的 <span class="tex">x</span> 坐标时，为什么有时能从 <span class="tex">x</span> 找回附近唯一的点，有时却找不回？</p>
+<h4>1. 在两张曲面之间怎么写映射？</h4>
+<p>设 <span class="tex">F:S\to T</span> 把曲面 <span class="tex">S</span> 上的点 <span class="tex">p</span> 送到曲面 <span class="tex">T</span> 上的点 <span class="tex">q</span>。在 <span class="tex">p</span> 附近选复坐标 <span class="tex">z</span>，在 <span class="tex">q</span> 附近选复坐标 <span class="tex">w</span>。这样，<span class="tex">F</span> 在这两套坐标里就写成一个熟悉的复函数</p>
+<div class="tex">w=f(z),\qquad f=w\circ F\circ z^{-1}.</div>
+<p>先用 <span class="tex">z^{-1}</span> 找到输入的点，通过 <span class="tex">F</span> 得到输出的点，再用 <span class="tex">w</span> 读出输出坐标。如果这个复函数全纯，我们就说 <span class="tex">F</span> 在这一带是<strong>全纯映射</strong>。</p>
+<p>以前面的平方根曲面为例，</p>
+<div class="tex">S=\{(x,y):y^2=x\},\qquad F(x,y)=x.</div>
+<p>源曲面用 <span class="tex">y</span> 作坐标，目标复平面用 <span class="tex">x</span> 作坐标，所以这个映射在坐标里写成 <strong><span class="tex">x=y^2</span></strong>。</p>
+<h4>2. 为什么 <span class="tex">y=0</span> 是分歧点？</h4>
+<p>先看 <span class="tex">y=1</span> 附近。虽然 <span class="tex">x=1</span> 有两个原像 <span class="tex">y=1</span> 和 <span class="tex">y=-1</span>，但如果只看 <span class="tex">y=1</span> 附近的一小块，<span class="tex">-1</span> 在这块区域之外。于是，给定一个接近 <span class="tex">1</span> 的 <span class="tex">x</span>，我们能在这一小块里找回唯一的 <span class="tex">y</span>。</p>
+<p>再看 <span class="tex">y=0</span> 附近。不管把区域缩得多小，总能找到两个点 <span class="tex">y=\varepsilon</span> 和 <span class="tex">y=-\varepsilon</span>，它们都映到 <span class="tex">x=\varepsilon^2</span>。<strong>在 <span class="tex">y=0</span> 附近，缩小区域也无法让映射一一对应。</strong> 我们就说 <span class="tex">y=0</span> 是这个映射的<strong>分歧点</strong>。</p>
+<p>用导数也能看出这两种情形。复逆函数定理告诉我们，在导数非零的地方，全纯映射局部可以反过来：</p>
+<div class="tex">\frac{dx}{dy}=2y.</div>
+<p>所以 <span class="tex">y\ne 0</span> 时，<span class="tex">x</span> 可以作为源曲面上的局部坐标。到了 <span class="tex">y=0</span>，源曲面上的坐标 <span class="tex">y</span> 依然好用，出问题的是把点送到 <span class="tex">x</span> 平面的这个映射。</p>
+<p><strong>分歧点在源曲面，分歧值在目标曲面。</strong> 例如 <span class="tex">w=z^2+1</span> 的分歧点是 <span class="tex">z=0</span>，对应的分歧值是 <span class="tex">w=1</span>。</p>
+<h4>3. 用无穷远点的坐标再算一次</h4>
+<p>把 <span class="tex">w=z^2</span> 看成从<strong>黎曼球面到黎曼球面</strong>的映射，并规定 <span class="tex">\infty\mapsto\infty</span>。无穷远点也会分歧吗？</p>
+<p>用上一课的办法，在两边分别取无穷远点附近的坐标</p>
+<div class="tex">u=\frac1z,\qquad v=\frac1w.</div>
+<p>原来的公式 <span class="tex">w=z^2</span> 就变成</p>
+<div class="tex">v=\frac1{z^2}=u^2.</div>
+<p>源球面的无穷远点现在对应 <span class="tex">u=0</span>。在这个点附近，映射又是我们刚算过的平方映射。因此，<strong><span class="tex">z\mapsto z^2</span> 在黎曼球面上有两个分歧点：<span class="tex">0</span> 和 <span class="tex">\infty</span></strong>。</p>
+<p>这也解释了之前的绕圈现象。<strong>在目标平面的 <span class="tex">x=0</span> 附近绕一圈，源曲面上的坐标 <span class="tex">y</span> 只走半圈。</strong> 从 <span class="tex">x</span> 平面看，回到了同一个 <span class="tex">x</span>。从源曲面看，走到了另一个原像。下一步讲<strong>覆盖与路径提升</strong>时，就会把这种「给定 <span class="tex">x</span> 的路径，连续跟踪 <span class="tex">y</span>」的做法精确定义出来。</p>
+<hr>
+<p><strong>提问</strong></p>
+<div class="tex">S=\{(x,y)\in\mathbb C^2:y^2=x\}.</div>
+<p>  这个为什么是个黎曼曲面</p>
+<p><strong>回答</strong></p>
+<p>因为 <strong><span class="tex">y</span> 可以作为整张 <span class="tex">S</span> 的复坐标</strong>。要验证这一点，我们要检查：能不能用 <span class="tex">y</span> 给 <span class="tex">S</span> 上的点一一编号，而且这个编号和曲面原来的拓扑相容。</p>
+<h6>1. 一个 <span class="tex">y</span> 唯一确定曲面上的一个点</h6>
+<p>方程 <span class="tex">y^2=x</span> 允许 <span class="tex">y</span> 取<strong>任意复数</strong>。指定 <span class="tex">y</span> 之后，<span class="tex">x</span> 就自动确定为 <span class="tex">y^2</span>。所以，曲面上的点恰好都可以写成</p>
+<div class="tex">(y^2,y),\qquad y\in\mathbb C.</div>
+<p>例如，<span class="tex">y=2</span> 对应 <span class="tex">(4,2)</span>，<span class="tex">y=i</span> 对应 <span class="tex">(-1,i)</span>。反过来，给你曲面上的一个点 <span class="tex">(x,y)</span>，直接读第二个分量，就能得到它的编号。</p>
+<h6>2. 这个编号确实是一张坐标图</h6>
+<p>把刚才的两个操作写成映射：</p>
+<div class="tex">\begin{aligned}
+\phi:S&amp;\longrightarrow\mathbb C,&amp; (x,y)&amp;\longmapsto y,\\
+\phi^{-1}:\mathbb C&amp;\longrightarrow S,&amp; t&amp;\longmapsto(t^2,t).
+\end{aligned}</div>
+<p>给 <span class="tex">S</span> 取从 <span class="tex">\mathbb C^2</span> 继承的子空间拓扑。读出第二个分量是连续的，从 <span class="tex">t</span> 算出 <span class="tex">(t^2,t)</span> 也是连续的。所以 <span class="tex">\phi</span> 是一个<strong>同胚</strong>，而它的像是整个复平面，当然是开集。</p>
+<p>于是，<strong>这一张复坐标图就覆盖了整个 <span class="tex">S</span></strong>。坐标图与自身之间的转换是恒等映射，当然全纯。因此 <span class="tex">S</span> 满足黎曼曲面的定义。一个复坐标 <span class="tex">y=a+bi</span> 有两个实分量，所以 <span class="tex">S</span> 是复一维、实二维的。</p>
+<p>前面说的<strong>分歧</strong>发生在投影 <span class="tex">(x,y)\mapsto x</span> 上。例如，<span class="tex">(1,1)</span> 和 <span class="tex">(1,-1)</span> 的 <span class="tex">x</span> 都是 <span class="tex">1</span>，但它们的 <span class="tex">y</span> 分别是 <span class="tex">1</span> 和 <span class="tex">-1</span>。即使在原点附近，<span class="tex">y</span> 也一直能唯一确定曲面上的点。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>曲面T是什么</p>
+<p><strong>回答</strong></p>
+<p>在平方根的例子里，<strong><span class="tex">T</span> 就是 <span class="tex">x</span> 所在的复平面</strong>。前面写 <span class="tex">F:S\to T</span> 时，<span class="tex">T</span> 是目标曲面的通用记号。</p>
+<div class="tex">F:\underbrace{\{(x,y)\in\mathbb C^2:y^2=x\}}_{S\text{，源曲面}}
+\longrightarrow
+\underbrace{\mathbb C}_{T\text{，目标曲面}},
+\qquad (x,y)\longmapsto x.</div>
+<p><span class="tex">S</span> 上的点是数对 <span class="tex">(x,y)</span>，可以用 <span class="tex">y</span> 来编号。<span class="tex">T</span> 上的点就是一个复数 <span class="tex">x</span>。比如，源曲面上两个不同的点 <span class="tex">(1,1)</span> 和 <span class="tex">(1,-1)</span>，都被 <span class="tex">F</span> 送到目标曲面上的同一个点 <span class="tex">1</span>。</p>
+<p>所以，<strong>用 <span class="tex">y</span> 表示输入、用 <span class="tex">x</span> 表示输出时，<span class="tex">F</span> 的公式就是 <span class="tex">x=y^2</span></strong>。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>其实 就是整个 C</p>
+<p><strong>回答</strong></p>
+<p>对，<strong><span class="tex">T</span> 就是整个复平面 <span class="tex">\mathbb C</span></strong>。而 <span class="tex">S</span> 用 <span class="tex">y</span> 作坐标后，也可以看成整个复平面，因为每个 <span class="tex">y\in\mathbb C</span> 都恰好对应一个点 <span class="tex">(y^2,y)</span>。</p>
+<p>所以，这个例子可以直接写成<strong>两个复平面之间的平方映射</strong>：</p>
+<div class="tex">\underbrace{\mathbb C_y}_{S\text{ 用 }y\text{ 作坐标}}
+\ \xrightarrow{\ y\mapsto y^2\ }\&#32;
+\underbrace{\mathbb C_x}_{T\text{ 用 }x\text{ 作坐标}}.</div>
+<p>分歧说的是这个<strong>平方映射</strong>在 <span class="tex">0</span> 附近的行为。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p><strong>分歧点在源曲面，分歧值在目标曲面。</strong> 例如 <span class="tex">w=z^2+1</span> 的分歧点是 <span class="tex">z=0</span>，对应的分歧值是 <span class="tex">w=1</span>。    解释</p>
+<p><strong>回答</strong></p>
+<p>把 <span class="tex">w=z^2+1</span> 看成从 <strong><span class="tex">z</span> 平面</strong>到 <strong><span class="tex">w</span> 平面</strong>的映射。<strong>分歧点</strong>回答「在哪个输入附近，映射失去了一一对应？」<strong>分歧值</strong>回答「这个输入被送到了哪里？」</p>
+<h6>为什么分歧点是 <span class="tex">z=0</span>？</h6>
+<p>在 <span class="tex">z=0</span> 的两侧取两个很近的点 <span class="tex">z=\varepsilon</span> 和 <span class="tex">z=-\varepsilon</span>。它们是不同的输入，却得到同一个输出：</p>
+<div class="tex">(+\varepsilon)^2+1=(-\varepsilon)^2+1=1+\varepsilon^2.</div>
+<p>不管把 <span class="tex">0</span> 周围的区域缩得多小，总能在里面找到这样一对点。所以，<strong>在 <span class="tex">z=0</span> 的任何邻域里，这个映射都无法一一对应</strong>。这就是这里的分歧。</p>
+<h6>为什么分歧值是 <span class="tex">w=1</span>？</h6>
+<p>把分歧点 <span class="tex">z=0</span> 代入，得到 <span class="tex">w=0^2+1=1</span>。从目标平面反过来看，也可以看到两个原像怎样并到一起：</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>源曲面上的分歧点</th>
-<th>目标分歧值</th>
-<th>局部表达的首项</th>
-<th align="right">指数</th>
+<th>目标平面上的 <span class="tex">w</span></th>
+<th>源平面上的原像 <span class="tex">z</span></th>
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="tex">(0,0)</span></td>
-<td><span class="tex">0</span></td>
-<td><span class="tex">x\sim y^2/2</span></td>
-<td align="right">2</td>
+<td><span class="tex">1.01</span></td>
+<td><span class="tex">0.1</span> 和 <span class="tex">-0.1</span></td>
 </tr>
 <tr>
-<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">1.0001</span></td>
+<td><span class="tex">0.01</span> 和 <span class="tex">-0.01</span></td>
+</tr>
+<tr>
 <td><span class="tex">1</span></td>
-<td><span class="tex">x-1\sim-y^2</span></td>
-<td align="right">2</td>
-</tr>
-<tr>
-<td><span class="tex">(2,0)</span></td>
-<td><span class="tex">2</span></td>
-<td><span class="tex">x-2\sim y^2/2</span></td>
-<td align="right">2</td>
-</tr>
-<tr>
-<td><span class="tex">O</span></td>
-<td><span class="tex">\infty</span></td>
-<td><span class="tex">v\sim u^2</span></td>
-<td align="right">2</td>
+<td><span class="tex">0</span></td>
 </tr>
 </tbody></table></div>
-<p>代入得 <span class="tex">2g_E-2=2(-2)+4=0</span>，即 <span class="tex">g_E=1</span>。同样，<span class="tex">y^2=x(x-1)(x-\lambda)</span> 在 <span class="tex">\lambda\ne0,1</span> 时分歧值为 <span class="tex">0,1,\lambda,\infty</span>。</p>
-<h3 id="lesson-8">第 8 课　全纯函数与亚纯函数</h3>
-<p>紧致曲面上，复值全纯函数的模一定达到最大值。最大模原理使函数在最大点附近为常数，恒等定理将这个结论推广到整张连通曲面。</p>
-<p>亚纯函数允许孤立的极点。若 <span class="tex">t(P)=0</span> 且 <span class="tex">f=t^{-m}a(t)</span>，其中 <span class="tex">a</span> 全纯、<span class="tex">a(0)\ne0</span>、<span class="tex">m&gt;0</span>，就说 <span class="tex">P</span> 是 <span class="tex">m</span> 阶极点。把值域换成 <span class="tex">\mathbb P^1</span> 后，目标坐标 <span class="tex">1/f=t^m/a(t)</span> 在 <span class="tex">P</span> 全纯，局部映射次数为 <span class="tex">m</span>。</p>
-<p>球面上的 <span class="tex">z</span> 在无穷远处写作 <span class="tex">1/t</span>，故为一阶极点。在上例的 <span class="tex">E</span> 上令 <span class="tex">B=(1-v)(1-2v)</span>，则</p>
-<div class="tex">x=\frac{B}{u^2},\qquad y=\frac{B^2}{u^3},\qquad B(O)=1.</div>
-<p>所以 <span class="tex">x,y</span> 在 <span class="tex">O</span> 的极点分别为二阶和三阶。它们在有限部分都全纯。</p>
-<h3 id="lesson-9">第 9 课　零点、极点与除子</h3>
-<p>对非零亚纯函数，在 <span class="tex">P</span> 附近唯一写成 <span class="tex">f=t^m a(t)</span>，其中 <span class="tex">a(0)\ne0</span>，<span class="tex">m\in\mathbb Z</span>。定义 <span class="tex">\operatorname{ord}_P(f)=m</span>。正数记录零点，负数记录极点，零表示全纯且非零。</p>
-<p><strong>为什么换坐标不影响阶？</strong> 若 <span class="tex">s(P)=t(P)=0</span>，<span class="tex">T=t\circ s^{-1}</span> 的泰勒展开给出 <span class="tex">T(s)=s\,b(s)</span>。由 <span class="tex">(T^{-1})'(0)T'(0)=1</span> 得 <span class="tex">b(0)=T'(0)\ne0</span>。代入后 <span class="tex">s^m</span> 以外的因子仍全纯且非零。例如 <span class="tex">2s+s^2</span> 在零附近是坐标，<span class="tex">s^2</span> 则会合并相反数。</p>
-<p>除子是有限形式和 <span class="tex">D=\sum n_PP</span>，次数为 <span class="tex">\deg D=\sum n_P</span>。若各系数非负，称为有效除子，记 <span class="tex">D\ge0</span>。非零亚纯函数给出主除子</p>
-<div class="tex">\operatorname{div}(f)=\sum_P\operatorname{ord}_P(f)P.</div>
-<p>紧致曲面上主除子次数为零，因为把 <span class="tex">f</span> 看成到球面的映射，零与无穷远的原像按重数计数相等。在 <span class="tex">E</span> 上，</p>
-<div class="tex">\operatorname{div}(x)=2P_0-2O,\qquad
-\operatorname{div}(y)=P_0+P_1+P_2-3O.</div>
-<p>这里 <span class="tex">2P_0</span> 表示在这个点记录重数二。</p>
-<h3 id="lesson-10">第 10 课　黎曼–罗赫定理</h3>
-<p>用除子给函数施加条件，定义</p>
-<div class="tex">L(D)=\{0\}\cup\{f\in\mathcal M(X)^\times:\operatorname{div}(f)+D\ge0\},
-\qquad \ell(D)=\dim_{\mathbb C} L(D).</div>
-<p>例如 <span class="tex">D=2O-P</span> 允许在 <span class="tex">O</span> 至多有二阶极点，要求在另一点 <span class="tex">P</span> 至少有一阶零点，其余点全纯。记 <span class="tex">K</span> 为典范除子（第 26 课），则</p>
-<div class="tex">\boxed{\ell(D)=\deg D+1-g+\ell(K-D).}</div>
-<p>当 <span class="tex">D</span> 有效时，末项是满足指定消失条件的全纯 <span class="tex">1</span>-形式空间的维数。负次数除子的 <span class="tex">L</span> 空间只有零，因为加上主除子不会改变次数。</p>
-<p>在 <span class="tex">E</span> 上，<span class="tex">dx/y</span> 处处全纯非零，可取 <span class="tex">K=0</span>。因此 <span class="tex">\ell(nO)=n</span> 对所有 <span class="tex">n\ge1</span> 成立。</p>
+<p>当 <span class="tex">w</span> 趋近 <span class="tex">1</span>，两个原像都趋近 <span class="tex">z=0</span>。因此，<strong><span class="tex">z=0</span> 是两个原像汇合的位置，<span class="tex">w=1</span> 是这个位置映过去得到的值</strong>。式子里的 <span class="tex">+1</span> 把平方映射的输出整体平移了 <span class="tex">1</span>，所以分歧点仍在输入 <span class="tex">0</span>，对应的输出变成了 <span class="tex">1</span>。</p>
+<h3 id="lesson-3">第三课　覆盖与路径提升</h3>
+<p>继续用刚才的映射 <span class="tex">p(z)=z^2+1</span>。从 <span class="tex">w</span> 平面上看，除了 <span class="tex">w=1</span>，每个点都有两个原像。这一课要弄清楚的是：<strong>当 <span class="tex">w</span> 沿一条路径移动时，怎样连续地跟踪它的一个原像 <span class="tex">z</span>？</strong></p>
+<h4>1. 覆盖说的是「一小块区域有几份」</h4>
+<p>在目标平面上，取以 <span class="tex">w=2</span> 为中心的一个小圆盘 <span class="tex">U</span>，比如 <span class="tex">|w-2|&lt;\tfrac12</span>。圆心 <span class="tex">w=2</span> 有两个原像 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span>。当 <span class="tex">w</span> 在圆盘里移动时，它的两个原像也跟着移动：</p>
+<ul>
+<li>一个始终在 <span class="tex">z=1</span> 附近，扫出一小片区域。</li>
+<li>另一个始终在 <span class="tex">z=-1</span> 附近，扫出另一小片区域。</li>
+</ul>
+<p>这两片互不相交，而且<strong>每一片都与整个圆盘 <span class="tex">U</span> 一一对应</strong>。所以，<span class="tex">U</span> 在源平面上有两份完整的「副本」。这正是<strong>覆盖映射</strong>的局部样子。</p>
+<p>同样的做法适用于每个 <span class="tex">w\ne 1</span>。在 <span class="tex">w=1</span> 附近，两份副本会在 <span class="tex">z=0</span> 处汇合。把这对特殊点删掉，就得到一个<strong>二重覆盖</strong>：</p>
+<div class="tex">p:\underbrace{\mathbb C\setminus\{0\}}_{z\text{ 平面}}
+\longrightarrow
+\underbrace{\mathbb C\setminus\{1\}}_{w\text{ 平面}},
+\qquad z\longmapsto z^2+1.</div>
+<h4>2. 路径提升就是「选定起点，一路跟踪」</h4>
+<p>在目标平面里，从 <span class="tex">w=2</span> 出发画一条路径。在源平面里，你有两个可选的起点 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span>。假设选了 <span class="tex">z=1</span>。</p>
+<p>只要目标路径避开 <span class="tex">w=1</span>，你就可以从 <span class="tex">z=1</span> 出发，唯一地连续跟踪 <span class="tex">z</span>。想象目标路径每走一小段，就落在一个像 <span class="tex">U</span> 那样的小圆盘里。你已经知道自己在这个圆盘的哪一份副本上，就顺着那一份继续走。这样得到的源平面路径，叫作原路径的<strong>提升</strong>。</p>
+<p>用公式说，给定 <span class="tex">w(t)</span> 和起点 <span class="tex">z(0)</span>，提升就是那条始终满足</p>
+<div class="tex">p(z(t))=w(t)</div>
+<p>的连续路径 <span class="tex">z(t)</span>。</p>
+<h4>3. 为什么原来的路径闭合，提升却没有闭合？</h4>
+<p>让 <span class="tex">w</span> 从 <span class="tex">2</span> 出发，<strong>绕分歧值 <span class="tex">1</span></strong> 逆时针走一整圈。注意，<span class="tex">w-1</span> 就是从圆心 <span class="tex">1</span> 指向 <span class="tex">w</span> 的向量，它转了 <span class="tex">360^\circ</span>。而</p>
+<div class="tex">z^2=w-1,</div>
+<p>所以从 <span class="tex">z=1</span> 开始连续跟踪时，<span class="tex">z</span> 只转了 <span class="tex">180^\circ</span>。</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>限制</th>
+<th>走到哪里</th>
+<th align="right">起点</th>
+<th align="right">半途</th>
+<th align="right">终点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目标平面的 <span class="tex">w</span></td>
+<td align="right"><span class="tex">2</span></td>
+<td align="right"><span class="tex">0</span></td>
+<td align="right"><span class="tex">2</span></td>
+</tr>
+<tr>
+<td>源平面的 <span class="tex">z</span></td>
+<td align="right"><span class="tex">1</span></td>
+<td align="right"><span class="tex">i</span></td>
+<td align="right"><span class="tex">-1</span></td>
+</tr>
+</tbody></table></div>
+<p>因此，<strong>目标平面上走的是一条闭路，源平面上却从 <span class="tex">w=2</span> 的一个原像走到了另一个原像</strong>。如果再绕一圈，才会回到最初的 <span class="tex">z=1</span>。</p>
+<p>这里可以看出覆盖的一个重要性质：<strong>每个小圆盘上都能连续选定一个平方根，但沿着大圈把这些局部选择接起来，走完一圈可能得到另一个平方根。</strong> 这就是接下来讲<strong>解析延拓</strong>时要研究的现象。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p><span class="tex">w</span> 是像吗</p>
+<p><strong>回答</strong></p>
+<p>对。当 <span class="tex">w=p(z)=z^2+1</span> 时，<strong><span class="tex">w</span> 是 <span class="tex">z</span> 在映射 <span class="tex">p</span> 下的像</strong>。反过来，<span class="tex">z</span> 是 <span class="tex">w</span> 的一个<strong>原像</strong>。</p>
+<p>比如，<span class="tex">p(1)=p(-1)=2</span>。所以 <span class="tex">w=2</span> 是 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span> 共同的像，而 <span class="tex">w=2</span> 有两个原像 <span class="tex">1</span> 和 <span class="tex">-1</span>。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>覆盖 和 提升的定义是什么</p>
+<p><strong>回答</strong></p>
+<p><strong>覆盖</strong>描述映射 <span class="tex">p:E\to B</span> 的局部结构。<strong>提升</strong>是把 <span class="tex">B</span> 上的一个映射或一条路径搬到 <span class="tex">E</span> 上，使它经过 <span class="tex">p</span> 后回到原来的映射或路径。</p>
+<h5>1. 覆盖映射的定义</h5>
+<p>一个连续满射 <span class="tex">p:E\to B</span> 称为<strong>覆盖映射</strong>，如果对每个 <span class="tex">b\in B</span>，都存在一个包含 <span class="tex">b</span> 的开邻域 <span class="tex">U</span>，满足：</p>
+<ol>
+<li><span class="tex">U</span> 的<strong>全部原像</strong>可以分成若干个两两不相交的开集：</li>
+</ol>
+<div class="tex">p^{-1}(U)=\bigsqcup_{\alpha}V_\alpha.</div>
+<ol start="2">
+<li>对每一片 <span class="tex">V_\alpha</span>，限制映射</li>
+</ol>
+<div class="tex">p|_{V_\alpha}:V_\alpha\longrightarrow U</div>
+<p>   都是同胚，也就是一一对应，且正反两个方向都连续。</p>
+<p>直观地说，<strong>目标空间里的每一小块 <span class="tex">U</span>，在源空间里都有若干份完整的副本</strong>。例如，对于 <span class="tex">p(z)=z^2+1</span>，取 <span class="tex">w=2</span> 附近的一个小圆盘，它的两份副本分别在 <span class="tex">z=1</span> 和 <span class="tex">z=-1</span> 附近。删去源平面的 <span class="tex">0</span> 和目标平面的 <span class="tex">1</span> 后，每个目标点附近都有两份这样的副本，所以这是一个<strong>二重覆盖</strong>。</p>
+<h5>2. 提升的定义</h5>
+<p>给定连续映射 <span class="tex">f:A\to B</span>，如果一个连续映射 <span class="tex">\widetilde f:A\to E</span> 满足</p>
+<div class="tex">\boxed{p\circ\widetilde f=f,}</div>
+<p>就称 <span class="tex">\widetilde f</span> 是 <span class="tex">f</span> <strong>沿 <span class="tex">p</span> 的提升</strong>。也就是说，对每个 <span class="tex">a\in A</span>，先取 <span class="tex">\widetilde f(a)</span>，再用 <span class="tex">p</span> 映下去，得到的就是 <span class="tex">f(a)</span>。</p>
+<p><strong>路径提升</strong>是 <span class="tex">A=[0,1]</span> 的情形。给定目标空间中的路径 <span class="tex">\gamma:[0,1]\to B</span>，它的提升是一条源空间中的路径 <span class="tex">\widetilde\gamma:[0,1]\to E</span>，满足</p>
+<div class="tex">p\bigl(\widetilde\gamma(t)\bigr)=\gamma(t)
+\qquad\text{对每个 }t\in[0,1].</div>
+<p><strong>路径提升定理</strong>说：如果 <span class="tex">p</span> 是覆盖映射，那么给定 <span class="tex">\gamma</span> 和起点的一个原像 <span class="tex">e_0</span>，就存在唯一一条从 <span class="tex">e_0</span> 出发的提升路径。</p>
+<p>套回前面的例子，如果 <span class="tex">\gamma(t)=1+e^{2\pi it}</span>，并选 <span class="tex">z=1</span> 作为提升的起点，那么 <span class="tex">\widetilde\gamma(t)=e^{\pi it}</span>。你可以直接验算：<span class="tex">\bigl(e^{\pi it}\bigr)^2+1=\gamma(t)</span>。因此，<strong>提升是源平面上的整条半圆路径，而 <span class="tex">z=1</span> 只是用来确定这条路径的起点</strong>。</p>
+<h3 id="lesson-4">第四课　解析延拓</h3>
+<p>上一课的<strong>路径提升</strong>告诉我们，<span class="tex">w</span> 沿着一条路径走时，怎样连续跟踪一个原像 <span class="tex">z</span>。<strong>解析延拓</strong>多做了一步：在路径上的每个位置，我们还要知道，<span class="tex">w</span> 在附近稍微变动时，怎样用一个全纯函数算出对应的 <span class="tex">z</span>。</p>
+<h4>1. 先在一小块区域里选一个平方根</h4>
+<p>继续用</p>
+<div class="tex">w=z^2+1.</div>
+<p>在 <span class="tex">w=2</span> 附近取一个小圆盘。每个 <span class="tex">w</span> 都有两个原像，一个靠近 <span class="tex">z=1</span>，另一个靠近 <span class="tex">z=-1</span>。</p>
+<p>我们选靠近 <span class="tex">z=1</span> 的那个。这样，整个小圆盘里的每个 <span class="tex">w</span> 都有了一个确定的答案 <span class="tex">z=g(w)</span>，而且 <span class="tex">g</span> 是全纯的。它满足</p>
+<div class="tex">g(w)^2=w-1,\qquad g(2)=1.</div>
+<p>这个 <span class="tex">g</span> 就叫平方根的一个<strong>局部分支</strong>。如果一开始选 <span class="tex">g(2)=-1</span>，得到的就是另一个分支。</p>
+<h4>2. 沿着路径，把相邻的分支接起来</h4>
+<p>现在让 <span class="tex">w</span> 沿一条避开 <span class="tex">1</span> 的路径离开 <span class="tex">2</span>。把路径分成若干小段，每一小段都放在一个小圆盘里，相邻的圆盘有重叠。</p>
+<p>走到第二个圆盘时，它也有两个平方根分支。<strong>我们选在重叠处和原来的 <span class="tex">g</span> 一致的那个</strong>。这样，两个圆盘里的公式在交接处给出同样的答案。然后用同样的办法接到第三个圆盘、第四个圆盘，一直接到终点。</p>
+<p>这就叫<strong>沿路径解析延拓</strong>。路径提升在每一时刻给出一个原像 <span class="tex">z</span>，解析延拓还给出这一时刻附近的一小块区域上的<strong>全纯函数</strong>。</p>
+<h4>3. 绕完一圈，延拓得到的是哪个函数？</h4>
+<p>让 <span class="tex">w</span> 从 <span class="tex">2</span> 出发，绕 <span class="tex">1</span> 一圈后回到 <span class="tex">2</span>。我们已经算过，若从 <span class="tex">z=1</span> 开始连续跟踪，回到 <span class="tex">w=2</span> 时就到了 <span class="tex">z=-1</span>。</p>
+<p>所以，回到起点附近的同一个小圆盘后，<strong>延拓得到的函数是 <span class="tex">-g</span></strong>。一开始的分支在 <span class="tex">w=2</span> 取值 <span class="tex">1</span>，绕一圈后的分支在 <span class="tex">w=2</span> 取值 <span class="tex">-1</span>。绕一圈交换两个分支，这种绕行产生的作用叫 <strong>monodromy</strong>。</p>
+<p>这也给出一个结论：<strong>在整个 <span class="tex">\mathbb C\setminus\{1\}</span> 上，无法选出一个处处全纯的平方根函数</strong>。如果真有这样一个函数，那么沿任何闭路跟踪它，回到同一个 <span class="tex">w</span> 时就必须读到同一个值。刚才那一圈却把值变了号。</p>
+<p>如果从 <span class="tex">w=1</span> 向左切掉整条实轴射线 <span class="tex">(-\infty,1]</span>，剩下的区域就可以统一选出一个分支：<strong>对每个 <span class="tex">w</span>，都取实部为正的那个平方根</strong>。这条被切掉的射线就叫<strong>分支割线</strong>。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>画个图</p>
+<p><strong>回答</strong></p>
+<p>两幅图画的都是 <strong><span class="tex">w</span> 平面</strong>。蓝色圆路表示 <span class="tex">w</span> 怎么走，<span class="tex">z</span> 是沿途跟踪的平方根。</p>
+<figure><img src="figures/analytic-continuation.png" alt="图｜闭路上的解析延拓与向左的割线"><figcaption>图｜闭路上的解析延拓与向左的割线</figcaption></figure>
+<ul>
+<li><strong>左图</strong>　从 <span class="tex">w=2</span> 出发，先选 <span class="tex">z=1</span>。每走进一个新的小圆盘，就选与上一个圆盘在重叠处一致的平方根分支。绕一圈回到 <span class="tex">w=2</span> 时，跟踪到的根变成了 <span class="tex">z=-1</span>。</li>
+<li><strong>右图</strong>　红线是从 <span class="tex">w=1</span> 向左切开的割线。原来的圆路走到 <span class="tex">w=0</span> 就会碰到割线（红叉处），所以沿这条路走不完一圈。在切开后的区域里，可以一直取<strong>实部为正</strong>的那个平方根。</li>
+</ul>
+<hr>
+<p><strong>提问</strong></p>
+<p>分支割线 是不是可以是任何方向</p>
+<p><strong>回答</strong></p>
+<p><strong>可以。</strong> 对 <span class="tex">z^2=w-1</span>，分支割线可以沿<strong>任意方向</strong>，只要这条射线从分歧值 <span class="tex">w=1</span> 出发，一直延伸到无穷远。</p>
+<p>例如，向左切是 <span class="tex">(-\infty,1]</span>，向右切是 <span class="tex">[1,\infty)</span>，也可以从 <span class="tex">1</span> 竖直向上切。原因是：<strong>任何绕 <span class="tex">1</span> 一圈的闭路，都必然穿过从 <span class="tex">1</span> 发出的这条射线。</strong> 删掉射线以后，<span class="tex">w-1</span> 的角度就能在一个固定的 <span class="tex">360^\circ</span> 区间内连续选取。把这个角度除以二，就得到一个单值的平方根分支。</p>
+<p>割线的方向也会影响你怎么选根。<strong>向左切</strong>时，可以统一选<strong>实部为正</strong>的根。<strong>向右切</strong>时，可以统一选<strong>虚部为正</strong>的根，不过之前用的起点 <span class="tex">w=2</span> 就落在割线上了。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>如果 选一条 右方向上30度的分支割线，选出的 连续分支是什么</p>
+<p><strong>回答</strong></p>
+<p>沿用 <span class="tex">z^2=w-1</span>，把割线从 <span class="tex">w=1</span> 朝<strong>正实轴上方 <span class="tex">30^\circ</span></strong> 的方向画出去。割线确定了定义域，<strong>再选定 <span class="tex">w=2</span> 时取哪个根</strong>，就能确定一条连续分支。</p>
+<p>如果沿用之前的选择 <strong><span class="tex">w=2</span> 时取 <span class="tex">z=1</span></strong>，就把 <span class="tex">w-1</span> 的角度 <span class="tex">\theta</span> 统一取在</p>
+<div class="tex">-330^\circ&lt;\theta&lt;30^\circ.</div>
+<p>这样 <span class="tex">w=2</span> 时，<span class="tex">w-1=1</span> 的角度就是 <span class="tex">0^\circ</span>。对其他 <span class="tex">w</span>，同样先在这个范围里读出角度，再<strong>把角度减半，把模开平方</strong>。所以选出的根 <span class="tex">z</span> 的角度总在</p>
+<div class="tex">-165^\circ&lt;\arg z&lt;15^\circ.</div>
+<p><strong>在 <span class="tex">z</span> 平面上，可以这样选根：画一条过原点、倾斜 <span class="tex">15^\circ</span> 的直线，每次取落在直线下方的那个根。</strong> 比如 <span class="tex">w=1+i</span> 时，<span class="tex">w-1=i</span> 的角度在所选范围内要写成 <span class="tex">-270^\circ</span>，减半得到 <span class="tex">-135^\circ</span>，因此取 <span class="tex">z=-(1+i)/\sqrt2</span>。</p>
+<p>如果起点改选 <span class="tex">z=-1</span>，另一条连续分支就在每一点取上述结果的相反数。</p>
+<h3 id="lesson-5">第五课　把两张割开的平面粘成一张黎曼曲面</h3>
+<p>上一课，我们切开 <span class="tex">w</span> 平面，在剩下的区域里选出了一个连续的平方根。现在反过来问：<strong>能不能把两个平方根分支都保留下来，还能沿着原来的圆走完一圈？</strong> 可以，做法是把两张割开的平面沿边缘交叉粘起来。</p>
+<h4>1. 先拿两张一模一样的 <span class="tex">w</span> 平面</h4>
+<p>为了容易看清两条边，这次用向左的割线 <span class="tex">(-\infty,1]</span>。两张平面都沿这条射线切开，各自保留割口的<strong>上边缘</strong>和<strong>下边缘</strong>。</p>
+<ul>
+<li><strong>A 层</strong>选实部为正的根，所以在 <span class="tex">w=2</span> 时取 <span class="tex">z=1</span>。</li>
+<li><strong>B 层</strong>选实部为负的根，所以在 <span class="tex">w=2</span> 时取 <span class="tex">z=-1</span>。</li>
+</ul>
+<h4>2. 根的值相同的边缘粘在一起</h4>
+<p>在割线上选一个具体的点 <span class="tex">w=0</span>。这时 <span class="tex">z^2=w-1=-1</span>，两个根是 <span class="tex">i</span> 和 <span class="tex">-i</span>。现在看从割线的<strong>上方</strong>或<strong>下方</strong>靠近 <span class="tex">w=0</span> 时，各层上的根趋向哪里：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>从哪一侧靠近 <span class="tex">w=0</span></th>
+<th align="right">A 层上的根趋向</th>
+<th align="right">B 层上的根趋向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>从上方靠近</td>
+<td align="right"><span class="tex">i</span></td>
+<td align="right"><span class="tex">-i</span></td>
+</tr>
+<tr>
+<td>从下方靠近</td>
+<td align="right"><span class="tex">-i</span></td>
+<td align="right"><span class="tex">i</span></td>
+</tr>
+</tbody></table></div>
+<p>例如，在 A 层从上方靠近时，<span class="tex">w-1</span> 的角度趋向 <span class="tex">180^\circ</span>，根的角度就趋向 <span class="tex">90^\circ</span>，所以根趋向 <span class="tex">i</span>。</p>
+<p>要让根的值连续，就把 <strong>A 的上边缘接到 B 的下边缘</strong>，两边都接到 <span class="tex">i</span>。同样，把 <strong>A 的下边缘接到 B 的上边缘</strong>，两边都接到 <span class="tex">-i</span>。在割线上的其他位置，做法一样。</p>
+<p>这样，从 A 层的 <span class="tex">w=2</span> 出发，逆时针绕 <span class="tex">1</span> 一圈。当你经过 <span class="tex">w=0</span> 时，就从 A 层的上边缘走到了 B 层的下边缘。最后虽然回到 <span class="tex">w=2</span>，你已经在 <strong>B 层</strong>，所以读出的根是 <span class="tex">-1</span>。</p>
+<h4>3. 割线的端点怎么处理？</h4>
+<p>在 <span class="tex">w=1</span> 处，两个平方根都趋向 <span class="tex">0</span>，所以在这里补上<strong>一个点</strong> <span class="tex">(w,z)=(1,0)</span>。在这个点附近，用 <span class="tex">z</span> 作复坐标就能唯一确定曲面上的点，因为 <span class="tex">w=1+z^2</span>。</p>
+<p>拼好的曲面正是</p>
+<div class="tex">S=\{(w,z)\in\mathbb C^2:w=1+z^2\}.</div>
+<p>这就是之前用方程得到的同一张曲面。用方程看，<strong>每个点记下一个 <span class="tex">w</span> 和它的一个根 <span class="tex">z</span></strong>。用粘合来看，<strong>每绕分歧值一圈就换一层，而沿路读出的 <span class="tex">z</span> 始终连续</strong>。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>再讲下  分支割线 ，为什么在分支割线处 z是不连续的</p>
+<p><strong>回答</strong></p>
+<p><strong>因为在割线两侧，同一个平方根分支趋向不同的值。</strong> 割线上的点已经从定义域里删掉了。说「在割线处不连续」，准确地说是：<strong>你没法补上一个值，让两侧同时连续接上。</strong></p>
+<p>还是用 <span class="tex">z^2=w-1</span>。我们向左切掉 <span class="tex">(-\infty,1]</span>，在剩下的区域里统一取<strong>实部为正</strong>的根。现在看割线上的一个点 <span class="tex">w=0</span>，分别从上方和下方靠近它：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">w</span> 怎么靠近 <span class="tex">0</span></th>
+<th align="right"><span class="tex">w-1</span> 的角度趋向</th>
+<th align="right">所选平方根 <span class="tex">z</span> 趋向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>从实轴上方靠近</td>
+<td align="right"><span class="tex">+180^\circ</span></td>
+<td align="right"><span class="tex">i</span></td>
+</tr>
+<tr>
+<td>从实轴下方靠近</td>
+<td align="right"><span class="tex">-180^\circ</span></td>
+<td align="right"><span class="tex">-i</span></td>
+</tr>
+</tbody></table></div>
+<p>原因就在<strong>角度减半</strong>这一步。对 <span class="tex">w-1</span> 来说，<span class="tex">180^\circ</span> 和 <span class="tex">-180^\circ</span> 指向同一个方向。减半以后，<span class="tex">90^\circ</span> 和 <span class="tex">-90^\circ</span> 却指向相反的方向。于是，上边要求你在 <span class="tex">w=0</span> 填 <span class="tex">i</span>，下边要求你填 <span class="tex">-i</span>，一个值无法同时接住两边。</p>
+<p><strong>如果你真想穿过割线，同时让 <span class="tex">z</span> 连续，该怎么走？</strong> 从上方跟踪到 <span class="tex">z=i</span> 后，到了下方就继续选<strong>靠近 <span class="tex">i</span></strong> 的那个根。这个根在下方的实部是负的，属于另一条分支。这就是上一课说的交叉粘合：<strong>过割线时换分支，<span class="tex">z</span> 的值就能连续地走过去。</strong></p>
+<p>端点 <span class="tex">w=1</span> 比较特殊：两根的模都是 <span class="tex">\sqrt{|w-1|}</span>，所以从哪边靠近，<span class="tex">z</span> 都趋向 <span class="tex">0</span>。上面说的两侧极限不同，发生在割线上 <span class="tex">w&lt;1</span> 的位置。</p>
+<h3 id="lesson-6">第六课　对数的黎曼曲面</h3>
+<p>复对数是指数映射 <span class="tex">w=e^z</span> 的反解。沿着 <span class="tex">w</span> 平面绕原点一圈，连续跟踪的对数会<strong>增加 <span class="tex">2\pi i</span></strong>。再绕一圈，又增加 <span class="tex">2\pi i</span>。这次我们会得到无穷多层。</p>
+<h4>1. 为什么同一个 <span class="tex">w</span> 有无穷多个对数？</h4>
+<p>把 <span class="tex">z</span> 写成 <span class="tex">a+ib</span>，则</p>
+<div class="tex">e^{a+ib}=e^a(\cos b+i\sin b).</div>
+<p>所以，给定 <span class="tex">w\ne0</span>，要解 <span class="tex">e^z=w</span>，就要满足：</p>
+<ul>
+<li><strong>模相同</strong>，所以 <span class="tex">a=\ln|w|</span>。</li>
+<li><strong>方向相同</strong>，所以如果 <span class="tex">w</span> 的一个角度是 <span class="tex">\theta</span>，那么 <span class="tex">b</span> 可以取 <span class="tex">\theta+2\pi k</span>，其中 <span class="tex">k</span> 是任意整数。</li>
+</ul>
+<p>例如，<span class="tex">w=1</span> 的原像是</p>
+<div class="tex">\ldots,\ -2\pi i,\ 0,\ 2\pi i,\ 4\pi i,\ \ldots</div>
+<p>现在让 <span class="tex">w</span> 沿单位圆走一圈，写成 <span class="tex">w(t)=e^{it}</span>，其中 <span class="tex">t</span> 从 <span class="tex">0</span> 增加到 <span class="tex">2\pi</span>。从 <span class="tex">z=0</span> 出发，连续跟踪到的原像就是 <strong><span class="tex">z(t)=it</span></strong>。所以，<span class="tex">w</span> 回到 <span class="tex">1</span>，而 <span class="tex">z</span> 沿虚轴从 <span class="tex">0</span> 走到了 <span class="tex">2\pi i</span>。</p>
+<h4>2. 沿割线怎样把无穷多层粘起来？</h4>
+<p>在 <span class="tex">w</span> 平面沿负实轴切开。切开后，可以连续选取角度 <span class="tex">-\pi&lt;\theta&lt;\pi</span>。把这张切开的平面复制无穷份，第 <span class="tex">k</span> 层用公式</p>
+<div class="tex">z_k(w)=\ln|w|+i(\theta+2\pi k).</div>
+<p>来看割线上的 <span class="tex">w=-1</span>。沿<strong>第 <span class="tex">0</span> 层的上边缘</strong>靠近它，<span class="tex">\theta\to\pi</span>，所以 <span class="tex">z_0\to i\pi</span>。沿<strong>第 <span class="tex">1</span> 层的下边缘</strong>靠近它，<span class="tex">\theta\to-\pi</span>，加上这一层的 <span class="tex">2\pi</span> 后，<span class="tex">z_1</span> 也趋向 <span class="tex">i\pi</span>。</p>
+<p>两边的值接得上，所以把它们粘在一起。一般地，<strong>第 <span class="tex">k</span> 层的上边缘接到第 <span class="tex">k+1</span> 层的下边缘</strong>。于是逆时针每绕一圈，就往上一层。</p>
+<h4>3. 粘完后，这张曲面是什么样子？</h4>
+<p>把每个点记成 <span class="tex">(w,z)</span>，整张曲面就是</p>
+<div class="tex">S_{\log}=\{(w,z)\in\mathbb C^2:w=e^z\}.</div>
+<p>每个 <span class="tex">z\in\mathbb C</span> 都唯一确定一个点 <span class="tex">(e^z,z)</span>，所以<strong>整张曲面可以用 <span class="tex">z</span> 作复坐标</strong>。在这个坐标里，刚才那些层就是一条条横带：第 <span class="tex">0</span> 层在 <span class="tex">-\pi&lt;\operatorname{Im}z&lt;\pi</span>，第 <span class="tex">1</span> 层紧挨着它，在 <span class="tex">\pi&lt;\operatorname{Im}z&lt;3\pi</span>。</p>
+<p>还有一个细节：当 <span class="tex">w\to0</span> 时，<span class="tex">\operatorname{Re}z=\ln|w|\to-\infty</span>。因此，沿曲面走向 <span class="tex">w=0</span>，在 <span class="tex">z</span> 坐标里会一直往左走，没有一个有限的 <span class="tex">z</span> 可以作为终点。</p>
+<h2>第二篇　从分歧到椭圆积分</h2>
+<h3 id="lesson-7">第七课　怎样从分歧点算出曲面的种数？</h3>
+<p>前面看到，平方映射通常有两个原像，在分歧值处却只有一个。<strong>如果目标是黎曼球面，数一数这种「少一个原像」的地方，就能算出源曲面有几个把手。</strong> 这是黎曼–赫尔维茨公式最容易看懂的情形。</p>
+<h4>1. 种数和欧拉示性数</h4>
+<p>对连通、紧致的黎曼曲面，<strong>种数 <span class="tex">g</span></strong> 可以直观地理解为曲面上把手的个数。球面 <span class="tex">g=0</span>，环面 <span class="tex">g=1</span>。</p>
+<p>把曲面划成三角网格，记顶点数为 <span class="tex">V</span>、边数为 <span class="tex">E</span>、面数为 <span class="tex">F</span>。<strong>欧拉示性数</strong>是</p>
+<div class="tex">\chi=V-E+F=2-2g.</div>
+<p>例如，球面的 <span class="tex">\chi=2</span>，环面的 <span class="tex">\chi=0</span>。所以，算出 <span class="tex">\chi</span> 就能知道种数。</p>
+<h4>2. 二重覆盖怎么数？</h4>
+<p>设一张紧致曲面 <span class="tex">S</span> 映到黎曼球面。通常一个目标点有两个原像，在 <span class="tex">m</span> 个分歧值处各只有一个原像。</p>
+<p>在目标球面上画三角网格，让<strong>每个分歧值都是网格顶点</strong>。现在把网格拉回 <span class="tex">S</span> 上：</p>
+<ul>
+<li>每条边的内部、每个三角形的内部都有两份。</li>
+<li>普通顶点也有两份。</li>
+<li>每个分歧值对应的顶点只有一份，所以顶点总数比翻倍少了 <span class="tex">m</span>。</li>
+</ul>
+<p>于是</p>
+<div class="tex">\chi(S)=(2V-m)-2E+2F
+       =2\chi(\text{球面})-m
+       =4-m.</div>
+<p>这就是二重覆盖的黎曼–赫尔维茨公式。比如，熟悉的 <span class="tex">z\mapsto z^2</span> 在球面上有两个分歧值 <span class="tex">0,\infty</span>，所以源曲面的 <span class="tex">\chi=4-2=2</span>，种数是 <span class="tex">0</span>。</p>
+<h4>3. 为什么一个三次方程会给出环面？</h4>
+<p>看这条曲线，补上它的无穷远点：</p>
+<div class="tex">y^2=x(x-1)(x-2).</div>
+<p>投影到 <span class="tex">x</span> 所在的黎曼球面。通常一个 <span class="tex">x</span> 对应两个 <span class="tex">y</span>。在 <span class="tex">x=0,1,2</span> 处，右边是零，两个根都汇到 <span class="tex">y=0</span>，所以这三个是分歧值。</p>
+<p><strong>无穷远处还有一个。</strong> 用 <span class="tex">v=1/x</span> 表示目标球面上无穷远附近的坐标，再令 <span class="tex">u=y/x^2</span>。方程变成</p>
+<div class="tex">u^2=v(1-v)(1-2v).</div>
+<p>在无穷远点 <span class="tex">v=0</span> 附近，右边以 <span class="tex">v</span> 为一次项，因此反过来写，<span class="tex">v</span> 以 <span class="tex">u^2</span> 为首项。这就是我们熟悉的平方映射在零点附近的分歧。</p>
+<p>所以，一共四个分歧值 <span class="tex">0,1,2,\infty</span>。代入公式，</p>
+<div class="tex">2-2g=4-4=0,</div>
+<p>得到 <span class="tex">g=1</span>。<strong>这条由复数方程定义的曲线，补上无穷远点后，在拓扑上就是一个环面。</strong></p>
+<h3 id="lesson-8">第八课　黎曼曲面上的全纯函数与亚纯函数</h3>
+<p>上节课，我们知道 <span class="tex">y^2=x(x-1)(x-2)</span> 补上无穷远点后是一张紧致黎曼曲面。现在问一个新问题：<strong>平时写在方程里的 <span class="tex">x</span> 和 <span class="tex">y</span>，作为这张曲面上的函数，在无穷远点会怎样？</strong></p>
+<h4>1. 紧致曲面上的全纯函数只能是常数</h4>
+<p>给定函数 <span class="tex">f:S\to\mathbb C</span>，要检查它在某点是否全纯，就在该点附近选一个复坐标 <span class="tex">t</span>，把 <span class="tex">f</span> 写成关于 <span class="tex">t</span> 的函数，然后用普通复分析的定义检查。</p>
+<p>现在假设 <span class="tex">S</span> <strong>紧致且连通</strong>，而 <span class="tex">f</span> 在整张曲面上都全纯。由于曲面紧致，<span class="tex">|f|</span> 一定会在某个点达到最大值。用该点附近的复坐标，<strong>最大模原理</strong>告诉我们 <span class="tex">f</span> 在这一带必须是常数。再由恒等定理，<span class="tex">f</span> 在整张曲面上都是这个常数。</p>
+<p>所以，要在紧致曲面上研究非常数的函数，一个自然的办法是<strong>允许函数在个别点有极点</strong>。</p>
+<h4>2. 什么是亚纯函数？</h4>
+<p><strong>亚纯函数</strong>在普通点全纯，在极点附近则可以写成</p>
+<div class="tex">f(t)=\frac{a(t)}{t^m},\qquad a(0)\ne0,</div>
+<p>其中 <span class="tex">t</span> 是以该点为原点的局部坐标，<span class="tex">a(t)</span> 全纯。这个正整数 <span class="tex">m</span> 叫作<strong>极点的阶数</strong>。</p>
+<p>先看最简单的例子。黎曼球面上，有限点处有函数 <span class="tex">f(z)=z</span>。到了无穷远点，用局部坐标 <span class="tex">t=1/z</span>，同一个函数就写成</p>
+<div class="tex">f=\frac1t.</div>
+<p>所以 <span class="tex">f</span> 在无穷远点有一个<strong>一阶极点</strong>。这个计算的核心是：<strong>要判断无穷远点的行为，先换到该点的局部坐标。</strong></p>
+<h4>3. 椭圆曲线上的 <span class="tex">x</span> 和 <span class="tex">y</span> 有几阶极点？</h4>
+<p>回到 <span class="tex">y^2=x(x-1)(x-2)</span>。记无穷远点为 <span class="tex">O</span>。上一课在它附近用了</p>
+<div class="tex">u=\frac{y}{x^2},\qquad v=\frac1x,
+\qquad u^2=v(1-v)(1-2v).</div>
+<p>这里 <strong><span class="tex">u</span> 是源曲面在 <span class="tex">O</span> 附近的局部坐标</strong>，而 <span class="tex">v</span> 可以写成关于 <span class="tex">u</span> 的全纯函数。因为 <span class="tex">v(0)=0</span>，所以 <span class="tex">(1-v)(1-2v)</span> 在 <span class="tex">u=0</span> 取值 <span class="tex">1</span>。把 <span class="tex">x,y</span> 写回这个坐标：</p>
+<div class="tex">x=\frac{(1-v)(1-2v)}{u^2},\qquad
+y=\frac{(1-v)^2(1-2v)^2}{u^3}.</div>
+<p>两个分子在 <span class="tex">u=0</span> 都等于 <span class="tex">1</span>，因此 <strong><span class="tex">x</span> 在 <span class="tex">O</span> 有二阶极点，<span class="tex">y</span> 在 <span class="tex">O</span> 有三阶极点</strong>。</p>
+<p>同一个 <span class="tex">x</span> 也可以看成一个到<strong>黎曼球面</strong>的全纯映射。这时 <span class="tex">O</span> 被送到 <span class="tex">\infty</span>，在目标的局部坐标 <span class="tex">v=1/x</span> 中，映射以 <span class="tex">u^2</span> 为首项。于是，<strong><span class="tex">x</span> 的二阶极点，和上节课投影在无穷远处的二重分歧，是同一个局部公式的两种读法。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>局部坐标是什么意思</p>
+<p><strong>回答</strong></p>
+<p><strong>局部坐标，就是用一个数给某个点附近的所有点一一编号。</strong> 在黎曼曲面上，这个编号是一个复数。知道坐标，就能找回附近唯一的那个点。坐标稍微变化，点也跟着连续地移动。</p>
+<p>设 <span class="tex">P</span> 是曲面上的点。我们常把它的坐标取成 <span class="tex">t(P)=0</span>，让 <span class="tex">P</span> 附近的一小块区域对应到复平面上 <span class="tex">0</span> 附近的一个小圆盘。这里的「局部」是说，<strong>只要求这个编号在 <span class="tex">P</span> 附近好用</strong>。换到曲面的另一块区域，可以用另一套坐标。</p>
+<h5>先看黎曼球面的无穷远点</h5>
+<p>在无穷远点附近，我们用 <span class="tex">t=1/z</span> 编号：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>球面上的点</th>
+<th align="right">它的局部坐标 <span class="tex">t</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">z=100</span></td>
+<td align="right"><span class="tex">0.01</span></td>
+</tr>
+<tr>
+<td><span class="tex">z=1000</span></td>
+<td align="right"><span class="tex">0.001</span></td>
+</tr>
+<tr>
+<td><span class="tex">z=\infty</span></td>
+<td align="right"><span class="tex">0</span></td>
+</tr>
+</tbody></table></div>
+<p>反过来，给你 <span class="tex">t=0.02</span>，你就知道这个点是 <span class="tex">z=50</span>。给你 <span class="tex">t=0</span>，你就知道是无穷远点。这样，<strong>「靠近无穷远点」就变成了「坐标 <span class="tex">t</span> 靠近 <span class="tex">0</span>」</strong>。</p>
+<h5>为什么上一课用 <span class="tex">u=y/x^2</span>？</h5>
+<p>在椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span> 上，一个点由 <span class="tex">(x,y)</span> 确定。靠近无穷远点时，给定一个很大的 <span class="tex">x</span>，通常有两个相反的 <span class="tex">y</span>。所以 <span class="tex">v=1/x</span> 给这两个点的是<strong>同一个编号</strong>，而 <span class="tex">u=y/x^2</span> 会给它们<strong>相反的编号</strong>。</p>
+<p>更进一步，在无穷远点附近，给定一个很小的 <span class="tex">u</span>，方程</p>
+<div class="tex">u^2=v(1-v)(1-2v)</div>
+<p>能唯一解出靠近 <span class="tex">0</span> 的 <span class="tex">v</span>，因为右边作为 <span class="tex">v</span> 的函数，在 <span class="tex">v=0</span> 处导数等于 <span class="tex">1</span>。若 <span class="tex">u\ne0</span>，再用 <span class="tex">x=1/v</span>、<span class="tex">y=u/v^2</span>，就找回了曲线上的那个点。若 <span class="tex">u=0</span>，对应的就是无穷远点 <span class="tex">O</span>。</p>
+<p>所以，上一课说「<strong>用 <span class="tex">u</span> 作局部坐标</strong>」，就是把 <span class="tex">O</span> 附近的点都用 <span class="tex">u</span> 来编号。要研究 <span class="tex">x</span> 在 <span class="tex">O</span> 附近怎样变化，就把 <span class="tex">x</span> 写成 <span class="tex">u</span> 的函数，再看 <span class="tex">u\to0</span> 时发生什么。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>局部坐标就是 流形的坐标吧，是一个到C的映射吧</p>
+<p><strong>回答</strong></p>
+<p>对，<strong>局部坐标就是流形上的坐标</strong>。黎曼曲面是复一维流形，所以一张局部坐标图可以写成</p>
+<div class="tex">z:U\longrightarrow z(U)\subseteq\mathbb C,</div>
+<p>其中 <span class="tex">U</span> 是曲面上的一个开邻域，<span class="tex">z</span> 把 <span class="tex">U</span> 一一对应到复平面里的一个开集，并且正反两个方向都连续。不同复坐标之间的转换还要求是全纯的。</p>
+<p>所以，上一课的 <span class="tex">u</span> 就是一个映射：输入是曲面上靠近无穷远点 <span class="tex">O</span> 的点 <span class="tex">P</span>，输出是复数 <span class="tex">u(P)</span>。其中 <span class="tex">u(O)=0</span>。</p>
+<h3 id="lesson-9">第九课　除子：怎样记录零点和极点？</h3>
+<p>上一课我们算出，在椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span> 的无穷远点 <span class="tex">O</span>，<span class="tex">x</span> 有二阶极点，<span class="tex">y</span> 有三阶极点。现在把<strong>整张曲面上所有零点和极点的位置、阶数</strong>一起记下来，这就得到函数的<strong>除子</strong>。</p>
+<h4>1. 用一个整数表示零点或极点</h4>
+<p>设 <span class="tex">f</span> 是非零亚纯函数，在点 <span class="tex">P</span> 附近取局部坐标 <span class="tex">t</span>，令 <span class="tex">t(P)=0</span>。把 <span class="tex">f</span> 写成</p>
+<div class="tex">f=t^m a(t),\qquad a(0)\ne0,</div>
+<p>其中 <span class="tex">a</span> 在 <span class="tex">0</span> 附近全纯。整数 <span class="tex">m</span> 叫作 <span class="tex">f</span> 在 <span class="tex">P</span> 的<strong>阶</strong>，记作 <span class="tex">\operatorname{ord}_P(f)</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th align="right"><span class="tex">m</span></th>
+<th>在 <span class="tex">P</span> 处的含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"><span class="tex">m&gt;0</span></td>
+<td><span class="tex">m</span> 阶零点</td>
+<td><span class="tex">f=t^2</span>，阶为 <span class="tex">2</span></td>
+</tr>
+<tr>
+<td align="right"><span class="tex">m=0</span></td>
+<td>函数在这里全纯且非零</td>
+<td><span class="tex">f=1+t</span>，阶为 <span class="tex">0</span></td>
+</tr>
+<tr>
+<td align="right"><span class="tex">m&lt;0</span></td>
+<td><span class="tex">-m</span> 阶极点</td>
+<td><span class="tex">f=1/t^3</span>，阶为 <span class="tex">-3</span></td>
+</tr>
+</tbody></table></div>
+<p><strong>换局部坐标，阶不会变。</strong> 比如，换成另一个也在 <span class="tex">P</span> 取零的坐标 <span class="tex">s</span>，就有 <span class="tex">t=s\,b(s)</span>，其中 <span class="tex">b(0)\ne0</span>。代入后，<span class="tex">t^m</span> 变成 <span class="tex">s^m b(s)^m</span>。后面的因子在 <span class="tex">P</span> 仍然全纯且非零，所以前面的幂次还是 <span class="tex">m</span>。</p>
+<h4>2. 把每个点的阶写在一起</h4>
+<p>在这条椭圆曲线上，记 <span class="tex">P_0=(0,0)</span>。函数 <span class="tex">x</span> 只在 <span class="tex">P_0</span> 取零。在 <span class="tex">P_0</span> 附近，<span class="tex">y</span> 是局部坐标，而方程可以写成</p>
+<div class="tex">x=\frac{y^2}{(x-1)(x-2)}.</div>
+<p>分母在 <span class="tex">P_0</span> 等于 <span class="tex">2</span>，所以 <span class="tex">x</span> 在这里有<strong>二阶零点</strong>。再加上 <span class="tex">x</span> 在无穷远点 <span class="tex">O</span> 的二阶极点，就得到</p>
+<div class="tex">\boxed{\operatorname{div}(x)=2P_0-2O.}</div>
+<p>读作：<strong>在 <span class="tex">P_0</span> 有二阶零点，在 <span class="tex">O</span> 有二阶极点。</strong> 式子里的 <span class="tex">P_0</span> 和 <span class="tex">O</span> 是曲面上的点，前面的整数是记录在该点的阶数。</p>
+<p>一般地，<strong>除子</strong>就是曲面上有限多个点的形式整数和 <span class="tex">D=\sum_P n_P P</span>。当系数 <span class="tex">n_P</span> 全部来自某个函数在各点的阶，它就是那个函数的除子。</p>
+<h4>3. 除子也可以用来给函数提条件</h4>
+<p>刚才是<strong>先给函数 <span class="tex">x</span>，再记录它的零点和极点</strong>。现在反过来，先给一个除子 <span class="tex">D=2O</span>，用它提出要求：</p>
+<blockquote>
+<p>只允许在 <span class="tex">O</span> 有极点，而且极点最多二阶。</p>
+</blockquote>
+<p>在上面的椭圆曲线上，常数函数和 <span class="tex">x</span> 都符合这个要求。<span class="tex">y</span> 有三阶极点，要把限制放宽到 <span class="tex">D=3O</span>，它才符合。<strong>给定这样的限制后，究竟有多少个线性独立的函数？</strong> 这就是黎曼–罗赫定理要回答的问题。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>这里的  椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span>  是 一维复流形，x和y都是其上的函数，是吧</p>
+<p><strong>回答</strong></p>
+<p>对。<strong>这条曲线是复一维流形，也就是实二维的黎曼曲面。<span class="tex">x</span> 和 <span class="tex">y</span> 都是它上面的函数。</strong></p>
+<p>在有限部分，曲线上的点是满足方程的数对 <span class="tex">P=(a,b)</span>。两个函数分别读出它的两个分量：</p>
+<div class="tex">x(P)=a,\qquad y(P)=b.</div>
+<p>它们都是到 <span class="tex">\mathbb C</span> 的全纯函数，并且在每个点都满足 <span class="tex">y(P)^2=x(P)(x(P)-1)(x(P)-2)</span>。<strong>函数有两个，局部只需要一个复坐标。</strong> 例如在 <span class="tex">(0,0)</span> 附近，可以用 <span class="tex">y</span> 作局部坐标，<span class="tex">x</span> 就由 <span class="tex">y</span> 局部确定。</p>
+<p>补上无穷远点 <span class="tex">O</span> 后，得到紧致的椭圆曲线。此时 <span class="tex">x</span> 和 <span class="tex">y</span> 是整张曲面上的<strong>亚纯函数</strong>，分别在 <span class="tex">O</span> 有二阶和三阶极点。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>比如，换成另一个也在 <span class="tex">P</span> 取零的坐标 <span class="tex">s</span>，就有 <span class="tex">t=s\,b(s)</span>，换局部坐标，一定是这种形式吗</p>
+<p><strong>回答</strong></p>
+<p><strong>是的。在黎曼曲面上，只要两个局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 处取 <span class="tex">0</span>，换坐标在 <span class="tex">P</span> 附近就一定可以写成</strong></p>
+<div class="tex">t=s\,b(s),\qquad b(0)\ne0,</div>
+<p>其中 <span class="tex">b</span> 是全纯函数。这是一个精确等式，<span class="tex">b(s)</span> 包含了换坐标公式里的高阶项。</p>
+<p>具体来说，把换坐标写成 <span class="tex">T=t\circ s^{-1}</span>。由于 <span class="tex">T</span> 全纯且 <span class="tex">T(0)=0</span>，它的泰勒展开没有常数项：</p>
+<div class="tex">T(s)=a_1s+a_2s^2+a_3s^3+\cdots
+    =s\underbrace{(a_1+a_2s+a_3s^2+\cdots)}_{b(s)}.</div>
+<p>为什么 <span class="tex">b(0)=a_1</span> 一定非零？因为换坐标的<strong>逆映射也全纯</strong>。对 <span class="tex">T^{-1}\circ T=\mathrm{id}</span> 求导，就得到</p>
+<div class="tex">(T^{-1})'(0)\,T'(0)=1,</div>
+<p>所以 <span class="tex">T'(0)=a_1\ne0</span>。</p>
+<p>例如，<span class="tex">t=2s+s^2=s(2+s)</span> 可以在 <span class="tex">0</span> 附近用来换坐标。而 <span class="tex">t=s^2</span> 在 <span class="tex">0</span> 附近会把 <span class="tex">s</span> 和 <span class="tex">-s</span> 编成同一个数，因此不能作为那里的坐标转换。</p>
+<h3 id="lesson-10">第十课　黎曼–罗赫定理：有多少函数满足给定的极点限制？</h3>
+<p>假设只允许函数在无穷远点 <span class="tex">O</span> 有一个<strong>一阶极点</strong>。在黎曼球面上，<span class="tex">z</span> 就是一个这样的函数。在我们一直用的椭圆曲线上，同样的限制却只留下常数。<strong>允许的极点一样，为什么能得到的函数不同？</strong> 黎曼–罗赫定理把这个问题和曲面的种数联系起来。</p>
+<h4>1. 先把要数的函数放进一个空间</h4>
+<p>给定除子 <span class="tex">D</span>，记 <span class="tex">L(D)</span> 为满足它所规定的零点、极点限制的亚纯函数空间，包含零函数。记它的复维数为 <span class="tex">\ell(D)</span>。</p>
+<p>例如，<span class="tex">D=2O</span> 表示只允许在 <span class="tex">O</span> 有极点，而且最多二阶。上一课我们知道，椭圆曲线上的 <span class="tex">1</span> 和 <span class="tex">x</span> 都在 <span class="tex">L(2O)</span> 里。定理要回答的是：<strong>除了 <span class="tex">1</span> 和 <span class="tex">x</span> 的线性组合，还有没有别的？</strong></p>
+<h4>2. 定理怎样数？</h4>
+<p>这里先看 <span class="tex">D=\sum_P n_P P</span>、每个 <span class="tex">n_P\ge 0</span> 的情形，也就是只规定<strong>哪里允许有极点、最多几阶</strong>。黎曼–罗赫定理给出</p>
+<div class="tex">\boxed{\ell(D)=1-g+\deg D+i(D),\qquad \deg D=\sum_P n_P.}</div>
+<p>其中 <span class="tex">g</span> 是曲面的种数。<span class="tex">i(D)</span> 数的是另一类对象：<strong>全纯 <span class="tex">1</span>-形式，并要求它在每个指定的点 <span class="tex">P</span> 至少有 <span class="tex">n_P</span> 阶零点</strong>。也就是说，给函数在某点放宽几阶极点，就给微分形式在同一点加上几阶消失的要求。</p>
+<h4>3. 算一遍我们熟悉的椭圆曲线</h4>
+<p>在 <span class="tex">y^2=x(x-1)(x-2)</span> 上，<span class="tex">g=1</span>。这条曲面有一个处处全纯、处处非零的 <span class="tex">1</span>-形式</p>
+<div class="tex">\omega=\frac{dx}{y}.</div>
+<p>例如，在 <span class="tex">O</span> 附近用之前的坐标 <span class="tex">u</span>，<span class="tex">x</span> 的首项是 <span class="tex">u^{-2}</span>，<span class="tex">y</span> 的首项是 <span class="tex">u^{-3}</span>，所以 <span class="tex">dx/y</span> 的首项是 <span class="tex">-2\,du</span>，在 <span class="tex">O</span> 也不为零。</p>
+<p>任何全纯 <span class="tex">1</span>-形式除以 <span class="tex">\omega</span>，都会得到整张紧致曲面上的全纯函数，所以这个商只能是常数。于是，<strong>只要要求全纯 <span class="tex">1</span>-形式在 <span class="tex">O</span> 消失，唯一符合条件的就是零形式</strong>。因此，对 <span class="tex">n\ge1</span>，有 <span class="tex">i(nO)=0</span>，公式给出</p>
+<div class="tex">\ell(nO)=1-1+n=n.</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>极点限制</th>
 <th align="right">维数</th>
 <th>一组基</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="tex">O</span></td>
-<td align="right">1</td>
+<td>只允许在 <span class="tex">O</span> 有至多一阶极点</td>
+<td align="right"><span class="tex">1</span></td>
 <td><span class="tex">1</span></td>
 </tr>
 <tr>
-<td><span class="tex">2O</span></td>
-<td align="right">2</td>
+<td>只允许在 <span class="tex">O</span> 有至多二阶极点</td>
+<td align="right"><span class="tex">2</span></td>
 <td><span class="tex">1,x</span></td>
 </tr>
 <tr>
-<td><span class="tex">3O</span></td>
-<td align="right">3</td>
+<td>只允许在 <span class="tex">O</span> 有至多三阶极点</td>
+<td align="right"><span class="tex">3</span></td>
 <td><span class="tex">1,x,y</span></td>
 </tr>
-<tr>
-<td><span class="tex">4O</span></td>
-<td align="right">4</td>
-<td><span class="tex">1,x,y,x^2</span></td>
-</tr>
 </tbody></table></div>
-<p>例如 <span class="tex">x</span> 满足二阶限制，维数公式又排除了第三个独立函数，所以所有解恰为 <span class="tex">a+bx</span>。同样只允许一阶极点，在黎曼球面上却已有 <span class="tex">1,z</span> 两个独立函数。</p>
-<h3 id="lesson-11">第 11 课　全纯微分、局部原函数与周期</h3>
-<p>在复坐标 <span class="tex">t</span> 里，全纯 <span class="tex">1</span>-形式写成 <span class="tex">\omega=a(t)\,dt</span>。沿分段光滑路径 <span class="tex">\gamma</span> 的积分由拉回定义。在单张图里令 <span class="tex">z(s)=t(\gamma(s))</span>，则</p>
-<div class="tex">\int_\gamma\omega=\int_\alpha^\beta a(z(s))z'(s)\,ds.</div>
-<p>换坐标时链式法则保证结果相同。闭路上的积分叫作周期。</p>
-<h4>在哪里能给 <span class="tex">dx/y</span> 求原函数？</h4>
-<p>在 <span class="tex">y\ne0</span> 附近选 <span class="tex">x</span> 作坐标，选定经过当前点的分支 <span class="tex">Y(x)</span>，则在小圆盘内</p>
-<div class="tex">F(x)=\int_{x_0}^x\frac{ds}{Y(s)},\qquad dF=dx/y.</div>
-<p>在 <span class="tex">(0,0)</span> 改用 <span class="tex">y</span>。微分方程 <span class="tex">2y\,dy=p'(x)\,dx</span> 给出</p>
-<div class="tex">\omega=\frac{2\,dy}{p'(x(y))},\qquad
-F(y)=\int_0^y\frac{2\,ds}{p'(x(s))}.</div>
-<p>因为 <span class="tex">x(y)=y^2/2+O(y^4)</span>，被积函数为 <span class="tex">1+3y^2/2+O(y^4)</span>，逐项积分得到 <span class="tex">F(y)=y+y^3/2+O(y^5)</span>。其他两个有限分歧点同理。在 <span class="tex">O</span>，<span class="tex">x\sim u^{-2},y\sim u^{-3}</span>，所以 <span class="tex">dx/y</span> 的首项是 <span class="tex">-2\,du</span>。这也验证了第 10 课选取的形式处处非零。</p>
-<h4>为什么局部原函数接不成全局单值函数？</h4>
-<p>从 <span class="tex">(0,0)</span> 沿 <span class="tex">y=+\sqrt{p(x)}</span> 走到 <span class="tex">(1,0)</span>，沿负根返回。去程与回程在曲面上经过不同的点。回程方向和根的符号同时反转，因此</p>
-<div class="tex">A=\oint_\gamma\frac{dx}{y}
-=\int_0^1\frac{dx}{\sqrt{p(x)}}+\int_1^0\frac{dx}{-\sqrt{p(x)}}
-=2\int_0^1\frac{dx}{\sqrt{p(x)}}&gt;0.</div>
-<p>若 <span class="tex">\omega=dF</span> 在全局成立，闭路积分必为零。这里的周期给出了明确的障碍。</p>
-<h3 id="lesson-12">第 12 课　从两个周期到复环面</h3>
-<p>沿 <span class="tex">[1,2]</span> 来回走，去程取 <span class="tex">y=-i\sqrt{-p(x)}</span>，回程取反号。利用 <span class="tex">p(2-x)=-p(x)</span>，得到</p>
-<div class="tex">B=2i\int_1^2\frac{dx}{\sqrt{-p(x)}}=iA.</div>
-<p>两条闭路只在 <span class="tex">(1,0)</span> 相交一次，在局部 <span class="tex">y</span> 坐标中一条沿实轴，一条沿虚轴，故构成环面的一组整数同调基。周期格子是 <span class="tex">\Lambda=A\mathbb Z+iA\mathbb Z</span>。</p>
-<p>定义 <span class="tex">\Phi(P)=[\int_O^P\omega]\in\mathbb C/\Lambda</span>。两条路的积分差是闭路周期，所以终点给出唯一的等价类。局部原函数导数非零，故 <span class="tex">\Phi</span> 局部可逆。紧致性使像闭，局部可逆使像开，故像为整个连通环面，<span class="tex">\Phi</span> 是有限覆盖。两条基本闭路分别提升为位移 <span class="tex">A,iA</span>，生成整个格子，像基本群的指数为一。因此覆盖只有一层，<span class="tex">\Phi</span> 双全纯。</p>
-<p>正方形的左右边和上下边分别粘合，就得到该复环面。这里的正方形给出了复坐标的粘法；三维空间里的甜甜圈形状只用于理解底层拓扑。</p>
-<h3 id="lesson-13">第 13 课　椭圆函数与椭圆积分的反演</h3>
-<p>把 <span class="tex">x,y</span> 沿 <span class="tex">\mathbb C\to\mathbb C/\Lambda\cong E</span> 拉回，得到双周期亚纯函数 <span class="tex">X(z),Y(z)</span>。在每个格点，它们分别有二阶、三阶极点。因为 <span class="tex">dz=dx/y</span>，所以</p>
-<div class="tex">X'=Y,\qquad (X')^2=X(X-1)(X-2).</div>
-<p>令 <span class="tex">U=(X-1)/4</span>，代入得 <span class="tex">(U')^2=4U^3-U/4</span>。这是本例的魏尔斯特拉斯形式。积分从曲面点得到环面坐标，反演由 <span class="tex">X(z),X'(z)</span> 找回有限点，格点对应 <span class="tex">O</span>。</p>
+<p>所以，先前算出的极点阶数告诉我们 <strong><span class="tex">x</span> 和 <span class="tex">y</span> 什么时候够资格进入这个空间</strong>。黎曼–罗赫再告诉我们<strong>空间一共有几维</strong>。比如 <span class="tex">\ell(2O)=2</span>，所以满足二阶限制的每个函数都能写成 <span class="tex">a+bx</span>。</p>
+<h3 id="lesson-11">第十一课　全纯 <span class="tex">1</span>-形式与周期</h3>
+<p>上一课用到了椭圆曲线上的 <span class="tex">1</span>-形式 <span class="tex">\omega=dx/y</span>。现在来看它能做什么：<strong>沿着曲面上的一条闭路积分，走回出发点，积分仍然可以不等于零。</strong> 这个积分值叫作<strong>周期</strong>。</p>
+<h4>1. 曲面上的 <span class="tex">1</span>-形式怎么写？</h4>
+<p>在一个复坐标 <span class="tex">t</span> 里，全纯 <span class="tex">1</span>-形式写成</p>
+<div class="tex">\omega=a(t)\,dt,</div>
+<p>其中 <span class="tex">a(t)</span> 是全纯函数。换到另一个坐标 <span class="tex">s</span>，就按链式法则写成 <span class="tex">a(t(s))\,t'(s)\,ds</span>。这样，即使一条路径经过好几张坐标图，也可以分段积分再相加。</p>
+<p>回到椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span>。记右边的多项式为 <span class="tex">p(x)</span>。你可能会问：<strong>在 <span class="tex">y=0</span> 的点，<span class="tex">dx/y</span> 为什么还能用？</strong> 对方程求微分，</p>
+<div class="tex">2y\,dy=p'(x)\,dx.</div>
+<p>在 <span class="tex">y=0</span> 附近，<span class="tex">y</span> 可以作局部坐标，而且那里 <span class="tex">p'(x)\ne0</span>，所以同一个形式可以写成</p>
+<div class="tex">\omega=\frac{2}{p'(x)}\,dy.</div>
+<p>这样就能直接看出，它在这些点也全纯。</p>
+<h4>2. 在椭圆曲线上走一条闭路</h4>
+<p>从曲面上的点 <span class="tex">(0,0)</span> 出发：</p>
+<ol>
+<li><strong>去程</strong>让 <span class="tex">x</span> 从 <span class="tex">0</span> 增加到 <span class="tex">1</span>，一路取 <span class="tex">y=+\sqrt{p(x)}</span>，走到 <span class="tex">(1,0)</span>。</li>
+<li><strong>回程</strong>让 <span class="tex">x</span> 从 <span class="tex">1</span> 减少到 <span class="tex">0</span>，一路取 <span class="tex">y=-\sqrt{p(x)}</span>，回到 <span class="tex">(0,0)</span>。</li>
+</ol>
+<p>从 <span class="tex">x</span> 平面看，你沿同一条线段来回走。在曲面上，去程和回程走的是<strong>不同的点</strong>，只有两端接在一起。沿这条闭路 <span class="tex">\gamma</span> 积分，</p>
+<div class="tex">\oint_\gamma \frac{dx}{y}
+=
+\int_0^1\frac{dx}{+\sqrt{p(x)}}
++
+\int_1^0\frac{dx}{-\sqrt{p(x)}}
+=
+2\int_0^1\frac{dx}{\sqrt{p(x)}}&gt;0.</div>
+<p><strong>回程里，积分方向反了，<span class="tex">y</span> 也变号了。两个负号抵消，所以去程和回程的积分相加。</strong></p>
+<h4>3. 非零周期告诉我们什么？</h4>
+<p>你以前问过 <span class="tex">df</span>。如果 <span class="tex">\omega</span> 是整张曲面上某个单值函数 <span class="tex">f</span> 的微分，那么沿闭路积分只会得到「终点的 <span class="tex">f</span> 减去起点的 <span class="tex">f</span>」，结果必为零。</p>
+<p>因此，上面算出的非零周期说明：<strong><span class="tex">dx/y</span> 在小块区域里可以求原函数，但这些局部原函数无法拼成整张曲面上的一个单值函数。</strong> 这和前面跟踪复对数的现象很相似：沿闭路走回来，点回到了原处，沿路累积的值却增加了一个周期。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p><strong><span class="tex">dx/y</span> 在小块区域里可以求原函数</strong>    怎么求的</p>
+<p><strong>回答</strong></p>
+<p><strong>先选一个局部坐标，把 <span class="tex">dx/y</span> 写成 <span class="tex">a(t)\,dt</span>，再对全纯函数 <span class="tex">a(t)</span> 积分。</strong> 求出的原函数 <span class="tex">F</span> 满足 <span class="tex">dF=dx/y</span>。</p>
+<p>还是用椭圆曲线</p>
+<div class="tex">y^2=p(x),\qquad p(x)=x(x-1)(x-2).</div>
+<h5>在 <span class="tex">y\ne0</span> 的点附近，用 <span class="tex">x</span> 积分</h5>
+<p>选定曲面上一点 <span class="tex">P_0=(x_0,y_0)</span>，其中 <span class="tex">y_0\ne0</span>。在它附近，<span class="tex">x</span> 可以作局部坐标，<span class="tex">y</span> 可以写成 <span class="tex">x</span> 的全纯函数 <span class="tex">Y(x)</span>，满足 <span class="tex">Y(x_0)=y_0</span>。于是原函数就是</p>
+<div class="tex">F(x)=\int_{x_0}^{x}\frac{ds}{Y(s)}.</div>
+<p>积分可以沿 <span class="tex">x</span> 坐标小圆盘里从 <span class="tex">x_0</span> 到 <span class="tex">x</span> 的直线段取。由复分析中的积分基本定理，<span class="tex">F'(x)=1/Y(x)</span>，所以 <span class="tex">dF=dx/y</span>。</p>
+<h5>在 <span class="tex">(0,0)</span> 附近，改用 <span class="tex">y</span> 积分</h5>
+<p>这里 <span class="tex">y=0</span>，<span class="tex">x</span> 在该点附近也不能作局部坐标。我们用 <span class="tex">y</span> 作坐标，把 <span class="tex">x</span> 写成 <span class="tex">x(y)</span>。对方程求微分得</p>
+<div class="tex">2y\,dy=p'(x)\,dx,
+\qquad
+\frac{dx}{y}=\frac{2}{p'(x(y))}\,dy.</div>
+<p>因为 <span class="tex">p'(0)=2</span>，右边的系数在 <span class="tex">y=0</span> 处也全纯。于是可以直接从 <span class="tex">0</span> 积起：</p>
+<div class="tex">F(y)=\int_0^y \frac{2}{p'(x(s))}\,ds.</div>
+<p>如果想把这个原函数具体写出来，就在 <span class="tex">y=0</span> 附近展开。由 <span class="tex">y^2=2x-3x^2+x^3</span> 得 <span class="tex">x(y)=\tfrac12 y^2+O(y^4)</span>，所以</p>
+<div class="tex">\frac{2}{p'(x(y))}=1+\frac32y^2+O(y^4).</div>
+<p>逐项积分，就得到</p>
+<div class="tex">\boxed{F(y)=y+\frac12y^3+O(y^5).}</div>
+<p>所以，<strong>小块区域里的原函数可以用积分定义，也可以用泰勒级数一项项算出来</strong>。上一课的非零周期说明的是，当你把这些局部原函数沿闭路一路接下去，回到起点时可能多出一个常数。</p>
+<h3 id="lesson-12">第十二课　用周期把椭圆曲线变成复环面</h3>
+<p>上一课，我们沿曲面上的路径积分 <span class="tex">dx/y</span>。如果换一条路走到同一个点，积分可能相差一个周期。现在做一件事：<strong>把相差一个周期的积分值视为同一个点。</strong> 这样，积分就能给整张曲面上的点编号了。</p>
+<h4>1. 算出两个基本周期</h4>
+<p>继续用椭圆曲线 <span class="tex">E:y^2=p(x)=x(x-1)(x-2)</span>，并补上无穷远点 <span class="tex">O</span>。上一课沿 <span class="tex">x\in[0,1]</span> 在两层上来回走，得到一个正实数周期</p>
+<div class="tex">A=2\int_0^1\frac{dx}{\sqrt{p(x)}}.</div>
+<p>再沿 <span class="tex">x\in[1,2]</span> 在两层上来回走。这段上 <span class="tex">p(x)&lt;0</span>，所以 <span class="tex">y</span> 是纯虚数。选去程 <span class="tex">y=-i\sqrt{-p(x)}</span>，回程取反号，得到第二个周期</p>
+<div class="tex">2i\int_1^2\frac{dx}{\sqrt{-p(x)}}=iA.</div>
+<p>最后一步用到了 <span class="tex">p(2-x)=-p(x)</span>。这两条闭路只在 <span class="tex">(1,0)</span> 相交一次，在那里用 <span class="tex">y</span> 作坐标，一条沿实轴通过，一条沿虚轴通过。它们就是这个环面的两条基本闭路，<strong>任意闭路的积分都是 <span class="tex">mA+niA</span></strong>，其中 <span class="tex">m,n</span> 是整数。</p>
+<h4>2. 为什么要把积分值「模掉周期」？</h4>
+<p>固定从 <span class="tex">O</span> 出发。假设沿一条路走到 <span class="tex">P</span>，积分得到 <span class="tex">z</span>；换一条路走到同一个 <span class="tex">P</span>，可能得到 <span class="tex">z+A</span>。因为把第二条路接上第一条路的反向，就得到一条闭路，所以两次积分的差一定是某个周期。</p>
+<p>把所有周期放在一起，得到<strong>周期格子</strong></p>
+<div class="tex">\Lambda=A\mathbb Z+iA\mathbb Z.</div>
+<p>在复平面上约定，两个数只要相差 <span class="tex">\Lambda</span> 中的一个数，就代表同一个点。这样得到的空间写作 <span class="tex">\mathbb C/\Lambda</span>。在这个例子里，你可以把它想成一个边长为 <span class="tex">A</span> 的正方形，<strong>左右两边粘在一起，上下两边也粘在一起</strong>。</p>
+<h4>3. 积分给出椭圆曲线到复环面的映射</h4>
+<p>现在可以定义</p>
+<div class="tex">\Phi(P)=\left[\int_O^P\frac{dx}{y}\right]\in\mathbb C/\Lambda.</div>
+<p>方括号表示「只记录模掉周期之后的值」。因此，<span class="tex">\Phi(P)</span> 由终点 <span class="tex">P</span> 决定。</p>
+<p>在小块区域里，<span class="tex">\Phi</span> 就是上一课求的原函数，导数对应于处处非零的 <span class="tex">dx/y</span>，所以它局部可逆。整体上，它把两条基本闭路分别送到复环面的两个基本方向，各走一次，因此只有一层覆盖。于是得到一个双全纯对应：</p>
+<div class="tex">\boxed{E\cong\mathbb C/(A\mathbb Z+iA\mathbb Z).}</div>
+<p>第七课算出这条曲线<strong>在拓扑上是环面</strong>。现在，两个周期还给出了它的<strong>复结构</strong>：它可以用一个正方形的复平面区域粘出，并且这个对应保留全纯坐标。</p>
+<h3 id="lesson-13">第十三课　椭圆函数：把曲面上的函数搬回复平面</h3>
+<p>上一课，我们把椭圆曲线 <span class="tex">E</span> 写成了复环面 <span class="tex">\mathbb C/\Lambda</span>。现在来看：<strong>曲线上的坐标函数 <span class="tex">x</span> 和 <span class="tex">y</span>，用复平面上的变量 <span class="tex">z</span> 表示，会变成什么？</strong></p>
+<h4>1. 同一个曲面点，在复平面上有许多代表</h4>
+<p>在我们的例子里，周期格子是 <span class="tex">\Lambda=A\mathbb Z+iA\mathbb Z</span>。因此，复平面上的</p>
+<div class="tex">z,\qquad z+A,\qquad z+iA</div>
+<p>都代表环面上的同一个点。</p>
+<p>设 <span class="tex">P</span> 是 <span class="tex">z</span> 代表的曲面点，把 <span class="tex">x(P)</span> 写成 <span class="tex">X(z)</span>。因为移动一个周期后还是同一个 <span class="tex">P</span>，所以</p>
+<div class="tex">X(z+A)=X(z),\qquad X(z+iA)=X(z).</div>
+<p><span class="tex">y(P)</span> 写成 <span class="tex">Y(z)</span> 后，也有同样的两个周期。<strong>在复平面上亚纯、并且有两个方向独立的周期的函数，就叫椭圆函数。</strong> 这里两个周期的方向分别是水平和竖直。</p>
+<p>在曲面上，<span class="tex">x,y</span> 都只在无穷远点 <span class="tex">O</span> 有极点。搬回复平面后，<span class="tex">O</span> 由每一个格点 <span class="tex">mA+niA</span> 代表，所以 <strong><span class="tex">X</span> 在每个格点有二阶极点，<span class="tex">Y</span> 在每个格点有三阶极点</strong>。</p>
+<h4>2. 为什么 <span class="tex">Y</span> 恰好是 <span class="tex">X</span> 的导数？</h4>
+<p>回想复平面上的变量 <span class="tex">z</span> 是怎么来的。在曲面上一小块区域里，我们用</p>
+<div class="tex">z=\int_O^P\frac{dx}{y}</div>
+<p>来给 <span class="tex">P</span> 编号。求微分就有 <span class="tex">dz=dx/y</span>，也就是 <span class="tex">dx=y\,dz</span>。现在 <span class="tex">x=X(z)</span>、<span class="tex">y=Y(z)</span>，因此</p>
+<div class="tex">\boxed{X'(z)=Y(z).}</div>
+<p>把这个关系代回曲线方程 <span class="tex">y^2=x(x-1)(x-2)</span>，得到</p>
+<div class="tex">\boxed{X'(z)^2=X(z)\bigl(X(z)-1\bigr)\bigl(X(z)-2\bigr).}</div>
+<p>这一步把<strong>两个坐标之间的代数方程</strong>，变成了<strong>一个双周期函数满足的微分方程</strong>。</p>
+<h4>3. 写成魏尔斯特拉斯形式</h4>
+<p>令 <span class="tex">U=(X-1)/4</span>，也就是 <span class="tex">X=4U+1</span>、<span class="tex">X'=4U'</span>。代入上式，得到</p>
+<div class="tex">(U')^2=4U^3-\frac14 U.</div>
+<p>这就是本例的<strong>魏尔斯特拉斯形式</strong>。它也说明了「反解椭圆积分」是什么意思：我们先对 <span class="tex">dx/y</span> 积分，从曲面上的点得到 <span class="tex">z</span>；反过来，给定 <span class="tex">z</span>，就用椭圆函数 <span class="tex">X(z)</span> 取回那个点的 <span class="tex">x</span> 坐标，再用 <span class="tex">X'(z)</span> 取回它的 <span class="tex">y</span> 坐标。</p>
 <h2>第三篇　复结构、覆盖与拓扑</h2>
-<h3 id="lesson-14">第 14 课　同一种数可以有不同复结构</h3>
-<p>将一组定向周期的第一个归一化为 <span class="tex">1</span>，写 <span class="tex">T_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)</span>，<span class="tex">\operatorname{Im}\tau&gt;0</span>。两环面双全纯同构当且仅当有 <span class="tex">a\ne0</span> 使 <span class="tex">a\Lambda_1=\Lambda_2</span>。</p>
-<p>证明要点是把同构提升成整函数 <span class="tex">F</span>。对每个 <span class="tex">\lambda\in\Lambda_1</span>，差 <span class="tex">F(z+\lambda)-F(z)</span> 连续且值落在离散格子 <span class="tex">\Lambda_2</span>，故为常数。求导得 <span class="tex">F'</span> 双周期，因而有界且为常数。故 <span class="tex">F(z)=az+b</span>，同构及其逆保证两个格子正好对应。反过来这样的仿射映射直接诱导同构。</p>
-<p>正方形格子在乘 <span class="tex">i</span> 后不变，格子 <span class="tex">\mathbb Z+2i\mathbb Z</span> 含 <span class="tex">1</span> 却不含 <span class="tex">i</span>，故 <span class="tex">\tau=i</span> 与 <span class="tex">2i</span> 对应不同复结构。两者作为光滑环面仍可由竖向拉伸互相对应。</p>
-<h3 id="lesson-15">第 15 课　模空间与基本域</h3>
-<p>同一格子可换周期基。取新基 <span class="tex">c\tau+d,a\tau+b</span>，其中 <span class="tex">a,b,c,d\in\mathbb Z</span> 且 <span class="tex">ad-bc=1</span>。归一化后</p>
-<div class="tex">\tau'=\frac{a\tau+b}{c\tau+d}.</div>
-<p>两种基本操作为 <span class="tex">T(\tau)=\tau+1</span> 和 <span class="tex">S(\tau)=-1/\tau</span>，分别来自替换第二个周期与交换方向后归一化。例如 <span class="tex">1+i/2\mapsto i/2\mapsto2i</span>。</p>
-<p>模空间 <span class="tex">\mathbb H/\mathrm{SL}_2(\mathbb Z)</span> 的一个点代表一种复环面同构类。标准基本域满足 <span class="tex">|\operatorname{Re}\tau|\le1/2</span> 且 <span class="tex">|\tau|\ge1</span>。两条竖边按平移配对，单位圆弧左右两半按负倒数配对。要区别两个商空间：<span class="tex">\mathbb C/\Lambda</span> 中一个点是曲面上的点，模空间中一个点代表整张曲面。</p>
-<h3 id="lesson-16">第 16 课　一致化定理与万有覆盖</h3>
-<p>覆盖空间连通且单连通时，该覆盖称为万有覆盖。单连通意味着每条闭路都能连续缩成一点。例子包括 <span class="tex">\exp:\mathbb C\to\mathbb C^*</span> 和 <span class="tex">\mathbb C\to\mathbb C/\Lambda</span>。</p>
-<p>一致化定理说，单连通黎曼曲面在双全纯意义下只有三种。对紧致底曲面，种数决定其万有覆盖。</p>
+<h3 id="lesson-14">第十四课　同样是环面，复结构可以不同</h3>
+<p>我们已经把 <span class="tex">y^2=x(x-1)(x-2)</span> 写成了一个<strong>正方形对边粘合</strong>得到的复环面。如果把正方形换成一个高是宽两倍的长方形，再把对边粘起来，得到的还是拓扑环面。<strong>这两个环面之间，有没有一个双全纯映射？</strong></p>
+<h4>1. 把格子的形状写成一个复数</h4>
+<p>复环面来自两个方向独立的周期。把第一个周期缩放到 <span class="tex">1</span>，第二个周期就变成一个复数 <span class="tex">\tau</span>。于是可以写成</p>
+<div class="tex">T_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z),\qquad \operatorname{Im}\tau&gt;0.</div>
+<p>例如，<span class="tex">\tau=i</span> 给出正方形，<span class="tex">\tau=2i</span> 给出高是宽两倍的长方形。实线性映射 <span class="tex">u+iv\mapsto u+2iv</span> 可以把正方形拉成长方形，并且保持对边的粘法，所以它给出了两个环面之间的光滑同构。要判断它们的<strong>复结构</strong>是否相同，还要看能不能找到双全纯的对应。</p>
+<h4>2. 全纯对应会怎样搬动格子？</h4>
+<p>设两个格子是 <span class="tex">\Lambda_1,\Lambda_2</span>。如果两个复环面之间有双全纯映射，就可以把它提升到复平面上。提升后的映射 <span class="tex">F</span> 有一个特点：输入移动一个格点 <span class="tex">\lambda\in\Lambda_1</span>，输出的变化 <span class="tex">F(z+\lambda)-F(z)</span> 落在 <span class="tex">\Lambda_2</span> 里。这个变化量连续地依赖于 <span class="tex">z</span>，而格点是离散的，所以它是常数。</p>
+<p>两边求导，就得到 <span class="tex">F'(z+\lambda)=F'(z)</span>。因此，<span class="tex">F'</span> 可以看成紧致环面上的全纯函数，由前面学过的最大模原理，它只能是常数。于是 <span class="tex">F(z)=az+b</span>，两个格子必须满足</p>
+<div class="tex">\boxed{a\Lambda_1=\Lambda_2.}</div>
+<p>也就是说，<strong>要比较两个复环面，就看一个格子能否通过复数乘法，也就是旋转和等比例缩放，变成另一个格子。</strong></p>
+<h4>3. 正方形和这个长方形能对应吗？</h4>
+<p>正方形格子 <span class="tex">\mathbb Z+i\mathbb Z</span> 转 <span class="tex">90^\circ</span> 后，还是同一个格子。旋转和等比例缩放不会破坏这个性质。</p>
+<p>可是长方形格子 <span class="tex">\mathbb Z+2i\mathbb Z</span> 里有 <span class="tex">1</span>，把 <span class="tex">1</span> 转 <span class="tex">90^\circ</span> 得到 <span class="tex">i</span>，<strong><span class="tex">i</span> 却不在这个格子里</strong>。所以这两个格子无法通过复数乘法互相变换，两个环面也就没有双全纯对应。</p>
+<p>还有一个细节：<strong>不同的 <span class="tex">\tau</span> 有时会给出同一个格子</strong>。例如，用 <span class="tex">1,\tau</span> 作周期，和用 <span class="tex">1,\tau+1</span> 作周期，生成的格子完全一样。把所有 <span class="tex">\tau</span> 中代表同一种复结构的参数认成同一点，就得到<strong>复环面的模空间</strong>。</p>
+<h3 id="lesson-15">第十五课　复环面的模空间与基本域</h3>
+<p>上一课知道，<span class="tex">\tau=i</span> 和 <span class="tex">\tau=2i</span> 给出不同的复环面，而 <span class="tex">\tau</span> 和 <span class="tex">\tau+1</span> 生成同一个格子。现在的问题是：<strong>给定任意两个参数 <span class="tex">\tau,\tau'</span>，怎样判断它们是否表示同一个复环面？</strong></p>
+<h4>1. 换一组周期，会怎样改变 <span class="tex">\tau</span>？</h4>
+<p>复环面写成</p>
+<div class="tex">T_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z),\qquad \operatorname{Im}\tau&gt;0.</div>
+<p>参数 <span class="tex">\tau</span> 是<strong>第二个周期除以第一个周期</strong>。同一个格子可以换一组周期基，再把第一个周期缩放成 <span class="tex">1</span>。两种最简单的操作是：</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>种数</th>
-<th>万有覆盖</th>
-<th>相容的常曲率几何</th>
+<th>操作</th>
+<th>怎样选周期</th>
+<th>得到的新参数</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="tex">0</span></td>
-<td>黎曼球面</td>
-<td>球面几何</td>
+<td>平移</td>
+<td>用 <span class="tex">1,\tau+1</span> 作周期</td>
+<td><span class="tex">\tau+1</span></td>
 </tr>
 <tr>
-<td><span class="tex">1</span></td>
-<td>复平面</td>
-<td>欧氏几何</td>
+<td>交换两个方向</td>
+<td>用 <span class="tex">\tau,-1</span> 作周期，再整体除以 <span class="tex">\tau</span></td>
+<td><span class="tex">-1/\tau</span></td>
+</tr>
+</tbody></table></div>
+<p>一般地，取新的周期基 <span class="tex">c\tau+d,\ a\tau+b</span>，其中 <span class="tex">a,b,c,d</span> 是整数，且 <span class="tex">ad-bc=1</span>。把第一个周期归一化为 <span class="tex">1</span>，就得到</p>
+<div class="tex">\boxed{\tau'=\frac{a\tau+b}{c\tau+d}.}</div>
+<p><strong>两个参数表示双全纯同构的复环面，当且仅当它们能通过这种变换互相得到。</strong> 这些变换都可以由表里的两种操作组合出来。</p>
+<h4>2. 怎样为每个复环面找一个标准代表？</h4>
+<p>可以把参数移到上半平面的这块区域：</p>
+<div class="tex">\mathcal F=\left\{\tau:\operatorname{Im}\tau&gt;0,\quad
+-\tfrac12\le\operatorname{Re}\tau\le\tfrac12,\quad |\tau|\ge1\right\}.</div>
+<p>在图形上，它就是<strong>夹在两条竖线 <span class="tex">\operatorname{Re}\tau=\pm\tfrac12</span> 之间、位于单位半圆上方</strong>的区域。每个复环面在这里至少有一个代表，内部的代表唯一。边界上还要把左右竖边用 <span class="tex">\tau\mapsto\tau+1</span> 配对，把圆弧的左右两半用 <span class="tex">\tau\mapsto-1/\tau</span> 配对。这个区域叫作<strong>基本域</strong>。</p>
+<p>例如，取 <span class="tex">\tau=1+\tfrac i2</span>。先减 <span class="tex">1</span>，把它移进竖条；再取负倒数，把它移到单位圆外：</p>
+<div class="tex">1+\frac i2\ \longmapsto\ \frac i2\ \longmapsto\ -\frac{1}{i/2}=2i.</div>
+<p>所以 <span class="tex">1+\tfrac i2</span> 表示的，正是上一课那个高是宽两倍的长方形复环面。</p>
+<p>把上半平面中所有等价的参数认成同一点，就得到<strong>复环面的模空间</strong> <span class="tex">\mathbb H/\mathrm{SL}_2(\mathbb Z)</span>。这个空间的一个点，代表的是<strong>整张复环面的一种复结构</strong>。</p>
+<h3 id="lesson-16">第十六课　一致化定理：黎曼曲面的三种万有覆盖</h3>
+<p>前面我们把复环面写成 <span class="tex">\mathbb C/\Lambda</span>：从复平面出发，把相差一个格点的点认成同一点。一致化定理把这个思路推广到<strong>任意连通黎曼曲面</strong>。</p>
+<h4>1. 什么是万有覆盖？</h4>
+<p>如果 <span class="tex">p:\widetilde X\to X</span> 是一个覆盖映射，并且源空间 <span class="tex">\widetilde X</span> <strong>连通且单连通</strong>，就叫 <span class="tex">X</span> 的<strong>万有覆盖</strong>。单连通就是说，里面的每条闭路都能连续缩成一个点。</p>
+<p>我们已经见过两个例子：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>曲面 <span class="tex">X</span></th>
+<th>万有覆盖映射</th>
+<th>复平面上哪些点映到同一点？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>去掉原点的复平面 <span class="tex">\mathbb C^*</span></td>
+<td><span class="tex">\mathbb C\to\mathbb C^*,\ z\mapsto e^z</span></td>
+<td>相差 <span class="tex">2\pi i</span> 的整数倍</td>
+</tr>
+<tr>
+<td>复环面 <span class="tex">\mathbb C/\Lambda</span></td>
+<td><span class="tex">\mathbb C\to\mathbb C/\Lambda,\ z\mapsto[z]</span></td>
+<td>相差一个格点 <span class="tex">\lambda\in\Lambda</span></td>
+</tr>
+</tbody></table></div>
+<p>还记得复对数吗？在 <span class="tex">\mathbb C^*</span> 上绕原点一圈，从 <span class="tex">z=0</span> 开始的提升会走到 <span class="tex">2\pi i</span>。<strong>底下是一条闭路，上面却是连接两个不同点的路径。</strong> 这给出了「覆盖把绕圈展开」的一个具体例子。</p>
+<h4>2. 一致化定理说什么？</h4>
+<p><strong>每张单连通的黎曼曲面，都与下面三者之一双全纯同构：</strong></p>
+<div class="tex">\boxed{\text{黎曼球面 }\widehat{\mathbb C},\qquad
+\text{复平面 }\mathbb C,\qquad
+\text{开单位圆盘 }\mathbb D.}</div>
+<p>因此，任意连通黎曼曲面的万有覆盖，都是这三者之一。</p>
+<p>这里的分类用的是<strong>双全纯同构</strong>。比如，复平面和开圆盘虽然可以连续地互相变形，但如果存在一个双全纯映射 <span class="tex">\mathbb C\to\mathbb D</span>，它就是一个有界的整函数。由刘维尔定理，它只能是常数，所以这样的对应不存在。</p>
+<h4>3. 对紧致曲面，可以用种数直接判断</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th>种数 <span class="tex">g</span></th>
+<th>万有覆盖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span>，球面</td>
+<td>黎曼球面 <span class="tex">\widehat{\mathbb C}</span></td>
+</tr>
+<tr>
+<td><span class="tex">1</span>，环面</td>
+<td>复平面 <span class="tex">\mathbb C</span></td>
 </tr>
 <tr>
 <td><span class="tex">g\ge2</span></td>
-<td>开单位圆盘</td>
-<td>双曲几何</td>
+<td>开单位圆盘 <span class="tex">\mathbb D</span></td>
 </tr>
 </tbody></table></div>
-<p>复平面和开圆盘拓扑同胚。若有从前者到后者的双全纯映射，它将是有界整函数，与刘维尔定理矛盾。要从覆盖空间恢复原曲面，还需知道覆盖变换群 <span class="tex">\Gamma</span>，即 <span class="tex">X\cong\widetilde X/\Gamma</span>。</p>
-<h3 id="lesson-17">第 17 课　用双曲八边形粘出种数二的曲面</h3>
-<p>庞加莱圆盘的长度元和径向距离为</p>
-<div class="tex">ds=\frac{2|dz|}{1-|z|^2},\qquad
-d(0,r)=\int_0^r\frac{2\,dt}{1-t^2}=\log\frac{1+r}{1-r}.</div>
-<p>当 <span class="tex">r\to1</span> 时距离趋于无穷。双曲测地线在图中表现为直径或与边界圆正交的圆弧。</p>
+<p>这个分类接上了前面学过的种数。比如，<strong>所有复环面都由同一个复平面覆盖</strong>，但正方形环面和长方形环面仍可有不同的复结构。区别就在于<strong>把覆盖空间里的哪些点认成同一点</strong>：对于环面，这个信息由周期格子 <span class="tex">\Lambda</span> 给出；到了种数 <span class="tex">g\ge2</span>，就要研究单位圆盘上的一组全纯变换。</p>
+<h3 id="lesson-17">第十七课　用双曲八边形粘出种数为 <span class="tex">2</span> 的曲面</h3>
+<p>上一课说，种数至少为 <span class="tex">2</span> 的紧致黎曼曲面，万有覆盖是单位圆盘。现在看一个具体例子：<strong>在圆盘里取一个正八边形，把相对的边两两粘起来，就得到一张种数为 <span class="tex">2</span> 的曲面。</strong></p>
+<h4>1. 圆盘里的距离怎么量？</h4>
+<p>在单位圆盘 <span class="tex">\mathbb D</span> 里，用下面的公式量一小段的长度：</p>
+<div class="tex">ds=\frac{2|dz|}{1-|z|^2}.</div>
+<p>这叫作<strong>庞加莱度量</strong>。越靠近圆周，分母越小，同样长的一段 <span class="tex">|dz|</span> 就会被量得越长。沿半径从 <span class="tex">0</span> 走到 <span class="tex">r</span>，量出来的距离是</p>
+<div class="tex">d(0,r)=\int_0^r\frac{2\,dt}{1-t^2}
+       =\log\frac{1+r}{1-r}.</div>
+<p>当 <span class="tex">r\to1</span> 时，这个距离趋向无穷大。所以，<strong>图上看着有限的圆盘，按双曲距离量，圆周却在无穷远处。</strong> 圆盘的双全纯自同构保持这个度量。</p>
+<h4>2. 八边形怎么粘？</h4>
+<p>图里的八条弧是双曲几何中的<strong>测地线</strong>。每个内角都是 <span class="tex">\pi/4</span>。把字母相同的两条边配成一对，沿箭头方向把对应的点粘起来。</p>
 <figure><img src="figures/hyperbolic-octagon.png" alt="图｜双曲正八边形。相同字母的边按箭头方向配对"><figcaption>图｜双曲正八边形。相同字母的边按箭头方向配对</figcaption></figure>
-<p>相对的边沿图中箭头粘合。八个顶点认作同一点，八个角合计 <span class="tex">8\cdot\pi/4=2\pi</span>，该点有完整圆盘邻域。粘好后一个顶点、四条边、一个面，<span class="tex">\chi=1-4+1=-2</span>，故 <span class="tex">g=2</span>。将越过边界的路径提升到圆盘，会进入相邻的一份八边形。</p>
-<h3 id="lesson-18">第 18 课　基本群记录闭路的次序</h3>
-<p>固定 <span class="tex">P</span> 和它在万有覆盖上的一个原像 <span class="tex">\widetilde P</span>。闭路在底空间可缩，当且仅当从 <span class="tex">\widetilde P</span> 出发的提升仍回到 <span class="tex">\widetilde P</span>。正向用同伦提升，反向将覆盖空间里的收缩投回底空间。固定起点后，基本群可与万有覆盖的覆盖变换群对应。</p>
-<p>按图从上方顶点逆时针读边，顺箭头记正向，逆箭头记逆元。面内部填满边界，给出关系</p>
-<div class="tex">\pi_1(X)=\langle a,b,c,d\mid abcd\,a^{-1}b^{-1}c^{-1}d^{-1}=1\rangle.</div>
-<p>这个词取决于图中的配对次序。不能在基本群里任意交换各段的位置。</p>
-<h3 id="lesson-19">第 19 课　第一同调群与周期向量</h3>
-<p>拼接使积分相加，反向使积分变号。因此交换子 <span class="tex">aba^{-1}b^{-1}</span> 的积分总是零。全纯 <span class="tex">1</span>-形式满足 <span class="tex">d\omega=0</span>，斯托克斯公式保证相差一个有向边界的闭链有相同积分。</p>
-<p>将基本群交换化，上述面关系的正负贡献逐一抵消，得到 <span class="tex">H_1(X,\mathbb Z)\cong\mathbb Z^4</span>。若 <span class="tex">[\gamma]=2[a]-[c]</span>，则 <span class="tex">\int_\gamma\omega=2\int_a\omega-\int_c\omega</span>。一般种数 <span class="tex">g</span> 时同调秩为 <span class="tex">2g</span>，全纯微分空间复维数为 <span class="tex">g</span>。因此种数二时，沿四条基本闭路分别积两个全纯形式，得到四个复二维向量。</p>
+<p>粘完后，八个顶点全认成了<strong>同一个点</strong>。这个点周围由八个角拼起来，总角度恰好是 <span class="tex">8\cdot\pi/4=2\pi</span>，所以那里仍然是一个平滑的双曲邻域。现在可以用前面学过的方法数一遍：<strong>一个顶点、四条边、一个面</strong>，于是</p>
+<div class="tex">\chi=1-4+1=-2,\qquad 2-2g=-2,\qquad g=2.</div>
+<p>可以把这个八边形看作曲面的一个基本区域。在粘好的曲面上跨过一条边，就从它配对的那条边接着走；把这段路提升到圆盘里看，则是<strong>从一个八边形走进与它相邻的另一份八边形</strong>。这些副本铺开后，就给出这张曲面的万有覆盖。</p>
+<h3 id="lesson-18">第十八课　基本群怎样记录八边形的粘法？</h3>
+<p>上一课把八边形的对边粘成了一张种数为 <span class="tex">2</span> 的曲面。现在在曲面上走一条闭路，再把它提升到万有覆盖的圆盘里。<strong>曲面上的路回到了起点，但圆盘里的路可能停在另一块八边形里。</strong> 基本群就能记录这种差别。</p>
+<h4>1. 提升的终点能告诉我们什么？</h4>
+<p>固定曲面上的起点 <span class="tex">P</span>，再在圆盘里选定它的一个原像 <span class="tex">\widetilde P</span>。从 <span class="tex">P</span> 出发走一条闭路，提升就从 <span class="tex">\widetilde P</span> 出发，最后停在 <span class="tex">P</span> 的某个原像上。</p>
+<ul>
+<li>如果闭路能在曲面上缩成一点，它的提升就会回到 <span class="tex">\widetilde P</span>。</li>
+<li>反过来，如果提升回到了 <span class="tex">\widetilde P</span>，那它就是圆盘里的一条闭路。圆盘是单连通的，所以能把这条提升缩成一点。把收缩过程投回曲面，原闭路也就缩成了一点。</li>
+</ul>
+<p>这就给出了一个判据：<strong>闭路在曲面上能否缩成一点，取决于它的提升有没有回到原来的点。</strong> 对万有覆盖，基本群也可以看成一组保持投影不变的变换，称为<strong>覆盖变换群</strong>。在复环面上，这些变换是格点平移；在这里，它们是圆盘上的双全纯变换。</p>
+<h4>2. 从八边形直接读出基本群的关系</h4>
+<p>回看上一课的八边形。粘完以后，八个顶点合成一个点。每一对同字母的边合成一条从这个点出发、又回到这个点的闭路，于是有四条基本闭路 <span class="tex">a,b,c,d</span>。</p>
+<p>现在沿<strong>整张八边形的边界</strong>走一遍。顺着箭头走记作 <span class="tex">a</span>，逆着箭头走记作 <span class="tex">a^{-1}</span>，其他边同理。按上一课的图，从最上面的顶点逆时针走，读到的是</p>
+<div class="tex">a\,b\,c\,d\,a^{-1}b^{-1}c^{-1}d^{-1}.</div>
+<p>这条路围着整个八边形，可以通过八边形内部缩成一点，所以在基本群里有关系</p>
+<div class="tex">\boxed{a\,b\,c\,d\,a^{-1}b^{-1}c^{-1}d^{-1}=1.}</div>
+<p>前面算种数时，我们只数了<strong>一个顶点、四条边、一个面</strong>。现在，同一张图还给出了更细的信息：<strong>四条边给出基本群的四个生成元，那一个面则给出它们之间的一条关系。</strong></p>
+<h3 id="lesson-19">第十九课　从基本群到同调：哪些闭路会给出相同的积分？</h3>
+<p>上一课用基本群记录了闭路怎么走。现在把它和前面学过的<strong>周期</strong>接起来。沿一条闭路积分时，有些走法虽然在基本群里不同，却会给出相同的积分。这时，用<strong>第一同调群</strong>来记录就够了。</p>
+<h4>1. 积分只累加每一段的贡献</h4>
+<p>设 <span class="tex">\omega</span> 是全纯 <span class="tex">1</span>-形式。先走闭路 <span class="tex">a</span>，再走闭路 <span class="tex">b</span>，积分就是</p>
+<div class="tex">\int_{ab}\omega=\int_a\omega+\int_b\omega.</div>
+<p>所以，把先后顺序换过来，积分仍然一样。反向走则会让积分变号。例如，</p>
+<div class="tex">\int_{aba^{-1}b^{-1}}\omega
+=\int_a\omega+\int_b\omega-\int_a\omega-\int_b\omega=0.</div>
+<p>更一般地，如果两条闭路相差一块区域的有向边界，它们的积分也相同。因为全纯 <span class="tex">1</span>-形式满足 <span class="tex">d\omega=0</span>，用斯托克斯公式，沿这块区域的边界积分就是零。<strong>把相差边界的闭路视为相同，就得到它们的同调类。</strong></p>
+<h4>2. 八边形的四个方向，在同调里还剩几个？</h4>
+<p>在种数为 <span class="tex">2</span> 的八边形模型里，粘合后有四条基本闭路 <span class="tex">a,b,c,d</span>。上一课读出的面边界是</p>
+<div class="tex">abcd\,a^{-1}b^{-1}c^{-1}d^{-1}.</div>
+<p>在同调里，路径的拼接写成加法，反向写成减法。这张面的边界就变成</p>
+<div class="tex">[a]+[b]+[c]+[d]-[a]-[b]-[c]-[d]=0.</div>
+<p>每条边的贡献已经抵消，所以这张面没有给四个方向增加任何整数线性限制。于是</p>
+<div class="tex">H_1(S,\mathbb Z)\cong\mathbb Z^4.</div>
+<p>因此，要计算 <span class="tex">\omega</span> 的任意闭路周期，只要先算沿 <span class="tex">a,b,c,d</span> 的四个积分。若一条闭路的同调类是 <span class="tex">2[a]-[c]</span>，它的周期就是</p>
+<div class="tex">2\int_a\omega-\int_c\omega.</div>
+<h4>3. 种数为 <span class="tex">2</span> 时，可以同时积两个 <span class="tex">1</span>-形式</h4>
+<p>回忆黎曼–罗赫定理，取 <span class="tex">D=0</span>，就得到全纯 <span class="tex">1</span>-形式空间的维数等于种数 <span class="tex">g</span>。所以种数为 <span class="tex">2</span> 的曲面有两个线性独立的全纯 <span class="tex">1</span>-形式 <span class="tex">\omega_1,\omega_2</span>。对同一条闭路 <span class="tex">\gamma</span>，可以把两个积分放在一起：</p>
+<div class="tex">\left(\int_\gamma\omega_1,\ \int_\gamma\omega_2\right)\in\mathbb C^2.</div>
+<p>以前在椭圆曲线上，我们用<strong>一个 <span class="tex">1</span>-形式</strong>沿<strong>两条基本闭路</strong>积分，得到复平面里的两个周期。现在用<strong>两个 <span class="tex">1</span>-形式</strong>沿<strong>四条基本闭路</strong>积分，就得到 <span class="tex">\mathbb C^2</span> 里的四个周期向量。这正是构造<strong>雅可比簇</strong>的起点。</p>
 <h2>第四篇　雅可比簇、线丛与代数曲线</h2>
-<h3 id="lesson-20">第 20 课　雅可比簇与阿贝尔–雅可比映射</h3>
-<p>选全纯微分基 <span class="tex">\omega_1,\ldots,\omega_g</span> 和整数同调基 <span class="tex">\gamma_1,\ldots,\gamma_{2g}</span>。周期向量与格子定义为</p>
-<div class="tex">v_j=\left(\int_{\gamma_j}\omega_1,\ldots,\int_{\gamma_j}\omega_g\right),
-\qquad \Lambda=\sum_{j=1}^{2g}\mathbb Z v_j.</div>
-<p>黎曼双线性关系保证这些向量在实数意义下线性独立。这是格子离散的关键。定义</p>
-<div class="tex">\operatorname{Jac}(X)=\mathbb C^g/\Lambda,\qquad
-A(P)=\left[\left(\int_{P_0}^{P}\omega_1,\ldots,\int_{P_0}^{P}\omega_g\right)\right].</div>
-<p>所有分量沿同一条路径积分。换路造成的差是一个完整周期向量，故取商后无歧义。<span class="tex">A(P_0)=0</span>。种数为一时得到整张复环面，种数为二时 <span class="tex">A(X)</span> 是复二维环面里的一条复曲线。</p>
-<h3 id="lesson-21">第 21 课　阿贝尔定理与直线交点</h3>
-<p>对除子 <span class="tex">D=\sum n_PP</span>，定义 <span class="tex">A(D)=\sum n_PA(P)</span>。当 <span class="tex">\deg D=0</span>，换基点带来的常数项乘以 <span class="tex">\sum n_P=0</span>，所以结果与基点无关。阿贝尔定理给出</p>
-<div class="tex">D=\operatorname{div}(f)\quad\Longleftrightarrow\quad
-\deg D=0\ \text{且}\ A(D)=0.</div>
-<p>等式左边表示存在这样的非零亚纯函数。右边在雅可比簇中取零，即积分和在取商前属于周期格子。</p>
-<p><strong>例一。</strong> 在 <span class="tex">E</span> 上，<span class="tex">P_0-O</span> 不是主除子，因为 <span class="tex">\ell(O)=1</span>，不存在只有一个一阶极点的非常数函数。但 <span class="tex">2P_0-2O=\operatorname{div}(x)</span>。以 <span class="tex">O</span> 为基点，<span class="tex">A(P_0)\ne0</span> 而 <span class="tex">2A(P_0)=0</span>。</p>
-<p><strong>例二。</strong> 设直线 <span class="tex">L:y=mx+b</span> 与 <span class="tex">E</span> 交于三个不同的有限点 <span class="tex">P,Q,R</span>。这三个点同时属于曲线和直线。把 <span class="tex">f=y-mx-b</span> 限制在 <span class="tex">E</span> 上，其零点集恰为 <span class="tex">E\cap L</span>。在 <span class="tex">O</span>，<span class="tex">y</span> 的三阶极点不会被最多二阶的 <span class="tex">mx+b</span> 抵消。因此</p>
-<div class="tex">\operatorname{div}(f)=P+Q+R-3O,\qquad A(P)+A(Q)+A(R)=0.</div>
-<p>竖直线给出互为相反数的两点。故求两点之和时，取过两点的直线的第三个交点，再反转其 <span class="tex">y</span> 坐标。相切时用交点重数计数。</p>
-<h3 id="lesson-22">第 22 课　雅可比反演</h3>
-<p>对任意 <span class="tex">\xi\in\operatorname{Jac}(X)</span>，存在允许重复的 <span class="tex">g</span> 个点，使</p>
-<div class="tex">A(P_1)+\cdots+A(P_g)=\xi.</div>
-<p>对一般的 <span class="tex">\xi</span>，无序点组唯一。固定例子 <span class="tex">C:y^2=x^5-1</span>。五个有限根与 <span class="tex">\infty</span> 给出六个分歧值，故 <span class="tex">g=2</span>。取无穷远点 <span class="tex">O</span> 为基点。若 <span class="tex">P=(a,b)</span>，<span class="tex">P^-=(a,-b)</span>，则</p>
-<div class="tex">\operatorname{div}(x-a)=P+P^--2O,\qquad A(P)+A(P^-)=0.</div>
-<p>例如 <span class="tex">(0,\pm i)</span> 和 <span class="tex">(2,\pm\sqrt{31})</span> 分别组成一组解。若两点重合，就把这个点数两次。</p>
-<h3 id="lesson-23">第 23 课　完全线性系与反演的全部解</h3>
-<p>若 <span class="tex">D'-D=\operatorname{div}(f)</span>，记 <span class="tex">D'\sim D</span>。所有与 <span class="tex">D</span> 线性等价的有效除子构成完全线性系 <span class="tex">|D|</span>。从 <span class="tex">L(D)</span> 中任取非零 <span class="tex">f</span> 可得 <span class="tex">D'=D+\operatorname{div}(f)</span>。两个函数给出同一除子时，它们的商无零极点，故为常数。于是 <span class="tex">|D|</span> 就是 <span class="tex">\mathbb P(L(D))</span>。</p>
-<p>在 <span class="tex">C</span> 的无穷远处取 <span class="tex">u=y/x^3,v=1/x</span>，有 <span class="tex">u^2=v-v^6</span>。于是 <span class="tex">x\sim u^{-2}</span>，<span class="tex">y\sim u^{-5}</span>，<span class="tex">dx/y</span> 首项为 <span class="tex">-2u^2du</span>，在有限部分处处非零，故可取 <span class="tex">K=2O</span>。</p>
-<p>由黎曼–罗赫，<span class="tex">\ell(2O)=2</span>，基为 <span class="tex">1,x</span>。所以反演零的解包括常数给出的 <span class="tex">2O</span> 和 <span class="tex">x-a</span> 给出的所有共轭点对，参数恰为 <span class="tex">a\in\mathbb P^1</span>。对任意二次有效除子 <span class="tex">D</span>，</p>
-<div class="tex">\ell(D)=1+\ell(K-D).</div>
-<p><span class="tex">K-D</span> 次数为零。若有非零截面，相应的有效除子次数为零，只能为零，故 <span class="tex">D\sim K</span>。因此在这个基点选择下，其他积分值各有唯一一组无序点对。</p>
-<h3 id="lesson-24">第 24 课　Picard 群</h3>
-<p>主除子形成子群，因为 <span class="tex">\operatorname{div}(fg)=\operatorname{div}(f)+\operatorname{div}(g)</span>。取商得到</p>
-<div class="tex">\operatorname{Pic}(X)=\operatorname{Div}(X)/\operatorname{Prin}(X).</div>
-<p>两个类相加可以任取代表相加。次数不随代表改变。次数零的类构成 <span class="tex">\operatorname{Pic}^0(X)</span>，阿贝尔定理给出积分映射的单射性，雅可比反演给出满射性，因此</p>
-<div class="tex">\operatorname{Pic}^0(X)\cong\operatorname{Jac}(X).</div>
-<p>选定 <span class="tex">O</span> 后，次数为 <span class="tex">d</span> 的类可用 <span class="tex">[D-dO]</span> 标记。对于种数二的曲面，每个次数二的类都有有效代表，而次数一的类中，能由单个点代表的恰对应像曲线 <span class="tex">A(X)</span>。</p>
-<h3 id="lesson-25">第 25 课　线丛、局部基底与除子 <span class="tex">2O</span></h3>
-<p>线丛是映射 <span class="tex">q:L\to X</span>，每根纤维 <span class="tex">L_P=q^{-1}(P)</span> 是一维复向量空间。局部平凡化把 <span class="tex">q^{-1}(U)</span> 认作 <span class="tex">U\times\mathbb C</span>，并在各纤维上线性。局部基底 <span class="tex">e_U</span> 是在 <span class="tex">U</span> 上处处非零的全纯截面。截面 <span class="tex">s</span> 满足 <span class="tex">q\circ s=\mathrm{id}</span>，局部唯一写成 <span class="tex">s(P)=h_U(P)e_U(P)</span>。</p>
-<p><strong>不同局部基底如何比较？</strong> 在 <span class="tex">P\in U\cap V</span>，<span class="tex">e_U(P)</span> 与 <span class="tex">e_V(P)</span> 是同一根纤维 <span class="tex">L_P</span> 中的两个非零向量，可以相差一个非零复数。若 <span class="tex">P\ne Q</span>，一般没有自然方式直接比较 <span class="tex">L_P</span> 与 <span class="tex">L_Q</span> 的向量。</p>
-<p><strong>把 <span class="tex">2O</span> 写进粘合公式。</strong> 令 <span class="tex">U=X\setminus\{O\}</span>，<span class="tex">V</span> 为 <span class="tex">O</span> 的坐标圆盘，<span class="tex">u(O)=0</span>。在两张图上取局部基底，在交叠处规定</p>
-<div class="tex">e_V=u^{-2}e_U,\qquad h_Ue_U=h_Ve_V,\qquad h_V=u^2 h_U.</div>
-<p>交叠处 <span class="tex">u\ne0</span>，转换因子可逆。在 <span class="tex">O</span> 处只用 <span class="tex">V</span> 图，<span class="tex">e_V(O)</span> 是正常的非零基向量。写 <span class="tex">u^{-2}</span> 时表达的是交叠处的换基关系。若 <span class="tex">h_U=f</span>，全纯截面的条件正是 <span class="tex">u^2f</span> 在中心能全纯延伸，也就是 <span class="tex">f</span> 至多有二阶极点。</p>
-<p>在 <span class="tex">E</span> 上，截面 <span class="tex">1</span> 在 <span class="tex">V</span> 图的系数是 <span class="tex">u^2</span>，故在 <span class="tex">O</span> 消失二阶。截面 <span class="tex">x</span> 的系数是 <span class="tex">u^2x=(1-v)(1-2v)</span>，在 <span class="tex">O</span> 为 <span class="tex">1</span>。相同的换基规则说明了两者在该纤维上的差别。</p>
-<p>一般有 <span class="tex">H^0(X,\mathcal O(D))=L(D)</span>。若 <span class="tex">D'=D+\operatorname{div}(g)</span>，则 <span class="tex">f\mapsto f/g</span> 使 <span class="tex">\operatorname{div}(f/g)+D'=\operatorname{div}(f)+D</span>。紧致曲面上的除子类对应全纯线丛同构类，除子相加对应张量积。</p>
-<h3 id="lesson-26">第 26 课　典范线丛</h3>
-<p>典范线丛 <span class="tex">K_X</span> 在点 <span class="tex">P</span> 的纤维是复切空间的复线性对偶。局部基底 <span class="tex">dt</span> 把切向量送到坐标变化率。换基公式 <span class="tex">dt=(dt/ds)ds</span> 中的因子全纯且非零，因此亚纯形式 <span class="tex">a(t)dt</span> 的阶可用系数 <span class="tex">a</span> 的阶定义。</p>
+<h3 id="lesson-20">第二十课　雅可比簇：把周期向量变成一个空间</h3>
+<p>在椭圆曲线上，我们对<strong>一个</strong>全纯 <span class="tex">1</span>-形式积分，得到一个复数，再把相差周期的值认成同一点。这就得到了 <span class="tex">\mathbb C/\Lambda</span>。现在把同一个做法用到种数为 <span class="tex">2</span> 的曲面上：<strong>同时做两个积分，得到的是 <span class="tex">\mathbb C^2</span> 里的向量。</strong></p>
+<h4>1. 四个基本周期向量生成一个格子</h4>
+<p>设 <span class="tex">X</span> 是种数为 <span class="tex">2</span> 的紧致黎曼曲面。选两个独立的全纯 <span class="tex">1</span>-形式 <span class="tex">\omega_1,\omega_2</span>，再选四条基本闭路 <span class="tex">a,b,c,d</span>。对每条闭路 <span class="tex">\gamma</span>，定义它的周期向量</p>
+<div class="tex">v_\gamma=\left(\int_\gamma\omega_1,\ \int_\gamma\omega_2\right).</div>
+<p>任意闭路的周期向量，都是 <span class="tex">v_a,v_b,v_c,v_d</span> 的整数线性组合。</p>
+<p>这里有一个重要事实：<strong>把 <span class="tex">\mathbb C^2</span> 看成实四维空间时，这四个周期向量在实数意义下线性独立。</strong> 所以它们的整数线性组合确实形成一个离散的格子 <span class="tex">\Lambda</span>。把相差格点的向量认成同一点，就得到</p>
+<div class="tex">\boxed{\operatorname{Jac}(X)=\mathbb C^2/\Lambda.}</div>
+<p>这个复二维环面叫作 <span class="tex">X</span> 的<strong>雅可比簇</strong>。</p>
+<h4>2. 曲面上的点怎样送到雅可比簇？</h4>
+<p>固定一个起点 <span class="tex">P_0</span>。对于曲面上的点 <span class="tex">P</span>，选一条从 <span class="tex">P_0</span> 到 <span class="tex">P</span> 的路径，沿同一条路做两个积分：</p>
+<div class="tex">\boxed{
+A(P)=\left[\left(\int_{P_0}^{P}\omega_1,\ \int_{P_0}^{P}\omega_2\right)\right].
+}</div>
+<p>换一条路，两个积分组成的向量会改变。但<strong>两条路的差是一条闭路</strong>，所以改变的恰好是一个周期向量。取商以后，这两个结果代表同一个点。因此 <span class="tex">A(P)</span> 只由终点 <span class="tex">P</span> 决定。这个映射叫作<strong>阿贝尔–雅可比映射</strong>。</p>
+<h4>3. 为什么要构造这个空间？</h4>
+<p>在雅可比簇里，点可以用向量加法相加。因此我们可以把前面学过的<strong>除子</strong>和积分连起来。例如，对除子 <span class="tex">P+Q-R-S</span>，计算</p>
+<div class="tex">A(P)+A(Q)-A(R)-A(S).</div>
+<p>如果结果为零，就表示这四个点的积分向量相抵后，差的是一个周期。接下来的阿贝尔定理会把这件事和一个熟悉的问题联系起来：<strong>能否找到一个亚纯函数，恰好以 <span class="tex">P,Q</span> 为零点，以 <span class="tex">R,S</span> 为极点，按重数计算？</strong></p>
+<h3 id="lesson-21">第二十一课　阿贝尔定理：指定的零点和极点能凑成一个函数吗？</h3>
+<p>给定一张紧致黎曼曲面，你指定几个点作零点，几个点作极点，再给每个点指定阶数。<strong>什么时候存在一个亚纯函数，恰好满足这份清单？</strong> 阿贝尔定理给出了一个精确判据。</p>
+<h4>1. 要满足两个条件</h4>
+<p>把这份清单写成除子 <span class="tex">D=\sum_P n_P P</span>，正系数表示零点，负系数表示极点。用上一课的阿贝尔–雅可比映射 <span class="tex">A</span>，把这些点按系数相加：</p>
+<div class="tex">A(D)=\sum_P n_P A(P)\in\operatorname{Jac}(X).</div>
+<p><strong>阿贝尔定理</strong>说，存在非零亚纯函数 <span class="tex">f</span> 满足 <span class="tex">\operatorname{div}(f)=D</span>，当且仅当</p>
+<div class="tex">\boxed{\deg D=0,\qquad A(D)=0.}</div>
+<p>第一条要求<strong>零点和极点的总阶数相同</strong>。第二条要求<strong>把零点和极点的积分向量按阶数相减，得到一个周期向量</strong>。在雅可比簇里，周期向量就代表零。</p>
+<h4>2. 看两个只差一个倍数的例子</h4>
+<p>回到 <span class="tex">E:y^2=x(x-1)(x-2)</span>，令 <span class="tex">P_0=(0,0)</span>，并以无穷远点 <span class="tex">O</span> 为积分起点，所以 <span class="tex">A(O)=0</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>指定的除子</th>
+<th>能否找到函数？</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">P_0-O</span></td>
+<td>不能</td>
+<td>只允许在 <span class="tex">O</span> 有至多一阶极点时，黎曼–罗赫告诉我们只有常数函数。</td>
+</tr>
+<tr>
+<td><span class="tex">2P_0-2O</span></td>
+<td>能</td>
+<td><span class="tex">x</span> 在 <span class="tex">P_0</span> 有二阶零点，在 <span class="tex">O</span> 有二阶极点。</td>
+</tr>
+</tbody></table></div>
+<p>两个除子的次数都是零，但结果不同。用阿贝尔定理来读，就是</p>
+<div class="tex">A(P_0)\ne0,\qquad 2A(P_0)=0.</div>
+<p>所以 <span class="tex">P_0</span> 对应环面上一个<strong>加自己一次就回到原点</strong>的点。用复平面的代表来理解，就是它的积分值本身不在周期格子里，但乘以 <span class="tex">2</span> 后落到了格子里。</p>
+<h4>3. 椭圆曲线上的三点为什么能用直线联系起来？</h4>
+<p>设一条非竖直直线 <span class="tex">y=mx+b</span> 与曲线交于三个不同的点 <span class="tex">P,Q,R</span>。曲面上的函数 <span class="tex">y-mx-b</span> 恰好在这三点取零。它在 <span class="tex">O</span> 有三阶极点，因为 <span class="tex">y</span> 的极点阶数是三，而 <span class="tex">mx+b</span> 最多是二。于是</p>
+<div class="tex">\operatorname{div}(y-mx-b)=P+Q+R-3O.</div>
+<p>阿贝尔定理马上给出</p>
+<div class="tex">\boxed{A(P)+A(Q)+A(R)=0.}</div>
+<p>这就是椭圆曲线「过两点画直线，找第三个交点」的加法规则背后的等式：<strong>直线与曲线相交得到的三个点，在复环面上相加为零。</strong></p>
+<h3 id="lesson-22">第二十二课　雅可比反演：从积分值找回曲面上的点</h3>
+<p>上一课用阿贝尔定理判断两组点的积分和是否相同。这一课反过来问：<strong>给定雅可比簇里的一个点，能不能找到一组曲面上的点，使它们的积分恰好加成这个值？</strong></p>
+<h4>1. 种数为 <span class="tex">g</span>，就用 <span class="tex">g</span> 个点</h4>
+<p>设 <span class="tex">X</span> 的种数是 <span class="tex">g</span>，<span class="tex">A:X\to\operatorname{Jac}(X)</span> 是以 <span class="tex">O</span> 为起点的阿贝尔–雅可比映射。<strong>雅可比反演定理</strong>说，对任意 <span class="tex">\xi\in\operatorname{Jac}(X)</span>，总能找到 <span class="tex">g</span> 个点，使得</p>
+<div class="tex">\boxed{A(P_1)+\cdots+A(P_g)=\xi.}</div>
+<p>这些点允许重复，顺序无关。对一般的 <span class="tex">\xi</span>，这组无序的点是唯一的。</p>
+<p>种数为 <span class="tex">1</span> 时，这就是我们已经做过的事：给定复环面上的积分值，找回椭圆曲线上的<strong>一个点</strong>。种数为 <span class="tex">2</span> 时，给定的是一个有两个复分量的积分向量，反演找回的是<strong>一对点</strong>。</p>
+<h4>2. 为什么有时会有很多对点？</h4>
+<p>看种数为 <span class="tex">2</span> 的曲面</p>
+<div class="tex">X:\quad y^2=x^5-1,</div>
+<p>并补上无穷远点 <span class="tex">O</span>。投影到 <span class="tex">x</span> 球面时，五个有限的根和无穷远点给出六个分歧值，所以 <span class="tex">2-2g=4-6=-2</span>。</p>
+<p>给定一个普通的 <span class="tex">x=a</span>，它上方有两个点 <span class="tex">P=(a,b)</span> 和 <span class="tex">P^-=(a,-b)</span>。函数 <span class="tex">x-a</span> 在两点各有一个一阶零点，在 <span class="tex">O</span> 有一个二阶极点，因此</p>
+<div class="tex">\operatorname{div}(x-a)=P+P^--2O.</div>
+<p>由阿贝尔定理，</p>
+<div class="tex">A(P)+A(P^-)=0.</div>
+<p>所以，反演 <span class="tex">\xi=0</span> 时，<strong>每一对 <span class="tex">x</span> 相同、<span class="tex">y</span> 互为相反数的点，都是一组解</strong>。例如，<span class="tex">(0,i),(0,-i)</span> 是一组，<span class="tex">(2,\sqrt{31}),(2,-\sqrt{31})</span> 又是一组。</p>
+<p>这也把两个定理接起来了。<strong>雅可比反演保证给定的积分和总能由一组点实现。阿贝尔定理则解释了不同的点组为什么能有同一个积分和</strong>：把两组点相减，得到的恰好是某个亚纯函数的除子。</p>
+<h3 id="lesson-23">第二十三课　完全线性系：为什么雅可比反演有时有无穷多解？</h3>
+<p>上一课看到，在种数为 <span class="tex">2</span> 的曲面 <span class="tex">y^2=x^5-1</span> 上，许多对点的积分和都是 <span class="tex">0</span>。现在可以把这个现象说得更精确：<strong>每个积分值的所有解，恰好组成一个由亚纯函数控制的空间。</strong></p>
+<h4>1. 同一个积分值对应哪些点组？</h4>
+<p>设 <span class="tex">D=P+Q</span> 是反演得到的一组点。另一组 <span class="tex">D'=P'+Q'</span> 给出同样的积分和，当且仅当</p>
+<div class="tex">D'-D=\operatorname{div}(f)</div>
+<p>对某个非零亚纯函数 <span class="tex">f</span> 成立。这是阿贝尔定理。我们称这样的 <span class="tex">D,D'</span> <strong>线性等价</strong>。</p>
+<p>所有与 <span class="tex">D</span> 线性等价的有效除子，也就是所有满足条件的点组，记作 <span class="tex">|D|</span>，叫作 <span class="tex">D</span> 的<strong>完全线性系</strong>。找这些点组的做法很直接：从 <span class="tex">L(D)</span> 里取非零函数 <span class="tex">f</span>，算出</p>
+<div class="tex">D'=D+\operatorname{div}(f).</div>
+<p>把 <span class="tex">f</span> 乘一个非零常数，得到的点组不变。所以，<strong>如果 <span class="tex">\ell(D)=1</span>，就只有一组解；如果 <span class="tex">\ell(D)\ge2</span>，就有无穷多组解。</strong></p>
+<h4>2. 把积分和为零的解全部找出来</h4>
+<p>回到 <span class="tex">y^2=x^5-1</span>，记无穷远点为 <span class="tex">O</span>，并以 <span class="tex">O</span> 为积分起点。积分和为零的点组组成 <span class="tex">|2O|</span>，因为 <span class="tex">O+O</span> 本身就是一组解。</p>
+<p>这里 <span class="tex">L(2O)</span> 恰好由 <span class="tex">1,x</span> 张成。于是：</p>
+<ul>
+<li>取常数函数，得到点组 <span class="tex">O+O</span>。</li>
+<li>取 <span class="tex">x-a</span>，得到 <span class="tex">x=a</span> 上方的两个点。如果 <span class="tex">a</span> 是分歧值，就把那个点数两次。</li>
+</ul>
+<p>这已经是全部解，因为 <span class="tex">L(2O)</span> 中的每个非常数函数，乘一个合适的常数后都能写成 <span class="tex">x-a</span>。所以，这些解可以用 <span class="tex">a\in\mathbb C</span> 编号，再用 <span class="tex">a=\infty</span> 表示 <span class="tex">O+O</span>。<strong>反演 <span class="tex">0</span> 的解本身组成了一张黎曼球面。</strong></p>
+<h4>3. 其他积分值为什么都只有一组解？</h4>
+<p>关键在于，这条曲线上的全纯 <span class="tex">1</span>-形式 <span class="tex">dx/y</span> <strong>只在 <span class="tex">O</span> 有零点，且恰好是二阶</strong>。在 <span class="tex">O</span> 附近取 <span class="tex">u=y/x^3</span>，有 <span class="tex">x\sim u^{-2}</span>、<span class="tex">y\sim u^{-5}</span>，所以 <span class="tex">dx/y</span> 的首项是 <span class="tex">-2u^2\,du</span>。</p>
+<p>对任意度数为 <span class="tex">2</span> 的有效除子 <span class="tex">D</span>，黎曼–罗赫给出 <span class="tex">\ell(D)=1+i(D)</span>。若 <span class="tex">i(D)&gt;0</span>，就有一个非零全纯 <span class="tex">1</span>-形式 <span class="tex">\eta</span> 在 <span class="tex">D</span> 指定的点消失。它与 <span class="tex">dx/y</span> 的比值是亚纯函数，因此两个形式的零点除子线性等价，都具有度数 <span class="tex">2</span>。所以 <span class="tex">\eta</span> 的零点除子恰好就是 <span class="tex">D</span>，从而 <span class="tex">D\sim 2O</span>。</p>
+<p>因此，在这个例子里，<strong>积分和为 <span class="tex">0</span> 时得到一整张球面的解；积分和为其他值时，恰好得到一组无序的点。</strong></p>
+<h3 id="lesson-24">第二十四课　Picard 群：把线性等价的除子归为一类</h3>
+<p>上一课看到，种数为 <span class="tex">2</span> 的曲面上，许多不同的点对可以给出同一个积分和。这些点对虽然位置不同，却都<strong>线性等价</strong>。今天就把线性等价的除子认成同一个对象，看看一共有多少种<strong>除子类</strong>。</p>
+<h4>1. 除子类也可以相加</h4>
+<p>如果</p>
+<div class="tex">D'-D=\operatorname{div}(f)</div>
+<p>对某个非零亚纯函数 <span class="tex">f</span> 成立，就把 <span class="tex">D,D'</span> 放进同一个类，记作 <span class="tex">[D]=[D']</span>。例如，在我们熟悉的椭圆曲线上，<span class="tex">\operatorname{div}(x)=2P_0-2O</span>，所以 <span class="tex">[2P_0]=[2O]</span>。</p>
+<p>除子类的加法就是</p>
+<div class="tex">[D_1]+[D_2]=[D_1+D_2].</div>
+<p>为什么换代表也能照样加？因为如果两份代表分别改了 <span class="tex">\operatorname{div}(f)</span> 和 <span class="tex">\operatorname{div}(g)</span>，它们的和只改了 <span class="tex">\operatorname{div}(fg)</span>，仍在同一个类里。这样得到的群叫作 <strong>Picard 群</strong>，记作 <span class="tex">\operatorname{Pic}(X)</span>。</p>
+<h4>2. 次数为零的除子类，正好就是雅可比簇上的点</h4>
+<p>亚纯函数的零点和极点总阶数相同，所以线性等价的除子一定有相同的次数。把次数为零的除子类取出来，得到子群 <span class="tex">\operatorname{Pic}^0(X)</span>。</p>
+<p>现在把前面两个定理接起来：</p>
+<ul>
+<li><strong>阿贝尔定理</strong>保证，两个次数为零的除子给出相同的积分和，当且仅当它们在线性等价下属于同一类。</li>
+<li><strong>雅可比反演</strong>保证，雅可比簇里的每一点都能写成某个次数为零的除子的积分和。具体来说，可以用 <span class="tex">P_1+\cdots+P_g-gO</span> 表示它。</li>
+</ul>
+<p>所以，「取积分和」给出了群同构</p>
+<div class="tex">\boxed{\operatorname{Pic}^0(X)\cong\operatorname{Jac}(X).}</div>
+<p>左边用<strong>除子和亚纯函数</strong>描述这些类，右边用<strong>积分和周期格子</strong>描述同一批对象。</p>
+<h4>3. 次数不为零怎么办？</h4>
+<p>固定一个点 <span class="tex">O</span>。如果 <span class="tex">D</span> 的次数是 <span class="tex">d</span>，就减去 <span class="tex">dO</span>，把它变成次数为零的除子。于是，一个除子类可以用两个数据唯一标记：</p>
+<div class="tex">\boxed{[D]\longmapsto\bigl(d,\ A(D-dO)\bigr).}</div>
+<p>例如，在种数为 <span class="tex">2</span> 的曲面上，<strong>每个次数为 <span class="tex">2</span> 的类都能用一对点 <span class="tex">P+Q</span> 表示</strong>，这是雅可比反演。至于次数为 <span class="tex">1</span> 的类，能用单个点 <span class="tex">P</span> 表示的，恰好对应雅可比簇里的那条像曲线 <span class="tex">A(X)</span>。因此，<strong>知道一个除子类属于哪个次数，只确定了它的位置范围；要知道它能否由实际的点组成，还要看它在雅可比簇里的位置。</strong></p>
+<h3 id="lesson-25">第二十五课　线丛：有极点的函数怎么成为全纯截面？</h3>
+<p>前面我们用 <span class="tex">L(2O)</span> 表示「只允许在 <span class="tex">O</span> 有至多二阶极点」的函数空间。今天换一个角度：<strong>这些函数可以看成同一个线丛的全纯截面。</strong> 理解这句话，要在 <span class="tex">O</span> 附近换一套基底。</p>
+<h4>1. 什么是线丛和截面？</h4>
+<p>在曲面 <span class="tex">X</span> 的每个点 <span class="tex">P</span> 上放一条一维复向量空间 <span class="tex">L_P</span>，这些复直线局部能用同一套坐标来描述，就得到一个<strong>复线丛</strong>。在一小块区域选定基底 <span class="tex">e(P)</span> 后，每个向量都能写成 <span class="tex">h(P)e(P)</span>。</p>
+<p><strong>截面</strong>就是在每个 <span class="tex">P</span> 处选一个向量。若它在局部基底下的系数 <span class="tex">h(P)</span> 全纯，就叫<strong>全纯截面</strong>。例如，在平凡线丛 <span class="tex">X\times\mathbb C</span> 上，<span class="tex">P\mapsto(P,f(P))</span> 就是由函数 <span class="tex">f</span> 得到的截面。</p>
+<h4>2. 怎样把二阶极点放进局部基底？</h4>
+<p>在无穷远点 <span class="tex">O</span> 附近取局部坐标 <span class="tex">u</span>，令 <span class="tex">u(O)=0</span>。一个至多有二阶极点的函数可以写成</p>
+<div class="tex">f(u)=u^{-2}h(u),\qquad h(u)=u^2f(u)\ \text{全纯}.</div>
+<p>构造线丛 <span class="tex">\mathcal O(2O)</span> 时，我们<strong>用 <span class="tex">u^{-2}</span> 作为局部基底的记号</strong>。于是，判断这个截面是否全纯，只需看它在该基底下的系数 <span class="tex">h</span>。例如，椭圆曲线上的 <span class="tex">x</span> 在 <span class="tex">O</span> 有二阶极点，但 <span class="tex">u^2x</span> 在 <span class="tex">O</span> 全纯且取值 <span class="tex">1</span>，所以 <strong><span class="tex">x</span> 作为 <span class="tex">\mathcal O(2O)</span> 的截面，在 <span class="tex">O</span> 全纯且非零</strong>。</p>
+<p>你之前问过，换局部坐标为什么能写成 <span class="tex">u=t\,b(t)</span>，其中 <span class="tex">b</span> 全纯且非零。这在这里正好派上用场：</p>
+<div class="tex">u^{-2}=t^{-2}b(t)^{-2}.</div>
+<p>两套局部基底只差一个全纯且非零的因子，因此用哪套坐标，都会得到同样的全纯性判断。</p>
+<h4>3. 这和 Picard 群有什么关系？</h4>
+<p>一般地，除子 <span class="tex">D</span> 给出线丛 <span class="tex">\mathcal O(D)</span>，它的全纯截面空间就是我们已经用过的</p>
+<div class="tex">H^0\bigl(X,\mathcal O(D)\bigr)=L(D).</div>
+<p>如果 <span class="tex">D'=D+\operatorname{div}(g)</span>，把 <span class="tex">f</span> 送到 <span class="tex">f/g</span>，就把 <span class="tex">D</span> 的条件换成了 <span class="tex">D'</span> 的条件，因为</p>
+<div class="tex">\operatorname{div}(f/g)+D'=\operatorname{div}(f)+D.</div>
+<p>因此，<strong>线性等价的除子给出同构的线丛</strong>。在紧致黎曼曲面上，这个对应把<strong>除子类</strong>和<strong>全纯线丛的同构类</strong>一一对应起来。前面定义的 Picard 群，也就可以理解为这些线丛组成的群，除子相加对应线丛的张量积。</p>
+<h3 id="lesson-26">第二十六课　典范线丛：<span class="tex">dt</span> 是哪一个线丛的基底？</h3>
+<p>上一课用 <span class="tex">u^{-2}</span> 作 <span class="tex">\mathcal O(2O)</span> 的局部基底。这一课看一个曲面自带的线丛：<strong>在复坐标 <span class="tex">t</span> 里，它的局部基底就是 <span class="tex">dt</span></strong>。</p>
+<h4>1. 从切向量得到典范线丛</h4>
+<p>在曲面上的每个点 <span class="tex">P</span>，切空间 <span class="tex">T_PX</span> 是一条复直线。它的复线性对偶也是一条复直线，把这些对偶空间放在一起，就得到<strong>典范线丛</strong> <span class="tex">K_X</span>。</p>
+<p>如果 <span class="tex">t</span> 是局部坐标，<span class="tex">dt_P</span> 就是一个复线性映射：输入切向量 <span class="tex">v</span>，输出沿着 <span class="tex">v</span> 的坐标变化率 <span class="tex">dt_P(v)</span>。换到坐标 <span class="tex">s</span> 时，</p>
+<div class="tex">dt=\frac{dt}{ds}\,ds.</div>
+<p>因为换坐标的导数全纯且非零，<span class="tex">dt</span> 和 <span class="tex">ds</span> 可以作为同一个线丛的两套局部基底。因此，<strong>典范线丛的全纯截面，正是我们之前积分的全纯 <span class="tex">1</span>-形式</strong>。</p>
+<h4>2. 一个 <span class="tex">1</span>-形式也有除子</h4>
+<p>在坐标 <span class="tex">t</span> 里，把非零亚纯 <span class="tex">1</span>-形式写成 <span class="tex">\omega=a(t)\,dt</span>。它在该点的阶，就是系数 <span class="tex">a(t)</span> 的阶。换基底时，系数只会乘上一个全纯且非零的因子，所以阶不会改变。</p>
+<p>看我们已经算过的三个例子：</p>
 <div class="table"><table>
 <thead>
 <tr>
 <th>曲面</th>
-<th>形式</th>
-<th>除子</th>
+<th>选取的 <span class="tex">1</span>-形式</th>
+<th>它的除子</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>黎曼球面</td>
-<td><span class="tex">dz=-t^{-2}dt</span>，<span class="tex">t=1/z</span></td>
+<td><span class="tex">dz</span>，在无穷远坐标 <span class="tex">t=1/z</span> 中等于 <span class="tex">-t^{-2}dt</span></td>
 <td><span class="tex">-2\infty</span></td>
 </tr>
 <tr>
-<td><span class="tex">E:y^2=x(x-1)(x-2)</span></td>
-<td><span class="tex">dx/y</span></td>
+<td>椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span></td>
+<td><span class="tex">dx/y</span>，处处全纯且非零</td>
 <td><span class="tex">0</span></td>
 </tr>
 <tr>
-<td><span class="tex">C:y^2=x^5-1</span></td>
-<td><span class="tex">dx/y</span></td>
+<td>种数 <span class="tex">2</span> 的曲面 <span class="tex">y^2=x^5-1</span></td>
+<td><span class="tex">dx/y</span>，只在 <span class="tex">O</span> 有二阶零点</td>
 <td><span class="tex">2O</span></td>
 </tr>
 </tbody></table></div>
-<p>选非零亚纯形式 <span class="tex">\omega</span>，<span class="tex">K=\operatorname{div}(\omega)</span> 是典范除子，<span class="tex">\deg K=2g-2</span>。所有亚纯形式都可写成 <span class="tex">f\omega</span>，故</p>
-<div class="tex">\operatorname{div}(f\omega)\ge D\iff \operatorname{div}(f)+K-D\ge0.</div>
-<p>这解释了黎曼–罗赫中 <span class="tex">\ell(K-D)</span> 的来源。取 <span class="tex">D=0</span>，由 <span class="tex">\ell(0)=1</span> 得 <span class="tex">\ell(K)=g</span>。</p>
-<h3 id="lesson-27">第 27 课　典范映射</h3>
-<p>对 <span class="tex">g\ge2</span>，选全纯微分基 <span class="tex">\omega_j=a_j(t)dt</span>。它们在任何一点都不会全部消失。换坐标使所有系数乘同一个非零因子，因此</p>
-<div class="tex">\Phi_K(P)=[a_1(P):\cdots:a_g(P)]\in\mathbb P^{g-1}</div>
-<p>有良好定义。齐次坐标只记录比例，例如 <span class="tex">[2:6]=[1:3]</span>，<span class="tex">[0:1]</span> 表示球面无穷远点。</p>
-<p>在 <span class="tex">C</span> 上取 <span class="tex">dx/y,x\,dx/y</span>。前者在 <span class="tex">O</span> 有二阶零点，后者因乘以有二阶极点的 <span class="tex">x</span> 而在 <span class="tex">O</span> 非零。有限点的像为 <span class="tex">[1:x]</span>，无穷远点为 <span class="tex">[0:1]</span>。所得典范映射就是原来的二重投影。</p>
-<h3 id="lesson-28">第 28 课　超椭圆曲面与典范嵌入</h3>
-<p>种数至少为二且存在次数二的球面映射的紧致曲面，称为超椭圆曲面。次数二等价于一个非常数亚纯函数的极点总阶数为二。</p>
-<p>两个不同点 <span class="tex">P,Q</span> 被典范映射合并，意味着全纯形式在这两点取零是同一条线性条件，即 <span class="tex">\ell(K-P-Q)=g-1</span>。由</p>
-<div class="tex">\ell(K-P-Q)=g-3+\ell(P+Q)</div>
-<p>可知这恰好意味着 <span class="tex">\ell(P+Q)=2</span>。此时有一个非常数函数，极点总阶数至多二。次数一会使曲面同构于球面，故它的次数只能为二。取 <span class="tex">Q=P</span> 可类似检查切方向。非超椭圆曲面的典范映射由此给出嵌入。</p>
-<p>种数三时，<span class="tex">y^2=x^7-1</span> 的典范像为 <span class="tex">[1:x:x^2]</span> 所描出的二次曲线，映射通常二对一。光滑平面四次曲线 <span class="tex">X^4+Y^4+Z^4=0</span> 的典范映射则给出原来的平面嵌入。</p>
-<h3 id="lesson-29">第 29 课　用更高次数的除子嵌入曲面</h3>
-<p>在 <span class="tex">C</span> 上，<span class="tex">1,x,x^2,y</span> 在 <span class="tex">O</span> 的极点阶数依次为 <span class="tex">0,2,4,5</span>。由黎曼–罗赫 <span class="tex">\ell(5O)=4</span>，它们构成基。映射</p>
-<div class="tex">P\longmapsto[1:x(P):x(P)^2:y(P)]\in\mathbb P^3</div>
-<p>可以区分两层。在 <span class="tex">O</span> 同乘 <span class="tex">u^5</span> 后得到 <span class="tex">[0:0:0:1]</span>，像坐标 <span class="tex">x^2/y\sim u</span> 保留一阶变化。</p>
-<p>一般取 <span class="tex">\deg D=d\ge2g+1</span>，则 <span class="tex">\deg(K-D+P+Q)&lt;0</span>，黎曼–罗赫给出</p>
-<div class="tex">\ell(D)=d+1-g,\quad\ell(D-P)=\ell(D)-1,\quad
+<p>这些除子的次数分别是 <span class="tex">-2,0,2</span>。一般地，种数为 <span class="tex">g</span> 的紧致黎曼曲面上，<strong>非零亚纯 <span class="tex">1</span>-形式的除子次数总是 <span class="tex">2g-2</span></strong>。选一个这样的除子，记为 <span class="tex">K</span>，就有 <span class="tex">K_X\cong\mathcal O(K)</span>。</p>
+<h4>3. 为什么黎曼–罗赫里会出现 <span class="tex">K-D</span>？</h4>
+<p>以前的 <span class="tex">i(D)</span> 数的是<strong>全纯 <span class="tex">1</span>-形式中，在 <span class="tex">D</span> 指定的点消失到足够阶数的那些形式</strong>。现在固定一个亚纯 <span class="tex">1</span>-形式 <span class="tex">\omega</span>，令 <span class="tex">K=\operatorname{div}(\omega)</span>。其他亚纯 <span class="tex">1</span>-形式都能写成 <span class="tex">f\omega</span>，而要求它至少按 <span class="tex">D</span> 消失，就是要求</p>
+<div class="tex">\operatorname{div}(f\omega)\ge D
+\quad\Longleftrightarrow\quad
+\operatorname{div}(f)+K-D\ge0.</div>
+<p>右边正是 <span class="tex">f\in L(K-D)</span> 的条件。于是 <span class="tex">i(D)=\ell(K-D)</span>，黎曼–罗赫就写成了常见的形式：</p>
+<div class="tex">\boxed{\ell(D)-\ell(K-D)=\deg D+1-g.}</div>
+<p>所以，公式里那个看起来抽象的 <span class="tex">K-D</span>，是在用<strong>函数的零极点条件</strong>来数<strong>带有指定零点的全纯 <span class="tex">1</span>-形式</strong>。</p>
+<h3 id="lesson-27">第二十七课　典范映射：两个 <span class="tex">1</span>-形式的比值能告诉我们什么？</h3>
+<p>上一课说，全纯 <span class="tex">1</span>-形式在局部坐标 <span class="tex">t</span> 里写成 <span class="tex">a(t)\,dt</span>。换坐标时，系数 <span class="tex">a(t)</span> 会跟着变。如果有两个 <span class="tex">1</span>-形式，<strong>它们的系数会乘上同一个因子，所以两者的比例保持不变</strong>。这个比例就能给出一个从曲面到黎曼球面的映射。</p>
+<h4>1. 怎样把比例写成球面上的点？</h4>
+<p>设两个全纯 <span class="tex">1</span>-形式在坐标 <span class="tex">t</span> 里写成</p>
+<div class="tex">\omega_0=a_0(t)\,dt,\qquad \omega_1=a_1(t)\,dt.</div>
+<p>在 <span class="tex">a_0,a_1</span> 至少有一个非零的点，可以定义</p>
+<div class="tex">P\longmapsto [a_0(P):a_1(P)]\in\mathbb{CP}^1.</div>
+<p>方括号表示只看比例。例如 <span class="tex">[2:6]=[1:3]</span>，对应球面上的有限点 <span class="tex">3</span>；<span class="tex">[0:1]</span> 对应无穷远点。这样，即使 <span class="tex">a_0=0</span>，只要 <span class="tex">a_1\ne0</span>，这个映射仍然有定义。</p>
+<p>种数为 <span class="tex">2</span> 的曲面正好有两个线性独立的全纯 <span class="tex">1</span>-形式。用它们构造出的球面映射，叫作<strong>典范映射</strong>。</p>
+<h4>2. 在 <span class="tex">y^2=x^5-1</span> 上算一遍</h4>
+<p>这张曲面可以选</p>
+<div class="tex">\omega_0=\frac{dx}{y},\qquad
+\omega_1=x\frac{dx}{y}.</div>
+<p>在有限部分，<span class="tex">\omega_0</span> 处处非零。因为 <span class="tex">\omega_1=x\omega_0</span>，两个形式的比例就是 <span class="tex">[1:x]</span>。所以，典范映射在这里<strong>直接读出点的 <span class="tex">x</span> 坐标</strong>。</p>
+<p>到了无穷远点 <span class="tex">O</span>，上一课算出 <span class="tex">\omega_0</span> 有二阶零点，而 <span class="tex">x</span> 有二阶极点。这两阶恰好抵消，所以 <span class="tex">\omega_1=x\omega_0</span> 在 <span class="tex">O</span> 非零。于是 <span class="tex">O</span> 的像是 <span class="tex">[0:1]</span>，正是目标球面的无穷远点。</p>
+<p>因此，<strong>这条种数为 <span class="tex">2</span> 的曲线的典范映射，就是我们最初研究的投影 <span class="tex">(x,y)\mapsto x</span></strong>。两个 <span class="tex">y</span> 互为相反数的点会被送到同一个 <span class="tex">x</span>，通常一个目标点有两个原像。这样，前面从方程看出的<strong>二重覆盖</strong>，现在也可以直接从曲面自身的<strong>全纯 <span class="tex">1</span>-形式</strong>读出来。</p>
+<h3 id="lesson-28">第二十八课　超椭圆曲面：典范映射什么时候会合并两个点？</h3>
+<p>上一课算出，<span class="tex">y^2=x^5-1</span> 的典范映射就是 <span class="tex">(x,y)\mapsto x</span>。所以，<span class="tex">x</span> 相同的两个点会映到同一个位置。今天用<strong>黎曼–罗赫定理</strong>解释这个现象，并看看什么时候典范映射能把整张曲面嵌入射影空间。</p>
+<h4>1. 什么叫超椭圆曲面？</h4>
+<p>种数 <span class="tex">g\ge2</span> 的紧致黎曼曲面，如果存在一个到黎曼球面的<strong>二重分歧覆盖</strong>，就叫<strong>超椭圆曲面</strong>。我们熟悉的 <span class="tex">y^2=x^5-1</span> 就是例子，因为投影到 <span class="tex">x</span> 球面后，通常一个 <span class="tex">x</span> 有两个原像。</p>
+<p>从函数的角度看，<strong>二重覆盖就是一个总极点阶数为 <span class="tex">2</span> 的亚纯函数</strong>。比如这条曲线上的 <span class="tex">x</span>，只在无穷远点 <span class="tex">O</span> 有一个二阶极点，所以它给出的球面映射次数就是 <span class="tex">2</span>。</p>
+<h4>2. 黎曼–罗赫怎样判断两个点会不会合并？</h4>
+<p>给定两个不同的点 <span class="tex">P,Q</span>。典范映射在一点记录的是<strong>所有全纯 <span class="tex">1</span>-形式在该点取值的比例</strong>。所以，<span class="tex">P,Q</span> 的像相同，恰好意味着：<strong>在 <span class="tex">P</span> 消失的那些形式，和在 <span class="tex">Q</span> 消失的那些形式，是同一批。</strong></p>
+<p>因为每一点总有某个全纯 <span class="tex">1</span>-形式不消失，「在 <span class="tex">P</span> 消失」是一个线性条件。如果在 <span class="tex">Q</span> 消失也是同一个条件，那么同时在两点消失的形式空间就有 <span class="tex">g-1</span> 维，也就是</p>
+<div class="tex">\ell(K-P-Q)=g-1.</div>
+<p>对 <span class="tex">P+Q</span> 用黎曼–罗赫，</p>
+<div class="tex">\ell(K-P-Q)=g-3+\ell(P+Q).</div>
+<p>所以，<strong>两个点被合并，恰好对应 <span class="tex">\ell(P+Q)=2</span></strong>。这意味着除了常数，还有一个非常数函数，只允许在 <span class="tex">P,Q</span> 各有一阶极点。它给出的就是一个到球面的二重覆盖。</p>
+<p>同样，用 <span class="tex">2P</span> 可以检查典范映射在 <span class="tex">P</span> 的导数是否为零。综合这两个检查，<strong>非超椭圆曲面的典范映射既能区分不同的点，又在每一点保留切方向，因此是一个嵌入。</strong> </p>
+<h4>3. 看两条种数都为 <span class="tex">3</span> 的曲线</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th>曲线</th>
+<th>典范映射的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>超椭圆曲线 <span class="tex">y^2=x^7-1</span></td>
+<td>三个全纯 <span class="tex">1</span>-形式的比例是 <span class="tex">[1:x:x^2]</span>。像是一条<strong>二次曲线</strong>，而同一个 <span class="tex">x</span> 上的两个点仍映到同一点。</td>
+</tr>
+<tr>
+<td>光滑平面四次曲线 <span class="tex">X^4+Y^4+Z^4=0</span></td>
+<td>典范映射把整张曲面嵌入 <span class="tex">\mathbb{CP}^2</span>，像就是这条<strong>四次曲线</strong>。</td>
+</tr>
+</tbody></table></div>
+<p>这两个例子的目标都是 <span class="tex">\mathbb{CP}^2</span>。判断典范映射能否区分曲面上的点，关键要看<strong>曲面上是否存在一个次数为 <span class="tex">2</span> 的球面映射</strong>。</p>
+<h3 id="lesson-29">第二十九课　怎样把任意紧致黎曼曲面嵌入射影空间？</h3>
+<p>上一课里，超椭圆曲面的典范映射只读出 <span class="tex">x</span>，所以无法区分 <span class="tex">(x,y)</span> 和 <span class="tex">(x,-y)</span>。<strong>换一个除子，允许更高阶的极点，就能把 <span class="tex">y</span> 也纳入射影坐标。</strong></p>
+<h4>1. 加一个坐标，区分两层上的点</h4>
+<p>回到种数为 <span class="tex">2</span> 的曲面 <span class="tex">y^2=x^5-1</span>。在无穷远点 <span class="tex">O</span>，<span class="tex">x</span> 有二阶极点，<span class="tex">y</span> 有五阶极点。取 <span class="tex">D=5O</span>，黎曼–罗赫给出 <span class="tex">\ell(D)=5+1-2=4</span>，而 <span class="tex">1,x,x^2,y</span> 的极点阶数各不相同，所以它们正好是一组基。由此得到</p>
+<div class="tex">P\longmapsto [1:x(P):x(P)^2:y(P)]\in\mathbb{CP}^3.</div>
+<p>在有限部分，从像里可以直接读回 <span class="tex">x,y</span>，所以不同的点不会被合并。到了 <span class="tex">O</span>，用局部坐标 <span class="tex">u=y/x^3</span>，把四项同时乘以 <span class="tex">u^5</span>。前三项都趋向零，最后一项趋向 <span class="tex">1</span>，于是 <span class="tex">O</span> 映到 <span class="tex">[0:0:0:1]</span>。在这个像点附近，射影坐标之一是 <span class="tex">x^2/y</span>，它以 <span class="tex">u</span> 为首项，所以映射在 <span class="tex">O</span> 也保留了局部坐标。</p>
+<h4>2. 为什么次数达到 <span class="tex">2g+1</span> 就够了？</h4>
+<p>对任意种数为 <span class="tex">g</span> 的紧致黎曼曲面，取一个次数 <span class="tex">d\ge 2g+1</span> 的除子 <span class="tex">D</span>。由于 <span class="tex">\deg K=2g-2</span>，即使减去两个点后，黎曼–罗赫里的修正项 <span class="tex">\ell(K-D+P+Q)</span> 也为零，因为 <span class="tex">K-D+P+Q</span> 的次数是负的。于是</p>
+<div class="tex">\ell(D)=d+1-g,\qquad
+\ell(D-P)=\ell(D)-1,\qquad
 \ell(D-P-Q)=\ell(D)-2.</div>
-<p>第一步降维保证每点有非零截面，第二步在 <span class="tex">P\ne Q</span> 时分离两点，在 <span class="tex">P=Q</span> 时分离切方向。因此 <span class="tex">D</span> 很充足，给出全纯嵌入。取 <span class="tex">D=(2g+1)O</span> 得 <span class="tex">X\hookrightarrow\mathbb P^{g+1}</span>。再由周定理，闭解析像可由齐次多项式定义。于是每张紧致黎曼曲面都有光滑射影代数曲线模型。</p>
-<h3 id="lesson-30">第 30 课　正规化与奇点</h3>
-<p>不可约复射影曲线的正规化给出光滑紧致黎曼曲面，在原曲线的光滑部分保持同构，在奇点上方分别描述各条局部分支。</p>
-<ul>
-<li><strong>尖点 <span class="tex">y^2=x^3</span>。</strong> 在 <span class="tex">x\ne0</span> 取 <span class="tex">t=y/x</span>，得到 <span class="tex">(x,y)=(t^2,t^3)</span>。原点只有一个原像 <span class="tex">t=0</span>，参数化导数在这里为零。虽然点一一对应，逆参数在尖点处无法作为原曲线的全纯坐标。</li>
-<li><strong>结点 <span class="tex">y^2=x^2(x+1)</span>。</strong> 同样取 <span class="tex">t=y/x</span>，得到 <span class="tex">(x,y)=(t^2-1,t(t^2-1))</span>。原点对应 <span class="tex">t=1,-1</span> 两个点，分别记录斜率趋向 <span class="tex">1,-1</span> 的两条分支。</li>
-</ul>
-<p>两个例子的紧致正规化都是黎曼球面。对于光滑曲面上的平方映射，分歧描述映射的局部行为。对奇异方程，先在正规化上找准每一个源点，再讨论投影是否分歧。</p>
+<p>这些维数差正好保证了嵌入需要的三件事：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>截面的条件</th>
+<th>对映射有什么用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>要求在 <span class="tex">P</span> 消失，维数少一</td>
+<td>总有截面在 <span class="tex">P</span> 非零，射影坐标在每一点都有定义。</td>
+</tr>
+<tr>
+<td>要求在两个不同的点 <span class="tex">P,Q</span> 消失，维数少二</td>
+<td>能找到在 <span class="tex">P</span> 消失、在 <span class="tex">Q</span> 非零的截面，区分两个点。</td>
+</tr>
+<tr>
+<td>取 <span class="tex">Q=P</span>，要求在 <span class="tex">P</span> 至少消失二阶，维数再少一</td>
+<td>能找到在 <span class="tex">P</span> 恰好一阶消失的截面，保留该点的局部坐标。</td>
+</tr>
+</tbody></table></div>
+<p>因此，用 <span class="tex">L(D)</span> 的一组基作射影坐标，就得到一个<strong>全纯嵌入</strong>。特别地，只要任选一点 <span class="tex">O</span>，取 <span class="tex">D=(2g+1)O</span>，就能把曲面嵌入 <span class="tex">\mathbb{CP}^{g+1}</span>。</p>
+<p>最后，**周定理（Chow 定理）**说，复射影空间里的闭解析子集可以用齐次多项式定义。嵌入后的曲面是紧致的，所以它的像是闭的。这样就从「用全纯坐标拼出来的紧致黎曼曲面」走到了「由齐次多项式定义的光滑射影代数曲线」。</p>
+<h3 id="lesson-30">第三十课　正规化：怎样从有奇点的曲线得到黎曼曲面？</h3>
+<p>上一课把紧致黎曼曲面写成了光滑射影代数曲线。现在反过来：如果多项式方程给出的曲线<strong>有奇点</strong>，我们可以把经过奇点的各条局部分支分别用复坐标描述，再拼成一张光滑的黎曼曲面。这个过程叫作<strong>正规化</strong>。 </p>
+<h4>1. 尖点 <span class="tex">y^2=x^3</span>：一个点对应一个原像</h4>
+<p>在原点以外，令 <span class="tex">t=y/x</span>。利用方程可以算出</p>
+<div class="tex">t^2=\frac{y^2}{x^2}=x,\qquad y=tx=t^3.</div>
+<p>因此，从整个 <span class="tex">t</span> 平面出发，可以用</p>
+<div class="tex">\nu(t)=(t^2,t^3)</div>
+<p>映回原来的曲线。尖点 <span class="tex">(0,0)</span> 对应 <span class="tex">t=0</span>，而 <span class="tex">t=0</span> 附近照样是一个普通的复圆盘。</p>
+<p>这里有个容易混淆的地方：<strong>这个参数化是一一对应的，但它在 <span class="tex">t=0</span> 的导数是 <span class="tex">(0,0)</span></strong>。也就是说，<span class="tex">t</span> 在正规化后的曲面上是好坐标，可是当你用原来的 <span class="tex">x,y</span> 来看，两者的一阶变化都消失了。这就解释了为什么一一对应仍然可以把一个光滑点送到尖点。 </p>
+<h4>2. 结点 <span class="tex">y^2=x^2(x+1)</span>：一个点对应两个原像</h4>
+<p>还是令 <span class="tex">t=y/x</span>。这次得到</p>
+<div class="tex">t^2=x+1,\qquad
+\nu(t)=\bigl(t^2-1,\ t(t^2-1)\bigr).</div>
+<p>现在把 <span class="tex">t=1</span> 和 <span class="tex">t=-1</span> 代进去，<strong>两者都映到原来的 <span class="tex">(0,0)</span></strong>。而 <span class="tex">t=y/x</span> 正好是从原点连到 <span class="tex">(x,y)</span> 的斜率。靠近原点时，一条分支的斜率趋向 <span class="tex">1</span>，另一条趋向 <span class="tex">-1</span>。 </p>
+<p>所以，正规化把原来挤在同一个结点上的<strong>两条分支分开</strong>。在 <span class="tex">t</span> 平面里，<span class="tex">1</span> 和 <span class="tex">-1</span> 各有自己的小圆盘、自己的局部坐标。</p>
+<p>这和前面讲的<strong>平方映射的分歧</strong>有一个重要区别。对于 <span class="tex">z\mapsto z^2</span>，源和目标本来都是光滑曲面，分歧描述的是<strong>映射</strong>的局部行为。这里的尖点和结点则出现在<strong>方程给出的曲线本身</strong>，正规化提供了一张光滑曲面来描述它的各条分支。</p>
 <h2>第五篇　函数域、覆盖与对称性</h2>
-<h3 id="lesson-31">第 31 课　亚纯函数域</h3>
-<p>连通曲面上的亚纯函数构成域 <span class="tex">\mathcal M(X)</span>。尖点例子中 <span class="tex">t=y/x</span>，反向 <span class="tex">x=t^2,y=t^3</span>，所以其有理函数域 <span class="tex">\mathbb C(x,y)=\mathbb C(t)</span>。正规化给出了更好的局部参数，并保留函数域。</p>
-<p>在 <span class="tex">E</span> 上令 <span class="tex">\sigma(x,y)=(x,-y)</span>。对任何亚纯函数 <span class="tex">f</span>，定义</p>
-<div class="tex">a=\frac{f+f\circ\sigma}{2},\qquad b=\frac{f-f\circ\sigma}{2y}.</div>
-<p>两者都在换层时不变。在分歧点用局部参数 <span class="tex">t</span>，换层为 <span class="tex">t\mapsto-t</span>，不变洛朗级数只含偶次幂，故能写成 <span class="tex">t^2</span> 的亚纯函数。这样 <span class="tex">a,b</span> 都下降到球面，因而是 <span class="tex">x</span> 的有理函数。于是 <span class="tex">f=a(x)+yb(x)</span>，且表示唯一。</p>
-<p><span class="tex">1,y</span> 是 <span class="tex">\mathcal M(E)</span> 作为 <span class="tex">\mathbb C(x)</span> 上向量空间的基。一般地，紧致曲面的非恒定映射 <span class="tex">\pi:X\to Y</span> 诱导反向的函数拉回 <span class="tex">\pi^*f=f\circ\pi</span>，满足</p>
-<div class="tex">[\mathcal M(X):\pi^*\mathcal M(Y)]=\deg\pi.</div>
-<h3 id="lesson-32">第 32 课　绕行作用与覆盖变换</h3>
-<p>覆盖变换是满足 <span class="tex">p\circ T=p</span> 的全局双全纯自同构。绕行作用则固定一个普通目标点，沿避开分歧值的闭路提升，记录该纤维上各点的排列。二重投影的交换可由 <span class="tex">\sigma</span> 整体实现。三重映射提供了不同的情形。</p>
-<p>取 <span class="tex">p(z)=z^3-3z</span>。若球面自同构 <span class="tex">T</span> 保持 <span class="tex">p</span>，就必须固定 <span class="tex">\infty</span>，故 <span class="tex">T(z)=az+b</span>。比较 <span class="tex">p(az+b)=p(z)</span> 中二次项和一次项，得 <span class="tex">b=0,a=1</span>。覆盖变换只有恒等。</p>
-<p>在 <span class="tex">w=0</span> 上方三个根是 <span class="tex">-\sqrt3,0,\sqrt3</span>。沿实轴靠近相应分歧值，绕一小圈，再原路返回。</p>
+<h3 id="lesson-31">第三十一课　亚纯函数域：正规化保留了什么？</h3>
+<p>上一课把尖点曲线 <span class="tex">y^2=x^3</span> 用 <span class="tex">t\mapsto(t^2,t^3)</span> 参数化。这里有个值得注意的地方：<strong>参数 <span class="tex">t</span> 虽然是在正规化时引入的，但它早就能用原来的函数写出来：<span class="tex">t=y/x</span>。</strong> 这正是函数域的观点。</p>
+<h4>1. 尖点正规化前后，函数域为什么一样？</h4>
+<p>在连通黎曼曲面 <span class="tex">X</span> 上，亚纯函数可以相加、相乘，也可以对任何非零亚纯函数取倒数。因此它们组成一个域，记作 <span class="tex">\mathcal M(X)</span>。<a href="https://people.maths.ox.ac.uk/ritter/geometry-of-surfaces/ritter-geom-surf-67.pdf#page=88">people.maths.ox.ac.uk</a></p>
+<p>对尖点曲线 <span class="tex">y^2=x^3</span>，原来的有理函数域由 <span class="tex">x,y</span> 生成。因为</p>
+<div class="tex">t=\frac yx,\qquad x=t^2,\qquad y=t^3,</div>
+<p>所以 <span class="tex">t</span> 可以用 <span class="tex">x,y</span> 表示，<span class="tex">x,y</span> 也可以用 <span class="tex">t</span> 表示。于是</p>
+<div class="tex">\mathbb C(x,y)=\mathbb C(t).</div>
+<p>补上无穷远点后，正规化得到黎曼球面，它的亚纯函数正好是 <span class="tex">t</span> 的有理函数。<strong>正规化改善了曲线在尖点处的局部坐标，而原来的有理函数域已经包含这个参数。</strong> <a href="https://sites.math.rutgers.edu/~sussmann/donaldson-riemann-surfaces.pdf#page=48">sites.math.rutgers.edu</a></p>
+<h4>2. 椭圆曲线上，为什么 <span class="tex">1,y</span> 就够了？</h4>
+<p>回到椭圆曲线 <span class="tex">E:y^2=x(x-1)(x-2)</span>。给定任意亚纯函数 <span class="tex">f</span>，比较它在 <span class="tex">(x,y)</span> 和 <span class="tex">(x,-y)</span> 两点的取值。用 <span class="tex">\sigma</span> 表示交换这两个点的映射，令</p>
+<div class="tex">a=\frac{f+f\circ\sigma}{2},\qquad
+b=\frac{f-f\circ\sigma}{2y}.</div>
+<p>交换两点时，<span class="tex">a</span> 不变。对 <span class="tex">b</span>，分子和分母同时变号，所以它也不变。于是 <span class="tex">a,b</span> 都只依赖于 <span class="tex">x</span>，可以看成 <span class="tex">x</span> 球面上的亚纯函数。即使到了分歧点，这个结论也成立：在局部坐标 <span class="tex">t</span> 中，交换两层相当于 <span class="tex">t\mapsto-t</span>，不变的洛朗展开只含偶数次幂，可以写成 <span class="tex">t^2</span> 的函数。</p>
+<p>因此，<strong>每个亚纯函数都能唯一写成</strong></p>
+<div class="tex">\boxed{f=a(x)+y\,b(x),\qquad a,b\in\mathbb C(x).}</div>
+<p><span class="tex">a(x)</span> 记录两层上共同的部分，<span class="tex">y\,b(x)</span> 记录换层时变号的部分。所以，允许用 <span class="tex">x</span> 的有理函数作系数时，<span class="tex">\mathcal M(E)</span> 的一组基就是 <span class="tex">1,y</span>，维数恰好为 <span class="tex">2</span>。</p>
+<p>这给出了<strong>二重覆盖</strong>的代数含义。一般地，如果亚纯函数 <span class="tex">x</span> 给出一个 <span class="tex">d</span> 重球面覆盖，那么 <span class="tex">\mathcal M(X)</span> 作为 <span class="tex">\mathbb C(x)</span> 上的向量空间，维数就是 <span class="tex">d</span>。几何上数的是<strong>一个普通目标点有几个原像</strong>，代数上数的是<strong>表达曲面上的函数需要几个基函数</strong>。</p>
+<h3 id="lesson-32">第三十二课　覆盖的对称性与伽罗瓦群</h3>
+<p>上一课知道，二重覆盖对应二次函数域扩张。现在问：<strong>如果一个点有好几个原像，能不能用曲面上的一个全纯变换，把这些原像交换起来？</strong></p>
+<h4>1. 椭圆曲线确实可以交换两层</h4>
+<p>在 <span class="tex">E:y^2=x(x-1)(x-2)</span> 上，变换</p>
+<div class="tex">\sigma(x,y)=(x,-y)</div>
+<p>交换两个平方根，同时保持投影 <span class="tex">x</span> 不变。更一般地，若 <span class="tex">p:X\to Y</span> 是覆盖，一个双全纯自同构 <span class="tex">T:X\to X</span> 满足 <span class="tex">p\circ T=p</span>，就叫作这个覆盖的<strong>覆盖变换</strong>。</p>
+<p>用函数域来读这个例子，固定 <span class="tex">x</span> 后，<span class="tex">y</span> 只能被送到方程 <span class="tex">Y^2=x(x-1)(x-2)</span> 的另一个根，或者保持原样。因此，这个二次扩张的伽罗瓦群只有两个元素：恒等变换和 <span class="tex">y\mapsto-y</span>。这里，<strong>交换两层的操作可以在整张曲面上同时做</strong>。</p>
+<h4>2. 三重覆盖也能这样交换三层吗？</h4>
+<p>看两个黎曼球面之间的映射</p>
+<div class="tex">p(z)=z^3-3z.</div>
+<p>通常一个 <span class="tex">w</span> 有三个原像。但这个映射只有恒等覆盖变换。原因是，<span class="tex">\infty</span> 的唯一原像是 <span class="tex">\infty</span>，所以任何保持 <span class="tex">p</span> 的自同构都得固定 <span class="tex">\infty</span>，因而形如 <span class="tex">T(z)=az+b</span>。把它代入 <span class="tex">p(T(z))=p(z)</span>，比较 <span class="tex">z^2</span> 的系数得到 <span class="tex">b=0</span>，再比较 <span class="tex">z</span> 的系数得到 <span class="tex">a=1</span>。</p>
+<p>因此，<strong>三重覆盖说的是一个普通目标点有三个原像，整张曲面有多少个交换这些原像的对称变换，要另外检查。</strong></p>
+<h4>3. 沿路跟踪，仍然可以交换原像</h4>
+<p>同一个三次映射，在 <span class="tex">w=0</span> 上方有三个点</p>
+<div class="tex">-\sqrt3,\qquad 0,\qquad \sqrt3.</div>
+<p>从 <span class="tex">w=0</span> 出发，绕不同的分歧值一圈，会交换不同的一对：</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>分歧值</th>
-<th>局部汇合点</th>
-<th>起始纤维里交换的根</th>
+<th>绕哪个分歧值？</th>
+<th>哪两个原像互换？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">w=2</span></td>
+<td><span class="tex">-\sqrt3</span> 和 <span class="tex">0</span>。当 <span class="tex">w</span> 沿实轴趋近 <span class="tex">2</span> 时，这两个根在 <span class="tex">z=-1</span> 汇合。</td>
+</tr>
+<tr>
+<td><span class="tex">w=-2</span></td>
+<td><span class="tex">0</span> 和 <span class="tex">\sqrt3</span>。当 <span class="tex">w</span> 沿实轴趋近 <span class="tex">-2</span> 时，这两个根在 <span class="tex">z=1</span> 汇合。</td>
+</tr>
+</tbody></table></div>
+<p>在汇合点附近，映射就像前面学过的平方映射，所以绕一圈会交换那两个根。两种交换组合起来，能得到三个原像的所有排列，即 <span class="tex">S_3</span>。</p>
+<p>这里要分清两个动作。**绕行作用（monodromy）**是选定一条闭路，连续跟踪起点上方的几个原像，看它们怎样换位。<strong>覆盖变换</strong>则要求用同一个全纯映射，在整张曲面上同时实现这种交换。这个三次例子里，前者有六种排列，后者只有恒等变换。</p>
+<h3 id="lesson-33">第三十三课　伽罗瓦闭包：让三种根的所有排列都成为覆盖变换</h3>
+<p>上一课的三次映射 <span class="tex">w=z^3-3z</span> 有个有意思的现象：沿闭路跟踪，可以得到三个根的任意排列，但在 <span class="tex">z</span> 球面上，保持 <span class="tex">w</span> 不变的全纯变换只有恒等变换。<strong>如果把三个根一起记录下来，就能得到一个新的覆盖，让这六种排列都成为全局变换。</strong></p>
+<h4>1. 换一个参数，一次写出三个根</h4>
+<p>令 <span class="tex">z=t+t^{-1}</span>。代入三次式，中间项恰好抵消：</p>
+<div class="tex">(t+t^{-1})^3-3(t+t^{-1})=t^3+t^{-3}.</div>
+<p>于是，原来的映射分解成两步：</p>
+<div class="tex">\mathbb{CP}^1_t
+\xrightarrow{\ z=t+t^{-1}\ }
+\mathbb{CP}^1_z
+\xrightarrow{\ w=z^3-3z\ }
+\mathbb{CP}^1_w.</div>
+<p>设 <span class="tex">\zeta=e^{2\pi i/3}</span>。因为 <span class="tex">(\zeta t)^3=t^3</span>，<strong><span class="tex">t,\zeta t,\zeta^2t</span> 给出同一个 <span class="tex">w</span></strong>。把它们分别代入 <span class="tex">z=t+t^{-1}</span>，就得到三个根：</p>
+<div class="tex">z_0=t+t^{-1},\qquad
+z_1=\zeta t+\zeta^{-1}t^{-1},\qquad
+z_2=\zeta^2t+\zeta^{-2}t^{-1}.</div>
+<h4>2. 这三个根现在可以怎样交换？</h4>
+<p>在 <span class="tex">t</span> 球面上，有两个保持 <span class="tex">w=t^3+t^{-3}</span> 不变的全纯变换：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">t</span> 球面上的变换</th>
+<th>对三个根的作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">t\mapsto\zeta t</span></td>
+<td>将 <span class="tex">z_0,z_1,z_2</span> 循环换位</td>
+</tr>
+<tr>
+<td><span class="tex">t\mapsto1/t</span></td>
+<td>固定 <span class="tex">z_0</span>，交换 <span class="tex">z_1,z_2</span></td>
+</tr>
+</tbody></table></div>
+<p>一个三循环和一个交换就能生成 <span class="tex">S_3</span> 的全部六种排列。另一方面，新映射 <span class="tex">t\mapsto w</span> 的次数恰好是六，因为方程 <span class="tex">w=t^3+t^{-3}</span> 可以写成 <span class="tex">t^6-wt^3+1=0</span>。所以，<strong>一般的 <span class="tex">w</span> 有六个 <span class="tex">t</span> 原像，正好对应三个根的六种排列。</strong></p>
+<h4>3. 为什么叫「伽罗瓦闭包」？</h4>
+<p>用函数域写，原来只加入了一个根 <span class="tex">z_0</span>，得到 <span class="tex">\mathbb C(z_0)</span>。现在三个根都在 <span class="tex">\mathbb C(t)</span> 里，而且从其中两个根就能解出</p>
+<div class="tex">t=\frac{z_1-\zeta^{-1}z_0}{\zeta-\zeta^{-1}}.</div>
+<p>因此，<span class="tex">\mathbb C(t)</span> <strong>恰好是加入全部三个根所得到的域</strong>，也就是原来那个三次扩张的<strong>伽罗瓦闭包</strong>。</p>
+<p>几何上可以这样记：<strong><span class="tex">z</span> 球面上的一个点只记下被选中的一个根；<span class="tex">t</span> 球面上的一个点记下三个根的一种排列。</strong> 记录的信息多了，原先只能沿闭路跟踪出来的换位，现在就能由整张 <span class="tex">t</span> 球面上的变换实现。</p>
+<h3 id="lesson-34">第三十四课　商曲面：选择不同的对称，就得到不同的中间覆盖</h3>
+<p>上一课用 <span class="tex">w=t^3+t^{-3}</span> 得到了一个六重覆盖。它有两种基本对称：</p>
+<div class="tex">r(t)=\zeta t,\qquad s(t)=1/t,\qquad \zeta=e^{2\pi i/3}.</div>
+<p>现在问：<strong>如果只用其中一种对称，把它互相变换的点认成同一点，会得到什么曲面？</strong></p>
+<h4>1. 把互为倒数的点认成同一点</h4>
+<p><span class="tex">t</span> 和 <span class="tex">1/t</span> 有同一个值</p>
+<div class="tex">z=t+\frac1t.</div>
+<p>反过来，给定 <span class="tex">z</span>，解 <span class="tex">t^2-zt+1=0</span>，两个根恰好互为倒数。所以 <span class="tex">z</span> 可以给这些点组编号。把每组认成一个点，就得到 <strong><span class="tex">z</span> 球面</strong>，再往下的映射是</p>
+<div class="tex">w=z^3-3z.</div>
+<p>这正是我们最初遇到的三重覆盖。</p>
+<h4>2. 把相差 <span class="tex">120^\circ</span> 旋转的点认成同一点</h4>
+<p>这次把 <span class="tex">t,\zeta t,\zeta^2t</span> 认成同一点。它们有同一个值</p>
+<div class="tex">u=t^3.</div>
+<p>所以 <span class="tex">u</span> 给每组点编号，得到另一个中间曲面，<strong><span class="tex">u</span> 球面</strong>。再往下只需做</p>
+<div class="tex">w=u+\frac1u.</div>
+<div class="diagram"><img src="figures/dialogue-b9cf57709b8799fd.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
+    T[&quot;t 球面&quot;] --&gt;|二重| Z[&quot;z 球面&quot;]
+    T --&gt;|三重| U[&quot;u 球面&quot;]
+    Z --&gt;|三重| W[&quot;w 球面&quot;]
+    U --&gt;|二重| W
+</code></pre></div>
+<p><strong>同一个六重覆盖，可以按两种方式分成两步。</strong> 在函数域里，这两条路对应两个中间域 <span class="tex">\mathbb C(z)</span> 和 <span class="tex">\mathbb C(u)</span>。这就是<strong>伽罗瓦对应</strong>在这个例子里的样子：选一个对称子群，就得到一个中间商曲面。</p>
+<h4>3. 哪些对称能传到商曲面上？</h4>
+<p>关键是：<strong>已经认成同一点的一组点，经过变换后，还得属于同一组。</strong></p>
+<ul>
+<li>在 <span class="tex">u</span> 球面的构造里，取倒数会把 <span class="tex">t,\zeta t,\zeta^2t</span> 变成 <span class="tex">1/t,\zeta^{-1}/t,\zeta^{-2}/t</span>。这三个点仍在同一组，所以取倒数能传到 <span class="tex">u</span> 球面上，变成 <span class="tex">u\mapsto1/u</span>。</li>
+<li>在 <span class="tex">z</span> 球面的构造里，一组是 <span class="tex">t,1/t</span>。同时旋转 <span class="tex">120^\circ</span> 后，得到 <span class="tex">\zeta t,\zeta/t</span>。这两个数的乘积是 <span class="tex">\zeta^2</span>，一般已经不互为倒数了，所以这个旋转无法在 <span class="tex">z</span> 球面上定义出一个变换。</li>
+</ul>
+<p>群论上，旋转组成的三元素子群是<strong>正规子群</strong>，取倒数组成的两元素子群则不是。这个例子让正规性有了一个具体的几何含义：<strong>先把一组点粘成一个点，再做对称变换，粘好的点能否继续作为整体移动？</strong></p>
+<h3 id="lesson-35">第三十五课　稳定子：从对称性读出分歧</h3>
+<p>上一课把 <span class="tex">t</span> 球面上能互相变换的点认成同一点，得到商曲面。现在来看：<strong>为什么有些像原本应有六个原像，却只有三个，甚至只有两个？</strong> 关键是，有些变换虽然动了整张曲面，却刚好固定了某个点。</p>
+<h4>1. 有几个变换固定这个点？</h4>
+<p>设有限群 <span class="tex">G</span> 由曲面 <span class="tex">X</span> 上的全纯自同构组成。固定 <span class="tex">P</span> 的那些变换构成一个子群，叫作 <span class="tex">P</span> 的<strong>稳定子</strong>：</p>
+<div class="tex">G_P=\{g\in G:g(P)=P\}.</div>
+<p>若 <span class="tex">G_P</span> 有 <span class="tex">m</span> 个元素，在合适的局部坐标 <span class="tex">\xi</span> 中，它们就像绕原点转动 <span class="tex">360^\circ/m</span> 的整数倍。取商后，相差这些角度的点都被认成同一点，而 <span class="tex">\xi^m</span> 恰好能给每一组点编号。因此，商映射在 <span class="tex">P</span> 附近的形式是</p>
+<div class="tex">\boxed{\xi\longmapsto \xi^m,\qquad m=|G_P|.}</div>
+<p>这个 <span class="tex">m</span> 就是<strong>分歧指数</strong>。只有恒等变换固定 <span class="tex">P</span> 时，<span class="tex">m=1</span>，映射局部可逆。</p>
+<h4>2. 用这个办法数六重覆盖的分歧</h4>
+<p>回到 <span class="tex">w=t^3+t^{-3}</span>。六个对称由旋转 <span class="tex">t\mapsto\zeta t</span> 和取倒数 <span class="tex">t\mapsto1/t</span> 生成，其中 <span class="tex">\zeta=e^{2\pi i/3}</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">w</span> 球面上的值</th>
+<th><span class="tex">t</span> 球面上的原像</th>
+<th align="right">每个原像的分歧指数</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><span class="tex">2</span></td>
-<td><span class="tex">-1</span></td>
-<td><span class="tex">-\sqrt3,0</span></td>
+<td>满足 <span class="tex">t^3=1</span> 的三个点</td>
+<td align="right"><span class="tex">2</span></td>
 </tr>
 <tr>
 <td><span class="tex">-2</span></td>
-<td><span class="tex">1</span></td>
-<td><span class="tex">0,\sqrt3</span></td>
-</tr>
-</tbody></table></div>
-<p>两次换位生成 <span class="tex">S_3</span>。无穷远处分歧指数为三。还可由 <span class="tex">p(z)-2=(z+1)^2(z-2)</span> 看出，同一个分歧值上方既有指数二的 <span class="tex">-1</span>，也有普通点 <span class="tex">2</span>。</p>
-<h3 id="lesson-33">第 33 课　伽罗瓦闭包</h3>
-<p>令 <span class="tex">z=t+t^{-1}</span>，则 <span class="tex">w=t^3+t^{-3}</span>。记 <span class="tex">\zeta=e^{2\pi i/3}</span>，三个根可同时写成</p>
-<div class="tex">z_j=\zeta^jt+\zeta^{-j}t^{-1},\qquad j=0,1,2.</div>
-<p>变换 <span class="tex">r(t)=\zeta t</span> 循环置换三个根，<span class="tex">s(t)=1/t</span> 固定 <span class="tex">z_0</span> 并互换另外两个根。它们满足 <span class="tex">r^3=s^2=1,\ srs=r^{-1}</span>，生成六元素群。一般 <span class="tex">w</span> 对应六个 <span class="tex">t</span>，来自方程 <span class="tex">t^6-wt^3+1=0</span>。</p>
-<p>因为 <span class="tex">t=(z_1-\zeta^{-1}z_0)/(\zeta-\zeta^{-1})</span>，加入全部根得到的域恰为 <span class="tex">\mathbb C(t)</span>。这就是 <span class="tex">\mathbb C(z_0)/\mathbb C(w)</span> 的伽罗瓦闭包。</p>
-<h3 id="lesson-34">第 34 课　商曲面与中间覆盖</h3>
-<p>把一个子群能互相变换的点视为同一点，就得到商曲面。上例有两条分解路径。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>先取商的子群</th>
-<th>中间坐标</th>
-<th>第二步投影</th>
-<th>次数</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">\langle s\rangle</span></td>
-<td><span class="tex">z=t+1/t</span></td>
-<td><span class="tex">w=z^3-3z</span></td>
-<td><span class="tex">2\times3</span></td>
-</tr>
-<tr>
-<td><span class="tex">\langle r\rangle</span></td>
-<td><span class="tex">u=t^3</span></td>
-<td><span class="tex">w=u+1/u</span></td>
-<td><span class="tex">3\times2</span></td>
-</tr>
-</tbody></table></div>
-<p>取倒数会把一组三个旋转像送到另一组三个旋转像，所以在 <span class="tex">u</span> 球面上诱导 <span class="tex">u\mapsto1/u</span>。同时旋转 <span class="tex">t,1/t</span> 后，两者乘积为 <span class="tex">\zeta^2</span>，通常不再属于同一倒数轨道。群论中这对应 <span class="tex">\langle r\rangle</span> 正规而 <span class="tex">\langle s\rangle</span> 不正规。一般地，若 <span class="tex">gHg^{-1}=H</span>，则 <span class="tex">g</span> 保留按 <span class="tex">H</span> 轨道进行的分组。</p>
-<h3 id="lesson-35">第 35 课　稳定子与分歧指数</h3>
-<p>有限群 <span class="tex">G</span> 有效地以全纯自同构作用在 <span class="tex">X</span> 上。稳定子 <span class="tex">G_P=\{g\in G:g(P)=P\}</span> 是循环群。可选局部坐标使它以旋转作用，商坐标就是 <span class="tex">t^{|G_P|}</span>，所以 <span class="tex">e_P=|G_P|</span>。同一轨道的点有共轭稳定子，轨道大小为 <span class="tex">|G|/e_P</span>。</p>
-<p>对 <span class="tex">w=t^3+t^{-3}</span>，由 <span class="tex">w\mp2=(t^3\mp1)^2/t^3</span> 可直接读出有限分歧。</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>目标值</th>
-<th>不同原像</th>
-<th align="right">每个原像的指数</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><span class="tex">2</span></td>
-<td><span class="tex">t^3=1</span> 的三个根</td>
-<td align="right">2</td>
-</tr>
-<tr>
-<td><span class="tex">-2</span></td>
-<td><span class="tex">t^3=-1</span> 的三个根</td>
-<td align="right">2</td>
+<td>满足 <span class="tex">t^3=-1</span> 的三个点</td>
+<td align="right"><span class="tex">2</span></td>
 </tr>
 <tr>
 <td><span class="tex">\infty</span></td>
-<td><span class="tex">0,\infty</span></td>
-<td align="right">3</td>
+<td><span class="tex">0,\infty</span> 两个点</td>
+<td align="right"><span class="tex">3</span></td>
 </tr>
 <tr>
 <td>其他值</td>
-<td>六个不同点</td>
-<td align="right">1</td>
+<td>六个不同的点</td>
+<td align="right"><span class="tex">1</span></td>
 </tr>
 </tbody></table></div>
-<p>在 <span class="tex">1</span> 处取倒数固定该点。在 <span class="tex">0</span> 处三种旋转都固定该点，取倒数则将它送至 <span class="tex">\infty</span>。分歧总贡献为 <span class="tex">6(2-1)+2(3-1)=10</span>，因此 <span class="tex">\chi(X)=6\cdot2-10=2</span>，与源曲面为球面相符。</p>
-<h3 id="lesson-36">第 36 课　赫尔维茨上界与克莱因四次曲线</h3>
-<p>紧致黎曼曲面种数 <span class="tex">g\ge2</span> 时，全纯自同构群有限。下面以这一有限性定理为前提，推导数量上界。设 <span class="tex">G</span> 为有限自同构群，商曲面种数为 <span class="tex">h</span>，有 <span class="tex">r</span> 个分歧值，各自上方的分歧指数为 <span class="tex">m_j</span>。每个分歧值贡献 <span class="tex">|G|(1-1/m_j)</span>。因此</p>
-<div class="tex">2g-2=|G|\Delta,\qquad
-\Delta=2h-2+\sum_{j=1}^r(1-1/m_j)&gt;0.</div>
-<p><strong>最小正值为什么是 <span class="tex">1/42</span>？</strong> 若 <span class="tex">h\ge2</span>，则 <span class="tex">\Delta\ge2</span>。若 <span class="tex">h=1</span>，必有分歧且 <span class="tex">\Delta\ge1/2</span>。若 <span class="tex">h=0</span>，至少三个分歧值。五个以上时 <span class="tex">\Delta\ge1/2</span>，四个时全为二会得零，最小正值为 <span class="tex">1/6</span>。余下三个分歧值，写 <span class="tex">2\le a\le b\le c</span>，则 <span class="tex">\Delta=1-1/a-1/b-1/c</span>。</p>
-<ul>
-<li>若 <span class="tex">a\ge3</span>，最接近零的正情形是 <span class="tex">(3,3,4)</span>，得 <span class="tex">1/12</span>。</li>
-<li>若 <span class="tex">a=2</span>，<span class="tex">b=2</span> 不可能使结果为正。<span class="tex">b=4</span> 要求 <span class="tex">c\ge5</span>，得至少 <span class="tex">1/20</span>。<span class="tex">b\ge5</span> 时至少 <span class="tex">1/10</span>。</li>
-<li>若 <span class="tex">a=2,b=3</span>，要求 <span class="tex">c\ge7</span>。取 <span class="tex">c=7</span> 得 <span class="tex">1-1/2-1/3-1/7=1/42</span>。</li>
-</ul>
-<p>所以</p>
+<p>例如，<span class="tex">t=1</span> 被取倒数固定，所以在它附近，两份点合到一起，局部像平方映射。而 <span class="tex">t=0</span> 被三种旋转都固定，取倒数却把它送到 <span class="tex">\infty</span>。所以 <span class="tex">0</span> 的稳定子有三个元素，局部像立方映射。</p>
+<h4>3. 再用黎曼–赫尔维茨核对一次</h4>
+<p>一个分歧指数为 <span class="tex">m</span> 的点，原像计数就比通常少 <span class="tex">m-1</span> 个。表里有六个指数为 <span class="tex">2</span> 的点、两个指数为 <span class="tex">3</span> 的点，所以</p>
+<div class="tex">\chi(\mathbb{CP}^1_t)
+=6\cdot 2-\bigl[6(2-1)+2(3-1)\bigr]
+=2.</div>
+<p>结果正是球面的欧拉示性数。这里可以看到，<strong>不用求导找临界点，光看哪些对称固定了哪些点，就能算出分歧对整个曲面拓扑的贡献。</strong></p>
+<h3 id="lesson-36">第三十六课　赫尔维茨上界：一张黎曼曲面最多有多少个对称？</h3>
+<p>设 <span class="tex">X</span> 是种数 <span class="tex">g\ge2</span> 的紧致黎曼曲面。<strong>赫尔维茨定理</strong>说，它的全纯自同构群是有限的，而且</p>
 <div class="tex">\boxed{|\operatorname{Aut}(X)|\le84(g-1).}</div>
-<p>等号要求商为球面，分歧指数为 <span class="tex">2,3,7</span>。这个上界并非每个种数都能达到。种数三的克莱因四次曲线 <span class="tex">X^3Y+Y^3Z+Z^3X=0</span> 恰有 <span class="tex">168</span> 个全纯自同构。</p>
+<p>这里的 <span class="tex">84</span> 是怎么来的？关键是上一课学过的<strong>稳定子与分歧指数</strong>。</p>
+<h4>1. 用商曲面的分歧来数对称</h4>
+<p>设 <span class="tex">G</span> 是一组全纯自同构，取商 <span class="tex">Y=X/G</span>，记 <span class="tex">Y</span> 的种数为 <span class="tex">h</span>。如果某个分歧值上方的稳定子有 <span class="tex">m</span> 个元素，那么它有 <span class="tex">|G|/m</span> 个不同的原像，每个原像的分歧指数都是 <span class="tex">m</span>。所以，这一个分歧值对黎曼–赫尔维茨公式的总贡献是</p>
+<div class="tex">\frac{|G|}{m}(m-1)=|G|\left(1-\frac1m\right).</div>
+<p>把各个分歧值的贡献加起来，就得到</p>
+<div class="tex">2g-2
+=|G|\underbrace{\left(2h-2+\sum_j\left(1-\frac1{m_j}\right)\right)}_{\displaystyle \Delta}.</div>
+<p>固定 <span class="tex">g</span> 后，<strong>要让 <span class="tex">|G|</span> 尽可能大，就要让括号里的正数 <span class="tex">\Delta</span> 尽可能小。</strong> </p>
+<h4>2. 为什么恰好是 <span class="tex">2,3,7</span>？</h4>
+<p>最小的正值出现在这样的情形：商曲面是球面，恰好有三个分歧值。此时</p>
+<div class="tex">\Delta=1-\frac1{m_1}-\frac1{m_2}-\frac1{m_3}.</div>
+<p>要让它尽可能小，就要让三个倒数的和<strong>尽量接近 <span class="tex">1</span>，同时保持小于 <span class="tex">1</span></strong>。核对可能的整数，最接近的一组是 <span class="tex">2,3,7</span>。特别地，前两个指数取 <span class="tex">2,3</span> 时，第三个取 <span class="tex">6</span> 会使 <span class="tex">\Delta=0</span>，取 <span class="tex">7</span> 才得到最小的正缺口：</p>
+<div class="tex">1-\frac12-\frac13-\frac17=\frac1{42}.</div>
+<p>所以</p>
+<div class="tex">|G|=\frac{2g-2}{\Delta}\le42(2g-2)=84(g-1).</div>
+<p>这就是 <span class="tex">84</span> 的来源。</p>
+<h4>3. 真有曲面达到这个上界吗？</h4>
+<p>有。<strong>克莱因四次曲线</strong></p>
+<div class="tex">X^3Y+Y^3Z+Z^3X=0</div>
+<p>是一张种数为 <span class="tex">3</span> 的曲面，恰好有 <span class="tex">168=84(3-1)</span> 个全纯自同构。把这 <span class="tex">168</span> 个对称全部取商，得到一个黎曼球面。球面上只有三个分歧值，上方的稳定子阶数分别是 <span class="tex">2,3,7</span>。<strong>一张曲面上多达 <span class="tex">168</span> 个对称，在取商后就反映在这三个分歧指数里。</strong></p>
+<hr>
+<p><strong>提问</strong></p>
+<p>详细讲下 <strong>投影的分歧点</strong></p>
+<p><strong>回答</strong></p>
+<p><strong>投影的分歧点，是源曲面上一个点 <span class="tex">P</span>，在它附近，仅凭投影得到的坐标，无法唯一找回曲面上的点。</strong> 关键是「在 <span class="tex">P</span> 附近」。哪怕整张曲面上有另一个点投到同一个 <span class="tex">x</span>，只要在 <span class="tex">P</span> 周围缩小区域后能唯一找回点，<span class="tex">P</span> 就是投影的普通点。</p>
+<h5>1. 先看最简单的投影 <span class="tex">y^2=x</span></h5>
+<p>设</p>
+<div class="tex">S=\{(x,y)\in\mathbb C^2:y^2=x\},\qquad
+\pi:S\to\mathbb C,\quad (x,y)\mapsto x.</div>
+<p>曲面 <span class="tex">S</span> 上可以用 <span class="tex">y</span> 作坐标，所以投影在坐标中写成 <span class="tex">x=y^2</span>。</p>
+<ul>
+<li><strong>在 <span class="tex">P=(1,1)</span> 附近</strong>，只看 <span class="tex">y=1</span> 周围的一小块。给定一个接近 <span class="tex">1</span> 的 <span class="tex">x</span>，恰好有一个平方根在这一块里。另一个根在 <span class="tex">y=-1</span> 附近。因此，<span class="tex">x</span> 可以给 <span class="tex">P</span> 附近的点一一编号。</li>
+<li><strong>在 <span class="tex">P=(0,0)</span> 附近</strong>，不管把邻域缩得多小，都能找到 <span class="tex">y=\varepsilon</span> 和 <span class="tex">y=-\varepsilon</span> 两个点，它们都投到 <span class="tex">x=\varepsilon^2</span>。所以 <span class="tex">x</span> 无法在这一带一一编号，而 <span class="tex">y</span> 仍然是好坐标。</li>
+</ul>
+<p>因此，<span class="tex">(0,0)</span> 是源曲面上的<strong>分歧点</strong>，它投到的 <span class="tex">x=0</span> 是目标平面上的<strong>分歧值</strong>。曲面在 <span class="tex">(0,0)</span> 周围仍是一块普通的复圆盘，发生分歧的是投影。</p>
+<h5>2. 怎么用局部坐标判断分歧？</h5>
+<p>设 <span class="tex">u</span> 是源曲面在 <span class="tex">P</span> 附近的坐标，<span class="tex">v</span> 是目标曲面在 <span class="tex">\pi(P)</span> 附近的坐标，两者都把各自的中心记为 <span class="tex">0</span>。把投影写成</p>
+<div class="tex">v=c\,u^e+\text{更高次项},\qquad c\ne0.</div>
+<ul>
+<li><strong><span class="tex">e=1</span></strong> 时，一阶导数非零，复逆函数定理保证投影在附近可逆。</li>
+<li><strong><span class="tex">e\ge2</span></strong> 时，称 <span class="tex">P</span> 为分歧点，<span class="tex">e</span> 叫作<strong>分歧指数</strong>。</li>
+</ul>
+<p>为什么首项的指数就能决定有几个原像？因为可以把公式写成 <span class="tex">v=u^e h(u)</span>，其中 <span class="tex">h(0)\ne0</span>。在足够小的圆盘里，<span class="tex">h</span> 可以取一个全纯的 <span class="tex">e</span> 次根。换用坐标 <span class="tex">t=u\,h(u)^{1/e}</span>，投影就<strong>精确地</strong>写成 <span class="tex">v=t^e</span>。所以，目标上一个靠近 <span class="tex">0</span> 的非零值，在 <span class="tex">P</span> 附近有 <span class="tex">e</span> 个不同的原像。这些原像在 <span class="tex">v\to0</span> 时都趋向 <span class="tex">P</span>。</p>
+<h5>3. 椭圆曲线的 <span class="tex">x</span> 投影在哪里分歧？</h5>
+<p>回到</p>
+<div class="tex">E:\quad y^2=p(x)=x(x-1)(x-2),\qquad
+\pi:E\longrightarrow\mathbb{CP}^1,\quad (x,y)\longmapsto x.</div>
+<p><strong>先看有限点。</strong> 如果 <span class="tex">y\ne0</span>，隐函数定理允许我们在这个点附近把 <span class="tex">y</span> 写成 <span class="tex">x</span> 的全纯函数，所以 <span class="tex">x</span> 本身就是局部坐标。到了 <span class="tex">P=(a,0)</span>，其中 <span class="tex">a=0,1,2</span>，则 <span class="tex">p'(a)\ne0</span>，这次可以用 <span class="tex">y</span> 作局部坐标。将 <span class="tex">p(x)</span> 在 <span class="tex">a</span> 附近展开，得到</p>
+<div class="tex">x-a=\frac{1}{p'(a)}y^2+O(y^4).</div>
+<p>这里<strong>源坐标是 <span class="tex">y</span>，目标坐标是 <span class="tex">x-a</span></strong>。首项是二次，所以这三个点的分歧指数都是 <span class="tex">2</span>。</p>
+<p><strong>再看无穷远点。</strong> 在源曲面的无穷远点 <span class="tex">O</span> 附近用 <span class="tex">u=y/x^2</span>，在目标球面的无穷远处用 <span class="tex">v=1/x</span>。曲线方程变成</p>
+<div class="tex">u^2=v(1-v)(1-2v).</div>
+<p>右边在 <span class="tex">v=0</span> 的一次项是 <span class="tex">v</span>，所以反解出来是 <span class="tex">v=u^2+O(u^4)</span>。因此，<span class="tex">O</span> 也是一个分歧指数为 <span class="tex">2</span> 的点。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>源曲面上的分歧点</th>
+<th>目标球面上的分歧值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">(0,0)</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">(2,0)</span></td>
+<td><span class="tex">2</span></td>
+</tr>
+<tr>
+<td>无穷远点 <span class="tex">O</span></td>
+<td><span class="tex">\infty</span></td>
+</tr>
+</tbody></table></div>
+<h5>4. 对一般方程 <span class="tex">F(x,y)=0</span>，怎么快速检查？</h5>
+<p>在曲线的<strong>有限光滑点</strong>，切向量满足</p>
+<div class="tex">F_x\,dx+F_y\,dy=0.</div>
+<p>投影 <span class="tex">(x,y)\mapsto x</span> 的微分就是取切向量的 <span class="tex">x</span> 分量。因此：</p>
+<ul>
+<li>若 <span class="tex">F_y(P)\ne0</span>，可以用 <span class="tex">x</span> 作局部坐标，投影局部可逆。</li>
+<li>若 <span class="tex">F_y(P)=0</span>，由于点是光滑的，必有 <span class="tex">F_x(P)\ne0</span>。上式迫使切方向上的 <span class="tex">dx=0</span>。也就是说，<strong>曲线在这里的切方向沿着 <span class="tex">y</span> 轴，一阶移动没有任何 <span class="tex">x</span> 变化</strong>，所以这里是分歧点。</li>
+</ul>
+<p>这个判据帮你<strong>找点</strong>。找到以后，再用真正的局部坐标展开 <span class="tex">x</span>，看第一个非零项是二次、三次还是更高次，就能算出<strong>分歧指数</strong>。</p>
 <h2>复习索引</h2>
 <div class="table"><table>
 <thead>

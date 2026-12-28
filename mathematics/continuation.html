@@ -33,6 +33,217 @@
 <p>在 <span class="tex">L(6O)</span> 中，<span class="tex">1,x,y,x^2,xy,x^3</span> 的极点阶数互异，分别为 <span class="tex">0,2,3,4,5,6</span>，故构成基。<span class="tex">y^2</span> 同样在这个空间中，必为这六项的线性组合，且 <span class="tex">x^3</span> 的系数非零。配方并平移横坐标后即得魏尔斯特拉斯方程。</p>
 <p>为什么 <span class="tex">[1:x:y]</span> 给出嵌入？对任意点 <span class="tex">P,Q</span>（允许重合），<span class="tex">\ell(3O)=3</span>、<span class="tex">\ell(3O-P)=2</span>、<span class="tex">\ell(3O-P-Q)=1</span>。每加一个消失条件维数下降一。第一次下降说明无基点，第二次在异点时说明分离点，在同点时说明分离切向量。在 <span class="tex">O</span> 处要先把三个函数同乘局部因子 <span class="tex">u^3</span> 再取值，得到 <span class="tex">[0:0:1]</span>。</p>
 <p><strong>坐标归一化。</strong> 对 <span class="tex">y^2=x(x-1)(x-2)</span>，令 <span class="tex">X=x-1,Y=2y</span>，得到 <span class="tex">Y^2=4X^3-4X</span>。选取相应周期格后才可写 <span class="tex">X=\wp(z),Y=\wp'(z)</span>。原坐标相应为 <span class="tex">x=1+\wp(z),y=\wp'(z)/2</span>。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>解释椭圆曲线上的直线 intersection</h2>
+<p><strong>提问</strong></p>
+<h4>3. 椭圆曲线上的三点为什么能用直线联系起来？</h4>
+<p>设一条非竖直直线 <span class="tex">y=mx+b</span> 与曲线交于三个不同的点 <span class="tex">P,Q,R</span>。曲面上的函数 <span class="tex">y-mx-b</span> 恰好在这三点取零。它在 <span class="tex">O</span> 有三阶极点，因为 <span class="tex">y</span> 的极点阶数是三，而 <span class="tex">mx+b</span> 最多是二。于是</p>
+<div class="tex">\operatorname{div}(y-mx-b)=P+Q+R-3O.</div>
+<p>阿贝尔定理马上给出</p>
+<div class="tex">\boxed{A(P)+A(Q)+A(R)=0.}</div>
+<p>这就是椭圆曲线「过两点画直线，找第三个交点」的加法规则背后的等式：<strong>直线与曲线相交得到的三个点，在复环面上相加为零。</strong>  椭圆曲线 本来就是 复一维的，它上面有直线吗</p>
+<p><strong>回答</strong></p>
+<p>你这个问题非常关键。这里需要区分<strong>椭圆曲线本身</strong>和<strong>椭圆曲线所在的环境空间</strong>。</p>
+<p>这里所说的直线，是环境空间中的直线。</p>
+<h4>1. 椭圆曲线所在的空间</h4>
+<p>还是考虑我们之前研究的椭圆曲线</p>
+<div class="tex">E:\quad y^2=x(x-1)(x-2).</div>
+<p>其中</p>
+<div class="tex">x,y\in\mathbb C.</div>
+<p>因此，在不考虑无穷远点时，</p>
+<div class="tex">E\subset\mathbb C^2.</div>
+<p>各个空间的维数如下。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>空间</th>
+<th align="right">复维数</th>
+<th align="right">实维数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\mathbb C</span></td>
+<td align="right">1</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb C^2</span></td>
+<td align="right">2</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>椭圆曲线 <span class="tex">E</span></td>
+<td align="right">1</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>复直线 <span class="tex">L</span></td>
+<td align="right">1</td>
+<td align="right">2</td>
+</tr>
+</tbody></table></div>
+<p>现在，在环境空间 <span class="tex">\mathbb C^2</span> 中取一条复直线</p>
+<div class="tex">L=\{(x,y)\in\mathbb C^2\mid y=mx+b\}.</div>
+<p>我们研究的是</p>
+<div class="tex">\boxed{E\cap L}</div>
+<p>也就是两个复一维对象在复二维空间中的交集。</p>
+<h4>2. 为什么会有三个交点？</h4>
+<p>联立方程</p>
+<div class="tex">\begin{cases}
+y^2=x(x-1)(x-2),\\
+y=mx+b.
+\end{cases}</div>
+<p>代入得到</p>
+<div class="tex">(mx+b)^2=x(x-1)(x-2).</div>
+<p>整理得</p>
+<div class="tex">x^3-(3+m^2)x^2+(2-2mb)x-b^2=0.</div>
+<p>这是一个复系数三次方程。</p>
+<p>根据代数基本定理，考虑重数，它恰好有三个根</p>
+<div class="tex">x_1,x_2,x_3.</div>
+<p>于是得到三个交点</p>
+<div class="tex">\begin{aligned}
+P&amp;=(x_1,mx_1+b),\\
+Q&amp;=(x_2,mx_2+b),\\
+R&amp;=(x_3,mx_3+b).
+\end{aligned}</div>
+<p>所以，所谓的三点共线，是指它们在环境空间 <span class="tex">\mathbb C^2</span> 中共线。</p>
+<h4>3. 从黎曼曲面本身来看，发生了什么？</h4>
+<p>这才是更值得关注的地方。</p>
+<p>我们之前已经讲过，<span class="tex">x,y</span> 都可以看作椭圆曲线上的亚纯函数</p>
+<div class="tex">\begin{aligned}
+x &amp;: E\longrightarrow\widehat{\mathbb C},\\
+y &amp;: E\longrightarrow\widehat{\mathbb C}.
+\end{aligned}</div>
+<p>因此，给定两个复常数 <span class="tex">m,b</span>，我们完全可以构造一个新的亚纯函数</p>
+<div class="tex">\boxed{f=y-mx-b.}</div>
+<p>也就是</p>
+<div class="tex">f(P)=y(P)-mx(P)-b.</div>
+<p>那么</p>
+<div class="tex">\begin{aligned}
+f(P)=0
+&amp;\iff y(P)-mx(P)-b=0\\
+&amp;\iff y(P)=mx(P)+b\\
+&amp;\iff P\in L.
+\end{aligned}</div>
+<p>因此</p>
+<div class="tex">\boxed{f^{-1}(0)=E\cap L.}</div>
+<p>这就把一个环境空间中的几何问题，转化成了黎曼曲面上的函数问题。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>环境空间中的几何语言</th>
+<th>黎曼曲面上的函数语言</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取一条直线</td>
+<td>构造亚纯函数 <span class="tex">f=y-mx-b</span></td>
+</tr>
+<tr>
+<td>直线与曲线相交</td>
+<td>函数取零</td>
+</tr>
+<tr>
+<td>交点</td>
+<td>零点</td>
+</tr>
+<tr>
+<td>相切</td>
+<td>至少二阶零点</td>
+</tr>
+<tr>
+<td>相交重数</td>
+<td>零点阶数</td>
+</tr>
+</tbody></table></div>
+<h4>4. 如果直接把椭圆曲线看作复环面呢？</h4>
+<p>我们之前已经知道</p>
+<div class="tex">E\cong\mathbb C/\Lambda.</div>
+<p>如果完全忘掉椭圆曲线在 <span class="tex">\mathbb C^2</span> 中的嵌入，只保留复环面</p>
+<div class="tex">\mathbb C/\Lambda,</div>
+<p>那么就没有上述环境空间中的直线了。</p>
+<p>但是，函数 <span class="tex">x,y</span> 仍然可以通过这个同构转移到复环面上。</p>
+<p>在标准魏尔斯特拉斯模型下，可以取</p>
+<div class="tex">x(z)=\wp(z),\qquad y(z)=\wp'(z).</div>
+<p>此时，求直线与椭圆曲线的交点，就变成了求解</p>
+<div class="tex">\wp'(z)-m\wp(z)-b=0.</div>
+<p>假设三个解为</p>
+<div class="tex">z_1,z_2,z_3\pmod{\Lambda}.</div>
+<p>阿贝尔定理告诉我们</p>
+<div class="tex">\boxed{z_1+z_2+z_3\equiv0\pmod{\Lambda}.}</div>
+<p>整个过程甚至不需要提及直线。</p>
+<h4>5. 更本质地理解</h4>
+<p>椭圆曲线可以从三个不同的角度来看。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>观察角度</th>
+<th>研究对象</th>
+<th>三点之间的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>代数几何</td>
+<td>射影平面中的三次曲线</td>
+<td>三点共线</td>
+</tr>
+<tr>
+<td>复分析</td>
+<td>紧黎曼曲面</td>
+<td>三点是某个仅在 <span class="tex">O</span> 有三阶极点的亚纯函数的零点</td>
+</tr>
+<tr>
+<td>复李群</td>
+<td>复环面 <span class="tex">\mathbb C/\Lambda</span></td>
+<td>三点相加为零</td>
+</tr>
+</tbody></table></div>
+<p>这三种描述在选定合适的嵌入和原点后完全等价。</p>
+<p>还有一个更深层的问题值得继续研究：</p>
+<p><strong>假如一开始只给我们一个抽象的复一维紧黎曼曲面，亏格为 <span class="tex">1</span>，根本没有给出 <span class="tex">x,y</span>，我们是怎么找到这两个函数，并把它嵌入到复射影平面 <span class="tex">\mathbb{CP}^2</span> 中，使它成为一条三次曲线的？</strong></p>
+<p>这正是**黎曼–罗赫定理（Riemann–Roch theorem）**能够解决的问题。</p>
+<hr>
+<p><strong>提问</strong></p>
+<div class="tex">\boxed{f^{-1}(0)=E\cap L.}</div>
+<p>  P属于E？</p>
+<p><strong>回答</strong></p>
+<p>是的，<strong><span class="tex">P</span> 首先就是 <span class="tex">E</span> 上的点</strong>。</p>
+<p>因为我们定义的函数是</p>
+<div class="tex">\begin{aligned}
+f:E&amp;\longrightarrow\widehat{\mathbb C}\\
+P&amp;\longmapsto y(P)-mx(P)-b.
+\end{aligned}</div>
+<p>它的定义域就是 <span class="tex">E</span>。</p>
+<p>根据原像的定义，</p>
+<div class="tex">\begin{aligned}
+f^{-1}(0)
+&amp;=\{P\in E\mid f(P)=0\}\\
+&amp;=\{P\in E\mid y(P)-mx(P)-b=0\}\\
+&amp;=\{P\in E\mid P\in L\}\\
+&amp;=E\cap L.
+\end{aligned}</div>
+<p>更严格地说，我们可以先在环境空间中定义一个函数</p>
+<div class="tex">\begin{aligned}
+F:\mathbb C^2&amp;\longrightarrow\mathbb C\\
+(x,y)&amp;\longmapsto y-mx-b.
+\end{aligned}</div>
+<p>那么直线就是它的零点集</p>
+<div class="tex">L=F^{-1}(0).</div>
+<p>然后将 <span class="tex">F</span> **限制（restriction）**到椭圆曲线的仿射部分 <span class="tex">E_{\mathrm{aff}}</span> 上，</p>
+<div class="tex">f=F|_{E_{\mathrm{aff}}}.</div>
+<p>自然就有</p>
+<div class="tex">\boxed{
+f^{-1}(0)
+=E_{\mathrm{aff}}\cap F^{-1}(0)
+=E_{\mathrm{aff}}\cap L.
+}</div>
+<p>将 <span class="tex">f</span> 亚纯延拓到无穷远点 <span class="tex">O</span> 后，由于 <span class="tex">f(O)=\infty</span>，零点集保持不变。</p>
+<p>这里其实是一个非常一般的集合论性质，</p>
+<div class="tex">\boxed{
+(F|_A)^{-1}(B)=A\cap F^{-1}(B).
+}</div>
+<p>与椭圆曲线本身没有特殊关系。</p>
 <h2>3　沿闭路继续一个函数会发生什么？</h2>
 <p><strong>12 月 2 日起 · 平方根、对数、解析延拓与覆盖。</strong> 让底面路径为 <span class="tex">z(s)=e^{2\pi i s}</span>，从 <span class="tex">s=0</span> 走到 1。平方根从 1 出发的提升是 <span class="tex">e^{\pi i s}</span>，终点为 <span class="tex">-1</span>。对数从 0 出发的提升是 <span class="tex">2\pi i s</span>，终点为 <span class="tex">2\pi i</span>。走 <span class="tex">n</span> 圈，前者仅记住奇偶性，后者记住整个整数。绕圈对各分支的这种作用称为单值化作用（monodromy）。</p>
 <p><strong>12 月 7 日 · 六重覆盖的分歧点。</strong> 在黎曼球面上取 <span class="tex">w=t^3+t^{-3}</span>。置 <span class="tex">q=t^3</span>，则 <span class="tex">q^2-wq+1=0</span>。一般的有限值给出两个不同的非零根，每个根再给出三个 <span class="tex">t</span>。当 <span class="tex">w=\pm2</span> 时，</p>
@@ -53,15 +264,935 @@
 FullSimplify[-Inverse[metric][[1, 1]] D[metric[[2, 2]], u]/2,
   Assumptions -&gt; r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi]
 </code></pre>
+<hr>
+<h2>原始问答</h2>
+<h2>Mathematica学习微分几何例子</h2>
+<p><strong>提问</strong></p>
+<p>我想用mathematica学习微分几何，给个例子</p>
+<p><strong>回答</strong></p>
+<p>我们从<strong>半径为 <span class="tex">r&gt;0</span> 的球面</strong>入手。这个例子能把微分几何中的一条计算链走完：</p>
+<div class="tex">\text{度量 }g
+\;\longrightarrow\;
+\text{Christoffel 符号 }\Gamma^i{}_{jk}
+\;\longrightarrow\;
+\text{曲率 }K.</div>
+<p>取球坐标 <span class="tex">u\in(0,\pi)</span>、<span class="tex">v\in(0,2\pi)</span>，其中 <span class="tex">u</span> 是从北极量起的角度，<span class="tex">v</span> 是经度。在这个坐标区域内，</p>
+<div class="tex">g=r^2\,du\otimes du+r^2\sin^2u\,dv\otimes dv,
+\qquad
+(g_{ij})=
+\begin{pmatrix}
+r^2&amp;0\\
+0&amp;r^2\sin^2u
+\end{pmatrix}.</div>
+<p>将下面整段复制到 Mathematica 的一个输入单元运行：</p>
+<pre><code class="language-wolfram">Clear[u, v, r, coord, g, gInv, christoffel, riemann, rLower, gaussK];
+
+coord = {u, v};
+assumptions = r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi;
+
+(* g[[i,j]] 表示度量分量 g_ij *)
+g = {{r^2, 0}, {0, r^2 Sin[u]^2}};
+gInv = FullSimplify[Inverse[g], assumptions];
+
+(* christoffel[[i,j,k]] 表示 Γ^i_jk *)
+christoffel = FullSimplify[
+  Table[
+    1/2 Sum[
+      gInv[[i, m]] (
+        D[g[[m, k]], coord[[j]]] +
+        D[g[[m, j]], coord[[k]]] -
+        D[g[[j, k]], coord[[m]]]
+      ),
+      {m, 2}
+    ],
+    {i, 2}, {j, 2}, {k, 2}
+  ],
+  assumptions
+];
+
+(* riemann[[i,j,k,l]] 表示 R^i_jkl *)
+riemann = FullSimplify[
+  Table[
+    D[christoffel[[i, l, j]], coord[[k]]] -
+    D[christoffel[[i, k, j]], coord[[l]]] +
+    Sum[
+      christoffel[[i, k, m]] christoffel[[m, l, j]] -
+      christoffel[[i, l, m]] christoffel[[m, k, j]],
+      {m, 2}
+    ],
+    {i, 2}, {j, 2}, {k, 2}, {l, 2}
+  ],
+  assumptions
+];
+
+(* R_1212 = g_1m R^m_212；二维时 K = R_1212/det(g) *)
+rLower = FullSimplify[
+  Sum[g[[1, m]] riemann[[m, 2, 1, 2]], {m, 2}],
+  assumptions
+];
+
+gaussK = FullSimplify[rLower/Det[g], assumptions];
+
+{
+  christoffel[[1, 2, 2]],
+  christoffel[[2, 1, 2]],
+  rLower,
+  gaussK,
+  gaussK /. r -&gt; 2
+}
+</code></pre>
+<p>最后一行依次得到</p>
+<pre><code class="language-wolfram">{-Sin[u] Cos[u], Cot[u], r^2 Sin[u]^2, 1/r^2, 1/4}
+</code></pre>
+<p>前两项说的是
+<span class="tex">\Gamma^1{}_{22}=-\sin u\cos u</span> 和
+<span class="tex">\Gamma^2{}_{12}=\cot u</span>；第四项说的是<strong>球面每一点的高斯曲率都是 <span class="tex">1/r^2</span></strong>。因此半径为 <span class="tex">2</span> 时，曲率恰好是 <span class="tex">1/4</span>。</p>
+<p>这里最值得观察的是：Christoffel 符号随坐标 <span class="tex">u</span> 变化，而计算得到的高斯曲率却是常数。这段代码用到的 <code>D</code>、<code>Table</code> 和带假设的 <code>FullSimplify</code> 均是 Wolfram Language 的内置函数。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>能把输入和结果图形化吗</p>
+<p><strong>回答</strong></p>
+<p>可以。下面这个 Mathematica 单元把<strong>输入</strong>做成滑块，把<strong>结果</strong>同时显示在三维球面和数值面板中。红点是所选位置；蓝色、橙色箭头分别表示该点的两个坐标切向量。拖动滑块时，图和计算结果会一起更新。<code>Manipulate</code> 用于生成交互控件，<code>Graphics3D</code> 用于绘制球面、点和箭头。</p>
+<pre><code class="language-wolfram">Manipulate[
+ Module[
+  {p, xu, xv, metric, gamma122, gamma212, curvature},
+
+  (* 球面上的点 X(u,v) *)
+  p = radius {
+     Sin[theta] Cos[phi],
+     Sin[theta] Sin[phi],
+     Cos[theta]
+  };
+
+  (* 坐标切向量：分别对 u、v 求偏导 *)
+  xu = radius {
+     Cos[theta] Cos[phi],
+     Cos[theta] Sin[phi],
+     -Sin[theta]
+  };
+
+  xv = radius {
+     -Sin[theta] Sin[phi],
+      Sin[theta] Cos[phi],
+      0
+  };
+
+  metric = {
+     {radius^2, 0},
+     {0, radius^2 Sin[theta]^2}
+  };
+
+  gamma122 = -Sin[theta] Cos[theta];
+  gamma212 = Cot[theta];
+  curvature = 1/radius^2;
+
+  Column[{
+    Graphics3D[
+     {
+      {Opacity[0.35, LightBlue], Sphere[{0, 0, 0}, radius]},
+      {Red, PointSize[0.025], Point[p]},
+      {Blue, Thick, Arrow[{p, p + (2/5) xu}]},
+      {Orange, Thick, Arrow[{p, p + (2/5) xv}]}
+     },
+     Boxed -&gt; False,
+     PlotRange -&gt; {{-4, 4}, {-4, 4}, {-4, 4}},
+     SphericalRegion -&gt; True,
+     ViewPoint -&gt; {2.4, 2.4, 1.5},
+     ImageSize -&gt; 450
+    ],
+
+    Grid[
+     {
+      {&quot;红点坐标 X(u,v)&quot;, p},
+      {&quot;蓝色箭头&quot;, &quot;(2/5) ∂X/∂u&quot;},
+      {&quot;橙色箭头&quot;, &quot;(2/5) ∂X/∂v&quot;},
+      {&quot;度量矩阵 (g_ij)&quot;, MatrixForm[metric]},
+      {&quot;Γ¹₂₂&quot;, gamma122},
+      {&quot;Γ²₁₂&quot;, gamma212},
+      {&quot;高斯曲率 K&quot;, curvature}
+     },
+     Alignment -&gt; Left,
+     Spacings -&gt; {2, 1},
+     Frame -&gt; All
+    ]
+  }]
+ ],
+
+ {{radius, 2, &quot;半径 r&quot;}, 1/2, 3, 1/4},
+ {{theta, Pi/3, &quot;余纬 u&quot;}, Pi/12, 11 Pi/12, Pi/12},
+ {{phi, Pi/4, &quot;经度 v&quot;}, 0, 2 Pi, Pi/12}
+]
+</code></pre>
+<p><strong>观察时先固定 <span class="tex">r=2</span>，只移动 <span class="tex">u,v</span></strong>：红点和两个箭头会变化，度量分量 <span class="tex">g_{22}=r^2\sin^2u</span> 也会变化，但高斯曲率始终是 <span class="tex">K=1/4</span>。再改变半径，就能看到曲率按 <span class="tex">K=1/r^2</span> 变化。</p>
+<p>图中的箭头画的是 <span class="tex">\frac25\,\partial X/\partial u</span> 和 <span class="tex">\frac25\,\partial X/\partial v</span>；系数 <span class="tex">\frac25</span> 只用于控制显示长度。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>演示下导数算符</p>
+<p><strong>回答</strong></p>
+<p>可以。沿用上一例的球面，我们演示<strong>导数算符作用在向量场上</strong>。取</p>
+<div class="tex">X(u,v)=r(\sin u\cos v,\ \sin u\sin v,\ \cos u),
+\qquad
+Y=\frac{\partial}{\partial v}.</div>
+<p><span class="tex">Y</span> 在坐标基下的分量始终是 <span class="tex">(0,1)</span>，所以分量对 <span class="tex">v</span> 的普通偏导数为零。但沿经度方向移动时，坐标基向量 <span class="tex">\partial/\partial v</span> 自身会改变。球面上的协变导数为</p>
+<div class="tex">\nabla_{\partial/\partial v}Y
+=-\sin u\cos u\,\frac{\partial}{\partial u}.</div>
+<p>下面先让 Mathematica <strong>通过求导和切向投影算出它</strong>，再画图。将整段放进一个输入单元运行：</p>
+<pre><code class="language-wolfram">Clear[embed, u, v, r, du, dv, ambient, normal, tangent];
+
+(* 球面在三维空间中的参数表示 *)
+embed[a_, b_, radius_] := radius {
+   Sin[a] Cos[b],
+   Sin[a] Sin[b],
+   Cos[a]
+};
+
+(* 两个坐标切向量 *)
+du = D[embed[u, v, r], u];
+dv = D[embed[u, v, r], v];
+
+(* 沿 v 方向对向量场 Y = ∂/∂v 求三维空间中的导数 *)
+ambient = D[dv, v];
+
+(* 从该导数中去掉垂直于球面的部分 *)
+normal = embed[u, v, r]/r;
+tangent = FullSimplify[
+   ambient - (ambient.normal) normal,
+   r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi
+];
+
+(* 验证切向部分等于协变导数的坐标公式 *)
+FullSimplify[
+ tangent == -Sin[u] Cos[u] du,
+ r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi
+]
+</code></pre>
+<p>最后得到 <code>True</code>。这里 <code>D</code> 真正计算的是参数表示在三维空间中的导数；把结果投影到球面的切平面，才得到球面上这个向量场的协变导数。</p>
+<p>接着运行这个交互图：</p>
+<pre><code class="language-wolfram">Manipulate[
+ Module[{rules, p, y, ordinary, covariant, perpendicular},
+
+  rules = {u -&gt; theta, v -&gt; phi, r -&gt; radius};
+
+  p = embed[theta, phi, radius];
+  y = dv /. rules;
+  ordinary = ambient /. rules;
+  covariant = tangent /. rules;
+  perpendicular = ordinary - covariant;
+
+  Column[{
+    Graphics3D[
+     {
+      {Opacity[0.25, LightBlue], Sphere[{0, 0, 0}, radius]},
+
+      (* 固定 u，画出点随 v 移动的纬线 *)
+      {Black, Thick,
+       Line[Table[
+         embed[theta, angle, radius],
+         {angle, 0, 2 Pi, Pi/60}
+       ]]},
+
+      {Red, PointSize[0.025], Point[p]},
+
+      {Blue, Thick, Arrow[{p, p + (2/5) y}]},
+      {Purple, Thick, Arrow[{p, p + (2/5) ordinary}]},
+      {Orange, Thick, Arrow[{p, p + (2/5) covariant}]},
+      {GrayLevel[0.35], Thick,
+       Arrow[{p, p + (2/5) perpendicular}]}
+     },
+     Boxed -&gt; False,
+     PlotRange -&gt; {{-5, 5}, {-5, 5}, {-5, 5}},
+     SphericalRegion -&gt; True,
+     ViewPoint -&gt; {2.4, 2.4, 1.5},
+     ImageSize -&gt; 470
+    ],
+
+    Grid[
+     {
+      {&quot;蓝色&quot;, &quot;向量场 Y = ∂/∂v&quot;},
+      {&quot;紫色&quot;, &quot;三维空间中的导数&quot;},
+      {&quot;橙色&quot;, &quot;切向部分，即 ∇_(∂/∂v) Y&quot;},
+      {&quot;灰色&quot;, &quot;垂直于球面的部分&quot;},
+      {&quot;协变导数的坐标分量&quot;,
+       {-Sin[theta] Cos[theta], 0}}
+     },
+     Frame -&gt; All,
+     Alignment -&gt; Left,
+     Spacings -&gt; {2, 1}
+    ]
+  }]
+ ],
+
+ {{radius, 2, &quot;半径 r&quot;}, 1/2, 3, 1/4},
+ {{theta, Pi/3, &quot;余纬 u&quot;}, Pi/12, 11 Pi/12, Pi/12},
+ {{phi, Pi/4, &quot;经度 v&quot;}, 0, 2 Pi, Pi/12}
+]
+</code></pre>
+<p>看图时，重点比较<strong>紫色箭头</strong>和<strong>橙色箭头</strong>：紫色是三维空间中的变化，它一般不在球面的切平面里；橙色是保留其切向部分后的结果。在默认位置 <span class="tex">u=\pi/3</span>，</p>
+<div class="tex">\nabla_{\partial/\partial v}Y
+=-\frac{\sqrt3}{4}\frac{\partial}{\partial u}.</div>
+<p>这也说明符号上的区别：<span class="tex">\nabla Y</span> 仍保留一个“沿哪个方向求导”的输入位置；写成 <span class="tex">\nabla_{\partial/\partial v}Y</span>，才是给这个位置指定方向后得到的向量场。<code>Manipulate</code> 的滑块和 <code>Graphics3D</code> 的箭头会让这个方向变化可见。</p>
 <h2>5　三维流形怎样投到屏幕上？</h2>
 <p><strong>9 月 5 日 · 三维球面。</strong> 第四卷讨论了切片。若直接舍去单位三维球面的第四坐标，像是闭单位球。内部每点 <span class="tex">p</span> 对应 <span class="tex">x_4=\pm\sqrt{1-\|p\|^2}</span> 两个原像，边界上合为一个。可用两种颜色显示两层。若要保留一一对应关系，去掉北极后使用立体投影 <span class="tex">p=(x_1,x_2,x_3)/(1-x_4)</span>，其逆为</p>
 <div class="tex">p\longmapsto\left(\frac{2p}{1+\|p\|^2},\frac{\|p\|^2-1}{1+\|p\|^2}\right).</div>
 <p>前一种画法丢失层的区别，后一种把接近北极的区域送得很远。切片、投影和坐标图回答的是三个不同的观察问题。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>三维曲面绘制方法</h2>
+<p><strong>提问</strong></p>
+<p>有什么办法可以绘制出三维的曲面，注意不是二维曲面嵌入到三维欧氏空间</p>
+<p><strong>回答</strong></p>
+<p>可以。你说的对象在微分几何中通常不再称为“曲面”，而称为：</p>
+<div class="tex">\boxed{\text{三维流形}}</div>
+<p>如果它嵌入四维欧氏空间，并且余维为 <span class="tex">1</span>，也可以称为：</p>
+<div class="tex">\boxed{\mathbb R^4\text{ 中的三维超曲面}}</div>
+<p>它不能像球面那样直接完整地显示在普通三维屏幕中，因为屏幕所模拟的空间只有三个空间维度。必须通过投影、切片、坐标图或颜色编码来表现。</p>
+<h4>1. 典型例子：三维球面 <span class="tex">S^3</span></h4>
+<p>三维球面不是通常画出的球壳 <span class="tex">S^2</span>。</p>
+<p>二维球面是：</p>
+<div class="tex">S^2
+=
+\left\{
+(x_1,x_2,x_3)\in\mathbb R^3:
+x_1^2+x_2^2+x_3^2=R^2
+\right\}.</div>
+<p>它是嵌入 <span class="tex">\mathbb R^3</span> 的二维流形。</p>
+<p>三维球面则是：</p>
+<div class="tex">S^3
+=
+\left\{
+(x_1,x_2,x_3,x_4)\in\mathbb R^4:
+x_1^2+x_2^2+x_3^2+x_4^2=R^2
+\right\}.</div>
+<p>它是嵌入 <span class="tex">\mathbb R^4</span> 的三维流形。</p>
+<p>这里的“四维”是四个空间坐标：</p>
+<div class="tex">(x_1,x_2,x_3,x_4),</div>
+<p>并不是“三维空间加时间”。</p>
+<hr>
+<h4>2. 为什么不能把三维流形直接画成三维空间中的一张“皮”</h4>
+<p>三维流形 <span class="tex">M</span> 的每一点附近都类似于三维开球：</p>
+<div class="tex">B_\varepsilon(0)\subseteq\mathbb R^3.</div>
+<p>而通常所谓的三维空间中的曲面，其局部只类似于：</p>
+<div class="tex">B_\varepsilon(0)\subseteq\mathbb R^2.</div>
+<p>因此：</p>
+<ul>
+<li>二维流形在三维空间中表现为一层面；</li>
+<li>三维流形在三维空间中会占据体积；</li>
+<li>四维空间中的三维超曲面，投影到三维空间以后可能填满一个区域，而不再是一层外壳。</li>
+</ul>
+<p>例如，直接丢掉 <span class="tex">S^3</span> 的第四个坐标：</p>
+<div class="tex">\pi:S^3\longrightarrow\mathbb R^3,
+\qquad
+\pi(x_1,x_2,x_3,x_4)=(x_1,x_2,x_3).</div>
+<p>像集是三维闭球：</p>
+<div class="tex">\pi(S^3)
+=
+\left\{
+(x_1,x_2,x_3)\in\mathbb R^3:
+x_1^2+x_2^2+x_3^2\leq R^2
+\right\}.</div>
+<p>因为第四个坐标满足：</p>
+<div class="tex">x_4
+=
+\pm\sqrt{
+R^2-x_1^2-x_2^2-x_3^2
+}.</div>
+<p>所以闭球内部的大多数投影点实际上对应 <span class="tex">S^3</span> 上两个不同的点。三维投影把它们重叠了。</p>
+<hr>
+<h3>3. 方法一：用三维切片动画表示</h3>
+<p>固定第四个坐标：</p>
+<div class="tex">x_4=t.</div>
+<p>那么 <span class="tex">S^3</span> 的切片满足：</p>
+<div class="tex">x_1^2+x_2^2+x_3^2
+=
+R^2-t^2.</div>
+<p>只要：</p>
+<div class="tex">-R\leq t\leq R,</div>
+<p>该切片就是一个二维球面：</p>
+<div class="tex">S_t^2
+=
+\left\{
+(x_1,x_2,x_3)\in\mathbb R^3:
+x_1^2+x_2^2+x_3^2=R^2-t^2
+\right\}.</div>
+<p>其半径为：</p>
+<div class="tex">r(t)=\sqrt{R^2-t^2}.</div>
+<p>当 <span class="tex">t</span> 从 <span class="tex">-R</span> 变化到 <span class="tex">R</span> 时：</p>
+<div class="tex">\text{点}
+\longrightarrow
+\text{逐渐变大的二维球面}
+\longrightarrow
+\text{最大二维球面}
+\longrightarrow
+\text{逐渐缩小}
+\longrightarrow
+\text{点}.</div>
+<p>这种方法非常适合动画。滑块控制 <span class="tex">t</span>，三维窗口显示对应的二维切片。</p>
+<p>不过要注意：</p>
+<div class="tex">\boxed{\text{单个切片不是整个 }S^3}</div>
+<p>整个 <span class="tex">S^3</span> 是全部切片组成的族。</p>
+<hr>
+<h3>4. 方法二：投影到三维空间并编码第四坐标</h3>
+<p>仍然使用投影：</p>
+<div class="tex">(x_1,x_2,x_3,x_4)
+\longmapsto
+(x_1,x_2,x_3).</div>
+<p>然后使用颜色、透明度或者粒子属性表示 <span class="tex">x_4</span>：</p>
+<ul>
+<li>红色表示 <span class="tex">x_4&gt;0</span>；</li>
+<li>蓝色表示 <span class="tex">x_4&lt;0</span>；</li>
+<li>颜色亮度表示 <span class="tex">\lvert x_4\rvert</span>；</li>
+<li>透明度表示点离赤道 <span class="tex">x_4=0</span> 的距离。</li>
+</ul>
+<p>这种画法得到一个三维球体，而不是球壳。</p>
+<p>缺点是两个点</p>
+<div class="tex">(x_1,x_2,x_3,x_4)
+\quad\text{和}\quad
+(x_1,x_2,x_3,-x_4)</div>
+<p>会落到同一个三维位置，因此需要颜色或分层显示来区分它们。</p>
+<hr>
+<h3>5. 方法三：立体投影</h3>
+<p>从 <span class="tex">S^3</span> 去掉一个点，例如：</p>
+<div class="tex">N=(0,0,0,1)\in S^3,</div>
+<p>然后定义立体投影：</p>
+<div class="tex">\sigma:S^3\setminus\{N\}\longrightarrow\mathbb R^3,</div>
+<div class="tex">\sigma(x_1,x_2,x_3,x_4)
+=
+\left(
+\frac{x_1}{1-x_4},
+\frac{x_2}{1-x_4},
+\frac{x_3}{1-x_4}
+\right).</div>
+<p>这是一个一一对应的光滑坐标表示。它把：</p>
+<div class="tex">S^3\setminus\{N\}</div>
+<p>表示为整个三维空间 <span class="tex">\mathbb R^3</span>。</p>
+<p>被去掉的点 <span class="tex">N</span> 对应三维空间中的“无穷远处”。</p>
+<p>这时：</p>
+<div class="tex">\boxed{S^3\cong\mathbb R^3\cup\{\infty\}}</div>
+<p>但这里不是说 <span class="tex">S^3</span> 就是普通欧氏空间。立体投影以后，<span class="tex">S^3</span> 的标准度量会变成：</p>
+<div class="tex">g
+=
+\frac{4}{(1+\lVert y\rVert^2)^2}
+\left(
+dy^1\otimes dy^1
++
+dy^2\otimes dy^2
++
+dy^3\otimes dy^3
+\right),</div>
+<p>其中：</p>
+<div class="tex">y=(y^1,y^2,y^3)\in\mathbb R^3.</div>
+<p>因此可以在普通三维空间中画：</p>
+<ul>
+<li>测地线；</li>
+<li>正交标架；</li>
+<li>测地球；</li>
+<li>向量场；</li>
+<li>平行移动；</li>
+<li>体积密度；</li>
+<li>曲率相关量。</li>
+</ul>
+<p>这样显示的重点不再是“外形”，而是 <span class="tex">S^3</span> 的内蕴几何。</p>
+<hr>
+<h3>6. 方法四：用多个三维坐标图表示</h3>
+<p>一般三维流形 <span class="tex">M</span> 可以通过坐标图表示。</p>
+<p>对开集 <span class="tex">U_\alpha\subseteq M</span>，使用坐标映射：</p>
+<div class="tex">\varphi_\alpha:
+U_\alpha\longrightarrow
+\varphi_\alpha(U_\alpha)\subseteq\mathbb R^3.</div>
+<p>每个坐标图都可以在三维窗口中显示。坐标图重叠时还要显示转移映射：</p>
+<div class="tex">\varphi_\beta\circ\varphi_\alpha^{-1}:
+\varphi_\alpha(U_\alpha\cap U_\beta)
+\longrightarrow
+\varphi_\beta(U_\alpha\cap U_\beta).</div>
+<p>这最符合流形的定义，但看起来更像“多个三维空间块如何粘合”，而不是一个单独物体。</p>
+<hr>
+<h3>7. 方法五：基本区域与边界粘合</h3>
+<p>例如三维环面：</p>
+<div class="tex">T^3
+=
+S^1\times S^1\times S^1</div>
+<p>也可以写成：</p>
+<div class="tex">T^3
+=
+\mathbb R^3/(2\pi\mathbb Z)^3.</div>
+<p>可以绘制一个立方体：</p>
+<div class="tex">[0,2\pi]^3,</div>
+<p>并把三对相对面分别粘合：</p>
+<div class="tex">(0,y,z)\sim(2\pi,y,z),</div>
+<div class="tex">(x,0,z)\sim(x,2\pi,z),</div>
+<div class="tex">(x,y,0)\sim(x,y,2\pi).</div>
+<p>这个立方体不是 <span class="tex">T^3</span> 嵌入三维欧氏空间后的形状，而是它的基本区域。立方体的边界并不是流形的真正边界，因为相对面已经被识别。</p>
+<p>这种方法特别适合表现：</p>
+<ul>
+<li>商空间；</li>
+<li>周期边界条件；</li>
+<li>流形的拓扑粘合结构；</li>
+<li>测地线穿过一面并从相对面重新进入。</li>
+</ul>
+<hr>
+<h3>8. 方法六：先嵌入更高维，再投影到三维</h3>
+<p>例如可以把三维环面嵌入 <span class="tex">\mathbb R^6</span>：</p>
+<div class="tex">F:T^3\longrightarrow\mathbb R^6,</div>
+<div class="tex">F(\theta_1,\theta_2,\theta_3)
+=
+(
+\cos\theta_1,\sin\theta_1,
+\cos\theta_2,\sin\theta_2,
+\cos\theta_3,\sin\theta_3
+).</div>
+<p>再选择线性投影：</p>
+<div class="tex">P:\mathbb R^6\longrightarrow\mathbb R^3.</div>
+<p>最终显示：</p>
+<div class="tex">P\circ F:T^3\longrightarrow\mathbb R^3.</div>
+<p>这种投影一般会产生：</p>
+<ul>
+<li>自交；</li>
+<li>重叠；</li>
+<li>尺度畸变；</li>
+<li>不同点投影到同一位置。</li>
+</ul>
+<p>因此投影图不能被误认为真正的嵌入。</p>
+<p>对于任意光滑三维流形，Whitney 嵌入定理保证至少可以嵌入：</p>
+<div class="tex">\mathbb R^6.</div>
+<p>但是把它投影到三维空间时，信息仍然会损失。</p>
+<hr>
+<h4>9. 实际上应该画什么</h4>
+<p>三维流形本身已经具有三个内在方向，因此最好不要只追求“外壳”。更有效的是同时显示它上面的几何结构：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>合适方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>表现四维超曲面的形状</td>
+<td>三维切片动画</td>
+</tr>
+<tr>
+<td>表现第四坐标</td>
+<td>三维投影加颜色或透明度</td>
+</tr>
+<tr>
+<td>表现 <span class="tex">S^3</span> 的整体拓扑</td>
+<td>立体投影加无穷远点</td>
+</tr>
+<tr>
+<td>表现一般三维流形</td>
+<td>多个三维坐标图及转移映射</td>
+</tr>
+<tr>
+<td>表现 <span class="tex">T^3</span> 等商空间</td>
+<td>基本区域加边界粘合</td>
+</tr>
+<tr>
+<td>表现黎曼度量</td>
+<td>测地线、测地球、体积和标架</td>
+</tr>
+<tr>
+<td>表现高维嵌入</td>
+<td>高维旋转后投影到三维</td>
+</tr>
+<tr>
+<td>表现内部结构</td>
+<td>三维体绘制和剖切</td>
+</tr>
+</tbody></table></div>
+<p>如果用于你的数学可视化软件，我最推荐的基本框架是：</p>
+<div class="tex">\boxed{
+\text{三维流形}
++
+\text{可调切片}
++
+\text{高维投影}
++
+\text{颜色编码}
++
+\text{测地线与标架}
+}</div>
+<p>第一项具体示例可以从 <span class="tex">S^3</span> 开始：一边播放 <span class="tex">x_4=t</span> 的二维球面切片，一边显示立体投影下的三维测地线。这样才能真正表现“三维流形”，而不只是再画一个普通球壳。</p>
 <h2>6　从 CAD 操作还原几何问题</h2>
 <p><strong>5 月 7 日 · 多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
 <p><strong>9 月 24 日 · 鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
 <p><strong>9 月 16 日 · T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
 <p><strong>11 月 1 日、9 日、13 日 · 很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>AutoCAD .NET 获取方向向量</h2>
+<p><strong>提问</strong></p>
+<p>autocad.net中如何获取polyline上任意距离处的方向向量</p>
+<p><strong>回答</strong></p>
+<p>在 AutoCAD .NET API 中，如果你想在 <strong>Polyline</strong> 上某个指定距离处获取方向向量（切向向量），可以通过 <strong><code>GetPointAtDist</code></strong> 和 <strong><code>GetFirstDerivative</code></strong> / <strong><code>GetSegmentType</code></strong> 的组合来实现。下面我给你详细说明：</p>
+<hr>
+<h5>1️⃣ 基本思路</h5>
+<ul>
+<li><strong>Polyline</strong> 可以是直线段和圆弧段的组合。</li>
+<li>对于任意距离 <code>d</code>：<ol>
+<li>先用 <code>GetPointAtDist(d)</code> 获取点位置。</li>
+<li>再用 <code>GetFirstDerivative</code>（或自己计算切向量）获取方向。</li>
+</ol>
+</li>
+<li>对于 <strong>ArcSegment</strong> 或 <strong>LineSegment</strong>：<ul>
+<li>直线段：方向向量就是线段方向。</li>
+<li>圆弧段：方向向量沿圆切线方向。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5>2️⃣ 示例代码（C#）</h5>
+<pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.Geometry;
+using Autodesk.AutoCAD.Runtime;
+
+public class PolylineUtils
+{
+    [CommandMethod(&quot;PolylineTangentAtDist&quot;)]
+    public static void PolylineTangentAtDist()
+    {
+        Document doc = Application.DocumentManager.MdiActiveDocument;
+        Database db = doc.Database;
+        Editor ed = doc.Editor;
+
+        PromptEntityOptions peo = new PromptEntityOptions(&quot;\n选择一个Polyline:&quot;);
+        peo.SetRejectMessage(&quot;\n必须选择Polyline.&quot;);
+        peo.AddAllowedClass(typeof(Polyline), true);
+
+        PromptEntityResult per = ed.GetEntity(peo);
+        if (per.Status != PromptStatus.OK) return;
+
+        using (Transaction tr = db.TransactionManager.StartTransaction())
+        {
+            Polyline pline = tr.GetObject(per.ObjectId, OpenMode.ForRead) as Polyline;
+
+            PromptDoubleResult pdr = ed.GetDouble(&quot;\n输入距离: &quot;);
+            if (pdr.Status != PromptStatus.OK) return;
+
+            double dist = pdr.Value;
+
+            // 确保距离不超过Polyline长度
+            if (dist &lt; 0 || dist &gt; pline.Length)
+            {
+                ed.WriteMessage(&quot;\n距离超出Polyline范围.&quot;);
+                return;
+            }
+
+            // 获取点
+            Point3d pointOnPline = pline.GetPointAtDist(dist);
+
+            // 获取切向量
+            Vector3d tangent = pline.GetFirstDerivative(dist).GetNormal();
+
+            ed.WriteMessage($&quot;\n点坐标: {pointOnPline}&quot;);
+            ed.WriteMessage($&quot;\n方向向量: {tangent}&quot;);
+
+            tr.Commit();
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>3️⃣ 核心方法说明</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GetPointAtDist(double dist)</code></td>
+<td>返回沿 Polyline 指定距离的点（从起点开始累积长度）</td>
+</tr>
+<tr>
+<td><code>GetFirstDerivative(double dist)</code></td>
+<td>返回切向量（未归一化，需要 <code>.GetNormal()</code>）</td>
+</tr>
+<tr>
+<td><code>GetSegmentType(int index)</code></td>
+<td>返回某段的类型：直线或圆弧</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h5>4️⃣ 注意事项</h5>
+<ol>
+<li><strong>距离范围</strong>  <ul>
+<li>距离必须在 <code>[0, pline.Length]</code> 范围内，否则会抛异常。</li>
+</ul>
+</li>
+<li><strong>方向向量方向</strong>  <ul>
+<li>对于圆弧段，切向量沿着 Polyline 定义的方向（顺时针或逆时针）。</li>
+</ul>
+</li>
+<li><strong>三维 Polyline</strong>  <ul>
+<li><code>GetFirstDerivative</code> 可以直接返回 3D 切向量，无需手动计算。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<p>如果你希望，我可以帮你写一个 <strong>支持三维 Polyline 的任意距离切向量函数</strong>，并且直接返回单位方向向量，方便做绘制或投影计算。  </p>
+<p>你想让我写吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>如何绘制射线</p>
+<p><strong>回答</strong></p>
+<p>在 AutoCAD .NET API 中，绘制 <strong>射线（Ray）</strong> 是很直接的。射线从一个点开始，沿一个方向无限延伸。下面我给你整理了详细步骤和示例代码。  </p>
+<hr>
+<h5>1️⃣ 射线对象简介</h5>
+<p>在 AutoCAD .NET API 中：</p>
+<pre><code class="language-csharp">Autodesk.AutoCAD.DatabaseServices.Ray
+</code></pre>
+<p><strong>主要属性：</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BasePoint</code></td>
+<td>射线起点（Point3d）</td>
+</tr>
+<tr>
+<td><code>UnitDir</code></td>
+<td>射线方向（Vector3d），必须是单位向量</td>
+</tr>
+</tbody></table></div>
+<p><strong>注意：</strong> 射线在图形上是无限延伸的，但只影响显示范围，不会占用无限资源。</p>
+<hr>
+<h5>2️⃣ 示例代码（C#）</h5>
+<pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.EditorInput;
+using Autodesk.AutoCAD.Geometry;
+using Autodesk.AutoCAD.Runtime;
+
+public class RayExample
+{
+    [CommandMethod(&quot;DrawRay&quot;)]
+    public static void DrawRay()
+    {
+        Document doc = Application.DocumentManager.MdiActiveDocument;
+        Database db = doc.Database;
+        Editor ed = doc.Editor;
+
+        // 选择起点
+        PromptPointResult ppr = ed.GetPoint(&quot;\n选择射线起点: &quot;);
+        if (ppr.Status != PromptStatus.OK) return;
+        Point3d basePoint = ppr.Value;
+
+        // 输入方向点（通过起点和方向点生成向量）
+        PromptPointOptions ppo = new PromptPointOptions(&quot;\n选择方向点: &quot;);
+        ppo.BasePoint = basePoint;
+        ppo.UseBasePoint = true;
+        PromptPointResult dirRes = ed.GetPoint(ppo);
+        if (dirRes.Status != PromptStatus.OK) return;
+        Vector3d direction = dirRes.Value - basePoint;
+
+        if (direction.Length == 0)
+        {
+            ed.WriteMessage(&quot;\n方向不能为零向量.&quot;);
+            return;
+        }
+
+        using (Transaction tr = db.TransactionManager.StartTransaction())
+        {
+            BlockTable bt = (BlockTable)tr.GetObject(db.BlockTableId, OpenMode.ForRead);
+            BlockTableRecord btr = (BlockTableRecord)tr.GetObject(db.CurrentSpaceId, OpenMode.ForWrite);
+
+            // 创建射线
+            Ray ray = new Ray
+            {
+                BasePoint = basePoint,
+                UnitDir = direction.GetNormal() // 必须是单位向量
+            };
+
+            btr.AppendEntity(ray);
+            tr.AddNewlyCreatedDBObject(ray, true);
+
+            tr.Commit();
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>3️⃣ 使用说明</h5>
+<ol>
+<li>调用命令 <code>DrawRay</code>。</li>
+<li>第一次点击选择射线起点。</li>
+<li>第二次点击选择方向点，射线会沿着向量方向无限延伸。</li>
+<li>方向向量必须归一化，否则会报错。</li>
+</ol>
+<hr>
+<p>如果你想，我可以，这样你就可以把之前获取的切向量直接变成射线了，非常适合做施工图或轨迹分析。  </p>
+<p>你想让我写吗？</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>xline怎么构造</p>
+<p><strong>回答</strong></p>
+<p>在 AutoCAD .NET 中，<strong>Xline（Construction Line，构造线）</strong> 和 <strong>Ray（射线）</strong> 很类似，但 Xline 可以沿两个方向无限延伸。下面我给你详细讲解构造方法。  </p>
+<hr>
+<h5>1️⃣ Xline 对象简介</h5>
+<p>类：  </p>
+<pre><code class="language-csharp">Autodesk.AutoCAD.DatabaseServices.Xline
+</code></pre>
+<p><strong>主要属性和方法：</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>属性/方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BasePoint</code></td>
+<td>构造线经过的点（Point3d）</td>
+</tr>
+<tr>
+<td><code>UnitDir</code></td>
+<td>构造线方向向量（Vector3d），必须归一化</td>
+</tr>
+<tr>
+<td><code>Normal</code></td>
+<td>构造线所在平面法向量（Vector3d），默认 Z 轴向上</td>
+</tr>
+<tr>
+<td><code>SetXline(Point3d, Vector3d)</code></td>
+<td>设置起点和方向（也可直接设置 BasePoint 和 UnitDir）</td>
+</tr>
+</tbody></table></div>
+<p><strong>特点：</strong>  </p>
+<ul>
+<li>沿 <code>UnitDir</code> 正负两个方向无限延伸。  </li>
+<li>与 Ray 不同，Ray 只有一个方向无限延伸。</li>
+</ul>
+<hr>
+<h5>2️⃣ 示例代码（C#）</h5>
+<pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.EditorInput;
+using Autodesk.AutoCAD.Geometry;
+using Autodesk.AutoCAD.Runtime;
+
+public class XlineExample
+{
+    [CommandMethod(&quot;DrawXline&quot;)]
+    public static void DrawXline()
+    {
+        Document doc = Application.DocumentManager.MdiActiveDocument;
+        Database db = doc.Database;
+        Editor ed = doc.Editor;
+
+        // 选择构造线基点
+        PromptPointResult basePtRes = ed.GetPoint(&quot;\n选择Xline基点: &quot;);
+        if (basePtRes.Status != PromptStatus.OK) return;
+        Point3d basePoint = basePtRes.Value;
+
+        // 选择方向点
+        PromptPointOptions dirPtOpts = new PromptPointOptions(&quot;\n选择Xline方向点: &quot;);
+        dirPtOpts.BasePoint = basePoint;
+        dirPtOpts.UseBasePoint = true;
+        PromptPointResult dirPtRes = ed.GetPoint(dirPtOpts);
+        if (dirPtRes.Status != PromptStatus.OK) return;
+
+        Vector3d direction = dirPtRes.Value - basePoint;
+        if (direction.Length == 0)
+        {
+            ed.WriteMessage(&quot;\n方向向量不能为零.&quot;);
+            return;
+        }
+
+        using (Transaction tr = db.TransactionManager.StartTransaction())
+        {
+            BlockTable bt = (BlockTable)tr.GetObject(db.BlockTableId, OpenMode.ForRead);
+            BlockTableRecord btr = (BlockTableRecord)tr.GetObject(db.CurrentSpaceId, OpenMode.ForWrite);
+
+            // 创建Xline
+            Xline xline = new Xline
+            {
+                BasePoint = basePoint,
+                UnitDir = direction.GetNormal(),
+                Normal = Vector3d.ZAxis // 默认平面为XY
+            };
+
+            btr.AppendEntity(xline);
+            tr.AddNewlyCreatedDBObject(xline, true);
+
+            tr.Commit();
+        }
+    }
+}
+</code></pre>
+<hr>
+<h5>3️⃣ 使用说明</h5>
+<ol>
+<li>命令 <code>DrawXline</code>。</li>
+<li>点击基点。</li>
+<li>点击方向点。</li>
+<li>Xline 会沿方向向量正负方向无限延伸。</li>
+</ol>
+<hr>
+<p>💡 <strong>Tips：</strong></p>
+<ul>
+<li><code>UnitDir</code> 一定要归一化，否则会报错。</li>
+<li>如果你想在不同平面上画 Xline，可以修改 <code>Normal</code>。</li>
+<li>如果你希望从 Polyline 某点生成沿切线方向的 Xline，可以把之前计算的切向量直接赋值给 <code>UnitDir</code>。</li>
+</ul>
+<hr>
+<p>我可以帮你写一个 <strong>“沿 Polyline 任意点切向方向生成 Xline” 的函数”，直接把前面 Polyline 方向向量和 Xline 结合起来</strong>，这样一次性就能生成无限延伸构造线，非常实用。  </p>
+<p>你想让我写吗？</p>
+<h2>ODA鼠标拾取函数</h2>
+<p><strong>提问</strong></p>
+<p>oda里有没有拾取和选择的函数，保证鼠标拾取到上面的面</p>
+<p><strong>回答</strong></p>
+<p>有。如果你说的是 <strong>ODA Visualize SDK</strong>，它支持鼠标选择实体，也支持选择网格或 shell 中的面。关键是先把选择层级设到几何或子几何；默认设置通常只会选中整个实体。ODA 官方给出的设置示例是：</p>
+<pre><code class="language-cpp">OdTvModelPtr model = modelId.openObject(OdTv::kForWrite);
+
+OdTvSelectabilityDef selectability;
+selectability.setGeometries(true);
+model-&gt;setSelectability(selectability);
+</code></pre>
+<p>但**“能选面”和“保证选到鼠标下最上面的面”是两个条件**。后一个条件应定义为：从当前相机穿过鼠标位置发出一条射线，在所有合格的面交点中，取沿射线距离相机最近的交点。不能仅凭选择结果的迭代顺序，或面的世界坐标 <span class="tex">z</span> 值来判断前后。</p>
+<p>实现时建议按这个顺序检查：</p>
+<ol>
+<li>将鼠标屏幕坐标交给当前视图的点选接口，选择层级设为面或子几何。</li>
+<li>确认选择模式会排除被遮挡的面；如果接口返回多个候选面，就比较各交点沿视线的深度，取最近者。</li>
+<li>将返回的子几何标识映射回模型中的面。若还要编辑精确的 B-rep 面，需确认这个标识能映射到原始拓扑面；显示用的三角片面未必等于 B-rep 面。</li>
+</ol>
+<p>如果你用的是 <strong>ODA Drawings SDK</strong> 处理 DWG，入口则是 <code>OdDbSelectionSet::select(...)</code>，其中有子实体选择模式参数；具体怎样取到三维实体的面，还取决于实体类型和视图设置。</p>
+<p>你现在用的是 <strong>Visualize、Drawings，还是 ODA 的 STEP/Mechanical 加 Visualize</strong>？这会决定我该给你哪套可直接用的拾取代码。</p>
+<hr>
+<p><strong>提问</strong></p>
+<p>oddb必须是 数据库里的实体吧，我想选择一个网格面</p>
+<p><strong>回答</strong></p>
+<p>对，你说得对。我上一条把 <strong>DWG 数据库对象的选择</strong>和<strong>独立网格的面拾取</strong>混在一起了。<code>OdDbSelectionSet</code> 不适合拿来选择一个未放入 DWG 数据库的网格面。</p>
+<p>如果你的网格放在 <strong>ODA Visualize SDK</strong> 的模型中，可以走它自己的选择接口，不需要 <code>OdDb</code>：把网格作为 Visualize 的几何对象显示，开启几何／子几何层级的可选择性，再从鼠标位置做面级选择。ODA 明确支持选中网格或 shell 内部的面；默认可选择性通常只到整个实体，因此这一步需要配置。</p>
+<p>如果你手里只是一个<strong>顶点数组＋三角形索引数组</strong>，没有放进 Visualize 的可选择模型，那么最直接、也最容易保证“选到上面的面”的办法是自行做射线拾取：</p>
+<div class="tex">\mathbf r(t)=\mathbf o+t\mathbf d,\qquad t&gt;0.</div>
+<p>从鼠标位置生成视线射线，对网格各三角形求交，取 <strong><span class="tex">t</span> 最小</strong>的交点，返回对应的三角形索引。这里的“上面”指从当前相机看最靠前，与世界坐标的 <span class="tex">z</span> 值无关。若一个逻辑面由多个三角形组成，再用“三角形索引 → 逻辑面 ID”的映射返回你要的面。</p>
+<p>所以要看你目前的网格是哪种：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>网格所在位置</th>
+<th>合适的拾取方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ODA Visualize 模型中的 mesh／shell</td>
+<td>Visualize 的子几何面选择</td>
+</tr>
+<tr>
+<td>你自己管理的顶点和三角形数组</td>
+<td>鼠标射线与三角形求交，取最近交点</td>
+</tr>
+<tr>
+<td><code>OdDbSubDMesh</code> 等 DWG 实体</td>
+<td><code>OdDb</code> 的子实体选择</td>
+</tr>
+</tbody></table></div>
+<p>你这个网格目前是 <strong><code>OdTv</code> 的 mesh／shell、<code>OdGi</code> 绘制的临时网格，还是你自己的顶点数组</strong>？给我类名，我就能把接口具体到你正在用的那一层。</p>
 <h2>7　任意距离外推时，精度如何变化？</h2>
 <p><strong>12 月 17 日 · 将半个点距推广至 <span class="tex">kd</span>。</strong> 对单个坐标，设 <span class="tex">Y_i=a+bi+\varepsilon_i</span>，序号 <span class="tex">0\le i&lt;N</span> 已知，误差独立、零均值、方差 <span class="tex">\sigma^2</span>。拟合值为</p>
 <div class="tex">\hat Y_*=\bar Y+(i_*-\bar i)\frac{\sum(i-\bar i)Y_i}{\sum(i-\bar i)^2}.</div>
@@ -97,6 +1228,220 @@ FullSimplify[-Inverse[metric][[1, 1]] D[metric[[2, 2]], u]/2,
 </tr>
 </tbody></table></div>
 <p>固定 <span class="tex">k</span> 时，大样本近似为 <span class="tex">2\sigma/\sqrt N</span>。若预测一次新的独立观测，方差还要加 <span class="tex">\sigma^2</span>。若给出的是二维点位均方根误差，同一线性组合在各点误差独立且同协方差时仍使用表中倍率。先做正交拟合再沿单位方向延伸固定物理距离会引入方向归一化，不能直接套用。</p>
+<hr>
+<h2>原始问答</h2>
+<h2>外推点精度计算</h2>
+<p><strong>提问</strong></p>
+<p>我在直线段上有N个点，这些点的间距相等，都是d。我测量了这N个点的坐标，用最小二乘法拟合出一条直线段，然后，将该直线段向一侧延伸二分之一d的距离，那么，我延伸出来的这个点的精度是多少？</p>
+<p><strong>回答</strong></p>
+<p>设这 <span class="tex">N</span> 个点的间距均为 <span class="tex">d</span>，每个点的测量误差相互独立、无偏，且具有相同的中误差（标准差）<span class="tex">\sigma</span>。</p>
+<p>假设各点沿直线的里程已知，采用最小二乘法拟合坐标，然后从最后一个拟合点向外延伸 <span class="tex">\frac d2</span>。</p>
+<p>那么，<strong>外推点的坐标中误差为</strong></p>
+<div class="tex">\boxed{
+\sigma_P=\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}
+}</div>
+<p>当 <span class="tex">N</span> 比较大时，可以近似为</p>
+<div class="tex">\boxed{\sigma_P\approx\frac{2\sigma}{\sqrt N}}</div>
+<h4>一、不同点数对应的外推精度</h4>
+<p>假设每个点的测量中误差为 <span class="tex">1</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th align="right">点数 <span class="tex">N</span></th>
+<th align="right">外推点中误差</th>
+<th align="right">相对原始中误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">2</td>
+<td align="right">1.5811</td>
+<td align="right">158.11%</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">1.2076</td>
+<td align="right">120.76%</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">1.0247</td>
+<td align="right">102.47%</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">0.9083</td>
+<td align="right">90.83%</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">0.8252</td>
+<td align="right">82.52%</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right">0.7113</td>
+<td align="right">71.13%</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right">0.6348</td>
+<td align="right">63.48%</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td align="right">0.4476</td>
+<td align="right">44.76%</td>
+</tr>
+<tr>
+<td align="right">50</td>
+<td align="right">0.2829</td>
+<td align="right">28.29%</td>
+</tr>
+<tr>
+<td align="right">100</td>
+<td align="right">0.2000</td>
+<td align="right">20.00%</td>
+</tr>
+</tbody></table></div>
+<p>可以看到，<strong>当 <span class="tex">N\geq5</span> 时，外推点的精度已经优于单个原始测量点的精度。</strong></p>
+<p>其中 <span class="tex">N=2</span> 时，就是你上一个问题的结果：</p>
+<div class="tex">\sigma_P=\sqrt{2.5}\sigma\approx1.5811\sigma</div>
+<h4>二、公式推导</h4>
+<p>为方便计算，以第一个点为里程起点，设各点的里程为</p>
+<div class="tex">x_i=id,\qquad i=0,1,\ldots,N-1</div>
+<p>拟合直线方程</p>
+<div class="tex">y=ax+b</div>
+<p>观测模型为</p>
+<div class="tex">y_i=ax_i+b+\varepsilon_i</div>
+<p>其中</p>
+<div class="tex">E(\varepsilon_i)=0,\qquad
+\operatorname{Var}(\varepsilon_i)=\sigma^2</div>
+<h5>1. 最小二乘拟合</h5>
+<p>拟合直线可以写成</p>
+<div class="tex">\hat y(x)=\bar y+\hat a(x-\bar x)</div>
+<p>其中</p>
+<div class="tex">\bar x=\frac{N-1}{2}d</div>
+<div class="tex">\hat a=
+\frac{\sum_{i=0}^{N-1}(x_i-\bar x)y_i}
+{\sum_{i=0}^{N-1}(x_i-\bar x)^2}</div>
+<p>根据最小二乘法的误差传播公式，拟合直线上任意位置的方差为</p>
+<div class="tex">\boxed{
+\operatorname{Var}(\hat y(x))
+=
+\sigma^2\left[
+\frac1N+
+\frac{(x-\bar x)^2}
+{\sum_{i=0}^{N-1}(x_i-\bar x)^2}
+\right]
+}</div>
+<p>这个公式有非常直观的几何意义：</p>
+<ul>
+<li>第一项是直线整体平移产生的误差。</li>
+<li>第二项是直线方向偏差产生的误差。</li>
+</ul>
+<p>距离点列中心越远，方向误差的影响就越大。</p>
+<h5>2. 计算等间距点的离差平方和</h5>
+<p>由于各点等间距分布，</p>
+<div class="tex">\begin{aligned}
+\sum_{i=0}^{N-1}(x_i-\bar x)^2
+&amp;=d^2\sum_{i=0}^{N-1}
+\left(i-\frac{N-1}{2}\right)^2\\
+&amp;=\frac{N(N^2-1)}{12}d^2
+\end{aligned}</div>
+<h5>3. 计算外推点的位置</h5>
+<p>最后一个点的里程为</p>
+<div class="tex">x_{N-1}=(N-1)d</div>
+<p>向外延伸半个间距，得到</p>
+<div class="tex">x_P=\left(N-\frac12\right)d</div>
+<p>它距离点列中心的距离为</p>
+<div class="tex">x_P-\bar x=\frac N2d</div>
+<h5>4. 代入误差公式</h5>
+<div class="tex">\begin{aligned}
+\sigma_P^2
+&amp;=\sigma^2\left[
+\frac1N+
+\frac{\frac{N^2}{4}d^2}
+{\frac{N(N^2-1)}{12}d^2}
+\right]\\
+&amp;=\sigma^2\left[
+\frac1N+\frac{3N}{N^2-1}
+\right]\\
+&amp;=\sigma^2\frac{4N^2-1}{N(N^2-1)}
+\end{aligned}</div>
+<p>因此得到</p>
+<div class="tex">\boxed{
+\sigma_P=\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}
+}</div>
+<p>值得注意的是，<strong>间距 <span class="tex">d</span> 被消掉了</strong>。因为间距增大虽然提高了方向估计的精度，但外推距离也同比例增大了。</p>
+<h4>三、推广到任意外推距离</h4>
+<p>如果向外延伸 <span class="tex">kd</span>，那么可以得到更一般的公式：</p>
+<div class="tex">\boxed{
+\sigma_P
+=
+\sigma\sqrt{
+\frac1N+
+\frac{3(N-1+2k)^2}{N(N^2-1)}
+}
+}</div>
+<p>其中：</p>
+<ul>
+<li><span class="tex">k=0</span>：拟合线段的末端点。</li>
+<li><span class="tex">k=0.5</span>：向外延伸半个间距。</li>
+<li><span class="tex">k=1</span>：向外延伸一个间距。</li>
+<li><span class="tex">k=2</span>：向外延伸两个间距。</li>
+</ul>
+<p>例如 <span class="tex">N=10</span> 时：</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>外推距离</th>
+<th align="right">中误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点列中心</td>
+<td align="right"><span class="tex">0.3162\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">0</span></td>
+<td align="right"><span class="tex">0.5878\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">0.5d</span></td>
+<td align="right"><span class="tex">0.6348\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">d</span></td>
+<td align="right"><span class="tex">0.6831\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">2d</span></td>
+<td align="right"><span class="tex">0.7824\sigma</span></td>
+</tr>
+<tr>
+<td><span class="tex">5d</span></td>
+<td align="right"><span class="tex">1.0927\sigma</span></td>
+</tr>
+</tbody></table></div>
+<h4>四、对于实际二维坐标测量，需要注意</h4>
+<p>如果你测量的是二维坐标</p>
+<div class="tex">P_i=(X_i,Y_i)</div>
+<p>且 <span class="tex">X,Y</span> 坐标均存在测量误差，那么需要区分拟合方式。</p>
+<p><strong>方式一：利用已知等间距条件进行参数化最小二乘拟合。</strong></p>
+<div class="tex">\mathbf P_i=\mathbf A+i\mathbf B+\boldsymbol\varepsilon_i</div>
+<p>外推点为</p>
+<div class="tex">\hat{\mathbf P}_P=\hat{\mathbf A}
++\left(N-\frac12\right)\hat{\mathbf B}</div>
+<p>这种方式下，上述误差公式对两个坐标分量分别精确成立，对点位中误差也具有相同的放大系数。这里没有额外强制 <span class="tex">\|\mathbf B\|=d</span>。</p>
+<p><strong>方式二：采用正交最小二乘法（TLS、PCA）拟合直线，然后将最后一个实测点投影到拟合直线上，再延伸固定距离 <span class="tex">d/2</span>。</strong></p>
+<p>这种情况下，在测量误差相对间距很小时，若每个坐标的中误差均为 <span class="tex">\sigma</span>，一阶近似为</p>
+<div class="tex">\begin{cases}
+\displaystyle \sigma_{\perp}
+\approx\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}\\[8pt]
+\displaystyle \sigma_{\parallel}\approx\sigma
+\end{cases}</div>
+<p>即横向精度随点数增加而提高，纵向精度仍然受最后一个实测点的影响。</p>
+<p><strong>因此，如果你是在做之前提到的多段线识别、直线段提取及延伸，并且主要关心外推点偏离真实直线的距离，那么直接使用本文的横向误差公式即可。</strong></p>
 <h2>8　把旧问题接回前四卷</h2>
 <div class="table"><table>
 <thead>
