@@ -22,7 +22,7 @@
 <p>仍待决定的是关系能否独立成为对象、如何表达变量绑定，以及验证内核接受哪些原始推理规则。可先用同一例子检验两种方案能否描述声明、应用、断言和证明。Lean 中策略生成证明项，内核检查证明项，检查的结论依赖声明的前提。</p>
 <h3>从泛型表达式到群</h3>
 <p>给定集合 <span class="tex">S</span> 及运算 <span class="tex">S\times S\to S</span>，结合律给出半群，再指定双侧单位元得到幺半群，再要求每个元素有双侧逆元得到群。交换律须另证。把交换律双向反复应用会循环，可以按固定次序排列项。</p>
-<p>有限集合可以遍历三元组验证结合律。无限集合上抽样只能发现反例。数学可数性只要求存在相应的枚举或单射，<code>IEnumerable&amp;lt;T&gt;</code> 接口本身不保证遍历完备、无重复或每一步终止。</p>
+<p>有限集合可以遍历三元组验证结合律。无限集合上抽样只能发现反例。数学可数性只要求存在相应的枚举或单射，<code>IEnumerable&lt;T&gt;</code> 接口本身不保证遍历完备、无重复或每一步终止。</p>
 <h3>多项式和群表示</h3>
 <p><span class="tex">R^{\mathbb N}</span> 是所有从自然数到 <span class="tex">R</span> 的映射。普通多项式要求系数序列只有有限个非零项，乘法为 <span class="tex">(ab)_n=\sum_{k=0}^na_kb_{n-k}</span>。在 <span class="tex">\mathbb F_2</span> 上 <span class="tex">X^2-X</span> 在每个元素上取零，却有非零系数。这又给出了两种相等关系。</p>
 <p>群表示是同态 <span class="tex">\rho:G\to GL(V)</span>。例如循环群 <span class="tex">\mathbb Z/4</span> 的生成元可以作用为平面旋转 <span class="tex">90^\circ</span>，四次复合回到恒等。表示允许不同群元素作用相同，单射表示称为忠实表示。</p>

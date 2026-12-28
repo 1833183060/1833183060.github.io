@@ -12,19 +12,18 @@
 </nav></header>
 <main class="wrap reading">
    <aside><details open><summary>黎曼曲面 36 课 · 36 篇</summary><div><a class="item " href="rs-01.html"><em>01</em><span>黎曼曲面与局部坐标</span></a><a class="item " href="rs-02.html"><em>02</em><span>全纯映射与投影的分歧点</span></a><a class="item " href="rs-03.html"><em>03</em><span>覆盖与路径提升</span><i>实验</i></a><a class="item " href="rs-04.html"><em>04</em><span>解析延拓与分支割线</span></a><a class="item " href="rs-05.html"><em>05</em><span>把两张割开的平面粘成一张曲面</span></a><a class="item " href="rs-06.html"><em>06</em><span>对数的无穷多层</span><i>实验</i></a><a class="item " href="rs-07.html"><em>07</em><span>黎曼–赫尔维茨公式与种数</span></a><a class="item here" href="rs-08.html"><em>08</em><span>全纯函数与亚纯函数</span></a><a class="item " href="rs-09.html"><em>09</em><span>零点、极点与除子</span></a><a class="item " href="rs-10.html"><em>10</em><span>黎曼–罗赫定理</span></a><a class="item " href="rs-11.html"><em>11</em><span>全纯微分、局部原函数与周期</span></a><a class="item " href="rs-12.html"><em>12</em><span>从两个周期到复环面</span></a><a class="item " href="rs-13.html"><em>13</em><span>椭圆函数与椭圆积分的反演</span></a><a class="item " href="rs-14.html"><em>14</em><span>同一种数可以有不同复结构</span></a><a class="item " href="rs-15.html"><em>15</em><span>模空间与基本域</span></a><a class="item " href="rs-16.html"><em>16</em><span>一致化定理与万有覆盖</span></a><a class="item " href="rs-17.html"><em>17</em><span>用双曲八边形粘出种数二的曲面</span></a><a class="item " href="rs-18.html"><em>18</em><span>基本群记录闭路的次序</span></a><a class="item " href="rs-19.html"><em>19</em><span>第一同调群与周期向量</span></a><a class="item " href="rs-20.html"><em>20</em><span>雅可比簇与阿贝尔–雅可比映射</span></a><a class="item " href="rs-21.html"><em>21</em><span>阿贝尔定理与直线交点</span></a><a class="item " href="rs-22.html"><em>22</em><span>雅可比反演</span></a><a class="item " href="rs-23.html"><em>23</em><span>完全线性系与反演的全部解</span></a><a class="item " href="rs-24.html"><em>24</em><span>Picard 群</span></a><a class="item " href="rs-25.html"><em>25</em><span>线丛、局部基底与除子 <span class="tex">2O</span></span></a><a class="item " href="rs-26.html"><em>26</em><span>典范线丛</span></a><a class="item " href="rs-27.html"><em>27</em><span>典范映射</span></a><a class="item " href="rs-28.html"><em>28</em><span>超椭圆曲面与典范嵌入</span></a><a class="item " href="rs-29.html"><em>29</em><span>用更高次数的除子嵌入曲面</span></a><a class="item " href="rs-30.html"><em>30</em><span>正规化与奇点</span></a><a class="item " href="rs-31.html"><em>31</em><span>亚纯函数域</span></a><a class="item " href="rs-32.html"><em>32</em><span>绕行作用与覆盖变换</span></a><a class="item " href="rs-33.html"><em>33</em><span>伽罗瓦闭包</span></a><a class="item " href="rs-34.html"><em>34</em><span>商曲面与中间覆盖</span></a><a class="item " href="rs-35.html"><em>35</em><span>稳定子与分歧指数</span></a><a class="item " href="rs-36.html"><em>36</em><span>赫尔维茨上界与克莱因四次曲线</span></a></div></details></aside>
-   <article>
-   <div class="eyebrow"><a href="index.html#riemann">黎曼曲面 36 课</a>　/　08 </div>
-   <h1>全纯函数与亚纯函数</h1>
-   <p>紧致曲面上，复值全纯函数的模一定达到最大值。最大模原理使函数在最大点附近为常数，恒等定理将这个结论推广到整张连通曲面。</p>
+   <article class="lesson">
+   <div class="eyebrow"><a href="index.html#riemann">黎曼曲面 36 课</a>　/　08　<a href="riemann.html">合订本</a>　<a href="riemann.html#notation">记号约定</a> </div>
+   <h2>第二篇　从分歧到椭圆积分</h2>
+<h3>第 8 课　全纯函数与亚纯函数</h3>
+<p>紧致曲面上，复值全纯函数的模一定达到最大值。最大模原理使函数在最大点附近为常数，恒等定理将这个结论推广到整张连通曲面。</p>
 <p>亚纯函数允许孤立的极点。若 <span class="tex">t(P)=0</span> 且 <span class="tex">f=t^{-m}a(t)</span>，其中 <span class="tex">a</span> 全纯、<span class="tex">a(0)\ne0</span>、<span class="tex">m&gt;0</span>，就说 <span class="tex">P</span> 是 <span class="tex">m</span> 阶极点。把值域换成 <span class="tex">\mathbb P^1</span> 后，目标坐标 <span class="tex">1/f=t^m/a(t)</span> 在 <span class="tex">P</span> 全纯，局部映射次数为 <span class="tex">m</span>。</p>
-<p>球面上的 <span class="tex">z</span> 在无穷远处写作 <span class="tex">1/t</span>，故为一阶极点。在<a href="rs-07.html">第 7 课</a>的 <span class="tex">E:y^2=x(x-1)(x-2)</span> 上，取 <span class="tex">v=1/x</span>、<span class="tex">u=y/x^2</span>，令 <span class="tex">B=(1-v)(1-2v)</span>，则</p>
+<p>球面上的 <span class="tex">z</span> 在无穷远处写作 <span class="tex">1/t</span>，故为一阶极点。在上例的 <span class="tex">E</span> 上令 <span class="tex">B=(1-v)(1-2v)</span>，则</p>
 <div class="tex">x=\frac{B}{u^2},\qquad y=\frac{B^2}{u^3},\qquad B(O)=1.</div>
 <p>所以 <span class="tex">x,y</span> 在 <span class="tex">O</span> 的极点分别为二阶和三阶。它们在有限部分都全纯。</p>
 
 
-   <section class="quiz"><b>自测</b><p>在 <span class="tex">O</span> 处，<span class="tex">x/y</span> 有零点还是极点？</p>
-<details><summary>提示与解答</summary><p>阶数为 <span class="tex">-2-(-3)=1</span>，是一阶零点。</p>
-</details></section>
+
 
    <nav class="turn"><a href="rs-07.html"><small>← 上一篇</small>黎曼–赫尔维茨公式与种数</a><a href="rs-09.html"><small>下一篇 →</small>零点、极点与除子</a></nav></article></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

@@ -90,11 +90,11 @@ article .katex{font-size:1.12em}
 span.tex{max-width:100%;display:inline-block;overflow-x:auto;overflow-y:hidden;vertical-align:middle;line-height:1.75}
 article a:not(.studio),summary{color:var(--blue)}
 article a:hover{text-decoration:underline}
-article .lab,.quiz,.turn{margin:30px 0}
+article .lab,.turn{margin:30px 0}
 .jump{float:right}
 .studio{font-size:15px}
-.quiz{padding:18px 24px;border-left:3px solid var(--blue);background:var(--mint)}
-.also,.turn{font-size:15px}
+
+.turn{font-size:15px}
 .turn{justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:24px}
 .turn small{display:block}
 .turn a:last-child{text-align:right}
@@ -151,3 +151,15 @@ article h3{font-size:19px}
 article .katex-display>.katex{text-align:left}
 footer.wrap{font-size:12px}
 }
+
+.book{max-width:820px;margin:44px auto}
+.book [id]{scroll-margin-top:25px}
+.book h3[id]{font-size:clamp(22px,3vw,28px)}
+.lesson .eyebrow{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;letter-spacing:0}
+.lesson .jump{margin-left:auto}
+.lesson h2:first-of-type{font-size:18px;margin:18px 0 4px;color:var(--muted)}
+.lesson h2:first-of-type+h3{font-size:clamp(26px,3.3vw,36px);margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+article figure{margin:26px 0;text-align:center}
+article figure img{max-width:100%;height:auto}
+article figcaption{color:var(--muted);font-size:15px}
+.group>p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
