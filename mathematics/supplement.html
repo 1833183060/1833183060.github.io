@@ -5537,7 +5537,7 @@ m_C
 <h3>怎样把相切条件放进拟合？</h3>
 <p>假设采样点已经按行进方向排列，而且多段线在同一平面内。这个问题可以做成<strong>曲率分段 + 相切约束拟合</strong>。先快速找出可能的换段区域，再用原始点拟合每段的几何参数和实际接点。</p>
 <p>RDP 有时会在很直的一段中间选折点。这里更合适的分段依据是<strong>切线方向沿里程的变化率</strong>。直线接圆弧时，切线方向连续，但变化率从 <span class="tex">0</span> 变为 <span class="tex">\pm 1/R</span>。先按曲率变化找候选接点、再通过几何拟合细化，是已有的直线与圆弧分段思路。</p>
-<p>参见<a href="https://www.sciencedirect.com/science/article/pii/0262885695010424">平面曲线的直线段与圆弧分割研究</a>。离散样本先给出候选区间，接点可以落在相邻两个采样点之间。若一开始就把它钉在某个顶点上，后面即使半径拟合得很准，接点也可能仍差半个采样间距。</p>
+<p>参见<a href="https://openalex.org/works/W1995510700">平面曲线的直线段与圆弧分割研究</a>。离散样本先给出候选区间，接点可以落在相邻两个采样点之间。若一开始就把它钉在某个顶点上，后面即使半径拟合得很准，接点也可能仍差半个采样间距。</p>
 <h4>快速扫描，找出候选换段区域</h4>
 <p>沿采样点建立里程 <span class="tex">s</span>。有原始采样里程就直接用。如果只有坐标，可用累计弦长作初值。采样很密、点间距又接近定位误差时，先按距离抽稀再建立粗略里程，避免把逐点抖动累计成长度。</p>
 <p>每隔一段里程，用附近一个<strong>固定物理长度</strong>的窗口做二维正交直线拟合，取主方向作为切线方向，方向符号按点序统一。对角度做展开，再在局部窗口内估计 <span class="tex">\theta</span> 对 <span class="tex">s</span> 的斜率。</p>
@@ -5581,7 +5581,7 @@ m_C
 <li>下一段直接继承上一段的终点和终点切向。优化时调整段长、圆弧曲率以及整组的起始位置和方向，使采样点到对应<strong>有限线段或有限圆弧</strong>的距离尽量小。接点附近的点可以随接点移动重新归段，并保持沿线顺序。</li>
 </ul>
 <p>这样，相切由参数化直接保证，切点坐标可以落在两个采样点之间。相邻共线直线直接合并。如果圆弧与圆弧也保证相切，可用同样的方式连接，只需允许曲率从一个非零值跳到另一个。若圆弧之间允许折角，则保留切线方向突变这一类接点。</p>
-<p>在接点 <span class="tex">P</span> 取公共单位切向 <span class="tex">T</span> 及其左法向 <span class="tex">N</span>。两段有向曲率为 <span class="tex">\kappa_1,\kappa_2\ne0</span> 时，圆心分别是 <span class="tex">P+N/\kappa_1</span> 与 <span class="tex">P+N/\kappa_2</span>。所以两圆心与接点共线，但还须检查两段行进方向一致。若 <span class="tex">\kappa_1=-\kappa_2</span>，圆心分居两侧，曲线仍能平滑接上。这个几何检验对应<a href="https://www.sciencedirect.com/science/article/pii/S0010448504000983">分段圆弧的切向连续条件</a>。</p>
+<p>在接点 <span class="tex">P</span> 取公共单位切向 <span class="tex">T</span> 及其左法向 <span class="tex">N</span>。两段有向曲率为 <span class="tex">\kappa_1,\kappa_2\ne0</span> 时，圆心分别是 <span class="tex">P+N/\kappa_1</span> 与 <span class="tex">P+N/\kappa_2</span>。所以两圆心与接点共线，但还须检查两段行进方向一致。若 <span class="tex">\kappa_1=-\kappa_2</span>，圆心分居两侧，曲线仍能平滑接上。这个几何检验对应<a href="https://www.cosy.sbg.ac.at/~held/projects/apx/apx.html">分段圆弧的切向连续条件</a>。</p>
 <h4>点很多时，把精算集中在接点附近</h4>
 <ul>
 <li><strong>粗扫用抽稀点。</strong> 滑动窗口的直线拟合可以维护 <span class="tex">\sum x,\sum y,\sum x^2,\sum xy,\sum y^2</span>，窗口进出点时增量更新。固定几种窗口尺度，粗扫可做到线性时间。</li>

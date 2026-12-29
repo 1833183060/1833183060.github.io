@@ -2566,7 +2566,7 @@ example (φ : A →+* B) (q : PrimeSpectrum B) :
 }</div>
 <p>Lean 的类型系统直接体现了 <code>Spec</code> 的反变性。</p>
 <p>mathlib 还提供更完整的概形态射构造 <code>AlgebraicGeometry.Spec.map</code>，它不只是素理想之间的集合映射，还包含结构层的映射。</p>
-<p>把 <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Spec.html#AlgebraicGeometry.Spec.map_apply">mathlib 的 <code>Spec.map_apply</code></a> 展开，点的像正是 <code>PrimeSpectrum.comap</code>。取 <span class="tex">k[t]\to k[x]</span>，<span class="tex">t\mapsto x^2</span>，素理想 <span class="tex">(x-2)</span> 的逆像由满足 <span class="tex">f(4)=0</span> 的多项式组成，即 <span class="tex">(t-4)</span>。结构层上的方向则是从目标点的局部环向源点的局部环，<span class="tex">t</span> 在那里仍被送到 <span class="tex">x^2</span>。</p>
+<p>把 <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Scheme.html#AlgebraicGeometry.Spec.map_apply">mathlib 的 <code>Spec.map_apply</code></a> 展开，点的像正是 <code>PrimeSpectrum.comap</code>。取 <span class="tex">k[t]\to k[x]</span>，<span class="tex">t\mapsto x^2</span>，素理想 <span class="tex">(x-2)</span> 的逆像由满足 <span class="tex">f(4)=0</span> 的多项式组成，即 <span class="tex">(t-4)</span>。结构层上的方向则是从目标点的局部环向源点的局部环，<span class="tex">t</span> 在那里仍被送到 <span class="tex">x^2</span>。</p>
 <h4>怎样对照数学定义与类型</h4>
 <p>我们可以逐步用 Lean 表示整个概形论的基本结构：</p>
 <div class="table"><table>
