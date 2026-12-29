@@ -16,14 +16,17 @@
    <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <a class="target" id="sec-18-0-1"></a>
 <h1>18.0.1 第18讲：对数的 Riemann 曲面与覆盖空间</h1>
-   <a class="target" id="sec-18-1-1"></a>
+   <a class="target" id="sec-18-0-2"></a>
+<a class="target" id="sec-18-1-1"></a>
 <h2>18.1.1 对数的多值性</h2>
 <p>若</p>
 <div class="tex">z=\rho e^{i\theta},</div>
 <p>则所有对数值为</p>
 <div class="tex">\ln\rho+i(\theta+2\pi k),
 \qquad k\in\mathbb Z.</div>
-<p>绕原点一圈，连续对数值增加 <span class="tex">2\pi i</span>。</p>
+<p>沿用第 17 讲的两张纸。左纸上的点取为 <span class="tex">z(t)=e^{it}</span>。这回右边的规则改成 <span class="tex">e^w=z</span>，起点取 <span class="tex">w(0)=0</span>。写 <span class="tex">w=u+iv</span>，其中 <span class="tex">u,v</span> 为实数。因为 <span class="tex">e^{u+iv}=e^u(\cos v+i\sin v)</span>，比较模和辐角，得到 <span class="tex">u=0</span>、<span class="tex">v-t\in2\pi\mathbb Z</span>。由连续性可知，这个整数保持不变，于是 <span class="tex">w(t)=it</span>。</p>
+<p>第一圈走完，右纸上的点从 <span class="tex">0</span> 走到 <span class="tex">2\pi i</span>。走完第二圈就到了 <span class="tex">4\pi i</span>。上一讲平方根只需再走一圈就复原，而对数每转一圈就向上平移相同的距离。若先逆时针走一圈，再顺时针原路返回，两个增量就互相抵消。</p>
+<p><strong>每次直接按计算器上的主值键会怎样？</strong> 假定它把角度放在 <span class="tex">(-\pi,\pi]</span> 中。接近负实轴时，上侧的角度接近 <span class="tex">\pi</span>，下侧的角度接近 <span class="tex">-\pi</span>。两次输入几乎重合，输出却相差接近 <span class="tex">2\pi i</span>。沿路延拓要求下侧的角度继续增大，越过 <span class="tex">\pi</span>。主值记录当前位置，连续延拓还保留此前选过的分支。</p>
 <a class="target" id="sec-18-2-1"></a>
 <h2>18.2.1 不存在全局全纯对数</h2>
 <p>若 <span class="tex">L</span> 在 <span class="tex">\mathbb C^\times</span> 上满足 <span class="tex">e^{L(z)}=z</span>，求导得</p>
@@ -127,12 +130,15 @@ z_0(1+\xi(z))\\
 z.
 \end{aligned}</div>
 <p>所以 <span class="tex">L</span> 是在 <span class="tex">U</span> 上显式构造的全纯对数分支。</p>
+<p><strong>用路径积分也能构造同一个局部分支。</strong> 在任意非零点 <span class="tex">p</span> 周围取圆盘 <span class="tex">B=D(p,|p|/2)</span>，选一个 <span class="tex">w_0</span> 使 <span class="tex">e^{w_0}=p</span>。沿盘内路径定义</p>
+<div class="tex">L(z)=w_0+\int_p^z\frac{d\zeta}{\zeta},\qquad z\in B.</div>
+<p>由于被积函数在圆盘上有原函数，积分与路径无关。由 <span class="tex">L'(z)=1/z</span> 可知 <span class="tex">(ze^{-L(z)})'=0</span>，在 <span class="tex">p</span> 处值为 <span class="tex">1</span>，故 <span class="tex">e^{L(z)}=z</span>。取 <span class="tex">p=z_0</span>、<span class="tex">w_0=\ell_0</span>，这两种方法在同一个圆盘上给出了相同的函数，因为它们有相同的导数和起始值。</p>
 <p>对每个整数 <span class="tex">k\in\mathbb Z</span>，定义</p>
 <div class="tex">V_k
 :=
 \{L(z)+2\pi i k:z\in U\}.</div>
-<p>若 <span class="tex">k\neq\ell</span>，则 <span class="tex">V_k\cap V_\ell=\varnothing</span>。</p>
-<p>并且</p>
+<p>若 <span class="tex">k\neq\ell</span>，则 <span class="tex">V_k\cap V_\ell=\varnothing</span>。为什么不重叠？若两层有公共点，取指数先得到相同的 <span class="tex">z</span>，再减去相同的 <span class="tex">L(z)</span>，就得到相同的 <span class="tex">k</span>。每层是开集，因为 <span class="tex">L</span> 全纯且非常值。反过来，任何满足 <span class="tex">e^w=z\in U</span> 的 <span class="tex">w</span> 与 <span class="tex">L(z)</span> 都只相差 <span class="tex">2\pi i</span> 的整数倍。</p>
+<p>所以</p>
 <div class="tex">\boxed{
 \exp^{-1}(U)
 =
@@ -149,7 +155,8 @@ z.
 <p>是无限层覆盖映射。</p>
 <p>又因为</p>
 <div class="tex">\exp'(w)=e^w\neq0</div>
-<p>对每个 <span class="tex">w\in\mathbb C</span> 成立，所以在每个点它都是局部双全纯映射，没有平方根映射 <span class="tex">w\mapsto w^2</span> 在 <span class="tex">w=0</span> 那样的分歧点。</p>
+<p>对每个 <span class="tex">w\in\mathbb C</span> 成立，所以它在每一点附近都是双全纯的，不会出现平方映射 <span class="tex">w\mapsto w^2</span> 在 <span class="tex">w=0</span> 处那样的分歧点。</p>
+<p>这就是说，一个小邻域的原像分成了许多层，每一层都完整地覆盖这个邻域。在曲面 <span class="tex">X_{\log}=\{(z,w):e^w=z\}</span> 上用 <span class="tex">w</span> 作坐标，第一投影就写成这个指数映射。</p>
 <a class="target" id="sec-18-4-1"></a>
 <h2>18.4.1 单连通区域上的全纯对数</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C^\times</span> 是单连通区域。函数 <span class="tex">z\mapsto1/z</span> 在 <span class="tex">U</span> 上全纯，因此存在全纯原函数 <span class="tex">A:U\to\mathbb C</span> 满足</p>
@@ -166,6 +173,8 @@ z.
 <p>所以 <span class="tex">L</span> 是 <span class="tex">U</span> 上的全纯对数分支。</p>
 <p>若 <span class="tex">L_1,L_2</span> 是同一连通区域上的两个全纯对数分支，则 <span class="tex">e^{L_1-L_2}=1</span>，故 <span class="tex">L_1-L_2</span> 的值落在离散集 <span class="tex">2\pi i\mathbb Z</span> 中。因为 <span class="tex">L_1-L_2</span> 连续而 <span class="tex">U</span> 连通，所以存在固定 <span class="tex">k\in\mathbb Z</span> 使</p>
 <div class="tex">\boxed{L_1-L_2=2\pi i k.}</div>
+<p><strong>什么时候能在整个区域选一支？</strong> 对区域 <span class="tex">U\subseteq\mathbb C^\times</span>，如果有全纯 <span class="tex">L:U\to\mathbb C</span> 满足 <span class="tex">e^L=z</span>，求导得 <span class="tex">L'=1/z</span>，所以每条分段光滑闭路上的 <span class="tex">1/z</span> 积分都为零。反过来，若这些积分全为零，就可以把第 18.3.2 节中从 <span class="tex">p</span> 积到 <span class="tex">z</span> 的构造直接用在整个 <span class="tex">U</span> 上。沿一条路径去，沿另一条路径返回，就得到一条闭路，所以两条路径的积分相同。</p>
+<p>例如 <span class="tex">D(2,1)\setminus\{2\}</span> 本身有洞，却可以沿用完整圆盘上的对数。挖去的是 <span class="tex">2</span>，小圈绕着它走时没有绕过 <span class="tex">0</span>。相反，沿穿孔平面中的单位圆逆时针积分，结果是 <span class="tex">2\pi i</span>，所以不可能在整个穿孔平面上选出这样的分支。这样就分清了单连通这个充分条件与真正要检查的积分条件。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-logarithm" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-logarithm">对数如何累积圈数</option><option value="continuation">解析延拓</option></select>

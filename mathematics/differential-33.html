@@ -31,7 +31,7 @@ d_g(p,q)
 <p>如果 <span class="tex">M</span> 连通，则任意两点之间存在分段光滑曲线，所以 <span class="tex">d_g(p,q)&lt;\infty</span>。可以证明 <span class="tex">d_g</span> 满足度量的三个公理，并且由 <span class="tex">d_g</span> 诱导的拓扑与 <span class="tex">M</span> 原来的流形拓扑相同。</p>
 <p>固定 <span class="tex">p\in M</span>。若</p>
 <div class="tex">\exp_p:\Omega\to U</div>
-<p>是正规邻域微分同胚，并且</p>
+<p>是正规邻域微分同胚，且 <span class="tex">\Omega</span> 是以 <span class="tex">0_p</span> 为中心的开球，并且</p>
 <div class="tex">q=\exp_p(v),
 \qquad
 v\in\Omega,</div>
@@ -63,6 +63,8 @@ d(\exp_p)_{r(q)u(q)}
 1.
 }</div>
 <p>距离函数在一般全局区域上可能在 <span class="tex">\operatorname{CutLocus}_p</span> 处失去光滑性，所以这些微分公式只能在避开 <span class="tex">p</span> 和割迹、且指数映射仍给出正规坐标的区域中使用。</p>
+<p><strong>为什么上一节特别要求一个完整的球？</strong> 取周长 <span class="tex">2\pi</span> 的标准单位圆，<span class="tex">p=(1,0)</span>。将切空间按逆时针单位方向与实轴等距识别，指数映射为 <span class="tex">s\mapsto(\cos s,\sin s)</span>。区间 <span class="tex">(-\pi/4,7\pi/4)</span> 关于零星形，指数映射在其上是到去掉一点的圆的微分同胚。可是 <span class="tex">s=3\pi/2</span> 对应的点沿反向弧只走 <span class="tex">\pi/2</span> 就到了。这里坐标内的径向长度为 <span class="tex">3\pi/2</span>，全局距离却是 <span class="tex">\pi/2</span>。只要求星形和可逆还不够。</p>
+<p>在满足完整小球条件的范围内，Gauss 引理给出径向单位向量对径向的内积为 <span class="tex">1</span>、对角向的内积为零。距离函数的微分对这两类输入也恰好分别读出 <span class="tex">1</span> 和 <span class="tex">0</span>，它们张成整个切空间，故上面的梯度公式成立。由此可得 <span class="tex">\|\operatorname{Gradient}_g(r)(q)\|_{g,q}=1</span>。在中心，即使在实轴上也得到 <span class="tex">|x|</span>，没有双侧导数。</p>
 <a class="target" id="sec-34"></a>
 <h1>34. 局部最短与全局最短</h1>
 <p>测地线满足：</p>
@@ -75,6 +77,7 @@ d(\exp_p)_{r(q)u(q)}
 local minimizer
 global minimizer
 </code></pre>
+<p>在单位圆上以单位速度走 <span class="tex">3\pi/2</span>。把这条路切成四段，每段长度 <span class="tex">3\pi/8</span>，每一段都是其端点之间唯一的短弧。但四段接起来不是全局最短。逐段最短只控制附近两点的距离，不能把各段最短性相加后当作整条路最短。</p>
 <hr>
 <a class="target" id="sec-35"></a>
 <h1>35. 完备性与 Hopf–Rinow 定理</h1>
@@ -85,11 +88,13 @@ global minimizer
 <p>对应的测地线都能定义在：</p>
 <div class="tex">(-\infty,\infty),</div>
 <p>则称 <span class="tex">M</span> 测地完备。</p>
+<p>测地完备要求每一个初值的解都能延长到所有实数时间。开单位圆盘取欧氏度量，从圆心沿第一轴以单位速度出发，最大参数区间为 <span class="tex">(-1,1)</span>，到边界时没有可延拓的流形点。若把边界换成一张坐标图的边界，曲线可能只需换图，所以检验时必须看整个流形。</p>
 <a class="target" id="sec-35-2"></a>
 <h2>35.2. 度量完备</h2>
 <p>若度量空间：</p>
 <div class="tex">(M,d)</div>
 <p>中任意 Cauchy 序列都收敛于 <span class="tex">M</span> 内，则称 <span class="tex">(M,d)</span> 完备。</p>
+<p>同一个开圆盘上取 <span class="tex">p_n=(1-1/n,0)</span>。各点之间可用直线段连接，黎曼距离等于欧氏距离，故这是一列 Cauchy 点列。它唯一可能的欧氏极限是 <span class="tex">(1,0)</span>，已不属于圆盘。这里可以看见有限时间离开流形和 Cauchy 列没有极限之间的联系。</p>
 <a class="target" id="sec-35-3"></a>
 <h2>35.3. Hopf–Rinow 定理</h2>
 <p>设 <span class="tex">(M,g)</span> 是<strong>连通、有限维、无边界</strong>的黎曼流形，<span class="tex">d_g</span> 是由 <span class="tex">g</span> 诱导的黎曼距离。则下列条件等价：</p>
@@ -104,6 +109,10 @@ global minimizer
 </ol>
 <p>此外，只要这些等价条件成立，则任意 <span class="tex">p,q\in M</span> 之间存在一条长度等于 <span class="tex">d_g(p,q)</span> 的测地线段。</p>
 <p>这里第 4 条中的“闭”指黎曼距离诱导的度量拓扑中的闭子集。</p>
+<p>先证明其中一个方向。若距离完备而一条常速测地线的最大右端点 <span class="tex">b</span> 有限，速率为 <span class="tex">c</span>，则</p>
+<div class="tex">d_g(\gamma(s),\gamma(t))\le c|s-t|.</div>
+<p>所以 <span class="tex">t\uparrow b</span> 时存在极限 <span class="tex">q\in M</span>。取 <span class="tex">q</span> 附近一张图，在紧含于图内的小闭邻域上，度量矩阵有统一的正下界，常速便给出坐标速度的统一上界。Christoffel 系数有界，测地线方程又给出坐标加速度的统一上界。于是坐标速度也有极限。在 <span class="tex">b</span> 处以极限位置、极限速度为初值继续解方程，就能越过 <span class="tex">b</span>，矛盾。反向时间同理。</p>
+<p>其余等价关系和最短道路的存在性在此使用 Hopf–Rinow 定理。存在不含唯一性，例如圆球的对踵点之间有无穷多条最短半圆。</p>
 <hr>
 <a class="target" id="sec-36"></a>
 <h1>36. 为什么测地线会失去最短性</h1>
@@ -117,6 +126,7 @@ global minimizer
 <p>不再可逆。</p>
 <p>这与共轭点有关。</p>
 <p>理解这两个机制，是进入割点、Jacobi 场和第二变分的关键。</p>
+<p>先分清两种问题。若只让初方向稍作改变，终点在一阶上是否能分开？这由指数映射的微分检测。若允许寻找另一条走法，甚至绕到圆柱背面，是否能得到同样短或更短的路？这需要比较不同路径的总长度。在球面上两种现象可以同时发生，在平坦圆柱上却会分开。</p>
 <hr>
 <a class="target" id="sec-37"></a>
 <h1>37. 测地线变分与 Jacobi 场</h1>
@@ -139,6 +149,9 @@ J(t)
 \in T_{\gamma(t)}M.
 }</div>
 <p>由测地线变分产生的这种向量场称为 Jacobi field。</p>
+<p>在单位球面上取</p>
+<div class="tex">F(s,t)=(\sin t\cos s,\sin t\sin s,\cos t).</div>
+<p>固定 <span class="tex">s</span> 得到一条从北极出发的单位速度经线。在 <span class="tex">s=0</span> 求参数偏导，<span class="tex">J(t)</span> 的环境代表是 <span class="tex">(0,\sin t,0)</span>。这支场在北极为零，在赤道长度为 <span class="tex">1</span>，到南极又为零。两条经线上相同时间的点怎样随初始角度变化，正是这支向量场给出的一阶信息。</p>
 <a class="target" id="sec-37-2"></a>
 <h2>37.2. Jacobi 方程</h2>
 <p>使用第 15.2 节给出的 Riemann 曲率算子定义，对 geodesic variation 的变分场计算得到</p>
@@ -156,6 +169,11 @@ R(J,\frac{d\gamma}{dt})\frac{d\gamma}{dt}
 \frac{DJ}{dt}
 \right).</div>
 <p>反过来，沿给定测地线的每个 Jacobi field 局部都可以由某个测地线变分产生。</p>
+<p>沿变分记 <span class="tex">T=\frac{\partial F}{\partial t}</span>、<span class="tex">S=\frac{\partial F}{\partial s}</span>。对测地方程 <span class="tex">\frac{DT}{dt}=0</span> 沿 <span class="tex">s</span> 求导。用第 15.2 节的曲率约定和参数方向可交换性，</p>
+<div class="tex">0=\frac D{ds}\frac{DT}{dt}
+=\frac D{dt}\frac{DT}{ds}+R(S,T)T
+=\frac{D^2S}{dt^2}+R(S,T)T.</div>
+<p>最后一步由无挠性将 <span class="tex">\frac{DT}{ds}</span> 换成 <span class="tex">\frac{DS}{dt}</span>。限制到 <span class="tex">s=0</span> 就得到 Jacobi 方程。这一步的曲率项顺序也决定了正曲率模型中出现正弦还是双曲正弦。</p>
 <hr>
 <a class="target" id="sec-38"></a>
 <h1>38. Jacobi 方程的几何意义</h1>
@@ -167,7 +185,7 @@ R(J,\frac{d\gamma}{dt})\frac{d\gamma}{dt}
 <div class="tex">J(t)
 =
 A+tB.</div>
-<p>邻近平行直线之间的距离按线性方式变化。</p>
+<p>这里在沿测地线的平行标架中读取分量，<span class="tex">A,B</span> 分别是初值和初始协变导数的常分量列。邻近直线间的一阶分离向量的分量随参数仿射变化。欧氏平面内同速同向的平行直线对应 <span class="tex">B=0</span>，间距恒定。一般的长度未必线性，例如分量为 <span class="tex">(1,t)</span> 时长度是 <span class="tex">\sqrt{1+t^2}</span>。</p>
 <p>在正曲率空间中，邻近测地线往往趋向重新汇聚。</p>
 <p>在负曲率空间中，邻近测地线往往更快分离。</p>
 <p>因此 Jacobi 场把：</p>
@@ -177,6 +195,13 @@ A+tB.</div>
 \text{测地线偏离}
 }</div>
 <p>直接联系起来。</p>
+<p>在常截面曲率为 <span class="tex">c</span> 的空间里，沿单位速度测地线选一支与速度垂直的平行单位场 <span class="tex">E</span>。令 <span class="tex">J(t)=f(t)E(t)</span>。常曲率公式使方程化为 <span class="tex">\frac{d^2f}{dt^2}+cf=0</span>。取 <span class="tex">f(0)=0,\ \frac{df}{dt}(0)=1</span>，得到</p>
+<div class="tex">f(t)=\begin{cases}
+\sin(\sqrt c\,t)/\sqrt c,&amp;c&gt;0,\\
+t,&amp;c=0,\\
+\sinh(\sqrt{-c}\,t)/\sqrt{-c},&amp;c&lt;0 .
+\end{cases}</div>
+<p>三者初始增长率相同，首个差别出现在 <span class="tex">t-ct^3/6+O(t^5)</span> 的三次项。平坦情形的一般解在平行标架中分量为仿射函数，长度却是这些分量平方和的平方根。若两条直线真正平行且同速同向，它们对应点的距离恒定。</p>
 <hr>
 <a class="target" id="sec-39"></a>
 <h1>39. Jacobi 场的初值</h1>
@@ -188,6 +213,7 @@ A+tB.</div>
 <p>唯一确定一个 Jacobi 场。</p>
 <p>特别地，若所有测地线从同一点 <span class="tex">p</span> 出发，则：</p>
 <div class="tex">J(0)=0.</div>
+<p>若在欧氏平面取 <span class="tex">F(s,t)=(t,s(2+3t))</span>，则 <span class="tex">J(0)</span> 的代表为 <span class="tex">(0,2)</span>，记录起点随 <span class="tex">s</span> 的位移率，<span class="tex">\frac{DJ}{dt}(0)</span> 的代表为 <span class="tex">(0,3)</span>，记录初速度的变化率。要实现一般流形上指定的初值，可先让起点沿给定初始变分方向走，再把原初速度与 <span class="tex">s</span> 倍的速度变化量之和平行移到新起点，用这些数据解测地线初值问题。由解对初值的光滑依赖得到变分，由 Jacobi 方程的唯一性得到指定的场。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-jacobi">球面测地线与共轭点</option></select>

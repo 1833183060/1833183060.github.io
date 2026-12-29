@@ -23,12 +23,21 @@
 <p>其速度向量为</p>
 <div class="tex">\gamma'(t)\in\mathbb R^n.</div>
 <p>若 <span class="tex">\gamma'(t)\neq0</span>，称曲线在该点正则。</p>
+<p>看 <span class="tex">\gamma(t)=(\cos t,\sin t)</span>，<span class="tex">0\le t\le2\pi</span>。位置是从圆心指向圆周的向量，速度 <span class="tex">\gamma'(t)=(-\sin t,\cos t)</span> 同它垂直，长度为 <span class="tex">1</span>。换成 <span class="tex">\widetilde\gamma(s)=\gamma(2s)</span>，<span class="tex">0\le s\le\pi</span>，轨迹和走向都不变，速度加倍。若不缩短区间，仍让 <span class="tex">s</span> 走到 <span class="tex">2\pi</span>，就绕了两圈。积分需要知道这条曲线怎样走过，单给一个点集不够。</p>
+<p>参数速度为零也未必表示轨迹有尖点。<span class="tex">\sigma(t)=(t^3,0)</span> 在零点速度为零，但它的像仍是一条直线段，换参数 <span class="tex">\tau\mapsto(\tau,0)</span> 就得到正则表示。</p>
 <a class="target" id="sec-16-2"></a>
 <h2>16.2 弧长</h2>
 <p>定义</p>
 <div class="tex">\boxed{
 L(\gamma)=\int_a^b\|\gamma'(t)\|\,dt.
 }</div>
+<p><strong>为什么这个积分等于内接折线长度的上确界？</strong> 对 <span class="tex">C^1</span> 曲线和任意分割 <span class="tex">a=t_0&lt;\cdots&lt;t_N=b</span>，记 <span class="tex">\Delta t_j=t_j-t_{j-1}</span>，<span class="tex">\Delta\gamma_j=\gamma(t_j)-\gamma(t_{j-1})</span>。由微积分基本定理，</p>
+<div class="tex">\|\Delta\gamma_j\|
+=\left\|\int_{t_{j-1}}^{t_j}\gamma'(s)\,ds\right\|
+\le\int_{t_{j-1}}^{t_j}\|\gamma'(s)\|\,ds.</div>
+<p>相加得到每条折线的长度都不超过积分。要反向逼近，给定 <span class="tex">\varepsilon&gt;0</span>，用速度在闭区间上的一致连续性把分割取得足够细，使同一段里任意两支速度相差不超过 <span class="tex">\varepsilon</span>。于是</p>
+<div class="tex">\|\Delta\gamma_j-\gamma'(t_{j-1})\Delta t_j\|\le\varepsilon\Delta t_j.</div>
+<p>反三角不等式表明折线长与速度模的左端点和相差不超过 <span class="tex">\varepsilon(b-a)</span>。后者随网格趋零收敛到积分，故折线长的上确界也不小于积分。两种弧长定义相合。对分段 <span class="tex">C^1</span> 曲线，在各段分别证明再相加即可。</p>
 <a class="target" id="sec-16-3"></a>
 <h2>16.3 标量场的曲线积分</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span>，设</p>
@@ -47,6 +56,9 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 <p>由上式定义；这里的 <span class="tex">ds</span> 是弧长积分记号的一部分。若希望完全使用参数 <span class="tex">t</span> 表达，则右边</p>
 <div class="tex">\int_a^b f(\gamma(t))\|\gamma'(t)\|\,dt</div>
 <p>就是完整定义，不需要把 <span class="tex">ds</span> 视为一个独立的实数变量。</p>
+<p>沿单位圆的上半圈铺一根细线，线密度为 <span class="tex">f(x,y)=1+y</span>。用 <span class="tex">\gamma(t)=(\cos t,\sin t)</span>，<span class="tex">0\le t\le\pi</span>，总质量为</p>
+<div class="tex">\int_\gamma f\,ds=\int_0^\pi(1+\sin t)\,dt=\pi+2.</div>
+<p>反向走时，参数改成 <span class="tex">\pi-t</span>，速度多出负号，取长度后负号消失。一般地，若 <span class="tex">\sigma=\gamma\circ\phi</span>，<span class="tex">\phi</span> 是两个参数区间间严格单调的 <span class="tex">C^1</span> 双射，则 <span class="tex">\|\sigma'\|=\|\gamma'(\phi)\|\,|\phi'|</span>。用一元换元公式，无论保向还是反向质量都相同。</p>
 <a class="target" id="sec-16-4"></a>
 <h2>16.4 向量场的功积分</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span>，设向量场</p>
@@ -59,6 +71,11 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 =
 \int_a^b X(\gamma(t))\cdot\gamma'(t)\,dt.
 }</div>
+<p>在同一条上半圆上取连续向量场 <span class="tex">X(x,y)=(-y,x)</span>。此时 <span class="tex">X(\gamma(t))</span> 恰好是 <span class="tex">\gamma'(t)</span>，点积恒为 <span class="tex">1</span>，功为 <span class="tex">\pi</span>。反向走时场在同一位置没有变，速度却反向了，功变成 <span class="tex">-\pi</span>。再从同一起点 <span class="tex">(-1,0)</span> 沿直径到 <span class="tex">(1,0)</span>，场与速度始终垂直，功为零。两个端点相同，沿不同路径做的功不同。</p>
+<p>把 <span class="tex">X</span> 换成 <span class="tex">\omega=-y\,dx+x\,dy</span>，每一点的 <span class="tex">\omega_p</span> 是一个线性泛函。对任意实数 <span class="tex">\Delta t</span>，都有精确等式</p>
+<div class="tex">\omega_{\gamma(t)}\bigl(\Delta t\,\gamma'(t)\bigr)
+=\Delta t\,\omega_{\gamma(t)}(\gamma'(t)).</div>
+<p>这是固定底点后的线性性。左边的输入是一支按比例放大的切向量，通常并不等于两点的弦 <span class="tex">\gamma(t+\Delta t)-\gamma(t)</span>。第 19 章将用拉回直接定义积分，无须把两者等同。</p>
 <a class="target" id="sec-16-5"></a>
 <h2>16.5 梯度场的基本定理</h2>
 <p>若</p>
@@ -74,6 +91,10 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 f(\gamma(b))-f(\gamma(a)).
 }</div>
 <p>所以保守场的曲线积分只依赖端点。</p>
+<p>这里可假定 <span class="tex">f</span> 在包含曲线的开集上为 <span class="tex">C^1</span>。若曲线分成好几段，每段的终值减初值相加，中间端点一正一负消掉，仍只剩首尾。取 <span class="tex">f(x,y)=xy</span>，则 <span class="tex">\nabla f=(y,x)</span>，从 <span class="tex">(0,0)</span> 到 <span class="tex">(1,2)</span> 应做功 <span class="tex">2</span>。沿直线 <span class="tex">(t,2t)</span> 积分得到 <span class="tex">\int_0^1 4t\,dt=2</span>。改为先沿横轴到 <span class="tex">(1,0)</span>，再竖直到 <span class="tex">(1,2)</span>，两段分别做功 <span class="tex">0</span> 和 <span class="tex">2</span>。</p>
+<p>反过来，在开且道路连通的区域内，若连续场 <span class="tex">X</span> 沿所有分段光滑路径的功只依赖端点，固定 <span class="tex">p_0</span>，令 <span class="tex">f(p)</span> 为从 <span class="tex">p_0</span> 到 <span class="tex">p</span> 的功。沿坐标轴补一小段，就有</p>
+<div class="tex">\frac{f(p+he_i)-f(p)}h=\int_0^1 X_i(p+the_i)\,dt.</div>
+<p>由连续性右端趋于 <span class="tex">X_i(p)</span>。所以 <span class="tex">f</span> 的偏导连续，第 5.5 节给出 <span class="tex">f</span> 可微并且 <span class="tex">\nabla f=X</span>。因此路径无关也能用来构造势函数。</p>
 <h3>从乘积求导到分部积分</h3>
 <h4>经典公式与边界项</h4>
 <p>**分部积分公式（integration by parts formula）**的经典形式是：</p>
@@ -107,6 +128,9 @@ uv\Big|_a^b.</div>
 uv\Big|_a^b
 -
 \int_a^b uv'\,dx.</div>
+<p>例如要算 <span class="tex">\int_0^1 xe^x\,dx</span>，令 <span class="tex">u=e^x</span>、<span class="tex">v=x</span>。这样把求导转到一次多项式上，剩余积分更简单，</p>
+<div class="tex">\int_0^1 xe^x\,dx=[xe^x]_0^1-\int_0^1 e^x\,dx=e-(e-1)=1.</div>
+<p>边界项在这里等于 <span class="tex">e</span>，不能略去。只有端点取值或支集条件保证它消失时，才可以只写带负号的积分。</p>
 <h5>多维形式</h5>
 <p>设 <span class="tex">\Omega\subset\mathbb R^n</span>，<span class="tex">u,v</span> 足够光滑，则</p>
 <div class="tex">\int_\Omega (\partial_i u)\,v\,dx
@@ -116,6 +140,7 @@ uv\Big|_a^b
 \int_\Omega u\,(\partial_i v)\,dx,</div>
 <p>其中 <span class="tex">n_i</span> 是边界外法向量的第 <span class="tex">i</span> 个分量。</p>
 <p>这实际上来自于散度定理。</p>
+<p>用第 18 章的记号，取向量场 <span class="tex">V=uv\,e_i</span>。则 <span class="tex">\operatorname{div}V=v\partial_i u+u\partial_i v</span>，而 <span class="tex">V\cdot n=uv\,n_i</span>。在有界分片光滑区域上，令 <span class="tex">u,v</span> 在闭包的邻域内为 <span class="tex">C^1</span>，应用散度定理再移项就得到上式。回到一维区间，左端外法向为 <span class="tex">-1</span>、右端为 <span class="tex">1</span>，边界项恰好是 <span class="tex">u(b)v(b)-u(a)v(a)</span>。</p>
 <h5>变分法里最常见的形式</h5>
 <p>例如</p>
 <div class="tex">\int_a^b u'(x)\,\eta'(x)\,dx.</div>
@@ -136,6 +161,24 @@ uv\Big|_a^b
 <p>设 <span class="tex">u</span> 是一个分布，<span class="tex">\varphi\in C_c^\infty(\Omega)</span> 是测试函数，那么分布导数定义为</p>
 <div class="tex">\langle \partial_i u,\varphi\rangle := -\langle u,\partial_i \varphi\rangle.</div>
 <p>这就是分布意义下的分部积分。</p>
+<p>若 <span class="tex">u</span> 是局部可积函数，先把它当成分布 <span class="tex">T_u</span>，即 <span class="tex">\langle T_u,\varphi\rangle=\int_\Omega u\varphi</span>。测试函数 <span class="tex">\varphi</span> 光滑，且在 <span class="tex">\Omega</span> 中有紧支集，因而在边界附近为零。若 <span class="tex">u</span> 还属于 <span class="tex">C^1</span>，经典分部积分恰给出</p>
+<div class="tex">\langle T_{\partial_i u},\varphi\rangle
+=-\int_\Omega u\,\partial_i\varphi
+=-\langle T_u,\partial_i\varphi\rangle.</div>
+<p>左端要求先对 <span class="tex">u</span> 求导，右端只需要把 <span class="tex">u</span> 与一个光滑函数配对。保留右端作为定义，就能覆盖不具备经典导数的情形，并且在光滑时与原来的导数一致。</p>
+<p><strong>退回到一维，负号究竟从哪一步来？</strong> 在开区间 <span class="tex">\Omega</span> 上，设 <span class="tex">f</span> 局部可积，令 <span class="tex">T=T_f</span>。取 <span class="tex">\varphi\in C_c^\infty(\Omega)</span>，在 <span class="tex">\Omega</span> 内选 <span class="tex">[a,b]</span> 使 <span class="tex">\operatorname{supp}\varphi\subset(a,b)</span>。先把分布作用的写法换回积分，</p>
+<div class="tex">\langle T,\varphi\rangle=\int_\Omega f(x)\varphi(x)\,dx,\qquad
+\langle T',\varphi\rangle
+=-\langle T,\varphi'\rangle
+=-\int_a^b f(x)\varphi'(x)\,dx.</div>
+<p>到这里还没有对 <span class="tex">f</span> 求导。如果再假设 <span class="tex">f\in C^1(\Omega)</span>，就能沿相反的方向做一次经典分部积分，</p>
+<div class="tex">\begin{aligned}
+-\int_a^b f\varphi'\,dx
+&amp;=-[f\varphi]_a^b+\int_a^b f'\varphi\,dx\\
+&amp;=\int_\Omega f'(x)\varphi(x)\,dx
+=\langle T_{f'},\varphi\rangle.
+\end{aligned}</div>
+<p>第一行把导数从 <span class="tex">\varphi</span> 换回 <span class="tex">f</span>，第二行用 <span class="tex">\varphi(a)=\varphi(b)=0</span>。等式对所有测试函数成立，故 <span class="tex">(T_f)'=T_{f'}</span>。这也说明为什么定义要带负号。若少写这个负号，拿 <span class="tex">f(x)=x</span> 试算，得到的将是常数 <span class="tex">-1</span> 对应的分布。</p>
 <h5>更一般的高阶导数</h5>
 <p>对多重指标 <span class="tex">\alpha</span>，</p>
 <div class="tex">\langle \partial^\alpha u,\varphi\rangle
@@ -150,25 +193,32 @@ uv\Big|_a^b
 <li>只在积分意义下有意义的对象</li>
 </ul>
 <p>但只要能对测试函数做作用，就可以用这个公式来定义导数。</p>
-<p>比如</p>
-<div class="tex">\langle \delta',\varphi\rangle=-\varphi'(0).</div>
 <h5>一句话理解</h5>
 <p>分布的导数不是“函数值的导数”，而是：</p>
 <p><strong>把导数从分布身上挪到测试函数上，再带一个负号。</strong></p>
-<hr>
-<div class="tex">\int_a^b u'v = [uv]_a^b - \int_a^b uv'</div>
-<p>一一对应起来讲，这样会更直观。</p>
+<p>与前面的经典公式逐项对照时，测试函数起到 <span class="tex">v</span> 的作用，紧支集条件使边界项为零。</p>
 <h4>常见推广：光滑函数乘上分布</h4>
 <p>如果 <span class="tex">f\in C^\infty</span>，那么</p>
 <div class="tex">\langle fT,\varphi\rangle = \langle T,f\varphi\rangle</div>
 <p>并且有乘积求导公式：</p>
 <div class="tex">\partial_i(fT)= (\partial_i f)T + f\,\partial_i T</div>
+<p>用测试函数验证一次乘积公式。把 <span class="tex">f\partial_i\varphi</span> 写成 <span class="tex">\partial_i(f\varphi)-(\partial_i f)\varphi</span>，就有</p>
+<div class="tex">\begin{aligned}
+\langle\partial_i(fT),\varphi\rangle
+&amp;=-\langle T,f\partial_i\varphi\rangle\\
+&amp;=\langle\partial_i T,f\varphi\rangle
++\langle T,(\partial_i f)\varphi\rangle.
+\end{aligned}</div>
+<p>要求 <span class="tex">f</span> 光滑，是为了使 <span class="tex">f\varphi</span> 仍然是测试函数。这个推理并没有定义两个任意分布之间的乘法。</p>
 <h4>一个直观例子</h4>
 <p>狄拉克分布 <span class="tex">\delta</span> 满足</p>
 <div class="tex">\langle \delta,\varphi\rangle = \varphi(0)</div>
 <p>于是它的导数 <span class="tex">\delta'</span> 满足</p>
 <div class="tex">\langle \delta',\varphi\rangle = -\varphi'(0)</div>
 <p>这也正是“把导数移到测试函数上”的结果。</p>
+<p>再取阶跃函数 <span class="tex">H(x)=\mathbf1_{(0,\infty)}(x)</span>。作为普通函数，它在零点外导数均为零。但</p>
+<div class="tex">\langle H',\varphi\rangle=-\int_0^\infty\varphi'(x)\,dx=\varphi(0).</div>
+<p>所以 <span class="tex">H'=\delta</span>。零点处单独指定的函数值不影响积分，真正贡献这一项的是左右两侧的跳跃。再用上一段乘法规则，<span class="tex">x\delta=0</span>，求导得 <span class="tex">\delta+x\delta'=0</span>，即 <span class="tex">x\delta'=-\delta</span>。直接算 <span class="tex">-(x\varphi)'(0)=-\varphi(0)</span> 也得到同一个结论。</p>
 <hr>
 <a class="target" id="sec-17"></a>
 <h1>17. 参数曲面与曲面积分</h1>
@@ -196,6 +246,9 @@ X_v(u,v)=DX(u,v)(e_2).</div>
 <p>若</p>
 <div class="tex">X_u\times X_v\neq0,</div>
 <p>则参数化正则。</p>
+<p>取第 15.5 节的抛物面片 <span class="tex">S</span>，用 <span class="tex">X(u,v)=(u,v,u^2+v^2)</span>，<span class="tex">u^2+v^2\le1</span>。从开邻域上的同一公式限制到闭圆盘即可。固定 <span class="tex">v</span> 改变 <span class="tex">u</span>，得到一条抛物线，其切向量为 <span class="tex">(1,0,2u)</span>。另一族坐标曲线的切向量为 <span class="tex">(0,1,2v)</span>。两者叉积为</p>
+<div class="tex">X_u\times X_v=(-2u,-2v,1).</div>
+<p>最后一个分量恒为 <span class="tex">1</span>，故处处正则。投影到前两个坐标便能恢复参数，所以这张图没有重复覆盖。</p>
 <a class="target" id="sec-17-2"></a>
 <h2>17.2 切平面</h2>
 <p>在</p>
@@ -206,6 +259,9 @@ T_pS
 =
 \operatorname{span}\{X_u(u_0,v_0),X_v(u_0,v_0)\}.
 }</div>
+<p>固定 <span class="tex">p=X(1/2,0)=(1/2,0,1/4)</span>。若参数曲线在该处的速度为 <span class="tex">(a,b)</span>，像曲线的速度就是 <span class="tex">aX_u+bX_v=(a,b,a)</span>。反过来，每一个这样的速度都由一条参数直线实现。于是 <span class="tex">T_pS</span> 是经过零向量的线性平面，方程为 <span class="tex">h_z=h_x</span>。画在曲面上的切平面是它平移到 <span class="tex">p</span> 后的仿射平面，</p>
+<div class="tex">z-\tfrac14=x-\tfrac12.</div>
+<p>用水平集 <span class="tex">F(x,y,z)=z-x^2-y^2=0</span> 复算，<span class="tex">DF(p)h=h_z-h_x</span>，核恰好是刚才的速度空间。</p>
 <a class="target" id="sec-17-3"></a>
 <h2>17.3 面积元</h2>
 <p>设参数增量为</p>
@@ -219,6 +275,10 @@ X_v(u,v)\Delta v.</div>
 <p>因此参数化诱导的面积积分权重是</p>
 <div class="tex">\|X_u(u,v)\times X_v(u,v)\|.</div>
 <p>符号 <span class="tex">dS</span> 只作为曲面面积积分的标准记号使用；其参数化定义由后面的积分公式给出。</p>
+<p>参数化的 Jacobian 有三行两列，没法直接取行列式。把两列的内积排成 Gram 矩阵 <span class="tex">G=(DX)^{\mathsf T}DX</span>，就有</p>
+<div class="tex">\det G=\|X_u\|^2\|X_v\|^2-\langle X_u,X_v\rangle^2
+=\|X_u\times X_v\|^2.</div>
+<p>第一项把两边长度相乘再平方，减去的是平行分量的贡献。若换参数 <span class="tex">X\circ\phi</span>，新矩阵为 <span class="tex">(D\phi)^{\mathsf T}G(\phi)D\phi</span>，故面积权重多出 <span class="tex">|\det D\phi|</span>。这恰好是第 15 章二维换元所需的因子，从而同一曲面片换一套一一对应的正则参数，面积不变。</p>
 <a class="target" id="sec-17-4"></a>
 <h2>17.4 标量曲面积分</h2>
 <div class="tex">\boxed{
@@ -228,6 +288,13 @@ X_v(u,v)\Delta v.</div>
 f(X(u,v))
 \|X_u\times X_v\|du\,dv.
 }</div>
+<p>假设参数图正则、除边界接缝外一一覆盖，且被积函数连续。先取 <span class="tex">f=1</span>，由前面算出的叉积，抛物面片的面积为</p>
+<div class="tex">\begin{aligned}
+|S|&amp;=\iint_{u^2+v^2\le1}\sqrt{1+4u^2+4v^2}\,du\,dv\\
+&amp;=2\pi\int_0^1r\sqrt{1+4r^2}\,dr
+=\frac\pi6(5\sqrt5-1).
+\end{aligned}</div>
+<p>最后令 <span class="tex">s=1+4r^2</span>。这里有两个不同的权重，平方根来自平面提升到曲面，<span class="tex">r</span> 来自平面内部改用极坐标。曲面面积大于投影面积 <span class="tex">\pi</span>，符合面片倾斜后的长度变化。</p>
 <a class="target" id="sec-17-5"></a>
 <h2>17.5 定向与通量</h2>
 <p>若选定连续单位法向量场 <span class="tex">N</span>，则曲面被定向。</p>
@@ -246,6 +313,8 @@ f(X(u,v))
 \iint_U
 V(X(u,v))\cdot(X_u\times X_v)\,du\,dv.
 }</div>
+<p>给抛物面片选向上的法向，取常向量场 <span class="tex">V=(0,0,1)</span>。场与带方向的面积向量点乘给出 <span class="tex">V\cdot(-2u,-2v,1)=1</span>，所以通量为 <span class="tex">\pi</span>。这恰好是投影圆盘的面积。曲面越陡，相同投影对应的面积越大，可是竖直场在单位法向上的分量越小，两项严格抵消。</p>
+<p>若把它当作第 15.5 节立体的下边界，内部位于抛物面上方，外法向应朝下，此时通量为 <span class="tex">-\pi</span>。上盖 <span class="tex">z=1</span> 的外法向朝上，贡献 <span class="tex">\pi</span>。总通量为零，下一章的散度定理将从场的导数给出同一个答案。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-circulation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-circulation">Green 公式与环流</option><option value="first-form">第一基本形式</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

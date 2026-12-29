@@ -40,6 +40,9 @@ F\in C^1(U).</div>
 <p>这里</p>
 <div class="tex">DF(G(y)):\mathbb R^n\to\mathbb R^n</div>
 <p>是可逆线性映射，而右边的上标 <span class="tex">(-1)</span> 表示该线性映射的逆映射，不表示集合的原像。</p>
+<p><strong>一个点的导数可逆，为什么结论只说局部？</strong> 看 <span class="tex">F(s,t)=(e^s\cos t,e^s\sin t)</span>。其 Jacobian 行列式为 <span class="tex">e^{2s}</span>，在每个点都非零。但 <span class="tex">t</span> 和 <span class="tex">t+2\pi</span> 给出同一个像，所以没有定义在整个像上的单值反函数能恢复全部原像。固定 <span class="tex">(0,0)</span>，把 <span class="tex">t</span> 限制到 <span class="tex">(-\pi/2,\pi/2)</span>，像在右半平面，此时可写</p>
+<div class="tex">G(x,y)=\left(\tfrac12\log(x^2+y^2),\arctan(y/x)\right).</div>
+<p>在 <span class="tex">(1,0)</span> 有 <span class="tex">DG=I</span>，与 <span class="tex">DF(0,0)</span> 互逆。若只要求集合上的逆，条件还可以更弱，例如 <span class="tex">x\mapsto x^3</span> 全局一一对应，但反函数在零点没有有限导数。定理同时给出反函数的存在性和可微性。</p>
 <a class="target" id="sec-10-2"></a>
 <h2>10.2 标准化</h2>
 <p>令</p>
@@ -101,6 +104,9 @@ I_{\mathbb R^n}.</div>
 <div class="tex">\boxed{
 DH(0)=I_{\mathbb R^n}.
 }</div>
+<p>为什么要先做这么多平移和复合？取一元例子 <span class="tex">F(t)=t^2</span>，在 <span class="tex">a=2</span> 附近求逆。此时 <span class="tex">b=4</span>，<span class="tex">A(h)=4h</span>，所以</p>
+<div class="tex">H(x)=\frac{(2+x)^2-4}{4}=x+\frac{x^2}{4}.</div>
+<p>求 <span class="tex">F(t)=4.4</span> 现在等价于求 <span class="tex">H(x)=0.1</span>，最后令 <span class="tex">t=2+x</span>。一般情形也一样，目标值 <span class="tex">y</span> 先送到 <span class="tex">A^{-1}(y-b)</span>，解出位移后再加回 <span class="tex">a</span>。标准化把已经会逆的线性部分消去，只剩恒等映射与非线性余项。</p>
 <a class="target" id="sec-10-3"></a>
 <h2>10.3 直接从可微定义验证 <span class="tex">DH(0)=I_{\mathbb R^n}</span></h2>
 <p>由</p>
@@ -123,6 +129,7 @@ h+A^{-1}r(h).</div>
 \to0.</div>
 <p>故导数为 <span class="tex">\mathbb R^n</span> 上的恒等线性映射：</p>
 <div class="tex">DH(0)=I_{\mathbb R^n}.</div>
+<p>这里 <span class="tex">\|A^{-1}\|</span> 是算子范数，即在所有单位向量上取 <span class="tex">\|A^{-1}v\|</span> 的上确界。<span class="tex">A^{-1}</span> 在整个求极限过程中固定，因此即使这个常数很大，乘一个趋于零的量仍趋于零。对刚才的平方函数，标准化后的误差是 <span class="tex">h^2/4</span>，除以 <span class="tex">|h|</span> 就是 <span class="tex">|h|/4</span>。</p>
 <a class="target" id="sec-10-4"></a>
 <h2>10.4 标准情形的局部控制</h2>
 <p>在标准情形</p>
@@ -141,6 +148,10 @@ h+A^{-1}r(h).</div>
 \le
 \frac32\|x-y\|.</div>
 <p>因此 <span class="tex">F</span> 在该小球中单射。</p>
+<p>下面的 <span class="tex">F</span> 暂指标准化后的映射，取闭球整个包含在它的定义域里。令 <span class="tex">E(x)=F(x)-x</span>。前面只估计了 <span class="tex">E(x)</span> 与 <span class="tex">E(0)</span> 的差，证明单射却要比较任意 <span class="tex">x,y</span>。取 <span class="tex">\gamma(t)=y+t(x-y)</span>，闭球的凸性保证整条线段不出界。沿线段对各分量用微积分基本定理，</p>
+<div class="tex">E(x)-E(y)=\int_0^1\bigl(DF(\gamma(t))-I\bigr)(x-y)\,dt.</div>
+<p>取范数并把算子范数的上界提出，就得到 <span class="tex">\|E(x)-E(y)\|\le\|x-y\|/2</span>。再从 <span class="tex">F(x)-F(y)=(x-y)+E(x)-E(y)</span> 用三角不等式及其反向形式得到上下界。特别地，在像上把两个输出反求回去，输入距离至多为输出距离的两倍，逆映射的连续性已经有了估计。</p>
+<p>若只知道 <span class="tex">DF(0)=I</span>，上述线段上的每个点未必都受控制。例如 <span class="tex">F(x)=x+2x^2\sin(1/x)</span>，补 <span class="tex">F(0)=0</span>，则 <span class="tex">F'(0)=1</span>，而 <span class="tex">F'(1/(2\pi n))=-1</span>。连续的一元单射在区间上必严格单调，但这里任意小区间内都有正负两种导数，故在零点附近不可能单射。</p>
 <a class="target" id="sec-10-5"></a>
 <h2>10.5 压缩映射构造局部逆</h2>
 <p>要求解</p>
@@ -157,6 +168,15 @@ T_z(x)=x.</div>
 \frac12\|x-y\|.</div>
 <p>对足够小的 <span class="tex">z</span>，<span class="tex">T_z</span> 把闭球映入自身。</p>
 <p>由 Banach 压缩映射原理，每个足够小的 <span class="tex">z</span> 对应唯一 <span class="tex">x</span>，从而得到局部反函数。</p>
+<p><strong>“足够小”究竟多小？</strong> 因为 <span class="tex">T_z(0)=z</span>，对 <span class="tex">\|x\|\le r</span> 和 <span class="tex">\|z\|\le r/2</span> 有</p>
+<div class="tex">\|T_z(x)\|\le\|T_z(x)-T_z(0)\|+\|z\|
+\le\tfrac12 r+\tfrac12 r=r.</div>
+<p>这解释了选择闭球的第一个理由，迭代不会走出去。令 <span class="tex">x_0=0</span>，<span class="tex">x_{j+1}=T_z(x_j)</span>。每走一步，相邻两次的距离至多为上一次的一半，所以 <span class="tex">m&gt;n</span> 时，</p>
+<div class="tex">\|x_m-x_n\|\le\sum_{j=n}^{m-1}2^{-j}\|x_1-x_0\|
+\le 2^{1-n}\|z\|.</div>
+<p>这是一列 Cauchy 点列。欧氏空间完备，闭球又包含其中收敛列的极限，这就是选择闭球的第二个理由。设极限为 <span class="tex">x_*</span>，由连续性有 <span class="tex">T_z(x_*)=x_*</span>。若另有不动点，两者的距离就至多为自身的一半，只能相同。让 <span class="tex">m\to\infty</span>，上式还给出迭代误差界。</p>
+<p>在平方函数的标准化例子中取 <span class="tex">r=1</span>，因 <span class="tex">|H'(x)-1|=|x|/2</span>，条件成立。对 <span class="tex">z=0.1</span>，迭代为 <span class="tex">x_{j+1}=0.1-x_j^2/4</span>。从零出发前三次为 <span class="tex">0.1,0.0975,0.0976234375</span>，加回 <span class="tex">2</span> 后可与 <span class="tex">\sqrt{4.4}</span> 核对。</p>
+<p><strong>定理里要求开邻域，闭球怎样换回去？</strong> 取 <span class="tex">V_0=B(0,r/2)</span>，令 <span class="tex">U_0=\{x\in B(0,r):F(x)\in V_0\}</span>。这是开集。每个 <span class="tex">z\in V_0</span> 的解满足 <span class="tex">\|x_*\|\le2\|z\|&lt;r</span>，确实在开球内。所以 <span class="tex">F|_{U_0}</span> 恰好一一映到 <span class="tex">V_0</span>。对于原来的映射，再把源、目标邻域分别变回 <span class="tex">a+U_0</span> 和 <span class="tex">b+A(V_0)</span>。</p>
 <a class="target" id="sec-10-6"></a>
 <h2>10.6 反函数导数</h2>
 <p>设局部反函数为 <span class="tex">G</span>。由</p>
@@ -172,6 +192,12 @@ DF(G(z))\circ DG(z)
 =
 I</div>
 <p>推出。</p>
+<p>要避免循环论证，先从差商证明 <span class="tex">G</span> 可微。沿用标准情形，令 <span class="tex">x=G(z)</span>，<span class="tex">h=G(z+k)-G(z)</span>。前面的下界给出 <span class="tex">\|h\|\le2\|k\|</span>，因此 <span class="tex">k\to0</span> 时 <span class="tex">h\to0</span>。又因为 <span class="tex">\|DF(x)-I\|\le1/2</span>，有 <span class="tex">\|DF(x)v\|\ge\|v\|/2</span>。同维有限维空间中单射即满射，故 <span class="tex">B=DF(x)</span> 可逆且 <span class="tex">\|B^{-1}\|\le2</span>。</p>
+<p>从 <span class="tex">F(x+h)-F(x)=k</span> 得 <span class="tex">k=Bh+r(h)</span>，于是</p>
+<div class="tex">h-B^{-1}k=-B^{-1}r(h),\qquad
+\frac{\|h-B^{-1}k\|}{\|k\|}
+\le4\,\frac{\|r(h)\|}{\|h\|}\longrightarrow0.</div>
+<p>这里 <span class="tex">k\ne0</span> 时必有 <span class="tex">h\ne0</span>。这正是 <span class="tex">DG(z)=B^{-1}</span> 的定义。逆矩阵的每个元素都能写成余子式除以非零行列式，所以取逆在可逆矩阵集合上连续。结合 <span class="tex">DF</span> 和 <span class="tex">G</span> 连续，便得到 <span class="tex">DG</span> 连续。复合回标准化之前的线性变换与平移，原映射的局部逆也属于 <span class="tex">C^1</span>，这时再用链式法则就可以放心了。</p>
 <hr>
 <a class="target" id="sec-11"></a>
 <h1>11. 隐函数定理</h1>
@@ -190,6 +216,7 @@ I</div>
 <div class="tex">F(x,y)=0
 \iff
 y=\varphi(x).</div>
+<p>在单位圆 <span class="tex">F(x,y)=x^2+y^2-1=0</span> 上选 <span class="tex">(a,b)=(3/5,4/5)</span>。此处 <span class="tex">F_y=8/5</span>，取 <span class="tex">I=(1/2,7/10)</span>，<span class="tex">J=(0,1)</span>，便只有正支 <span class="tex">y=\sqrt{1-x^2}</span> 落在这个矩形里。若把 <span class="tex">J</span> 放大到 <span class="tex">(-2,2)</span>，负支也出现了。定理的唯一性只在选好的邻域内成立。在 <span class="tex">(1,0)</span> 处，<span class="tex">F_y=0</span>，可以改用 <span class="tex">F_x\ne0</span> 把 <span class="tex">x</span> 解成 <span class="tex">y</span> 的函数。</p>
 <a class="target" id="sec-11-2"></a>
 <h2>11.2 从逆函数定理构造隐函数</h2>
 <p>定义</p>
@@ -206,6 +233,7 @@ F_x(x,y)&amp;F_y(x,y)
 <p>所以</p>
 <div class="tex">\det J_\Phi(a,b)=F_y(a,b)\neq0.</div>
 <p>由逆函数定理，<span class="tex">\Phi</span> 在 <span class="tex">(a,b)</span> 附近有局部反函数。</p>
+<p>为什么把 <span class="tex">x</span> 留在第一分量？若只知道 <span class="tex">F(x,y)</span>，一条等值线上的点全给出同一个数，没法判断取的是哪一点。补上 <span class="tex">x</span> 后，给定 <span class="tex">x</span> 与等值线编号 <span class="tex">v</span>，局部只剩下解 <span class="tex">F(x,y)=v</span> 的问题。新映射的输入、输出都是两维，便可以使用上章的定理。</p>
 <a class="target" id="sec-11-3"></a>
 <h2>11.3 为什么反函数可写成 <span class="tex">(u,\psi(u,v))</span></h2>
 <p>先一般写成</p>
@@ -229,6 +257,9 @@ F(\alpha(u,v),\beta(u,v))
 =
 (u,\psi(u,v)).
 }</div>
+<p>在圆的正支附近，解 <span class="tex">u=x,\ v=x^2+y^2-1</span> 得</p>
+<div class="tex">\psi(u,v)=\sqrt{1+v-u^2}.</div>
+<p>注意第二个自变量 <span class="tex">v</span> 此刻仍在变化。让它从 <span class="tex">0</span> 变到一个小正数，就从单位圆走到半径 <span class="tex">\sqrt{1+v}</span> 的圆。逆映射一次处理了附近许多条等值线。</p>
 <a class="target" id="sec-11-4"></a>
 <h2>11.4 为什么 <span class="tex">(x,y)=\Phi^{-1}(x,0)</span></h2>
 <p>若</p>
@@ -257,6 +288,7 @@ F(\alpha(u,v),\beta(u,v))
 <div class="tex">\varphi(x)=\psi(x,0),</div>
 <p>即得</p>
 <div class="tex">y=\varphi(x).</div>
+<p>也要核对反向蕴含。在所选值域中把 <span class="tex">(x,0)</span> 送回去，得到 <span class="tex">(x,\psi(x,0))</span>，再作用 <span class="tex">\Phi</span> 必须回到 <span class="tex">(x,0)</span>。比较第二分量，得到 <span class="tex">F(x,\psi(x,0))=0</span>。这一步说明构造出的函数确实给出解。前面从任意解出发的计算则说明没有别的局部解。</p>
 <a class="target" id="sec-11-5"></a>
 <h2>11.5 为什么 <span class="tex">\varphi</span> 定义在一个开区间上</h2>
 <p>逆函数定理给出的值域邻域 <span class="tex">W</span> 是 <span class="tex">(a,0)</span> 的开邻域。</p>
@@ -270,6 +302,7 @@ F(\alpha(u,v),\beta(u,v))
 <div class="tex">I=(a-\varepsilon,a+\varepsilon).</div>
 <p>对每个 <span class="tex">x\in I</span>，<span class="tex">\Phi^{-1}(x,0)</span> 都有定义。</p>
 <p>这就是隐函数定义域是一个开区间的来源。</p>
+<p>还须让源空间也有同一个宽度的矩形。设 <span class="tex">\Phi</span> 的可逆邻域为 <span class="tex">V</span>，先取 <span class="tex">I_1\times J\subset V</span> 包含 <span class="tex">(a,b)</span>。把上面选出的 <span class="tex">I</span> 与 <span class="tex">I_1</span> 取交。由于 <span class="tex">x\mapsto\psi(x,0)</span> 连续且在 <span class="tex">a</span> 取 <span class="tex">b\in J</span>，再缩小 <span class="tex">I</span> 就能保证所有 <span class="tex">\psi(x,0)</span> 都落在 <span class="tex">J</span>。现在任取 <span class="tex">(x,y)\in I\times J</span>，源点和要用的目标点都在逆映射允许的范围内。</p>
 <a class="target" id="sec-11-6"></a>
 <h2>11.6 为什么可以对 <span class="tex">F(x,\varphi(x))=0</span> 求导</h2>
 <p>隐函数定理保证：</p>
@@ -303,6 +336,10 @@ F_y(x,\varphi(x))\varphi'(x)
 \frac{F_x(x,\varphi(x))}
 {F_y(x,\varphi(x))}.
 }</div>
+<p>对单位圆代入得到 <span class="tex">\varphi'=-x/\varphi</span>，在 <span class="tex">(3/5,4/5)</span> 处斜率是 <span class="tex">-3/4</span>。若还想知道弯向哪边，因正支在这里足够光滑，可以对 <span class="tex">x+\varphi\varphi'=0</span> 再求导，</p>
+<div class="tex">1+(\varphi')^2+\varphi\varphi''=0,\qquad
+\varphi''=-\frac{1}{\varphi^3}.</div>
+<p>最后一步用了 <span class="tex">x^2+\varphi^2=1</span>。得到负数，和上半圆向下弯的形状一致。</p>
 <a class="target" id="sec-11-7"></a>
 <h2>11.7 与单点解的区别</h2>
 <p>对任意给定的 <span class="tex">F,\varphi</span>，函数</p>
@@ -317,6 +354,7 @@ F_y(x,\varphi(x))\varphi'(x)
 <p>而</p>
 <div class="tex">F(x,\varphi(x))\equiv0</div>
 <p>是在邻域上的恒等式，可以求导。</p>
+<p>例如把水平直线 <span class="tex">y=4/5</span> 代入同一个 <span class="tex">F</span>，得到 <span class="tex">H(x)=x^2-9/25</span>。它在 <span class="tex">3/5</span> 的确为零，导数却是 <span class="tex">6/5</span>。只有跟着刚才构造出的圆弧走，纵坐标的变化才会抵消这个 <span class="tex">6/5</span>，使复合函数在整段恒为零。</p>
 <a class="target" id="sec-11-8"></a>
 <h2>11.8 多变量版本</h2>
 <p>设</p>
@@ -325,13 +363,13 @@ F_y(x,\varphi(x))\varphi'(x)
 y\in\mathbb R^m,</div>
 <p>以及</p>
 <div class="tex">F:\mathbb R^n\times\mathbb R^m\to\mathbb R^m.</div>
-<p>若</p>
+<p>设 <span class="tex">F</span> 在 <span class="tex">(a,b)</span> 的开邻域中属于 <span class="tex">C^1</span>。若</p>
 <div class="tex">F(a,b)=0</div>
 <p>且</p>
 <div class="tex">D_yF(a,b):\mathbb R^m\to\mathbb R^m</div>
-<p>可逆，则局部存在唯一</p>
-<div class="tex">\varphi:\mathbb R^n\to\mathbb R^m</div>
-<p>满足</p>
+<p>可逆，则存在 <span class="tex">a,b</span> 的开邻域 <span class="tex">I\subseteq\mathbb R^n</span>、<span class="tex">J\subseteq\mathbb R^m</span>，以及唯一的 <span class="tex">C^1</span> 映射</p>
+<div class="tex">\varphi:I\to J</div>
+<p>满足 <span class="tex">\varphi(a)=b</span>，且在 <span class="tex">I\times J</span> 中全部解恰为 <span class="tex">(x,\varphi(x))</span>。因此对每个 <span class="tex">x\in I</span> 都有</p>
 <div class="tex">F(x,\varphi(x))=0.</div>
 <p>其导数为</p>
 <div class="tex">\boxed{
@@ -341,6 +379,9 @@ D\varphi(x)
 \bigl(D_yF(x,\varphi(x))\bigr)^{-1}
 D_xF(x,\varphi(x)).
 }</div>
+<p>把自由变量保留，令 <span class="tex">\Phi(x,y)=(x,F(x,y))</span>。在 <span class="tex">(a,b)</span> 的导数是分块矩阵</p>
+<div class="tex">\begin{pmatrix}I_n&amp;0\\D_xF&amp;D_yF\end{pmatrix}.</div>
+<p>右下角可逆时，给定输出 <span class="tex">(u,v)</span>，先解第一块得到输入的第一部分为 <span class="tex">u</span>，再解第二块得到 <span class="tex">(D_yF)^{-1}(v-D_xF\,u)</span>。因此整个导数可逆。沿用二维的局部逆构造，对恒等式求导得到 <span class="tex">D_xF+D_yF\circ D\varphi=0</span>。左乘 <span class="tex">D_yF</span> 的逆映射，就得到上面的导数公式。它先把 <span class="tex">\mathbb R^n</span> 中的位移送到 <span class="tex">\mathbb R^m</span>，再由一个 <span class="tex">m</span> 阶方阵作用，乘法次序不能颠倒。例取一个自由变量 <span class="tex">x</span>，两个待解变量 <span class="tex">u,v</span>，方程为 <span class="tex">u+v=x,\ u-v=x^2</span>。把右端移到左端，<span class="tex">D_{(u,v)}F</span> 的两行为 <span class="tex">(1,1)</span> 和 <span class="tex">(1,-1)</span>，行列式为 <span class="tex">-2</span>。公式给出 <span class="tex">(u',v')=((1+2x)/2,(1-2x)/2)</span>，与直接解出 <span class="tex">u=(x+x^2)/2,\ v=(x-x^2)/2</span> 再求导一致。</p>
 <hr>
 <a class="target" id="sec-12"></a>
 <h1>12. 正则值定理与水平集</h1>
@@ -363,6 +404,7 @@ D_xF(x,\varphi(x)).
 =
 \{(x,y,z)\in U:x^2+y^2+z^2=R^2\},</div>
 <p>即半径为 <span class="tex">R</span> 的球面。</p>
+<p>在球面例中取 <span class="tex">R&gt;0</span>，并取 <span class="tex">U=\mathbb R^3</span>。给定一个值不必能找回唯一输入。正值对应一整个球面，零只对应原点，负值的原像为空。这三种情况恰好能用来检查下一节的量词。</p>
 <a class="target" id="sec-12-2"></a>
 <h2>12.2 正则点与正则值</h2>
 <p>设 <span class="tex">F</span> 在 <span class="tex">p</span> 可微。若</p>
@@ -375,6 +417,8 @@ D_xF(x,\varphi(x)).
 <div class="tex">DF(p)\neq0.</div>
 <p>借助欧氏内积，也等价于</p>
 <div class="tex">\nabla F(p)\neq0.</div>
+<p>这里 <span class="tex">DF(p)v=2p\cdot v</span>。若 <span class="tex">p\ne0</span>，给定任意实数 <span class="tex">s</span>，取 <span class="tex">v=sp/(2\|p\|^2)</span> 就得到 <span class="tex">s</span>，因此所有正值都是正则值。零值的原像有一个非正则点，所以零不是正则值。负值没有原像，按“对每个原像点”的定义也是正则值，只是没有点供我们构造坐标。</p>
+<p>一个水平集还可能同时含两种点。取 <span class="tex">F(x,y)=xy</span>，零水平集是两条坐标轴。除去交点，其余位置都是正则点。然而只要原点这一个反例，就足以否定零为正则值。</p>
 <a class="target" id="sec-12-3"></a>
 <h2>12.3 正则值定理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，并设</p>
@@ -383,8 +427,10 @@ D_xF(x,\varphi(x)).
 <div class="tex">M_c=\{x\in U:F(x)=c\}</div>
 <p>在每个点附近都是维数</p>
 <div class="tex">n-m</div>
-<p>的光滑子流形。</p>
+<p>的 <span class="tex">C^1</span> 子流形。</p>
 <p>这个结论本质上来自隐函数定理：满秩条件保证可以从方程组中局部解出 <span class="tex">m</span> 个变量，留下 <span class="tex">n-m</span> 个自由变量。</p>
+<p>来看两个约束同时出现的情形。取 <span class="tex">F:\mathbb R^3\to\mathbb R^2</span>，<span class="tex">F(x,y,z)=(x^2+y^2+z^2,z)</span>，<span class="tex">c=(1,0)</span>。在水平集上，Jacobian 的两行为 <span class="tex">(2x,2y,0)</span> 和 <span class="tex">(0,0,1)</span>。由于 <span class="tex">x,y</span> 不同时为零，秩始终为 <span class="tex">2</span>。在 <span class="tex">(1,0,0)</span> 附近选出 <span class="tex">x,z</span> 两列，子式为 <span class="tex">2x\ne0</span>，以 <span class="tex">y</span> 为自由变量就得到 <span class="tex">(\sqrt{1-y^2},y,0)</span>。到 <span class="tex">(0,1,0)</span> 附近换选 <span class="tex">y,z</span> 两列，仍留下一个自由变量。所选列可以随点而变，维数始终为 <span class="tex">3-2=1</span>。</p>
+<p>一般地，满射保证存在一个可逆的 <span class="tex">m</span> 阶子式。重排坐标后，把这些列所对应的变量作为第 11.8 节的待解变量，对 <span class="tex">F-c</span> 应用隐函数定理。若 <span class="tex">F</span> 只有 <span class="tex">C^1</span>，这里得到的是 <span class="tex">C^1</span> 子流形。要得到 <span class="tex">C^\infty</span> 的图像，可相应假定 <span class="tex">F</span> 光滑。</p>
 <a class="target" id="sec-12-4"></a>
 <h2>12.4 切空间为什么是核</h2>
 <p>对任意</p>
@@ -422,6 +468,11 @@ T_pM_c
 <p>所以</p>
 <div class="tex">\operatorname{Im}DX(u)\subseteq\ker DF(X(u)).</div>
 <p>而两边维数均为 <span class="tex">n-m</span>，故相等。</p>
+<p>把最后的维数论证换成一次直接构造。记 <span class="tex">p=X(u_0)</span>，按自由变量和待解变量把 <span class="tex">v</span> 拆为 <span class="tex">(s,t)</span>。若 <span class="tex">DF(p)v=0</span>，则</p>
+<div class="tex">D_xF(p)s+D_yF(p)t=0,\qquad
+t=-D_yF(p)^{-1}D_xF(p)s=D\varphi(u_0)s.</div>
+<p>于是 <span class="tex">\gamma(\tau)=X(u_0+\tau s)</span> 留在水平集上，且 <span class="tex">\gamma'(0)=(s,t)=v</span>。它直接实现了从核中的任意向量返回约束曲线的那一步。</p>
+<p>对半径 <span class="tex">R&gt;0</span> 的球面，若 <span class="tex">p\cdot v=0</span>，还可直接写 <span class="tex">\gamma(\tau)=R(p+\tau v)/\|p+\tau v\|</span>。分母在零点的导数为 <span class="tex">p\cdot v/R=0</span>，故初速度正好是 <span class="tex">v</span>。这条曲线与直线有相同初速度，并且每一点都满足球面约束。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-jacobian" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-jacobian">雅可比与有向面积</option></select>

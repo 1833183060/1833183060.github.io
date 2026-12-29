@@ -23,6 +23,7 @@
 <p>若 <span class="tex">G_P</span> 有 <span class="tex">m</span> 个元素，在合适的局部坐标 <span class="tex">\xi</span> 中，它们就像绕原点转动 <span class="tex">360^\circ/m</span> 的整数倍。取商后，相差这些角度的点都被认成同一点，而 <span class="tex">\xi^m</span> 恰好能给每一组点编号。因此，商映射在 <span class="tex">P</span> 附近的形式是</p>
 <div class="tex">\boxed{\xi\longmapsto \xi^m,\qquad m=|G_P|.}</div>
 <p>这个 <span class="tex">m</span> 就是<strong>分歧指数</strong>。只有恒等变换固定 <span class="tex">P</span> 时，<span class="tex">m=1</span>，映射局部可逆。</p>
+<p>对照 <a href="https://people.math.harvard.edu/~landesman/assets/riemann-surfaces.pdf#page=29">Landesman 附录 B 的商曲面构造</a>。在分歧点附近，稳定子把局部参数乘以 <span class="tex">m</span> 次单位根，最小的正次不变量就是 <span class="tex">t^m</span>。同一轨道上的点可能由多个群元素互相送达，差别恰好来自稳定子。</p>
 <h4>2. 用这个办法数六重覆盖的分歧</h4>
 <p>回到 <span class="tex">w=t^3+t^{-3}</span>。六个对称由旋转 <span class="tex">t\mapsto\zeta t</span> 和取倒数 <span class="tex">t\mapsto1/t</span> 生成，其中 <span class="tex">\zeta=e^{2\pi i/3}</span>。</p>
 <div class="table"><table>
@@ -61,6 +62,7 @@
 =6\cdot 2-\bigl[6(2-1)+2(3-1)\bigr]
 =2.</div>
 <p>结果正是球面的欧拉示性数。这里可以看到，<strong>不用求导找临界点，光看哪些对称固定了哪些点，就能算出分歧对整个曲面拓扑的贡献。</strong></p>
+<p><a href="https://people.math.harvard.edu/~landesman/assets/riemann-surfaces.pdf#page=19">Landesman 第 6 节</a>按分支值合计。同一纤维里有 <span class="tex">|G|/m</span> 个点，每点贡献 <span class="tex">m-1</span>，乘起来就是 <span class="tex">|G|(1-1/m)</span>。这样可以直接从商面上的数据还原原曲面的分歧和。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-sixfold" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-sixfold">六重映射的原像</option><option value="lab-power">局部重数与分歧</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

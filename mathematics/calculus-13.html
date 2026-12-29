@@ -22,6 +22,8 @@
 <div class="tex">R=[a_1,b_1]\times\cdots\times[a_n,b_n].</div>
 <p>将每个坐标区间分别分割，得到许多小矩形 <span class="tex">R_\alpha</span>。每个小矩形的 <span class="tex">n</span> 维体积记为</p>
 <div class="tex">|R_\alpha|.</div>
+<p>以 <span class="tex">R=[0,2]\times[0,1]</span> 为例。横向在 <span class="tex">1/2</span> 处分，纵向在 <span class="tex">1/3</span> 处分。四块的面积依次为 <span class="tex">1/6,1/2,1/3,1</span>，合起来正好是 <span class="tex">2</span>。注意这个分割故意取得不均匀。在下一节里，如果给四个样本同样的权重，面积大的部分就会被低估。</p>
+<p>把分割的网格大小记为 <span class="tex">\|P\|=\max_\alpha\operatorname{diam}R_\alpha</span>，其中直径是同一小矩形内两点距离的上确界。只在水平方向切成越来越细的条带并不能使网格趋零，因为每一条仍保留整个高度。</p>
 <a class="target" id="sec-13-2"></a>
 <h2>13.2 Riemann 和</h2>
 <p>在每个 <span class="tex">R_\alpha</span> 中选择样本点 <span class="tex">\xi_\alpha</span>，定义</p>
@@ -32,10 +34,21 @@
 <div class="tex">\iint_R f(x,y)\,dx\,dy,</div>
 <p>三维中常写</p>
 <div class="tex">\iiint_R f(x,y,z)\,dx\,dy\,dz.</div>
+<p><strong>样本点到底能不能随便选？</strong> 给定一个候选积分值 <span class="tex">I</span>，要证明对每个 <span class="tex">\varepsilon&gt;0</span>，存在 <span class="tex">\delta&gt;0</span>，对所有满足 <span class="tex">\|P\|&lt;\delta</span> 的分割和所有样本选择，都有 <span class="tex">|S(P,f)-I|&lt;\varepsilon</span>。只算一种网格的一种选点，可以猜出候选值，还需证明它不依赖选择。</p>
+<p>在单位正方形上取 <span class="tex">f(x,y)=x+y</span>，两边各等分成 <span class="tex">n</span> 份。取左下角样本，</p>
+<div class="tex">S_n=\frac1{n^2}\sum_{i,j=0}^{n-1}\frac{i+j}{n}
+=\frac{n-1}{n}.</div>
+<p>取右上角时每个样本值多 <span class="tex">2/n</span>，故得到 <span class="tex">(n+1)/n</span>。这正好是此网格的下和与上和，任取样本都夹在中间。两者趋于 <span class="tex">1</span>。下一节的可积性证明保证任意细分也得到同一个值。</p>
 <a class="target" id="sec-13-3"></a>
 <h2>13.3 连续函数为什么可积</h2>
 <p>若 <span class="tex">R</span> 是闭有界矩形，<span class="tex">f:R\to\mathbb R</span> 连续，则 <span class="tex">R</span> 紧，从而 <span class="tex">f</span> 在 <span class="tex">R</span> 上一致连续。</p>
 <p>因此给定 <span class="tex">\varepsilon&gt;0</span>，只要每个小矩形直径足够小，函数在其中的振幅都能统一控制，从而上下 Darboux 和之差趋于零。因此连续函数在闭矩形上 Riemann 可积。</p>
+<p>具体写出估计。令 <span class="tex">M_\alpha,m_\alpha</span> 为小矩形上 <span class="tex">f</span> 的上、下确界。假定 <span class="tex">|R|&gt;0</span>，一致连续性给出 <span class="tex">\delta</span>，使距离小于 <span class="tex">\delta</span> 时函数值差小于 <span class="tex">\varepsilon/(2|R|)</span>。只要 <span class="tex">\|P\|&lt;\delta</span>，</p>
+<div class="tex">U(P,f)-L(P,f)
+=\sum_\alpha(M_\alpha-m_\alpha)|R_\alpha|
+\le\frac{\varepsilon}{2|R|}\sum_\alpha|R_\alpha|
+=\frac{\varepsilon}2.</div>
+<p>为什么下和能同上和比较，哪怕它们来自不同分割？合并每条轴上的所有分点得到公共加细，原下和只会增大，原上和只会减小，加细后的下和仍不超过上和。因此所有下和的上确界不大于所有上和的下确界。上述估计又使两者的差任意小，它们只能是同一个数 <span class="tex">I</span>。每个细分上的样本和与 <span class="tex">I</span> 都在该分割的上下和之间，故误差也小于 <span class="tex">\varepsilon</span>。</p>
 <a class="target" id="sec-13-4"></a>
 <h2>13.4 一般有界区域</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span> 有界，取包含它的矩形 <span class="tex">R</span>。定义零延拓</p>
@@ -46,12 +59,17 @@ f(x),&amp;x\in\Omega,\\
 \end{cases}</div>
 <p>若 <span class="tex">\widetilde f</span> 在 <span class="tex">R</span> 上 Riemann 可积，则定义</p>
 <div class="tex">\int_\Omega f=\int_R\widetilde f.</div>
+<p>若另选一个更大的矩形，先沿旧矩形的各面分割，新增各块的内部函数值都为零，分界面可以用任意薄的条带覆盖，对积分没有贡献。若两个矩形互不包含，把它们一起装入第三个矩形再比较即可。以上讨论假定函数有界，以便用条带体积乘上函数的界控制误差。</p>
+<p>取 <span class="tex">f\equiv1</span>，零延拓就是示性函数 <span class="tex">\mathbf1_\Omega</span>。于是 <span class="tex">\int_R\mathbf1_\Omega</span> 同时回答了两个问题，区域能否用这种积分测量，以及能测量时它的体积是多少。</p>
 <a class="target" id="sec-13-5"></a>
 <h2>13.5 Jordan 可测集</h2>
 <p>有界集合 <span class="tex">\Omega</span> 称为 Jordan 可测，如果它的边界</p>
 <div class="tex">\partial\Omega</div>
 <p>具有 Jordan 测度零。</p>
 <p>多元微积分里常见的分片光滑区域通常属于这一类。</p>
+<p>有界集具有 Jordan 测度零，指对每个 <span class="tex">\varepsilon&gt;0</span> 都能用有限多个矩形覆盖，使体积之和小于 <span class="tex">\varepsilon</span>。例如单位正方形的对角线可以用 <span class="tex">n</span> 个边长 <span class="tex">1/n</span> 的小正方形覆盖，总面积只有 <span class="tex">1/n</span>。有限多条这样的线段仍是零面积。三角形的边界因此不会影响其面积，边界点取进来或去掉都可以。</p>
+<p>对 <span class="tex">\mathbf1_\Omega</span>，完全落在内部或外部的小块振幅为零，只有碰到边界的块可能有贡献。先把零测边界罩在总体积很小的有限个开矩形中，再把网格取得足够细，就能使所有碰到边界的小块都落在这些矩形的并里。这里用到边界紧，它离覆盖之外的闭集有正距离。</p>
+<p>反例是 <span class="tex">[0,1]^2</span> 中两个坐标都为有理数的点集。任意有内部的小矩形既含这类点又含其余点，因而每份下和都为零，每份上和都为 <span class="tex">1</span>。点集虽可数，边界却是整个正方形。第 21 章将说明允许可数覆盖后有什么变化。</p>
 <hr>
 <a class="target" id="sec-14"></a>
 <h1>14. Fubini 定理与累次积分</h1>
@@ -71,6 +89,12 @@ f(x),&amp;x\in\Omega,\\
 =
 \int_c^d\left(\int_a^b f(x,y)\,dx\right)dy.
 }</div>
+<p>为什么一次二重积分会变成两次一元积分？设横向区间为 <span class="tex">I_i</span>，纵向区间为 <span class="tex">J_j</span>，在各乘积小块上取上、下界 <span class="tex">M_{ij},m_{ij}</span>。先固定 <span class="tex">x\in I_i</span>。在每段 <span class="tex">J_j</span> 上积分再相加，得到</p>
+<div class="tex">\sum_j m_{ij}|J_j|
+\le \int_c^d f(x,y)\,dy
+\le \sum_j M_{ij}|J_j|.</div>
+<p>中间的函数连续，理由见下一节。于是可以在 <span class="tex">I_i</span> 上再积分，最后对 <span class="tex">i</span> 求和。左右两端分别成为整个矩形的下和与上和。网格趋零时它们趋向同一个二重积分，中间的累次积分就被确定下来。把横纵交换，论证完全一样。</p>
+<p>这里的连续性条件不能无声地换成“二重 Riemann 积分存在就能对每条截线积分”。在 <span class="tex">[0,1]^2</span> 上只在 <span class="tex">x=1/2</span> 且 <span class="tex">y</span> 有理时取 <span class="tex">1</span>，其余取零。用一条任意窄的竖带包住支集，二重积分为零。但固定 <span class="tex">x=1/2</span> 后，纵向的一元 Riemann 积分根本不存在。</p>
 <a class="target" id="sec-14-2"></a>
 <h2>14.2 内层积分先产生一个函数</h2>
 <p>固定 <span class="tex">x</span> 后，</p>
@@ -80,6 +104,10 @@ f(x),&amp;x\in\Omega,\\
 <p>是一个关于 <span class="tex">x</span> 的新函数。外层积分才是</p>
 <div class="tex">\int_a^b g(x)\,dx.</div>
 <p>所以累次积分必须按照“先得到一个函数，再积分”的对象类型理解。</p>
+<p>把 <span class="tex">x</span> 从 <span class="tex">x_1</span> 移到 <span class="tex">x_2</span>，整个截面函数会一起变化。由</p>
+<div class="tex">|g(x_1)-g(x_2)|
+\le(d-c)\sup_{y\in[c,d]}|f(x_1,y)-f(x_2,y)|</div>
+<p>和闭矩形上的一致连续性可知 <span class="tex">g</span> 连续。关键是右边同一个 <span class="tex">|x_1-x_2|</span> 同时管住所有 <span class="tex">y</span>。例如在 <span class="tex">[0,2]\times[0,1]</span> 取 <span class="tex">f(x,y)=xy+y^2</span>，得到 <span class="tex">g(x)=x/2+1/3</span>，再算 <span class="tex">\int_0^2g(x)\,dx=5/3</span>。倒过来先按 <span class="tex">x</span> 积，得到 <span class="tex">2y+2y^2</span>，积分值仍为 <span class="tex">5/3</span>。</p>
 <a class="target" id="sec-14-3"></a>
 <h2>14.3 非矩形区域</h2>
 <p>若</p>
@@ -99,6 +127,18 @@ f(x),&amp;x\in\Omega,\\
 =
 \int_c^d\int_{\gamma(y)}^{\delta(y)}f(x,y)\,dx\,dy.</div>
 <p>交换次序的本质不是交换两个符号，而是重新描述同一个集合 <span class="tex">\Omega</span>。</p>
+<p>这里先取边界函数连续、下界不超过上界、<span class="tex">f</span> 在闭区域上连续的情形。看区域 <span class="tex">0\le x\le1,\ x^2\le y\le x</span>。竖线从抛物线进入，从直线离开。换成水平线，固定 <span class="tex">y</span> 后，<span class="tex">x^2\le y</span> 给出 <span class="tex">x\le\sqrt y</span>，<span class="tex">y\le x</span> 给出左端点 <span class="tex">x=y</span>。</p>
+<div class="diagram"><img src="figures/dialogue-cb31eaea56bd9890.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 445 221&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;445&quot; height=&quot;221&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;g transform=&quot;translate(0 0)&quot;&gt;&lt;path d=&quot;M20 193H204 M30 202V22&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;205&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;y&lt;/text&gt;&lt;text x=&quot;19&quot; y=&quot;209&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;190&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;16&quot; y=&quot;40&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M30 193L190 33Q110 193 30 193Z&quot; fill=&quot;#0d9488&quot; fill-opacity=&quot;.14&quot;/&gt;&lt;path d=&quot;M30 193L190 33&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M30 193Q110 193 190 33&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.4&quot; /&gt;&lt;path d=&quot;M110 113V153&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;3.5&quot; /&gt;&lt;circle cx=&quot;110&quot; cy=&quot;113&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;circle cx=&quot;110&quot; cy=&quot;153&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;68&quot; y=&quot;103&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;y = x&lt;/text&gt;&lt;text x=&quot;137&quot; y=&quot;177&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;y = x²&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;18&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;固定 x，竖着切&lt;/text&gt;&lt;/g&gt;&lt;g transform=&quot;translate(220 0)&quot;&gt;&lt;path d=&quot;M20 193H204 M30 202V22&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;205&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;y&lt;/text&gt;&lt;text x=&quot;19&quot; y=&quot;209&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;190&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;16&quot; y=&quot;40&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M30 193L190 33Q110 193 30 193Z&quot; fill=&quot;#0d9488&quot; fill-opacity=&quot;.14&quot;/&gt;&lt;path d=&quot;M30 193L190 33&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M30 193Q110 193 190 33&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.4&quot; /&gt;&lt;path d=&quot;M70 153H110&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;3.5&quot; /&gt;&lt;circle cx=&quot;70&quot; cy=&quot;153&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;circle cx=&quot;110&quot; cy=&quot;153&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;53&quot; y=&quot;139&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;x = y&lt;/text&gt;&lt;text x=&quot;148&quot; y=&quot;172&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;x = √y&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;18&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;固定 y，横着切&lt;/text&gt;&lt;/g&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>橙色线段表示内层积分的范围。左图取 <span class="tex">x=1/2</span>，右图取 <span class="tex">y=1/4</span>，两条线段都落在同一片阴影中。</p>
+<p>先用 <span class="tex">f=1</span> 核对范围，</p>
+<div class="tex">\int_0^1(x-x^2)\,dx=\frac16
+=\int_0^1(\sqrt y-y)\,dy.</div>
+<p>再看一个换序才方便算的例子。对三角形 <span class="tex">0\le x\le y\le1</span>，</p>
+<div class="tex">\int_0^1\int_x^1 e^{y^2}\,dy\,dx
+=\int_0^1\int_0^y e^{y^2}\,dx\,dy
+=\int_0^1 y e^{y^2}\,dy=\frac{e-1}{2}.</div>
+<p>内层先按 <span class="tex">x</span> 积时，函数沿整条水平线段不变，直接乘线段长 <span class="tex">y</span>。这个长度恰好补出了换元所需的因子。如果一根水平线穿过区域得到两段不相连的区间，就要分别积分，不能把中间空隙也算进去。</p>
 <hr>
 <a class="target" id="sec-15"></a>
 <h1>15. 变量替换与 Jacobian 行列式</h1>
@@ -111,6 +151,7 @@ f(x),&amp;x\in\Omega,\\
 <p>因此</p>
 <div class="tex">|\det A|</div>
 <p>是 <span class="tex">n</span> 维体积缩放倍数；<span class="tex">\det A</span> 的符号还记录定向是否翻转。</p>
+<p>先拆开二维矩阵 <span class="tex">A=\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}</span>。它先把 <span class="tex">(u,v)</span> 变成 <span class="tex">(u+v/2,v)</span>，再把两个方向分别伸长 <span class="tex">2</span> 倍和 <span class="tex">3</span> 倍。第一步是剪切，每一条水平截线只作平移，长度保持，按截线积分就知道面积不变。第二步把面积乘以 <span class="tex">6</span>，恰好是行列式。若再交换两坐标，行列式变为 <span class="tex">-6</span>，面积仍乘 <span class="tex">6</span>。可逆矩阵可以分解成剪切、伸缩、交换这些初等变换，体积倍数与行列式绝对值都按乘法复合。</p>
 <a class="target" id="sec-15-2"></a>
 <h2>15.2 非线性映射的局部体积变化</h2>
 <p>若</p>
@@ -121,6 +162,11 @@ f(x),&amp;x\in\Omega,\\
 D\Phi(u)(h)+o(\|h\|).</div>
 <p>所以在足够小的尺度上，<span class="tex">\Phi</span> 由线性映射 <span class="tex">D\Phi(u)</span> 控制，局部体积缩放因子为</p>
 <div class="tex">|\det D\Phi(u)|.</div>
+<p>取 <span class="tex">\Phi(u,v)=(u,uv)</span>。在 <span class="tex">(a,b)</span> 附近把增量写开，</p>
+<div class="tex">\Phi(a+s,b+t)-\Phi(a,b)=(s,bs+at)+(0,st).</div>
+<p>线性部分的行列式为 <span class="tex">a</span>。对 <span class="tex">a&gt;0</span>，把小矩形 <span class="tex">[a,a+h]\times[b,b+k]</span> 映过去，固定 <span class="tex">x=u</span> 时，纵向长度为 <span class="tex">uk</span>。所以像的实际面积为</p>
+<div class="tex">\int_a^{a+h}uk\,du=ahk+\tfrac12 h^2k.</div>
+<p>这里 <span class="tex">h,k&gt;0</span>。除以原面积 <span class="tex">hk</span> 得 <span class="tex">a+h/2</span>，极限为 <span class="tex">a</span>。有限小块上的面积还有误差，点态的一阶公式只提示了极限中的权重。要把所有块的极限合在一起，还需要下一节的变量替换定理。</p>
 <a class="target" id="sec-15-3"></a>
 <h2>15.3 变量替换公式</h2>
 <p>在适当的可微、单射和区域正则性条件下：</p>
@@ -140,6 +186,11 @@ f(\Phi(u))
 \frac{\partial(x,y)}{\partial(u,v)}
 \right|du\,dv.
 }</div>
+<p>本课可采用这样一组充分条件。设 <span class="tex">U</span> 为有界 Jordan 可测开集，<span class="tex">\Phi</span> 在 <span class="tex">\overline U</span> 的某个开邻域上是到其像的 <span class="tex">C^1</span> 微分同胚，<span class="tex">f</span> 在 <span class="tex">\Phi(\overline U)</span> 上连续。此时可应用上述定理。完整的一般换元定理在此引用。下面用可直接积分的变换检验它。</p>
+<p>取 <span class="tex">1&lt;u&lt;2,\ 0&lt;v&lt;1</span> 和上一节的 <span class="tex">\Phi</span>。像为 <span class="tex">1&lt;x&lt;2,\ 0&lt;y&lt;x</span>，逆映射 <span class="tex">(x,y)\mapsto(x,y/x)</span> 定义良好。取 <span class="tex">f(x,y)=y</span>，</p>
+<div class="tex">\int_1^2\int_0^x y\,dy\,dx=\frac76,\qquad
+\int_1^2\int_0^1 (uv)u\,dv\,du=\frac76.</div>
+<p>右侧第一个 <span class="tex">u</span> 来自代入函数，第二个来自面积伸缩。若一张参数图把同一片区域完整覆盖两次，直接在参数域积分就会把那片区域算两次，绝对值并不能消除重复覆盖。</p>
 <a class="target" id="sec-15-4"></a>
 <h2>15.4 极坐标</h2>
 <p>定义</p>
@@ -156,12 +207,20 @@ f(\Phi(u))
 <p>因此</p>
 <div class="tex">\boxed{dx\,dy=r\,dr\,d\theta.}</div>
 <p>这里的 <span class="tex">r</span> 来自 Jacobian 行列式，而不是额外约定。</p>
+<p>若 <span class="tex">0&lt;r&lt;R</span> 且 <span class="tex">0&lt;\theta&lt;2\pi</span>，每个像点有唯一参数。原点和正实轴上的接缝可以先删掉，它们的面积为零。严谨地用上一节那组条件时，可先限制 <span class="tex">\varepsilon&lt;r&lt;R</span>，<span class="tex">\varepsilon&lt;\theta&lt;2\pi-\varepsilon</span> 再令 <span class="tex">\varepsilon\downarrow0</span>。对闭圆盘上的连续函数，漏掉的小圆盘和窄扇形面积都趋于零，乘以函数上界就控制了误差。</p>
+<p>计算半径 <span class="tex">R</span> 的圆盘上到圆心距离平方的平均值。分子为</p>
+<div class="tex">\int_0^{2\pi}\int_0^R r^2\,r\,dr\,d\theta=\frac{\pi R^4}{2}.</div>
+<p>分母同样计算，把 <span class="tex">r^2</span> 换成 <span class="tex">1</span> 得 <span class="tex">\pi R^2</span>。故均值为 <span class="tex">R^2/2</span>。若把半径当作均匀分布的变量会得到 <span class="tex">R^2/3</span>，漏算的是越靠外同样厚的圆环面积越大。</p>
 <a class="target" id="sec-15-5"></a>
 <h2>15.5 柱坐标</h2>
 <p>取</p>
 <div class="tex">x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,</div>
 <p>则</p>
 <div class="tex">\boxed{dx\,dy\,dz=r\,dr\,d\theta\,dz.}</div>
+<p>第三个坐标保持不变，导数矩阵的左上角就是极坐标矩阵，右下角为 <span class="tex">1</span>，其余新增项为零。考虑抛物面 <span class="tex">z=x^2+y^2</span> 和平面 <span class="tex">z=1</span> 夹成的区域。两面在 <span class="tex">r=1</span> 相交，沿竖线从 <span class="tex">z=r^2</span> 走到 <span class="tex">1</span>。体积为</p>
+<div class="tex">\int_0^{2\pi}\int_0^1\int_{r^2}^1 r\,dz\,dr\,d\theta
+=2\pi\int_0^1(r-r^3)\,dr=\frac{\pi}{2}.</div>
+<p>也可按高度切，<span class="tex">0\le z\le1</span> 时截面半径 <span class="tex">\sqrt z</span>，面积 <span class="tex">\pi z</span>，积分得到同一结果。</p>
 <a class="target" id="sec-15-6"></a>
 <h2>15.6 球坐标</h2>
 <p>采用约定</p>
@@ -178,6 +237,19 @@ dx\,dy\,dz
 =
 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta.
 }</div>
+<p>这里 <span class="tex">\varphi</span> 从正 <span class="tex">z</span> 轴量起，<span class="tex">\theta</span> 绕 <span class="tex">z</span> 轴转。固定另外两个参数依次求偏导，</p>
+<div class="tex">\begin{aligned}
+\Phi_\rho&amp;=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi),\\
+\Phi_\varphi&amp;=\rho(\cos\varphi\cos\theta,\cos\varphi\sin\theta,-\sin\varphi),\\
+\Phi_\theta&amp;=\rho\sin\varphi(-\sin\theta,\cos\theta,0).
+\end{aligned}</div>
+<p>两两点乘都为零，长度依次为 <span class="tex">1,\rho,\rho\sin\varphi</span>，所以平行六面体体积是三者之积。在两极 <span class="tex">\sin\varphi=0</span>，转动方位角不改变位置，参数化在那里失去秩。像极坐标一样，可避开极轴和接缝后取极限。</p>
+<p>半径为 <span class="tex">R</span> 的球体积就分成三个一元积分的乘积，</p>
+<div class="tex">\left(\int_0^R\rho^2\,d\rho\right)
+\left(\int_0^\pi\sin\varphi\,d\varphi\right)
+\left(\int_0^{2\pi}d\theta\right)
+=\frac{R^3}{3}\cdot2\cdot2\pi=\frac{4\pi R^3}{3}.</div>
+<p>若只取 <span class="tex">\varphi\le\pi/3</span> 的圆锥内部，第二项变成 <span class="tex">1-\cos(\pi/3)=1/2</span>，所以占整个球体积的四分之一。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-riemannsum" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-riemannsum">二重积分的矩形和</option><option value="lab-jacobian">雅可比与有向面积</option></select>

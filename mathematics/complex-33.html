@@ -18,7 +18,7 @@
 <h1>33.0.1 第33讲：Fubini--Study 度量</h1>
    <a class="target" id="sec-33-1-1"></a>
 <h2>33.1.1 Fubini--Study 局部势函数</h2>
-<p>取第 32.2.1 节定义的标准开集 <span class="tex">U_j</span> 与坐标图 <span class="tex">\varphi_j:U_j\to\mathbb C^n</span>。为避免把坐标图 <span class="tex">\varphi_j</span> 与 Kähler 势函数混为同一个符号，本节把势函数记为</p>
+<p>取第 32.2.1 节定义的标准开集 <span class="tex">U_j</span> 与坐标图 <span class="tex">\varphi_j:U_j\to\mathbb C^n</span>。为避免用同一个符号表示坐标图 <span class="tex">\varphi_j</span> 和 Kähler 势函数，本节把势函数记为</p>
 <div class="tex">\Phi_j^{FS}:U_j\to\mathbb R.</div>
 <p>对射影点</p>
 <div class="tex">[Z_0:\cdots:Z_n]\in U_j,</div>
@@ -39,7 +39,7 @@
 <div class="tex">(\lambda Z_0,\dots,\lambda Z_n),
 \qquad
 \lambda\in\mathbb C^\times,</div>
-<p>分子和分母都乘以 <span class="tex">|\lambda|^2</span>，所以比值不变。因此 <span class="tex">\Phi_j^{FS}</span> 是射影点上的良定义实值函数。</p>
+<p>分子和分母都乘以 <span class="tex">|\lambda|^2</span>，所以比值不变。因此 <span class="tex">\Phi_j^{FS}</span> 是定义良好的实值函数，它的值只取决于射影点。</p>
 <p>在第 32.2.1 节的仿射坐标 <span class="tex">w=(w^1,\dots,w^n)</span> 中，它变成</p>
 <div class="tex">\Phi_j^{FS}
 =
@@ -54,6 +54,9 @@
 :=
 i\,\partial\bar\partial\Phi_j^{FS}.
 }</div>
+<p>这个对数是怎样想到的？先为每个射影点选取代表向量 <span class="tex">\sigma_j([Z])=Z/Z_j</span>。这个向量随射影点变化，始终落在该点所代表的直线上，因此给出了重言线丛 <span class="tex">\mathcal O(-1)</span> 在这张图上的一个全纯标架。从 <span class="tex">\mathbb C^{n+1}</span> 的标准内积继承的平方长度为</p>
+<div class="tex">h_j=\|\sigma_j\|^2=1+\sum_r|w^r|^2.</div>
+<p>换标架会把平方长度乘上某个全纯单位的模平方。取对数把乘法变成加法，下一节的混合偏导就能消去多出来的项。按第 27 讲的符号，<span class="tex">\mathcal O(-1)</span> 的曲率是 <span class="tex">-\partial\bar\partial\log h_j</span>。对偶丛 <span class="tex">\mathcal O(1)</span> 上的对偶标架的长度平方是 <span class="tex">h_j^{-1}</span>，曲率换号，所以 <span class="tex">\omega_{FS}</span> 正好是 <span class="tex">\mathcal O(1)</span> 的曲率乘以 <span class="tex">i</span>。这也说明为什么取对偶时正负号很重要。</p>
 <a class="target" id="sec-33-2-1"></a>
 <h2>33.2.1 局部 Fubini--Study 形式的粘合</h2>
 <p>在重叠区域 <span class="tex">U_j\cap U_k</span> 上，</p>
@@ -82,7 +85,7 @@ g_{jk}([Z]):=\frac{Z_k}{Z_j}.</div>
 <div class="tex">\omega_{FS,j}|_{U_j\cap U_k}
 =
 \omega_{FS,k}|_{U_j\cap U_k}.</div>
-<p>由微分形式的粘合唯一性，存在唯一全局实 <span class="tex">(1,1)</span>-形式</p>
+<p>由微分形式的粘合性质，存在唯一的全局实 <span class="tex">(1,1)</span>-形式</p>
 <div class="tex">\boxed{
 \omega_{FS}\in\Omega^{1,1}(\mathbb{CP}^n)
 }</div>
@@ -92,6 +95,9 @@ g_{jk}([Z]):=\frac{Z_k}{Z_j}.</div>
 <p>由 <span class="tex">\omega_{FS,j}=i\partial\bar\partial\Phi_j^{FS}</span> 和第 23.2.2 节的恒等式，</p>
 <div class="tex">d\omega_{FS}=0.</div>
 <p>其正定性将在第 33.3.1 节通过局部 Hermitian 矩阵证明。</p>
+<p>在射影直线上具体算一次。取 <span class="tex">z=Z_1/Z_0</span>，另一张图的坐标是 <span class="tex">w=1/z</span>。两边的势之差为</p>
+<div class="tex">\log(1+|z|^2)-\log(1+|1/z|^2)=\log|z|^2.</div>
+<p>交集是整个穿孔平面，在这个交集上找不到单值全纯的 <span class="tex">\log z</span>。但 <span class="tex">\log|z|^2</span> 是单值实函数，<span class="tex">\bar\partial\log|z|^2=d\bar z/\bar z</span>，再作用 <span class="tex">\partial</span> 得到零。于是局部对数已经足够。进一步问，能不能找到一个全局光滑实函数作这个形式的势？如果存在这样的 <span class="tex">\Phi</span>，就有 <span class="tex">\omega_{FS}=d(i\bar\partial\Phi)</span>，在无边界的射影直线上积分必为零。第 33.4.1 节会算出一个严格正的积分。</p>
 <a class="target" id="sec-33-3-1"></a>
 <h2>33.3.1 Fubini--Study 形式对应的局部 Hermitian 矩阵</h2>
 <p>在标准开集 <span class="tex">U_0</span> 上使用第 32.2.1 节的仿射坐标</p>
@@ -137,8 +143,8 @@ i
 <div class="tex">v=(v^1,\dots,v^n)\in\mathbb C^n.</div>
 <p>定义</p>
 <div class="tex">|v|^2:=\sum_{i=1}^n|v^i|^2.</div>
-<p>则</p>
-<div class="tex">v^*H_{FS}v
+<p>令 <span class="tex">H_{FS}=((h_{FS})_{i\bar j})</span>。按内积对第一变量线性的约定，有</p>
+<div class="tex">v^{\mathsf T}H_{FS}\bar v
 =
 \frac{
 (1+|z|^2)|v|^2
@@ -149,18 +155,24 @@ i
 }{
 (1+|z|^2)^2
 }.</div>
+<p>把这个矩阵乘积展开，得到的正是 <span class="tex">\sum_{i,j}h_{i\bar j}v^i\overline{v^j}</span>。若惯用第一变量共轭线性的写法，把矩阵记成 <span class="tex">B=H_{FS}^{\mathsf T}</span> 后同一平方长度就是 <span class="tex">v^*Bv</span>。直接写 <span class="tex">v^*H_{FS}v</span> 算到的是原约定下 <span class="tex">\bar v</span> 的平方长度。以 <span class="tex">z=v=(1,i)</span> 为例，<span class="tex">|\sum_i\bar z^i v^i|^2=4</span>，而 <span class="tex">|\sum_i z^i v^i|^2=0</span>，两种代法会分别得到 <span class="tex">2/9</span> 和 <span class="tex">2/3</span>。</p>
 <p>Cauchy--Schwarz 不等式给出</p>
 <div class="tex">\left|
 \sum_{i=1}^n\bar z^i v^i
 \right|^2
 \le
 |z|^2|v|^2.</div>
-<p>因此分子至少为 <span class="tex">|v|^2&gt;0</span>，所以 <span class="tex">H_{FS}</span> 在每一点 Hermitian 正定。结合第 33.2.1 节的闭性，<span class="tex">\omega_{FS}</span> 确定一个 Kähler 度量。</p>
+<p>因此分子至少为 <span class="tex">|v|^2&gt;0</span>，所以 <span class="tex">H_{FS}</span> 在每一点都是正定 Hermitian 矩阵。结合第 33.2.1 节的闭性，<span class="tex">\omega_{FS}</span> 确定一个 Kähler 度量。</p>
 <p>本文件的 Fubini--Study 形式由</p>
 <div class="tex">\omega_{FS,j}
 =
 i\,\partial\bar\partial\Phi_j^{FS}</div>
-<p>这个定义固定，因此后续常数因子都由该定义确定。</p>
+<p>一旦固定这个定义，后续公式中的常数因子也就确定了。</p>
+<p>还能把不等式中的方向差异算得更清楚。令 <span class="tex">r^2=|z|^2</span>。在 <span class="tex">z\ne0</span> 处，用酉坐标变换把 <span class="tex">z</span> 送到 <span class="tex">(r,0,\ldots,0)</span>，势函数保持不变。代入上式，沿这条复直线的系数是 <span class="tex">(1+r^2)^{-2}</span>，垂直的 <span class="tex">n-1</span> 个方向各为 <span class="tex">(1+r^2)^{-1}</span>。相乘得到</p>
+<div class="tex">\det H_{FS}=(1+|z|^2)^{-(n+1)}.</div>
+<p>原点的矩阵是单位阵，公式也成立。用第 28 讲的 Ricci 形式立即得到</p>
+<div class="tex">\rho=-i\partial\bar\partial\log\det H_{FS}=(n+1)\omega_{FS}.</div>
+<p>常数 <span class="tex">n+1</span> 的由来是，一个方向贡献了二次幂，其余方向各贡献了一次幂。</p>
 <a class="target" id="sec-33-4-1"></a>
 <h2>33.4.1 <span class="tex">\mathbb{CP}^1</span> 中与单位球面标准度量的比较</h2>
 <p>当 <span class="tex">n=1</span> 时，在仿射坐标</p>
@@ -180,9 +192,9 @@ g_{FS}
 dx\otimes dx+dy\otimes dy
 \right).
 }</div>
-<p>另一方面，对第 20.4.2 节的逆立体投影</p>
+<p>另一方面，利用第 20.4.2 节的逆立体投影</p>
 <div class="tex">\sigma^{-1}:\mathbb C\to S^2\setminus\{N\}</div>
-<p>计算拉回单位球面上的欧氏诱导度量，得到</p>
+<p>将单位球面上由欧氏度量诱导的度量拉回到复平面，得到</p>
 <div class="tex">\boxed{
 (\sigma^{-1})^*g_{S^2}
 =
@@ -198,7 +210,15 @@ g_{FS}
 \frac12
 (\sigma^{-1})^*g_{S^2}.
 }</div>
-<p>这里等号发生在复平面坐标域上的两个 Riemannian 度量之间；没有把 <span class="tex">S^2</span> 上的度量直接与 <span class="tex">\mathbb C</span> 上的度量写成相等。</p>
+<p>等号两边都是复平面坐标域上的 Riemannian 度量。这里没有把 <span class="tex">S^2</span> 上的度量直接与 <span class="tex">\mathbb C</span> 上的度量写成相等。</p>
+<p>把逆立体投影中省略的求导写开。记 <span class="tex">s=1+x^2+y^2</span>，<span class="tex">F=(2x/s,2y/s,1-2/s)</span>。对平面上的速度 <span class="tex">v=(a,b)</span>，令 <span class="tex">c=xa+yb</span>，有</p>
+<div class="tex">dF(v)=\frac2s(a,b,0)-\frac{4c}{s^2}(x,y,-1).</div>
+<p>取欧氏平方长度，交叉项为 <span class="tex">-16c^2/s^3</span>，最后一项为 <span class="tex">16c^2(x^2+y^2+1)/s^4</span>，它们恰好抵消，剩下 <span class="tex">4(a^2+b^2)/s^2</span>。这样可以直接检查度量前面的常数。</p>
+<p>再用面积来验算一次。仿射图没有覆盖的那一个点的面积为零，在整张仿射图上用极坐标积分，</p>
+<div class="tex">\int_{\mathbb{CP}^1}\omega_{FS}
+=\int_0^{2\pi}\int_0^\infty\frac{2r}{(1+r^2)^2}\,dr\,d\theta
+=2\pi\left[-\frac1{1+r^2}\right]_0^\infty=2\pi.</div>
+<p>将二维实流形上的度量乘以 <span class="tex">1/2</span> 时，两条正交边的长度都乘 <span class="tex">1/\sqrt2</span>，面积便从单位球面的 <span class="tex">4\pi</span> 变为 <span class="tex">2\pi</span>。这也验证了前面对全局势的判断。把面积除以 <span class="tex">2\pi</span>，得到 <span class="tex">\mathcal O(1)</span> 的第一 Chern 数 <span class="tex">1</span>。若改用 <span class="tex">\rho=2\omega_{FS}</span>，得到切丛的第一 Chern 数 <span class="tex">2</span>。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-projective" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-projective">射影坐标与度量</option></select>

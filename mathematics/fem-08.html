@@ -14,7 +14,9 @@
    <aside><details open><summary>有限元方法 · 7 篇</summary><div><a class="item " href="fem-00.html"><span>有限元方法：从弱形式到数值实现</span></a><a class="item " href="fem-01.html"><span>1. 有限元方法要解决什么问题</span><i>实验</i></a><a class="item " href="fem-03.html"><span>3. 从强形式推导弱形式</span><i>实验</i></a><a class="item " href="fem-06.html"><span>6. 一维分片线性有限元空间</span><i>实验</i></a><a class="item here" href="fem-08.html"><span>8. 一个完整的三单元例子</span><i>实验</i></a><a class="item " href="fem-11.html"><span>11. 后续章节目录</span><i>实验</i></a><a class="item " href="fem-12.html"><span>12. 第一阶段总结</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　<a href="fem.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h2>8. 一个完整的三单元例子</h2>
+   <a class="target" id="sec-8"></a>
+<h2>8. 一个完整的三单元例子</h2>
+<a class="target" id="sec-8-1"></a>
 <h3>8.1 网格和数据</h3>
 <p>取</p>
 <div class="tex">L=3,
@@ -30,6 +32,37 @@ x_2=2,
 x_3=3.</div>
 <p>因此有三个单元，每个单元长度均为 <span class="tex">1</span>。内部未知节点是 <span class="tex">x_1</span> 和 <span class="tex">x_2</span>，所以</p>
 <div class="tex">\dim V_h=2.</div>
+<p>动笔前先预测两件事。把整条线左右翻转，方程、端值、节点都保持不变。若离散解唯一，翻转前后必定相同，因此应有 <span class="tex">U_1=U_2</span>。再看第一个节点，右方单元若是水平的，左斜率必须单独承担该节点收到的载荷。这给了我们一次独立于消元的验算机会。</p>
+<p>按第 7 章的编号，把接下来要用的三次累加列在一起。表中最后两列均为尚未施加端值条件的局部数据。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>单元</th>
+<th>全局节点对</th>
+<th>左、右端载荷</th>
+<th>对角元各加</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">T_1</span></td>
+<td><span class="tex">(0,1)</span></td>
+<td><span class="tex">(1/2,1/2)</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">T_2</span></td>
+<td><span class="tex">(1,2)</span></td>
+<td><span class="tex">(1/2,1/2)</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">T_3</span></td>
+<td><span class="tex">(2,3)</span></td>
+<td><span class="tex">(1/2,1/2)</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+</tbody></table></div>
+<a class="target" id="sec-8-2"></a>
 <h3>8.2 全局刚度矩阵</h3>
 <p>每个单元的局部刚度矩阵都是</p>
 <div class="tex">K^{(e)}=
@@ -55,6 +88,9 @@ U_3=0</div>
 2&amp;-1\\
 -1&amp;2
 \end{pmatrix}.</div>
+<p>可以用一次矩阵乘法看清边界处理。任取全节点值 <span class="tex">(A,B,C,D)^{\mathsf T}</span>，两条内部方程左端分别为 <span class="tex">-A+2B-C</span> 和 <span class="tex">-B+2C-D</span>。把 <span class="tex">A,D</span> 当作已知数移到右边，左边恰好就是上面的二阶矩阵作用在 <span class="tex">(B,C)^{\mathsf T}</span> 上。这里 <span class="tex">A=D=0</span>，所以移项没有在纸面上留下痕迹。</p>
+<p>还有一条检查。对内部值 <span class="tex">B,C</span>，二次型为 <span class="tex">B^2+(C-B)^2+C^2</span>。三项按顺序来自三段，若第一或最后一段漏装，就会少掉一个平方。仅保留两个内部节点，仍要计算两个临边单元的贡献。</p>
+<a class="target" id="sec-8-3"></a>
 <h3>8.3 全局载荷向量</h3>
 <p>每个单元上，因为 <span class="tex">f=1</span> 且 <span class="tex">h_e=1</span>，</p>
 <div class="tex">F^{(e)}
@@ -78,6 +114,9 @@ U_3=0</div>
 1\\
 1
 \end{pmatrix}.</div>
+<p>逐行看完整右端。节点零只接触第一段，收到半个单位。节点一接触前两段，各收到半个单位。节点二和三由对称性得到。相加为三，恰是整条线的载荷。删去边界分量后只剩二，少掉的一个单位去了哪里？</p>
+<p>固定端的试验位移为零，所以这两项在虚功中乘零。若要求支承反力，还要保留未删行的资料。解完以后，按“内力减已知外载”的约定计算 <span class="tex">\widetilde K\widetilde U-\widetilde F</span>，它在自由节点应为零，在固定节点给出维持约束所需的反力。下面就用这一步检查总力平衡。</p>
+<a class="target" id="sec-8-4"></a>
 <h3>8.4 求解</h3>
 <p>线性方程组为</p>
 <div class="tex">\begin{pmatrix}
@@ -110,6 +149,53 @@ x,&amp;x\in[0,1],\\
 1,&amp;x\in[1,2],\\
 3-x,&amp;x\in[2,3].
 \end{cases}</div>
+<p>两条方程相减，得到 <span class="tex">3(U_1-U_2)=0</span>。相加，得到 <span class="tex">U_1+U_2=2</span>。因此解与对称性预测一致。带回完整矩阵，</p>
+<div class="tex">\widetilde K\begin{pmatrix}0\\1\\1\\0\end{pmatrix}
+-\widetilde F
+=\begin{pmatrix}-3/2\\0\\0\\-3/2\end{pmatrix}.</div>
+<p>左右支承各承担一半，反力和为负三。若把完整的四行都要求等于给定载荷，左边四行之和恒为零而右边为三，方程会互相矛盾。</p>
+<h4>从三行单元数据写出求解器</h4>
+<p>先预想把第一个内部节点移到 <span class="tex">1/2</span>，输出应变成第 7.5 节的两个值。下面的 Python 只用列表。输入是递增节点序列、可按点求值的载荷函数和两个端值，返回按原节点顺序排好的全部函数值。载荷使用第 7.3 节的端点插值，分片仿射且连续时积分精确。程序针对单位扩散系数，要求至少两个单元。</p>
+<pre><code class="language-python">def poisson_1d(x, f, left=0.0, right=0.0):
+    n = len(x) - 1
+    if n &lt; 2 or any(a &gt;= b for a, b in zip(x, x[1:])):
+        raise ValueError(&quot;需要至少三个严格递增的节点&quot;)
+    diag = [0.0] * (n + 1)
+    off = [0.0] * n
+    rhs = [0.0] * (n + 1)
+    for i in range(n):
+        j = i + 1
+        h = x[j] - x[i]
+        diag[i] += 1 / h
+        diag[j] += 1 / h
+        off[i] -= 1 / h
+        a, b = f(x[i]), f(x[j])
+        rhs[i] += h * (2 * a + b) / 6
+        rhs[j] += h * (a + 2 * b) / 6
+
+    rhs[1] -= off[0] * left
+    rhs[n - 1] -= off[n - 1] * right
+    for i in range(2, n):
+        q = off[i - 1] / diag[i - 1]
+        diag[i] -= q * off[i - 1]
+        rhs[i] -= q * rhs[i - 1]
+
+    u = [0.0] * (n + 1)
+    u[0], u[n] = left, right
+    for i in range(n - 1, 0, -1):
+        value = rhs[i]
+        if i &lt; n - 1:
+            value -= off[i] * u[i + 1]
+        u[i] = value / diag[i]
+    return u
+
+print(poisson_1d([0, 1, 2, 3], lambda x: 1))
+print(poisson_1d([0, 0.5, 2, 3], lambda x: 1))
+</code></pre>
+<p>第一行输出应为 <span class="tex">[0,1,1,0]</span>，第二行为 <span class="tex">[0,0.625,1,0]</span>，末位可能有舍入差。代码下标 <span class="tex">i</span> 从零开始，第 <span class="tex">i</span> 次从节点 <span class="tex">i</span> 走到 <span class="tex">i+1</span>，对应书中的 <span class="tex">T_{i+1}</span>。数组 diag 存主对角线，off 只存上对角线，下对角线由对称性得到。一个单元只写一次 off，重复写入两个对称项会把它算两遍。</p>
+<p>现在跟着第一组数据走一遍消元。第一条内部方程的主元为二。第二条方程减去第一条的 <span class="tex">-1/2</span> 倍，左边的 <span class="tex">U_1</span> 消失，新的主元和右端都为 <span class="tex">3/2</span>。于是 <span class="tex">U_2=1</span>，再回代 <span class="tex">U_1=(1+U_2)/2</span>。一般情形只需更新下一行，因为再远的行中该列均为零。消元与回代各扫一遍，计算量和存储量都与单元数成正比。</p>
+<p>两个端值在消元前已经移到右边，最后一条内部方程回代时不能再减一次右端值。尤其当 <span class="tex">n=2</span> 时，左右边界都给同一条方程贡献，两个减法都应执行，前向消元此时无需执行。</p>
+<a class="target" id="sec-8-5"></a>
 <h3>8.5 与精确解比较</h3>
 <p>精确解满足</p>
 <div class="tex">-u''(x)=1,
@@ -128,30 +214,96 @@ C_1=\frac32.</div>
 \qquad
 u(2)=1.</div>
 <p>因此本例的分片线性有限元解恰好等于精确解的节点插值函数。不过在单元内部，抛物线 <span class="tex">u</span> 与分片直线 <span class="tex">u_h</span> 并不相等。</p>
+<h4>节点上的符合从哪里来</h4>
+<p>记 <span class="tex">I_hu</span> 为逐节点取 <span class="tex">u(x_i)</span> 再连直线得到的插值函数。设 <span class="tex">v_h</span> 在 <span class="tex">T_e</span> 上斜率为常数 <span class="tex">s_e</span>，则</p>
+<div class="tex">\int_{T_e}(u-I_hu)'v_h'\,dx
+=s_e\big[(u-I_hu)(x_e)-(u-I_hu)(x_{e-1})\big]=0.</div>
+<p>对单元求和，得到 <span class="tex">a(I_hu,v_h)=a(u,v_h)=\ell(v_h)</span>。离散解唯一，所以 <span class="tex">u_h=I_hu</span>。这里只用了绝对连续代表、逐段常斜率、单位扩散系数和精确的右端积分，完全没有用到网格等距或载荷恒定。若把积分换成近似值，最后一个等号需要重新核对。若扩散系数在单元内部变化，也无法直接把它提到积分外。</p>
+<h4>误差究竟有多大</h4>
+<div class="diagram"><img src="figures/dialogue-25692d4230b235fe.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 222&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;400&quot; height=&quot;222&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;path d=&quot;M22 186H378&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;path d=&quot;M142 186V54M258 186V54&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;path d=&quot;M26 186Q200 -111 374 186&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M26 186L142 54H258L374 186&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M200 37.5V54&quot; fill=&quot;none&quot; stroke=&quot;#ae460b&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;text x=&quot;200&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;9/8&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;76&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;1&lt;/text&gt;&lt;circle cx=&quot;26&quot; cy=&quot;186&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;26&quot; y=&quot;207&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;circle cx=&quot;142&quot; cy=&quot;54&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;142&quot; y=&quot;207&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;circle cx=&quot;258&quot; cy=&quot;54&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;258&quot; y=&quot;207&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;2&lt;/text&gt;&lt;circle cx=&quot;374&quot; cy=&quot;186&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;374&quot; y=&quot;207&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;3&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;139&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;中点相差 1/8&lt;/text&gt;&lt;text x=&quot;63&quot; y=&quot;58&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;精确解&lt;/text&gt;&lt;text x=&quot;335&quot; y=&quot;58&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;折线解&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 4　红点处两条曲线相合。放到单元内部比较，蓝色抛物线高于绿色折线，中间单元的折线斜率为零。</p>
+<p>在 <span class="tex">[1,2]</span> 正中间，<span class="tex">u(3/2)=9/8</span> 而 <span class="tex">u_h(3/2)=1</span>。在任意一段，令 <span class="tex">t=x-x_{e-1}</span>。误差 <span class="tex">e=u-u_h</span> 在这段两端为零，内部二阶导数为负一，故</p>
+<div class="tex">e(x)=\frac{t(h_e-t)}2,\qquad e'(x)=\frac{h_e}2-t .</div>
+<p>最大高度差为 <span class="tex">h_e^2/8</span>。平方后逐项积分，或令 <span class="tex">t=h_e s</span> 后把常数提出，</p>
+<div class="tex">\int_{T_e}|e'|^2\,dx=h_e^3\int_0^1(1/2-s)^2\,ds=\frac{h_e^3}{12},
+\qquad
+\int_{T_e}|e|^2\,dx=\frac{h_e^5}{4}\int_0^1 s^2(1-s)^2\,ds=\frac{h_e^5}{120}.</div>
+<p>单位长度三段相加给出 <span class="tex">\|e'\|_{L^2}=1/2</span>、<span class="tex">\|e\|_{L^2}^2=1/40</span> 和 <span class="tex">J(u_h)-J(u)=1/8</span>。这里先相加的是平方积分，最后才开方。固定总长三并均匀加密，共有 <span class="tex">3/h</span> 段，因此可以提前写出下表。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>单元数</th>
+<th>步长</th>
+<th>最大高度差</th>
+<th>斜率误差的 <span class="tex">L^2</span> 范数</th>
+<th>函数误差的 <span class="tex">L^2</span> 范数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">3</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1/8</span></td>
+<td><span class="tex">1/2</span></td>
+<td><span class="tex">1/\sqrt{40}</span></td>
+</tr>
+<tr>
+<td><span class="tex">6</span></td>
+<td><span class="tex">1/2</span></td>
+<td><span class="tex">1/32</span></td>
+<td><span class="tex">1/4</span></td>
+<td><span class="tex">1/(4\sqrt{40})</span></td>
+</tr>
+<tr>
+<td><span class="tex">12</span></td>
+<td><span class="tex">1/4</span></td>
+<td><span class="tex">1/128</span></td>
+<td><span class="tex">1/8</span></td>
+<td><span class="tex">1/(16\sqrt{40})</span></td>
+</tr>
+</tbody></table></div>
+<p>如果只在网格节点上做比较，三行都会报告零误差。用单元中点比较高度能抓到本例最大误差，却会漏掉斜率误差，因为 <span class="tex">e'</span> 在中点恰好为零。选取误差测量方式和选取求解办法同样需要数学依据。</p>
 <hr>
+<a class="target" id="sec-9"></a>
 <h2>9. 目前必须区分的五个对象</h2>
+<a class="target" id="sec-9-1"></a>
 <h3>9.1 强形式</h3>
 <p>强形式要求微分方程在区域内部逐点成立：</p>
 <div class="tex">-u''=f.</div>
+<p>现在把同一个对象 <span class="tex">u_h</span> 依次送到这五处检验。对三单元折线，挑一个远离折点的位置 <span class="tex">x=1.4</span>，在它附近 <span class="tex">u_h</span> 是常数，所以 <span class="tex">-u_h''(1.4)=0</span>，而 <span class="tex">f(1.4)=1</span>。即使把所有折点从检验集合里拿掉，也仍会在每个开单元上失败。</p>
+<a class="target" id="sec-9-2"></a>
 <h3>9.2 弱形式</h3>
 <p>弱形式要求一个积分恒等式对所有试验函数成立：</p>
 <div class="tex">a(u,v)=\ell(v)
 \qquad
 \text{对每一个 }v\in V.</div>
+<p>利用第 3.2 节的斜率差，三单元折线满足 <span class="tex">a(u_h,v)=v(1)+v(2)</span>。取 <span class="tex">v=x(3-x)</span>，左边为四，右边 <span class="tex">\int_0^3x(3-x)\,dx=9/2</span>。因此它也没有通过全部连续检验。换个角度看，这条折线恰好是把均布载荷换成在一和二处各施加一个单位集中力后的连续弱解。点值泛函的连续性由第 3.5 节的估计保证。</p>
+<a class="target" id="sec-9-3"></a>
 <h3>9.3 连续函数空间</h3>
 <p>连续弱问题的解和试验函数属于无限维空间</p>
 <div class="tex">V=H_0^1(0,L).</div>
+<p>怎样确认空间足够大？对每个正整数 <span class="tex">k</span>，<span class="tex">\sin(k\pi x/L)</span> 都在这个空间里。任取有限多个不同频率，乘上其中一个再积分，正交性使其余项全部消失，且留下的平方积分为 <span class="tex">L/2</span>。所以这批函数线性无关，个数又可以任意大。“连续问题”指尚未限制到给定网格，不能据此断言解处处光滑。</p>
+<a class="target" id="sec-9-4"></a>
 <h3>9.4 有限元空间</h3>
 <p>离散解和离散试验函数属于有限维子空间</p>
 <div class="tex">V_h\subseteq V.</div>
+<p>若只取三单元网格上的 <span class="tex">v_h</span>，每段的积分等于梯形面积，故 <span class="tex">\int_0^3v_h\,dx=v_h(1)+v_h(2)</span>。于是上面两个不同载荷在这个空间上给出完全相同的向量。现在加进节点 <span class="tex">1.5</span>，拿支撑在 <span class="tex">[1,2]</span> 的新帽函数做检验。两个集中力给零，均布载荷给 <span class="tex">1/2</span>。网格加密增加了辨别不同数据的能力。</p>
+<a class="target" id="sec-9-5"></a>
 <h3>9.5 函数与坐标向量</h3>
 <p>离散解是函数</p>
 <div class="tex">u_h\in V_h,</div>
 <p>而</p>
 <div class="tex">U\in\mathbb R^N</div>
 <p>只是该函数相对于某一组基的坐标。改变基以后，<span class="tex">u_h</span> 不变，但坐标向量和矩阵都会改变。</p>
+<p>对第 8 章的两顶帽子改用对称和反对称组合 <span class="tex">\psi_1=\varphi_1+\varphi_2</span>、<span class="tex">\psi_2=\varphi_1-\varphi_2</span>。新坐标记作 <span class="tex">C</span>，则</p>
+<div class="tex">U=SC,\quad S=\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix},\qquad
+S^{\mathsf T}KS=\begin{pmatrix}2&amp;0\\0&amp;6\end{pmatrix},\quad
+S^{\mathsf T}F=\binom20.</div>
+<p>右乘 <span class="tex">S</span> 是换试探基，左乘 <span class="tex">S^{\mathsf T}</span> 是换检验基。新方程给出 <span class="tex">C=(1,0)^{\mathsf T}</span>。第二个坐标为零，说明对称载荷没有激发反对称形状。由 <span class="tex">SC=(1,1)^{\mathsf T}</span> 可知第二个内点的位移仍为一。</p>
 <hr>
+<a class="target" id="sec-10"></a>
 <h2>10. 第一阶段练习</h2>
+<a class="target" id="sec-10-1"></a>
 <h3>10.1 弱形式推导</h3>
 <p>设 <span class="tex">p:[0,L]\to\mathbb R</span> 满足 <span class="tex">p(x)&gt;0</span>，考虑</p>
 <div class="tex">-\frac{d}{dx}\left(p(x)u'(x)\right)=f(x),
@@ -161,6 +313,14 @@ u(0)=u(L)=0.</div>
 <div class="tex">a:V\times V\to\mathbb R</div>
 <p>和线性泛函</p>
 <div class="tex">\ell:V\to\mathbb R.</div>
+<p><strong>先把通量当作一个整体。</strong> 令 <span class="tex">q=pu'</span>，暂设它绝对连续且 <span class="tex">-q'=f\in L^2(0,L)</span>。对 <span class="tex">v\in V=H_0^1(0,L)</span>，</p>
+<div class="tex">\int_0^L fv\,dx=-[qv]_0^L+\int_0^L qv'\,dx .</div>
+<p>边界项由 <span class="tex">v</span> 的零迹消去。于是要求 <span class="tex">u\in V</span> 满足对所有 <span class="tex">v\in V</span> 有 <span class="tex">a(u,v)=\ell(v)</span>，其中</p>
+<div class="tex">a(w,v)=\int_0^L p\,w'v'\,dx,\qquad \ell(v)=\int_0^L fv\,dx .</div>
+<p>这一步始终没有去求 <span class="tex">p'</span>。若材料在界面两边常数不同，分段积分出现的内部项正比于通量跳跃。没有集中源时应接续的是 <span class="tex">pu'</span>。例如在 <span class="tex">[0,2]</span> 两段分别取 <span class="tex">p=1,2</span>，令通量均为二，则左、右斜率是二和一。这说明斜率发生跳跃完全可以和通量连续相容。</p>
+<p>题中 <span class="tex">p(x)&gt;0</span> 给出了符号。若要在整个 <span class="tex">V</span> 上使用第 11.2 节的定理，常再假设 <span class="tex">p</span> 可测且几乎处处满足 <span class="tex">0&lt;p_{\min}\le p\le p_{\max}&lt;\infty</span>。这样 <span class="tex">|a(w,v)|\le p_{\max}\|w\|_V\|v\|_V</span>，<span class="tex">a(v,v)\ge p_{\min}\|v\|_V^2</span>。若 <span class="tex">p</span> 在闭区间连续且处处为正，由极值定理自动满足。若只知点态为正，可在 <span class="tex">(0,1]</span> 取 <span class="tex">p=x</span>，另定 <span class="tex">p(0)=1</span>。取支撑在 <span class="tex">[0,\delta]</span> 的非零三角帽子 <span class="tex">v</span>，就有 <span class="tex">a(v,v)/\|v\|_V^2\le\delta</span>，无法找到统一的正下界。</p>
+<p><strong>再问节点是否仍然精确。</strong> 在 <span class="tex">[0,2]</span> 取 <span class="tex">p=1+x^2</span>、<span class="tex">u=x(2-x)</span>，求导得到 <span class="tex">f=2-4x+6x^2</span>。用节点 <span class="tex">0,1,2</span>，唯一的内部帽子记作 <span class="tex">\varphi</span>。它的斜率平方为一，故 <span class="tex">K=\int_0^2(1+x^2)\,dx=14/3</span>。按两段积分得到 <span class="tex">\int\varphi=1</span>、<span class="tex">\int x\varphi=1</span>、<span class="tex">\int x^2\varphi=7/6</span>，于是 <span class="tex">F=2-4+7=5</span>。计算给 <span class="tex">U_1=15/14</span>，而 <span class="tex">u(1)=1</span>。第 8.5 节的证明卡在 <span class="tex">\int p(u-I_hu)'</span> 这一步，权重 <span class="tex">p</span> 随位置改变，两端插值误差为零已不足以使积分消失。</p>
+<a class="target" id="sec-10-2"></a>
 <h3>10.2 非齐次 Dirichlet 条件</h3>
 <p>考虑</p>
 <div class="tex">-u''=f,
@@ -173,6 +333,13 @@ u(L)=\beta.</div>
 \qquad
 g(L)=\beta,</div>
 <p>并令 <span class="tex">u=g+w</span>，把问题转化为关于 <span class="tex">w\in H_0^1(0,L)</span> 的问题。</p>
+<p>只要 <span class="tex">\alpha,\beta</span> 中至少一个非零，可行函数就不含零函数。取两条可行曲线相减，差却在两端都为零。试验方向描述的恰好是这种差。若两端本来都为零，就退回原来的线性空间。</p>
+<p>取端值的线性延拓 <span class="tex">g(x)=\alpha+(\beta-\alpha)x/L</span>。所有可行函数组成仿射集合 <span class="tex">g+V</span>。代入 <span class="tex">u=g+w</span> 得</p>
+<div class="tex">a(w,v)=\ell(v)-a(g,v),\qquad
+a(g,v)=\frac{\beta-\alpha}{L}\bigl(v(L)-v(0)\bigr)=0.</div>
+<p>最后一次消去用到常斜率和单位扩散系数。若改用第 10.1 节的 <span class="tex">p</span>，一般应保留这一项。即便选择别的延拓 <span class="tex">g_1</span>，差 <span class="tex">g_1-g</span> 也属于 <span class="tex">V</span>，只要相应调整 <span class="tex">w</span>，总解仍相同。</p>
+<p>再从矩阵方向算一次。取 <span class="tex">L=2</span>、<span class="tex">f=1</span>、<span class="tex">\alpha=2</span>、<span class="tex">\beta=4</span>，中点一条方程为 <span class="tex">-2+2U_1-4=1</span>，故 <span class="tex">U_1=7/2</span>。按延拓法，中点的 <span class="tex">g</span> 为三，零边界问题给 <span class="tex">w_h(1)=1/2</span>，和也为 <span class="tex">7/2</span>。一般把自由与给定下标分别写成 <span class="tex">I,D</span>，就有 <span class="tex">K_{II}U_I=F_I-K_{ID}U_D</span>。只删列不移项会在这里错掉整整三个单位的位移。</p>
+<a class="target" id="sec-10-3"></a>
 <h3>10.3 两单元计算</h3>
 <p>在区间 <span class="tex">[0,2]</span> 上求解</p>
 <div class="tex">-u''=2,
@@ -186,6 +353,11 @@ u(0)=u(2)=0.</div>
 <li>求出有限元解；</li>
 <li>与精确解比较。</li>
 </ol>
+<p>先按端值写出</p>
+<div class="tex">\varphi_1(x)=\begin{cases}x,&amp;0\le x\le1,\\2-x,&amp;1\le x\le2.\end{cases}</div>
+<p>左段斜率为一，右段斜率为负一，所以 <span class="tex">K_{11}=\int_0^1 1\,dx+\int_1^2 1\,dx=2</span>。载荷两段分别为 <span class="tex">\int_0^1 2x\,dx=1</span> 和 <span class="tex">\int_1^2 2(2-x)\,dx=1</span>，因此 <span class="tex">F_1=2</span>。一阶方程组 <span class="tex">2U_1=2</span> 给出 <span class="tex">u_h=\varphi_1</span>。这也可以用第 5.1 节的载荷加倍来检查。</p>
+<p>两次积分得 <span class="tex">u=-x^2+Cx+D</span>。代入端值得 <span class="tex">D=0,C=2</span>。在第一段 <span class="tex">u-u_h=x(1-x)</span>，在第二段 <span class="tex">u-u_h=(x-1)(2-x)</span>，故最大差为 <span class="tex">1/4</span>，出现在 <span class="tex">1/2,3/2</span>。若还要检查能量差，第一段 <span class="tex">\int_0^1(1-2x)^2\,dx=1/3</span>，第二段由反射得到同一数，故总能量差为 <span class="tex">1/3</span>。</p>
+<a class="target" id="sec-10-4"></a>
 <h3>10.4 局部刚度矩阵的零特征值</h3>
 <p>证明局部矩阵</p>
 <div class="tex">\frac1{h_e}
@@ -194,6 +366,16 @@ u(0)=u(2)=0.</div>
 -1&amp;1
 \end{pmatrix}</div>
 <p>不是正定矩阵，并解释为什么施加 Dirichlet 边界条件以后，全局刚度矩阵仍然可以是正定矩阵。</p>
+<p>两组线性无关的向量就够了。矩阵乘 <span class="tex">(1,1)^{\mathsf T}</span> 给零，乘 <span class="tex">(1,-1)^{\mathsf T}</span> 给自身的 <span class="tex">2/h_e</span> 倍。第一个方向是整体平移，第二个方向使两端相对移动。对整条连通的网格，</p>
+<div class="tex">\widetilde U^{\mathsf T}\widetilde K\widetilde U
+=\sum_{e=1}^n\frac{(U_e-U_{e-1})^2}{h_e}.</div>
+<p>和为零迫使每一段的差都为零，公共节点又把各段常数连成同一个常数。此时只要固定一个端点，允许的增量中就没有非零常数。若网格分成互不相连的几块，则要逐块检查约束。</p>
+<h4>两端都给通量时，少掉的方程怎样补</h4>
+<p>设 <span class="tex">q_0=-u'(0)</span>、<span class="tex">q_L=u'(L)</span> 是外法向导数。现在 <span class="tex">v\in H^1(0,L)</span> 两端都可任取，弱式右端为 <span class="tex">\int fv+q_0v(0)+q_Lv(L)</span>。取 <span class="tex">v=1</span>，左端为零，因此必须满足</p>
+<div class="tex">\int_0^L f\,dx+q_0+q_L=0.</div>
+<p>若 <span class="tex">L=1,f=1</span> 且两端通量都为零，就没有解。若改成 <span class="tex">q_0=q_L=-1/2</span>，则 <span class="tex">x(1-x)/2+C</span> 全部满足。再要求均值为零，可算出 <span class="tex">C=-1/12</span>。离散时先检查右端分量和为零，再固定一个节点来求某个代表，最后减去有限元函数的积分均值。在非均匀网格上要按各段梯形面积求积分，直接平均节点值一般会出错。若数据不相容，随便钉住一点会引入额外反力。</p>
+<h4>右端接弹簧时，刚度和载荷各改哪里</h4>
+<p>沿用第 3.3 节的混合边界问题，左端固定为零，右端给 <span class="tex">u'(L)+\kappa u(L)=r</span>，这里把原来的 <span class="tex">q</span> 记成 <span class="tex">r</span>。根据已推得的弱形式，保留右端节点，末个对角元加 <span class="tex">\kappa</span>，末个右端加 <span class="tex">r</span>。若 <span class="tex">f=0</span> 且 <span class="tex">1+\kappa L\ne0</span>，设 <span class="tex">u=cx</span>，则 <span class="tex">c=r/(1+\kappa L)</span>。取 <span class="tex">L=2,\kappa=3,r=7</span> 得 <span class="tex">u=x</span>。<span class="tex">\kappa\ge0</span> 时新增能量非负，<span class="tex">\kappa=0</span> 回到给定通量。若 <span class="tex">\kappa=-1/L,r=0</span>，任意 <span class="tex">cx</span> 都满足，可见边界系数的符号也会影响唯一性。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-mesh" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-mesh">有限元解与真解之间</option><option value="lab-hats">帽函数与全局装配</option></select>

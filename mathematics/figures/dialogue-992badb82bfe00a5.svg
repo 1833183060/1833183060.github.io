@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" width="640" height="262">
+<rect width="640" height="262" rx="14" fill="#f4f8fa"/>
+<g fill="#193949" font-family="Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle">
+<path d="M19 199h182l-91 -145.6Z" stroke="#06766e" stroke-width="2.6" fill="#d9efeb" stroke-linejoin="round"/>
+<path d="M229 199h182l-91 -145.6Z" stroke="#06766e" stroke-width="2.6" fill="#d9efeb" stroke-linejoin="round"/>
+<path d="M274.5 126.2h91l-45.5 72.8Z" stroke="#b44420" stroke-width="2.6" fill="#fce2d1" stroke-linejoin="round"/>
+<path d="M439 199h182l-91 -145.6Z" stroke="#06766e" stroke-width="2.6" fill="#d9efeb" stroke-linejoin="round"/>
+<path d="M484.5 126.2h91l-45.5 72.8Z" stroke="#b44420" stroke-width="2.6" fill="#fce2d1" stroke-linejoin="round"/>
+<path d="M507.25 162.6h45.5l-22.75 -36.4Z" stroke="#b44420" stroke-width="2.6" fill="#fff" stroke-linejoin="round"/>
+<text x="110" y="232">原三角形</text>
+<text x="320" y="232">四等分，选一块</text>
+<text x="530" y="232">在选中块内再分</text>
+<path transform="translate(104 199) rotate(0)" d="M8 0L-6 -6V6Z" fill="#06766e"/>
+<path transform="translate(159 132) rotate(-122)" d="M8 0L-6 -6V6Z" fill="#06766e"/>
+<path transform="translate(62 130) rotate(122)" d="M8 0L-6 -6V6Z" fill="#06766e"/>
+<path transform="translate(320 120) rotate(0)" d="M8 0L-6 -6V6Z" fill="#b44420"/>
+<path transform="translate(320 132) rotate(180)" d="M8 0L-6 -6V6Z" fill="#b44420"/>
+</g>
+</svg>

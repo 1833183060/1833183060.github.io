@@ -15,8 +15,8 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="supplement.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>4　点列、曲面与测量误差</h2>
-<p><strong>两点连线向外延伸半个间距。</strong> 设每点每个坐标独立同精度，标准差 <span class="tex">\sigma</span>，目标为 <span class="tex">1.5P_2-0.5P_1</span>，每坐标标准差是 <span class="tex">\sqrt{2.5}\sigma</span>。若误差 1 指每点误差长度的上界，最坏情形上界为 2。两种问题采用不同的误差定义。</p>
 <h3>半个间距为什么会放大测量误差？</h3>
+<p>把两次观测记作 <span class="tex">P_1=A,P_2=B</span>。先问清“误差为 1”是每个点偏离真值的最大距离，还是从重复测量得到的均方根误差。两种含义共用一条几何公式，接下来分别计算。</p>
 <p>假设测量得到两个点 <span class="tex">A,B</span>，沿着 <span class="tex">AB</span> 方向外推两点间距离的二分之一，得到点 <span class="tex">C</span>。</p>
 <div class="tex">\overrightarrow{BC}=\frac12\overrightarrow{AB}</div>
 <p>那么</p>
@@ -46,6 +46,7 @@ m_C
 &amp;\approx1.581
 \end{aligned}</div>
 <p><strong>点位中误差约为 1.581。</strong></p>
+<p>若输入给的是每一坐标的标准差 <span class="tex">\sigma</span>，同一计算给出 <span class="tex">1.5P_2-0.5P_1</span> 每一坐标的标准差 <span class="tex">\sqrt{2.5}\sigma</span>。假设二维误差无偏且各坐标独立同精度，则输入点的点位均方根误差为 <span class="tex">\sqrt2\sigma</span>，输出为 <span class="tex">\sqrt5\sigma</span>。两者的倍率仍为 <span class="tex">\sqrt{2.5}</span>，但“每个坐标的标准差为 1”和“二维点位中误差为 1”对应的实际长度不同。</p>
 <h4>推广到任意外推距离</h4>
 <p>设</p>
 <div class="tex">k=\frac{|BC|}{|AB|}</div>
@@ -123,6 +124,11 @@ m_C
 <div class="tex">\operatorname{Var}(\hat P_*)=\sigma^2\left(\frac1N+\frac{(N/2)^2}{N(N^2-1)/12}\right)
 =\sigma^2\frac{4N^2-1}{N(N^2-1)}</div>
 <p>上式针对单个坐标。取 <span class="tex">N=2</span> 可核对前式。强制 <span class="tex">|b|=d</span>、按正交距离拟合或存在测量相关性时，须另算协方差。</p>
+<h4>共同偏移与独立误差</h4>
+<p><strong>同样写“误差为 1”，怎样判断该用哪条公式？</strong> 把两个测量误差分解成共同的偏移 <span class="tex">C</span> 和各自随机部分 <span class="tex">U,V</span>。令 <span class="tex">A=A_0+C+U</span>、<span class="tex">B=B_0+C+V</span>，代入外推式，得到</p>
+<div class="tex">\Delta P=-\tfrac12(C+U)+\tfrac32(C+V)
+=C-\tfrac12U+\tfrac32V.</div>
+<p>若三项独立、中心化，且单坐标方差依次为 <span class="tex">\tau^2,s^2,s^2</span>，就有 <span class="tex">\operatorname{Var}(\Delta P)=\tau^2+2.5s^2</span>。例如 <span class="tex">\tau^2=0.6,s^2=0.4</span>，每个输入坐标的标准差仍为 <span class="tex">1</span>，外推标准差却为 <span class="tex">\sqrt{1.6}</span>。若全部来自同一个平移，外推结果只跟着平移一次。实测时若两点共用了同一个基准，先把基准误差单独列出，才能判断增加采样究竟能减少哪部分误差。</p>
 <h3>按采样顺序找连续直线段</h3>
 <p>有。<strong>如果点已经排好顺序，你要找的是“连续的一段点，整体比较直”，通常可以用 RDP 算法（Douglas–Peucker）来分段。</strong> 它常用于折线简化，也能找出近似直线段。</p>
 <p>关键是先规定“比较直”的标准。例如：</p>
@@ -212,8 +218,8 @@ m_C
 <p>否则两个相邻点永远能形成直线，会产生很多没有实际意义的短段。</p>
 <p>另外，如果点列可能沿直线来回折返，还需要检查各点在线段方向上的投影是否依次前进；单凭距离小，无法排除折返。</p>
 <p><strong>对于多段线、剖面点列，可以先采用“RDP 分段＋最大偏差容差＋最小段长”。</strong> 如果你的目标是“只找最长的一段”，则需要针对最长段单独设计算法。</p>
-<p><strong>如何避免 RDP 把长直段中部选为折点？</strong> 可以把候选分割与最终拟合分开。滑窗估计方向和曲率，在变化处保留候选区间。用垂距拟合直线，用径向残差拟合圆弧。以残差平方和加段数惩罚选分段，再联合优化公共端点和相切条件。相邻共线直段合并。短弧的弓高若与噪声同量级，应标注直线与大半径圆弧难以区分。</p>
 <h3>从折线简化转向分段拟合</h3>
+<p><strong>如何避免 RDP 把长直段中部选为折点？</strong> 可以把候选分割与最终拟合分开。滑窗估计方向和曲率，在变化处保留候选区间。用垂距拟合直线，用径向残差拟合圆弧。以残差平方和加段数惩罚选分段，再联合优化公共端点和相切条件。相邻共线直段合并。短弧的弓高若与噪声同量级，应标注直线与大半径圆弧难以区分。</p>
 <p>对，这是 RDP 用来“识别直线段”时的一个明显局限：</p>
 <p><strong>RDP 选出的是“偏离当前首尾连线最远的点”，这个点不一定是实际的转弯点。</strong> 所以，一段本来很直的点列，可能因为它在整条曲线中的位置，以及少量噪声，被从中间切开。</p>
 <p>这时更适合用 <strong>自底向上的直线段合并</strong>。</p>
@@ -243,6 +249,10 @@ m_C
 </code></pre>
 <p>注意必须检查<strong>全部原始点</strong>，只看两段的夹角可能漏掉整体弯曲。</p>
 <p>不过，这个后处理只能删除冗余分界；如果 RDP 已经把真正的直线段两端分别混入其他弯曲部分，单靠合并就未必能恢复。<strong>如果重点是识别较长的直线点段，我更建议直接采用自底向上的合并方法。</strong></p>
+<p><strong>怎样判断一个看似直的窗口是否应该从中间拆开？</strong> 设有序点为 <span class="tex">(0,0),(1,0),(2,0),(2,1),(2,2)</span>。用首尾连线 <span class="tex">y=x</span>，中点到直线的距离为 <span class="tex">\sqrt2</span>。即便改做全段正交最小二乘，质心为 <span class="tex">(7/5,3/5)</span>，拟合方向为 <span class="tex">(1,1)</span>，中点离拟合线仍有 <span class="tex">6/(5\sqrt2)</span>。若公差是 <span class="tex">0.1</span>，两种方法都不应接受整段。以中点为公共端点拆成两段，各自残差立刻变成零。</p>
+<p>若要在许多候选拆法之间选，可以先规定每段最少点数及最大允许偏差，再令 <span class="tex">C(i,j)</span> 为通过检查的区间正交残差平方和，不可行时取 <span class="tex">+\infty</span>。当相邻段只共享采样下标、不额外耦合拟合参数时，记 <span class="tex">D(1)=0</span>，逐个终点计算</p>
+<div class="tex">D(j)=\min_{i&lt;j}\{D(i)+C(i,j)+\lambda\},\qquad \lambda&gt;0.</div>
+<p>记录实现最小值的 <span class="tex">i</span> 就能回溯。这个目标按段计费，公共端点的残差在两段各计一次。若要求拟合线段在同一未知点相切，单存一个 <span class="tex">D(i)</span> 已经丢失切向信息，需要保留方向状态或在候选分段上联合优化。</p>
 <h3>分开直线与圆弧</h3>
 <p>如果这些点是<strong>按多段线的顺序采样的</strong>，可以用<strong>滑动窗口 + 直线与圆的拟合比较</strong>找出圆弧。先定位圆弧的中间部分，再向两端确定它的起止点。</p>
 <h4>在一个窗口里，分别拟合直线和圆</h4>
@@ -276,6 +286,9 @@ m_C
 <h4>窗口长度决定你能发现多缓的圆弧</h4>
 <p>半径为 <span class="tex">R</span>、弦长为 <span class="tex">L</span> 的圆弧，弧中点到弦的距离叫<strong>弓高</strong>。当弧比较平缓时，</p>
 <div class="tex">h=R-\sqrt{R^2-(L/2)^2}\approx\frac{L^2}{8R}.</div>
+<p>这个近似可以直接从精确式读出。分子、分母同乘共轭因子，得到</p>
+<div class="tex">h=\frac{L^2/4}{R+\sqrt{R^2-L^2/4}}.</div>
+<p>这一步也避免了两个很接近的大数相减。若 <span class="tex">L/R</span> 很小，分母接近 <span class="tex">2R</span>。反过来，给定要分辨的起伏量 <span class="tex">\delta</span>，把 <span class="tex">h=\delta</span> 代入直角三角形关系可得 <span class="tex">L=2\sqrt{2R\delta-\delta^2}</span>。例如 <span class="tex">R=1000</span> 毫米、<span class="tex">\delta=0.1</span> 毫米，需要约 <span class="tex">28.28</span> 毫米的弦长才会有这么大的弓高。这个几何阈值用于选择窗口，不能单凭它宣布已检出圆弧。</p>
 <p>例如，半径为 <strong>100 米</strong> 的圆弧，在 <strong>2 米</strong>长的窗口里，弓高只有约 <strong>5 毫米</strong>。如果采样有几毫米误差，单个窗口里很难稳定区分。窗口加长到 <strong>5 米</strong>，弓高就增大到约 <strong>31 毫米</strong>。</p>
 <p>所以，<strong>优先按实际距离选窗口长度</strong>。如果采样间距不均匀，固定取 20 个点，在密集处和稀疏处会对应完全不同的检测尺度。对于很长的点列，可以先用两三种窗口长度扫描，并在直线拟合已经满足容差时跳过该窗口的圆拟合。</p>
 <h4>合并候选，再找起止点</h4>
@@ -288,6 +301,7 @@ m_C
 <h3>怎样把相切条件放进拟合？</h3>
 <p>假设采样点已经按行进方向排列，而且多段线在同一平面内。这个问题可以做成<strong>曲率分段 + 相切约束拟合</strong>。先快速找出可能的换段区域，再用原始点拟合每段的几何参数和实际接点。</p>
 <p>RDP 有时会在很直的一段中间选折点。这里更合适的分段依据是<strong>切线方向沿里程的变化率</strong>。直线接圆弧时，切线方向连续，但变化率从 <span class="tex">0</span> 变为 <span class="tex">\pm 1/R</span>。先按曲率变化找候选接点、再通过几何拟合细化，是已有的直线与圆弧分段思路。</p>
+<p>参见<a href="https://www.sciencedirect.com/science/article/pii/0262885695010424">平面曲线的直线段与圆弧分割研究</a>。离散样本先给出候选区间，接点可以落在相邻两个采样点之间。若一开始就把它钉在某个顶点上，后面即使半径拟合得很准，接点也可能仍差半个采样间距。</p>
 <h4>快速扫描，找出候选换段区域</h4>
 <p>沿采样点建立里程 <span class="tex">s</span>。有原始采样里程就直接用。如果只有坐标，可用累计弦长作初值。采样很密、点间距又接近定位误差时，先按距离抽稀再建立粗略里程，避免把逐点抖动累计成长度。</p>
 <p>每隔一段里程，用附近一个<strong>固定物理长度</strong>的窗口做二维正交直线拟合，取主方向作为切线方向，方向符号按点序统一。对角度做展开，再在局部窗口内估计 <span class="tex">\theta</span> 对 <span class="tex">s</span> 的斜率。</p>
@@ -323,6 +337,7 @@ m_C
 <p>用<strong>短、长两种窗口</strong>扫描。长窗口帮助识别大半径缓弧，短窗口帮助保留短弧和靠得很近的接点。把曲率平台之间的过渡区记为候选范围。窗口跨过接点时会把曲率突变摊开，所以接点还要用原始点重新定位。</p>
 <h4>用原始点验证每一段，再联合求切点</h4>
 <p>先对候选区间分别做正交直线拟合和圆拟合。圆拟合可以用 Taubin 法求初值，再用几何距离精修。选段型时，用坐标单位下的<strong>几何误差</strong>比较。若直线已满足工程容差，且局部没有持续的同侧偏差，可以保留为直线。若直线有连续、系统性的弯曲偏差，圆弧能把偏差压回容差内，就采用圆弧。少量异常点可以用 Huber 损失降权。</p>
+<p>取距离残差 <span class="tex">r</span> 和尺度 <span class="tex">\delta&gt;0</span>。当 <span class="tex">|r|\le\delta</span> 时损失取 <span class="tex">r^2/2</span>，超过阈值时取 <span class="tex">\delta(|r|-\delta/2)</span>，两支在接点处的斜率相同。于是残差从 <span class="tex">2\delta</span> 增至 <span class="tex">10\delta</span> 时，损失对残差的导数仍为 <span class="tex">\delta</span>。对照 <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html">SciPy 的 <code>least_squares</code> 文档</a>，其中 <code>loss</code> 作用于平方残差，<code>f_scale</code> 给出转折尺度。</p>
 <p><strong>以“直线—圆弧—直线”为例，两侧切点应和中间圆弧一起求。</strong> 一个适合编程实现的参数化是：</p>
 <ul>
 <li>每段由起点 <span class="tex">Q</span>、起始单位切向 <span class="tex">T</span>、长度 <span class="tex">L</span> 和有符号曲率 <span class="tex">\kappa</span> 决定。</li>
@@ -330,14 +345,18 @@ m_C
 <li>下一段直接继承上一段的终点和终点切向。优化时调整段长、圆弧曲率以及整组的起始位置和方向，使采样点到对应<strong>有限线段或有限圆弧</strong>的距离尽量小。接点附近的点可以随接点移动重新归段，并保持沿线顺序。</li>
 </ul>
 <p>这样，相切由参数化直接保证，切点坐标可以落在两个采样点之间。相邻共线直线直接合并。如果圆弧与圆弧也保证相切，可用同样的方式连接，只需允许曲率从一个非零值跳到另一个。若圆弧之间允许折角，则保留切线方向突变这一类接点。</p>
+<p>在接点 <span class="tex">P</span> 取公共单位切向 <span class="tex">T</span> 及其左法向 <span class="tex">N</span>。两段有向曲率为 <span class="tex">\kappa_1,\kappa_2\ne0</span> 时，圆心分别是 <span class="tex">P+N/\kappa_1</span> 与 <span class="tex">P+N/\kappa_2</span>。所以两圆心与接点共线，但还须检查两段行进方向一致。若 <span class="tex">\kappa_1=-\kappa_2</span>，圆心分居两侧，曲线仍能平滑接上。这个几何检验对应<a href="https://www.sciencedirect.com/science/article/pii/S0010448504000983">分段圆弧的切向连续条件</a>。</p>
 <h4>点很多时，把精算集中在接点附近</h4>
 <ul>
 <li><strong>粗扫用抽稀点。</strong> 滑动窗口的直线拟合可以维护 <span class="tex">\sum x,\sum y,\sum x^2,\sum xy,\sum y^2</span>，窗口进出点时增量更新。固定几种窗口尺度，粗扫可做到线性时间。</li>
 <li><strong>段内用原始点验证。</strong> 每个候选段先拟合一次。长直线跨越很多窗口时，把它作为一个区间处理。遇到连续超差的位置，再回到局部用更细窗口补查，避免抽稀漏掉短弧。</li>
 <li><strong>接点按组精修。</strong> 一段圆弧两头都接直线时，把两个接点放在同一组优化。长多段线可以先分组求解，再复核组间接点的残差和切向。最终用原始点按顺序扫一遍，检查整条线的误差。</li>
 </ul>
+<p><strong>用一个直线接圆弧的例子检查相切约束。</strong> 设直线沿 <span class="tex">x</span> 轴正向到达 <span class="tex">T=(a,0)</span>，圆弧半径为 <span class="tex">R&gt;0</span>，左转。半径须垂直切向，所以圆心只能是 <span class="tex">(a,R)</span>。从切点起按弧长 <span class="tex">s</span> 参数化，</p>
+<div class="tex">P(s)=\big(a+R\sin(s/R),\,R(1-\cos(s/R))\big).</div>
+<p>直接检查 <span class="tex">P(0)=T</span>、<span class="tex">P'(0)=(1,0)</span>、<span class="tex">\|P'(s)\|=1</span>。切点右边的曲率为 <span class="tex">1/R</span>，左边为零。若 <span class="tex">a=3,R=2</span>，走过长度 <span class="tex">\pi</span> 到达 <span class="tex">(5,2)</span>，切向已经转到正上方。右转时把第二个分量取负即可。用这种写法拟合，<span class="tex">a</span> 可以落在两个采样位置之间，圆心也随 <span class="tex">a,R</span> 一起变化。若先把圆心和接点各自拟合完再强行拼接，就要重新验证这两个约束。</p>
 <p>还有一个实际的分辨率限制。对弦长为 <span class="tex">c</span>、半径为 <span class="tex">R</span> 的浅弧，弓高约为 <span class="tex">c^2/(8R)</span>。例如，弦长 <span class="tex">10\,\mathrm m</span>、半径 <span class="tex">1000\,\mathrm m</span> 的圆弧，弓高只有约 <span class="tex">12.5\,\mathrm{mm}</span>。如果这个量级已经接近工程容差或测量的系统误差，这一段就可能同时支持直线和圆弧两种解释，半径也会对噪声很敏感。这里用<strong>拟合容差和沿程残差</strong>来判断，比规定一个全线通用的“最大圆弧半径”更合适。</p>
-<p><strong>凹域或带孔域的 T 样条插值。</strong> 先选择裁剪表示或贴合边界的多片参数域，再确定基函数和参数点。固定权重时解 <span class="tex">\sum_j R_j(u_i,v_i)P_j=Q_i</span>。检查秩、边界误差和跨片连续性。裁剪决定显示范围，边界插值仍需额外约束。</p>
+<p>可以把<a href="https://arxiv.org/abs/cs/0301001">短圆弧拟合中的不稳定性</a>算成一个误差放大问题。固定弦长 <span class="tex">c</span>，小弓高 <span class="tex">h&gt;0</span> 满足 <span class="tex">(R-h)^2+(c/2)^2=R^2</span>，解得 <span class="tex">R=c^2/(8h)+h/2</span>。若 <span class="tex">c=10</span>，<span class="tex">h</span> 从 <span class="tex">0.10</span> 变到 <span class="tex">0.11</span>，半径就从 <span class="tex">125.05</span> 变成约 <span class="tex">113.69</span>。仅凭半径变化大，还不能断言观测到两个不同的圆。</p>
 <h3>从点列到曲面插值</h3>
 <p>T-spline 采用“插值方式”构建曲面时，核心不是把数据点直接当成控制点，而是：</p>
 <div class="tex">\boxed{
@@ -629,6 +648,11 @@ N_{j+1,p-1}(u).</div>
 \right|
 &lt;\varepsilon.</div>
 <p>否则说明基函数构造、T-mesh 有效性或者边界处理可能存在问题。</p>
+<p><strong>固定节点和权重以后，未知量究竟放在哪一边？</strong> 把每个给定参数对处的归一化基函数值排成一行 <span class="tex">A_{ij}=R_j(u_i,v_i)</span>，则每一坐标都解相同矩阵的系统 <span class="tex">A c=b</span>。先在一维截线上做一个缩小的算例。用二次 Bernstein 基 <span class="tex">(1-u)^2,2u(1-u),u^2</span>，在 <span class="tex">0,1/2,1</span> 三处要求高度为 <span class="tex">0,1,0</span>，得到</p>
+<div class="tex">\begin{pmatrix}1&amp;0&amp;0\\1/4&amp;1/2&amp;1/4\\0&amp;0&amp;1\end{pmatrix}
+\begin{pmatrix}c_0\\c_1\\c_2\end{pmatrix}
+=\begin{pmatrix}0\\1\\0\end{pmatrix}.</div>
+<p>两端先给出 <span class="tex">c_0=c_2=0</span>，中间一行给出 <span class="tex">c_1=2</span>。若直接把样本的高度 <span class="tex">1</span> 当成中间控制值，算出来的高度只有 <span class="tex">1/2</span>。同样，在曲面中基函数局部支撑只说明每行涉及少数控制点。若两个参数对重复，矩阵两行相同，给定不同目标值就无解。若连参数对或权重都要一起调整，矩阵本身在变，需要把求解控制点和更新参数区分开。</p>
 <h4>三种线性系统情况</h4>
 <h5>5.1 控制点数量等于数据点数量</h5>
 <p>如果</p>
@@ -884,6 +908,7 @@ AP=Q.
 }</div>
 <p>T-mesh 决定基函数，参数化决定数据点对应的矩阵行，线性求解器最终决定控制点位置。</p>
 <h3>参数域有凹边界或孔洞时怎样处理？</h3>
+<p><strong>凹域或带孔域的 T 样条插值。</strong> 先选择裁剪表示或贴合边界的多片参数域，再确定基函数和参数点。固定权重时解 <span class="tex">\sum_j R_j(u_i,v_i)P_j=Q_i</span>。检查秩、边界误差和跨片连续性。裁剪决定显示范围，边界插值仍需额外约束。</p>
 <p>带孔和凹边界的 T-spline 曲面，首先要区分三种情况：</p>
 <ol>
 <li>曲面形状向内凹，例如碗形、鞍形；</li>

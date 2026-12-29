@@ -62,6 +62,8 @@
 <p>那么任何模同态 <span class="tex">g:P\to M</span> 都必须满足</p>
 <div class="tex">r\,g(p)=g(rp)=0.</div>
 <p>因此，不能仅仅找一个满足 <span class="tex">q(m)=f(p)</span> 的 <span class="tex">m</span>，还必须保证 <span class="tex">rm=0</span>。这就可能做不到。</p>
+<p><strong>提升必须唯一吗？</strong> 取 <span class="tex">P=\mathbb Z</span>，令 <span class="tex">q:\mathbb Z\to\mathbb Z/6</span> 为取余，<span class="tex">f(1)=\bar4</span>。只须决定 <span class="tex">g(1)</span>，可选 <span class="tex">4</span>，也可选 <span class="tex">-2</span>。全部答案是 <span class="tex">g(m)=(4+6r)m</span>，其中 <span class="tex">r\in\mathbb Z</span>。它们彼此相差一个取值于 <span class="tex">6\mathbb Z</span> 的同态。</p>
+<p>一般地，如果已有一个提升 <span class="tex">g_0</span>，那么其他提升满足 <span class="tex">q(g-g_0)=0</span>，故 <span class="tex">g-g_0</span> 的像包含在 <span class="tex">\ker q</span> 中。反过来给 <span class="tex">g_0</span> 加上任一从 <span class="tex">P</span> 到 <span class="tex">\ker q</span> 的同态，仍是提升。投射性关心能否找到第一个解，找到以后所有自由选择由 <span class="tex">\operatorname{Hom}_R(P,\ker q)</span> 描述。</p>
 <h3>一个反例：<span class="tex">\mathbb Z/n\mathbb Z</span> 不是投射模</h3>
 <p>把阿贝尔群看作 <span class="tex">\mathbb Z</span>-模，取 <span class="tex">n\ge 2</span>。</p>
 <p>考虑自然满射</p>
@@ -99,6 +101,10 @@
 <p>因此</p>
 <div class="tex">\boxed{\operatorname{Hom}_{\mathbb Z}(\mathbb Z/n\mathbb Z,M)
 \cong \{m\in M:nm=0\}.}</div>
+<p>把目标换成一般阿贝尔群 <span class="tex">B</span>，同一计算给出自然同构</p>
+<div class="tex">\operatorname{Hom}_{\mathbb Z}(\mathbb Z/n,B)\longrightarrow
+B[n]=\{b\in B:nb=0\},\qquad f\longmapsto f(\bar1).</div>
+<p>给定 <span class="tex">b\in B[n]</span>，反向规定 <span class="tex">f(\bar m)=mb</span>。若更换代表，差是 <span class="tex">n</span> 的倍数，乘 <span class="tex">b</span> 后为零。这就解释了原来那个反例究竟依赖什么。取 <span class="tex">B=\mathbb Z/4,n=6</span>，<span class="tex">\bar1</span> 可以送到 <span class="tex">\bar0</span> 或 <span class="tex">\bar2</span>，确实有非零同态。取 <span class="tex">B=\mathbb Z</span>，只有零可选。</p>
 <h3>最重要的等价刻画：自由模的直和因子</h3>
 <p>下面这个定理，是理解投射模的关键：</p>
 <div class="tex">\boxed{
@@ -146,6 +152,12 @@ P\text{ 投射}
 <p><strong>当投射模出现在短正合列的最右端时，中间的模一定能拆成核与这个投射模的直和。</strong></p>
 </blockquote>
 <p>这里要注意位置：<strong>投射模在最右端</strong>才保证分裂。</p>
+<p>正向证明只需把 <span class="tex">\operatorname{id}_P</span> 沿 <span class="tex">q</span> 提升，得到 <span class="tex">s</span>。任给 <span class="tex">m\in M</span>，分解</p>
+<div class="tex">m=\bigl(m-s(q(m))\bigr)+s(q(m)).</div>
+<p>第一项落在 <span class="tex">\ker q</span>，第二项落在 <span class="tex">s(P)</span>。若 <span class="tex">s(p)</span> 也落在核里，则 <span class="tex">p=qs(p)=0</span>，所以两部分交为零。</p>
+<p>反过来，现有一个普通的提升问题 <span class="tex">q:M\twoheadrightarrow N</span> 与 <span class="tex">f:P\to N</span>，而 <span class="tex">N</span> 未必就是 <span class="tex">P</span>。怎样才能用上“以 <span class="tex">P</span> 为商”的假设？把同一像的两份原像配对，</p>
+<div class="tex">E=\{(p,m)\in P\oplus M:f(p)=q(m)\}.</div>
+<p>投影 <span class="tex">E\to P</span> 是满射，因为每个 <span class="tex">f(p)</span> 都有原像。其核由 <span class="tex">(0,m)</span> 且 <span class="tex">m\in\ker q</span> 组成。由分裂假设，存在截面 <span class="tex">p\mapsto(p,g(p))</span>。取第二分量即得线性映射 <span class="tex">g:P\to M</span>，而落在 <span class="tex">E</span> 中恰好保证 <span class="tex">qg=f</span>。这个构造就是把给定满射沿 <span class="tex">f</span> 拉回。</p>
 <h3>投射模不一定自由</h3>
 <p>我们已经知道</p>
 <div class="tex">\text{自由模}\Longrightarrow\text{投射模}.</div>
@@ -167,11 +179,12 @@ Q=\{0\}\times k.</div>
 <div class="tex">eb\ne0,</div>
 <p>因为它的对应坐标就是非零元素 <span class="tex">e</span>。</p>
 <p>因此 <span class="tex">P</span> 投射，却不自由。</p>
-<p>另外，<strong>投射性取决于基环</strong>。例如，上面的 <span class="tex">\mathbb Z/n\mathbb Z</span>：</p>
+<p>另外，<strong>投射性取决于基环</strong>。例如，取 <span class="tex">n\ge2</span>，考察上面的 <span class="tex">\mathbb Z/n\mathbb Z</span>：</p>
 <ul>
 <li>作为 <span class="tex">\mathbb Z</span>-模，它不投射；</li>
 <li>作为 <span class="tex">\mathbb Z/n\mathbb Z</span>-模，它是秩 <span class="tex">1</span> 的自由模，因此投射。</li>
 </ul>
+<p>再从幂等元看这个直和。令 <span class="tex">e_1=(1,0)</span>，则 <span class="tex">e_1^2=e_1</span>，乘 <span class="tex">e_1</span> 是一个投影，像为 <span class="tex">P</span>，核为 <span class="tex">Q</span>。等式 <span class="tex">r=e_1r+(1-e_1)r</span> 给出分解。把 <span class="tex">P</span> 分别沿两个投影 <span class="tex">R\to k</span> 改变标量，第一处得到 <span class="tex">k</span>，第二处得到零。在两个点上各自都是自由的，秩却分别为一和零。全局的一组自由基无法同时有两个不同的基数。这也说明有限投射模与局部自由性的联系，参见 <a href="https://stacks.math.columbia.edu/tag/00NX">Stacks Project 引理 10.78.2</a>。</p>
 <h3>与正合性、平坦模的关系</h3>
 <p>对固定的模 <span class="tex">P</span>，函子</p>
 <div class="tex">\operatorname{Hom}_R(P,-)</div>
@@ -229,6 +242,8 @@ P\text{ 投射}
 &amp;\text{以它为商模的短正合列总是分裂。}
 \end{aligned}
 }</div>
+<p>先证明投射推出平坦。若 <span class="tex">P\oplus Q=F</span> 为自由左模，则对任意右模单射 <span class="tex">u:M'\to M</span>，<span class="tex">u\otimes1_F</span> 可看成若干份 <span class="tex">u</span> 的直和，逐分量检查即知单射。另一方面它分解为 <span class="tex">u\otimes1_P</span> 与 <span class="tex">u\otimes1_Q</span> 的直和。若第一部分有非零核向量，第二部分补零就会得到整个映射的非零核向量，矛盾。</p>
+<p>平坦却不投射的例子是 <span class="tex">\mathbb Q</span> 作为 <span class="tex">\mathbb Z</span>-模。张量 <span class="tex">\mathbb Q</span> 相当于把所有非零整数变为单位。一个分数 <span class="tex">m/s</span> 在局部化后为零，恰好是有某个非零整数 <span class="tex">r</span> 消去 <span class="tex">m</span>。若 <span class="tex">u</span> 单射且 <span class="tex">ru(m)=0</span>，则 <span class="tex">rm=0</span>，故局部化保持单射。另一方面，任意同态 <span class="tex">h:\mathbb Q\to\mathbb Z</span> 都满足 <span class="tex">h(1)=n h(1/n)</span>，所以 <span class="tex">h(1)</span> 被每个正整数整除，只能为零。再由 <span class="tex">n h(m/n)=m h(1)</span> 得 <span class="tex">h=0</span>。若 <span class="tex">\mathbb Q</span> 是投射模，它就能嵌入一个自由阿贝尔群。与每个坐标投影复合均为零，嵌入也只能为零，矛盾。</p>
 <h2>对偶地，沿单射延拓映射</h2>
 <p><strong>内射模（injective module）是投射模的对偶概念：投射模让映射沿满射“提升”，内射模让映射沿单射“延拓”。</strong></p>
 <p>以下设 <span class="tex">R</span> 是有单位元的环，所有模都是左 <span class="tex">R</span>-模。</p>
@@ -328,6 +343,9 @@ E\text{ 内射}
 <p><strong>内射模作为子模嵌入任何模时，都能找到一个互补子模。</strong></p>
 </blockquote>
 <p>反过来，这种“每次嵌入都能分裂”的性质也能推出内射性；证明可以通过推出构造，把一般的延拓问题转化为一次包含 <span class="tex">E</span> 的嵌入。</p>
+<p>把这个推出写出来。设 <span class="tex">i:A\hookrightarrow B</span> 单射，<span class="tex">f:A\to E</span> 需要延拓。定义</p>
+<div class="tex">C=(E\oplus B)/\{(f(a),-i(a)):a\in A\}.</div>
+<p>记 <span class="tex">j(e)=[(e,0)]</span>，<span class="tex">k(b)=[(0,b)]</span>。若 <span class="tex">j(e)=0</span>，则 <span class="tex">(e,0)=(f(a),-i(a))</span>。由 <span class="tex">i</span> 单射知 <span class="tex">a=0</span>，进而 <span class="tex">e=0</span>。所以 <span class="tex">j</span> 是一个真正的嵌入，假设保证存在 <span class="tex">r:C\to E</span> 使 <span class="tex">rj=1_E</span>。而商去的关系给出 <span class="tex">ki=jf</span>。因此 <span class="tex">g=rk</span> 满足 <span class="tex">gi=rki=rjf=f</span>，正是需要的延拓。与投射模的证明对照，那里要把两个像相等的元素挑出来，这里要把两份相同来源的元素认作同一类。</p>
 <p>和投射模对应起来：</p>
 <ul>
 <li><strong>投射模在短正合列最右端</strong>，保证分裂。</li>
@@ -402,6 +420,10 @@ E\text{ 内射}
 <div class="tex">g(r)=rx.</div>
 <p>所以判别法也可以表述为：对任意 <span class="tex">f:I\to E</span>，都存在 <span class="tex">x\in E</span>，使</p>
 <div class="tex">f(a)=ax\qquad(a\in I).</div>
+<p><strong>为什么只检验理想就够了？</strong> 设对每个左理想都能延拓。给出子模 <span class="tex">A\subseteq B</span> 及 <span class="tex">f:A\to E</span>。考虑一切部分延拓 <span class="tex">(C,h)</span>，其中 <span class="tex">A\subseteq C\subseteq B</span>，<span class="tex">h|_A=f</span>，按继续延拓排序。沿一条链取子模的并，各映射在交叠上相等，因此可拼出上界。用 Zorn 引理取一个极大部分延拓。</p>
+<p>若 <span class="tex">C\ne B</span>，取 <span class="tex">b\in B\setminus C</span>，想给 <span class="tex">b</span> 指定值 <span class="tex">x</span>。哪些条件已经被 <span class="tex">h</span> 强制规定？恰好是那些使 <span class="tex">ab\in C</span> 的标量。它们组成左理想</p>
+<div class="tex">I=\{a\in R:ab\in C\},\qquad I\longrightarrow E,\quad a\longmapsto h(ab).</div>
+<p>这个同态可延拓到 <span class="tex">R</span>，令 <span class="tex">x</span> 为一的像，就有 <span class="tex">ax=h(ab)</span> 对所有 <span class="tex">a\in I</span> 成立。于是规定 <span class="tex">h'(c+rb)=h(c)+rx</span>。若 <span class="tex">c+rb=c'+r'b</span>，则 <span class="tex">(r-r')b=c'-c</span>，所以 <span class="tex">(r-r')x=h(c'-c)</span>。两份结果相同，<span class="tex">h'</span> 良定义且线性。它把定义域扩大到 <span class="tex">C+Rb</span>，违反极大性。故 <span class="tex">C=B</span>。必要性则只需把内射定义用到 <span class="tex">I\hookrightarrow R</span>。</p>
 <p>现在来看为什么可除阿贝尔群一定内射。</p>
 <p><span class="tex">\mathbb Z</span> 的每个理想都形如 <span class="tex">n\mathbb Z</span>。给定</p>
 <div class="tex">f:n\mathbb Z\to E,\qquad n&gt;0,</div>
@@ -433,6 +455,7 @@ E\text{ 内射}
 }</div>
 <p>这里要记得：它是<strong>反变</strong>的，因此会反转箭头方向。</p>
 <p>投射性考察的是 <span class="tex">\operatorname{Hom}_R(P,-)</span>，内射性考察的是 <span class="tex">\operatorname{Hom}_R(-,E)</span>。一个固定定义域，一个固定值域，分别对应提升与延拓。</p>
+<p>最后把两个方向用同一条短正合列检测。取 <span class="tex">0\to2\mathbb Z\to\mathbb Z\to\mathbb Z/2\to0</span>。从右端出发，恒等映射无法提升到 <span class="tex">\mathbb Z</span>，因为非零元的像必须是二阶元素。向左端延拓时，令 <span class="tex">2m\mapsto m</span>，若能延拓到整个 <span class="tex">\mathbb Z</span>，一的像就得是 <span class="tex">1/2</span>，不在整数里。把延拓的目标改成 <span class="tex">\mathbb Q</span> 后，<span class="tex">m\mapsto m/2</span> 立刻解决问题。短正合列没变，变的是固定 Hom 的哪一侧、要求哪一支映射满射。</p>
 </article>
    <nav class="turn"><a href="tensor-products.html"><small>← 上一篇</small>张量积的构造</a><a href="ext-tor.html"><small>下一篇 →</small>Ext 与 Tor</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

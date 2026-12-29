@@ -29,6 +29,7 @@
 <p>其中</p>
 <div class="tex">\lambda\in\mathfrak h^*,</div>
 <p>则称 <span class="tex">\lambda</span> 为该表示的一个权。</p>
+<p>取 <span class="tex">\mathfrak g=\mathfrak{sl}_2(\mathbb C)</span>，<span class="tex">\mathfrak h=\mathbb CH</span>，其中 <span class="tex">H=\operatorname{diag}(1,-1)</span>。先看它在 <span class="tex">V=\mathbb C^2</span> 上的自然表示 <span class="tex">\rho(A)v=Av</span>。第一根标准基向量在 <span class="tex">\rho(tH)</span> 下乘 <span class="tex">t</span>，第二根乘 <span class="tex">-t</span>，两权为 <span class="tex">\lambda_+(tH)=t</span> 和 <span class="tex">\lambda_-(tH)=-t</span>。若改看伴随表示，<span class="tex">E,H,F</span> 对应的权在 <span class="tex">tH</span> 上的值为 <span class="tex">2t,0,-2t</span>。非零伴随权才称为根。这里自然表示的两个权都不是根，但它们之差恰好是一根。</p>
 <a class="target" id="sec-63-2"></a>
 <h2>63.2 权空间</h2>
 <p>定义</p>
@@ -41,6 +42,8 @@
 <div class="tex">V
 =
 \bigoplus_\lambda V_\lambda.</div>
+<p>权相同的向量之和仍满足相同的特征方程，故权空间是线性子空间，包含零向量。若 <span class="tex">\lambda\ne\mu</span>，可取 <span class="tex">H_0\in\mathfrak h</span> 使两泛函取值不同，同一个非零向量不能同时属于这两个权空间。更一般地，对有限多个不同权可避开所有使两权相等的超平面，选到一个同时把它们分开的 <span class="tex">H_0</span>，由不同特征值的特征空间线性无关得到直和性。能张成整个 <span class="tex">V</span> 还用到了复半单代数有限维表示中 Cartan 子代数的同时可对角化定理。</p>
+<p>例如两个自然表示的直和 <span class="tex">\mathbb C^2\oplus\mathbb C^2</span> 中，权 <span class="tex">\lambda_+</span> 的空间由 <span class="tex">(e_1,0)</span> 与 <span class="tex">(0,e_1)</span> 张成，维数为二。这个维数称为权的重数，因此一般不能把不同权的个数当成表示维数。</p>
 <hr>
 <a class="target" id="sec-64"></a>
 <h1>64. 最高权表示</h1>
@@ -54,6 +57,10 @@
 \qquad
 \alpha\in\Phi^+</div>
 <p>称为正根方向。</p>
+<p>取根向量 <span class="tex">X\in\mathfrak g_\alpha</span>、权向量 <span class="tex">v\in V_\lambda</span> 和表示 <span class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V)</span>。对每个 <span class="tex">H\in\mathfrak h</span>，</p>
+<div class="tex">\rho(H)\rho(X)v=\rho(X)\rho(H)v+\rho([H,X])v
+=(\lambda(H)+\alpha(H))\rho(X)v .</div>
+<p>因此结果若非零，权就从 <span class="tex">\lambda</span> 移到 <span class="tex">\lambda+\alpha</span>。这就是“正方向”的含义。若目标权根本没有出现，结果只能为零。在自然二维表示中，<span class="tex">E</span> 把第二根基向量送到第一根，权在 <span class="tex">H</span> 上的读数从 <span class="tex">-1</span> 到 <span class="tex">1</span>，增加了二。</p>
 <a class="target" id="sec-64-2"></a>
 <h2>64.2 最高权向量</h2>
 <p>若非零向量</p>
@@ -61,6 +68,8 @@
 <p>满足对所有正根 <span class="tex">\alpha</span>，</p>
 <div class="tex">\mathfrak g_\alpha\cdot v_\lambda=0,</div>
 <p>则称 <span class="tex">v_\lambda</span> 为最高权向量，<span class="tex">\lambda</span> 为最高权。</p>
+<p>这里 <span class="tex">\mathfrak g_\alpha\cdot v_\lambda=0</span> 是说对每个 <span class="tex">X\in\mathfrak g_\alpha</span> 都有 <span class="tex">\rho(X)v_\lambda=0</span>。在根的实张成空间上取一个对全部正根取正值的实线性泛函。有限维表示只有有限多个权，选出该泛函取最大值的一支权，再作任何正根方向的移动就会超出最大值。由上一节，整个这个权空间都被所有正根方向消掉。这里使用了有限维复半单表示的权落在根的实张成空间中。</p>
+<p>若把 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 的正根选择反过来，原来的 <span class="tex">F</span> 就变为正根方向，二维自然表示的最高权向量也从 <span class="tex">e_1</span> 换成 <span class="tex">e_2</span>。谈论最高权前必须固定正根系统。</p>
 <a class="target" id="sec-64-3"></a>
 <h2>64.3 分类思想</h2>
 <p>对有限维复半单李代数：</p>
@@ -70,6 +79,9 @@
 <li>不同最高权对应不同不可约表示。</li>
 </ul>
 <p>因此有限维不可约表示的分类被转化为权格中的离散组合问题。</p>
+<p>对每根简单根 <span class="tex">\alpha_i</span>，按第 59.1 节取余根 <span class="tex">\alpha_i^\vee\in\mathfrak h</span>。支配整权的具体检验为</p>
+<div class="tex">\lambda(\alpha_i^\vee)\in\mathbb Z_{\ge0}\qquad (1\le i\le r).</div>
+<p>例如在 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 中取标准正根，两根简单余根为 <span class="tex">E_{11}-E_{22}</span>、<span class="tex">E_{22}-E_{33}</span>。自然表示的 <span class="tex">e_1</span> 被每个严格上三角矩阵消掉，其权为 <span class="tex">\varepsilon_1</span>，在这两根余根上的读数为 <span class="tex">(1,0)</span>。伴随表示中的 <span class="tex">E_{13}</span> 也被正根方向消掉，对应读数却为 <span class="tex">(1,1)</span>。这两组整数标记了两个不同的不可约表示。下一章先在只有一对根的情形证明整数条件从哪里来。</p>
 <hr>
 <a class="target" id="sec-65"></a>
 <h1>65. <span class="tex">\mathfrak{sl}_2</span> 的有限维不可约表示</h1>
@@ -78,11 +90,57 @@
 <p>对每个非负整数</p>
 <div class="tex">n\in\mathbb Z_{\ge0},</div>
 <p>存在唯一到同构为止的 <span class="tex">(n+1)</span> 维不可约 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 表示。</p>
+<p><strong>先亲手造出每一个维数。</strong> 取复系数 <span class="tex">n</span> 次齐次多项式空间 <span class="tex">V_n</span>，它的基是 <span class="tex">v_k=x^{n-k}y^k</span>，<span class="tex">0\le k\le n</span>。在这个空间上定义</p>
+<div class="tex">\rho_n(H)=x\frac{\partial}{\partial x}-y\frac{\partial}{\partial y},\qquad
+\rho_n(E)=x\frac{\partial}{\partial y},\qquad
+\rho_n(F)=y\frac{\partial}{\partial x}.</div>
+<p>一次求导降低一次次数，乘一个变量再补回来，故三个算子都保持 <span class="tex">V_n</span>。逐项得到</p>
+<div class="tex">\rho_n(H)v_k=(n-2k)v_k,\qquad
+\rho_n(E)v_k=k v_{k-1},\qquad
+\rho_n(F)v_k=(n-k)v_{k+1},</div>
+<p>两端遇到系数零就取零。把后两个算子按两种次序作用，系数之差是 <span class="tex">(n-k)(k+1)-k(n-k+1)=n-2k</span>，恰得第一个算子。另两条括号关系来自权差为二，故线性延拓给出李代数表示。</p>
+<p>若非零子空间对三个算子不变，取其中一个非零多项式。由于 <span class="tex">\rho_n(H)</span> 的特征值互异，可用一个在指定特征值取一、其余取零的插值多项式作用到它上面，单独取出一个非零单项式。反复作用 <span class="tex">\rho_n(E)</span> 到 <span class="tex">x^n</span>，再用 <span class="tex">\rho_n(F)</span> 依次得到全部基，证明表示不可约。当 <span class="tex">n=0</span> 时只有常数，得到一维平凡表示。</p>
 <a class="target" id="sec-65-2"></a>
 <h2>65.2 权</h2>
 <p>其权为</p>
 <div class="tex">n,\ n-2,\ n-4,\ \dots,\ -n.</div>
 <p>每个权空间都是一维的。</p>
+<p>这里把权 <span class="tex">\lambda</span> 记为一个数，是通过 <span class="tex">\mathfrak h=\mathbb CH</span> 上的取值映射 <span class="tex">\lambda\mapsto\lambda(H)</span>，可由 <span class="tex">\lambda(tH)=t\lambda(H)</span> 恢复整个泛函。以 <span class="tex">n=3</span> 为例，每一列都能直接对单项式求导核对。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>基向量</th>
+<th>权在 <span class="tex">H</span> 上的值</th>
+<th><span class="tex">\rho_3(E)</span> 的像</th>
+<th><span class="tex">\rho_3(F)</span> 的像</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x^3</span></td>
+<td><span class="tex">3</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">3x^2y</span></td>
+</tr>
+<tr>
+<td><span class="tex">x^2y</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">x^3</span></td>
+<td><span class="tex">2xy^2</span></td>
+</tr>
+<tr>
+<td><span class="tex">xy^2</span></td>
+<td><span class="tex">-1</span></td>
+<td><span class="tex">2x^2y</span></td>
+<td><span class="tex">y^3</span></td>
+</tr>
+<tr>
+<td><span class="tex">y^3</span></td>
+<td><span class="tex">-3</span></td>
+<td><span class="tex">3xy^2</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+</tbody></table></div>
+<p>权的个数为四，最大读数却为三。逐个读下去，相邻权差为二。最高权为偶数时序列经过零，奇数时直接从一跳到负一。</p>
 <a class="target" id="sec-65-3"></a>
 <h2>65.3 升降算子</h2>
 <p>在标准记号中，</p>
@@ -91,6 +149,12 @@
 <div class="tex">F</div>
 <p>把权降低 <span class="tex">2</span>。</p>
 <p>这就是“升降算子”结构的代数来源。</p>
+<p><strong>反过来，为什么没有漏掉别的有限维不可约表示？</strong> 设 <span class="tex">\rho</span> 为非零的有限维不可约复表示，取最高权向量 <span class="tex">w_0</span>，使 <span class="tex">\rho(E)w_0=0</span>、<span class="tex">\rho(H)w_0=\lambda w_0</span>。令 <span class="tex">w_k=\rho(F)^k w_0</span>。由 <span class="tex">[H,F]=-2F</span> 及 <span class="tex">[E,F]=H</span>，归纳得到</p>
+<div class="tex">\rho(H)w_k=(\lambda-2k)w_k,\qquad
+\rho(E)w_k=k(\lambda-k+1)w_{k-1}\quad(k\ge1).</div>
+<p>第二式的归纳步是 <span class="tex">\rho(E)w_{k+1}=\rho(F)\rho(E)w_k+\rho(H)w_k</span>，把系数相加就得 <span class="tex">(k+1)(\lambda-k)</span>。只要这些向量非零就有不同特征值，必线性无关。有限维性迫使某一步第一次出现 <span class="tex">w_{n+1}=0</span>。对这个零向量作用 <span class="tex">\rho(E)</span>，得到</p>
+<div class="tex">0=(n+1)(\lambda-n)w_n .</div>
+<p>因 <span class="tex">w_n\ne0</span>，只可能 <span class="tex">\lambda=n</span>。前 <span class="tex">n+1</span> 个向量张成的空间对三个算子都不变，由不可约性就是全部空间。将 <span class="tex">w_k</span> 送到第 65.1 节的 <span class="tex">\rho_n(F)^k x^n=\frac{n!}{(n-k)!}v_k</span>，三个算子的作用逐项吻合，所以这是表示同构，也证明了唯一性。</p>
 <hr>
 <a class="target" id="sec-66"></a>
 <h1>66. 普遍包络代数</h1>
@@ -100,6 +164,7 @@
 <div class="tex">[X,Y],</div>
 <p>而没有一般的结合乘法。</p>
 <p>为了把李代数表示转化成结合代数模理论，引入普遍包络代数。</p>
+<p>上节反复写 <span class="tex">\rho(F)^k</span>，这里乘的是线性算子。若在李代数内部想用 <span class="tex">[F,F]</span> 代替平方，只能得到零，可是在 <span class="tex">V_2</span> 上 <span class="tex">\rho_2(F)^2x^2=2y^2</span>。我们希望在没有选具体表示前也能写一段连续操作的乘积，并让所有表示都能解释这段乘积。这就需要先允许有顺序的乘法，再把由括号强制的关系加进去。</p>
 <a class="target" id="sec-66-2"></a>
 <h2>66.2 张量代数</h2>
 <p>设 <span class="tex">\mathfrak g</span> 为向量空间。</p>
@@ -108,6 +173,7 @@
 =
 \bigoplus_{k=0}^\infty
 \mathfrak g^{\otimes k}.</div>
+<p>设底域为 <span class="tex">\mathbb K</span>。零次张量幂取 <span class="tex">\mathbb K</span>，其中的一充当空乘积。一次部分就是 <span class="tex">\mathfrak g</span>，二次部分容纳 <span class="tex">X\otimes Y</span>。两个纯张量相乘时把两列因子依次接起来，按双线性延拓。直和意味着每个元素只有有限多个非零次数。若 <span class="tex">X,Y</span> 为两根不同的基向量，<span class="tex">X\otimes Y</span> 与 <span class="tex">Y\otimes X</span> 在这里仍线性无关，尚未加入任何交换规则。</p>
 <a class="target" id="sec-66-3"></a>
 <h2>66.3 定义</h2>
 <p>令 <span class="tex">I</span> 为由所有元素</p>
@@ -124,11 +190,15 @@ U(\mathfrak g)
 T(\mathfrak g)/I.
 }</div>
 <p>称为 <span class="tex">\mathfrak g</span> 的普遍包络代数。</p>
+<p>在关系式里，前两项属于二次部分，最后的 <span class="tex">[X,Y]</span> 属于一次部分。它们能相减是因为已经放进同一个直和空间。取双边理想，是为了让这条关系左右再接任意多因子都依然成立。给定表示 <span class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V)</span>，令</p>
+<div class="tex">X_1\otimes\cdots\otimes X_k\longmapsto \rho(X_1)\cdots\rho(X_k),\qquad 1\longmapsto\operatorname{id}_V .</div>
+<p>这定义从张量代数到 <span class="tex">\operatorname{End}(V)</span> 的含幺代数同态。每条生成关系都映成零，故唯一地经过商代数。反过来将商代数的含幺表示限制到一次生成元，便得到保持括号的表示。这说明“普遍”一词对应的具体延拓性质。</p>
 <a class="target" id="sec-66-4"></a>
 <h2>66.4 核心关系</h2>
 <p>在 <span class="tex">U(\mathfrak g)</span> 中，</p>
 <div class="tex">XY-YX=[X,Y].</div>
 <p>因此李括号被实现为一个结合代数中的交换子。</p>
+<p>严格说，令 <span class="tex">j:\mathfrak g\to U(\mathfrak g)</span> 为一次部分的包含映射再复合商映射。等式为 <span class="tex">j(X)j(Y)-j(Y)j(X)=j([X,Y])</span>。此时可以使用关系重排单词，但还不能仅凭定义断言 <span class="tex">j</span> 单射。比如取 <span class="tex">\mathfrak{sl}_2</span> 的三个生成元，在商代数中按上述像写字母，就有 <span class="tex">EF=FE+H</span>，再右乘 <span class="tex">F</span> 得 <span class="tex">EF^2=F^2E+FH+HF=F^2E+2FH-2F</span>。这正是升降算子计算的代数形式。</p>
 <hr>
 <a class="target" id="sec-67"></a>
 <h1>67. Poincaré--Birkhoff--Witt 定理</h1>
@@ -143,10 +213,17 @@ T(\mathfrak g)/I.
 \qquad
 k_i\in\mathbb Z_{\ge0},</div>
 <p>构成 <span class="tex">U(\mathfrak g)</span> 的向量空间基。</p>
+<p>先看为什么能张成。若相邻两字母逆序 <span class="tex">j&gt;i</span>，使用 <span class="tex">X_jX_i=X_iX_j+[X_j,X_i]</span>。第一项长度不变而逆序数少一，括号展开成基向量的线性组合后，第二项长度少一。先按长度、再按逆序数归纳，必能排成有序单项式的线性组合。所有次数为零的一项是单位元。</p>
+<p>线性无关的关键是同一单词的不同排序路线不会导出新的关系。相隔的两个逆序对可以独立交换，真正需核对的是三个相邻字母 <span class="tex">C&gt;B&gt;A</span>。先交换左对再把三字母项排好，得到</p>
+<div class="tex">ABC+[B,A]C+B[C,A]+[C,B]A.</div>
+<p>先交换右对则得到</p>
+<div class="tex">ABC+A[C,B]+[C,A]B+C[B,A].</div>
+<p>两式之差再按交换关系化简，剩下 <span class="tex">[[B,A],C]+[B,[C,A]]+[[C,B],A]</span>，由 Jacobi 恒等式为零。由于每次化简都严格下降，上述局部歧义的消解可用归纳推广到任意单词。于是有序化给出唯一的线性标准形。每条关系左右乘任意单词后有序化都为零，故整个定义理想都被它消掉，而有序单项式保持自己，便不可能有非零的有序线性组合属于这个理想。</p>
 <a class="target" id="sec-67-2"></a>
 <h2>67.2 意义</h2>
 <p>Poincaré--Birkhoff--Witt 定理保证把 <span class="tex">\mathfrak g</span> 嵌入 <span class="tex">U(\mathfrak g)</span> 时不会因为加入结合乘法而意外产生新的线性关系。</p>
 <p>它是李代数表示论的基础定理之一。</p>
+<p>按单词长度至多为 <span class="tex">m</span> 的元素构成递增的子空间 <span class="tex">F_mU</span>。在 <span class="tex">F_mU/F_{m-1}U</span> 中交换一次字母多出的括号项消失，最高次部分的乘法于是可交换。有序基定理保证没有其他最高次关系，所以各次商拼成的分次代数正是对称代数。特别在一次，原基向量仍线性无关，第 66.4 节的 <span class="tex">j</span> 的确单射。若 <span class="tex">\mathfrak g</span> 本来阿贝尔，连低次修正都没有，选基后 <span class="tex">U(\mathfrak g)</span> 本身就是交换多项式代数。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-character" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-character">圆群的整数权</option><option value="lab-roots">A₂ 根系与 Weyl 反射</option></select>

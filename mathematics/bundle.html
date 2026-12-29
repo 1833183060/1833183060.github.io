@@ -99,6 +99,10 @@ V\in\mathcal T_L
 <p>现在，若 <span class="tex">P_n\to P</span>，在包含 <span class="tex">P</span> 的一张图中写出 <span class="tex">\varphi_U(v_n)=(P_n,z_n)</span> 和 <span class="tex">\varphi_U(v)=(P,z)</span>，则</p>
 <div class="tex">v_n\to v\iff z_n\to z.</div>
 <p>只需考虑充分大的 <span class="tex">n</span>，因为此时 <span class="tex">P_n</span> 已落入 <span class="tex">U</span>。</p>
+<p><strong>三块坐标同时覆盖一个点时，怎样知道粘合没有矛盾？</strong> 设纤维坐标满足 <span class="tex">z_\beta=g_{\beta\alpha}(P)z_\alpha</span>。从 <span class="tex">\alpha</span> 直接换到 <span class="tex">\gamma</span> 和先经过 <span class="tex">\beta</span> 应当给出同一个数。让 <span class="tex">z_\alpha</span> 任取，就得到</p>
+<div class="tex">g_{\gamma\alpha}=g_{\gamma\beta}g_{\beta\alpha},\qquad
+g_{\alpha\alpha}=1,\qquad g_{\alpha\beta}=g_{\beta\alpha}^{-1}.</div>
+<p>在一个点试算，若 <span class="tex">g_{\beta\alpha}=2</span>、<span class="tex">g_{\gamma\beta}=i</span>，则 <span class="tex">\alpha</span> 图中的 <span class="tex">3</span> 在 <span class="tex">\gamma</span> 图中应是 <span class="tex">6i</span>。若误写 <span class="tex">g_{\gamma\alpha}=i</span>，直接换图只得到 <span class="tex">3i</span>。强行取等价关系的传递闭包，就会把同一张图内的 <span class="tex">3i</span> 与 <span class="tex">6i</span> 也认成同一点，纤维坐标不再一一对应。这是三重交集条件实际防止的错误。</p>
 <h3>从一点的重数读懂除子</h3>
 <p><span class="tex">2O</span> 是一个除子，表示点 <span class="tex">O</span> 的系数为 <span class="tex">2</span>。</p>
 <p><strong>这个除子直接决定了线丛的粘合方式。</strong></p>
@@ -879,6 +883,8 @@ xa&amp;\longmapsto 2xb.
 <li><strong>粘合后</strong>，才能直接比较两个基向量的倍数关系。</li>
 </ul>
 <p>而构造 <span class="tex">\mathcal O(2O)</span> 的关键，正是由除子 <span class="tex">2O</span> 来指定第二步中的同构。</p>
+<p><strong>有了逐点的基向量，为什么还要检查它怎样变化？</strong> 在平凡线丛 <span class="tex">U\times\mathbb C</span> 上取 <span class="tex">U</span> 为单位圆盘，把 <span class="tex">P\ne0</span> 处的基取为 <span class="tex">(P,1)</span>，原点处改取 <span class="tex">(0,2)</span>。每一根纤维都选到了非零向量。然而连续截面 <span class="tex">s(P)=(P,1)</span> 用这组基展开时，系数在原点外为 <span class="tex">1</span>，在原点为 <span class="tex">1/2</span>。这样的选法不能产生连续的局部平凡化。</p>
+<p>若在一张合法的全纯标架 <span class="tex">e</span> 下另取 <span class="tex">e'=he</span>，其中 <span class="tex">h</span> 全纯且处处非零，则 <span class="tex">s=fe=(f/h)e'</span>。在任一点 <span class="tex">P</span>，<span class="tex">h</span> 的消失阶为零，故 <span class="tex">\operatorname{ord}_P(f/h)=\operatorname{ord}_P f</span>。所以下一回谈截面有几个零点，我们可以放心地在各自方便的图里数，不必先在整张曲面上选择一组基。</p>
 <h2>6. 为什么全局可能选不到标架？</h2>
 <p>单位球面 <span class="tex">S^2</span> 的每个切平面都可以看成一维复向量空间。对单位法向量 <span class="tex">P</span> 和切向量 <span class="tex">v</span>，定义 <span class="tex">iv=P\times v</span>，即在切平面内旋转九十度。</p>
 <p>取固定单位向量 <span class="tex">k=(0,0,1)</span>，将它正交投影到各切平面，得到连续切向量场</p>

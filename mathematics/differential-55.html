@@ -29,6 +29,8 @@
 <div class="tex">\varphi:U\to \varphi(U)\subset\mathbb R^n</div>
 <p>为同胚。</p>
 <p><span class="tex">(U,\varphi)</span> 称为坐标图。</p>
+<p><strong>一张图为什么不够？</strong> 以单位圆 <span class="tex">S^1</span> 为例。去掉 <span class="tex">(-1,0)</span> 后可用角度 <span class="tex">-\pi&lt;\theta&lt;\pi</span> 标记剩余点，去掉 <span class="tex">(1,0)</span> 后可用 <span class="tex">0&lt;\phi&lt;2\pi</span>。两张图覆盖了圆。若想用一张图覆盖整个圆，它的像必须既是实轴的非空开集又是紧集，这是不可能的。</p>
+<p>Hausdorff 条件排除了一个序列同时趋向两个不同点。若有两个极限，取互不相交的邻域，序列尾部就必须同时位于二者之中。第二可数性则让所有局部问题可以用可数基组织起来，例如可以从任意开覆盖中抽出可数子覆盖。只需对每个能包含在某个覆盖成员中的基开集，选择一个这样的成员。</p>
 <a class="target" id="sec-55-2"></a>
 <h2>55.2. 坐标函数</h2>
 <p>若：</p>
@@ -39,6 +41,7 @@
 <div class="tex">x^1,\dots,x^n</div>
 <p>称为局部坐标函数。</p>
 <p>因此坐标不是流形上的额外几何结构，而只是局部描述流形的工具。</p>
+<p>在上一节第一张角度图中，<span class="tex">\theta</span> 是把圆上的点送到一个实数的函数。它的逆图把实数 <span class="tex">t</span> 送到 <span class="tex">(\cos t,\sin t)</span>。若 <span class="tex">f:S^1\to\mathbb R</span> 是高度函数，则 <span class="tex">f</span> 的坐标表达是 <span class="tex">t\mapsto\sin t</span>。在点 <span class="tex">p=(1,0)</span>，坐标值为 <span class="tex">0</span>，高度也为 <span class="tex">0</span>，但一般两者不同，例如 <span class="tex">\theta=\pi/2</span> 时高度为 <span class="tex">1</span>。</p>
 <a class="target" id="sec-55-3"></a>
 <h2>55.3. 坐标变换</h2>
 <p>若两个坐标图：</p>
@@ -55,11 +58,13 @@
 \psi(U\cap V).
 }</div>
 <p>它是在欧氏空间开集之间定义的映射。</p>
+<p>两张角度图的交集有上下两段。在上半圆，<span class="tex">\phi=\theta</span>，在下半圆，<span class="tex">\phi=\theta+2\pi</span>。两段上的转移函数都光滑，且导数等于 <span class="tex">1</span>。检验光滑性在每一点附近进行，交集不必连通，也不要求在交集以外人为补出一条连接两段公式的曲线。</p>
 <a class="target" id="sec-55-4"></a>
 <h2>55.4. 光滑结构</h2>
 <p>若任意两个坐标图的坐标变换都是 <span class="tex">C^\infty</span> 的，则称这些坐标图相容。</p>
 <p>一个极大光滑图册定义了 <span class="tex">M</span> 的光滑结构。</p>
 <p>带有光滑结构的拓扑流形称为光滑流形。</p>
+<p>为什么要把所有相容的图收进极大图册？若新图甲和新图乙各自与原图册相容，在它们的交集任取一点，选一张包含这点的旧图。在小邻域中，从甲到乙的转移可以分解成从甲到旧图再从旧图到乙，所以仍光滑。这样加入新图不会改变已经判定为光滑的函数。</p>
 <a class="target" id="sec-55-5"></a>
 <h2>55.5. 为什么光滑结构是必要的</h2>
 <p>拓扑结构只能谈：</p>
@@ -77,6 +82,7 @@
 曲率
 </code></pre>
 <p>这些都需要不同坐标之间的微分运算彼此相容。</p>
+<p>在实轴上，<span class="tex">x\mapsto x</span> 与 <span class="tex">x\mapsto x^3</span> 都是到实轴的同胚。但从第二张图回到第一张图要取立方根，在原点不可微。两张图不能放进同一个光滑图册。这里说明的是两套坐标经恒等映射比较时不相容，不能据此断言两套光滑流形之间不存在别的微分同胚。</p>
 <hr>
 <a class="target" id="sec-56"></a>
 <h1>56. 光滑映射与微分同胚</h1>
@@ -85,12 +91,20 @@
 <p>设 <span class="tex">M,N</span> 是光滑流形，<span class="tex">F:M\to N</span>。若对任意坐标图 <span class="tex">\varphi:U\to\varphi(U)\subset\mathbb R^m</span> 和 <span class="tex">\psi:V\to\psi(V)\subset\mathbb R^n</span>，只要 <span class="tex">F(U)\subset V</span>，欧氏空间之间的坐标表示</p>
 <div class="tex">\psi\circ F\circ\varphi^{-1}</div>
 <p>是光滑映射，则称 <span class="tex">F</span> 光滑。</p>
+<p>取 <span class="tex">F:S^1\to S^1</span>，<span class="tex">F(x,y)=(x^2-y^2,2xy)</span>。先检查两分量平方和是 <span class="tex">(x^2+y^2)^2=1</span>。在源点附近选角度 <span class="tex">\theta</span>，目标点附近另选角度 <span class="tex">\phi</span>，复合的坐标表达为 <span class="tex">\phi=2\theta+2k\pi</span>，其中整数 <span class="tex">k</span> 在缩小的连通邻域内固定。于是跨过某张图的接缝也不影响 <span class="tex">F</span> 的光滑性。</p>
 <a class="target" id="sec-56-2"></a>
 <h2>56.2. 坐标无关性</h2>
 <p>若换用其他光滑坐标图，新的坐标表示由旧坐标表示与光滑坐标变换及其逆映射复合得到。因此光滑性与所选坐标图无关。</p>
+<p>设源中的两张图为 <span class="tex">\varphi,\widetilde\varphi</span>，目标中的两张图为 <span class="tex">\psi,\widetilde\psi</span>，把定义域限制到各复合都能进行的交集。插入两次恒等映射，</p>
+<div class="tex">\widetilde\psi\circ F\circ\widetilde\varphi^{-1}
+=(\widetilde\psi\circ\psi^{-1})\circ
+(\psi\circ F\circ\varphi^{-1})\circ
+(\varphi\circ\widetilde\varphi^{-1}).</div>
+<p>首尾两项由图册相容性光滑，中间一项只需检查一次。把新旧交换就得到反向推理。</p>
 <a class="target" id="sec-56-3"></a>
 <h2>56.3. 微分同胚</h2>
 <p>若 <span class="tex">F:M\to N</span> 是双射，<span class="tex">F</span> 光滑，并且逆映射 <span class="tex">F^{-1}:N\to M</span> 也光滑，则称 <span class="tex">F</span> 为微分同胚。此时不另设一个“约等于”或“同构”符号来代替这三个条件；需要说明两个流形微分同胚时，直接给出相应微分同胚或指出其存在。</p>
+<p>第 56.1 节的映射在每一点附近都能把角度除以二得到光滑局部逆。然而一对相反点总有相同的像，所以不存在全局逆。若改用旋转 <span class="tex">t\mapsto t+\alpha</span> 模 <span class="tex">2\pi</span>，逆旋转就是减去 <span class="tex">\alpha</span>，两者都是全局光滑映射。</p>
 <hr>
 <a class="target" id="sec-57"></a>
 <h1>57. 一般流形上的切空间</h1>
@@ -112,6 +126,7 @@
 (\varphi\circ\gamma_2)(t),</div>
 <p>则称两条曲线在 <span class="tex">p</span> 处具有相同切向量。</p>
 <p>这个等价类构成 <span class="tex">T_pM</span>。</p>
+<p>若曲线 <span class="tex">\gamma_1,\gamma_2</span> 经过同一点 <span class="tex">p</span>，在图 <span class="tex">\varphi</span> 下具有相同速度，换图 <span class="tex">\psi</span> 后，各速度都由同一个线性映射 <span class="tex">D(\psi\circ\varphi^{-1})(\varphi(p))</span> 作用得到，故仍相同。反过来用逆变换即可。比如平面曲线 <span class="tex">(t,t^2)</span> 和 <span class="tex">(t,0)</span> 在零点属于同一个速度类，虽然任意小的非零时刻它们都走在不同位置。</p>
 <a class="target" id="sec-57-2"></a>
 <h2>57.2. 导子定义</h2>
 <p>另一个等价定义是：</p>
@@ -125,6 +140,7 @@
 v(f)g(p)+f(p)v(g).</div>
 <p>所有这样的导子构成：</p>
 <div class="tex">T_pM.</div>
+<p>先说明导子为什么只看局部。若 <span class="tex">f</span> 在 <span class="tex">p</span> 的邻域为零，取光滑函数 <span class="tex">\chi</span>，它在更小邻域恒为 <span class="tex">1</span>，支集包含在原邻域内。这样的函数可在坐标球内取光滑截断再向外延零。由 <span class="tex">\chi f=0</span> 和乘积法则得 <span class="tex">v(f)=0</span>。两个函数若在 <span class="tex">p</span> 附近相同，对其差使用这个结论即可。因此局部函数可先乘截断延拓，导子的值不依赖延拓选择。</p>
 <a class="target" id="sec-57-3"></a>
 <h2>57.3. 坐标表达</h2>
 <p>在坐标：</p>
@@ -141,6 +157,11 @@ v^i
 <div class="tex">v^i
 =
 v(x^i).</div>
+<p>取图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>，平移使 <span class="tex">\varphi(p)=0</span>，缩小 <span class="tex">V</span> 为球，坐标函数为 <span class="tex">x^1,\ldots,x^n</span>。对光滑实函数 <span class="tex">f</span> 令 <span class="tex">h=f\circ\varphi^{-1}</span>。沿线段用微积分基本定理，</p>
+<div class="tex">h(z)-h(0)=\sum_{i=1}^n z^i\int_0^1\frac{\partial h}{\partial z^i}(tz)\,dt .</div>
+<p>积分给出光滑系数函数，其零点值为相应偏导数。把等式拉回 <span class="tex">U</span> 并作用导子 <span class="tex">v</span>，因每个 <span class="tex">x^i(p)=0</span>，只留下</p>
+<div class="tex">v(f)=\sum_{i=1}^n v(x^i)\frac{\partial h}{\partial z^i}(0).</div>
+<p>取曲线 <span class="tex">\gamma(t)=\varphi^{-1}(t(v(x^1),\ldots,v(x^n)))</span>，在零点对 <span class="tex">f\circ\gamma</span> 求导恰好得到右边。因此每个导子都由曲线实现。若两个速度给同一导子，逐一作用在坐标函数上就能恢复相同的速度分量，故对应也是单射。</p>
 <hr>
 <a class="target" id="sec-58"></a>
 <h1>58. 映射的微分与链式法则</h1>
@@ -156,6 +177,12 @@ dF_p:T_pM\to T_{F(p)}N
 <div class="tex">dF_p(v)(f)
 =
 v(f\circ F).</div>
+<p>给定 <span class="tex">F:M\to N</span> 和 <span class="tex">p\in M</span>，要验证 <span class="tex">dF_p(v)</span> 的确是目标点的导子，取目标上的光滑函数 <span class="tex">a,b</span>。因 <span class="tex">(ab)\circ F=(a\circ F)(b\circ F)</span>，使用 <span class="tex">v</span> 的乘积法则，前面的函数值自动变为 <span class="tex">a(F(p)),b(F(p))</span>，这正是底点从 <span class="tex">p</span> 转到 <span class="tex">F(p)</span> 的地方。</p>
+<p><strong><span class="tex">df_x</span> 中的 <span class="tex">x</span> 和要代入的 <span class="tex">v</span> 都能属于同一个 <span class="tex">V</span> 吗？</strong> 取有限维实向量空间 <span class="tex">V</span> 和光滑函数 <span class="tex">f:V\to\mathbb R</span>。直线 <span class="tex">t\mapsto x+tv</span> 中两者都是 <span class="tex">V</span> 的元素。固定 <span class="tex">x</span>，这条直线在零时刻的速度给出 <span class="tex">\iota_x(v)\in T_xV</span>，于是有线性同构 <span class="tex">\iota_x:V\to T_xV</span>。取对偶后方向倒过来，<span class="tex">\iota_x^*:T_x^*V\to V^*</span> 把协向量 <span class="tex">\lambda</span> 送到 <span class="tex">v\mapsto\lambda(\iota_x(v))</span>。把实值函数的微分读作协向量，便有</p>
+<div class="tex">\bigl(\iota_x^*(df_x)\bigr)(v)
+=df_x(\iota_x(v))
+=\left.\frac d{dt}f(x+tv)\right|_{t=0}.</div>
+<p>取 <span class="tex">V=\mathbb R^2</span>，标准坐标下 <span class="tex">f(x^1,x^2)=x^1x^2</span>。固定方向 <span class="tex">v=(1,0)</span>，底点从 <span class="tex">(2,3)</span> 移到 <span class="tex">(2,5)</span>，读数从三变为五。下标决定先取哪一个线性泛函，括号里的方向决定再把什么送给它。</p>
 <a class="target" id="sec-58-2"></a>
 <h2>58.2. 曲线解释</h2>
 <p>若：</p>
@@ -166,6 +193,7 @@ dF_p(v)
 =
 \left.\frac{d(F\circ\gamma)}{dt}\right|_{t=0}.
 }</div>
+<p>在标准坐标中取 <span class="tex">F(x,y)=(x^2,xy)</span>、<span class="tex">\gamma(t)=(1+t,2-t)</span>。像曲线为 <span class="tex">((1+t)^2,2+t-t^2)</span>，初速度代表为 <span class="tex">(2,1)</span>。在 <span class="tex">(1,2)</span> 处的 Jacobian 为 <span class="tex">\begin{pmatrix}2&amp;0\\2&amp;1\end{pmatrix}</span>，乘 <span class="tex">(1,-1)^{\mathsf T}</span> 给出同一结果。初速度的目标底点为 <span class="tex">F(1,2)=(1,2)</span>，此例数值相同只是巧合，换成 <span class="tex">(2,1)</span> 时底点变为 <span class="tex">(4,2)</span>。</p>
 <a class="target" id="sec-58-3"></a>
 <h2>58.3. 链式法则</h2>
 <p>若：</p>
@@ -178,6 +206,7 @@ d(G\circ F)_p
 =
 dG_{F(p)}\circ dF_p.
 }</div>
+<p>设 <span class="tex">G:N\to P</span> 光滑，取 <span class="tex">P</span> 上的测试函数 <span class="tex">h</span>。把 <span class="tex">dG_{F(p)}(dF_p(v))</span> 作用在 <span class="tex">h</span> 上，先得到 <span class="tex">dF_p(v)(h\circ G)</span>，再得到 <span class="tex">v(h\circ G\circ F)</span>。这正是 <span class="tex">d(G\circ F)_p(v)(h)</span>。测试函数从末端逐层往回拉，切向量从起点逐层往前推，顺序因而相反。</p>
 <hr>
 <a class="target" id="sec-59"></a>
 <h1>59. Immersion、Submersion 与 Embedding</h1>
@@ -188,9 +217,11 @@ dG_{F(p)}\circ dF_p.
 <p>在每一点都单射，则称：</p>
 <div class="tex">F:M\to N</div>
 <p>为 immersion。</p>
+<p>取 <span class="tex">\gamma(t)=(\sin t,\sin 2t)</span>，速度为 <span class="tex">(\cos t,2\cos2t)</span>。若第一分量为零，第二分量必为 <span class="tex">-2</span>，所以总秩为一。但 <span class="tex">t=0,\pi</span> 都到原点，两个速度分别为 <span class="tex">(1,2)</span> 和 <span class="tex">(-1,2)</span>。一张局部图只能看见其中一支，整个像在交点并非嵌入曲线。</p>
 <a class="target" id="sec-59-2"></a>
 <h2>59.2. Submersion</h2>
 <p>若 <span class="tex">dF_p</span> 在每一点都满射，则称 <span class="tex">F</span> 为 submersion。</p>
+<p>在 <span class="tex">\mathbb R^3\setminus\{0\}</span> 取 <span class="tex">F(x,y,z)=x^2+y^2+z^2</span>。给定 <span class="tex">p</span> 和任意输出速度 <span class="tex">a\in\mathbb R</span>，取输入速度的代表为 <span class="tex">ap/(2\|p\|_{\mathbb R^3}^2)</span>，微分正好给出 <span class="tex">a</span>。满射允许许多输入速度给出同一输出，差值恰好属于球面的切方向。</p>
 <a class="target" id="sec-59-3"></a>
 <h2>59.3. Embedding</h2>
 <p>若 <span class="tex">F</span>：</p>
@@ -200,12 +231,14 @@ dG_{F(p)}\circ dF_p.
 </ol>
 <p>则称 <span class="tex">F</span> 为 embedding。</p>
 <p>Embedding 使 <span class="tex">M</span> 真正作为子流形坐落在 <span class="tex">N</span> 中。</p>
+<p>紧流形到 Hausdorff 流形的单射浸入自动是嵌入。因为源的闭集紧，像紧，从而在目标里闭。于是到像的逆映射连续。再由浸入给出的局部标准形，像在每一点附近可以拉直，逆映射在相应子流形图中也光滑。</p>
 <a class="target" id="sec-59-4"></a>
 <h2>59.4. Immersion 与 embedding 的区别</h2>
 <p>Immersion 只要求局部微分不退化。</p>
 <p>它允许全局自交。</p>
 <p>例如圆的参数化可以出现覆盖或自交现象。</p>
 <p>Embedding 则要求像在拓扑和光滑意义上都真正复制原流形。</p>
+<p>非紧时连单射也可能不够。限制第 59.1 节的曲线到 <span class="tex">(-\pi,\pi)</span>。若第一分量非零，由两分量之比可恢复 <span class="tex">2\cos t</span>，结合 <span class="tex">\sin t</span> 唯一确定 <span class="tex">t</span>。若第一分量为零，区间中只有 <span class="tex">t=0</span>。因此它是单射浸入。但 <span class="tex">t_n=\pi-1/n</span> 的像趋于 <span class="tex">\gamma(0)</span>，而 <span class="tex">t_n</span> 不趋于 <span class="tex">0</span>，逆映射不连续。</p>
 <hr>
 <a class="target" id="sec-60"></a>
 <h1>60. 逆函数定理、常秩定理与正则值定理</h1>
@@ -225,6 +258,7 @@ dF_p:T_pM\to T_{F(p)}N
 F|_U:U\to V
 }</div>
 <p>是微分同胚。</p>
+<p>在单位圆的角度加倍映射中，微分在两张角度图里是乘 <span class="tex">2</span>，逆函数定理说每一点附近都有局部逆。取同一目标点附近的两支逆，彼此相差半圈。这个例子同时说明，局部逆定理控制一张图中的解，不负责把不同原像辨认成一个点。</p>
 <a class="target" id="sec-60-2"></a>
 <h2>60.2. 常秩定理</h2>
 <p>设</p>
@@ -238,6 +272,7 @@ F|_U:U\to V
 (x^1,\dots,x^r,0,\dots,0).
 }</div>
 <p>这里的等式是<strong>选定这些局部坐标之后的坐标表示</strong>，不是说抽象流形上的 <span class="tex">F</span> 本身等于一个欧氏坐标公式。</p>
+<p>在标准平面上取 <span class="tex">F(x,y)=(x,xy)</span>，Jacobian 行列式为 <span class="tex">x</span>。在 <span class="tex">x=0</span> 处秩为一，任意小邻域却都有秩二的点。若能在这里用常秩一的标准形，附近的秩都只能为一，因为前后复合微分同胚不会改变秩。故定理需要邻域内常秩，不能只报出中心点的秩。</p>
 <a class="target" id="sec-60-3"></a>
 <h2>60.3. 正则值定理</h2>
 <p>设</p>
@@ -259,6 +294,7 @@ F^{-1}(q)
 <div class="tex">\boxed{
 T_pF^{-1}(q)=\ker dF_p.
 }</div>
+<p>取正则值 <span class="tex">c</span> 和原像点 <span class="tex">p</span>。在源、目标图中把 <span class="tex">p,c</span> 移到原点，满射意味着某个最大阶子式非零。连续性使该子式在附近仍不为零，因而可以使用常秩标准形。若目标维数为 <span class="tex">m</span>，在标准形里原像由前 <span class="tex">m</span> 个坐标为零给出，其余坐标自由。把这个描述求微分，正好得到水平集的切空间是原映射微分的核。</p>
 <a class="target" id="sec-60-4"></a>
 <h2>60.4. 例子：单位球面</h2>
 <p>定义光滑映射</p>
@@ -318,6 +354,7 @@ v\in\mathbb R^{n+1},
 \right\}.
 }</div>
 <p>因此这里没有把抽象切空间 <span class="tex">T_xS^n</span> 直接写成 <span class="tex">\mathbb R^{n+1}</span> 的一个子集；真正位于 <span class="tex">T_x\mathbb R^{n+1}</span> 中的是 <span class="tex">d\jmath_x(T_xS^n)</span>。</p>
+<p>同一个单位球面也可写成 <span class="tex">(\|x\|_{\mathbb R^3}^2-1)^2=0</span>。新方程在每个球面点的微分都为零，不能用它的核来计算切空间。正则值是关于给定映射和给定值的条件，换一个方程会改变它，而球面作为点集完全没变。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-sphere" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-sphere">球极投影与无穷远点</option><option value="lab-jacobian">雅可比与有向面积</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

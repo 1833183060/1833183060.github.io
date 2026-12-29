@@ -271,6 +271,10 @@ ds^2=\left|\frac{dx}{y}\right|^2
 <h2>4. 高亏格时，单个形式会丢掉什么？</h2>
 <p>亏格为二时，四条同调基曲线给出四个复数。即使它们张成整个实二维平面，整数线性组合仍可能任意接近零。例如抽象子群 <span class="tex">\mathbb Z+i\mathbb Z+\sqrt2\mathbb Z</span> 在实轴上稠密。这个例子说明了推理中缺少的条件。</p>
 <p>在曲面上也能直接看到这种现象。取亏格二曲面上两个线性无关的全纯形式 <span class="tex">\omega_1,\omega_2</span>。对每条闭路，同时记下两个积分，得到 <span class="tex">\mathbb C^2</span> 中的向量。下一节证明这些向量组成秩四格子。只保留第一项，相当于把格子投影到一个复平面。投影可能让原本分开的格点彼此任意接近。</p>
+<p><strong>把“任意接近零”写成可以检验的不等式。</strong> 取正整数 <span class="tex">N</span>，把 <span class="tex">0,\sqrt2,2\sqrt2,\ldots,N\sqrt2</span> 的小数部分放进 <span class="tex">[0,1)</span> 的 <span class="tex">N</span> 个等长小区间。总有两项落在同一格。用它们作差，得到整数 <span class="tex">m,n</span>，满足</p>
+<div class="tex">1\le n\le N,\qquad 0&lt;|n\sqrt2-m|&lt;1/N.</div>
+<p>严格大于零用到了 <span class="tex">\sqrt2</span> 无理。于是群中存在任意小的正元素 <span class="tex">\delta</span>。给任意实数 <span class="tex">r</span>，把 <span class="tex">r/\delta</span> 四舍五入到整数 <span class="tex">k</span>，就有 <span class="tex">|r-k\delta|\le\delta/2</span>。这同时解释了实轴上的稠密性与零点附近的不离散性。</p>
+<p>若直接按这个子群 <span class="tex">G=\mathbb Z+i\mathbb Z+\sqrt2\mathbb Z</span> 取商，会出什么问题？例如 <span class="tex">1/2\notin G</span>，却是 <span class="tex">G</span> 中点列的极限。所以零陪集在 <span class="tex">\mathbb C/G</span> 中不闭，否则其在商映射下的原像 <span class="tex">G</span> 也应闭。这样的商连 Hausdorff 条件都不满足，当然不能拿来作复环面的坐标空间。</p>
 <h2>5. 同时积分怎样恢复格子？</h2>
 <p>设 <span class="tex">g\ge1</span>。由黎曼–罗赫定理，全纯 <span class="tex">1</span>-形式空间的复维数为 <span class="tex">g</span>。取基 <span class="tex">\omega_1,\ldots,\omega_g</span>，定义</p>
 <div class="tex">v_\gamma=\left(\oint_\gamma\omega_1,\ldots,
@@ -284,6 +288,10 @@ ds^2=\left|\frac{dx}{y}\right|^2
 <div class="tex">\operatorname{Re}\oint_\gamma\eta=L(v_\gamma)=0.</div>
 <p>于是 <span class="tex">\eta</span> 的全部周期落在虚轴上，与核心引理矛盾。故这 <span class="tex">2g</span> 个向量张满实 <span class="tex">2g</span> 维空间，从而线性无关。证毕。</p>
 <p><strong>回看亏格二的例子。</strong> 对每个非零格向量 <span class="tex">(u,v)</span>，方程 <span class="tex">u+cv=0</span> 至多排除一个 <span class="tex">c\in\mathbb C</span>。格向量只有可数多个，选取避开这些值的 <span class="tex">c</span>，投影 <span class="tex">(u,v)\mapsto u+cv</span> 在格子上便是单射。于是单个形式 <span class="tex">\omega_1+c\omega_2</span> 的周期群仍有整数秩四。实平面的离散子群秩至多为二，因此这个周期群确实不离散。</p>
+<p><strong>为什么同时记录时必须沿同一条路？</strong> 用一个实二维模型检查。假设一次绕路产生的两项变化只能是</p>
+<div class="tex">(m+n,m-n),\qquad m,n\in\mathbb Z.</div>
+<p>投影到任一轴，允许的改变量都是全部整数。然而要让第一项增加 <span class="tex">1</span>、第二项不变，就必须有 <span class="tex">m=n=1/2</span>，这不允许。两项真正的限制是同奇偶。分别按两个投影取商，会把本来不同的 <span class="tex">(0,0)</span> 与 <span class="tex">(1,0)</span> 误认成同一点。</p>
+<p>在曲面上，同一个整数同调类决定了所有积分的变化。换全纯微分的基时，若列向量 <span class="tex">\omega'=A\omega</span>，那么 <span class="tex">I'=AI</span>、<span class="tex">\Lambda'=A\Lambda</span>。因此 <span class="tex">[z]\mapsto[Az]</span> 良定义，逆由 <span class="tex">A^{-1}</span> 给出。换一组同调基则只改变格子的生成元。前者换了环境空间的坐标，后者在一个固定的格子里换了整数基。</p>
 <h2>6. 雅可比簇与 Abel–Jacobi 映射</h2>
 <div class="tex">\operatorname{Jac}(X)=\mathbb C^g/\Lambda,\qquad
 A(P)=\left[\left(\int_{P_0}^P\omega_1,\ldots,

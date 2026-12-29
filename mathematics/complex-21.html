@@ -16,7 +16,7 @@
    <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <a class="target" id="sec-21-0-1"></a>
 <h1>21.0.1 第二十一讲：一般复流形与复切空间</h1>
-   <p>这一讲开始从一维复流形，也就是 Riemann 曲面，推广到一般复维数。</p>
+   <p>从这一讲开始，我们把对一维复流形（即 Riemann 曲面）的研究推广到任意复维数的复流形。</p>
 <p>Riemann 曲面的局部模型是</p>
 <div class="tex">\mathbb C.</div>
 <p>一般复流形的局部模型则是</p>
@@ -74,7 +74,7 @@ x^j,y^j\in\mathbb R.</div>
 <div class="tex">\iota_n\circ\iota_n^{-1}
 =
 \operatorname{id}_{\mathbb R^{2n}}.</div>
-<p>并且 <span class="tex">\iota_n</span> 对实数标量和加法都是线性的，所以它是实线性同构。</p>
+<p>并且 <span class="tex">\iota_n</span> 保持向量加法和实数的标量乘法，所以它是实线性同构。</p>
 <p>因此</p>
 <div class="tex">\boxed{
 \dim_{\mathbb C}\mathbb C^n=n,
@@ -101,7 +101,7 @@ A_q^{(d)}(u)
 :=
 \dot c_{q,u}(0).
 }</div>
-<p>这里 <span class="tex">\mathbb C^d</span> 在定义域中使用其底层实向量空间结构。欧氏空间切空间理论给出：<span class="tex">A_q^{(d)}</span> 是实线性同构。</p>
+<p>这里把定义域 <span class="tex">\mathbb C^d</span> 看作实向量空间。由欧氏空间中关于切空间的标准结论可知，<span class="tex">A_q^{(d)}</span> 是实线性同构。</p>
 <p>定义复线性映射</p>
 <div class="tex">m_i^{(d)}:
 \mathbb C^d\to\mathbb C^d,
@@ -131,14 +131,14 @@ T_q\mathbb C^d.
 }</div>
 <p>现在设 <span class="tex">V\subseteq\mathbb C^n</span> 是开集，并设</p>
 <div class="tex">F=(F^1,\dots,F^m):V\to\mathbb C^m.</div>
-<p>定义 <span class="tex">F</span> 在 <span class="tex">V</span> 上全纯，当且仅当对每个</p>
+<p>我们说 <span class="tex">F</span> 在 <span class="tex">V</span> 上全纯，是指对每个</p>
 <div class="tex">q\in V</div>
-<p>存在以 <span class="tex">q</span> 为中心的开多圆盘 <span class="tex">P_q\subseteq V</span>，使每个分量</p>
+<p>都存在以 <span class="tex">q</span> 为中心的开多圆盘 <span class="tex">P_q\subseteq V</span>，使每个分量</p>
 <div class="tex">F^a:P_q\to\mathbb C</div>
 <p>在 <span class="tex">P_q</span> 上由关于</p>
 <div class="tex">z^1-q^1,\dots,z^n-q^n</div>
 <p>的绝对收敛复幂级数表示。</p>
-<p>这个定义推出 <span class="tex">F</span> 作为实映射是 <span class="tex">C^\infty</span> 的。对每个 <span class="tex">q\in V</span>，其实微分</p>
+<p>由这个定义可知，<span class="tex">F</span> 作为实映射是 <span class="tex">C^\infty</span> 的。对每个 <span class="tex">q\in V</span>，<span class="tex">F</span> 在该点的实微分</p>
 <div class="tex">dF_q:
 T_q\mathbb C^n
 \to
@@ -155,33 +155,37 @@ dF_q\circ(J_0^{(n)})_q
 <p>到</p>
 <div class="tex">T_{F(q)}\mathbb C^m</div>
 <p>的实线性映射，因此类型完全一致。</p>
+<p><strong>多了一个复变量，怎样检查微分？</strong> 取 <span class="tex">F:\mathbb C^2\to\mathbb C</span>，<span class="tex">F(z^1,z^2)=z^1z^2</span>。固定 <span class="tex">p=(a,b)</span>，让两个坐标的增量分别为 <span class="tex">h,k\in\mathbb C</span>。乘开得到</p>
+<div class="tex">F(a+h,b+k)-F(a,b)=bh+ak+hk.</div>
+<p>最后一项满足 <span class="tex">|hk|\le (|h|^2+|k|^2)/2</span>，除以增量长度 <span class="tex">\sqrt{|h|^2+|k|^2}</span> 后趋于零。在标准平移同构下，微分把 <span class="tex">(h,k)</span> 送到 <span class="tex">bh+ak</span>。把两支输入箭头同时乘 <span class="tex">i</span>，输出也乘 <span class="tex">i</span>，正好符合上面的交换关系。</p>
+<p>把函数换成 <span class="tex">G(z^1,z^2)=z^1\overline{z^2}</span>。在 <span class="tex">(1,0)</span> 处的实微分把 <span class="tex">(h,k)</span> 送到 <span class="tex">\bar k</span>。先取 <span class="tex">(0,1)</span> 再取 <span class="tex">(0,i)</span>，输出依次为 <span class="tex">1,-i</span>，第二个值和 <span class="tex">i\cdot1</span> 不同。若只在第一坐标上试，会一直得到零，恰好错过有问题的方向。</p>
 <a class="target" id="sec-21-1-2"></a>
 <h2>21.1.2 复流形的正式定义</h2>
 <p>设 <span class="tex">M</span> 是 Hausdorff、第二可数的拓扑空间。</p>
-<p>一个复维数 <span class="tex">n</span> 的坐标图是二元组 <span class="tex">(U,\varphi)</span>，其中 <span class="tex">U\subseteq M</span> 是开集，并且存在开集 <span class="tex">V\subseteq\mathbb C^n</span> 使</p>
+<p>一个复维数为 <span class="tex">n</span> 的坐标图是二元组 <span class="tex">(U,\varphi)</span>，其中 <span class="tex">U\subseteq M</span> 是开集，并且存在开集 <span class="tex">V\subseteq\mathbb C^n</span> 使</p>
 <div class="tex">\varphi:U\to V</div>
 <p>是同胚。</p>
-<p>两个坐标图 <span class="tex">(U,\varphi)</span> 与 <span class="tex">(W,\psi)</span> 称为全纯兼容，如果 <span class="tex">U\cap W=\varnothing</span>，或者在 <span class="tex">U\cap W\neq\varnothing</span> 时，坐标变换</p>
+<p>给定两张坐标图 <span class="tex">(U,\varphi)</span> 与 <span class="tex">(W,\psi)</span>。如果 <span class="tex">U\cap W=\varnothing</span>，或者在 <span class="tex">U\cap W\neq\varnothing</span> 时，坐标变换</p>
 <div class="tex">\psi\circ\varphi^{-1}
 :
 \varphi(U\cap W)
 \to
 \psi(U\cap W)</div>
-<p>是全纯映射。</p>
-<p>复图册是覆盖 <span class="tex">M</span> 的两两全纯兼容坐标图族。若把与一个复图册中所有坐标图全纯兼容的全部坐标图加入，得到的最大图册称为该图册生成的<strong>极大全纯图册</strong>。</p>
+<p>是全纯映射，就称这两张图全纯兼容。</p>
+<p>复图册是覆盖 <span class="tex">M</span> 的一族复坐标图，其中任意两张坐标图都全纯兼容。把所有与原图册中每张坐标图都全纯兼容的坐标图加入图册，所得的图册称为原图册生成的<strong>极大全纯图册</strong>。</p>
 <p>一个复维数为 <span class="tex">n</span> 的复流形由以下数据组成：</p>
 <ol>
 <li>Hausdorff、第二可数拓扑空间 <span class="tex">M</span>；</li>
 <li><span class="tex">M</span> 上一个复维数为 <span class="tex">n</span> 的极大全纯图册 <span class="tex">\mathcal A_{\max}</span>。</li>
 </ol>
-<p>因此复流形结构是数据的一部分，而不是从裸拓扑空间 <span class="tex">M</span> 自动得到的结构。后文出现“设 <span class="tex">M</span> 是复流形”时，陈述中的 <span class="tex">M</span> 指已经配备上述极大全纯图册的对象；涉及点集关系 <span class="tex">p\in M</span> 或开集 <span class="tex">U\subseteq M</span> 时，使用的是这个结构化对象的底层拓扑空间。</p>
+<p>因此复流形结构是数据的一部分，而不是仅凭拓扑空间 <span class="tex">M</span> 就能自动确定的结构。后文出现“设 <span class="tex">M</span> 是复流形”时，陈述中的 <span class="tex">M</span> 指已经配备上述极大全纯图册的对象；涉及点集关系 <span class="tex">p\in M</span> 或开集 <span class="tex">U\subseteq M</span> 时，使用的是这个结构化对象的底层拓扑空间。</p>
 <p>定义</p>
 <div class="tex">\boxed{
 \dim_{\mathbb C}M:=n.
 }</div>
 <p>每张复坐标图通过第 21.1.1 节定义的</p>
 <div class="tex">\iota_n:\mathbb C^n\to\mathbb R^{2n}</div>
-<p>产生实坐标图。全纯坐标变换作为实映射是 <span class="tex">C^\infty</span>，所以这些实坐标图构成 <span class="tex">2n</span> 维实光滑图册。因此底层实光滑流形满足</p>
+<p>产生实坐标图。全纯坐标变换作为实映射是 <span class="tex">C^\infty</span> 的，所以这些实坐标图构成 <span class="tex">2n</span> 维实光滑图册。因此底层实光滑流形满足</p>
 <div class="tex">\boxed{
 \dim_{\mathbb R}M=2n.
 }</div>
@@ -208,6 +212,8 @@ dF_q\circ(J_0^{(n)})_q
 <p>而</p>
 <div class="tex">\mathbb C^2</div>
 <p>是复维数 <span class="tex">2</span>、实维数 <span class="tex">4</span> 的复流形。</p>
+<p><strong>方程里有两个复数，为什么曲线只有一个复维度？</strong> 取仿射曲线 <span class="tex">X=\{(x,y)\in\mathbb C^2:y^2=x(x-1)(x-2)\}</span>。这里 <span class="tex">x</span> 和 <span class="tex">y</span> 也表示两个坐标投影在 <span class="tex">X</span> 上的限制，它们确实是曲线上的函数。要用一个函数作局部坐标，还得保证它在某个邻域内能唯一确定每个点，并且有全纯的逆映射。</p>
+<p>写 <span class="tex">P(x)=x(x-1)(x-2)</span>。当 <span class="tex">y\ne0</span> 时，在当前点选定平方根的值，在附近就能把 <span class="tex">y</span> 写成 <span class="tex">x</span> 的全纯函数。当 <span class="tex">y=0</span> 时，<span class="tex">x</span> 只能是 <span class="tex">0,1,2</span> 之一，这三处的 <span class="tex">P'</span> 依次为 <span class="tex">2,-1,2</span>。用一元全纯逆函数定理在相应根附近取局部逆 <span class="tex">Q</span>，得到 <span class="tex">x=Q(y^2)</span>。这次用 <span class="tex">y</span> 作坐标。因此处处只需一个复参数。到第 34 讲，我们会从微分的秩再做一次判断。把曲线补成紧曲面后，还要检查 <span class="tex">x,y</span> 在无穷远点处是否有极点，不能把仿射部分的全纯性直接搬过去。</p>
 <a class="target" id="sec-21-2-1"></a>
 <h2>21.2.1 复流形首先也是一个实流形</h2>
 <p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，并取一点</p>
@@ -218,7 +224,7 @@ dF_q\circ(J_0^{(n)})_q
 <p>写</p>
 <div class="tex">z^j=x^j+i y^j,
 \qquad j=1,\dots,n.</div>
-<p>使用 21.1.1 的实线性同构 <span class="tex">\iota_n</span>，复坐标图 <span class="tex">\varphi</span> 给出实坐标图 <span class="tex">\iota_n\circ\varphi</span>。21.1.2 已证明这些图的实坐标变换为 <span class="tex">C^\infty</span>，所以它们定义 <span class="tex">M</span> 的 <span class="tex">2n</span> 维底层实光滑流形结构。</p>
+<p>利用第 21.1.1 节的实线性同构 <span class="tex">\iota_n</span>，复坐标图 <span class="tex">\varphi</span> 给出实坐标图 <span class="tex">\iota_n\circ\varphi</span>。第 21.1.2 节已证明这些图的实坐标变换为 <span class="tex">C^\infty</span>，所以它们在 <span class="tex">M</span> 上定义了 <span class="tex">2n</span> 维底层实光滑流形结构。</p>
 <p>因此在点 <span class="tex">p</span> 处有实切空间</p>
 <div class="tex">T_pM,</div>
 <p>并且</p>
@@ -246,7 +252,7 @@ y^j:U\to\mathbb R</div>
 <div class="tex">q=\varphi(p)\in V\subseteq\mathbb R^{2n}.</div>
 <p>先在向量空间 <span class="tex">\mathbb R^{2n}</span> 中定义标准坐标向量</p>
 <div class="tex">\mathbf e_{x^j},\qquad \mathbf e_{y^j}\in\mathbb R^{2n}.</div>
-<p>它们分别在 <span class="tex">x^j</span> 或 <span class="tex">y^j</span> 对应分量为 <span class="tex">1</span>，其他分量为 <span class="tex">0</span>。</p>
+<p>这两个向量的非零分量分别对应于 <span class="tex">x^j</span> 和 <span class="tex">y^j</span>，值均为 <span class="tex">1</span>，其他分量为 <span class="tex">0</span>。</p>
 <p>注意：<span class="tex">\mathbf e_{x^j}</span> 本身是模型向量空间 <span class="tex">\mathbb R^{2n}</span> 的向量，不是 <span class="tex">T_q\mathbb R^{2n}</span> 中的切向量。为了得到点 <span class="tex">q</span> 处的切向量，定义曲线</p>
 <div class="tex">c_{x^j}(t)=q+t\mathbf e_{x^j}.</div>
 <p>其速度</p>
@@ -260,7 +266,11 @@ y^j:U\to\mathbb R</div>
 <div class="tex">\left.\frac{\partial}{\partial y^j}\right|_q
 :=\dot c_{y^j}(0)
 =\left.\frac{d}{dt}\right|_{t=0}(q+t\mathbf e_{y^j}).</div>
-<p>这一步明确区分了“<span class="tex">\mathbb R^{2n}</span> 中可与点相加的向量”与“<span class="tex">T_q\mathbb R^{2n}</span> 中的切向量”。二者存在标准的平移识别，但本文件不在未声明时直接混写。</p>
+<p>这一步明确区分了“<span class="tex">\mathbb R^{2n}</span> 中可与点相加的向量”与“<span class="tex">T_q\mathbb R^{2n}</span> 中的切向量”。二者可以通过标准的平移同构来识别。未明确说明这一识别时，本文将严格区分它们。</p>
+<p><strong>底点 <span class="tex">q</span> 和方向 <span class="tex">v</span> 都在同一个向量空间里吗？</strong> 暂用 <span class="tex">V</span> 表示模型向量空间 <span class="tex">\mathbb R^{2n}</span>，可以取 <span class="tex">q,v\in V</span>。在曲线 <span class="tex">c(t)=q+tv</span> 中，<span class="tex">q</span> 决定曲线从哪里出发，<span class="tex">v</span> 决定它怎样走。把所有这样的速度收集起来，得到平移同构</p>
+<div class="tex">\iota_q:V\longrightarrow T_qV,\qquad
+v\longmapsto\left.\frac{d}{dt}\right|_{t=0}(q+tv).</div>
+<p>例如 <span class="tex">V=\mathbb R^2</span>，<span class="tex">v=(1,0)</span>。从 <span class="tex">(0,0)</span> 与 <span class="tex">(0,2)</span> 水平向右出发，速度在模型里的分量相同，却分别属于两个不同的切空间。在一般流形上，不能直接把点和向量相加，所以先在坐标空间画直线，再通过坐标图的逆映射送回流形。</p>
 <a class="target" id="sec-21-2-4"></a>
 <h2>21.2.4 流形上的坐标切向量</h2>
 <p>坐标图逆映射</p>
@@ -302,7 +312,7 @@ d(\varphi^{-1})_q
 <h2>21.2.5 从曲线切向量到导子的规范映射</h2>
 <p>设 <span class="tex">M</span> 是实光滑流形，取 <span class="tex">p\in M</span>。令</p>
 <div class="tex">C_p^\infty(M)</div>
-<p>表示所有在 <span class="tex">p</span> 的某个开邻域定义的光滑实值函数芽组成的实代数。</p>
+<p>表示由 <span class="tex">p</span> 处所有光滑实值函数芽组成的实代数，每个芽都由定义在 <span class="tex">p</span> 的某个开邻域上的光滑实值函数给出。</p>
 <p>定义</p>
 <div class="tex">\operatorname{Der}_p(M)</div>
 <p>为所有实线性映射</p>
@@ -323,7 +333,7 @@ d(\varphi^{-1})_q
 f(\gamma(t))
 \right|_{t=0}.
 }</div>
-<p>切向量的曲线等价关系保证右边与代表曲线选择无关。切空间理论的标准定理说明</p>
+<p>切向量的曲线等价关系保证右边与代表曲线的选择无关。切空间理论的标准定理说明</p>
 <div class="tex">\boxed{
 \mathscr D_p:
 T_pM\to\operatorname{Der}_p(M)
@@ -332,7 +342,7 @@ T_pM\to\operatorname{Der}_p(M)
 <p>因此当坐标切向量作用在函数上时，本文件严格使用 <span class="tex">\mathscr D_p</span>。</p>
 <p>若</p>
 <div class="tex">\varphi:U\to V\subseteq\mathbb R^{2n}</div>
-<p>是包含 <span class="tex">p</span> 的实坐标表示，令 <span class="tex">q=\varphi(p)</span>。对定义在 <span class="tex">p</span> 附近的光滑实值函数 <span class="tex">f</span>，</p>
+<p>是定义域包含 <span class="tex">p</span> 的实坐标图，令 <span class="tex">q=\varphi(p)</span>。对定义在 <span class="tex">p</span> 附近的光滑实值函数 <span class="tex">f</span>，</p>
 <div class="tex">\boxed{
 \mathscr D_p
 \left(
@@ -358,6 +368,14 @@ T_pM\to\operatorname{Der}_p(M)
 (f\circ\varphi^{-1})(u)
 \right|_{u=q}.
 }</div>
+<p><strong>微分的下标究竟表示什么？</strong> 取 <span class="tex">V=\mathbb R^2</span> 和函数 <span class="tex">f:V\to\mathbb R</span>，<span class="tex">f(x,y)=x^2y</span>。下标 <span class="tex">q=(2,3)</span> 是求微分的点。把 <span class="tex">T_{f(q)}\mathbb R</span> 用标准坐标识别成 <span class="tex">\mathbb R</span> 后，<span class="tex">df_q</span> 是以 <span class="tex">T_qV</span> 为定义域的实线性泛函。第 21.2.3 节的 <span class="tex">\iota_q</span> 诱导方向相反的对偶映射</p>
+<div class="tex">\iota_q^*:T_q^*V\to V^*,\qquad
+\alpha\mapsto\alpha\circ\iota_q .</div>
+<p>所以写成分量来算时，真正作用在 <span class="tex">(a,b)\in V</span> 上的是</p>
+<div class="tex">(\iota_q^*df_q)(a,b)
+=\left.\frac{d}{dt}\right|_{0}(2+ta)^2(3+tb)
+=12a+4b.</div>
+<p>代入 <span class="tex">(1,-3)</span> 得零。函数沿这条曲线在起点处的一阶变化率为零，曲线却不一定留在等值集里。把乘积展开，二次项已经是 <span class="tex">-9t^2</span>。这也解释了为什么导子只记录一阶信息。</p>
 <a class="target" id="sec-21-2-6"></a>
 <h2>21.2.6 坐标切向量对应导子作用在坐标函数上的结果</h2>
 <p>使用第 21.2.5 节的同构</p>
@@ -403,7 +421,7 @@ T_pM\to\operatorname{Der}_p(M)
 1,&amp;j=k,\\
 0,&amp;j\neq k.
 \end{cases}</div>
-<p>坐标图微分是线性同构，因此</p>
+<p>坐标图的微分是线性同构，因此</p>
 <div class="tex">\left\{
 \left.\frac{\partial}{\partial x^1}\right|_p,
 \left.\frac{\partial}{\partial y^1}\right|_p,
@@ -495,7 +513,7 @@ A_q^{(n)}(u)
 =
 A_q^{(n)}(iu).
 }</div>
-<p>这就是“标准复结构对应模型向量乘以 <span class="tex">i</span>”的精确交换关系。</p>
+<p>这就是“标准复结构的作用对应于将模型向量乘以 <span class="tex">i</span>”的精确交换关系。</p>
 <a class="target" id="sec-21-3-3"></a>
 <h2>21.3.3 <span class="tex">\left((J_0^{(n)})_q\right)^2=-I</span></h2>
 <p>由第 21.1.1.1 节的定义，</p>
@@ -682,7 +700,7 @@ d\varphi_p\circ J_p
 =
 (J_0^{(n)})_q\circ d\varphi_p.
 }</div>
-<p>第二个公式表示：先在 <span class="tex">T_pM</span> 中应用 <span class="tex">J_p</span> 再送入坐标切空间，与先送入坐标切空间再应用标准复结构，得到同一个 <span class="tex">T_q\mathbb C^n</span> 中的切向量。</p>
+<p>第二个公式说明，无论是先在 <span class="tex">T_pM</span> 中应用 <span class="tex">J_p</span>，再把切向量送入坐标空间的切空间，还是先把切向量送过去，再应用标准复结构，最终在 <span class="tex">T_q\mathbb C^n</span> 中得到的都是同一个切向量。</p>
 <a class="target" id="sec-21-3-9"></a>
 <h2>21.3.9 为什么必须证明坐标无关性</h2>
 <p>第 21.3.8 节的公式使用了一张复坐标图</p>
@@ -803,6 +821,8 @@ J_p^{(\varphi)}.
 J_p:T_pM\to T_pM.
 }</div>
 <p>所以 <span class="tex">J_p</span> 与复坐标图的选择无关。</p>
+<p><strong>用一个会改变向量方向的坐标变换检验坐标无关性。</strong> 在穿孔平面用 <span class="tex">z</span> 和 <span class="tex">w=1/z</span> 两张图。在 <span class="tex">z=1+i</span> 处，坐标变换的导数为 <span class="tex">-1/(1+i)^2=i/2</span>。令输入方向在 <span class="tex">z</span> 图的分量是 <span class="tex">1</span>，先转九十度再换图得到 <span class="tex">(i/2)i=-1/2</span>；先换图再转得到 <span class="tex">i(i/2)=-1/2</span>。换图确实改变了向量分量，但两种算法得到的是同一个切向量。</p>
+<p>若误把 <span class="tex">w=\bar z</span> 也收进这套图册，沿第一条路线得到 <span class="tex">-i</span>，沿第二条得到 <span class="tex">i</span>。这次无法在同一点定义一个与两张图都相容的 <span class="tex">J_p</span>。这说明了为什么要求坐标变换全纯。</p>
 <a class="target" id="sec-21-4-1"></a>
 <h2>21.4.1 切空间复化与规范嵌入映射</h2>
 <p>设 <span class="tex">p\in M</span>。实切空间</p>
@@ -858,6 +878,8 @@ J_p(v)\otimes\lambda.</div>
 <div class="tex">T_p^{1,0}M</div>
 <p>与</p>
 <div class="tex">T_p^{0,1}M.</div>
+<p><strong>既然 <span class="tex">J_p</span> 已经能表示乘以 <span class="tex">i</span> 的运算，为什么还要复化？</strong> 取一个实二维切平面 <span class="tex">V=T_pM</span>。让 <span class="tex">(a+ib)v=av+bJ_pv</span>，底层集合不变，得到一个一维复向量空间。若改为取复化 <span class="tex">V\otimes_{\mathbb R}\mathbb C</span>，取实基 <span class="tex">e,J_pe</span>，两者的像 <span class="tex">\jmath_p(e),\jmath_p(J_pe)</span> 构成复化空间的一组复基。因此复化后得到的是二维复向量空间。</p>
+<p>区别可以用一个等式检验。<span class="tex">\jmath_p(J_pe)</span> 是实向量的像，复共轭固定它；<span class="tex">i\jmath_p(e)</span> 经共轭变成 <span class="tex">-i\jmath_p(e)</span>。当 <span class="tex">e\ne0</span> 时，两者不可能相等。正因为可以用这两个向量作线性组合，才可以在同一空间中同时找到特征值 <span class="tex">i</span> 与 <span class="tex">-i</span> 的特征向量。</p>
 <a class="target" id="sec-21-5-1"></a>
 <h2>21.5.1 Wirtinger 坐标切向量的点态定义</h2>
 <p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，取</p>
@@ -922,7 +944,7 @@ T_pM^{\mathbb C}.</div>
 T_pM\to\operatorname{Der}_p(M).</div>
 <p>先把 <span class="tex">\mathscr D_p(v)</span> 从实值函数扩张到复值函数。若</p>
 <div class="tex">F=F_1+iF_2</div>
-<p>是定义在 <span class="tex">p</span> 邻域的复值光滑函数，其中 <span class="tex">F_1,F_2</span> 为实值光滑函数，则对 <span class="tex">v\in T_pM</span> 定义</p>
+<p>是定义在 <span class="tex">p</span> 的某个邻域内的复值光滑函数，其中 <span class="tex">F_1,F_2</span> 为实值光滑函数，则对 <span class="tex">v\in T_pM</span> 定义</p>
 <div class="tex">\boxed{
 \mathscr D_p^{\mathbb C}(v)(F)
 :=
@@ -948,7 +970,7 @@ T_pM\otimes_{\mathbb R}\mathbb C</div>
 T_pM^{\mathbb C}
 \to
 \{\text{定义在 }p\text{ 处的复值导子}\}.</div>
-<p>因此当复化切向量作用在复值坐标函数上时，严格含义是通过 <span class="tex">\mathscr D_p^{\mathrm{comp}}</span>。</p>
+<p>因此，严格地说，复化切向量是通过 <span class="tex">\mathscr D_p^{\mathrm{comp}}</span> 作用在复值坐标函数上的。</p>
 <p>由第 21.5.1 节，</p>
 <div class="tex">\left.\frac{\partial}{\partial z^j}\right|_p
 =
@@ -995,7 +1017,7 @@ i(i\delta_j^k)
 =
 \delta_j^k.
 }</div>
-<p>系数 <span class="tex">1/2</span> 正是使这个配对得到 <span class="tex">\delta_j^k</span> 的系数。</p>
+<p>之所以要乘以 <span class="tex">1/2</span>，正是为了让这个配对的结果等于 <span class="tex">\delta_j^k</span>。</p>
 <a class="target" id="sec-21-5-3"></a>
 <h2>21.5.3 复化导子作用在共轭坐标函数上的结果</h2>
 <p>设 <span class="tex">M</span> 是复流形，取 <span class="tex">p\in M</span> 和包含 <span class="tex">p</span> 的复坐标图。使用第 21.5.2 节定义的</p>
@@ -1048,7 +1070,7 @@ i(-i\delta_j^k)
 =
 \delta_j^k.
 }</div>
-<p>这些等式都是已经定义的复化导子作用，不把切向量本身与导子直接写成同一个对象。</p>
+<p>这些等式描述的都是前面定义的复化导子的作用。这里没有把切向量本身与导子视为同一个对象。</p>
 <a class="target" id="sec-21-5-4"></a>
 <h2>21.5.4 Wirtinger 导数与 Cauchy--Riemann 方程</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，并设 <span class="tex">f:U\to\mathbb C</span> 是 <span class="tex">C^1</span> 映射。令</p>
@@ -1440,7 +1462,7 @@ T_p^{0,1}M,</div>
 \right\}.</div>
 <p>因此任意</p>
 <div class="tex">V\in T_pM^{\mathbb C}</div>
-<p>都存在唯一复数</p>
+<p>都存在唯一的复数</p>
 <div class="tex">A^1,A^2,B^1,B^2\in\mathbb C</div>
 <p>使</p>
 <div class="tex">\boxed{
@@ -1454,13 +1476,21 @@ B^1\left.\frac{\partial}{\partial\bar z^1}\right|_p
 +
 B^2\left.\frac{\partial}{\partial\bar z^2}\right|_p.
 }</div>
+<p><strong>把一条实际曲线拆开，再装回去。</strong> 在本节的点 <span class="tex">p=(1+i,2-i)</span> 取 <span class="tex">\gamma(t)=p+t(2-i,3i)</span>，其中 <span class="tex">t</span> 为实参数。记 <span class="tex">v=\dot\gamma(0)</span>。在实坐标基下它的四个系数依次为 <span class="tex">2,-1,0,3</span>。为便于逐项核算，记 <span class="tex">Z_j=\left.\partial/\partial z^j\right|_p</span>，<span class="tex">\bar Z_j=\left.\partial/\partial\bar z^j\right|_p</span>。代入第 21.7.4 节的逆变换，</p>
+<div class="tex">\begin{aligned}
+\jmath_p(v)
+&amp;=2(Z_1+\bar Z_1)-i(Z_1-\bar Z_1)+3i(Z_2-\bar Z_2)\\
+&amp;=\underbrace{(2-i)Z_1+3iZ_2}_{(1,0)}
+ +\underbrace{(2+i)\bar Z_1-3i\bar Z_2}_{(0,1)}.
+\end{aligned}</div>
+<p>两部分互为共轭。把它们相加，再让所得导子作用于 <span class="tex">z^1,z^2</span>，分别得到 <span class="tex">2-i,3i</span>。若把第二部分丢掉，在这两个全纯坐标函数上看不出差别，但作用于 <span class="tex">\bar z^1</span> 时会误得零，真实结果是 <span class="tex">2+i</span>。</p>
 <a class="target" id="sec-21-9-1"></a>
 <h2>21.9.1 <span class="tex">(1,0)</span> 与 <span class="tex">(0,1)</span> 名称将在余切空间中继续解释</h2>
 <p>第 21.7.3 节已经定义复向量丛</p>
 <div class="tex">T^{1,0}M\to M,
 \qquad
 T^{0,1}M\to M.</div>
-<p>名称中的两个数字将在下一讲通过相应的余切子空间和外幂次数得到完整解释。</p>
+<p>下一讲将结合相应的余切子空间和外幂的次数，完整解释名称中这两个数字的含义。</p>
 <p>本节不使用下一讲尚未定义的符号作正式论证。下一讲将先定义复化余切空间，再定义两个互补的余切子空间，最后从这些余切子空间的外幂构造具有两个次数的微分形式。</p>
 <a class="target" id="sec-21-10-1"></a>
 <h2>21.10.1 本讲总结</h2>

@@ -46,6 +46,9 @@
 <div class="tex">x^2\in(x^2).</div>
 <p>这提示我们：<strong>在所有解上为零，可能只能保证某个正整数次幂属于原理想。</strong></p>
 <p>零点定理说，在适当的条件下，这恰好就是完整答案。</p>
+<p><strong>把“应该提高到几次幂”算出来。</strong> 在 <span class="tex">k[x,y]</span> 中取 <span class="tex">J=(x^2,y^3)</span>，公共零点只有原点。令 <span class="tex">h=x+y</span>，它在原点消失，但 <span class="tex">h</span> 的每个单项式都不被 <span class="tex">x^2</span> 或 <span class="tex">y^3</span> 整除，所以 <span class="tex">h\notin J</span>。把 <span class="tex">h^4</span> 展开，</p>
+<div class="tex">(x+y)^4=x^2(x^2+4xy+6y^2)+y^3(4x+y).</div>
+<p>若底域是 <span class="tex">\mathbb C</span>，三次展开中的 <span class="tex">3xy^2</span> 还留在商环里，所以四恰为最小可行指数。这个例子提醒我们，定理说存在某个正整数，通常还要另做计算才能找出最小值。</p>
 <p><strong>2．先把几何和代数两种操作定义清楚</strong></p>
 <p>设 <span class="tex">k</span> 是一个<strong>代数闭域</strong>，例如 <span class="tex">\mathbb C</span>，并记</p>
 <div class="tex">R=k[x_1,\ldots,x_n].</div>
@@ -82,6 +85,9 @@ V(I)
 \ \xrightarrow{\;\text{求所有消失多项式}\;}
 I(V(I)).</div>
 <p>问题就是：<strong>绕一圈以后，我们得到了什么？</strong></p>
+<p>先不用任何深定理，自己在纸上检验一遍方向。若 <span class="tex">I\subseteq J</span>，满足 <span class="tex">J</span> 中全部方程的点当然也满足 <span class="tex">I</span> 中的方程，所以 <span class="tex">V(J)\subseteq V(I)</span>。若 <span class="tex">X\subseteq Y</span>，在 <span class="tex">Y</span> 上处处为零比在 <span class="tex">X</span> 上处处为零要求更高，故 <span class="tex">I(Y)\subseteq I(X)</span>。两次反向合起来就有</p>
+<div class="tex">I\subseteq I(V(I)),\qquad X\subseteq V(I(X)).</div>
+<p>第二个右端还是包含 <span class="tex">X</span> 的最小代数集。事实上若 <span class="tex">X\subseteq V(J)</span>，则 <span class="tex">J\subseteq I(X)</span>，从而 <span class="tex">V(I(X))\subseteq V(J)</span>。取 <span class="tex">X=\mathbb A^1_{\mathbb C}\setminus\{0\}</span>，在无限多个非零复数上消失的一元多项式只能是零，故绕一圈补回了原点。</p>
 <p><strong>3．强零点定理：绕一圈得到根理想</strong></p>
 <p>希尔伯特零点定理的强形式是：</p>
 <blockquote>
@@ -112,6 +118,7 @@ I(\{0\})=(x),
 <p>所以确实有</p>
 <div class="tex">I(V(I))=(x)=\sqrt I.</div>
 <p>也就是说，<span class="tex">(x)</span> 和 <span class="tex">(x^2)</span> 定义了相同的点集，<strong>单看零点，无法区分方程 <span class="tex">x=0</span> 和 <span class="tex">x^2=0</span> 所携带的代数信息。</strong></p>
+<p>为什么 <span class="tex">\sqrt I</span> 本身是理想？若 <span class="tex">u^r,v^s\in I</span>，将 <span class="tex">(u+v)^{r+s-1}</span> 展开，每一项要么含 <span class="tex">u^r</span>，要么含 <span class="tex">v^s</span>。否则总次数至多只有 <span class="tex">r+s-2</span>。此外 <span class="tex">(au)^r=a^ru^r\in I</span>。这给出对加法与任意倍数的封闭性。再开一次根没有变化，因为 <span class="tex">(w^m)^n=w^{mn}</span>。在商环 <span class="tex">R/I</span> 中，<span class="tex">\sqrt I/I</span> 恰好收集所有幂零元素。因而强形式还告诉我们，究竟有哪些商环中的信息在逐点求值时一定会消失。</p>
 <p><strong>4．弱零点定理：真理想一定有公共零点</strong></p>
 <p>弱形式是：</p>
 <blockquote>
@@ -144,6 +151,9 @@ I=R
 <div class="tex">x=0,\qquad xy-1=0</div>
 <p>没有公共解，对应的代数证据就是</p>
 <div class="tex">yx-(xy-1)=1.</div>
+<p>再试一个需要组合两条方程的例子。令 <span class="tex">f_1=xy-1,\ f_2=x^2</span>。若第一条成立，则 <span class="tex">x</span> 有逆，第二条却要求 <span class="tex">x=0</span>。怎样把这句推理写成多项式证据？将 <span class="tex">(xy)^2-1</span> 因式分解，</p>
+<div class="tex">1=y^2 f_2-(xy+1)f_1 .</div>
+<p>右边展开时含 <span class="tex">x^2y^2</span> 的项恰好消去。找到这种恒等式，便可在任意扩域中排除公共解。反向从“没有本域解”推出有证据，才牵涉底域条件。</p>
 <p><strong>5．弱形式还说明：点对应极大理想</strong></p>
 <p>一个点</p>
 <div class="tex">a=(a_1,\ldots,a_n)\in k^n</div>
@@ -170,6 +180,10 @@ I=R
 k[x_1,\ldots,x_n]\text{ 的每个极大理想，都具有上述形式。}
 }</div>
 <p>所以，在代数闭域上，<strong>仿射空间中的点可以用多项式环的极大理想来表示。</strong></p>
+<p><strong>求值的核为什么只需要这 <span class="tex">n</span> 个生成元？</strong> 把 <span class="tex">f(x_1,\ldots,x_n)</span> 的变量从左到右依次换成 <span class="tex">a_i</span>。每次替换得到的差被 <span class="tex">x_i-a_i</span> 整除，因为 <span class="tex">T^d-a_i^d</span> 有因子 <span class="tex">T-a_i</span>，其余变量暂当系数。把这 <span class="tex">n</span> 个差相加，中间项两两消去，得到</p>
+<div class="tex">f(x)-f(a)=\sum_{i=1}^n(x_i-a_i)h_i(x).</div>
+<p>因此若 <span class="tex">f(a)=0</span>，它属于上面列出的理想。反过来每个生成元求值为零，故整个理想都在核里。</p>
+<p>现在假设弱形式成立，任取极大理想 <span class="tex">\mathfrak m</span>。它是真理想，故有公共零点 <span class="tex">a</span>。于是 <span class="tex">\mathfrak m\subseteq\mathfrak m_a</span>。后者仍是真理想，由极大性只能相等。点也唯一，因为若 <span class="tex">a_i\ne b_i</span>，则 <span class="tex">x_i-a_i</span> 在 <span class="tex">a</span> 消失，在 <span class="tex">b</span> 却不消失。</p>
 <p><strong>6．为什么必须要求“代数闭”？证明又靠什么？</strong></p>
 <p>在 <span class="tex">\mathbb R[x]</span> 中，</p>
 <div class="tex">I=(x^2+1)</div>
@@ -183,6 +197,20 @@ k[x_1,\ldots,x_n]\text{ 的每个极大理想，都具有上述形式。}
 <p>强形式中，容易的方向其实不需要代数闭：如果 <span class="tex">f^m\in I</span>，那么在公共零点 <span class="tex">a</span> 上</p>
 <div class="tex">f(a)^m=0,</div>
 <p>因而 <span class="tex">f(a)=0</span>。真正深刻的是反方向。</p>
+<h3>从有限生成的域到一个具体的点</h3>
+<p>把弱形式缺少的那一环补上。设 <span class="tex">K=k[\alpha_1,\ldots,\alpha_n]</span> 恰好是域。这里方括号很重要，它说用有限次加减乘就能生成整个域，连每个非零元素的逆也在里面。相比之下，<span class="tex">k(t)</span> 虽由一个元素作为域生成，单用多项式却写不出 <span class="tex">1/t</span>。</p>
+<p>在这些生成元中挑一组极大的代数无关子集，重新编号为 <span class="tex">\alpha_1,\ldots,\alpha_r</span>。记 <span class="tex">A=k[\alpha_1,\ldots,\alpha_r]</span>，这是一个多项式环。由极大性，其余每个生成元都代数于 <span class="tex">\operatorname{Frac}A</span>，各自满足一个首一方程。把这些有限多个方程的系数分母全部乘起来，得 <span class="tex">0\ne d\in A</span>。在 <span class="tex">B=A[1/d]</span> 中，方程的系数已经都在环里，首项仍为一。</p>
+<p>于是 <span class="tex">K=B[\alpha_{r+1},\ldots,\alpha_n]</span> 是有限生成的 <span class="tex">B</span>-模。理由是每个首一方程能把高次幂换成较低次幂，故只需有限个指数受限的单项式。这里加入 <span class="tex">1/d</span> 没有跑出 <span class="tex">K</span>，因为 <span class="tex">K</span> 是域。进一步，每个 <span class="tex">z\in K</span> 都在 <span class="tex">B</span> 上整。取一列模生成元 <span class="tex">m</span>，乘 <span class="tex">z</span> 可写成 <span class="tex">zm=Cm</span>，其中矩阵 <span class="tex">C</span> 的元素在 <span class="tex">B</span> 中。左乘 <span class="tex">zI-C</span> 的伴随矩阵，得到 <span class="tex">\det(zI-C)m=0</span>。由于生成元能线性组合出一，行列式必为零。这就是所需的首一关系，过程中没有假定这组生成元线性无关。</p>
+<p>若 <span class="tex">0\ne b\in B</span>，特别把首一关系用在 <span class="tex">z=b^{-1}</span> 上，</p>
+<div class="tex">b^{-m}+c_{m-1}b^{-(m-1)}+\cdots+c_0=0 .</div>
+<p>乘 <span class="tex">b^{m-1}</span> 即得 <span class="tex">b^{-1}\in B</span>。所以 <span class="tex">B</span> 也必须是域。可是若 <span class="tex">r&gt;0</span>，在多项式环中取非恒定多项式 <span class="tex">q=1+\alpha_1 d</span>。它与 <span class="tex">d</span> 互素，在 <span class="tex">A[1/d]</span> 中若可逆，就要有 <span class="tex">qa=d^N</span>，这与互素及 <span class="tex">q</span> 非单位矛盾。故 <span class="tex">r=0</span>。于是 <span class="tex">K/k</span> 是有限代数扩张，这就证明了 Zariski 引理。</p>
+<p>现在取包含 <span class="tex">I</span> 的极大理想 <span class="tex">\mathfrak m</span>。其存在性来自真理想链的并仍不含一，应用 Zorn 引理即可。商域 <span class="tex">R/\mathfrak m</span> 由 <span class="tex">n</span> 个坐标类作为 <span class="tex">k</span>-代数生成。刚才的引理和代数闭性使它等于 <span class="tex">k</span>，每个 <span class="tex">x_i</span> 的像就是一个数 <span class="tex">a_i</span>。任意 <span class="tex">f\in I</span> 的像既是零又是 <span class="tex">f(a)</span>，故 <span class="tex">a</span> 是所求公共零点。注意这里并未先假设极大理想是点理想，避免了循环论证。</p>
+<h3>加一个变量后，分母怎样消失</h3>
+<p>设 <span class="tex">f</span> 在 <span class="tex">V(I)</span> 上消失。若 <span class="tex">f</span> 是零多项式则直接成立。否则在 <span class="tex">R[t]</span> 考察 <span class="tex">IR[t]+(1-tf)</span>。若 <span class="tex">(a,b)</span> 为公共解，原方程给 <span class="tex">f(a)=0</span>，新方程给 <span class="tex">bf(a)=1</span>，矛盾。由已经证明的弱形式，有有限多个 <span class="tex">g_j\in I</span> 和多项式 <span class="tex">A_j,B</span> 使</p>
+<div class="tex">1=\sum_j A_j(x,t)g_j(x)+B(x,t)(1-tf(x)).</div>
+<p>先在局部化 <span class="tex">R[1/f]</span> 中令 <span class="tex">t=1/f</span>，最后一项恰好为零。取 <span class="tex">N\ge1</span> 不小于所有 <span class="tex">A_j</span> 关于 <span class="tex">t</span> 的次数，则</p>
+<div class="tex">f^N=\sum_j\bigl(f^NA_j(x,1/f)\bigr)g_j(x).</div>
+<p>括号里的每一项都形如 <span class="tex">a_i(x)f^{N-i}</span>，指数非负，确实回到了多项式环。又因 <span class="tex">R</span> 是整环且 <span class="tex">f\ne0</span>，<span class="tex">R\to R[1/f]</span> 单射，故这是 <span class="tex">R</span> 里的等式。这种引入逆元变量的证明称作 Rabinowitsch 技巧。一般域上对应的剩余域和根理想表述可对照 <a href="https://stacks.math.columbia.edu/tag/00FV">Stacks Project 定理 10.34.1</a>。</p>
 <p>最终，这个定理给出的精确对应是：</p>
 <div class="table"><table>
 <thead>
@@ -206,6 +234,7 @@ k[x_1,\ldots,x_n]\text{ 的每个极大理想，都具有上述形式。}
 </tbody></table></div>
 <p>这些对应均在代数闭域上的多项式环中成立。特别地，两个理想具有相同的零点集，当且仅当它们的根理想相同。</p>
 <p>可以用一个小问题检查理解：在 <span class="tex">\mathbb C[x]</span> 中，令 <span class="tex">I=(x^3)</span>。那么 <span class="tex">V(I)</span>、<span class="tex">I(V(I))</span>、<span class="tex">\sqrt I</span> 分别是什么？这正好能检验你是否区分了“原理想”和“零点集能恢复的理想”。</p>
+<p>算这个问题时先别把 <span class="tex">x^3</span> 擦掉。解方程给出 <span class="tex">V(I)=\{0\}</span>，在原点消失等价于常数项为零，所以 <span class="tex">I(V(I))=(x)</span>。再独立算根理想。若 <span class="tex">h</span> 含因子 <span class="tex">x</span>，其三次幂就含 <span class="tex">x^3</span>。若 <span class="tex">h(0)\ne0</span>，任何正次幂在零点都不为零。故 <span class="tex">\sqrt I=(x)</span>。原商环还保留 <span class="tex">1,x,x^2</span> 三个基向量，换成点集的坐标环后只剩下常数。</p>
 </article>
    <nav class="turn"><a href="affine-varieties.html"><small>← 上一篇</small>仿射代数簇</a><a href="projective-maps.html"><small>下一篇 →</small>射影空间与有理映射</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

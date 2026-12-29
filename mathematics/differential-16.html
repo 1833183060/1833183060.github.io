@@ -28,6 +28,7 @@
 <blockquote>
 <p>速度向量沿曲线平行。</p>
 </blockquote>
+<p>平行移动允许任意指定初向量。测地线的要求更强，沿路携带的向量恰好就是自己的速度。因此给定初始位置和初速度后，方向怎样延续与位置怎样变化必须同时求解。只有一条没有参数的轨迹时，还需要检查走法。</p>
 <a class="target" id="sec-16-2"></a>
 <h2>16.2. 嵌入曲面中的精确解释</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是定向光滑嵌入曲面，使用诱导 Levi-Civita 联络。设</p>
@@ -68,6 +69,7 @@ a\in\mathbb R
 \right\}
 \subset\mathbb R^3.</div>
 <p>这就是“嵌入曲面的测地线的环境加速度完全法向”的精确含义。</p>
+<p>在单位圆柱上考虑螺旋线 <span class="tex">\gamma(t)=(\cos t,\sin t,t)</span>。其环境加速度为 <span class="tex">(-\cos t,-\sin t,0)</span>，与圆柱两支切向量都垂直，所以是测地线。把第三个分量改成 <span class="tex">t^2</span>，加速度便多出 <span class="tex">(0,0,2)</span>，沿母线有非零切向分量，方程立即失效。</p>
 <a class="target" id="sec-16-3"></a>
 <h2>16.3. 仿射参数测地线的速度长度恒定</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:I\to M</span> 是使用仿射参数 <span class="tex">t</span> 的测地线。由第 11 节的度量相容性，</p>
@@ -113,6 +115,7 @@ g_{\gamma(t)}
 c.
 }</div>
 <p>如果 <span class="tex">\gamma</span> 不是常值曲线，则 <span class="tex">c&gt;0</span>。</p>
+<p>逆命题不成立。平面单位圆以弧长走时速率恒为 <span class="tex">1</span>，却始终在转向。对一般常速曲线，度量相容性只推出加速度与速度正交。若加速度还在曲面切平面内有垂直于速度的分量，它就会改变曲面内的行进方向。</p>
 <a class="target" id="sec-17"></a>
 <h1>17. 测地线方程</h1>
 <a class="target" id="sec-17-1"></a>
@@ -158,6 +161,7 @@ c.
 \qquad
 k\in\{1,\ldots,n\}.
 }</div>
+<p>把速度本身作为第 12.2 节沿曲线向量场的输入。速度的第 <span class="tex">j</span> 个分量是第 <span class="tex">j</span> 个坐标函数沿曲线的导数。求协变导数时，一次求导落在分量上，产生二阶导数，另一次落在基向量上，沿路变化又用到第 <span class="tex">i</span> 个速度分量。于是联络项含两个速度因子。无挠性使 <span class="tex">i,j</span> 交换时系数相等，所以两个不同方向的混合项合并后通常带 <span class="tex">2</span>。</p>
 <a class="target" id="sec-17-2"></a>
 <h2>17.2. 欧氏空间</h2>
 <p>Cartesian 坐标中：</p>
@@ -167,6 +171,7 @@ k\in\{1,\ldots,n\}.
 <p>解为：</p>
 <div class="tex">x^k(t)=a^kt+b^k.</div>
 <p>所以欧氏空间测地线是直线。</p>
+<p>给定平面直角坐标中的初始位置 <span class="tex">(1,0)</span> 和速度 <span class="tex">(0,1)</span>，解为 <span class="tex">\gamma(t)=(1,t)</span>。若初速度改成零，唯一解是常曲线。把前一支非零速度解换成极坐标，就能逐项检验下一节的方程。</p>
 <a class="target" id="sec-17-3"></a>
 <h2>17.3. 极坐标中的欧氏平面</h2>
 <p>度量：</p>
@@ -182,6 +187,11 @@ dr\otimes dr+r^2d\theta\otimes d\theta.</div>
 0.</div>
 <p>虽然坐标方程看起来复杂，几何上仍然是直线。</p>
 <p>这说明 Christoffel 符号可以非零，而曲率仍然为零。</p>
+<p>在右半平面选 <span class="tex">-\pi/2&lt;\theta&lt;\pi/2</span>，上面的直线给出 <span class="tex">r(t)=\sqrt{1+t^2}</span>、<span class="tex">\theta(t)=\arctan t</span>。因此</p>
+<div class="tex">\frac{d^2r}{dt^2}=(1+t^2)^{-3/2}
+=r(t)\left(\frac{d\theta}{dt}\right)^2,\qquad
+r(t)^2\frac{d\theta}{dt}=1.</div>
+<p>第一等式就是径向方程。第二等式两边求导再除以 <span class="tex">r(t)^2</span> 就是角向方程。半径和极角都不随时间线性变化，空间中的轨迹仍是匀速直线。</p>
 <hr>
 <a class="target" id="sec-18"></a>
 <h1>18. 圆柱面的测地线</h1>
@@ -223,6 +233,9 @@ u(t)=at+b,
 v(t)=ct+d,
 }</div>
 <p>其中 <span class="tex">a,b,c,d\in\mathbb R</span>。根据 <span class="tex">a</span> 和 <span class="tex">c</span> 的取值，所得测地线可以表现为圆柱母线、水平圆或螺旋线。</p>
+<p>把圆柱沿母线剪开，在覆盖平面取坐标 <span class="tex">(s,z)=(Ru,v)</span>。度量为 <span class="tex">ds\otimes ds+dz\otimes dz</span>，所以圆柱上的螺旋线展开后是直线。两端点的角度差取代表 <span class="tex">\alpha</span>，高度差为 <span class="tex">h</span>。固定起点的一个提升，终点的所有提升给出长度</p>
+<div class="tex">L_k=\sqrt{R^2(\alpha+2\pi k)^2+h^2},\qquad k\in\mathbb Z.</div>
+<p>每个整数都给一条测地线，只有使 <span class="tex">|\alpha+2\pi k|</span> 最小的才最短。若 <span class="tex">\alpha=\pi</span>，<span class="tex">k=0</span> 和 <span class="tex">k=-1</span> 并列。第 49 节将用这个现象区分割点和共轭点。</p>
 <hr>
 <a class="target" id="sec-19"></a>
 <h1>19. 标准球面的测地线</h1>
@@ -271,6 +284,9 @@ R\cos(t)e_2</div>
 0.</div>
 <p>由第 16.2 节，<span class="tex">\gamma</span> 是测地线。</p>
 <p>因此标准球面上的大圆在适当仿射参数下是测地线。非赤道纬线一般不满足环境加速度完全法向的条件，所以除赤道本身外，一般不是测地线。</p>
+<p>还能从微分方程反推出所有非常值测地线都是大圆的弧。取常速 <span class="tex">c&gt;0</span>，把环境位置记作 <span class="tex">\widetilde\gamma=\iota\circ\gamma</span>。对 <span class="tex">\langle\widetilde\gamma(t),\widetilde\gamma(t)\rangle_{\mathbb R^3}=R^2</span> 求导两次，得到环境加速度与位置的内积为 <span class="tex">-c^2</span>。由测地条件，加速度沿半径，因此</p>
+<div class="tex">\frac{d^2\widetilde\gamma}{dt^2}(t)=-\frac{c^2}{R^2}\widetilde\gamma(t).</div>
+<p>三个坐标都满足同一个简谐方程，解始终在初始位置和初速度张成的过球心平面内。这个平面与球面的交就是大圆。</p>
 <a class="target" id="sec-20"></a>
 <h1>20. 参数化问题</h1>
 <p>设 <span class="tex">\gamma:I\to M</span> 是仿射参数下的测地线：</p>
@@ -290,6 +306,9 @@ a\neq0,</div>
 =
 \frac{\frac{d^2\phi}{ds^2}(s)}{\frac{d\phi}{ds}(s)}\frac{d\widetilde\gamma}{ds}(s)</div>
 <p>在 <span class="tex">\frac{d\phi}{ds}(s)\neq0</span> 的区间上成立。因此几何轨迹可以仍是同一条“无参数测地线”，但只有仿射参数使标准方程的右侧为零。</p>
+<p>给定一条非常值仿射参数测地线 <span class="tex">\gamma</span> 和光滑正则换参 <span class="tex">t=\phi(s)</span>，沿复合曲线求协变导数，速度先乘 <span class="tex">\frac{d\phi}{ds}</span>，再用乘积法则。原来的协变加速度项为零，留下</p>
+<div class="tex">\frac{d^2\phi}{ds^2}(s)\frac{d\gamma}{dt}(\phi(s)).</div>
+<p>因为原速度不为零，换参后仍满足仿射测地线方程当且仅当 <span class="tex">\phi(s)=as+b</span>，<span class="tex">a\ne0</span>。例如在正半轴用 <span class="tex">t=s^2</span> 走同一条直线，加速度就沿着速度方向，轨迹虽然不弯，参数却已不合要求。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-jacobi">球面测地线与共轭点</option><option value="connection">环境导数与协变导数</option></select>

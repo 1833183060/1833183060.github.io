@@ -59,6 +59,13 @@ d_k^*d_k
 <p>满足</p>
 <div class="tex">\Delta_{d,k}\alpha=0,</div>
 <p>则称 <span class="tex">\alpha</span> 为调和 <span class="tex">k</span>-形式。</p>
+<p>先在圆周上算一遍，确定符号。取弧长坐标 <span class="tex">\theta</span> 模 <span class="tex">2\pi</span>，度量为 <span class="tex">d\theta^2</span>。函数的微分是 <span class="tex">df=f' d\theta</span>。把它同 <span class="tex">a\,d\theta</span> 作内积，利用周期性分部积分，</p>
+<div class="tex">\int_0^{2\pi} f'a\,d\theta=-\int_0^{2\pi} fa'\,d\theta.</div>
+<p>因此 <span class="tex">d^*(a\,d\theta)=-a'</span>，在函数上 <span class="tex">\Delta_d f=-f''</span>。例如 <span class="tex">\cos(3\theta)</span> 的特征值是正的 <span class="tex">9</span>。在 <span class="tex">k=0</span> 时把通向负次数的算子理解为零，在 <span class="tex">k=m</span> 时也把通向 <span class="tex">m+1</span> 次的算子理解为零。</p>
+<p>这个正号有一个一般解释。在紧致无边界流形上，两次应用伴随算子的定义，略去由次数决定的下标，</p>
+<div class="tex">(\Delta_d\alpha,\alpha)_{L^2}
+=\|d^*\alpha\|_{L^2}^2+\|d\alpha\|_{L^2}^2.</div>
+<p>若 <span class="tex">\Delta_d\alpha=0</span>，两个非负数只好同时为零，光滑性再保证 <span class="tex">d\alpha=d^*\alpha=0</span> 处处成立。反方向代回定义即可。若没有紧性或适当的边界、衰减条件，这个论证就未必适用。实直线上的函数 <span class="tex">f(x)=x</span> 满足 <span class="tex">-f''=0</span>，但 <span class="tex">df=dx</span>。</p>
 <a class="target" id="sec-37-2-1"></a>
 <h2>37.2.1 Hodge 定理</h2>
 <p>设 <span class="tex">(M,g)</span> 是紧、定向、无边界的 Riemannian 流形。</p>
@@ -74,7 +81,7 @@ d_k^*d_k
 <p>这里 <span class="tex">\Delta_{d,k}:\Omega^k(M)\to\Omega^k(M)</span> 是第 37.1.1 节定义的 Hodge Laplacian。</p>
 <p>Hodge 定理断言：对每个</p>
 <div class="tex">[\alpha]\in H^k_{dR}(M;\mathbb R)</div>
-<p>存在唯一调和形式</p>
+<p>存在唯一的调和形式</p>
 <div class="tex">\alpha_{\mathrm{harm}}\in\mathcal H^k(M)</div>
 <p>满足</p>
 <div class="tex">[\alpha_{\mathrm{harm}}]=[\alpha].</div>
@@ -92,6 +99,13 @@ H^k_{dR}(M;\mathbb R),
 \cong
 H^k_{dR}(M;\mathbb R).
 }</div>
+<p>先单独证明唯一性。代表同一个上同调类的两个调和形式之差 <span class="tex">\beta</span> 仍调和，并且 <span class="tex">\beta=d\gamma</span>。由上一节，</p>
+<div class="tex">\|\beta\|^2=(d\gamma,\beta)=(\gamma,d^*\beta)=0.</div>
+<p>所以二者相等。零次的情形更直接，因为没有非零的恰当零形式。存在性需要紧流形上椭圆算子的分析理论，这里引用 Hodge 定理。它还解释了一个最小化问题。若 <span class="tex">h</span> 是调和代表，同一个上同调类的其他代表都可以写成 <span class="tex">h+d\gamma</span>，由于 <span class="tex">(h,d\gamma)=0</span>，它们的平方范数正是 <span class="tex">\|h\|^2+\|d\gamma\|^2</span>。</p>
+<p>在单位圆周上可以亲手找出这个最短的代表。给定 <span class="tex">a(\theta)d\theta</span>，令</p>
+<div class="tex">c=\frac1{2\pi}\int_0^{2\pi}a(t)\,dt,\qquad
+u(\theta)=\int_0^\theta(a(t)-c)\,dt.</div>
+<p>减掉平均值后，<span class="tex">u</span> 在一周的首尾取值相同，确实给出圆周上的函数。于是 <span class="tex">a\,d\theta=c\,d\theta+du</span>，其中 <span class="tex">c\,d\theta</span> 闭且余闭。若 <span class="tex">a=2+\sin\theta</span>，原函数可取 <span class="tex">1-\cos\theta</span> 来消掉正弦项，留下 <span class="tex">2\,d\theta</span>。沿圆周的积分 <span class="tex">4\pi</span> 在这一步完全保留。</p>
 <a class="target" id="sec-37-3-1"></a>
 <h2>37.3.1 紧 Kähler 流形上的复 de Rham 上同调型分解</h2>
 <p>先定义复系数 de Rham 上同调。</p>
@@ -115,7 +129,7 @@ H^k_{dR}(M;\mathbb C)
 Z^k_{dR}(M;\mathbb C)
 /B^k_{dR}(M;\mathbb C).
 }</div>
-<p>设 <span class="tex">(M,J,g)</span> 是紧 Kähler 流形。Kähler 恒等式和 Hodge 理论推出：复调和 <span class="tex">k</span>-形式按 <span class="tex">(p,q)</span> 型分解，并且每个型分量仍然调和。由此得到自然复向量空间同构</p>
+<p>设 <span class="tex">(M,J,g)</span> 是紧 Kähler 流形。Kähler 恒等式和 Hodge 理论推出：复调和 <span class="tex">k</span>-形式按 <span class="tex">(p,q)</span> 型分解，并且每个型分量仍然调和。由此得到复向量空间之间的自然同构</p>
 <div class="tex">\boxed{
 H^k_{dR}(M;\mathbb C)
 \cong
@@ -123,6 +137,28 @@ H^k_{dR}(M;\mathbb C)
 H_{\bar\partial}^{p,q}(M).
 }</div>
 <p>这是紧 Kähler 流形上的 Hodge 分解定理；本节引用该定理。</p>
+<p>关键疑问是，既然复形式本来就能按型拆开，为什么还需要 Kähler 条件？取一个一形式 <span class="tex">\alpha=\alpha^{1,0}+\alpha^{0,1}</span>。方程 <span class="tex">d\alpha=0</span> 在 <span class="tex">(1,1)</span> 型上只给出</p>
+<div class="tex">\bar\partial\alpha^{1,0}+\partial\alpha^{0,1}=0.</div>
+<p>两项可以互相抵消，无法直接断定它们各自为零。换成调和代表后，需要一个保持型的算子来区分这两项。</p>
+<p>记 <span class="tex">L\alpha=\omega\wedge\alpha</span>，<span class="tex">\Lambda=L^*</span>，方括号表示普通交换子 <span class="tex">[A,B]=AB-BA</span>。以下引用与本课程基本形式约定相符的 Kähler 恒等式</p>
+<div class="tex">[\Lambda,\partial]=i\bar\partial^*,\qquad
+[\Lambda,\bar\partial]=-i\partial^*.</div>
+<p>来看看如何从这里算到 Laplacian。记 <span class="tex">\{A,B\}=AB+BA</span>，令 <span class="tex">\Delta_D=\{D,D^*\}</span>。先把 <span class="tex">\bar\partial^*=-i[\Lambda,\partial]</span> 代入，</p>
+<div class="tex">\{\partial,\bar\partial^*\}
+=-i(\partial\Lambda\partial-\partial^2\Lambda
++\Lambda\partial^2-\partial\Lambda\partial)=0.</div>
+<p>同理 <span class="tex">\{\bar\partial,\partial^*\}=0</span>。再利用 <span class="tex">\bar\partial\partial=-\partial\bar\partial</span>，展开另一组项，</p>
+<div class="tex">\begin{aligned}
+\Delta_{\bar\partial}
+&amp;=-i(\bar\partial\Lambda\partial-\bar\partial\partial\Lambda
++\Lambda\partial\bar\partial-\partial\Lambda\bar\partial)\\
+&amp;=i(\partial\Lambda\bar\partial-\partial\bar\partial\Lambda
++\Lambda\bar\partial\partial-\bar\partial\Lambda\partial)
+=\Delta_\partial .
+\end{aligned}</div>
+<p>所以把 <span class="tex">d=\partial+\bar\partial</span> 代入便得</p>
+<div class="tex">\Delta_d=\Delta_\partial+\Delta_{\bar\partial}=2\Delta_{\bar\partial}.</div>
+<p><span class="tex">\bar\partial</span> 使反全纯次数增加一，<span class="tex">\bar\partial^*</span> 则使它减少一，所以右边的算子保持形式的型。调和形式的各型分量于是分别调和。最后用 Dolbeault 版本的 Hodge 定理，把每一型的 <span class="tex">\bar\partial</span> 调和空间认作相应的上同调空间，就得到上面的直和分解。</p>
 <a class="target" id="sec-37-4-1"></a>
 <h2>37.4.1 Hodge 对称</h2>
 <p>复共轭给出</p>
@@ -130,6 +166,9 @@ H_{\bar\partial}^{p,q}(M).
 <p>其中本节定义 Hodge 数</p>
 <div class="tex">h^{p,q}:=\dim_{\mathbb C}H_{\bar\partial}^{p,q}(M).</div>
 <p>这类全局约束是 Kähler 几何强刚性的体现。</p>
+<p>复共轭把 <span class="tex">\bar\partial</span> 换成 <span class="tex">\partial</span>，因此直接对任意 <span class="tex">\bar\partial</span> 闭代表取共轭，首先得到的是 <span class="tex">\partial</span> 闭代表。现在取调和代表，上一节已说明两个 Laplacian 相等，于是共轭仍然调和，且把 <span class="tex">(p,q)</span> 型换成 <span class="tex">(q,p)</span> 型。再共轭一次就回到原来，因而两个空间反线性同构，复维数相等。</p>
+<p>令 <span class="tex">b_k=\dim_{\mathbb R}H^k_{dR}(M;\mathbb R)</span>。复化保持维数的数值，故 <span class="tex">b_k=\sum_{p+q=k}h^{p,q}</span>。若 <span class="tex">k</span> 为奇数，所有项成对出现，没有 <span class="tex">p=q</span> 的单项，所以紧 Kähler 流形的奇数次 Betti 数都是偶数。</p>
+<p>紧连通 Riemann 曲面上，<span class="tex">h^{0,0}=1</span> 来自常函数，<span class="tex">h^{1,0}=g</span> 来自全纯微分，<span class="tex">h^{0,1}=g</span> 来自共轭，<span class="tex">h^{1,1}=1</span> 来自定向曲面的最高次上同调。因此 <span class="tex">b_1=2g</span>，Euler 示性数为 <span class="tex">1-2g+1</span>。在第 31 讲的方环面上，<span class="tex">dz</span> 与 <span class="tex">d\bar z</span> 正好各占一个复维度。写成 <span class="tex">dx+i\,dy</span> 与 <span class="tex">dx-i\,dy</span>，就能看出它们如何从两个实形式得到。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-hodge" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-hodge">Hodge 菱形与分次求和</option><option value="lab-harmonic">平坦环面上的调和模态</option></select>

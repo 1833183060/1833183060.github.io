@@ -33,6 +33,14 @@
 <p>定义</p>
 <div class="tex">\Lambda=\left\{\oint_\gamma\omega:\gamma\text{ 是以 }P_0\text{ 为基点的分段光滑闭路}\right\}.</div>
 <p>拼接使积分相加，反向使积分变号，常值路径给出零，所以这是加法群。还要证明它在复平面上离散，并且有两个实线性无关的生成元。</p>
+<p><strong>为什么可以指定基点？</strong> 如果一条闭路 <span class="tex">\gamma</span> 从 <span class="tex">Q</span> 出发，取一条从 <span class="tex">P_0</span> 到 <span class="tex">Q</span> 的分段光滑路径 <span class="tex">\sigma</span>。约定 <span class="tex">\alpha*\beta</span> 表示先走 <span class="tex">\alpha</span> 再走 <span class="tex">\beta</span>，<span class="tex">\sigma^{-1}</span> 表示反向走。新闭路从 <span class="tex">P_0</span> 出发，周期为</p>
+<div class="tex">\begin{aligned}
+\oint_{\sigma*\gamma*\sigma^{-1}}\omega
+&amp;=\int_\sigma\omega+\oint_\gamma\omega+\int_{\sigma^{-1}}\omega\\
+&amp;=\int_\sigma\omega+\oint_\gamma\omega-\int_\sigma\omega
+=\oint_\gamma\omega.
+\end{aligned}</div>
+<p>所以任意起点的闭路给出的周期都能在 <span class="tex">P_0</span> 处实现。反过来，以 <span class="tex">P_0</span> 为基点的闭路当然也在全部闭路中。两种定义得到同一个 <span class="tex">\Lambda</span>。这里抵消的是去程和回程的积分，闭路本身的积分完全可以非零。</p>
 <p><strong>先看生成元。</strong> 局部写 <span class="tex">\omega=f(t)\,dt</span>，由全纯性得 <span class="tex">d\omega=0</span>。因此闭路积分只依赖于同调类。亏格为 1 的曲面有 <span class="tex">H_1(E,\mathbb Z)\cong\mathbb Z^2</span>。取一组基 <span class="tex">a,b</span>，令</p>
 <div class="tex">\omega_1=\oint_a\omega,\qquad \omega_2=\oint_b\omega.</div>
 <p>若闭路的同调类为 <span class="tex">ma+nb</span>，积分就是 <span class="tex">m\omega_1+n\omega_2</span>。反过来，沿两条路按相应次数绕行即可得到每个这样的值，负数表示反向绕行。若闭路起点不同，补上从 <span class="tex">P_0</span> 出发的连接路径和它的反向路径，两段积分恰好抵消。</p>
@@ -57,6 +65,7 @@
 </ul>
 <p>所以所有可能的积分值恰好组成一个陪集 <span class="tex">S_P=z_0+\Lambda</span>。这个陪集是商空间中的<strong>一个点</strong>，而商空间是所有陪集组成的集合。于是</p>
 <div class="tex">F:E\longrightarrow T,\qquad F(P)=S_P=\left[\int_{P_0}^{P}\omega\right].</div>
+<p><strong>路径的次序能否直接从积分读出来？</strong> 取两条基点闭路 <span class="tex">\alpha,\beta</span>，周期分别为 <span class="tex">A,B</span>。再固定一条到 <span class="tex">P</span> 的路径，积分记为 <span class="tex">z_0</span>。若先沿 <span class="tex">\alpha</span> 走两圈，再逆向走 <span class="tex">\beta</span> 一圈，最后去 <span class="tex">P</span>，实际积分就变成 <span class="tex">z_0+2A-B</span>。在商空间里仍是 <span class="tex">[z_0]</span>。若把终点换成邻近的 <span class="tex">Q</span>，最后加上的却是短路径积分 <span class="tex">\int_P^Q\omega</span>。它随 <span class="tex">Q</span> 连续变化，只要充分小且非零，就不可能是离散格子中的元素。因此先去掉绕路的歧义，仍有希望分辨附近的点。下一节将用逆函数定理严格说明这个局部结论。</p>
 <h3>1.5 一个陪集与整个商空间有什么区别？</h3>
 <p>在复平面上规定 <span class="tex">u\sim v\iff u-v\in\Lambda</span>。固定 <span class="tex">P</span>，选一条路径得到一个复数 <span class="tex">z_0</span>。让路径变化得到一个等价类。再把复平面上所有等价类收集起来，才得到商空间。</p>
 <div class="tex">\underbrace{z_0}_{\text{一条路径的积分}}\in
@@ -78,6 +87,9 @@
 <div class="tex">y=t^{-3}\sqrt{(1-t^2)(1-2t^2)},\qquad
 \omega=\frac{-2\,dt}{\sqrt{(1-t^2)(1-2t^2)}}.</div>
 <p>平方根在零点取值 <span class="tex">1</span>，故系数为 <span class="tex">-2</span>。</p>
+<p>可以把约去极点的这一步拆开算。先在 <span class="tex">t\ne0</span> 时把 <span class="tex">x=t^{-2}</span> 代入方程，再求微分，得到</p>
+<div class="tex">y^2=t^{-6}(1-t^2)(1-2t^2),\qquad dx=-2t^{-3}\,dt.</div>
+<p>因而 <span class="tex">dx</span> 和 <span class="tex">y</span> 中的 <span class="tex">t^{-3}</span> 恰好相消。相消后的表达式在 <span class="tex">t=0</span> 附近全纯，故 <span class="tex">\omega_\infty=-2\,dt|_{t=0}\ne0</span>。这也解释了为什么不能直接把无穷远点代进仿射表达式 <span class="tex">dx/y</span>。要检验的是余切向量 <span class="tex">\omega_P:T_PE\to\mathbb C</span> 是否为零。在坐标 <span class="tex">t</span> 下，只须看它作用在基向量 <span class="tex">\partial/\partial t|_P</span> 上得到的系数。</p>
 <h3>2.2 把局部逆映射写清楚</h3>
 <p>在 <span class="tex">P</span> 附近取坐标圆盘，令 <span class="tex">t(P)=0</span>。固定到 <span class="tex">P</span> 的路径，记其积分为 <span class="tex">c</span>。在坐标平面定义</p>
 <div class="tex">g(w)=c+\int_0^w f(s)\,ds,\qquad g'(0)=f(0)\ne0.</div>
@@ -813,6 +825,10 @@ F^*\eta=\omega=\frac{dx}{y}
 <p>换句话说，复环面上的这个微分形式是<strong>局部恰当的，但不是全局恰当的</strong>。</p>
 <p>它在每一小块区域内都有原函数，但沿着某些闭合路径积分却不为零。</p>
 <p>这正是我们之前讨论的周期现象。</p>
+<p><strong>用一条能提升的具体路径检查拉回。</strong> 取非零周期 <span class="tex">\lambda</span>，令 <span class="tex">c(t)=[t\lambda]</span>，<span class="tex">0\le t\le1</span>。在环面上 <span class="tex">c(0)=c(1)</span>，在平面上的提升却满足 <span class="tex">\tilde c(1)-\tilde c(0)=\lambda</span>。沿路径计算，</p>
+<div class="tex">\int_c\eta=\int_0^1(\tilde c^*\pi^* \eta)_t(\partial_t)\,dt
+=\int_0^1\lambda\,dt=\lambda.</div>
+<p>若存在全局单值函数 <span class="tex">h</span> 满足 <span class="tex">\eta=dh</span>，左边必须等于 <span class="tex">h(c(1))-h(c(0))=0</span>。所以即使每个小坐标邻域都能把 <span class="tex">\eta</span> 写成某个函数的微分，也不能把这些原函数无条件地粘在一起。相邻提升相差常数使微分能粘合，沿闭路积累的常数又阻碍了原函数的粘合。</p>
 <h2>4. 从局部双全纯到有限层覆盖</h2>
 <p>每个 <span class="tex">P</span> 都有上述邻域 <span class="tex">U_P</span>，所以</p>
 <div class="tex">F(E)=F\left(\bigcup_{P\in E}U_P\right)=\bigcup_{P\in E}F(U_P).</div>
@@ -1673,18 +1689,7 @@ m\omega_1+n\omega_2
 }</div>
 <p>它们分别从拓扑、覆盖空间和微分形式积分的角度描述了同一个格点。</p>
 <h2>6. 核心公式与全局单射性</h2>
-<p>基本群元素可取分段光滑代表。给定闭路 <span class="tex">\gamma</span>，令 <span class="tex">\alpha=F\circ\gamma</span>，定义累积积分</p>
-<div class="tex">A(t)=\int_{\gamma|_{[0,t]}}\omega.</div>
-<p><span class="tex">A</span> 连续且 <span class="tex">A(0)=0</span>。计算 <span class="tex">F(\gamma(t))</span> 时，恰好可以选已经走过的那段路径，所以</p>
-<div class="tex">\pi(A(t))=\left[\int_{\gamma|_{[0,t]}}\omega\right]=F(\gamma(t)).</div>
-<p>提升唯一性给出 <span class="tex">A=\widetilde\alpha</span>。取终点，得到</p>
-<div class="tex">\boxed{\Phi(F_*([\gamma]))=\Phi([F\circ\gamma])=A(1)=\oint_\gamma\omega.}</div>
-<p><span class="tex">F_*([\gamma])</span> 是同伦类，<span class="tex">\Phi</span> 把它转换成格点。只有在约定通过 <span class="tex">\Phi</span> 识别两个群后，才简写成 <span class="tex">F_*([\gamma])=\oint_\gamma\omega</span>。</p>
-<p><strong>从公式推出满射。</strong> 任取 <span class="tex">y\in\pi_1(T,[0])</span>。由周期格定义，存在 <span class="tex">\gamma</span> 使 <span class="tex">\oint_\gamma\omega=\Phi(y)</span>。于是 <span class="tex">\Phi(F_*([\gamma]))=\Phi(y)</span>。由 <span class="tex">\Phi</span> 单射，<span class="tex">F_*([\gamma])=y</span>。</p>
-<p><strong>从 <span class="tex">F_*</span> 满射推出 <span class="tex">F</span> 单射。</strong> 任取 <span class="tex">Q\in F^{-1}([0])</span>，用路径 <span class="tex">\delta</span> 连接 <span class="tex">P_0</span> 与 <span class="tex">Q</span>。投影 <span class="tex">F\circ\delta</span> 是闭路。由满射性，存在源空间的基点闭路 <span class="tex">\beta</span> 使 <span class="tex">F\circ\beta</span> 与 <span class="tex">F\circ\delta</span> 固定基点同伦。现在通过覆盖 <span class="tex">F</span> 从 <span class="tex">P_0</span> 提升这两条闭路，得到 <span class="tex">\beta</span> 与 <span class="tex">\delta</span>。同伦提升保证终点相同，所以 <span class="tex">Q=P_0</span>。</p>
-<p>因此 <span class="tex">[0]</span> 的纤维只有一点。覆盖的纤维大小局部恒定，底空间连通，故处处只有一个原像。全局逆映射在各邻域与全纯局部逆一致，因而全纯。</p>
-<div class="tex">\boxed{E\xrightarrow[\quad P\mapsto[\int_{P_0}^{P}\omega]\quad]{\sim}\mathbb C/\Lambda}</div>
-<p><strong>检验关键条件。</strong> 如果改用更大的格子 <span class="tex">\Lambda'=\frac12\Lambda</span>，积分取模依旧良定义，局部导数依旧非零。但提升终点只取遍 <span class="tex">\Lambda</span>，不能取遍 <span class="tex">\Lambda'</span>。此时每个点有四个原像，对应 <span class="tex">\Lambda'/\Lambda</span> 的四个元素。这解释了为什么必须用全部周期恰好组成的格子。</p>
+<p>现在要把第 5 节的提升终点用来数 <span class="tex">F</span> 的覆盖层数。这里先后用到两个覆盖。对 <span class="tex">\pi:\mathbb C\to T</span> 提升闭路，是为了把同伦类写成格点。对 <span class="tex">F:E\to T</span> 提升闭路，是为了判断同一纤维里的两个点能否不同。</p>
 <h3>在格子的表示下计算诱导同态</h3>
 <p>这里最关键的是理解 <strong>“在前面的基本群与周期格的同构下”</strong> 这句话。</p>
 <p>严格来说，<span class="tex">F_*</span> 的值域是复环面的基本群。我们通过一个群同构，将这个基本群中的元素用周期格中的元素表示。</p>
@@ -1766,18 +1771,12 @@ F_*:\pi_1(E,P_0)
 }</div>
 <p>接下来的问题就是如何计算这个提升路径的终点。</p>
 <h4>计算提升路径的终点</h4>
-<p>上一节我们已经证明了，路径</p>
-<div class="tex">\alpha=F\circ\gamma</div>
-<p>从原点出发的提升恰好为</p>
-<div class="tex">\boxed{
-\widetilde\alpha(t)
-=
-\int_{\gamma|_{[0,t]}}\omega
-}</div>
-<p>因为它满足</p>
-<div class="tex">\pi(\widetilde\alpha(t))=F(\gamma(t))</div>
-<p>以及</p>
-<div class="tex">\widetilde\alpha(0)=0.</div>
+<p>基本群元素可取分段光滑代表。对上面的 <span class="tex">\gamma</span>，定义累积积分</p>
+<div class="tex">A(t)=\int_{\gamma|_{[0,t]}}\omega.</div>
+<p><span class="tex">A</span> 连续且 <span class="tex">A(0)=0</span>。计算 <span class="tex">F(\gamma(t))</span> 时，恰好可以选已经走过的那段路径，所以</p>
+<div class="tex">\pi(A(t))=\left[\int_{\gamma|_{[0,t]}}\omega\right]=F(\gamma(t)).</div>
+<p>这正是第 5 节逐点核对过的投影等式。由提升唯一性，</p>
+<div class="tex">\boxed{\widetilde\alpha(t)=A(t)=\int_{\gamma|_{[0,t]}}\omega.}</div>
 <p>因此令 <span class="tex">t=1</span>，得到</p>
 <div class="tex">\begin{aligned}
 \widetilde\alpha(1)
@@ -1785,12 +1784,8 @@ F_*:\pi_1(E,P_0)
 &amp;=\int_\gamma\omega\\
 &amp;=\oint_\gamma\omega.
 \end{aligned}</div>
-<p>代入上一节的结果</p>
-<div class="tex">\boxed{
-(\Phi\circ F_*)([\gamma])
-=\oint_\gamma\omega
-}</div>
-<p>这就是我们要得到的公式。</p>
+<p>把这个终点代回复合映射，就得到</p>
+<div class="tex">\boxed{\Phi(F_*([\gamma]))=\Phi([F\circ\gamma])=A(1)=\oint_\gamma\omega.}</div>
 <h4>用交换图表示整个过程</h4>
 <p>为了更加严谨，我们定义一个新的映射，称为<strong>周期映射（Period Map）</strong>，这里记为 <span class="tex">\operatorname{Per}_\omega</span>。</p>
 <div class="tex">\boxed{
@@ -1896,7 +1891,8 @@ F_*:\pi_1(E,P_0)&amp;\longrightarrow\Lambda\\
 &amp;=\Lambda.
 \end{aligned}</div>
 <p>因此 <span class="tex">\Phi\circ F_*</span> 是满射。</p>
-<p>又因为 <span class="tex">\Phi</span> 是同构，特别地是双射，所以</p>
+<p><strong>从公式推出满射。</strong> 任取 <span class="tex">y\in\pi_1(T,[0])</span>。由周期格定义，存在 <span class="tex">\gamma</span> 使 <span class="tex">\oint_\gamma\omega=\Phi(y)</span>。于是 <span class="tex">\Phi(F_*([\gamma]))=\Phi(y)</span>。由 <span class="tex">\Phi</span> 单射，<span class="tex">F_*([\gamma])=y</span>。</p>
+<p>这就证明了</p>
 <div class="tex">\boxed{
 F_*:\pi_1(E,P_0)
 \longrightarrow\pi_1(\mathbb C/\Lambda,[0])
@@ -1911,8 +1907,28 @@ F_*([\gamma])&amp;=[F\circ\gamma],\\[4pt]
 \Phi(F_*([\gamma]))&amp;=\oint_\gamma\omega.
 \end{aligned}
 }</div>
+<h3>用覆盖层数公式证明单射性</h3>
+<p>第 4 节已经知道 <span class="tex">F:E\to T</span> 是覆盖。现在要数一数，从 <span class="tex">[0]</span> 出发绕一圈，提升到 <span class="tex">E</span> 后一共有多少个可能的终点。</p>
+<p>先看一般的覆盖 <span class="tex">p:X\to Y</span>，设 <span class="tex">X</span> 道路连通，<span class="tex">p(x_0)=y_0</span>。记 <span class="tex">G=\pi_1(Y,y_0)</span>，<span class="tex">H=p_*(\pi_1(X,x_0))</span>。把每条基点闭路从 <span class="tex">x_0</span> 提升，终点都在 <span class="tex">p^{-1}(y_0)</span> 中。由同伦提升，终点只依赖于闭路的同伦类。反过来，给定纤维中的任意 <span class="tex">x</span>，先在 <span class="tex">X</span> 中用一条路径连接 <span class="tex">x_0</span> 与 <span class="tex">x</span>，再投影，就得到一条提升终点恰好是 <span class="tex">x</span> 的闭路。</p>
+<p>什么时候两条闭路 <span class="tex">\alpha,\beta</span> 给出同一个终点？若终点相同，先走 <span class="tex">\alpha</span> 的提升，再逆向走 <span class="tex">\beta</span> 的提升，就在 <span class="tex">X</span> 中走成了闭路。反过来，若 <span class="tex">[\alpha*\beta^{-1}]\in H</span>，则 <span class="tex">\alpha*\beta^{-1}</span> 从 <span class="tex">x_0</span> 出发的提升闭合。将它的后半段反向，得到从 <span class="tex">x_0</span> 出发的 <span class="tex">\beta</span> 的提升。由提升唯一性，两条提升的终点相同。因此</p>
+<div class="tex">\widetilde\alpha(1)=\widetilde\beta(1)
+\iff [\alpha][\beta]^{-1}\in H
+\iff H[\alpha]=H[\beta].</div>
+<p>纤维中的点恰好对应于 <span class="tex">H</span> 的右陪集。数这些陪集就得到覆盖层数公式</p>
+<div class="tex">\#p^{-1}(y_0)=[G:H].</div>
+<p>回到积分映射。通过第 5 节的 <span class="tex">\Phi</span>，整个环面基本群对应于 <span class="tex">\Lambda</span>，而刚才计算出的 <span class="tex">F_*</span> 的像也对应于 <span class="tex">\Lambda</span>。所以</p>
+<div class="tex">\begin{aligned}
+\#F^{-1}([0])
+&amp;=[\pi_1(T,[0]):F_*(\pi_1(E,P_0))]\\
+&amp;=[\Lambda:\Lambda]=1.
+\end{aligned}</div>
+<p>沿底空间里的路径提升，再沿反向路径提升，给出两端纤维之间互逆的映射。于是对每个 <span class="tex">z\in T</span> 都有 <span class="tex">\#F^{-1}(z)=1</span>。</p>
+<p><strong>检验关键条件。</strong> 如果改用更大的格子 <span class="tex">\Lambda'=\frac12\Lambda</span>，积分取模依旧良定义，局部导数依旧非零。但提升终点只取遍 <span class="tex">\Lambda</span>，不能取遍 <span class="tex">\Lambda'</span>。在两个格基方向上，系数模整数各有 <span class="tex">0,\tfrac12</span> 两种选择，所以 <span class="tex">[\Lambda':\Lambda]=4</span>。此时每个点有四个原像，对应 <span class="tex">\Lambda'/\Lambda</span> 的四个元素。这解释了为什么必须用全部周期恰好组成的格子。</p>
+<h4>直接在基点上检验纤维</h4>
+<p>也可以不数陪集。 任取 <span class="tex">Q\in F^{-1}([0])</span>，用路径 <span class="tex">\delta</span> 连接 <span class="tex">P_0</span> 与 <span class="tex">Q</span>。投影 <span class="tex">F\circ\delta</span> 是闭路。由满射性，存在源空间的基点闭路 <span class="tex">\beta</span> 使 <span class="tex">F\circ\beta</span> 与 <span class="tex">F\circ\delta</span> 固定基点同伦。现在通过覆盖 <span class="tex">F</span> 从 <span class="tex">P_0</span> 提升这两条闭路，得到 <span class="tex">\beta</span> 与 <span class="tex">\delta</span>。同伦提升保证终点相同，所以 <span class="tex">Q=P_0</span>。</p>
+<p>因此 <span class="tex">[0]</span> 的纤维只有一点。覆盖的纤维大小局部恒定，底空间连通，故处处只有一个原像。</p>
 <h3>不用覆盖层数公式的另一条证明</h3>
-<p>前一个证明把基本群的指数换成纤维的点数。也可以把满射性直接用于一条闭路，比较两条提升的终点。</p>
+<p>刚才只检验了基点上的纤维，再用连通性推到其他点。现在直接从任意一个纤维里的两点出发，看看基点怎样随之改变。</p>
 <p>假设存在两个点</p>
 <div class="tex">P,Q\in E</div>
 <p>满足</p>
@@ -1930,6 +1946,7 @@ F_*([\gamma])&amp;=[F\circ\gamma],\\[4pt]
 <h6>第二步，寻找另一条闭合路径</h6>
 <p>前面已经证明 <span class="tex">F_*</span> 是满射。</p>
 <p>把基点改为 <span class="tex">P</span> 后，同样的证明仍然成立。</p>
+<p>具体地，取一条从 <span class="tex">P_0</span> 到 <span class="tex">P</span> 的路径 <span class="tex">\sigma</span>。对以 <span class="tex">z=F(P)</span> 为基点的闭路 <span class="tex">\alpha</span>，先把它改成以 <span class="tex">[0]</span> 为基点的闭路 <span class="tex">(F\circ\sigma)*\alpha*(F\circ\sigma)^{-1}</span>。由原来的满射性，它与某条 <span class="tex">F\circ\delta</span> 固定端点同伦，其中 <span class="tex">\delta</span> 是以 <span class="tex">P_0</span> 为基点的闭路。于是取 <span class="tex">\beta=\sigma^{-1}*\delta*\sigma</span> 即可。将 <span class="tex">F\circ\beta</span> 展开后，首尾各有一段路紧接着原路折返，这两段都能保持端点不动地缩去。</p>
 <p>所以存在 <span class="tex">E</span> 上一条以 <span class="tex">P</span> 为起点和终点的闭合路径 <span class="tex">\beta</span>，使得</p>
 <div class="tex">[F\circ\beta]=[\alpha].</div>
 <p>即</p>
@@ -1971,7 +1988,7 @@ F_*([\gamma])&amp;=[F\circ\gamma],\\[4pt]
 <p>既是单射又是满射。</p>
 <p>因此存在全局逆映射</p>
 <div class="tex">F^{-1}:\mathbb C/\Lambda\longrightarrow E.</div>
-<p>另一方面，第三部分已经证明 <span class="tex">F</span> 是局部双全纯映射。</p>
+<p>第 2.2 节已经证明 <span class="tex">F</span> 是局部双全纯映射。</p>
 <p>对于任意</p>
 <div class="tex">z\in\mathbb C/\Lambda</div>
 <p>令</p>
@@ -1985,7 +2002,8 @@ F_*([\gamma])&amp;=[F\circ\gamma],\\[4pt]
 <p>因此 <span class="tex">F^{-1}</span> 在每一点附近都是全纯的。</p>
 <p>于是</p>
 <div class="tex">\boxed{F^{-1}\text{ 是全纯映射}}</div>
-<p>第四条证明完毕。</p>
+<p>至此，局部和整体两条论证合在了一起。局部公式 <span class="tex">F^*\eta=\omega</span> 说明微分处处非零，全局公式 <span class="tex">\Phi(F_*([\gamma]))=\oint_\gamma\omega</span> 说明诱导同态的像对应于全部周期，因而覆盖只有一层。因此 <span class="tex">F</span> 全局双全纯。</p>
+<div class="tex">\boxed{E\xrightarrow[\quad P\mapsto[\int_{P_0}^{P}\omega]\quad]{\sim}\mathbb C/\Lambda}</div>
 <h2>7. 对照 Lean 4 源码</h2>
 <p>源码只导入 Init。下表中 E、T 是代码里的闭路类型，数学正文中的 E、T 则表示曲面。</p>
 <div class="table"><table>
@@ -2024,7 +2042,36 @@ F_*([\gamma])&amp;=[F\circ\gamma],\\[4pt]
 <td>先证复合满射，再用 <span class="tex">\Phi</span> 单射消去 <span class="tex">\Phi</span></td>
 </tr>
 </tbody></table></div>
-<p>核心证明可读成三步。第一步用 rw 改写诱导映射和提升终点。第二步用 unique 得到两条路径函数相等。第三步用 congrArg 对等式两边应用取终点的函数。格点是带有成员资格证明的子类型，.val 取出其复数值。</p>
+<h3>从两条提升路径读出同一个终点</h3>
+<p>先在 <a href="media/AbelJacobi.lean">源码</a> 的 <code>Data</code> 命名空间内固定 <code>d : Data E T G H C I</code>。这里 <code>I</code> 是时间区间的抽象类型，<code>d.one</code> 代表终点 <span class="tex">1</span>。<code>d.phi</code> 的值是带有成员资格证明的格点，<code>d.period g</code> 的值却是复数。因此等式左边要用 <code>.val</code> 取出格点的复数值。</p>
+<pre><code class="language-lean">theorem formula (g : E) :
+    (d.phi (d.star (d.clsE g))).val = d.period g := by
+  rw [d.induced, d.endpoint]
+  exact congrArg (fun u : I → C =&gt; u d.one)
+    (d.unique _ _ _
+      (d.lifts (d.image g))
+      (d.integralLift g))
+</code></pre>
+<p>先只执行 <code>rw [d.induced]</code>。它把 <span class="tex">F_*([\gamma])</span> 改写成 <span class="tex">[F\circ\gamma]</span>。接着 <code>rw [d.endpoint]</code> 把取格点的操作换成取提升终点。这一步用到了同伦判据，因为 <code>d.phi</code> 内部选的代表路径未必恰好就是 <span class="tex">F\circ\gamma</span>。现在的目标是</p>
+<div class="tex">\widetilde{F\circ\gamma}(1)=\oint_\gamma\omega.</div>
+<p>看等式左边，<code>d.lifts (d.image g)</code> 证明选定的路径确实提升了 <span class="tex">F\circ\gamma</span>。看右边，<code>d.integralLift g</code> 证明累积积分 <span class="tex">A</span> 也从同一起点提升同一条路径。<code>d.unique</code> 接收这两份证明，得到整个函数的等式 <span class="tex">\widetilde{F\circ\gamma}=A</span>。三个下划线由这两份证明推断出底路径和两条提升。</p>
+<p>还差从路径到数值的一步。<code>congrArg</code> 对等号两边应用同一个函数，这里是 <span class="tex">u\mapsto u(1)</span>。于是左边正好是目标中的提升终点，右边 <span class="tex">A(1)</span> 按定义就是 <code>d.period g</code>。同样地，两条闭路若代表同一同伦类，把这条公式各用一次，中间的 <code>d.clsE</code> 相等就给出了周期相等。</p>
+<h3>如何从格点构造满射的原像？</h3>
+<pre><code class="language-lean">theorem composite_surjective (z : d.Lattice) :
+    ∃ x, d.phi (d.star x) = z := by
+  obtain ⟨g, hg⟩ := z.property
+  exact ⟨d.clsE g, Subtype.eq ((d.formula g).trans hg)⟩
+</code></pre>
+<p>拆开 <code>z.property</code> 得到一条闭路 <span class="tex">g</span> 和等式 <code>hg</code>，即它的周期等于 <span class="tex">z</span> 的复数值。取 <span class="tex">x=[g]</span>。将刚证的公式与 <code>hg</code> 用 <code>.trans</code> 首尾相接，得到</p>
+<div class="tex">\bigl(\Phi(F_*(x))\bigr)_{\rm val}=\oint_g\omega=z_{\rm val}.</div>
+<p><code>Subtype.eq</code> 说明两个子类型元素只要底层的值相等，就代表同一个元素。无需比较两份“属于周期格”的证明。这样得到的是 <span class="tex">\Phi\circ F_*</span> 的满射性。</p>
+<pre><code class="language-lean">theorem star_surjective (y : H) :
+    ∃ x, d.star x = y := by
+  obtain ⟨x, hx⟩ :=
+    d.composite_surjective (d.phi y)
+  exact ⟨x, d.phi_injective _ _ hx⟩
+</code></pre>
+<p>再给定环面上的同伦类 <span class="tex">y</span>，把上一步用于格点 <span class="tex">\Phi(y)</span>，得到 <span class="tex">x</span> 和等式 <code>hx</code>，即 <span class="tex">\Phi(F_*(x))=\Phi(y)</span>。此时用 <code>d.phi_injective</code> 消去两边的 <span class="tex">\Phi</span>，就得到所求的 <span class="tex">F_*(x)=y</span>。这里用到的单射性属于 <span class="tex">\Phi</span>，所以没有预先假定正在证明的 <span class="tex">F</span> 的单射性。</p>
 <p><strong>验证边界</strong>　Data 把提升存在唯一性、累积积分满足提升条件、同伦判据和终点属于周期格等作为前提。Lean 在这些前提下验证了上述推论。第 2 至 4 节的复分析与覆盖构造、群运算以及最后从覆盖推出双全纯的步骤仍是数学文字证明。</p>
 <h2>8. 推广到高亏格曲面时，为什么要同时积分？</h2>
 <p>设 <span class="tex">X</span> 是亏格为 <span class="tex">g\ge1</span> 的紧致连通黎曼曲面。全纯 1-形式空间的复维数等于 <span class="tex">g</span>。选一组基 <span class="tex">\theta_1,\ldots,\theta_g</span>，沿<strong>同一条路径</strong>分别积分，记</p>
@@ -2032,7 +2079,13 @@ F_*([\gamma])&amp;=[F\circ\gamma],\\[4pt]
 <p>换一条路径，整个向量就相差同一条闭路给出的周期向量。因而要一起取模。令 <span class="tex">\Lambda_X</span> 为所有基点闭路的 <span class="tex">I(\gamma)</span> 组成的群。由黎曼双线性关系，它是秩 <span class="tex">2g</span> 的格子。由此得到 Abel–Jacobi 映射</p>
 <div class="tex">X\longrightarrow \operatorname{Jac}(X)=\mathbb C^g/\Lambda_X,\qquad
 P\longmapsto [I(\gamma_{P_0,P})].</div>
-<p>当 <span class="tex">g=1</span> 时，一个复数就给出了全部积分数据，第 6 节证明了映射是双全纯同构。当 <span class="tex">g=2</span> 时，积分给出一对复数，雅可比簇有两个复维度，曲面本身仍只有一个复维度。一般地，<span class="tex">g\ge2</span> 时 Abel–Jacobi 定理给出曲面到雅可比簇的全纯嵌入，像只占其中一条复曲线。</p>
+<p><strong>换一条亏格为 <span class="tex">1</span> 的曲面，结论还成立吗？</strong> 第 2.1 节逐点代入了特定的三次方程。对一般的紧致连通黎曼曲面 <span class="tex">X</span>，可以用典范除子的次数代替那一步。取非零全纯 <span class="tex">1</span>-形式 <span class="tex">\omega</span>。因为它没有极点，各点的阶数都非负，而</p>
+<div class="tex">\sum_{P\in X}\operatorname{ord}_P(\omega)=2g-2=0.</div>
+<p>所以每项都为零，<span class="tex">\omega</span> 处处不消失。上面得到的周期格在此时秩为 <span class="tex">2</span>。选一个基点，沿用第 4～6 节的开闭性、覆盖和基本群计算，就得到</p>
+<div class="tex">X\xrightarrow{\ \sim\ }\mathbb C/\Lambda_X,\qquad
+P\longmapsto\left[\int_{P_0}^P\omega\right].</div>
+<p>这正是亏格为 <span class="tex">1</span> 的紧致黎曼曲面的复环面表示定理。若 <span class="tex">g\ge2</span>，零点总次数变成正数，任取一个非零全纯 <span class="tex">1</span>-形式都会遇到零点，单靠它的积分就无法处处给出局部坐标。</p>
+<p>亏格为 <span class="tex">1</span> 时，一个复数就给出了全部积分数据。当 <span class="tex">g=2</span> 时，积分给出一对复数，雅可比簇有两个复维度，曲面本身仍只有一个复维度。一般地，<span class="tex">g\ge2</span> 时 Abel–Jacobi 定理给出曲面到雅可比簇的全纯嵌入，像只占其中一条复曲线。</p>
 </article><section class="experiment" id="experiment" data-studio="abel-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="abel-jacobi">Abel–Jacobi 映射与路径提升</option><option value="elliptic-torus">椭圆曲线与复环面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

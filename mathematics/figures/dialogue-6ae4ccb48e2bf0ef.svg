@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+<rect width="640" height="280" rx="14" fill="#f4f8fa"/>
+<g fill="#193949" font-family="Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle">
+<path d="M47 128h226M160 24v208" stroke="#91a8b3" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="61" y="150">−1</text>
+<text x="259" y="150">1</text>
+<text x="173" y="39">i</text>
+<text x="148" y="149">0</text>
+<path d="M367 128h226M480 24v208" stroke="#91a8b3" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+<text x="381" y="150">−1</text>
+<text x="579" y="150">1</text>
+<text x="493" y="39">i</text>
+<text x="468" y="149">0</text>
+<circle cx="160" cy="128" r="80" stroke="#06766e" stroke-width="2.5" fill="none"/>
+<path d="M560 128a80 80 0 0 0 -160 0" stroke="#b44420" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<circle cx="240" cy="128" r="4" stroke="#06766e" stroke-width="2.5" fill="#06766e"/>
+<circle cx="560" cy="128" r="4" stroke="#b44420" stroke-width="2.5" fill="#b44420"/>
+<circle cx="400" cy="128" r="4" stroke="#b44420" stroke-width="2.5" fill="#b44420"/>
+<path transform="translate(160 48) rotate(180)" d="M8 0L-6 -6V6Z" fill="#06766e"/>
+<path transform="translate(160 208) rotate(0)" d="M8 0L-6 -6V6Z" fill="#06766e"/>
+<path transform="translate(480 48) rotate(180)" d="M8 0L-6 -6V6Z" fill="#b44420"/>
+<text x="160" y="259">z 平面 · 一整圈</text>
+<text x="480" y="259">w 平面 · 只走上半圈</text>
+</g>
+</svg>

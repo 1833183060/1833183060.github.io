@@ -71,6 +71,7 @@ N(X(u,v))
 }.
 }</div>
 <p>如果该局部参数化诱导的方向与已经固定的全局定向相反，则右侧整体乘以 <span class="tex">-1</span>。</p>
+<p>在第 1.3 节的圆柱图 <span class="tex">X(u,v)=(R\cos u,R\sin u,v)</span> 中，两个参数偏导向量按先 <span class="tex">u</span> 后 <span class="tex">v</span> 的次序叉乘，得到 <span class="tex">(R\cos u,R\sin u,0)</span>，故单位外法向为 <span class="tex">(\cos u,\sin u,0)</span>。若交换两参数，叉积变号，长度不变。对相互重叠的参数图，必须逐片选取一致的法向，才能得到全曲面上的连续单位法向场。</p>
 <a class="target" id="sec-6-2"></a>
 <h2>6.2. Gauss 映射</h2>
 <p>第 6.1 节已经定义光滑映射</p>
@@ -78,6 +79,7 @@ N(X(u,v))
 N:S\to S^2.
 }</div>
 <p>它把每个 <span class="tex">p\in S</span> 送到该点与固定定向相容的单位法向量 <span class="tex">N(p)\in S^2</span>。这个映射称为 Gauss 映射。</p>
+<p>站在圆柱面上沿母线走，法向箭头不变，所以整条母线被 Gauss 映射送到同一点。沿水平圆走一周，箭头也转一周，像恰好是单位球的赤道。相比之下，平面的像只有一点，取外法向的圆球面的像覆盖整个单位球。像在几个方向上变化，正是微分要记录的信息。</p>
 <a class="target" id="sec-6-3"></a>
 <h2>6.3. Gauss 映射微分的定义域、值域与比较映射</h2>
 <p>固定 <span class="tex">p\in S</span>。Gauss 映射的微分是线性映射</p>
@@ -135,6 +137,7 @@ T_{N(p)}S^2
 T_pS.
 }</div>
 <p>后文 Shape Operator 的定义使用的就是这个明确写出的线性同构。</p>
+<p>在圆柱的点 <span class="tex">p=(R,0,0)</span> 附近取角度范围 <span class="tex">(-\pi,\pi)</span>。沿弧长 <span class="tex">s</span> 走的曲线为 <span class="tex">\gamma(s)=(R\cos(s/R),R\sin(s/R),0)</span>。初速度的环境代表为 <span class="tex">(0,1,0)</span>。复合 <span class="tex">N</span> 后曲线从 <span class="tex">(1,0,0)</span> 出发，初速度的环境代表为 <span class="tex">(0,1/R,0)</span>。两个速度原本分别属于圆柱和单位球的切空间。比较映射所做的事，是把后一个环境向量解释成 <span class="tex">T_pS</span> 中具有该代表的那支向量。它搬回的是速度，不是把两张曲面上的底点混在一起。</p>
 <hr>
 <a class="target" id="sec-7"></a>
 <h1>7. Shape Operator、主曲率、Gauss 曲率与平均曲率</h1>
@@ -166,6 +169,10 @@ T_pS\to T_pS.
 dN_p(v)
 \right).</div>
 <p>这个定义没有把 <span class="tex">T_pS</span> 与 <span class="tex">T_{N(p)}S^2</span> 直接当成同一个向量空间。</p>
+<p>沿用上一节的圆柱。让 <span class="tex">e_1,e_2\in T_pS</span> 的环境代表分别为 <span class="tex">(0,1,0),(0,0,1)</span>。由沿圆周与母线的两次计算，</p>
+<div class="tex">\operatorname{ShapeOperator}_p(e_1)=-\frac1R e_1,\qquad
+\operatorname{ShapeOperator}_p(e_2)=0_p.</div>
+<p>这里的负号来自定义。换用内法向时两个结果同时反号，几何上曲面没有改变。</p>
 <a class="target" id="sec-7-2"></a>
 <h2>7.2. 球面例子</h2>
 <p>设</p>
@@ -204,6 +211,7 @@ dN_p(v)
 -\frac1R v.
 }</div>
 <p>所以按照第 7.1 节的定义，两个主曲率都等于 <span class="tex">-1/R</span>。如果某一文献把 Shape Operator 定义为第 7.1 节定义的相反数，那么该文献中的两个主曲率都会整体变号；比较公式时必须先比较定义。</p>
+<p>取球面上的单位速度大圆 <span class="tex">\gamma</span>。在环境中它的加速度始终指向球心，大小为 <span class="tex">1/R</span>。与外法向做内积得到 <span class="tex">-1/R</span>，恰好与上面的特征值相同。若有教材把外法向球面的主曲率写成 <span class="tex">1/R</span>，先核对它在法向微分前是否放负号，再核对选的是哪支法向。</p>
 <a class="target" id="sec-7-3"></a>
 <h2>7.3. Shape Operator 的自伴性与主曲率</h2>
 <p>固定 <span class="tex">p\in S</span>。取含 <span class="tex">p</span> 的局部参数化</p>
@@ -316,6 +324,7 @@ v,
 <div class="tex">\operatorname{FirstPrincipalCurvature}(p)\in\mathbb R,</div>
 <div class="tex">\operatorname{SecondPrincipalCurvature}(p)\in\mathbb R.</div>
 <p>这两个数称为 <span class="tex">p</span> 点的两个主曲率。对应特征空间中的非零向量所确定的一维线性子空间称为主方向。这里的“第一”和“第二”只用于区分两个特征值，并不引入大小次序，除非另行明确指定。</p>
+<p>固定 <span class="tex">p</span>，设单位主方向 <span class="tex">e_1,e_2</span> 正交，主曲率为 <span class="tex">\kappa_1,\kappa_2</span>。若特征值不同，自伴性让 <span class="tex">(\kappa_1-\kappa_2)g_p(e_1,e_2)=0</span>，两方向自动正交。若特征值相同，算子是恒等映射的标量倍数，每个方向都是主方向。球面上因此没有一对特别优先的主方向。</p>
 <a class="target" id="sec-7-4"></a>
 <h2>7.4. Gauss 曲率与标量平均曲率</h2>
 <p>定义 Gauss 曲率函数</p>
@@ -337,6 +346,7 @@ v,
 <p>本文件不另设单个字母作为 Gauss 曲率或标量平均曲率的缩写。第 15.4 节使用完整名称
 <span class="tex">\operatorname{SectionalCurvature}_{g,p}(\sigma)</span>
 表示截面曲率。</p>
+<p>把半径相同的球面和圆柱面对照。外法向球面有两个 <span class="tex">-1/R</span>，故 Gauss 曲率 <span class="tex">1/R^2</span>，平均曲率 <span class="tex">-1/R</span>。圆柱只有一个 <span class="tex">-1/R</span>，故 Gauss 曲率为零，平均曲率为 <span class="tex">-1/(2R)</span>。把圆柱切开摊平，表面上测得的长度不变，法向随位置的变化却消失了。第 15 节将从内在曲率解释为何第一种曲率能由度量恢复。</p>
 <hr>
 <a class="target" id="sec-8"></a>
 <h1>8. 第二基本形式</h1>
@@ -363,6 +373,10 @@ w
 =
 \operatorname{SecondFundamentalForm}_p(w,v).</div>
 <p>如果把固定定向反转，那么 Gauss 映射变成 <span class="tex">-N</span>，Shape Operator 整体乘以 <span class="tex">-1</span>，因此第二基本形式也整体乘以 <span class="tex">-1</span>。</p>
+<p>把单位切向量写成 <span class="tex">v=\cos\theta\,e_1+\sin\theta\,e_2</span>，其中 <span class="tex">e_1,e_2</span> 是第 7.3 节的正交单位主方向。用双线性展开并消去正交交叉项，得到</p>
+<div class="tex">\operatorname{SecondFundamentalForm}_p(v,v)
+=\kappa_1\cos^2\theta+\kappa_2\sin^2\theta.</div>
+<p>所以法曲率在两主曲率之间。圆柱上沿与水平圆周成 <span class="tex">45^\circ</span> 的方向走，法曲率为 <span class="tex">-1/(2R)</span>，并非沿圆周走时的 <span class="tex">-1/R</span>。</p>
 <a class="target" id="sec-8-2"></a>
 <h2>8.2. 坐标表达</h2>
 <p>设</p>
@@ -434,6 +448,9 @@ h_{22}\,dv\otimes dv.
 \end{aligned}
 }</div>
 <p>因为第二基本形式对称，所以 <span class="tex">h_{12}=h_{21}</span>；正文仍保留两个不同张量积项，不用普通乘积或对称积缩写它们。</p>
+<p>取鞍面参数图 <span class="tex">X(u,v)=(u,v,uv)</span>，<span class="tex">(u,v)\in\mathbb R^2</span>，选向上的单位法向。在原点，两支坐标向量正交且长度为一。两个纯二阶偏导向量为零，混合偏导向量为 <span class="tex">(0,0,1)</span>。于是第二基本形式的矩阵为</p>
+<div class="tex">\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.</div>
+<p>沿两坐标轴的法曲率都为零，沿两条对角线的单位方向却分别为 <span class="tex">1,-1</span>。因此 Gauss 曲率为 <span class="tex">-1</span>，平均曲率为零。只查两个对角元素会把这个点误认成平坦点。</p>
 <a class="target" id="sec-9"></a>
 <h1>9. 嵌入曲面上的环境导数、切向投影与 Gauss 公式</h1>
 <a class="target" id="sec-9-1"></a>
@@ -461,6 +478,7 @@ h_{22}\,dv\otimes dv.
 \in\mathbb R^3.
 }</div>
 <p>虽然 <span class="tex">Y(p)</span> 对每个 <span class="tex">p</span> 都是切向量，但 <span class="tex">(D_XY)(p)</span> 一般不属于由 <span class="tex">d\iota_p(T_pS)</span> 表示的切平面，因为这个切平面随 <span class="tex">p</span> 改变。</p>
+<p>取单位圆柱上的水平单位速度曲线 <span class="tex">\gamma(t)=(\cos t,\sin t,0)</span>。其速度作为沿曲线的切向量场，取环境代表后是函数 <span class="tex">t\mapsto(-\sin t,\cos t,0)</span>。这个函数的所有值都在同一个 <span class="tex">\mathbb R^3</span> 中，于是可求普通导数，得到 <span class="tex">(-\cos t,-\sin t,0)</span>。结果恰好垂直于曲面，说明直接对环境代表求导可能离开切平面。</p>
 <a class="target" id="sec-9-2"></a>
 <h2>9.2. 切向投影联络与第二基本形式</h2>
 <p>固定 <span class="tex">p\in S</span>。环境空间有正交直和分解</p>
@@ -496,11 +514,13 @@ d\iota_p\bigl((\nabla_XY)(p)\bigr)
 +
 \operatorname{SecondFundamentalForm}_p(X(p),Y(p))N(p).
 }</div>
+<p>设 <span class="tex">X,Y</span> 是曲面上的光滑切向量场。沿一条初速度为 <span class="tex">X_p</span> 的曲线，对 <span class="tex">Y</span> 的环境代表与 <span class="tex">N</span> 的内积恒为零这件事求导。乘积法则表明，环境导数在 <span class="tex">N(p)</span> 上的分量，等于 <span class="tex">Y_p</span> 的环境代表和法向变化率的内积取负。按第 7.1 节的负号约定，这正是 <span class="tex">\operatorname{SecondFundamentalForm}_p(X_p,Y_p)</span>。其余部分与法向正交，投影后给出 <span class="tex">\nabla_XY</span> 在 <span class="tex">p</span> 的环境代表。这样，法向微分和环境二阶导数两种计算得到了同一个系数。</p>
 <a class="target" id="sec-9-3"></a>
 <h2>9.3. “切向部分”的准确含义</h2>
 <p>上式中的切向部分不是“沿 <span class="tex">X(p)</span> 的分量”，而是 <span class="tex">(D_XY)(p)\in\mathbb R^3</span> 在子空间 <span class="tex">d\iota_p(T_pS)</span> 上的正交投影 <span class="tex">A_p</span>。再通过线性同构</p>
 <div class="tex">d\iota_p:T_pS\to d\iota_p(T_pS)</div>
 <p>的逆映射，把 <span class="tex">A_p</span> 还原成 <span class="tex">T_pS</span> 中的向量 <span class="tex">(\nabla_XY)(p)</span>。</p>
+<p>例如单位球北极的外法向是 <span class="tex">(0,0,1)</span>。若一支环境向量为 <span class="tex">(2,-1,3)</span>，先减去它在法向上的投影 <span class="tex">(0,0,3)</span>，才剩下切向代表 <span class="tex">(2,-1,0)</span>。最后还要用包含映射的微分在其像上的逆，把这个代表读成球面切向量。这里没有假设包含映射的微分能在整个三维空间上求逆。</p>
 <hr>
 <a class="target" id="sec-10"></a>
 <h1>10. Christoffel 符号</h1>
@@ -530,6 +550,7 @@ k\in\{1,\ldots,n\},</div>
 i,j\in\{1,\ldots,n\}.
 }</div>
 <p>这些函数 <span class="tex">\Gamma^k_{ij}</span> 称为这一个坐标图中的 Christoffel 系数。它们依赖坐标图，并不是某个 <span class="tex">(1,2)</span> 型张量场的坐标分量。</p>
+<p>在欧氏平面的极坐标图中，取 <span class="tex">r&gt;0,-\pi&lt;\theta&lt;\pi</span>，逆图为 <span class="tex">(r,\theta)\mapsto(r\cos\theta,r\sin\theta)</span>。固定 <span class="tex">r</span> 时，角坐标向量的环境代表是 <span class="tex">(-r\sin\theta,r\cos\theta)</span>，再对 <span class="tex">\theta</span> 求导得 <span class="tex">-r(\cos\theta,\sin\theta)</span>，所以 <span class="tex">\Gamma^r_{\theta\theta}=-r</span>。直角坐标下同一平面的全部系数却为零。可见 Christoffel 系数非零，单凭这一条推不出空间弯曲。</p>
 <a class="target" id="sec-10-2"></a>
 <h2>10.2. 嵌入曲面中的 Gauss 公式</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是定向光滑嵌入曲面，<span class="tex">\iota:S\hookrightarrow\mathbb R^3</span> 是包含映射，并设</p>
@@ -559,6 +580,7 @@ h_{ij}(u,v)N(X(u,v)),
 N(X(u,v))
 \right\rangle_{\mathbb R^3}.</div>
 <p>因此第一项是环境二阶偏导向量在 <span class="tex">d\iota_{X(u,v)}(T_{X(u,v)}S)</span> 中的切向分量，第二项是它在 <span class="tex">\operatorname{LinearSpan}\{N(X(u,v))\}</span> 中的法向分量。</p>
+<p>换到第 1.3 节的圆柱参数。沿 <span class="tex">u</span> 再对第一支偏导向量求导，得到 <span class="tex">(-R\cos u,-R\sin u,0)</span>，它完全在法向上。混合与竖直二阶偏导都为零。因此这张图里的所有 Christoffel 系数都是零，而第二基本形式在第一方向的系数是 <span class="tex">-R</span>。除以该方向长度平方 <span class="tex">R^2</span> 后才得到主曲率 <span class="tex">-1/R</span>。</p>
 <a class="target" id="sec-10-3"></a>
 <h2>10.3. 由度量计算 Christoffel 系数</h2>
 <p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维黎曼流形，<span class="tex">\nabla</span> 是 Levi-Civita 联络，并固定坐标图</p>
@@ -599,6 +621,23 @@ g^{k\ell}(p)
 \right].
 }</div>
 <p>这里 <span class="tex">i,j,k</span> 是固定自由指标，只有 <span class="tex">\ell</span> 在明确写出的求和号中从 <span class="tex">1</span> 到 <span class="tex">n</span>。因此给定黎曼度量以后，Levi-Civita 联络在这一坐标图中的全部 Christoffel 系数由度量分量及其一阶偏导唯一确定。</p>
+<p><strong>球面上的向量场分量恒定，协变导数为什么还能非零？</strong> 固定半径 <span class="tex">r&gt;0</span>，取余纬、经度图的逆映射</p>
+<div class="tex">X(u,v)=r(\sin u\cos v,\sin u\sin v,\cos u),
+\quad 0&lt;u&lt;\pi,\quad 0&lt;v&lt;2\pi .</div>
+<p>两支参数偏导向量的长度分别为 <span class="tex">r</span> 与 <span class="tex">r\sin u</span>，点积为零。于是度量矩阵是 <span class="tex">\operatorname{diag}(r^2,r^2\sin^2u)</span>，逆矩阵取两个对角元的倒数。只有第二个度量系数对 <span class="tex">u</span> 的导数非零，值为 <span class="tex">2r^2\sin u\cos u</span>。代入本节公式，</p>
+<div class="tex">\Gamma^u_{vv}=-\frac{2r^2\sin u\cos u}{2r^2}
+=-\sin u\cos u,\qquad
+\Gamma^v_{uv}=\Gamma^v_{vu}=\frac{2r^2\sin u\cos u}{2r^2\sin^2u}=\cot u .</div>
+<p>其余系数为零。坐标向量场 <span class="tex">Y=\frac{\partial}{\partial v}</span> 的分量处处为 <span class="tex">(0,1)</span>，但基向量随底点改变。在任意 <span class="tex">p=X(u,v)</span> 处，</p>
+<div class="tex">(\nabla_Y Y)_p=-\sin u\cos u\left.\frac{\partial}{\partial u}\right|_p .</div>
+<p>赤道上这一项为零，余纬 <span class="tex">\pi/4</span> 时系数为 <span class="tex">-1/2</span>。在极点不能把 <span class="tex">\cot u</span> 发散理解成球面的奇点，那里必须换图。第 15.4 节会用这一对系数算出有限的曲率。</p>
+<p><strong>怎样在三维图中看见这个负号？</strong> 固定余纬，沿经度走。图中的蓝色箭头是 <span class="tex">Y</span> 的环境代表 <span class="tex">\partial X/\partial v</span>，对 <span class="tex">v</span> 再求一次导数，得到紫色箭头</p>
+<div class="tex">\frac{\partial^2 X}{\partial v^2}
+=(-r\sin u\cos v,-r\sin u\sin v,0).</div>
+<p>它水平指向纬圈中心，通常也有垂直于球面的部分。令 <span class="tex">N=X(u,v)/r</span>，先作内积得到 <span class="tex">-r\sin^2u</span>。因而灰色法向分量为 <span class="tex">-r\sin^2u\,N</span>。从紫色箭头中减去它，剩下的橙色箭头是</p>
+<div class="tex">\frac{\partial^2 X}{\partial v^2}+r\sin^2u\,N
+=-\sin u\cos u\,\frac{\partial X}{\partial u}.</div>
+<p>用演示中的 <span class="tex">r=2,\ u=\pi/3,\ v=\pi/4</span> 检查。橙色箭头在坐标基中的第一分量为 <span class="tex">-\sqrt3/4</span>，而实际长度为 <span class="tex">\sqrt3/2</span>，因为第一根坐标基向量长为二。灰色箭头长为 <span class="tex">3/2</span>，两者平方和为三，恰好是紫色箭头长度的平方。<span class="tex">\nabla Y</span> 仍留有一个输入位置，指定沿 <span class="tex">Y</span> 求导，才得到这里的橙色箭头。</p>
 </article><section class="experiment" id="experiment" data-studio="gauss-map" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="gauss-map">Gauss 映射</option><option value="second-form">第二基本形式</option><option value="shape-operator">形算子</option><option value="curvature">曲率</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -28,7 +28,7 @@
 0\le t\le2\pi.</div>
 <p>由</p>
 <div class="tex">d\zeta=i r e^{it}\,dt</div>
-<p>得到</p>
+<p>可见微分中的 <span class="tex">ire^{it}</span> 与分母 <span class="tex">\zeta-a</span> 约去公因子 <span class="tex">re^{it}</span> 后只剩下 <span class="tex">i</span>，得到</p>
 <div class="tex">\boxed{
 f(a)
 =
@@ -36,6 +36,7 @@ f(a)
 \int_0^{2\pi}
 f(a+r e^{it})\,dt.
 }</div>
+<p>这里平均的是<strong>复数本身</strong>。取 <span class="tex">f(z)=z</span>、<span class="tex">a=0</span>，圆周上的模全是 <span class="tex">r</span>，这些复数的平均值却是零。先取模再平均，就看不出不同方向的向量是怎样相互抵消的。</p>
 <a class="target" id="sec-8-1-2"></a>
 <h2>8.1.2 模的平均估计</h2>
 <p>在第 8.1.1 节的条件下，</p>
@@ -72,6 +73,7 @@ M_r.</div>
 }</div>
 <a class="target" id="sec-8-1-3"></a>
 <h2>8.1.3 连续复值函数积分三角不等式的等号条件</h2>
+<p>想象在闭单位圆盘内画四支箭头，每支长度至多为 <span class="tex">1</span>。如果它们的平均值恰好是 <span class="tex">1+0i</span>，其中能有一支朝左吗？每支在实轴上的投影至多是 <span class="tex">1</span>，只要有一支投影小一点，其余三支就无法补回来。因此四支都只能等于 <span class="tex">1</span>。把这个想法从有限支箭头推广到一整圈箭头，就是最大模原理的关键。</p>
 <p>设</p>
 <div class="tex">g:[a,b]\to\mathbb C</div>
 <p>连续。定义</p>
@@ -104,7 +106,7 @@ M_r.</div>
 \operatorname{Re}\bigl(\lambda g(t)\bigr)</div>
 <p>满足</p>
 <div class="tex">\int_a^b h(t)\,dt=0.</div>
-<p>连续非负函数积分为零推出 <span class="tex">h(t)=0</span> 对每个 <span class="tex">t</span> 成立。因此</p>
+<p>由于连续非负函数的积分为零，可知 <span class="tex">h(t)=0</span> 对每个 <span class="tex">t</span> 成立。因此</p>
 <div class="tex">\operatorname{Re}\bigl(\lambda g(t)\bigr)=|g(t)|</div>
 <p>对每个 <span class="tex">t</span> 成立。</p>
 <p>一个复数 <span class="tex">w</span> 满足 <span class="tex">\operatorname{Re}w=|w|</span> 当且仅当 <span class="tex">w\in[0,\infty)</span>。所以存在连续函数</p>
@@ -118,6 +120,7 @@ g(t)=\rho(t)\,\overline\lambda
 \text{对每个 }t\in[a,b].
 }</div>
 <p>也就是说，所有非零的 <span class="tex">g(t)</span> 都位于复平面中的同一条有向射线上。</p>
+<a class="target" id="sec-8-0-2"></a>
 <a class="target" id="sec-8-2-1"></a>
 <h2>8.2.1 最大模原理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>
@@ -150,9 +153,9 @@ g(t)=\rho(t)\,\overline\lambda
 <div class="tex">|f(a+re^{it})|=|f(a)|</div>
 <p>对所有 <span class="tex">t</span> 成立。</p>
 <p>若 <span class="tex">f(a)=0</span>，则圆周上 <span class="tex">f=0</span>，由恒等定理得到 <span class="tex">f\equiv0</span>。</p>
-<p>若 <span class="tex">f(a)\neq0</span>，则第 8.1.3 节应用于</p>
+<p>若 <span class="tex">f(a)\neq0</span>，将第 8.1.3 节的结论应用于</p>
 <div class="tex">g(t):=f(a+re^{it})</div>
-<p>说明所有 <span class="tex">g(t)</span> 位于同一有向射线上，而它们的模又都等于固定正数 <span class="tex">|f(a)|</span>，所以 <span class="tex">g(t)</span> 实际上是常值函数。于是 <span class="tex">f</span> 在整个圆周上取同一个值 <span class="tex">f(a)</span>。函数</p>
+<p>可知所有 <span class="tex">g(t)</span> 都位于同一有向射线上，而它们的模又都等于固定正数 <span class="tex">|f(a)|</span>，所以 <span class="tex">g(t)</span> 实际上是常值函数。于是 <span class="tex">f</span> 在整个圆周上取同一个值 <span class="tex">f(a)</span>。函数</p>
 <div class="tex">f-f(a)</div>
 <p>因此有无穷多个零点，并且这些零点在 <span class="tex">U</span> 内有聚点；由恒等定理，</p>
 <div class="tex">f\equiv f(a)\text{ 在 }U\text{ 上}.</div>
@@ -160,6 +163,9 @@ g(t)=\rho(t)\,\overline\lambda
 <div class="tex">\boxed{
 |f|\text{ 若在 }U\text{ 的内部点取得局部最大值，则 }f\text{ 为常数}.
 }</div>
+<p><strong>也可以直接用实轴上的投影证明。</strong> 记 <span class="tex">M=|f(a)|</span>。若 <span class="tex">M=0</span>，已经局部恒零。若 <span class="tex">M&gt;0</span>，乘以一个模为 <span class="tex">1</span> 的数 <span class="tex">\lambda=\overline{f(a)}/M</span>，把圆心的像转到正实轴。记 <span class="tex">g=\lambda f</span>。对每个足够小的正半径，函数</p>
+<div class="tex">t\longmapsto M-\operatorname{Re}g(a+re^{it})</div>
+<p>连续、非负，平均值为 <span class="tex">M-\operatorname{Re}g(a)=0</span>。它若在某一点严格为正，由连续性可知，它在一小段区间上也为正，这就与平均值为零矛盾。因此整个圆周上的实部都等于 <span class="tex">M</span>。模又不超过 <span class="tex">M</span>，虚部只好为零。让半径变化，我们填满了一个小圆盘。对 <span class="tex">f-f(a)</span> 用恒等定理，就知道 <span class="tex">f</span> 在整个区域上是常数。</p>
 <a class="target" id="sec-8-3-1"></a>
 <h2>8.3.1 有界区域上的边界最大值原理</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb C</span> 是有界区域，并设</p>
@@ -175,6 +181,14 @@ g(t)=\rho(t)\,\overline\lambda
 =
 \max_{z\in\partial\Omega}|f(z)|.
 }</div>
+<p><strong>用它来做一个有用的估计。</strong> 设 <span class="tex">\mathbb D=\{z:|z|&lt;1\}</span>，<span class="tex">F:\mathbb D\to\mathbb D</span> 全纯且 <span class="tex">F(0)=0</span>。猜一猜，点 <span class="tex">1/2</span> 能被送到 <span class="tex">3/4</span> 吗？把已经知道的零点除掉，令</p>
+<div class="tex">G(z)=
+\begin{cases}
+F(z)/z,&amp;z\ne0,\\
+F'(0),&amp;z=0.
+\end{cases}</div>
+<p>在零点附近把 <span class="tex">F</span> 的幂级数除以 <span class="tex">z</span>，可见 <span class="tex">G</span> 全纯。不能直接在单位圆周上作估计，因为 <span class="tex">F</span> 在那儿未必有定义。固定 <span class="tex">z</span>，选 <span class="tex">|z|&lt;r&lt;1</span>。在半径为 <span class="tex">r</span> 的圆周上 <span class="tex">|G|\le1/r</span>。由于闭圆盘是紧集，最大值一定能取到。若最大值在内部取得，则 <span class="tex">G</span> 为常数，所以盘内同样有这个界。让 <span class="tex">r</span> 增到 <span class="tex">1</span>，得到 <span class="tex">|F(z)|\le|z|</span>，也得到 <span class="tex">|F'(0)|\le1</span>。</p>
+<p>答案是不可能。再问，若 <span class="tex">F(1/2)=i/2</span> 呢？此时 <span class="tex">|G(1/2)|=1</span>，函数的模在内点取得了最大值，故 <span class="tex">G</span> 恒为 <span class="tex">i</span>。只给了两个点的像，就能确定整个函数 <span class="tex">F(z)=iz</span>。这正是 Schwarz 引理等号情形的力量。</p>
 <a class="target" id="sec-8-4-1"></a>
 <h2>8.4.1 无零点全纯函数的最小模原理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>

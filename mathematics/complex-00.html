@@ -16,12 +16,12 @@
    <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> </div>
    <h1>复几何课程主文档</h1>
    <blockquote>
-<p>用途：长期学习、反复审核、持续修订。<br>本文件是本课程的唯一主文档；后续解释、纠错与扩充原则上直接修订到本文件中。<br>当前版本：2026-09-03 全课程无隐含简写与定义顺序审计修订版。</p>
+<p>用途：长期学习、反复审核、持续修订。<br>本文件是本课程的唯一主文档；后续的解释、纠错和补充原则上都直接写入本文件。<br>当前版本：2026-09-03 全课程无隐含简写与定义顺序审计修订版。</p>
 </blockquote>
 <a class="target" id="sec-0-1"></a>
 <h1>目录</h1>
 <blockquote>
-<p>每个目录链接只依赖章节编号生成的稳定锚点。标题文字以后可以修订；只要编号不变，链接仍然有效。</p>
+<p>目录链接所用的锚点只由章节编号决定。今后即使修改标题，只要编号不变，链接就仍然有效。</p>
 </blockquote>
 <ul>
 <li><a href="complex.html#sec-0-1">0.1 编号规则</a></li>
@@ -32,6 +32,7 @@
 <li><a href="complex.html#sec-0-5-1">0.5.1 2026-09-02 全文审计后的主要修订</a></li>
 <li><a href="complex.html#sec-0-1-3">0.1.3 课程目录</a></li>
 <li><a href="complex.html#sec-0-5-2">0.5.2 2026-09-03 全课程无隐含简写审计</a></li>
+<li><a href="complex.html#sec-0-5-3">0.5.3 复分析的读法与出处</a></li>
 <li><a href="complex.html#sec-1-0-1">1.0.1 第1讲：复数、复平面与复线性结构</a><ul>
 <li><a href="complex.html#sec-1-1-1">1.1.1 复数与复平面：集合层面的坐标识别</a></li>
 <li><a href="complex.html#sec-1-1-2">1.1.2 <span class="tex">\mathbb C</span> 的实向量空间结构与复向量空间结构</a></li>
@@ -45,10 +46,10 @@
 </ul>
 </li>
 <li><a href="complex.html#sec-2-0-1">2.0.1 第2讲：Cauchy--Riemann 方程</a><ul>
-<li><a href="complex.html#sec-2-1-1">2.1.1 Jacobian 矩阵与欧氏切空间之间的明确坐标映射</a></li>
+<li><a href="complex.html#sec-2-1-1">2.1.1 Jacobian 矩阵与欧氏空间中切向量的坐标映射</a></li>
 <li><a href="complex.html#sec-2-1-2">2.1.2 复数乘法的实矩阵</a></li>
 <li><a href="complex.html#sec-2-2-1">2.2.1 Cauchy--Riemann 方程</a></li>
-<li><a href="complex.html#sec-2-2-2">2.2.2 从两个标准实向量方向推导 Cauchy--Riemann 方程</a></li>
+<li><a href="complex.html#sec-2-2-2">2.2.2 用实向量空间的两个标准基向量推导 Cauchy--Riemann 方程</a></li>
 <li><a href="complex.html#sec-2-3-1">2.3.1 复导数的具体公式</a></li>
 <li><a href="complex.html#sec-2-3-2">2.3.2 两个方向的差商</a></li>
 <li><a href="complex.html#sec-2-4-1">2.4.1 Cauchy--Riemann 条件何时充分</a></li>
@@ -405,7 +406,7 @@
 <li>每个正式章节编号必须唯一。</li>
 <li>已发布编号原则上保持稳定，不得仅为了排版整齐而整体重排。</li>
 <li>若删除某节，优先保留其编号并标记“已废弃”或“已合并”，避免历史引用失效。</li>
-<li>若要在已有内容之间插入新内容，可以增加更深层级编号，而不是强制改动已有编号。</li>
+<li>若要在已有内容之间插入新内容，可以增设下一级编号，无须改动已有编号。</li>
 </ul>
 <a class="target" id="sec-0-2"></a>
 <h2>0.2 数学表达规则</h2>
@@ -420,7 +421,7 @@
 <h2>0.3 严谨性规则</h2>
 <p>本文件采用与微分几何课程主文件一致的严格写作方式。</p>
 <ol>
-<li><p><strong>不依赖简写维持论述。</strong><br>不使用“下文省略底点”“上下文明确时省略限制”“以后默认坐标固定”等约定来代替完整表达。若完整写法能够帮助判断对象类型，则直接写完整。</p>
+<li><p><strong>论述应完整，不依赖简写。</strong><br>不使用“下文省略底点”“上下文明确时省略限制”“以后默认坐标固定”等约定来代替完整表达。若完整写法能够帮助判断对象类型，则直接写完整。</p>
 </li>
 <li><p><strong>点与向量严格区分。</strong><br>若</p>
 </li>
@@ -430,7 +431,7 @@
 <div class="tex">v\in T_pM,</div>
 <p>   则 <span class="tex">v</span> 是点 <span class="tex">p</span> 处的切向量。不得把点、坐标、切向量、坐标向量互相混写。</p>
 <ol start="3">
-<li><strong>切向量写明底点。</strong><br>例如写</li>
+<li><strong>写出切向量时要注明底点。</strong><br>例如写</li>
 </ol>
 <div class="tex">\left.\frac{\partial}{\partial x^j}\right|_p</div>
 <p>   而不是只写</p>
@@ -451,12 +452,12 @@
 <div class="tex">\varphi(p)\in V\subseteq\mathbb C^n</div>
 <p>   是不同空间中的点。</p>
 <ol start="6">
-<li><strong>不把天然同构直接当成对象相等。</strong><br>若使用</li>
+<li><strong>区分自然同构与对象相等。</strong><br>若使用</li>
 </ol>
 <div class="tex">T_q\mathbb R^m\cong\mathbb R^m</div>
 <p>   或</p>
 <div class="tex">T_q\mathbb C^n\cong\mathbb C^n,</div>
-<p>   必须说明这是同构以及为何存在，不把两边元素直接视为同一对象。</p>
+<p>   必须说明两者之间的同构及其存在的理由，不能直接把两边的元素视为同一对象。</p>
 <ol start="7">
 <li><p><strong>定义必须先于使用。</strong><br>新对象、新符号、新算子、新空间在第一次使用前必须先定义。若某个定理依赖尚未定义的对象，应调整内容顺序。</p>
 </li>
@@ -468,7 +469,7 @@
 </li>
 <li><p><strong>不使用约定代替完整表达。</strong><br>本文件不采用“以后均省略某个下标”“默认所有向量都在同一点”“默认使用某张坐标图”等全局简写约定。需要的信息应在公式或相邻文字中直接给出。</p>
 </li>
-<li><p><strong>符号的所属空间必须可追踪。</strong><br>对任意重要符号，应能从相邻文字中确定它属于哪个集合、向量空间、切空间、余切空间、张量空间或函数空间。</p>
+<li><p><strong>必须能查明每个符号所代表的对象属于哪个空间。</strong><br>对任意重要符号，应能从相邻文字中确定它属于哪个集合、向量空间、切空间、余切空间、张量空间或函数空间。</p>
 </li>
 <li><p><strong>复结构的点态版本与整体版本严格区分。</strong><br>点态复结构写为</p>
 </li>
@@ -484,7 +485,7 @@
 <pre><code>是实切空间，则
 </code></pre>
 <div class="tex">T_pM\otimes_{\mathbb R}\mathbb C</div>
-<pre><code>是其复化。两者中的向量不在未说明包含映射或识别方式时混写。
+<pre><code>是其复化。在说明包含映射或识别方式之前，不得混写这两个空间中的向量。
 </code></pre>
 <ol start="15">
 <li><strong>等式必须具有明确的类型意义。</strong><br>写出</li>
@@ -495,9 +496,9 @@
 <a class="target" id="sec-0-4"></a>
 <h2>0.4 修订原则</h2>
 <ul>
-<li>若后续发现某一节存在歧义、隐含假设或简写导致误解，应直接修订原编号内容。</li>
-<li>修订优先补充定义、对象类型、映射方向、成立条件和所使用的明确定义。</li>
-<li>同一数学对象在全文件中尽量保持统一符号。</li>
+<li>若后续发现某一节有歧义、隐含了假设，或因简写而容易引起误解，应在原编号下直接修订。</li>
+<li>修订时应优先补齐所用的定义，写明对象类型、映射方向和结论成立的条件。</li>
+<li>全文尽量用同一符号表示同一数学对象。</li>
 <li>若符号定义发生改变，必须在修改处明确说明。</li>
 </ul>
 <a class="target" id="sec-0-5"></a>
@@ -514,7 +515,7 @@
 <p>本次审计后，后文若使用“识别”“对应”“局部表达”等措辞，都明确说明所依赖的映射、坐标或具体定义。</p>
 <a class="target" id="sec-0-5-1"></a>
 <h2>0.5.1 2026-09-02 全文审计后的主要修订</h2>
-<p>本轮审计不是只检查文字措辞，而是检查“一个公式中的每个对象究竟属于哪个空间、一个定理究竟用了哪些尚未声明的结构”。主要修订包括：</p>
+<p>本轮审计除检查措辞外，还逐一核对公式中的对象属于哪个空间，以及定理是否用到了尚未声明的结构。主要修订如下。</p>
 <ul>
 <li>第 1--6 讲：补充导数定义所需的内点条件、多变量/坐标识别的类型说明、Cauchy--Riemann 充分条件和路径积分构造原函数的差商证明；</li>
 <li>第 10--19 讲：补充局部重数的固定圆盘表述、Riemann 曲面的图册定义、平方根投影“覆盖”与“分支覆盖”的区别、函数芽和沿路径解析延拓的正式定义；</li>
@@ -523,7 +524,7 @@
 <li>第 25--28 讲：明确采用 Hermitian 内积“第一变量复线性、第二变量共轭线性”的定义；把 Hermitian 度量写成 <span class="tex">T^{*1,0}M\otimes\overline{T^{*1,0}M}</span> 型的 sesquilinear 对象，而不与 <span class="tex">(0,1)</span>-形式 <span class="tex">d\bar z</span> 混淆；补充 Levi--Civita、全纯向量丛、<span class="tex">\bar\partial_E</span>、曲率、de Rham 上同调和第一 Chern 类首次使用前的定义；</li>
 <li>第 30--37 讲：修正非紧 Riemann 曲面上除子的局部有限条件；明确除子--线丛对应在本课程中的定理地位；补充 <span class="tex">\mathbb{CP}^n</span> 图坐标的拓扑证明、Fubini--Study 正定性、全纯隐函数定理的定义域/值域、复环面晶格、Hodge 形式伴随和调和形式空间等定义。</li>
 </ul>
-<p>高级结果如 Newlander--Nirenberg、局部 <span class="tex">\partial\bar\partial</span> 引理、Chern--Weil、Dolbeault、Riemann--Roch、Hodge 定理等，在尚未给出完整证明的地方均应被理解为<strong>明确列出假设后引用的定理</strong>，而不是已经由前文自动推出的结论。后续若进入这些章节精讲，将在原编号下继续补充证明。</p>
+<p>高级结果如 Newlander--Nirenberg、局部 <span class="tex">\partial\bar\partial</span> 引理、Chern--Weil、Dolbeault、Riemann--Roch、Hodge 定理等，在尚未给出完整证明的地方均应被理解为<strong>明确列出假设后引用的定理</strong>，而不是已经由前文自动推出的结论。今后详细讲解这些章节时，将在原编号下继续补充证明。</p>
 <a class="target" id="sec-0-1-3"></a>
 <h2>0.1.3 课程目录</h2>
 <ul>
@@ -568,19 +569,27 @@
 </ul>
 <a class="target" id="sec-0-5-2"></a>
 <h2>0.5.2 2026-09-03 全课程无隐含简写审计</h2>
-<p>本轮审计把第 1--38 讲统一按照第 0.3 节的规则重新检查。检查重点是数学对象的类型、映射方向、底点、定义顺序和公式成立条件。</p>
+<p>本轮审计按照第 0.3 节的统一规则重新检查了第 1--38 讲。检查重点是数学对象的类型、映射方向、底点、定义顺序和公式成立条件。</p>
 <p>本轮修改包括：</p>
 <ul>
 <li>区分复平面中的点、模型向量、欧氏切空间中的切向量及其平移同构；</li>
 <li>区分流形点 <span class="tex">p\in M</span>、实切向量 <span class="tex">v\in T_pM</span>、复化切向量，并明确使用规范嵌入 <span class="tex">\jmath_p:T_pM\to T_pM^{\mathbb C}</span>；</li>
 <li>区分实余切向量与复化余切向量，并明确使用规范嵌入 <span class="tex">\jmath_p^*</span>；</li>
 <li>分别定义局部坐标向量场与单个底点处的坐标切向量；</li>
-<li>把 <span class="tex">\mathbb{CP}^1</span> 与复平面一点紧化之间的关系写成明确同胚，而不是集合等式；</li>
+<li>把 <span class="tex">\mathbb{CP}^1</span> 与复平面一点紧化之间的关系用明确的同胚来表述，避免直接写成集合等式；</li>
 <li>补充全纯映射、亚纯函数、除子到线丛、层上同调等对象在使用前缺失的定义；</li>
 <li>把 Kähler、Chern 联络、Ricci 形式、Hodge Laplacian 等公式的定义域、值域和点态对象写明；</li>
-<li>把“可验证”“只差某个 Jacobian”等跳步改成明确公式或明确引用的定理。</li>
+<li>对原先只写“可验证”“只差某个 Jacobian”等而略去推导的地方，补出具体公式或注明所用定理。</li>
 </ul>
-<h2>本轮修订保留既有章节编号。章节标题文字可以修正，但稳定锚点仍只由编号生成。</h2>
+<p>本轮修订保留既有章节编号。章节标题文字可以修正，但稳定锚点仍只由编号生成。</p>
+<a class="target" id="sec-0-5-3"></a>
+<h2>0.5.3 复分析的读法与出处</h2>
+<p>第 1 至 20 讲以课程原稿为基础。未找到可以逐讲核对的完整原始对话，课堂推导、例题、反例与图示按相应知识点补写并编入正文。初读时，先试着算出例题的下一步，再对照证明中用到的条件。复习时可从目录直接跳到相应定理。</p>
+<p>第 1 至 4 讲要用实线性映射、偏导数和一元积分。第 5 至 10 讲从三角形积分推到幂级数，再用幂级数研究零点和局部映射。第 11 至 16 讲多次用到平面 Green 公式，建议边画轮廓边标出每一段的方向。第 17 至 20 讲可用两张纸分别画源空间和目标空间，跟踪一个点走一圈以后的变化。</p>
+<p>对照阅读可用 Jeremy Orloff 在 MIT 18.04 的<a href="https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/">公开讲义目录</a>。Topic 4 讲 Cauchy 积分公式，Topic 7 至 9 讲级数、留数和定积分，Topic 11 讲辐角原理，Topic 13 讲解析延拓。另可参看《黎曼曲面学习笔记》第 3 至 6 课中的路径提升、分支割线和对数。</p>
+<p>第 21 至 38 讲沿用课程原稿。第 30、31 讲保留了可核对的十轮原答。其余各讲未找到逐讲完整对话，结合已有的专题追问补写了课堂推导和例题。第 21 至 24 讲可把同一条曲线的速度分别写在实基和复基下。第 25 至 29 讲约定 Hermitian 内积对第一变量复线性，换基时留意共轭的位置。第 30、31 讲从局部生成元讲到粘合障碍。第 32 至 36 讲可沿着一条射影三次曲线追踪坐标函数、分歧点、微分和极点。第 37 讲从调和代表回到亏格，第 38 讲用一条二次曲线串起全课。</p>
+<p>可对照 George Torres 的 <a href="https://web.ma.utexas.edu/users/gdavtor/notes/cxg.pdf">Complex Geometry 讲义</a>第 2.4 节与第 3 至 6 章，分别查阅隐函数定理、复流形、向量丛与层、Kähler 几何和联络曲率。第 36 讲另可对照 <a href="https://www.math.ubc.ca/~feldman/m602/riemannRoch.pdf">The Riemann–Roch Theorem</a> 中的 Divisors 一节。那里用乘法记除子，本课用加法，读公式时把乘积换成和、逆元换成负号。</p>
+<hr>
 </article>
    <nav class="turn"><a href="index.html#complex">返回系列目录</a><a href="complex-01.html"><small>下一篇 →</small>1.0.1 第1讲：复数、复平面与复线性结构</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

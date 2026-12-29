@@ -89,6 +89,15 @@ dF_p(\partial_t)&amp;=\partial_y+2t\partial_z.
 <div class="tex">\boxed{df_x=(df)(x)}</div>
 <p>它本身是一个线性映射</p>
 <div class="tex">df_x:T_xV\longrightarrow\mathbb R</div>
+<p><strong>为什么表里把 <span class="tex">df</span> 写成截面？</strong> 暂时把向量空间 <span class="tex">V</span> 换成任意光滑流形 <span class="tex">M</span>。给定光滑函数 <span class="tex">f:M\to\mathbb R</span>，对每个 <span class="tex">x\in M</span>，用实直线上的标准坐标把 <span class="tex">T_{f(x)}\mathbb R</span> 识别为 <span class="tex">\mathbb R</span>。于是</p>
+<div class="tex">df_x:T_xM\longrightarrow\mathbb R,\qquad
+w\longmapsto w(f)</div>
+<p>是线性泛函，即 <span class="tex">df_x\in T_x^*M</span>。让 <span class="tex">x</span> 变化，输入向量所在的切空间也跟着变。把各点的余切空间按基点分开收在一起，得到余切丛。它的自然投影 <span class="tex">\pi:T^*M\to M</span> 读出每个余切向量的基点。现在把两步连起来看，</p>
+<div class="tex">\begin{aligned}
+df:M&amp;\longrightarrow T^*M,&amp; x&amp;\longmapsto df_x,\\
+\pi\circ df&amp;=\operatorname{id}_M,&amp;\pi(df_x)&amp;=x.
+\end{aligned}</div>
+<p>第二行正是截面条件。在局部坐标 <span class="tex">(x^1,\ldots,x^n)</span> 中，<span class="tex">df=\sum_j(\partial f/\partial x^j)\,dx^j</span>，各个系数都光滑，因而这是光滑截面。回到 <span class="tex">M=V</span>，若要进一步把 <span class="tex">df_x</span> 写成 <span class="tex">V^*</span> 的元素，还要用下面由直线得到的典范同构（canonical isomorphism）<span class="tex">\iota_x:V\to T_xV</span>，再取对偶。</p>
 <h4>举个例子</h4>
 <p>设</p>
 <div class="tex">f:\mathbb R^2\longrightarrow\mathbb R</div>
@@ -327,6 +336,10 @@ f(1+3t,2+4t)\\
 <p>回到高度问题。由于 <span class="tex">ds_p(v)=a</span>、<span class="tex">dt_p(v)=b</span>，对所有 <span class="tex">v</span> 都有</p>
 <div class="tex">(F^*dz)_p(v)=2sa+2tb=(2s\,ds+2t\,dt)_p(v).</div>
 <p>所以 <span class="tex">F^*dz=2s\,ds+2t\,dt</span>。在 <span class="tex">p=(1,2)</span> 处，拉回是 <span class="tex">2\,ds_p+4\,dt_p</span>。输入速度 <span class="tex">(3,-1)</span>，得到上升速度 <span class="tex">2</span>。</p>
+<p><strong>同一条曲线，先推前再测量会改变答案吗？</strong> 回到抛物面 <span class="tex">F(s,t)=(s,t,s^2+t^2)</span>。在空间取 <span class="tex">\alpha=x\,dy+dz</span>。先把形式里的函数和微分分开看。系数 <span class="tex">x</span> 在像点的值是 <span class="tex">s</span>，而 <span class="tex">dy</span> 与 <span class="tex">dz</span> 询问的是像点的速度。因此</p>
+<div class="tex">F^*\alpha=s\,dt+d(s^2+t^2)=2s\,ds+(s+2t)\,dt.</div>
+<p>取 <span class="tex">p=(1,2)</span>、<span class="tex">v=(3,-1)</span>。先在参数平面计算，得到 <span class="tex">2\cdot3+5\cdot(-1)=1</span>。再走另一条路，<span class="tex">F(p)=(1,2,5)</span>，<span class="tex">dF_p(v)=(3,-1,2)</span>，在像点用 <span class="tex">\alpha</span> 测量也得到 <span class="tex">1\cdot(-1)+2=1</span>。如果误把系数 <span class="tex">x</span> 放在参数平面的任意一点求值，这个等式就失去了依据。</p>
+<p>换成一条参数曲线 <span class="tex">c(r)=(1+3r,2-r)</span>。上面的两个答案正是 <span class="tex">(c^*F^*\alpha)_0(\partial_r)</span> 和 <span class="tex">((F\circ c)^*\alpha)_0(\partial_r)</span>。对任意曲线、任意时刻，链式法则 <span class="tex">d(F\circ c)=dF\circ dc</span> 都给出相同结论。这样就从具体速度看到了拉回的合成次序。</p>
 <h2>4. 转置从哪里来？</h2>
 <p>把切向量坐标写成列 <span class="tex">u</span>，把余切向量在对偶基下的系数也写成列 <span class="tex">c</span>。余切向量求值时使用行 <span class="tex">c^{\mathsf T}</span>，于是</p>
 <div class="tex">(F^*\omega)_p(v)=c^{\mathsf T}J_F(p)u
@@ -496,6 +509,13 @@ x&amp;\longmapsto(x,\mathcal F_f(x))
 <p>根据链式法则，</p>
 <div class="tex">(F^*dg)_p(v)=dg_{F(p)}(dF_p(v))=d(g\circ F)_p(v).</div>
 <p>所以 <span class="tex">F^*(dg)=d(g\circ F)</span>。高度问题也可直接写成 <span class="tex">F^*dz=d(s^2+t^2)</span>。</p>
+<p><strong>两个输入方向怎样一起拉回？</strong> 用 <span class="tex">dx\wedge dz</span> 测量有向面积，代入两次推前就会出现一个行列式，</p>
+<div class="tex">\begin{aligned}
+(F^*(dx\wedge dz))_p(\partial_s,\partial_t)
+&amp;=\begin{vmatrix}1&amp;0\\2s&amp;2t\end{vmatrix}=2t,\\
+F^*(dx\wedge dz)&amp;=2t\,ds\wedge dt.
+\end{aligned}</div>
+<p>在 <span class="tex">t=0</span> 处这个数为零，可是 <span class="tex">dF</span> 的前两行仍组成单位矩阵。为什么并不矛盾？这里测量的是投到 <span class="tex">xz</span> 平面后剩下的有向面积。沿 <span class="tex">t</span> 方向的速度此时平行于 <span class="tex">y</span> 轴，被投影消去了。若改用 <span class="tex">dx\wedge dy</span>，拉回始终是 <span class="tex">ds\wedge dt</span>。这也提示我们，某个形式拉回为零时，还得看它测的是哪些方向。</p>
 <h2>6. 回到黎曼曲面上的积分</h2>
 <p>设 <span class="tex">H:D\subseteq\mathbb R^2\to X</span> 是光滑映射，<span class="tex">z:U\to\mathbb C</span> 是黎曼曲面 <span class="tex">X</span> 的局部坐标。在 <span class="tex">H^{-1}(U)</span> 上记 <span class="tex">Z=z\circ H</span>。</p>
 <div class="table"><table>

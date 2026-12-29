@@ -17,8 +17,8 @@
    <a class="target" id="sec-2-0-1"></a>
 <h1>2.0.1 第2讲：Cauchy--Riemann 方程</h1>
    <a class="target" id="sec-2-1-1"></a>
-<h2>2.1.1 Jacobian 矩阵与欧氏切空间之间的明确坐标映射</h2>
-<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，设</p>
+<h2>2.1.1 Jacobian 矩阵与欧氏空间中切向量的坐标映射</h2>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，给定映射</p>
 <div class="tex">f:U\to\mathbb C,</div>
 <p>并取</p>
 <div class="tex">p=x_0+i y_0\in U.</div>
@@ -38,9 +38,9 @@
 <div class="tex">\widetilde f(x,y)
 =
 \bigl(u(x,y),v(x,y)\bigr).</div>
-<p>令</p>
+<p>记</p>
 <div class="tex">q:=(x_0,y_0)=\iota(p)</div>
-<p>以及</p>
+<p>并记</p>
 <div class="tex">q':=\widetilde f(q)\in\mathbb R^2.</div>
 <p>对任意 <span class="tex">q_0\in\mathbb R^2</span>，定义线性映射</p>
 <div class="tex">A_{q_0}:\mathbb R^2\to T_{q_0}\mathbb R^2</div>
@@ -50,13 +50,13 @@
 <div class="tex">\boxed{
 A_{q_0}(w):=\dot c_{q_0,w}(0).
 }</div>
-<p>欧氏空间切空间的标准理论说明 <span class="tex">A_{q_0}</span> 是实线性同构。</p>
+<p>根据切空间理论中关于欧氏空间的标准结论，<span class="tex">A_{q_0}</span> 是实线性同构。</p>
 <p>若 <span class="tex">\widetilde f</span> 在 <span class="tex">q</span> 处实可微，则微分为</p>
 <div class="tex">d\widetilde f_q:
 T_q\mathbb R^2
 \to
 T_{q'}\mathbb R^2.</div>
-<p>定义从模型向量空间到模型向量空间的线性表示</p>
+<p>借助 <span class="tex">A_q</span> 和 <span class="tex">A_{q'}</span>，我们把微分 <span class="tex">d\widetilde f_q</span> 表示为模型向量空间 <span class="tex">\mathbb R^2</span> 上的线性映射</p>
 <div class="tex">\boxed{
 L_q
 :=
@@ -82,7 +82,7 @@ A_q
 \dfrac{\partial v}{\partial y}(x_0,y_0)
 \end{pmatrix}.
 }</div>
-<p>因此 Jacobian 矩阵表示的是明确的复合映射 <span class="tex">L_q</span>，而不是把 <span class="tex">T_q\mathbb R^2</span> 与 <span class="tex">\mathbb R^2</span> 直接写成同一个空间。</p>
+<p>因此，Jacobian 矩阵表示的是上面定义的复合映射 <span class="tex">L_q</span>。这里通过同构 <span class="tex">A_q</span> 把 <span class="tex">\mathbb R^2</span> 与 <span class="tex">T_q\mathbb R^2</span> 联系起来，并未将二者直接视为同一个空间。</p>
 <a class="target" id="sec-2-1-2"></a>
 <h2>2.1.2 复数乘法的实矩阵</h2>
 <p>固定 <span class="tex">a=\alpha+i\beta\in\mathbb C</span>。复线性映射</p>
@@ -93,11 +93,11 @@ A_q
 \alpha&amp;-\beta\\
 \beta&amp;\alpha
 \end{pmatrix}.</div>
-<p>因此 <span class="tex">Df_p</span> 复线性，当且仅当它的实坐标矩阵具有这种形状。</p>
+<p>因此，<span class="tex">Df_p</span> 是复线性映射，当且仅当它在实坐标下的矩阵具有上述形式。</p>
 <a class="target" id="sec-2-2-1"></a>
 <h2>2.2.1 Cauchy--Riemann 方程</h2>
-<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，<span class="tex">f:U\to\mathbb C</span>，取 <span class="tex">p=x_0+i y_0\in U</span>，并按第 2.1.1 节定义实坐标表示 <span class="tex">\widetilde f=(u,v):\iota(U)\to\mathbb R^2</span>。</p>
-<p>如果 <span class="tex">f</span> 在 <span class="tex">p</span> 处复可微，则其实微分是复线性的。根据第 2.1.2 节复线性映射的实矩阵形式，必须有</p>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，<span class="tex">f:U\to\mathbb C</span>。取 <span class="tex">p=x_0+i y_0\in U</span>，按第 2.1.1 节的约定，将 <span class="tex">f</span> 的实坐标表示记为 <span class="tex">\widetilde f=(u,v):\iota(U)\to\mathbb R^2</span>。</p>
+<p>如果 <span class="tex">f</span> 在 <span class="tex">p</span> 处复可微，那么实微分 <span class="tex">Df_p</span> 就是复线性的。对照第 2.1.2 节中复线性映射的实矩阵形式可知，必须有</p>
 <div class="tex">\boxed{
 \frac{\partial u}{\partial x}(x_0,y_0)
 =
@@ -112,17 +112,17 @@ A_q
 }</div>
 <p>这两个等式称为函数 <span class="tex">f</span> 在点 <span class="tex">p=x_0+i y_0</span> 处的 Cauchy--Riemann 方程。</p>
 <a class="target" id="sec-2-2-2"></a>
-<h2>2.2.2 从两个标准实向量方向推导 Cauchy--Riemann 方程</h2>
-<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，<span class="tex">f:U\to\mathbb C</span>，取 <span class="tex">p=x_0+i y_0\in U</span>，并按第 2.1.1 节写 <span class="tex">\widetilde f=(u,v)</span>。在第 1.1.2 节定义的底层实向量空间结构中，复数</p>
+<h2>2.2.2 用实向量空间的两个标准基向量推导 Cauchy--Riemann 方程</h2>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，<span class="tex">f:U\to\mathbb C</span>。取 <span class="tex">p=x_0+i y_0\in U</span>，按第 2.1.1 节的约定，记 <span class="tex">\widetilde f=(u,v)</span>。像第 1.1.2 节那样把 <span class="tex">\mathbb C</span> 看作实向量空间时，复数</p>
 <div class="tex">1,\qquad i</div>
-<p>是两个实基向量；它们在 <span class="tex">\iota:\mathbb C\to\mathbb R^2</span> 下分别对应</p>
+<p>构成一组实基。它们在 <span class="tex">\iota:\mathbb C\to\mathbb R^2</span> 下分别对应</p>
 <div class="tex">(1,0),\qquad(0,1).</div>
 <p>这里的 <span class="tex">1</span> 与 <span class="tex">i</span> 是向量空间 <span class="tex">\mathbb C</span> 中的向量，不是某个流形上的两个底点。</p>
 <p>若实微分</p>
 <div class="tex">Df_p:\mathbb C\to\mathbb C</div>
 <p>是复线性的，则</p>
 <div class="tex">Df_p(i)=i\,Df_p(1).</div>
-<p>根据第 2.1.1 节的 Jacobian 表达，</p>
+<p>由第 2.1.1 节给出的 Jacobian 矩阵可知，</p>
 <div class="tex">Df_p(1)
 =
 \frac{\partial u}{\partial x}(x_0,y_0)
@@ -141,9 +141,9 @@ i
 <p>并分别比较实部与虚部，得到第 2.2.1 节的两个 Cauchy--Riemann 方程。</p>
 <a class="target" id="sec-2-3-1"></a>
 <h2>2.3.1 复导数的具体公式</h2>
-<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，<span class="tex">f:U\to\mathbb C</span>，按第 2.1.1 节写 <span class="tex">\widetilde f=(u,v)</span>，并假设 <span class="tex">f</span> 在</p>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，<span class="tex">f:U\to\mathbb C</span>。按第 2.1.1 节的约定，记 <span class="tex">\widetilde f=(u,v)</span>。假设 <span class="tex">f</span> 在</p>
 <div class="tex">p=x_0+i y_0</div>
-<p>处复可微。则</p>
+<p>处复可微，则</p>
 <div class="tex">\boxed{
 f'(p)
 =
@@ -157,7 +157,7 @@ i\frac{\partial u}{\partial y}(x_0,y_0).
 }</div>
 <a class="target" id="sec-2-3-2"></a>
 <h2>2.3.2 两个方向的差商</h2>
-<p>沿实增量</p>
+<p>先取实增量</p>
 <div class="tex">h=t,
 \qquad
 t\in\mathbb R,
@@ -169,21 +169,26 @@ t\to0,</div>
 \frac{\partial u}{\partial x}(x_0,y_0)
 +
 i\frac{\partial v}{\partial x}(x_0,y_0).</div>
-<p>沿纯虚增量</p>
+<p>再取纯虚增量</p>
 <div class="tex">h=it,
 \qquad
 t\in\mathbb R,
 \qquad
 t\to0,</div>
-<p>有</p>
+<p>这时，差商的分母也跟着转了，从 <span class="tex">t</span> 变成了 <span class="tex">it</span>。除以 <span class="tex">it</span> 相当于先除以 <span class="tex">t</span> 再乘以 <span class="tex">1/i</span>。利用 <span class="tex">1/i=-i</span>，得到</p>
 <div class="tex">\frac{f(p+it)-f(p)}{it}
 \longrightarrow
+\frac{1}{i}\left(
+\frac{\partial u}{\partial y}(x_0,y_0)
++i\frac{\partial v}{\partial y}(x_0,y_0)\right)
+=
 \frac{\partial v}{\partial y}(x_0,y_0)
 -
 i\frac{\partial u}{\partial y}(x_0,y_0).</div>
-<p>如果定义复导数的二维极限</p>
+<p>如果复导数定义中的二维极限</p>
 <div class="tex">\lim_{h\to0}\frac{f(p+h)-f(p)}{h}</div>
-<p>存在，则它沿上述两条趋近路径所得的极限必须相同，因此再次得到 Cauchy--Riemann 方程。</p>
+<p>存在，那么当 <span class="tex">h</span> 分别沿实轴和虚轴趋近于零时，差商的极限必定相同。分别比较实部和虚部，就得到 <span class="tex">u_x=v_y</span> 和 <span class="tex">u_y=-v_x</span>。这里的四个偏导数都在 <span class="tex">(x_0,y_0)</span> 处取值。反过来，如果沿这两个方向的差商极限存在且相同，就一定有复导数吗？</p>
+<a class="target" id="sec-2-0-2"></a>
 <a class="target" id="sec-2-4-1"></a>
 <h2>2.4.1 Cauchy--Riemann 条件何时充分</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，</p>
@@ -192,10 +197,21 @@ i\frac{\partial u}{\partial y}(x_0,y_0).</div>
 f(x+iy)=u(x,y)+iv(x,y),</div>
 <p>并取</p>
 <div class="tex">p=x_0+i y_0\in U.</div>
-<p>仅仅知道四个偏导数在 <span class="tex">(x_0,y_0)</span> 处存在，并满足 Cauchy--Riemann 方程，并不能推出实坐标映射</p>
+<p>即使四个偏导数在 <span class="tex">(x_0,y_0)</span> 处都存在且满足 Cauchy--Riemann 方程，也不能据此断定实坐标映射</p>
 <div class="tex">\widetilde f:\iota(U)\to\mathbb R^2</div>
 <p>在 <span class="tex">(x_0,y_0)</span> 处实可微。</p>
-<p>一个充分条件是：存在 <span class="tex">(x_0,y_0)</span> 的开邻域 <span class="tex">W\subseteq\iota(U)</span>，使 <span class="tex">u</span> 与 <span class="tex">v</span> 在 <span class="tex">W</span> 上具有连续的一阶偏导数。此时普通多元微积分的可微性定理保证 <span class="tex">\widetilde f</span> 在 <span class="tex">(x_0,y_0)</span> 处实可微。</p>
+<p><strong>先做一个容易出错的判断。</strong> 在整个复平面上定义实值函数</p>
+<div class="tex">f(x+iy)=
+\begin{cases}
+\dfrac{x^2y}{x^2+y^2}, &amp;(x,y)\ne(0,0),\\
+0,&amp;(x,y)=(0,0).
+\end{cases}</div>
+<p>这个函数甚至在原点连续，因为 <span class="tex">|f(x+iy)|\le |y|</span>。它在两条坐标轴上都恒为零，所以实部和虚部在原点的四个一阶偏导数全为零，两个方程都成立。假如 <span class="tex">f</span> 在原点有复导数，这个导数就只能是零。现在令 <span class="tex">x=y=t\ne0</span>，再算一次差商。</p>
+<div class="tex">\frac{f(t+it)-f(0)}{t+it}
+=\frac{t/2}{t(1+i)}=\frac{1-i}{4}.</div>
+<p>错在哪里？求偏导数时，每次只让一个变量变化。沿对角线走时，两个变量同时变化，函数的增量竟然与步长同阶。我们缺的是一个对所有方向都适用的余项估计。</p>
+<p><strong>怎样补上这个估计？</strong></p>
+<p>下面给出一个充分条件。设 <span class="tex">(x_0,y_0)</span> 有一个开邻域 <span class="tex">W\subseteq\iota(U)</span>，且 <span class="tex">u</span> 与 <span class="tex">v</span> 在 <span class="tex">W</span> 上的一阶偏导数都连续。由多元微积分中的可微性定理可知，<span class="tex">\widetilde f</span> 在 <span class="tex">(x_0,y_0)</span> 处实可微。</p>
 <p>若再有</p>
 <div class="tex">\frac{\partial u}{\partial x}(x_0,y_0)
 =
@@ -205,8 +221,12 @@ f(x+iy)=u(x,y)+iv(x,y),</div>
 =
 -
 \frac{\partial v}{\partial x}(x_0,y_0),</div>
-<p>则 <span class="tex">Df_p</span> 是复线性映射，因此 <span class="tex">f</span> 在 <span class="tex">p</span> 处复可微。</p>
-<p>如果上述连续一阶偏导条件和 Cauchy--Riemann 方程在一个开邻域中的每一点都成立，则 <span class="tex">f</span> 在该邻域的每一点复可微，因此 <span class="tex">f</span> 在该邻域全纯。</p>
+<p>则可以把两个方向的计算合成一个适用于所有增量的估计。</p>
+<p>写 <span class="tex">h=s+it</span>，就有</p>
+<div class="tex">f(p+h)-f(p)=(u_x+iv_x)s+(u_y+iv_y)t+r(h),
+\qquad \frac{|r(h)|}{|h|}\longrightarrow0.</div>
+<p>记 <span class="tex">A=u_x+iv_x</span>。由 Cauchy--Riemann 方程可得 <span class="tex">u_y+iv_y=-v_x+iu_x=iA</span>。这样，线性部分恰好是 <span class="tex">Ah</span>，而实可微性保证了余项 <span class="tex">r(h)</span> 足够小。因此，实微分 <span class="tex">Df_p(h)=Ah</span> 是复线性的。把增量等式两边同时除以 <span class="tex">h</span>，再令 <span class="tex">h\to0</span>，就得到 <span class="tex">f'(p)=A</span>。</p>
+<p>如果 <span class="tex">u</span> 和 <span class="tex">v</span> 的一阶偏导数在某个开邻域内连续，且 Cauchy--Riemann 方程在该邻域内处处成立，那么 <span class="tex">f</span> 在该邻域内处处复可微，因而在该邻域内全纯。</p>
 <a class="target" id="sec-2-5-1"></a>
 <h2>2.5.1 Cauchy--Riemann 方程推出实部和虚部调和</h2>
 <p>设 <span class="tex">W\subseteq\mathbb R^2</span> 是开集，并设</p>
@@ -220,7 +240,7 @@ f(x+iy)=u(x,y)+iv(x,y),</div>
 =
 -
 \frac{\partial v}{\partial x}.</div>
-<p>对第一式关于 <span class="tex">x</span> 求偏导、对第二式关于 <span class="tex">y</span> 求偏导，得到</p>
+<p>将第一式对 <span class="tex">x</span> 求偏导，第二式对 <span class="tex">y</span> 求偏导，得到</p>
 <div class="tex">\frac{\partial^2u}{\partial x^2}
 =
 \frac{\partial^2v}{\partial x\partial y},</div>
@@ -240,7 +260,7 @@ f(x+iy)=u(x,y)+iv(x,y),</div>
 =
 0.
 }</div>
-<p>同样，对 Cauchy--Riemann 方程作相反的交叉求导，并使用 <span class="tex">u\in C^2(W)</span>，得到</p>
+<p>同样，将第一式对 <span class="tex">y</span> 求偏导，第二式对 <span class="tex">x</span> 求偏导。由于 <span class="tex">u\in C^2(W)</span>，对 <span class="tex">u</span> 求混合偏导时可以交换求导次序，从而得到</p>
 <div class="tex">\boxed{
 \frac{\partial^2v}{\partial x^2}
 +
@@ -255,7 +275,11 @@ f(x+iy)=u(x,y)+iv(x,y),</div>
 +
 \frac{\partial^2}{\partial y^2}.</div>
 <p>满足 <span class="tex">\Delta u=0</span> 的 <span class="tex">C^2</span> 实值函数称为调和函数。因此 <span class="tex">u</span> 与 <span class="tex">v</span> 都调和。</p>
-<p>第 6 讲将证明全纯函数局部具有收敛幂级数，从而其实部与虚部自动属于 <span class="tex">C^\infty</span>；因此对全纯函数可应用上述结论。</p>
+<p>第 6 讲将证明，全纯函数在每一点的某个邻域内都可以展开成收敛的幂级数。因此，全纯函数的实部和虚部都属于 <span class="tex">C^\infty</span>，可以直接应用上述结论。</p>
+<p><strong>倒过来找函数。</strong> 已知实部 <span class="tex">u(x,y)=x^2-y^2+2x</span>，能把虚部找回来吗？在整个平面上都有 <span class="tex">v_y=u_x=2x+2</span>。对 <span class="tex">y</span> 积分时，<span class="tex">x</span> 保持不变，所以积分常数可以依赖于 <span class="tex">x</span>，不能一开始就把它当作与 <span class="tex">x</span> 无关的常数。</p>
+<div class="tex">v(x,y)=(2x+2)y+C(x),\qquad
+2y+C'(x)=v_x=-u_y=2y.</div>
+<p>所以 <span class="tex">C</span> 是实常数。把实部和虚部合起来，就得到 <span class="tex">f(z)=z^2+2z+iC</span>。再把实部改成 <span class="tex">x^2+y^2</span> 试一次。第一步得到 <span class="tex">v=2xy+C(x)</span>，第二步却要求 <span class="tex">C'(x)=-4y</span>，这个等式在任何开圆盘上都不可能处处成立。用刚刚证明的调和性也能预先看出问题，因为 <span class="tex">\Delta(x^2+y^2)=4</span>。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-cr" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-cr">复导数为什么与方向无关</option></select>

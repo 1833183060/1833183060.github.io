@@ -47,6 +47,11 @@
 <td>第二卷及总目录中的 Lean 文件。历史记录中的形式化结论依赖路径提升和积分等前提，不能据此宣称已在 Lean 中从基础实现整套黎曼曲面理论。</td>
 </tr>
 </tbody></table></div>
+<h3>从“能不能改写”回到表达式树</h3>
+<p>把 <span class="tex">a(b+c)</span> 改成 <span class="tex">ab+ac</span>，先逐项标记运算。若把“加法”解释为正实数的普通乘法，把“乘法”也解释为普通乘法，两者各自都满足结合律。取 <span class="tex">a=2,b=3,c=5</span>，左边按这套解释得到 <span class="tex">2(3\cdot5)=30</span>，右边得到 <span class="tex">(2\cdot3)(2\cdot5)=60</span>。所以两条结合律即使同时成立，也给不出分配律。若把表达式解释到多项式环中，还要说明乘法怎样作用在系数上。比如 <span class="tex">(1+2x)(3+x)</span> 的一次项来自下标和为一的两对系数，得到 <span class="tex">1\cdot1+2\cdot3=7</span>。这就是形式序列卷积在一次项上的具体含义。</p>
+<h3>从“走过的路”回到积分和证明</h3>
+<p>把八边形的边按 <span class="tex">a,b,a^{-1},b^{-1},c,d,c^{-1},d^{-1}</span> 依次走完。设 <span class="tex">\omega</span> 是商曲面上的闭一形式，记它沿前两条生成闭路的积分为 <span class="tex">A,B</span>。第一组四边贡献 <span class="tex">A+B-A-B=0</span>，第二组同理。即使没有沿相反方向逐段退回，积分仍然把先后顺序消去了。因而从等式 <span class="tex">\int_\gamma\omega=0</span> 不能倒推 <span class="tex">\gamma</span> 可缩。例如环面上的水平闭路 <span class="tex">(x,y)=(t,0)\bmod\mathbb Z^2</span> 对 <span class="tex">dy</span> 的积分为零，但它提升后的终点与起点相差 <span class="tex">(1,0)</span>。</p>
+<p>把这个检验带到 Abel–Jacobi 映射中，先写出待证的两个对象。<span class="tex">F_*([\gamma])</span> 属于目标基本群，<span class="tex">\oint_\gamma\omega</span> 属于周期格。若没有把闭路类送到提升终点的同构 <span class="tex">\Phi</span>，直接把两者写成等式会跳过一次类型转换。写成 <span class="tex">\Phi(F_*([\gamma]))=\oint_\gamma\omega</span> 后，便可以分别核对提升存在、提升唯一、终点与同伦类相容，以及周期格的定义。阅读形式化代码时，逐项分清哪一步由本文件证明、哪一步由参数提供，才能判断最后的单射结论用了哪些前提。</p>
 <h2>检索边界</h2>
 <p>本轮分 7 个时间批次、8 个主题批次和 6 个专项批次检索。部分时间批次无结果，随后用问题关键词找回了其中一些讨论。2025 年及更早的数学对话未检出。六重覆盖的初始片段被截断，后经专项检索补全，见第 3 节。以上内容是专题整理，无法核对全账户会话数或逐轮还原所有追问。</p>
 </article>

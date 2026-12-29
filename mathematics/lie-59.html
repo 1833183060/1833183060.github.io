@@ -25,6 +25,13 @@
 <p>和</p>
 <div class="tex">\mathfrak h^*</div>
 <p>联系起来。</p>
+<p>非退化给出的映射为 <span class="tex">\mathfrak h\to\mathfrak h^*</span>，<span class="tex">H\mapsto B(H,\cdot)|_{\mathfrak h}</span>。它单射且两侧有限维数相同，故对任意 <span class="tex">\lambda\in\mathfrak h^*</span>，存在唯一 <span class="tex">H_\lambda</span> 满足 <span class="tex">B(H_\lambda,H)=\lambda(H)</span> 对每个 <span class="tex">H\in\mathfrak h</span> 成立。定义 <span class="tex">(\lambda,\mu)=B(H_\lambda,H_\mu)</span>。在根的实线性张成空间上它正定，不能把整个复空间上的双线性型当作正定 Hermitian 内积。</p>
+<p>以第 57.3 节为例，<span class="tex">B(H,H)=8</span>、<span class="tex">\alpha(H)=2</span>，故 <span class="tex">H_\alpha=H/4</span>，<span class="tex">(\alpha,\alpha)=1/2</span>。把它归一化成 <span class="tex">\alpha^\vee=2H_\alpha/(\alpha,\alpha)</span>，就得到 <span class="tex">H</span> 本身，满足 <span class="tex">\alpha(\alpha^\vee)=2</span>。这根位于 <span class="tex">\mathfrak h</span> 内的向量称为余根。</p>
+<p><strong>一般根如何配出第 58 节的三元组？</strong> 固定非零根向量 <span class="tex">X\in\mathfrak g_\alpha</span>。对 <span class="tex">Y\in\mathfrak g_\beta</span> 和 <span class="tex">H\in\mathfrak h</span>，不变性给出</p>
+<div class="tex">(\alpha(H)+\beta(H))B(X,Y)=B([H,X],Y)+B(X,[H,Y])=0 .</div>
+<p>因此 <span class="tex">X</span> 只能与相反根空间有非零配对，同理它与 <span class="tex">\mathfrak h</span> 正交。由全代数上的非退化性，可取 <span class="tex">Y\in\mathfrak g_{-\alpha}</span> 使 <span class="tex">B(X,Y)\ne0</span>。第 56 节说明 <span class="tex">[X,Y]\in\mathfrak h</span>，而</p>
+<div class="tex">B([X,Y],H)=B(X,[Y,H])=\alpha(H)B(X,Y).</div>
+<p>故 <span class="tex">[X,Y]=B(X,Y)H_\alpha</span>。把 <span class="tex">Y</span> 乘上 <span class="tex">2/((\alpha,\alpha)B(X,Y))</span> 得 <span class="tex">f</span>，令 <span class="tex">e=X</span>、<span class="tex">h=\alpha^\vee</span>，则 <span class="tex">[e,f]=h</span>，又因 <span class="tex">\alpha(h)=2</span> 得 <span class="tex">[h,e]=2e</span> 和 <span class="tex">[h,f]=-2f</span>。所有归一化因子都由这两条要求决定。</p>
 <a class="target" id="sec-59-2"></a>
 <h2>59.2 根反射</h2>
 <p>对根 <span class="tex">\alpha</span>，定义对应反射</p>
@@ -37,6 +44,10 @@
 -
 2\frac{(\lambda,\alpha)}{(\alpha,\alpha)}\alpha.</div>
 <p>它把 <span class="tex">\alpha</span> 送到 <span class="tex">-\alpha</span>。</p>
+<p>把 <span class="tex">\lambda</span> 分解为沿 <span class="tex">\alpha</span> 的投影和正交分量。公式减去投影的两倍，因此正交分量保留，平行分量反号，做两次就回到原来的向量。也可写作 <span class="tex">s_\alpha(\lambda)=\lambda-\lambda(\alpha^\vee)\alpha</span>。在三阶无迹矩阵的根系中，把根表示为实平面 <span class="tex">x_1+x_2+x_3=0</span> 内的向量 <span class="tex">\varepsilon_i-\varepsilon_j</span>，内积与通常点积只差公共正因子。沿 <span class="tex">\varepsilon_1-\varepsilon_2</span> 的反射将 <span class="tex">(x_1,x_2,x_3)</span> 变成 <span class="tex">(x_2,x_1,x_3)</span>。于是 <span class="tex">\varepsilon_2-\varepsilon_3</span> 被送到 <span class="tex">\varepsilon_1-\varepsilon_3</span>。</p>
+<div class="diagram"><img src="figures/dialogue-9266d6dc5c4c7c1a.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 367 254&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;367&quot; height=&quot;254&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;path d=&quot;M38 129H304 M171 19V239&quot; fill=&quot;none&quot; stroke=&quot;#a1acb8&quot; stroke-width=&quot;1.3&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;path d=&quot;M171.00 129.00L273.00 129.00M265.00 125.00L273.00 129.00L265.00 133.00&quot; fill=&quot;none&quot; stroke=&quot;#ae460b&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;293&quot; y=&quot;133&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;α₁&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L222.00 40.67M214.54 45.59L222.00 40.67L221.46 49.59&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;227&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;α₁ + α₂&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L120.00 40.67M120.54 49.59L120.00 40.67L127.46 45.59&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;116&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;α₂&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L69.00 129.00M77.00 133.00L69.00 129.00L77.00 125.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;44&quot; y=&quot;133&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−α₁&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L120.00 217.33M127.46 212.41L120.00 217.33L120.54 208.41&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;103&quot; y=&quot;235&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−α₁ − α₂&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L222.00 217.33M221.46 208.41L222.00 217.33L214.54 212.41&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;232&quot; y=&quot;235&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−α₂&lt;/text&gt;&lt;circle cx=&quot;171&quot; cy=&quot;129&quot; r=&quot;3.2&quot; fill=&quot;#22354b&quot;/&gt;&lt;text x=&quot;180&quot; y=&quot;17&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;反射轴&lt;/text&gt;&lt;text x=&quot;319&quot; y=&quot;70&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;正根&lt;/text&gt;&lt;text x=&quot;319&quot; y=&quot;96&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;负根&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 4　取 <span class="tex">\alpha_1=\varepsilon_1-\varepsilon_2</span>、<span class="tex">\alpha_2=\varepsilon_2-\varepsilon_3</span>。沿竖直虚线作镜面反射，橙色根 <span class="tex">\alpha_1</span> 变号，上方两根互换。上方两根与橙色根组成第 61 节要用的一组正根。</p>
 <hr>
 <a class="target" id="sec-60"></a>
 <h1>60. Weyl 群</h1>
@@ -46,10 +57,12 @@
 <div class="tex">s_\alpha</div>
 <p>生成的有限群称为 Weyl 群，记为</p>
 <div class="tex">W.</div>
+<p>在上一节的三阶例子中，前两个坐标交换与后两个坐标交换已经能生成全部六种置换。因此这个 Weyl 群同构于 <span class="tex">S_3</span>。用图形检验时要小心，正六边形的全部对称有十二个，根反射生成的群只取其中六个。两条相邻简单根对应的反射复合为三阶旋转，连续做三次回到原处。</p>
 <a class="target" id="sec-60-2"></a>
 <h2>60.2 作用对象</h2>
 <p>Weyl 群自然作用在由根张成的实向量空间上，并置换根集合：</p>
 <div class="tex">w(\Phi)=\Phi.</div>
+<p>为什么有限个根能限制整个线性变换群？每个根反射将根集送到自身，这是根系的反射封闭性质。若某个群元素逐个固定所有根，因根张成所讨论的实向量空间，它就在整个空间上恒等。故 <span class="tex">W</span> 忠实地作用在有限集合 <span class="tex">\Phi</span> 上，是有限置换群的一个子群。仅知道有限个生成元不能推出有限性，这里还用了作用的忠实性。</p>
 <a class="target" id="sec-60-3"></a>
 <h2>60.3 李群层面的来源</h2>
 <p>设 <span class="tex">G</span> 是连通半单李群，<span class="tex">T\subseteq G</span> 是与所讨论根系对应的最大环面。</p>
@@ -61,12 +74,14 @@
 <div class="tex">Z_G(T)
 =
 \{g\in G:gt=tg\text{ 对所有 }t\in T\}.</div>
-<p>在相应条件下，Weyl 群可表示为</p>
+<p>当 <span class="tex">G</span> 是紧连通半单李群，根系取自其复化李代数和 <span class="tex">T</span> 的复化李代数时，Weyl 群可表示为</p>
 <div class="tex">W\cong N_G(T)/Z_G(T).</div>
 <p>若进一步假设 <span class="tex">G</span> 是紧连通李群，且 <span class="tex">T</span> 是最大环面，则有</p>
 <div class="tex">Z_G(T)=T.</div>
 <p>因此在这一额外假设下，上式具体成为</p>
 <div class="tex">W\cong N_G(T)/T.</div>
+<p>商掉中心化子是因为正规化子对 <span class="tex">T</span> 的共轭作用有核，恰好由逐点固定 <span class="tex">T</span> 的元素组成。在 <span class="tex">SU(2)</span> 中取 <span class="tex">T=\{\operatorname{diag}(z,\bar z):|z|=1\}</span>。与所有对角矩阵交换的群元素只能是对角矩阵。正规化 <span class="tex">T</span> 的元素还可以交换两根公共特征直线，例如 <span class="tex">\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span>。它把 <span class="tex">z</span> 换成 <span class="tex">z^{-1}</span>，平方为 <span class="tex">-I\in T</span>，所以商中恰有两个元素，与一对相反根的反射一致。</p>
+<p>不能把紧群结论直接套在任意实半单群上。例取 <span class="tex">SL(2,\mathbb R)</span> 的旋转环面 <span class="tex">SO(2)</span>。实现反演的实矩阵必须与 <span class="tex">J=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span> 反交换，解得形如 <span class="tex">\begin{pmatrix}a&amp;b\\b&amp;-a\end{pmatrix}</span>，行列式非正，不可能属于该群。圆的光滑群自同构只有恒等和反演，故这里正规化子与中心化子之商平凡，复化得到的 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 根系却有二阶 Weyl 群。</p>
 <a class="target" id="sec-61"></a>
 <h1>61. 正根、简单根与 Dynkin 图</h1>
 <p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并固定一个正根系统。</p>
@@ -76,6 +91,7 @@
 <div class="tex">\Phi=\Phi^+\sqcup\Phi^-,</div>
 <p>其中</p>
 <div class="tex">\Phi^-=-\Phi^+.</div>
+<p>取根的实张成空间上的实线性泛函 <span class="tex">\ell</span>，要求它在每个根上都非零。因为只有有限多个根，可以避开所有使某个根取零的超平面。令 <span class="tex">\ell(\alpha)&gt;0</span> 的根为正，便在每对相反根中选出一个。若两正根之和仍为根，它的 <span class="tex">\ell</span> 值也正。在三阶例子取 <span class="tex">\ell(x)=x_1-x_3</span>，正根为 <span class="tex">\varepsilon_1-\varepsilon_2,\varepsilon_2-\varepsilon_3,\varepsilon_1-\varepsilon_3</span>。</p>
 <a class="target" id="sec-61-2"></a>
 <h2>61.2 简单根</h2>
 <p>正根中不能写成两个正根之和的根称为简单根。</p>
@@ -84,6 +100,7 @@
 <p>其中</p>
 <div class="tex">r=\operatorname{rank}\mathfrak g.</div>
 <p>每个根都可以唯一写成简单根的整数线性组合，并且其系数要么全非负，要么全非正。</p>
+<p>记上一节前两根为 <span class="tex">\alpha_1,\alpha_2</span>。第三根是 <span class="tex">\alpha_1+\alpha_2</span>，所以不简单。前两根的 <span class="tex">\ell</span> 值均为一，所有正根的 <span class="tex">\ell</span> 值至少为一，故它们不可能再拆。这也说明一般情形中拆分为什么会停，每次拆分后的两根具有严格更小的正值，而可用的根只有有限多个。展开的唯一性还要使用简单根的线性无关性。</p>
 <a class="target" id="sec-61-3"></a>
 <h2>61.3 Cartan 整数</h2>
 <p>定义</p>
@@ -91,10 +108,13 @@
 =
 2\frac{(\alpha_i,\alpha_j)}{(\alpha_j,\alpha_j)}.</div>
 <p>这些整数构成 Cartan 矩阵。</p>
+<p>按本节约定，分母是第 <span class="tex">j</span> 根的长度平方，所以 <span class="tex">a_{ij}=\alpha_i(\alpha_j^\vee)</span>。在三阶例子中用通常点积算，两个长度平方都是二，互相点积为负一。公共比例因子消去，得到 <span class="tex">\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}</span>。若两根长度不同，次序就很重要。例如 <span class="tex">\alpha_1=(1,-1)</span>、<span class="tex">\alpha_2=(0,1)</span> 给 <span class="tex">a_{12}=-2</span>、<span class="tex">a_{21}=-1</span>。有的教材将余根放在第一栏，矩阵会转置。</p>
+<p>整数性也可回到三元组来理解。用第 59.1 节对 <span class="tex">\alpha_j</span> 构造的小代数作用在整个 <span class="tex">\mathfrak g</span> 上，作用取伴随表示。对 <span class="tex">\alpha_i</span> 的非零根向量，<span class="tex">h=\alpha_j^\vee</span> 的特征值正是 <span class="tex">\alpha_i(\alpha_j^\vee)</span>。第 65 节证明有限维不可约 <span class="tex">\mathfrak{sl}_2</span> 表示中 <span class="tex">h</span> 的特征值都是整数。一般有限维表示可逐次取不变子空间和商，直到各因子不可约，在适配基下算子为分块上三角，全部特征值来自这些对角块。因此这个读数也必为整数。</p>
 <a class="target" id="sec-61-4"></a>
 <h2>61.4 Dynkin 图</h2>
 <p>Dynkin 图以简单根为顶点，并根据 Cartan 整数或根之间的夹角与长度比连接边。</p>
 <p>它压缩记录了整个不可约根系的组合结构。</p>
+<p>对不同简单根，把两个 Cartan 整数相乘，得到 <span class="tex">4\cos^2\theta</span>，其中 <span class="tex">\theta</span> 是两根的夹角。因它们线性独立，这个非负整数严格小于四，只能为 <span class="tex">0,1,2,3</span>，分别对应无边、单边、双边、三重边。有多重边时箭头指向较短根。上节的等长例子给单边，第二个例子给双边并指向 <span class="tex">\alpha_2</span>。只记边数而忘了长短，就可能混淆下一节的两个系列。</p>
 <hr>
 <a class="target" id="sec-62"></a>
 <h1>62. 复单李代数的分类</h1>
@@ -115,14 +135,18 @@ D_n.</div>
 \mathfrak{sp}_{2n}(\mathbb C),</div>
 <div class="tex">D_n:
 \mathfrak{so}_{2n}(\mathbb C).</div>
+<p>采用不重复的编号时可取 <span class="tex">A_n</span> 从 <span class="tex">n=1</span> 起，<span class="tex">B_n</span> 从 <span class="tex">n=2</span> 起，<span class="tex">C_n</span> 从 <span class="tex">n=3</span> 起，<span class="tex">D_n</span> 从 <span class="tex">n=4</span> 起。低秩有 <span class="tex">B_1=C_1=A_1</span>、<span class="tex">B_2=C_2</span>、<span class="tex">D_3=A_3</span> 的同构现象，<span class="tex">D_2</span> 分裂成两个 <span class="tex">A_1</span>。这里的等号表示同构类型相同。</p>
+<p>维数也可直接查。无迹条件从 <span class="tex">(n+1)^2</span> 扣去一维，反对称矩阵只数严格上三角元。辛代数取标准交替矩阵 <span class="tex">\begin{pmatrix}0&amp;I\\-I&amp;0\end{pmatrix}</span> 时，分块为 <span class="tex">\begin{pmatrix}P&amp;Q\\R&amp;-P^{\mathsf T}\end{pmatrix}</span>，其中 <span class="tex">Q,R</span> 对称。故四个系列依次有维数 <span class="tex">n(n+2),n(2n+1),n(2n+1),n(2n-1)</span>。从 <span class="tex">n=3</span> 起，<span class="tex">B_n,C_n</span> 同维同秩而长短根分布不同，维数不能完成分类。</p>
 <a class="target" id="sec-62-2"></a>
 <h2>62.2 例外型</h2>
 <p>另有五个例外型：</p>
 <div class="tex">G_2,\quad F_4,\quad E_6,\quad E_7,\quad E_8.</div>
+<p>看最小的例外型 <span class="tex">G_2</span>。选短根在前，长根长度平方是短根的三倍，夹角 <span class="tex">150^\circ</span>。按第 61.3 节约定得 <span class="tex">a_{12}=-1</span>、<span class="tex">a_{21}=-3</span>，图上是三重边。六个正根以简单根为坐标分别是 <span class="tex">(1,0),(0,1),(1,1),(2,1),(3,1),(3,2)</span>。连同六个负根和二维 Cartan 子代数，利用复半单代数根空间均为一维，得到维数十四。这是对已知根表的核算，完整的分类还要证明不再有其他连通图。</p>
 <a class="target" id="sec-62-3"></a>
 <h2>62.3 分类结论</h2>
 <p>有限维复半单李代数是有限多个复单李代数的直和。</p>
 <p>因此 Dynkin 图给出了有限维复半单李代数的分类编码。</p>
+<p>若 <span class="tex">\mathfrak g=\mathfrak g_1\oplus\mathfrak g_2</span> 为两个单理想的直和，来自不同因子的元素彼此括号为零。分别选 Cartan 子代数再取直和，每个因子的根延拓到另一因子时取零。Killing 型在两因子之间也为零，因而跨因子的简单根之间没有边。读图时先分连通分支，再识别各分支的类型。例如两个互不相连的单顶点给出 <span class="tex">\mathfrak{sl}_2(\mathbb C)\oplus\mathfrak{sl}_2(\mathbb C)</span>，而用一条单边连起来就变成 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span>，维数由六变为八。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-roots" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-roots">A₂ 根系与 Weyl 反射</option></select>

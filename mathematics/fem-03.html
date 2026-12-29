@@ -14,7 +14,9 @@
    <aside><details open><summary>有限元方法 · 7 篇</summary><div><a class="item " href="fem-00.html"><span>有限元方法：从弱形式到数值实现</span></a><a class="item " href="fem-01.html"><span>1. 有限元方法要解决什么问题</span><i>实验</i></a><a class="item here" href="fem-03.html"><span>3. 从强形式推导弱形式</span><i>实验</i></a><a class="item " href="fem-06.html"><span>6. 一维分片线性有限元空间</span><i>实验</i></a><a class="item " href="fem-08.html"><span>8. 一个完整的三单元例子</span><i>实验</i></a><a class="item " href="fem-11.html"><span>11. 后续章节目录</span><i>实验</i></a><a class="item " href="fem-12.html"><span>12. 第一阶段总结</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　<a href="fem.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h2>3. 从强形式推导弱形式</h2>
+   <a class="target" id="sec-3"></a>
+<h2>3. 从强形式推导弱形式</h2>
+<a class="target" id="sec-3-1"></a>
 <h3>3.1 试验函数</h3>
 <p>暂时取任意函数</p>
 <div class="tex">v\in C^1([0,L])</div>
@@ -28,6 +30,12 @@ v(L)=0.</div>
 <div class="tex">\int_0^L -u''(x)v(x)\,dx
 =
 \int_0^L f(x)v(x)\,dx.</div>
+<p>先只做一次检验。若在 <span class="tex">[0,1]</span> 上有一个连续残量 <span class="tex">r(x)=x-1/2</span>，它的积分为零，但它显然没有处处为零。甚至选一个端点为零的对称函数 <span class="tex">v(x)=x(1-x)</span>，也因左右抵消而得到 <span class="tex">\int_0^1rv\,dx=0</span>。只改一下试验方向，取 <span class="tex">v(x)=x(1-x)(x-1/2)</span>，就有</p>
+<div class="tex">\int_0^1 r(x)v(x)\,dx
+=\int_0^1 x(1-x)(x-1/2)^2\,dx=\frac1{120}&gt;0.</div>
+<p>同一个残量在第一种检验下被漏掉，第二种检验却发现了它。</p>
+<p>所以弱形式中“对每一个”十分关键。若连续残量在某个内点为正，就存在整个小区间 <span class="tex">(a,b)</span> 使它为正。取 <span class="tex">v(x)=(x-a)^2(b-x)^2</span> 在该区间内成立，外面延为零。这是一个两端值为零的 <span class="tex">C^1</span> 函数，且 <span class="tex">\int rv&gt;0</span>。负值也能用同样办法排除。由此可知，连续残量若对所有这样的试验函数都积分为零，就只能处处为零。</p>
+<a class="target" id="sec-3-2"></a>
 <h3>3.2 分部积分</h3>
 <p>由一维分部积分公式，</p>
 <div class="tex">\int_0^L -u''(x)v(x)\,dx
@@ -43,6 +51,19 @@ v(L)=0.</div>
 =
 \int_0^L f(x)v(x)\,dx.</div>
 <p>这一步把未知函数 <span class="tex">u</span> 上的最高导数阶数从二阶降低到一阶。</p>
+<p><strong>负号到底去了哪里？</strong> 先设 <span class="tex">u\in C^2([0,L])</span>。从乘积法则</p>
+<div class="tex">(u'v)'=u''v+u'v'</div>
+<p>解出 <span class="tex">-u''v=u'v'-(u'v)'</span>。积分以后，最后一项由微积分基本定理给出 <span class="tex">-u'(L)v(L)+u'(0)v(0)</span>。两个端点符号相反，前面的负号已经同时作用到两端。取 <span class="tex">L=1</span>、<span class="tex">u=x(1-x)/2</span>、<span class="tex">v=x</span> 做一次不会把边界项消掉的检查，</p>
+<div class="tex">\int_0^1 -u''x\,dx=\frac12,\qquad
+\int_0^1 u'\,dx=0,\qquad -[u'x]_0^1=\frac12 .</div>
+<p>这里特意暂时放宽了 <span class="tex">v(1)=0</span> 的要求。若忘记边界项，等号右边就只剩零。</p>
+<p>再看折线 <span class="tex">w</span>。设它连续，在 <span class="tex">[0,1]</span> 和 <span class="tex">[1,2]</span> 上的斜率分别为 <span class="tex">s_1,s_2</span>。对任意两端为零的 <span class="tex">C^1</span> 试验函数，分段积分给出</p>
+<div class="tex">\int_0^2 w'v'\,dx=s_1(v(1)-v(0))+s_2(v(2)-v(1))=(s_1-s_2)v(1).</div>
+<p>于是折点两侧的斜率差被读出来了。若用分布语言，<span class="tex">-\!w''</span> 在这里就是 <span class="tex">(s_1-s_2)\delta_1</span>，其中 <span class="tex">\delta_1</span> 对试验函数取值为 <span class="tex">v(1)</span>。这条等式也说明为什么不能把分段二阶导数全为零当成完整的二阶导数。</p>
+<div class="diagram"><img src="figures/dialogue-91a5a75a5e4634ed.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 205&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;400&quot; height=&quot;205&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;path d=&quot;M32 140H368M200 140V50&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.3&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;path d=&quot;M40 140L200 44&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M200 44L360 140&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;text x=&quot;99&quot; y=&quot;65&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;s₁ = 1&lt;/text&gt;&lt;text x=&quot;301&quot; y=&quot;65&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;s₂ = −1&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;26&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;w(1) = 1&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;119&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;&lt;/text&gt;&lt;text x=&quot;40&quot; y=&quot;161&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;circle cx=&quot;40&quot; cy=&quot;140&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;200&quot; y=&quot;161&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;circle cx=&quot;200&quot; cy=&quot;44&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;360&quot; y=&quot;161&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;2&lt;/text&gt;&lt;circle cx=&quot;360&quot; cy=&quot;140&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;200&quot; y=&quot;190&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;左斜率 − 右斜率 = 2&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 1　这条折线在两端为零。两侧分别积分后，折点贡献 <span class="tex">2v(1)</span>，正负号由公共端点所在的位置决定。</p>
+<a class="target" id="sec-3-3"></a>
 <h3>3.3 为什么可以要求试验函数在边界为零</h3>
 <p>原问题规定未知函数在 <span class="tex">x=0</span> 和 <span class="tex">x=L</span> 处取固定值零。允许的未知函数变化不能改变这些固定边界值，因此变化方向 <span class="tex">v</span> 必须满足</p>
 <div class="tex">v(0)=v(L)=0.</div>
@@ -54,6 +75,13 @@ v(L)=0.</div>
 \qquad
 u_\varepsilon(L)=u(L)+\varepsilon v(L).</div>
 <p>为了让每个 <span class="tex">u_\varepsilon</span> 仍满足齐次 Dirichlet 条件，必须要求 <span class="tex">v(0)=v(L)=0</span>。</p>
+<p>再把右端松开，看看推导中哪里会改变。设左端仍固定 <span class="tex">u(0)=0</span>，右端改为给定 <span class="tex">u'(L)=q</span>。此时允许 <span class="tex">v(0)=0</span> 而 <span class="tex">v(L)</span> 任意，分部积分后把右端项移到右边，得到</p>
+<div class="tex">\int_0^L u'v'\,dx=\int_0^L fv\,dx+qv(L).</div>
+<p>若此时也强行令 <span class="tex">v(L)=0</span>，给定的 <span class="tex">q</span> 就完全消失，方程根本分辨不出右端用了多大的力。取 <span class="tex">f=0</span>，真实解是 <span class="tex">u(x)=qx</span>，代入左边恰好给 <span class="tex">q(v(L)-v(0))</span>。</p>
+<p>还有一种常见情形是右端连着弹簧。给定 <span class="tex">\kappa\ge0</span> 和 <span class="tex">q</span>，边界条件为 <span class="tex">u'(L)+\kappa u(L)=q</span>。把 <span class="tex">u'(L)=q-\kappa u(L)</span> 代回，得到</p>
+<div class="tex">\int_0^L u'v'\,dx+\kappa u(L)v(L)=\int_0^L fv\,dx+qv(L).</div>
+<p>这就是 Robin 条件。已知力进入载荷，随位移变化的弹簧力进入双线性形式。固定值的 Dirichlet 条件则直接限制允许的函数。这三种条件在矩阵里出现的位置由同一次分部积分决定。</p>
+<a class="target" id="sec-3-4"></a>
 <h3>3.4 正式的弱形式</h3>
 <p>定义 Sobolev 空间</p>
 <div class="tex">H^1(0,L)
@@ -80,6 +108,14 @@ w(0)=0,\ w(L)=0
 =
 \int_0^L f(x)v(x)\,dx.
 }</div>
+<p>先把定义里的两个难点拆开。<span class="tex">L^2(0,L)</span> 把仅在零测集上不同的函数视为同一个元素，要求 <span class="tex">\int_0^L|w|^2\,dx&lt;\infty</span>。若存在 <span class="tex">g\in L^2(0,L)</span>，对一切在开区间内光滑且具有紧支集的 <span class="tex">\psi</span> 都满足</p>
+<div class="tex">\int_0^L w\psi'\,dx=-\int_0^L g\psi\,dx,</div>
+<p>就称 <span class="tex">g</span> 是 <span class="tex">w</span> 的一阶弱导数，记作 <span class="tex">w'</span>。负号与第 3.2 节分部积分的负号同源。这里紧支集保证靠近区间两端时 <span class="tex">\psi</span> 已经为零，因此弱导数的定义本身没有施加 <span class="tex">w</span> 的边界条件。</p>
+<p>若把一个函数在单点的值随意改掉，它的积分不会改变，凭什么还能问 <span class="tex">w(0)</span>？在一维，每个 <span class="tex">H^1</span> 元素都有唯一的绝对连续代表 <span class="tex">\widetilde w</span>，满足</p>
+<div class="tex">\widetilde w(y)-\widetilde w(x)=\int_x^y w'(s)\,ds,\qquad 0\le x\le y\le L.</div>
+<p>边界条件说的是这支代表在端点的值。比如把恒零函数在左端的人为记录改成七，得到的仍是同一个 Sobolev 元素，左端迹仍然是零。第 11.1 节会证明这种代表如何得到。</p>
+<p>从这里起，讨论积分形式时取 <span class="tex">f\in L^2(0,L)</span> 即已足够。若 <span class="tex">u,v\in H_0^1(0,L)</span>，则 <span class="tex">u'v'</span> 和 <span class="tex">fv</span> 各是两个平方可积函数的乘积，由 Cauchy–Schwarz 不等式都可积。公式的两边现在对声明的整个空间都有意义。</p>
+<a class="target" id="sec-3-5"></a>
 <h3>3.5 双线性形式与线性泛函</h3>
 <p>令</p>
 <div class="tex">V=H_0^1(0,L).</div>
@@ -103,13 +139,29 @@ a(u,v)=\ell(v)
 \text{对每一个 }v\in V.
 }</div>
 <p>这里的简写是在 <span class="tex">V</span>、<span class="tex">a</span> 和 <span class="tex">\ell</span> 已经完整定义以后使用的。</p>
+<p>为什么要保留两个输入位置？把 <span class="tex">w</span> 固定，<span class="tex">v\mapsto a(w,v)</span> 给出一个数值随检验方向改变的线性泛函。把这个操作本身记为 <span class="tex">A:V\to V^*</span>，即 <span class="tex">(Aw)(v)=a(w,v)</span>，其中 <span class="tex">V^*</span> 是 <span class="tex">V</span> 的连续线性泛函空间。在 <span class="tex">V</span> 上暂用斜率范数 <span class="tex">\|v\|_V=(\int_0^L|v'|^2\,dx)^{1/2}</span>。若这个量为零，绝对连续代表为常数，再由端点条件得到零函数。</p>
+<p>由 <span class="tex">v(x)=\int_0^xv'(s)\,ds</span> 和 Cauchy–Schwarz 不等式，</p>
+<div class="tex">|v(x)|\le\sqrt{x}\,\|v\|_V,\qquad
+\|v\|_{L^2(0,L)}\le L\|v\|_V.</div>
+<p>因此 <span class="tex">|a(w,v)|\le\|w\|_V\|v\|_V</span>，<span class="tex">|\ell(v)|\le L\|f\|_{L^2(0,L)}\|v\|_V</span>。这也验证了两边都是连续泛函。等式 <span class="tex">Au=\ell</span> 表示两个泛函在每个输入上给出同一个数。到了第 5 章，分别把一组基送进去，就能把这些数排成向量。</p>
+<a class="target" id="sec-3-6"></a>
 <h3>3.6 强解一定是弱解吗</h3>
 <p>假设 <span class="tex">u\in C^2([0,L])</span> 是强解，并且 <span class="tex">u(0)=u(L)=0</span>。对任意 <span class="tex">v\in H_0^1(0,L)</span>，通过分部积分公式的 Sobolev 版本，可以得到</p>
 <div class="tex">a(u,v)=\ell(v).</div>
 <p>因此，在足够正则的条件下，强解是弱解。</p>
 <p>反方向需要额外正则性结论。弱解本身只保证一阶弱导数平方可积，并不由定义直接保证二阶经典导数存在。</p>
+<p>在本模型中可以把两个方向都说得更具体。若 <span class="tex">u\in C^2([0,L])</span>，一般的 <span class="tex">v\in H_0^1(0,L)</span> 虽未必处处可导，但其绝对连续代表与 <span class="tex">u'</span> 的乘积仍绝对连续，导数几乎处处等于 <span class="tex">u''v+u'v'</span>。用微积分基本定理积分，并代入两端的零迹，就得到上面的弱形式。</p>
+<p>反过来，若已知弱形式，先只取紧支集光滑试验函数。由弱导数的定义，<span class="tex">u'</span> 的弱导数为 <span class="tex">-f</span>。若 <span class="tex">f\in L^2</span>，这说明 <span class="tex">u</span> 有平方可积的二阶弱导数，记为 <span class="tex">u\in H^2(0,L)</span>。若 <span class="tex">f</span> 还连续，那么 <span class="tex">u'(x)=C-\int_0^x f(s)\,ds</span> 有连续的一阶导数，故选取适当代表后 <span class="tex">u</span> 是本课所说的经典解。</p>
+<p>若在 <span class="tex">[0,2]</span> 上取 <span class="tex">f=1</span> 于 <span class="tex">(0,1)</span>、<span class="tex">f=0</span> 于 <span class="tex">(1,2)</span>，两端固定为零，分段求解可得</p>
+<div class="tex">u(x)=\begin{cases}
+3x/4-x^2/2,&amp;0\le x\le1,\\
+(2-x)/4,&amp;1\le x\le2.
+\end{cases}</div>
+<p>两段在 <span class="tex">x=1</span> 处的值都是 <span class="tex">1/4</span>，一阶导数都是 <span class="tex">-1/4</span>，分段积分时内部边界项相消，所以它是弱解。二阶导数左右却分别为 <span class="tex">-1,0</span>，不满足 <span class="tex">C^2</span> 要求。改动载荷在单点的取值也无法消除这个跳跃。</p>
 <hr>
+<a class="target" id="sec-4"></a>
 <h2>4. 弱问题的能量解释</h2>
+<a class="target" id="sec-4-1"></a>
 <h3>4.1 能量泛函</h3>
 <p>定义泛函</p>
 <div class="tex">J:V\longrightarrow\mathbb R</div>
@@ -124,6 +176,12 @@ a(u,v)=\ell(v)
 -
 \int_0^L f(x)w(x)\,dx.</div>
 <p>第一项可以理解为变形能或平滑代价，第二项可以理解为外力所做的功。</p>
+<p>先把允许的形状缩小到一条直线上。沿用第 0 章的 <span class="tex">[0,1]</span> 和 <span class="tex">\psi(x)=x(1-x)</span>，取 <span class="tex">f=1</span>，只许改变振幅 <span class="tex">t</span>，令 <span class="tex">w=t\psi</span>。代入刚才算过的两个积分，</p>
+<div class="tex">J(t\psi)=\frac{t^2}{6}-\frac{t}{6}
+=\frac16\left(t-\frac12\right)^2-\frac1{24}.</div>
+<p>线从水平位置向下稍动一点，外力做功随 <span class="tex">t</span> 一次增长，斜率带来的代价随 <span class="tex">t^2</span> 增长。因此一开始总能使能量下降。继续拉到 <span class="tex">t=1</span>，两项正好抵消，能量又回到零。最低点在 <span class="tex">t=1/2</span>，这时外力多做一点功，恰好被新增的变形能抵消。</p>
+<p>为什么只试一种形状就恰好猜中了这个问题的解？对 <span class="tex">\psi/2</span> 求两次导数，得到 <span class="tex">-1</span>，两端也为零。换成 <span class="tex">f=x</span>，同一族形状的二阶导数始终是常数，振幅怎么改都无法逐点满足方程。下一节要把“沿这一条直线最低”加强到“沿每一个允许的方向都最低”。</p>
+<a class="target" id="sec-4-2"></a>
 <h3>4.2 一阶变分</h3>
 <p>固定 <span class="tex">w,v\in V</span>，定义实变量函数</p>
 <div class="tex">g:\mathbb R\longrightarrow\mathbb R,
@@ -150,6 +208,14 @@ g(\varepsilon)
 \qquad
 \text{对每一个 }v\in V.</div>
 <p>这正是弱形式。</p>
+<p>展开式中有一步值得拆开。一次项原来是</p>
+<div class="tex">\frac{\varepsilon}{2}\bigl(a(w,v)+a(v,w)\bigr)-\varepsilon\ell(v).</div>
+<p>本题的 <span class="tex">a</span> 对称，括号里两项才可以合并。如果双线性形式含有 <span class="tex">\int w'v</span> 这样的输运项，交换两个输入通常会改变结果。直接对 <span class="tex">a(w,w)/2</span> 求导只能取出对称部分，用这个办法写能量可能丢掉原方程中的项。</p>
+<p>设 <span class="tex">r=a(w,v)-\ell(v)</span>。若 <span class="tex">r\ne0</span>，则 <span class="tex">v\ne0</span>，沿这个方向选 <span class="tex">\varepsilon=-r/a(v,v)</span>，准确的能量变化为</p>
+<div class="tex">\varepsilon r+\frac{\varepsilon^2}{2}a(v,v)=-\frac{r^2}{2a(v,v)}&lt;0.</div>
+<p>取上述步长的任意介于零和一之间的倍数也能下降。因此只需找到一个检验失败的方向，就能否定局部极小性。</p>
+<p>这里还可以看清“一阶”的含义。任给增量 <span class="tex">z\in V</span>，减掉线性项 <span class="tex">a(w,z)-\ell(z)</span> 后，余量恰为 <span class="tex">\|z\|_V^2/2</span>。用 <span class="tex">\|z\|_V</span> 去除再令其趋于零，结果与方向无关。因此这一阶变分给出了连续线性近似，即 Fréchet 导数。</p>
+<a class="target" id="sec-4-3"></a>
 <h3>4.3 弱解为什么是唯一极小点</h3>
 <p>假设 <span class="tex">u\in V</span> 满足弱形式。任取 <span class="tex">w\in V</span>，令</p>
 <div class="tex">e=w-u\in V.</div>
@@ -171,8 +237,12 @@ J(w)
 \geq 0.</div>
 <p>如果等号成立，则 <span class="tex">e'=0</span> 几乎处处成立，所以 <span class="tex">e</span> 几乎处处等于常数。又因为 <span class="tex">e\in H_0^1(0,L)</span>，其两个端点迹为零，因此该常数为零，进而 <span class="tex">w=u</span>。</p>
 <p>所以弱解是 <span class="tex">J</span> 在 <span class="tex">V</span> 上的唯一极小点。</p>
+<p>把上式看成一把量误差的尺。取 <span class="tex">v=u</span> 得 <span class="tex">a(u,u)=\ell(u)</span>，于是 <span class="tex">J(u)=-\ell(u)/2</span>。以刚才的单位区间为例，<span class="tex">u=x(1-x)/2</span> 给出 <span class="tex">J(u)=-1/24</span>。如果交上一条水平线 <span class="tex">w=0</span>，能量差为 <span class="tex">1/24</span>。直接积分也得到 <span class="tex">\int_0^1|u'|^2=1/12</span>，正好是能量差的两倍。</p>
+<p>这里所证的结论有一个前提，已经有 <span class="tex">u</span> 满足弱问题。仅仅知道下界还不能保证下界取得，例如实函数 <span class="tex">e^t</span> 的下确界是零，却没有有限的 <span class="tex">t</span> 使它取零。在当前模型中可先用第 2 章的积分公式构造解。在更一般的空间里，第 11.2 节会用强制性和完备性解决存在问题。</p>
 <hr>
+<a class="target" id="sec-5"></a>
 <h2>5. Galerkin 离散化</h2>
+<a class="target" id="sec-5-1"></a>
 <h3>5.1 有限维子空间</h3>
 <p>选择有限维线性子空间</p>
 <div class="tex">V_h\subseteq V=H_0^1(0,L).</div>
@@ -185,6 +255,11 @@ a(u_h,v_h)=\ell(v_h)
 \text{对每一个 }v_h\in V_h.
 }</div>
 <p>连续弱问题允许所有 <span class="tex">v\in V</span> 作为试验函数；离散弱问题只允许 <span class="tex">v_h\in V_h</span>。这正是两者的核心差异。</p>
+<p>在 <span class="tex">[0,2]</span> 上取 <span class="tex">f=1</span>，把允许的曲线限制为两段直线，在 <span class="tex">x=1</span> 处连接。令 <span class="tex">\psi(x)=\min(x,2-x)</span>，于是 <span class="tex">V_h=\{c\psi:c\in\mathbb R\}</span>。逐段计算，左半斜率为一，右半斜率为负一，图形面积为一，故</p>
+<div class="tex">a(\psi,\psi)=2,\qquad \ell(\psi)=1,\qquad J(c\psi)=c^2-c .</div>
+<p>求极小点给出 <span class="tex">c=1/2</span>。换一种做法，把 <span class="tex">c\psi</span> 代入弱问题，只检验方向 <span class="tex">\psi</span>，也得到 <span class="tex">2c=1</span>。前一种叫 Ritz 极小化，后一种就是此处的 Galerkin 方程。两种算法在这里相遇，靠的是第 4 章的对称正定结构。</p>
+<p>精确解 <span class="tex">x(2-x)/2</span> 在 <span class="tex">x=1/2</span> 处为 <span class="tex">3/8</span>，折线只有 <span class="tex">1/4</span>。能否把中点高度调大一些来弥补？这样做确实能改善某个点，但 <span class="tex">J(c\psi)-J(\psi/2)=(c-1/2)^2</span>，总能量反而升高。想在保持最佳能量的意义下改进解，需要增加新的形状，例如在半点再设一个节点。</p>
+<a class="target" id="sec-5-2"></a>
 <h3>5.2 基函数与坐标</h3>
 <p>设</p>
 <div class="tex">\dim V_h=N.</div>
@@ -197,6 +272,10 @@ a(u_h,v_h)=\ell(v_h)
 =
 \sum_{j=1}^N U_j\varphi_j.</div>
 <p>函数 <span class="tex">u_h</span> 是 <span class="tex">V_h</span> 的元素；向量 <span class="tex">U</span> 是 <span class="tex">u_h</span> 相对于所选基的坐标。二者不是同一个对象。</p>
+<p>仍用上一节的一维空间。若取基 <span class="tex">\psi</span>，解的坐标为 <span class="tex">1/2</span>。若把基换成 <span class="tex">\eta=2\psi</span>，同一解的坐标变成 <span class="tex">1/4</span>。从方程也能看出来，</p>
+<div class="tex">a(\eta,\eta)=8,\qquad \ell(\eta)=2,\qquad 8\widehat U=2 .</div>
+<p>左边的系数放大四倍，因为试探函数和试验函数各出现一次。右边只放大两倍。重构以后 <span class="tex">\widehat U\eta=\psi/2</span>。因此比较两次计算时，先确认所用基和自由度顺序，再对照同一位置的函数值。</p>
+<a class="target" id="sec-5-3"></a>
 <h3>5.3 从“对所有试验函数”化为有限个方程</h3>
 <p>因为映射</p>
 <div class="tex">v_h\longmapsto a(u_h,v_h)-\ell(v_h)</div>
@@ -213,6 +292,11 @@ a(u_h,v_h)=\ell(v_h)
 =
 \ell(\varphi_i),
 \qquad i\in\{1,\ldots,N\}.</div>
+<p>具体写出这一步可以排除一种误会。令 <span class="tex">R(v)=\ell(v)-a(u_h,v)</span>，取任意实数 <span class="tex">c_i</span>，则</p>
+<div class="tex">R\left(\sum_{i=1}^N c_i\varphi_i\right)=\sum_{i=1}^N c_iR(\varphi_i).</div>
+<p>右边每项都等于零，才能推出任意组合也通过检验。只验一次 <span class="tex">v_h=u_h</span> 就不够。举例说，取 <span class="tex">u_h=0</span> 总能通过这一次检验，即便 <span class="tex">f=1</span>、每个内部帽函数对应的右端都严格为正。</p>
+<p>在第 5.1 节的网格上还可以找一个空间以外的方向。在 <span class="tex">[0,1]</span> 取 <span class="tex">v=x(1-x)</span>，在 <span class="tex">[1,2]</span> 取零。它连续、分片光滑、两端为零。由于左段 <span class="tex">u_h'=1/2</span>，有 <span class="tex">a(u_h,v)=(v(1)-v(0))/2=0</span>，而 <span class="tex">\ell(v)=1/6</span>。这个方向在旧单元内部鼓起来，原来那一个自由度无法表达它。</p>
+<a class="target" id="sec-5-4"></a>
 <h3>5.4 刚度矩阵与载荷向量</h3>
 <p>定义矩阵</p>
 <div class="tex">K\in\mathbb R^{N\times N}</div>
@@ -229,6 +313,11 @@ a(u_h,v_h)=\ell(v_h)
 <p>于是离散弱问题的矩阵表示为</p>
 <div class="tex">\boxed{KU=F.}</div>
 <p>矩阵 <span class="tex">K</span> 是双线性形式 <span class="tex">a</span> 相对于基 <span class="tex">\{\varphi_i\}_{i=1}^N</span> 的矩阵表示。线性方程组不是有限元方法的起点，而是完成弱形式和空间离散以后得到的坐标表示。</p>
+<p>把第 <span class="tex">i</span> 个检验方程横着读。先固定用来检验的 <span class="tex">\varphi_i</span>，再问第 <span class="tex">j</span> 个未知量增加一单位会使方程左端改变多少。这个改变量就是第 <span class="tex">i</span> 行第 <span class="tex">j</span> 列。若再取 <span class="tex">v_h=\sum_i Y_i\varphi_i</span>，全部检验结果便压成</p>
+<div class="tex">a(u_h,v_h)=Y^{\mathsf T}KU,\qquad \ell(v_h)=Y^{\mathsf T}F.</div>
+<p>这里 <span class="tex">Y</span> 表示检验坐标列向量。只要检验基和试探基的导数在任何单元内部都不同时非零，对应的刚度项就为零。于是装配时只需遍历共同出现过的节点对。</p>
+<p>对称性容易掩盖行列写反的错误。试在 <span class="tex">[0,1]</span> 上用局部函数 <span class="tex">N_1=1-x,N_2=x</span> 算 <span class="tex">b(w,v)=\int_0^1 w'v\,dx</span>。第一行第二列是 <span class="tex">b(N_2,N_1)=1/2</span>，第二行第一列是 <span class="tex">b(N_1,N_2)=-1/2</span>。这两个数正好能检查程序把导数放在了哪一个输入上。</p>
+<a class="target" id="sec-5-5"></a>
 <h3>5.5 矩阵的对称正定性</h3>
 <p>由</p>
 <div class="tex">a(w,v)=a(v,w),</div>
@@ -248,6 +337,8 @@ a(z_h,z_h)
 &gt;0.</div>
 <p>最后一个严格不等式使用了 <span class="tex">z_h\in H_0^1(0,L)</span>：如果导数几乎处处为零，则 <span class="tex">z_h</span> 是常数，而零边界迹迫使该常数为零。</p>
 <p>所以 <span class="tex">K</span> 是对称正定矩阵，线性方程组 <span class="tex">KU=F</span> 有唯一解。</p>
+<p>把证明倒过来读，能得到两个排查奇异矩阵的办法。如果误把同一个基函数列了两遍，取系数一正一负，非零坐标就能拼出零函数。若节点基没有重复，却把两端都放开，令所有节点取同一个非零值，可以拼出非零常数函数，其斜率处处为零。前者破坏线性无关性，后者使能量无法区分相差常数的解。</p>
+<p>在当前假设下若 <span class="tex">KZ=0</span>，左乘 <span class="tex">Z^{\mathsf T}</span> 立刻推出 <span class="tex">Z=0</span>。有限维方阵单射即满射，所以每个 <span class="tex">F</span> 都有解。这个推理中最后一句用到了有限维性，推广到无限维时还要另外证明值域填满整个目标空间。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-weak" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-weak">弱形式与试探函数</option><option value="function-spaces">函数空间包含关系</option></select>

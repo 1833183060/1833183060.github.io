@@ -18,7 +18,7 @@
 <h1>27.0.1 第27讲：Chern 联络与 Hermitian 曲率</h1>
    <a class="target" id="sec-27-0-2"></a>
 <h2>27.0.2 本讲所需的全纯向量丛、全纯局部框架与 <span class="tex">\bar\partial_E</span></h2>
-<p>设 <span class="tex">M</span> 是复流形。秩 <span class="tex">r</span> 的全纯向量丛是复向量丛</p>
+<p>设 <span class="tex">M</span> 是复流形。秩为 <span class="tex">r</span> 的全纯向量丛是复向量丛</p>
 <div class="tex">\pi:E\to M</div>
 <p>并具有开覆盖 <span class="tex">\{U_\alpha\}</span> 与纤维复线性的局部平凡化</p>
 <div class="tex">\Phi_\alpha:
@@ -32,7 +32,7 @@ U_\alpha\cap U_\beta
 GL(r,\mathbb C)</div>
 <p>全纯。</p>
 <p>在 <span class="tex">U_\alpha</span> 上，令 <span class="tex">e_{\alpha,1},\dots,e_{\alpha,r}</span> 为平凡化 <span class="tex">\Phi_\alpha</span> 下对应 <span class="tex">\mathbb C^r</span> 标准基的局部截面。它们称为全纯局部框架。</p>
-<p>任意光滑截面 <span class="tex">s\in\Gamma^\infty(U_\alpha,E)</span> 唯一写成</p>
+<p>任意光滑截面 <span class="tex">s\in\Gamma^\infty(U_\alpha,E)</span> 都可以唯一地写成</p>
 <div class="tex">s
 =
 \sum_{a=1}^r
@@ -43,13 +43,13 @@ s_\alpha^a e_{\alpha,a},</div>
 \sum_{a=1}^r
 (\bar\partial s_\alpha^a)
 \otimes e_{\alpha,a}.</div>
-<p>在重叠区域上，若列向量系数满足</p>
+<p>在重叠区域上，若由系数组成的列向量满足</p>
 <div class="tex">s_\alpha=g_{\alpha\beta}s_\beta,</div>
 <p>则由乘积法则以及 <span class="tex">\bar\partial g_{\alpha\beta}=0</span>，</p>
 <div class="tex">\bar\partial s_\alpha
 =
 g_{\alpha\beta}\bar\partial s_\beta.</div>
-<p>所以局部表达在重叠区域一致，定义全局映射</p>
+<p>因此，各个局部表达式在重叠区域上一致，从而定义了全局映射</p>
 <div class="tex">\boxed{
 \bar\partial_E:
 \Gamma^\infty(M,E)
@@ -87,6 +87,9 @@ M,
 <div class="tex">\boxed{
 \bar\partial_E^2=0.
 }</div>
+<p><strong>为什么在全纯框架里只对系数做 <span class="tex">\bar\partial</span>？</strong> 把局部框架排成一行 <span class="tex">e=(e_1,\ldots,e_r)</span>，截面写成 <span class="tex">s=eu</span>，<span class="tex">u</span> 是由光滑复值函数组成的列向量。换一组全纯框架 <span class="tex">e'=eB</span>，其中 <span class="tex">B</span> 是取值于 <span class="tex">GL(r,\mathbb C)</span> 的全纯矩阵函数。由 <span class="tex">eu=e'u'</span> 得 <span class="tex">u=Bu'</span>，于是</p>
+<div class="tex">\bar\partial u=(\bar\partial B)u'+B\bar\partial u'=B\bar\partial u'.</div>
+<p>这正好是同一个丛值形式所需的换基关系。把 <span class="tex">\bar\partial</span> 换成 <span class="tex">d</span> 就多出 <span class="tex">(dB)u'</span>，一般不消失。联络的局部表达式必须把框架本身的变化也计入。</p>
 <a class="target" id="sec-27-1-1"></a>
 <h2>27.1.1 复向量丛联络的定义</h2>
 <p>设 <span class="tex">\pi:E\to M</span> 是复向量丛。</p>
@@ -98,7 +101,7 @@ M,
 M,
 T^*M^{\mathbb C}\otimes_{\mathbb C}E
 \right).</div>
-<p>复向量丛联络定义为复线性映射</p>
+<p>复向量丛上的联络定义为复线性映射</p>
 <div class="tex">\boxed{
 \nabla:
 \Gamma^\infty(M,E)
@@ -113,13 +116,17 @@ df\otimes s
 +
 f\,\nabla s.
 }</div>
-<p>这里 <span class="tex">df</span> 是复值光滑 <span class="tex">1</span>-形式，因此属于复化余切丛的光滑截面。</p>
+<p>这里 <span class="tex">df</span> 是复值光滑 <span class="tex">1</span>-形式，因此是复化余切丛的光滑截面。</p>
+<p><strong>在一个平凡线丛上也会遇到这个问题。</strong> 取底空间为 <span class="tex">\mathbb C</span>，常框架 <span class="tex">e(z)=(z,1)</span>。规定 <span class="tex">\nabla e=0</span>。同一个截面 <span class="tex">s=e</span> 在新框架 <span class="tex">e'=e^z e</span> 中的系数为 <span class="tex">e^{-z}</span>。若只求系数的导数，就会读到 <span class="tex">-e^{-z}dz</span>，似乎原本不动的截面突然动了。真正计算时，</p>
+<div class="tex">\nabla e'=dz\otimes e',\qquad
+\nabla s=(-e^{-z}dz)\otimes e'+e^{-z}dz\otimes e'=0.</div>
+<p>两项抵消，结果与选用哪一组框架无关。把这个丛值一形式作用于某个切向量，才得到沿那个方向的协变导数。</p>
 <a class="target" id="sec-27-2-1"></a>
 <h2>27.2.1 Chern 联络</h2>
 <p>设 <span class="tex">\pi:E\to M</span> 是全纯向量丛，并设 <span class="tex">h</span> 是光滑 Hermitian 度量；对每个 <span class="tex">p\in M</span>，</p>
 <div class="tex">h_p:E_p\times E_p\to\mathbb C</div>
 <p>对第一变量复线性、对第二变量共轭线性。</p>
-<p>Chern 联络定理断言：存在唯一联络</p>
+<p>Chern 联络定理断言：存在唯一的联络</p>
 <div class="tex">\nabla:
 \Gamma^\infty(M,E)
 \to
@@ -129,9 +136,9 @@ f\,\nabla s.
 <div class="tex">\boxed{
 \nabla^{0,1}=\bar\partial_E.
 }</div>
-<p>第二，<span class="tex">\nabla</span> 与 <span class="tex">h</span> 相容。为定义这个等式，若局部写成</p>
+<p>第二，<span class="tex">\nabla</span> 与 <span class="tex">h</span> 相容。为了写出相容条件，先在局部写成</p>
 <div class="tex">\nabla s=\sum_a\alpha_a\otimes s_a,</div>
-<p>则定义</p>
+<p>据此定义</p>
 <div class="tex">h(\nabla s,t)
 :=
 \sum_a\alpha_a\,h(s_a,t).</div>
@@ -151,6 +158,13 @@ h(\nabla s,t)
 h(s,\nabla t).
 }</div>
 <p>满足这两条性质的唯一联络称为 <span class="tex">(E,h)</span> 的 Chern 联络。</p>
+<p><strong>两条要求怎样合起来确定联络？</strong> 在全纯框架中记 <span class="tex">H_{ab}=h(e_a,e_b)</span>，令 <span class="tex">\nabla e_a=\sum_c\theta^c{}_a\otimes e_c</span>，记 <span class="tex">\Theta=(\theta^c{}_a)</span>。由于 <span class="tex">\bar\partial_Ee_a=0</span>，每个 <span class="tex">\theta^c{}_a</span> 都只有 <span class="tex">(1,0)</span> 型。将度量相容公式用在 <span class="tex">e_a,e_b</span> 上，</p>
+<div class="tex">dH_{ab}=\sum_c\theta^c{}_a H_{cb}
+       +\sum_c\overline{\theta^c{}_b}H_{ac}.</div>
+<p>第一项是 <span class="tex">(1,0)</span> 型，第二项是 <span class="tex">(0,1)</span> 型。只比较第一种型的分量，就得到</p>
+<div class="tex">\partial H=\Theta^{\mathsf T}H,\qquad
+\Theta^{\mathsf T}=(\partial H)H^{-1}.</div>
+<p>正定性保证矩阵可逆，因而没有自由参数。把这个局部解代回去，共轭对称性给出另一个型的等式，再对截面的系数使用乘积法则，就得到一般截面的相容性。两组框架在交集上都给出满足同样两条内在条件的联络，局部唯一性使它们相同。这也说明了为什么可以把各片的解拼起来。这里之所以出现转置，是因为我们把框架排成一行，并约定内积对第一个变量是复线性的。</p>
 <a class="target" id="sec-27-3-1"></a>
 <h2>27.3.1 全纯线丛中 Chern 联络的局部公式</h2>
 <p>设 <span class="tex">L</span> 是全纯线丛，<span class="tex">s</span> 是局部非零全纯框架，并写</p>
@@ -168,6 +182,13 @@ h(s,\nabla t).
 <p>因此</p>
 <div class="tex">\boxed{F_\nabla=-\partial\bar\partial\log h_s.}</div>
 <p>第 28 讲涉及同一个 Chern 联络时继续使用这里已经定义的曲率 <span class="tex">F_\nabla=\nabla^2</span>，不另行改变定义。</p>
+<p><strong>把曲率的符号算到底。</strong> 秩为一时，上面的矩阵等式变成 <span class="tex">\partial h_s=\theta h_s</span>。除以正实数 <span class="tex">h_s</span> 就有 <span class="tex">\theta=h_s^{-1}\partial h_s</span>。若 <span class="tex">s'=bs</span>，其中 <span class="tex">b</span> 是无零点的全纯函数，则</p>
+<div class="tex">h_{s'}=|b|^2h_s,\qquad
+\theta'=\theta+\frac{db}{b}.</div>
+<p>在重叠区不必选择全局对数。直接求导，<span class="tex">d(db/b)=-b^{-2}db\wedge db=0</span>，所以 <span class="tex">d\theta'=d\theta</span>。联络一形式换了，曲率二形式没有换。</p>
+<p>在平凡线丛上给原来的常框架规定新的长度平方 <span class="tex">h_s(z)=e^{-|z|^2}</span>。这一次 <span class="tex">\theta=-\bar z\,dz</span>。求导得到</p>
+<div class="tex">d\theta=-d\bar z\wedge dz=dz\wedge d\bar z=-2i\,dx\wedge dy.</div>
+<p>平凡线丛也可以有非零曲率。第 28 讲会区分某个度量给出的曲率形式与它代表的上同调类。</p>
 <a class="target" id="sec-27-4-1"></a>
 <h2>27.4.1 联络在 <span class="tex">E</span> 值形式上的延拓与曲率</h2>
 <p>设 <span class="tex">\pi:E\to M</span> 是复向量丛，并设</p>
@@ -204,6 +225,12 @@ d\alpha\otimes s
 \Gamma^\infty(M,E)
 \to
 \Omega^2(M;E).</div>
+<p><strong>为什么做两次反倒不再对系数求导？</strong> 把 <span class="tex">\nabla(fs)</span> 中的两项各算一次，</p>
+<div class="tex">\begin{aligned}
+\nabla(df\otimes s)&amp;=d^2 f\otimes s-df\wedge\nabla s,\\
+\nabla(f\nabla s)&amp;=df\wedge\nabla s+f\nabla^2s.
+\end{aligned}</div>
+<p>一正一负两项恰好抵消。两式相加，右边只剩下含 <span class="tex">f</span> 本身的项。</p>
 <p>对任意 <span class="tex">f\in C^\infty(M;\mathbb C)</span> 与 <span class="tex">s\in\Gamma^\infty(M,E)</span>，由 Leibniz 法则和 <span class="tex">d^2f=0</span> 计算得到</p>
 <div class="tex">\nabla^2(fs)=f\,\nabla^2s.</div>
 <p>因此 <span class="tex">\nabla^2</span> 在截面变量上是 <span class="tex">C^\infty(M;\mathbb C)</span>-线性的。定义自同态丛</p>
@@ -233,12 +260,24 @@ F_\nabla
 M;\operatorname{End}_{\mathbb C}(E)
 \right).
 }</div>
+<p>由刚才证明的线性性质，<span class="tex">\nabla^2s</span> 在一点的值只取决于 <span class="tex">s</span> 在该点的值。把截面在局部框架下的系数写成列向量，<span class="tex">\nabla u=du+\Theta u</span>，再做一次便得 <span class="tex">F_\nabla=d\Theta+\Theta\wedge\Theta</span>，其中第 <span class="tex">a</span> 行第 <span class="tex">b</span> 列的二次部分是 <span class="tex">\sum_c\theta^a{}_c\wedge\theta^c{}_b</span>。</p>
+<p><strong>Chern 联络的曲率为什么没有 <span class="tex">(2,0)</span> 部分？</strong> 在全纯标架里，第 27.2.1 节的等式取转置后，令 <span class="tex">B=H^{\mathsf T}</span> 就有 <span class="tex">\Theta=B^{-1}\partial B</span>。所以 <span class="tex">\Theta</span> 只有 <span class="tex">(1,0)</span> 型，曲率不可能有 <span class="tex">(0,2)</span> 型。再对 <span class="tex">B^{-1}B=I</span> 用乘积法则，得到</p>
+<div class="tex">\partial(B^{-1})=-B^{-1}(\partial B)B^{-1}.</div>
+<p>由 <span class="tex">\partial^2 B=0</span> 逐项计算，</p>
+<div class="tex">\partial\Theta
+=\partial(B^{-1})\wedge\partial B
+=-(B^{-1}\partial B)\wedge(B^{-1}\partial B)
+=-\Theta\wedge\Theta.</div>
+<p>于是 <span class="tex">d\Theta</span> 中的 <span class="tex">(2,0)</span> 项和二次项恰好相消，只剩下 <span class="tex">F_\nabla=\bar\partial\Theta</span>，它是 <span class="tex">(1,1)</span> 型。这里两项各自都可能非零。</p>
 <p>在线丛局部框架 <span class="tex">s</span> 中，若</p>
 <div class="tex">\nabla s=\theta\otimes s,</div>
 <p>则直接把延拓公式作用两次得到</p>
 <div class="tex">F_\nabla|_U=d\theta+\theta\wedge\theta.</div>
 <p>当 <span class="tex">E</span> 是线丛时，<span class="tex">\theta</span> 是普通复值 <span class="tex">1</span>-形式，所以 <span class="tex">\theta\wedge\theta=0</span>，从而</p>
 <div class="tex">F_\nabla|_U=d\theta.</div>
+<p>例如，考虑底空间为 <span class="tex">\mathbb R^2</span> 的秩二平凡复向量丛。在这个丛上取一个一般联络，令</p>
+<div class="tex">\Theta=\begin{pmatrix}0&amp;dx\\dy&amp;0\end{pmatrix}.</div>
+<p>此时 <span class="tex">d\Theta=0</span>，而 <span class="tex">\Theta\wedge\Theta</span> 的两个对角元分别是 <span class="tex">dx\wedge dy</span> 和 <span class="tex">-dx\wedge dy</span>。秩为一时能消去的项，在矩阵情形下一般不会消失。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-chern" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-chern">换全纯标架，曲率会变吗</option></select>

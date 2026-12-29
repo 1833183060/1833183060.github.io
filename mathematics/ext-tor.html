@@ -70,7 +70,8 @@
 <p>合起来就是</p>
 <div class="tex">0\longrightarrow 0\longrightarrow
 \mathbb Z\xrightarrow{\times n}\mathbb Z.</div>
-<p><strong>右边为什么没写 <span class="tex">\to 0</span>？</strong> 如果把原序列最左边的 <span class="tex">0</span> 也逐项代入函子，右边确实会多出一个 <span class="tex">\mathbb Z\to\operatorname{Hom}_{\mathbb Z}(0,\mathbb Z)=0</span>。上面的式子只写保有正合性的那一段。对 <span class="tex">n\ge 2</span>，乘 <span class="tex">n</span> 的像是 <span class="tex">n\mathbb Z</span>，而 <span class="tex">\mathbb Z\to0</span> 的核是整个 <span class="tex">\mathbb Z</span>，因此补上这个箭头后，在最后一个 <span class="tex">\mathbb Z</span> 处失去正合性。两者相差的商 <span class="tex">\mathbb Z/n\mathbb Z</span>，就是上次算出的 <span class="tex">\operatorname{Ext}^1</span>。</p>
+<p><strong>右边为什么没写 <span class="tex">\to 0</span>？</strong> 如果把原序列最左边的 <span class="tex">0</span> 也逐项代入函子，右边确实会多出一个 <span class="tex">\mathbb Z\to\operatorname{Hom}_{\mathbb Z}(0,\mathbb Z)=0</span>。上面的式子只写保有正合性的那一段。对 <span class="tex">n\ge 2</span>，乘 <span class="tex">n</span> 的像是 <span class="tex">n\mathbb Z</span>，而 <span class="tex">\mathbb Z\to0</span> 的核是整个 <span class="tex">\mathbb Z</span>，因此补上这个箭头后，在最后一个 <span class="tex">\mathbb Z</span> 处失去正合性。两者相差的商 <span class="tex">\mathbb Z/n\mathbb Z</span>，就是前面算出的 <span class="tex">\operatorname{Ext}^1</span>。</p>
+<p>这个余核还有直接的延拓解释。把左端的 <span class="tex">\mathbb Z</span> 认成子群 <span class="tex">n\mathbb Z</span>，一个规则 <span class="tex">f(nm)=cm</span> 由整数 <span class="tex">c</span> 决定。若它是某个 <span class="tex">g:\mathbb Z\to\mathbb Z</span> 的限制，必须有 <span class="tex">c=g(n)=ng(1)</span>。因此可延拓当且仅当 <span class="tex">c\bmod n=0</span>。取 <span class="tex">n=4</span>，<span class="tex">c=6</span> 单独不能延拓，<span class="tex">c=10</span> 也不能，但两者之差为四，恰能延拓。余核把这两种延拓障碍归在同一类。</p>
 <h2>同一条投射分解，两种计算</h2>
 <p>对任意 <span class="tex">R</span>-模 <span class="tex">A</span>，取一条<strong>投射分解</strong></p>
 <div class="tex">\cdots \xrightarrow{d_3}P_2\xrightarrow{d_2}P_1
@@ -96,6 +97,16 @@
 </tr>
 </tbody></table></div>
 <p>两种计算都只对 <span class="tex">P_0,P_1,P_2,\ldots</span> 组成的复形取同调。<strong>同调和上同调都是在对应位置计算「出去的箭头的核」除以「进来的箭头的像」。</strong> 如果该处仍然正合，这个商就是零。不同的投射分解会给出自然同构的结果。</p>
+<p><strong>次数零究竟放在哪一项？</strong> 取 <span class="tex">P_0</span> 为零次。对 Hom，令 <span class="tex">C^i=\operatorname{Hom}_R(P_i,B)</span>，微分 <span class="tex">\delta^i(f)=f\circ d_{i+1}</span>。因为 <span class="tex">d_i d_{i+1}=0</span>，相邻两步复合为零。所以</p>
+<div class="tex">H^1(C)=
+\frac{\{f:P_1\to B:f d_2=0\}}{\{g d_1:g:P_0\to B\}} .</div>
+<p>这里分子说给关系指定的值必须与关系之间的关系相容，分母说从生成元直接指定值就能得到的那部分不计入障碍。零次核由满足 <span class="tex">g d_1=0</span> 的映射组成，正好能唯一降到 <span class="tex">P_0/\operatorname{im}d_1=A</span>。</p>
+<p>对张量，<span class="tex">P_1\otimes B</span> 的出去箭头改成 <span class="tex">d_1\otimes1</span>，进来箭头为 <span class="tex">d_2\otimes1</span>，故</p>
+<div class="tex">H_1=\frac{\ker(d_1\otimes1)}{\operatorname{im}(d_2\otimes1)} .</div>
+<p>零次没有继续向下的箭头，取余核，由张量积的右正合性得到 <span class="tex">A\otimes B</span>。如果把增广项 <span class="tex">A</span> 也留在复形里取同调，就会把想要恢复的这个零次对象也消掉。</p>
+<p><strong>换一条投射分解会怎样？</strong> 设 <span class="tex">P_\bullet,Q_\bullet</span> 都分解 <span class="tex">A</span>，先沿 <span class="tex">Q_0\twoheadrightarrow A</span> 提升 <span class="tex">P_0\to A</span>，得到 <span class="tex">f_0</span>。因 <span class="tex">f_0d_1</span> 的像落在增广映射的核内，而 <span class="tex">Q_1</span> 满射到这个核，利用 <span class="tex">P_1</span> 投射便能提升到 <span class="tex">f_1</span>。对更高次重复，得到链映射 <span class="tex">f</span>。若另一种选择给出 <span class="tex">g</span>，则 <span class="tex">f_0-g_0</span> 的像也在增广核中，故可写成 <span class="tex">d^Q_1s_0</span>。归纳地，</p>
+<div class="tex">f_i-g_i=d^Q_{i+1}s_i+s_{i-1}d^P_i,\qquad s_i:P_i\to Q_{i+1}.</div>
+<p>理由是从左边减去已构造的第二项，再作用 <span class="tex">d^Q_i</span>，利用链映射关系和上一步等式结果为零，故可提升得到 <span class="tex">s_i</span>。这叫链同伦。应用张量或 Hom 后仍保留对应的同伦等式，作用到闭元时只剩一个边界，故诱导同一同调映射。反向再构造一条链映射，两个复合都提升恒等，因而在同调上互逆。</p>
 <p>对于 <span class="tex">A=\mathbb Z/n\mathbb Z</span>，上面那条短正合序列已经给出一条自由分解。对任意阿贝尔群 <span class="tex">B</span>，两种计算都归结为乘 <span class="tex">n</span> 的映射 <span class="tex">B\xrightarrow{\times n}B</span>，区别在于它的两个 <span class="tex">B</span> 分别处在什么次数。</p>
 <div class="tex">\begin{aligned}
 \operatorname{Ext}^1_{\mathbb Z}(\mathbb Z/n\mathbb Z,B)
@@ -106,6 +117,10 @@
 = \{b\in B\mid nb=0\}.
 \end{aligned}</div>
 <p>例如取 <span class="tex">B=\mathbb Z</span>。每个整数都能对 <span class="tex">n\mathbb Z</span> 取余，所以 <span class="tex">\operatorname{Ext}^1\cong\mathbb Z/n\mathbb Z</span>。而整数里只有 <span class="tex">0</span> 被 <span class="tex">n</span> 乘成 <span class="tex">0</span>，所以 <span class="tex">\operatorname{Tor}_1=0</span>。这两个公式之所以可以直接取余核和核，是因为这条分解只有 <span class="tex">P_0,P_1</span> 两项。</p>
+<p>取 <span class="tex">n=6,B=\mathbb Z/4</span>，把四个输入按顺序写出来，</p>
+<div class="tex">\bar0\mapsto\bar0,\qquad\bar1\mapsto\bar2,\qquad
+\bar2\mapsto\bar0,\qquad\bar3\mapsto\bar2 .</div>
+<p><span class="tex">\operatorname{Tor}_1</span> 取核 <span class="tex">\{\bar0,\bar2\}</span>，<span class="tex">\operatorname{Ext}^1</span> 取余核，其两个元素是陪集 <span class="tex">\{\bar0,\bar2\}</span> 与 <span class="tex">\{\bar1,\bar3\}</span>。它们都同构于二阶循环群，但一个元素是输入群的元素，另一个元素是输出群的一整个陪集。若 <span class="tex">B=\mathbb Q/\mathbb Z</span>，乘六是满射，核由 <span class="tex">0,1/6,\ldots,5/6</span> 的类组成。于是 Ext 的第一阶为零，Tor 的第一阶却有六个元素。这说明上一个例子的阶数相等不能当作普遍规律。</p>
 <h2><span class="tex">\operatorname{Ext}^1</span> 为什么叫「扩张」</h2>
 <p><span class="tex">\operatorname{Ext}^1_R(A,B)</span> 的每个元素对应一类短正合序列</p>
 <div class="tex">0\longrightarrow B\longrightarrow E\longrightarrow A\longrightarrow0.</div>
@@ -113,6 +128,11 @@
 <p><strong>零元素对应分裂扩张。</strong> 这时可以在 <span class="tex">E</span> 中选出一个 <span class="tex">A</span> 的副本，使 <span class="tex">E</span> 按照给定的嵌入和商映射分解成 <span class="tex">B\oplus A</span>。</p>
 <p>在 <span class="tex">\mathbb Z/n\mathbb Z</span> 的例子中，甚至可以直接看出为什么扩张类是 <span class="tex">B/nB</span>。给定一个扩张，选 <span class="tex">e\in E</span> 映到 <span class="tex">\overline 1\in\mathbb Z/n\mathbb Z</span>。因为 <span class="tex">n\overline 1=0</span>，所以 <span class="tex">ne</span> 落在 <span class="tex">B</span> 里。如果把 <span class="tex">e</span> 换成另一个原像 <span class="tex">e+b</span>，那么 <span class="tex">ne</span> 就变成 <span class="tex">ne+nb</span>。因此，扩张记录的是 <span class="tex">ne</span> 在 <span class="tex">B/nB</span> 中的余类。</p>
 <p>这个余类为零，恰好意味着可以调整 <span class="tex">e</span>，使 <span class="tex">ne=0</span>。这样就能定义一个截面 <span class="tex">\overline 1\mapsto e</span>，短正合序列也就分裂了。</p>
+<p>还需反向验证每一个余类确实能造出扩张。给定 <span class="tex">b\in B</span>，令</p>
+<div class="tex">E_b=(B\oplus\mathbb Z)/\langle(-b,n)\rangle,\qquad e=[(0,1)] .</div>
+<p>这样 <span class="tex">ne=[(b,0)]</span>。从 <span class="tex">B</span> 到 <span class="tex">E_b</span> 送 <span class="tex">a\mapsto[(a,0)]</span> 是单射，因为关系的整数分量为 <span class="tex">n</span>，其整数倍只有零倍才能让第二分量为零。向 <span class="tex">\mathbb Z/n</span> 送 <span class="tex">[(a,m)]\mapsto\bar m</span> 是满射。若 <span class="tex">m=nq</span>，就有 <span class="tex">[(a,m)]=[(a+qb,0)]</span>，故中间正合。</p>
+<p>若 <span class="tex">b'=b+nc</span>，把 <span class="tex">E_{b'}</span> 的新生成元送到 <span class="tex">E_b</span> 的 <span class="tex">e+c</span>，在 <span class="tex">B</span> 上保持恒等，就得到扩张的等价，逆映射减去 <span class="tex">c</span> 即可。反过来给定任意扩张，选原像 <span class="tex">e</span> 并令 <span class="tex">b=ne</span>，映射 <span class="tex">(a,m)\mapsto a+me</span> 满射，核恰由 <span class="tex">(-b,n)</span> 生成。这补齐了余类和扩张之间的双向对应。</p>
+<p>取 <span class="tex">n=2,B=\mathbb Z/2</span>。<span class="tex">b=0</span> 给出 <span class="tex">\mathbb Z/2\oplus\mathbb Z/2</span>。<span class="tex">b=\bar1</span> 时 <span class="tex">2e</span> 是嵌入的非零元，<span class="tex">4e=0</span>，故得到 <span class="tex">\mathbb Z/4</span>。后一种情形，商中的非零元只可提升为一或三，二者均为四阶，无法给出群同态截面。扩张的观点可对照 <a href="https://stacks.math.columbia.edu/tag/06XP">Stacks Project 第 13.27 节</a>。</p>
 <h2><span class="tex">\operatorname{Tor}_1</span> 怎样接到张量积左边</h2>
 <p>给定短正合序列 <span class="tex">0\to A'\xrightarrow{u}A\to A''\to0</span>，固定 <span class="tex">B</span> 后，有一段长正合序列</p>
 <div class="tex">\operatorname{Tor}_1^R(A,B)
@@ -146,6 +166,18 @@
 </tr>
 </tbody></table></div>
 <p>第零阶则恢复原来的函子，<span class="tex">\operatorname{Ext}^0_R(A,B)\cong\operatorname{Hom}_R(A,B)</span>，而 <span class="tex">\operatorname{Tor}^R_0(A,B)\cong A\otimes_R B</span>。</p>
+<h3>连接映射实际把元素送到哪里</h3>
+<p>对 <span class="tex">0\to\mathbb Z\xrightarrow{\times n}\mathbb Z\to\mathbb Z/n\to0</span>，利用这条序列本身给出的自由分解，按自然的符号约定，连接映射就是 <span class="tex">B[n]\hookrightarrow B</span>。因为一次循环由 <span class="tex">1\otimes b</span> 表示，成为循环的条件为 <span class="tex">nb=0</span>，将它认回左端的 <span class="tex">\mathbb Z\otimes B</span> 就是 <span class="tex">b</span>。这一次长正合列的开头是</p>
+<div class="tex">0\longrightarrow B[n]\longrightarrow B\xrightarrow{\times n} B
+\longrightarrow B/nB\longrightarrow0.</div>
+<p>若换成分裂列 <span class="tex">0\to\mathbb Z\to\mathbb Z\oplus\mathbb Z/2\to\mathbb Z/2\to0</span>，取 <span class="tex">B=\mathbb Z/2</span>。原嵌入有左逆，张量后仍有左逆，核为零。但 <span class="tex">\operatorname{Tor}_1(\mathbb Z/2,B)</span> 有两个元素。这里连接映射为零，之前的一项映满了它的定义域。所以一般应看 <span class="tex">\operatorname{im}\delta</span>，不能总把整个 Tor 群认成新核。可核对 <a href="https://stacks.math.columbia.edu/tag/00M0">Tor 的长正合列</a>。</p>
+<h3>高次群会不会一直消失</h3>
+<p>令 <span class="tex">R=k[\varepsilon]/(\varepsilon^2)</span>，<span class="tex">A=B=k=R/(\varepsilon)</span>。用乘 <span class="tex">\varepsilon</span> 的映射反复接下去，</p>
+<div class="tex">\cdots\longrightarrow R\xrightarrow{\varepsilon}R
+\xrightarrow{\varepsilon}R\longrightarrow k\longrightarrow0 .</div>
+<p>因为 <span class="tex">\varepsilon(a+b\varepsilon)=a\varepsilon</span>，每个乘法箭头的核与像都为 <span class="tex">(\varepsilon)</span>，末端商映射的核也是这个理想。因此的确得到一条无限自由分解。对未增广的部分张量 <span class="tex">k</span>，每个 <span class="tex">R</span> 变成 <span class="tex">k</span>，所有微分都变成零。作 <span class="tex">\operatorname{Hom}_R(-,k)</span> 也一样。因此对每个 <span class="tex">i\ge0</span>，</p>
+<div class="tex">\operatorname{Tor}_i^R(k,k)\cong k,\qquad \operatorname{Ext}^i_R(k,k)\cong k.</div>
+<p>同一个双重点，在几何上只留下一个底层点，在模的分解里却每一步都出现新的关系。这也解释了为什么先前的两项计算取决于所用的环和分解长度。</p>
 </article>
    <nav class="turn"><a href="projective-modules.html"><small>← 上一篇</small>投射模与内射模</a><a href="cayley-graphs.html"><small>下一篇 →</small>凯莱图绘制工具</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

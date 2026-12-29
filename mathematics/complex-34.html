@@ -18,12 +18,16 @@
 <h1>34.0.1 第34讲：复子流形与全纯嵌入</h1>
    <a class="target" id="sec-34-1-1"></a>
 <h2>34.1.1 复子流形</h2>
-<p>设 <span class="tex">M</span> 是复维 <span class="tex">n</span> 的复流形，<span class="tex">S\subseteq M</span>。称 <span class="tex">S</span> 为复维 <span class="tex">k</span> 的<strong>嵌入复子流形</strong>，如果对每个 <span class="tex">p\in S</span>，都存在 <span class="tex">M</span> 的复坐标图</p>
+<p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形，<span class="tex">S\subseteq M</span>。说 <span class="tex">S</span> 是复维数为 <span class="tex">k</span> 的<strong>嵌入复子流形</strong>，是指对每个 <span class="tex">p\in S</span>，都存在 <span class="tex">M</span> 的复坐标图</p>
 <div class="tex">\varphi:U\to V\subseteq\mathbb C^n,\qquad p\in U,</div>
 <p>使</p>
 <div class="tex">\varphi(S\cap U)
 =V\cap\{z^{k+1}=\cdots=z^n=0\}.</div>
-<p>这个条件同时给 <span class="tex">S</span> 诱导子空间拓扑、<span class="tex">2k</span> 维实光滑子流形结构以及复维 <span class="tex">k</span> 的复图册。</p>
+<p>在这个条件下，<span class="tex">S</span> 带有子空间拓扑，同时具有 <span class="tex">2k</span> 维实光滑子流形结构和复维数为 <span class="tex">k</span> 的复图册。</p>
+<p>譬如 <span class="tex">S=\{(z,w):w=z^2\}\subset\mathbb C^2</span>。在原坐标中它弯曲着，怎么会有一个坐标恒为零？取</p>
+<div class="tex">(\zeta,\eta)=(z,w-z^2),\qquad
+(z,w)=(\zeta,\eta+\zeta^2).</div>
+<p>坐标变换及其逆映射都是全纯的，且 <span class="tex">S</span> 恰好变成 <span class="tex">\eta=0</span>。因此 <span class="tex">\zeta</span> 可以单独给 <span class="tex">S</span> 作坐标。更一般地，若 <span class="tex">w=f(z)</span> 是全纯映射的图像，同样减掉 <span class="tex">f(z)</span> 就把图像拉直。若改成 <span class="tex">w=\bar z</span>，这种减法仍能给出光滑实坐标，却不能给出全纯坐标。事实上原点的实切空间包含 <span class="tex">(1,1)</span>，却不含 <span class="tex">(i,i)</span>，因而对乘以 <span class="tex">i</span> 这一运算不封闭。任何复子流形的切空间都必须在这个运算下封闭。</p>
 <a class="target" id="sec-34-1-2"></a>
 <h2>34.1.2 全纯浸入与全纯嵌入</h2>
 <p>设 <span class="tex">M</span> 与 <span class="tex">N</span> 是复流形，并设</p>
@@ -36,7 +40,7 @@
 T_pM^{\mathbb C}
 \to
 T_{F(p)}N^{\mathbb C}.</div>
-<p>由于 <span class="tex">F</span> 全纯，<span class="tex">(dF_p)^{\mathbb C}</span> 保持型分解，因此限制得到复线性映射</p>
+<p>由于 <span class="tex">F</span> 全纯，<span class="tex">(dF_p)^{\mathbb C}</span> 保持型分解，因此将它限制到相应的子空间上，就得到复线性映射</p>
 <div class="tex">\boxed{
 (dF_p)^{1,0}:
 T_p^{1,0}M
@@ -55,6 +59,13 @@ T_{F(p)}^{1,0}N.
 <p>全纯常秩定理进一步推出：全纯嵌入的像 <span class="tex">F(M)</span> 是 <span class="tex">N</span> 的嵌入复子流形，并且</p>
 <div class="tex">F:M\to F(M)</div>
 <p>是双全纯同构。这里最后一句是引用全纯常秩定理所得的结论。</p>
+<p>依次拿三个映射检验这些要求。</p>
+<ul>
+<li><span class="tex">z\mapsto e^z</span> 的导数处处非零，小邻域内可以反解，但 <span class="tex">0</span> 和 <span class="tex">2\pi i</span> 具有相同的像。浸入只控制微分。</li>
+<li><span class="tex">t\mapsto(t^2,t^3)</span> 是单射。离开原点用第二个分量除以第一个分量就能恢复 <span class="tex">t</span>，原点也只有一个原像。可是 <span class="tex">t=0</span> 处的导数是零，像为尖点曲线 <span class="tex">w^2=z^3</span>。单射不能代替浸入。</li>
+<li><span class="tex">t\mapsto(t,t^2)</span> 的导数为 <span class="tex">(1,2t)</span>，投影到第一坐标又给出了连续的逆，所以这是嵌入。</li>
+</ul>
+<p>当源流形紧时可以少查一项。连续单射把紧空间的闭集送到紧集，后者在 Hausdorff 目标空间中是闭集。因此逆映射在像上连续，只须再验证微分是单射。第 38 讲要用这个判据处理一条射影曲线。</p>
 <a class="target" id="sec-34-2-1"></a>
 <h2>34.2.1 全纯隐函数定理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C^n</span> 是开集，并设</p>
@@ -102,17 +113,41 @@ b\,(J_0^{(m)})_0(dF_p(v))\\
 <p>则存在 <span class="tex">p</span> 的开邻域 <span class="tex">W\subseteq U</span>，使</p>
 <div class="tex">F^{-1}(\{0\})\cap W</div>
 <p>是 <span class="tex">W</span> 中复维数 <span class="tex">n-m</span> 的复子流形。</p>
-<p>一般复流形版本通过源和目标的复坐标图把局部问题化为上述 <span class="tex">\mathbb C^n\to\mathbb C^m</span> 的陈述。</p>
+<p>对于一般的复流形，可以在源流形和目标流形上选取复坐标图，把局部问题化为上述 <span class="tex">\mathbb C^n\to\mathbb C^m</span> 的情形。</p>
+<p>为什么满秩就能造出定义里要求的坐标？从 Jacobian 矩阵中选出 <span class="tex">m</span> 列，使它们组成的方阵的行列式非零，重排变量后记它们对应的变量为 <span class="tex">w\in\mathbb C^m</span>，其余变量记为 <span class="tex">z\in\mathbb C^{n-m}</span>。保留自由变量，把方程本身当作其余的新坐标，令</p>
+<div class="tex">G(z,w)=(z,F(z,w)),\qquad
+DG_p=\begin{pmatrix}I&amp;0\\F_z(p)&amp;F_w(p)\end{pmatrix}.</div>
+<p>这个分块三角矩阵的行列式就是选出的子式。全纯逆函数定理保证 <span class="tex">G</span> 在 <span class="tex">p</span> 附近双全纯。在新坐标 <span class="tex">(z,\eta)</span> 里，方程成了 <span class="tex">\eta=0</span>。再把 <span class="tex">G^{-1}(z,0)</span> 写成 <span class="tex">(z,\psi(z))</span>，便得到了通常说的隐函数。对 <span class="tex">F(z,\psi(z))=0</span> 求导还给出 <span class="tex">D\psi=-(F_w)^{-1}F_z</span>。</p>
+<p>若选定的子式为零，先试试能否换一组变量。比如 <span class="tex">y^2=x</span> 在原点不能把 <span class="tex">y</span> 写成 <span class="tex">x</span> 的单值全纯函数，却完全可以把 <span class="tex">x</span> 写成 <span class="tex">y</span> 的函数。若所有子式都为零，还要检查方程是否带了多余的重数。<span class="tex">w^2=0</span> 与 <span class="tex">w=0</span> 的零点集相同，前一个方程在零点集上微分处处为零，而从后一个方程可以立即看出，零点集是一条光滑的直线。</p>
 <a class="target" id="sec-34-3-1"></a>
 <h2>34.3.1 射影超曲面</h2>
 <p>设 <span class="tex">F(z_0,\dots,z_n)</span> 是次数 <span class="tex">d&gt;0</span> 的齐次多项式，即</p>
 <div class="tex">F(\lambda z)=\lambda^dF(z)</div>
-<p>对所有 <span class="tex">\lambda\in\mathbb C</span> 成立。因此条件 <span class="tex">F(z)=0</span> 与齐次坐标代表元选择无关，可以定义</p>
+<p>对所有 <span class="tex">\lambda\in\mathbb C</span> 成立。因此条件 <span class="tex">F(z)=0</span> 与齐次坐标代表元的选择无关，可以定义</p>
 <div class="tex">V(F)=\{[z_0:\cdots:z_n]\in\mathbb{CP}^n:F(z_0,\dots,z_n)=0\}.</div>
 <p>在某个仿射图中把一个非零齐次坐标归一为 <span class="tex">1</span> 后，<span class="tex">V(F)</span> 局部由一个全纯函数方程给出。若该局部函数在某点的复微分非零，则由全纯隐函数定理，该点附近的 <span class="tex">V(F)</span> 是复余维 <span class="tex">1</span> 的复子流形。这样的点称为光滑点；若微分为零，则该点可能是奇点。</p>
+<p>实际判别时可以把所有图的检验合在一起。对 <span class="tex">F(\lambda Z)=\lambda^dF(Z)</span> 关于 <span class="tex">\lambda</span> 求导，再令 <span class="tex">\lambda=1</span>，得到 Euler 等式</p>
+<div class="tex">\sum_j Z_j F_{Z_j}(Z)=dF(Z).</div>
+<p>右边的 <span class="tex">d</span> 是次数。在零点上取 <span class="tex">Z_k=1</span>，如果其余偏导都为零，等式迫使 <span class="tex">F_{Z_k}</span> 也为零。这说明只要齐次多项式的梯度不为零，归一化后就一定能找到一个非零偏导。</p>
+<p>来看一条后面要反复使用的曲线 <span class="tex">E</span>。先在普通平面上写</p>
+<div class="tex">y^2=P(x),\qquad P(x)=x(x-1)(x-2).</div>
+<p>第 21.1.3 节用局部逆函数选出了坐标。现在用微分的秩复核这一选择。对 <span class="tex">y^2-P(x)</span> 求偏导，得到 <span class="tex">(-P'(x),2y)</span>。只要 <span class="tex">y\ne0</span>，就可以取 <span class="tex">x</span> 作曲线的局部坐标。若 <span class="tex">y=0</span>，则 <span class="tex">x</span> 是 <span class="tex">P</span> 的单根，故 <span class="tex">P'(x)\ne0</span>，改取 <span class="tex">y</span> 作坐标。所有有限点都光滑。</p>
+<p>还需要检查无穷远处的情形。代入 <span class="tex">x=X/Z,\ y=Y/Z</span> 并乘以 <span class="tex">Z^3</span>，得到</p>
+<div class="tex">Y^2 Z=X(X-Z)(X-2Z).</div>
+<p>令 <span class="tex">Z=0</span>，由方程可知 <span class="tex">X=0</span>，所以补入的唯一一点为 <span class="tex">O=[0:1:0]</span>。改用第 32 讲的 <span class="tex">u=X/Y,\ v=Z/Y</span>，方程变成</p>
+<div class="tex">G(u,v)=v-u(u-v)(u-2v)=0.</div>
+<p>在 <span class="tex">(0,0)</span> 有 <span class="tex">G_v=1</span>，故 <span class="tex">u</span> 是局部参数，<span class="tex">v</span> 是 <span class="tex">u</span> 的全纯函数。要找首项，把右端展开再移项，</p>
+<div class="tex">v(1+3u^2-2uv)=u^3.</div>
+<p>括号在原点等于 <span class="tex">1</span>，所以 <span class="tex">v=u^3 a(u)</span>，其中 <span class="tex">a</span> 全纯且 <span class="tex">a(0)=1</span>。回到原先的坐标函数，</p>
+<div class="tex">x=\frac{u}{v}=\frac{1}{u^2a(u)},\qquad
+y=\frac{1}{v}=\frac{1}{u^3a(u)}.</div>
+<p>这就证明它们在整条射影曲线上是亚纯函数，唯一的极点都在 <span class="tex">O</span>，阶数分别为 <span class="tex">2,3</span>。若只看到分母都有一个 <span class="tex">Z</span> 就断定是一阶极点，就忽略了分母沿曲线的消失阶数，也忽略了分子可能同时为零。</p>
 <a class="target" id="sec-34-4-1"></a>
 <h2>34.4.1 复维与实维</h2>
 <p>复余维 <span class="tex">m</span> 等价于实余维 <span class="tex">2m</span>。因此一个复超曲面（复余维 <span class="tex">1</span>）作为底层实子流形时具有实余维 <span class="tex">2</span>。</p>
+<p>在 <span class="tex">E</span> 的有限点，把切向量写成 <span class="tex">(\xi,\eta)\in\mathbb C^2</span>。对方程求微分给出</p>
+<div class="tex">2y\eta-P'(x)\xi=0.</div>
+<p>在 <span class="tex">(0,0)</span> 处 <span class="tex">P'(0)=2</span>，所以 <span class="tex">\xi=0</span>，而 <span class="tex">\eta</span> 可以任取一个复数。从实向量空间看，<span class="tex">(0,1)</span> 和 <span class="tex">(0,i)</span> 就是一组基。此处曲线本身光滑，但到 <span class="tex">x</span> 轴的投影在这一点的微分把所有切向量都映到零向量。我们说这个点是投影的分歧点，必须说清是哪个映射发生了分歧。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-embedding" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-embedding">全纯嵌入与尖点</option></select>

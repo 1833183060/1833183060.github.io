@@ -25,6 +25,9 @@
 <div class="tex">[X,Y]</div>
 <p>张成的线性子空间。</p>
 <p>它是 <span class="tex">\mathfrak g</span> 的理想。</p>
+<p>先取一个生成元 <span class="tex">[X,Y]</span>，再与任意 <span class="tex">Z</span> 括起来。由第 13.3 节，</p>
+<div class="tex">[Z,[X,Y]]=[[Z,X],Y]+[X,[Z,Y]].</div>
+<p>右侧两项都是括号，故在导出代数中。任意有限线性组合也成立，所以得到理想。把它商掉后所有括号都变为零。反过来，任何到阿贝尔李代数的同态都必须把每个括号映为零，因而都经过这个商。这里取的是线性张成，不能预先假定括号的值域本身就是子空间。</p>
 <a class="target" id="sec-30-2"></a>
 <h2>30.2 导出列</h2>
 <p>定义</p>
@@ -33,6 +36,7 @@
 <div class="tex">\mathfrak g^{(k+1)}
 =
 [\mathfrak g^{(k)},\mathfrak g^{(k)}].</div>
+<p>取实二阶上三角矩阵李代数。设两矩阵对角元分别为 <span class="tex">a,d</span> 和 <span class="tex">p,r</span>，右上角为 <span class="tex">b,q</span>，则交换子的对角元全为零，右上角为 <span class="tex">(a-d)q-(p-r)b</span>。令第一矩阵取 <span class="tex">E_{11}</span>，第二矩阵取 <span class="tex">E_{12}</span>，恰能得到 <span class="tex">E_{12}</span>。故第一步导出代数是 <span class="tex">\mathbb RE_{12}</span>，第二步要在这条直线内部两两取括号，只能得到零。</p>
 <a class="target" id="sec-30-3"></a>
 <h2>30.3 可解李代数</h2>
 <p>若存在 <span class="tex">m</span> 使</p>
@@ -40,6 +44,7 @@
 <p>则称 <span class="tex">\mathfrak g</span> 为可解李代数。</p>
 <p>阿贝尔李代数显然可解，因为第一步就有</p>
 <div class="tex">[\mathfrak g,\mathfrak g]=0.</div>
+<p>若 <span class="tex">\mathfrak n</span> 为理想，<span class="tex">\mathfrak n</span> 和 <span class="tex">\mathfrak g/\mathfrak n</span> 都可解，为什么 <span class="tex">\mathfrak g</span> 也可解？商映射把每一步导出列满射到商的同一步，因为每个括号都能用代表元计算。若商在第 <span class="tex">r</span> 步变零，就有 <span class="tex">\mathfrak g^{(r)}\subseteq\mathfrak n</span>。此后再走 <span class="tex">s</span> 步便落在 <span class="tex">\mathfrak n^{(s)}</span> 中。选 <span class="tex">s</span> 使后者为零即得结论。第 33.2 节要用这一论证把几个可解理想合起来。</p>
 <hr>
 <a class="target" id="sec-31"></a>
 <h1>31. 下中心列与幂零李代数</h1>
@@ -51,14 +56,20 @@
 <div class="tex">\mathfrak g_{k+1}
 =
 [\mathfrak g,\mathfrak g_k].</div>
+<p>请把这一步和导出列的第二步并排写。导出列用两个已经缩小的空间互相取括号，下中心列则始终保留整个 <span class="tex">\mathfrak g</span> 作为第一栏。若 <span class="tex">[U,V]=V</span> 且 <span class="tex">U,V</span> 是二维基，第一次都得到 <span class="tex">\mathbb RV</span>。此后导出列只能算 <span class="tex">[V,V]</span>，下中心列却仍能算 <span class="tex">[U,V]</span>，因而一直留下 <span class="tex">V</span>。</p>
 <a class="target" id="sec-31-2"></a>
 <h2>31.2 幂零李代数</h2>
 <p>若存在 <span class="tex">m</span> 使</p>
 <div class="tex">\mathfrak g_m=0,</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为幂零李代数。</p>
+<p>若 <span class="tex">\mathfrak g_c\ne0</span> 而 <span class="tex">\mathfrak g_{c+1}=0</span>，则称幂零步数为 <span class="tex">c</span>。最后一个非零空间里的元素与整个代数的括号都为零，因此非零幂零李代数一定有非零中心。也可以把条件读成，任取 <span class="tex">c+1</span> 个元素逐层从右往左括起来都得零。要求同一个步数对所有选择成立，这比单独找一条很快归零的括号链强。</p>
 <a class="target" id="sec-31-3"></a>
 <h2>31.3 幂零与可解的关系</h2>
 <p>每个幂零李代数都是可解李代数，但反过来不成立。</p>
+<p>用归纳法比较两个编号。起步有 <span class="tex">\mathfrak g^{(0)}=\mathfrak g_1</span>。假设 <span class="tex">\mathfrak g^{(k)}\subseteq\mathfrak g_{k+1}</span>，则</p>
+<div class="tex">\mathfrak g^{(k+1)}=[\mathfrak g^{(k)},\mathfrak g^{(k)}]
+\subseteq[\mathfrak g,\mathfrak g_{k+1}]=\mathfrak g_{k+2}.</div>
+<p>故下中心列终止必使导出列终止。第 31.1 节的二维代数导出列第二步为零，而下中心列从第二项起稳定在非零直线上，给出反向不成立的完整反例。</p>
 <hr>
 <a class="target" id="sec-32"></a>
 <h1>32. Heisenberg 李代数</h1>
@@ -71,6 +82,9 @@
 <div class="tex">[X,Y]=Z,</div>
 <div class="tex">[X,Z]=[Y,Z]=0.</div>
 <p>其余括号由双线性和反对称性决定。</p>
+<p>用三阶矩阵单位取 <span class="tex">X=E_{12},Y=E_{23},Z=E_{13}</span>，恰好实现这张括号表。相应上三角矩阵群的元素写作 <span class="tex">I+xX+yY+zZ</span>。把两个这样的矩阵相乘，按三个非对角元记录为</p>
+<div class="tex">(x,y,z)(x',y',z')=(x+x',y+y',z+z'+xy').</div>
+<p>前两坐标只相加，第三坐标额外记住“先有多少 <span class="tex">x</span>，后有多少 <span class="tex">y'</span>”。先沿 <span class="tex">x</span> 走 <span class="tex">s</span> 再沿 <span class="tex">y</span> 走 <span class="tex">t</span>，与反过来走恰相差 <span class="tex">st</span> 的竖直位移。</p>
 <a class="target" id="sec-32-2"></a>
 <h2>32.2 中心</h2>
 <p>定义李代数的中心</p>
@@ -79,6 +93,7 @@
 \{X\in\mathfrak g:[X,Y]=0\text{ 对所有 }Y\in\mathfrak g\}.</div>
 <p>Heisenberg 李代数中，</p>
 <div class="tex">Z(\mathfrak g)=\mathbb R Z.</div>
+<p>令 <span class="tex">A=aX+bY+cZ</span>。依次算得 <span class="tex">[A,X]=-bZ</span>、<span class="tex">[A,Y]=aZ</span>、<span class="tex">[A,Z]=0</span>。要使它们都消失，只有 <span class="tex">a=b=0</span>，而 <span class="tex">c</span> 没有限制。这里中心与导出代数碰巧相同。若再直和一条独立的交换方向，中心会多一维，导出代数却没有变化，故这种相等不能当成一般定理。</p>
 <a class="target" id="sec-32-3"></a>
 <h2>32.3 幂零性</h2>
 <p>有</p>
@@ -86,6 +101,9 @@
 <p>并且</p>
 <div class="tex">[\mathfrak g,\mathbb R Z]=0.</div>
 <p>因此它是二步幂零李代数。</p>
+<p>由于任何一次括号都落在中心，计算局部乘法时，含三层输入的嵌套括号全为零。还可以看清第 32.1 节的 <span class="tex">xy'</span> 为什么没有系数 <span class="tex">1/2</span>。由矩阵幂级数，</p>
+<div class="tex">e^{xX+yY+wZ}=I+xX+yY+(w+xy/2)Z .</div>
+<p>所以矩阵元坐标与指数坐标满足 <span class="tex">z=w+xy/2</span>。将矩阵乘积的第三坐标减去 <span class="tex">(x+x')(y+y')/2</span>，得到 <span class="tex">w+w'+(xy'-x'y)/2</span>。系数看似不同，实际用的是两套坐标。</p>
 <hr>
 <a class="target" id="sec-33"></a>
 <h1>33. 单李代数与半单李代数</h1>
@@ -94,25 +112,26 @@
 <p>一个非阿贝尔李代数 <span class="tex">\mathfrak g</span> 称为单的，如果它没有除</p>
 <div class="tex">0,\qquad \mathfrak g</div>
 <p>以外的理想。</p>
+<p>为什么要加上非阿贝尔？一维阿贝尔代数也没有非平凡真理想，但通常把它放在可解一侧。对非阿贝尔单李代数，导出代数是非零理想，故等于全代数，导出列永远不降为零。中心也是理想，又不能等于全代数，所以中心必为零。后面可用这两个必要条件迅速排除许多候选者。</p>
 <a class="target" id="sec-33-2"></a>
 <h2>33.2 可解根基</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
 <p>在 <span class="tex">\mathfrak g</span> 的所有可解理想中存在唯一最大的可解理想。定义</p>
 <div class="tex">\operatorname{rad}(\mathfrak g)</div>
 <p>为这个最大可解理想，并称其为 <span class="tex">\mathfrak g</span> 的<strong>可解根基</strong>。</p>
-<p>后续涉及可解根基时直接写</p>
-<div class="tex">\operatorname{rad}(\mathfrak g),</div>
-<p>不再引入另一个单字母符号替代它。</p>
+<p>后文沿用这个完整记号，不另设单字母缩写。</p>
+<p>“最大”意味着包含所有可解理想。设 <span class="tex">I,J</span> 为两个可解理想，<span class="tex">(I+J)/I</span> 是 <span class="tex">J</span> 的同态像，仍然可解。第 30.3 节的扩张论证说明 <span class="tex">I+J</span> 可解，它也显然是理想。有限维性保证可取维数最大的可解理想 <span class="tex">I</span>，再加任何可解理想 <span class="tex">J</span> 都不能增加维数，故 <span class="tex">J\subseteq I</span>。这同时证明存在性和唯一性。</p>
 <a class="target" id="sec-33-3"></a>
 <h2>33.3 半单李代数</h2>
 <p>若</p>
 <div class="tex">\operatorname{rad}(\mathfrak g)=0,</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为半单李代数。</p>
 <p>有限维特征零情形中，半单李代数可以分解成单理想的直和。</p>
+<p>取两个非阿贝尔单李代数的直和，按分量取括号。每个直和因子都是非零真理想，因此整个代数不单。若有可解理想，将它投到两个因子上，各像都是可解理想。单因子本身不可解，只能两边都投成零，原理想也就为零。这给出了半单且不单的例子。相反，直和一个非零阿贝尔因子就会产生可解理想，破坏半单性。</p>
 <hr>
 <a class="target" id="sec-34"></a>
 <h1>34. Killing 型</h1>
-<p>本章设 <span class="tex">\mathfrak g</span> 为有限维李代数，因为 Killing 型的定义使用有限维线性算子的迹。</p>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维李代数，因为 Killing 型的定义使用有限维线性算子的迹。第 34.1 节先写实数域的公式，复数域的值域相应换成 <span class="tex">\mathbb C</span>。</p>
 <a class="target" id="sec-34-1"></a>
 <h2>34.1 定义</h2>
 <p>对有限维李代数 <span class="tex">\mathfrak g</span>，定义双线性型</p>
@@ -127,18 +146,27 @@ B(X,Y)
 \bigr).
 }</div>
 <p>称为 Killing 型。</p>
+<p>若底域为实数，取有基 <span class="tex">U,V</span> 且 <span class="tex">[U,V]=V</span> 的二维代数。在这组有序基中按列写像，</p>
+<div class="tex">\operatorname{ad}_U=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix},\qquad
+\operatorname{ad}_V=\begin{pmatrix}0&amp;0\\-1&amp;0\end{pmatrix}.</div>
+<p>分别将两矩阵平方和交叉相乘再取迹，得到 <span class="tex">B(U,U)=1</span>、<span class="tex">B(U,V)=B(V,V)=0</span>。所以 <span class="tex">V</span> 与全部向量配对都为零，虽然 <span class="tex">\operatorname{ad}_V</span> 本身非零。若在复李代数上计算，则取复线性算子的复迹，得到复双线性型，第二个输入不作复共轭。</p>
 <a class="target" id="sec-34-2"></a>
 <h2>34.2 对称性</h2>
 <p>因为有限维线性算子满足</p>
 <div class="tex">\operatorname{tr}(AB)=\operatorname{tr}(BA),</div>
 <p>所以</p>
 <div class="tex">B(X,Y)=B(Y,X).</div>
+<p>把有限维空间上的两个算子写成同一组基下的矩阵 <span class="tex">A,C</span>，则 <span class="tex">\operatorname{tr}(AC)=\sum_{i=1}^n\sum_{j=1}^n A_{ij}C_{ji}</span>。交换两个求和指标就得到 <span class="tex">\operatorname{tr}(CA)</span>。这并不要求矩阵可交换。比如 <span class="tex">E_{12}E_{21}</span> 和 <span class="tex">E_{21}E_{12}</span> 分别只有第一和第二个对角元为一，矩阵不同，迹相同。</p>
 <a class="target" id="sec-34-3"></a>
 <h2>34.3 不变性</h2>
 <p>Killing 型满足</p>
 <div class="tex">B([X,Y],Z)
 =
 B(X,[Y,Z]).</div>
+<p>令 <span class="tex">A=\operatorname{ad}_X</span>、<span class="tex">C=\operatorname{ad}_Y</span>、<span class="tex">D=\operatorname{ad}_Z</span>。由第 13.3 节，<span class="tex">\operatorname{ad}_{[X,Y]}=AC-CA</span>。于是</p>
+<div class="tex">B([X,Y],Z)=\operatorname{tr}(ACD-CAD)
+=\operatorname{tr}(ACD-ADC)=B(X,[Y,Z]).</div>
+<p>中间只把第二项的首因子循环移到末尾。若 <span class="tex">X</span> 与全代数配对为零，那么 <span class="tex">[X,Y]</span> 与任意 <span class="tex">Z</span> 的配对也为零。因此 Killing 型的零空间自动是理想。</p>
 <a class="target" id="sec-34-4"></a>
 <h2>34.4 Cartan 判据的一部分</h2>
 <p>在有限维实或复特征零情形中，</p>
@@ -148,6 +176,10 @@ B(X,[Y,Z]).</div>
 B\text{ 非退化}.
 }</div>
 <p>这是研究半单李代数的核心工具之一。</p>
+<p>先证明容易直接看见的一向。若有限维李代数有非零可解理想，取它导出列最后一个非零项 <span class="tex">\mathfrak a</span>。由 Jacobi 恒等式逐步可知它仍是全代数的理想，并且阿贝尔。对 <span class="tex">X\in\mathfrak a</span> 和任意 <span class="tex">Y</span>，<span class="tex">\operatorname{ad}_X\operatorname{ad}_Y</span> 的像在 <span class="tex">\mathfrak a</span> 中，且在 <span class="tex">\mathfrak a</span> 上为零，所以它的平方为零，迹也为零。故 <span class="tex">\mathfrak a</span> 包含在 Killing 型的零空间中。取逆否即得非退化推出半单。反方向还要证明 Killing 型的零空间可解，需用 Cartan 的可解性判据，不能单由对称性推出。</p>
+<p>具体地，令 <span class="tex">\mathfrak r_B=\{X:B(X,Y)=0\text{ 对所有 }Y\in\mathfrak g\}</span>。上一节已证这是理想。对 <span class="tex">X,Y\in\mathfrak r_B</span>，在全代数上 <span class="tex">\operatorname{ad}_X</span> 的像落在 <span class="tex">\mathfrak r_B</span> 内，所以它在商空间上的诱导算子为零。将理想的基补成全空间的基，按分块矩阵取迹便得到</p>
+<div class="tex">B_{\mathfrak r_B}(X,Y)=B_{\mathfrak g}(X,Y)=0.</div>
+<p>这里下标指明在哪个空间上取伴随算子的迹。有限维特征零的 Cartan 可解性判据说，若一个李代数的 Killing 型在其导出代数与全代数之间恒为零，该代数就可解。用于 <span class="tex">\mathfrak r_B</span>，可知它是可解理想。若 <span class="tex">\mathfrak g</span> 半单，只能有 <span class="tex">\mathfrak r_B=0</span>。这就借助可解性判据证明了另一向。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-nilpotent" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-nilpotent">幂零矩阵与指数截断</option></select>

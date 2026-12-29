@@ -24,12 +24,15 @@
 <div class="tex">d(0,r)=\int_0^r\frac{2\,dt}{1-t^2}
        =\log\frac{1+r}{1-r}.</div>
 <p>当 <span class="tex">r\to1</span> 时，这个距离趋向无穷大。所以，<strong>图上看着有限的圆盘，按双曲距离量，圆周却在无穷远处。</strong> 圆盘的双全纯自同构保持这个度量。</p>
+<p>可以用 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=148">McMullen 第 16 节</a> 的圆盘度量直接验算。对 <span class="tex">\phi_a(z)=(z-a)/(1-\bar a z)</span>，<span class="tex">|a|&lt;1</span>，有 <span class="tex">1-|\phi_a(z)|^2=(1-|a|^2)(1-|z|^2)/|1-\bar a z|^2</span>。右边恰好是 <span class="tex">|\phi_a^\prime(z)|(1-|z|^2)</span>，所以长度元保持不变。</p>
 <h4>2. 八边形怎么粘？</h4>
 <p>图里的八条弧是双曲几何中的<strong>测地线</strong>。每个内角都是 <span class="tex">\pi/4</span>。把字母相同的两条边配成一对，沿箭头方向把对应的点粘起来。</p>
 <figure><img src="figures/hyperbolic-octagon.png" alt="图｜双曲正八边形。相同字母的边按箭头方向配对"><figcaption>图｜双曲正八边形。相同字母的边按箭头方向配对</figcaption></figure>
+<p><a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=14">McMullen 第 2 节末的正八边形例题</a>采用 <span class="tex">45^\circ</span> 内角。核对粘合时要沿标记箭头认点，不能仅凭两条边在图上看起来平行来决定端点的对应。</p>
 <p>粘完后，八个顶点全认成了<strong>同一个点</strong>。这个点周围由八个角拼起来，总角度恰好是 <span class="tex">8\cdot\pi/4=2\pi</span>，所以那里仍然是一个平滑的双曲邻域。现在可以用前面学过的方法数一遍：<strong>一个顶点、四条边、一个面</strong>，于是</p>
 <div class="tex">\chi=1-4+1=-2,\qquad 2-2g=-2,\qquad g=2.</div>
 <p>可以把这个八边形看作曲面的一个基本区域。在粘好的曲面上跨过一条边，就从它配对的那条边接着走；把这段路提升到圆盘里看，则是<strong>从一个八边形走进与它相邻的另一份八边形</strong>。这些副本铺开后，就给出这张曲面的万有覆盖。</p>
+<p>参看<a href="https://www.math.toronto.edu/tiozzo/docs/cocompact-6.pdf#page=2">双曲八边形的边配对图</a>。同一条边在商面上只经过一次，在覆盖圆盘里却同时是两块相邻区域的边界。读图时应分别追踪边的编号和所处的副本。</p>
 </article><section class="experiment" id="experiment" data-studio="quotient-map" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="quotient-map">八边形与商映射</option><option value="torus-cut">多环面展开</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

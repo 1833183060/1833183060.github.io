@@ -17,6 +17,7 @@
    <h2>第四篇　雅可比簇、线丛与代数曲线</h2>
 <h3>第三十课　正规化：怎样从有奇点的曲线得到黎曼曲面？</h3>
 <p>上一课把紧致黎曼曲面写成了光滑射影代数曲线。现在反过来：如果多项式方程给出的曲线<strong>有奇点</strong>，我们可以把经过奇点的各条局部分支分别用复坐标描述，再拼成一张光滑的黎曼曲面。这个过程叫作<strong>正规化</strong>。 </p>
+<p><a href="https://math.stanford.edu/~eliash/Public/m244/donaldson-RSPREF.PDF#page=48">Donaldson 第 4 章</a>从没有碰到分歧值的区域出发，再在缺口处添点。数一个奇点上方有几个点，要数它的局部分支，不能只看原方程在这一点的重数。</p>
 <h4>1. 尖点 <span class="tex">y^2=x^3</span>：一个点对应一个原像</h4>
 <p>在原点以外，令 <span class="tex">t=y/x</span>。利用方程可以算出</p>
 <div class="tex">t^2=\frac{y^2}{x^2}=x,\qquad y=tx=t^3.</div>
@@ -24,11 +25,13 @@
 <div class="tex">\nu(t)=(t^2,t^3)</div>
 <p>映回原来的曲线。尖点 <span class="tex">(0,0)</span> 对应 <span class="tex">t=0</span>，而 <span class="tex">t=0</span> 附近照样是一个普通的复圆盘。</p>
 <p>这里有个容易混淆的地方：<strong>这个参数化是一一对应的，但它在 <span class="tex">t=0</span> 的导数是 <span class="tex">(0,0)</span></strong>。也就是说，<span class="tex">t</span> 在正规化后的曲面上是好坐标，可是当你用原来的 <span class="tex">x,y</span> 来看，两者的一阶变化都消失了。这就解释了为什么一一对应仍然可以把一个光滑点送到尖点。 </p>
+<p>对照 <a href="https://math.stanford.edu/~eliash/Public/m244/donaldson-RSPREF.PDF#page=48">Donaldson 的尖点例 2</a>。在 <span class="tex">t\ne0</span> 时 <span class="tex">t=y/x</span>，所以任一非奇异点都能找回参数。到原点时商式失效，但参数化只把 <span class="tex">t=0</span> 送过去。</p>
 <h4>2. 结点 <span class="tex">y^2=x^2(x+1)</span>：一个点对应两个原像</h4>
 <p>还是令 <span class="tex">t=y/x</span>。这次得到</p>
 <div class="tex">t^2=x+1,\qquad
 \nu(t)=\bigl(t^2-1,\ t(t^2-1)\bigr).</div>
 <p>现在把 <span class="tex">t=1</span> 和 <span class="tex">t=-1</span> 代进去，<strong>两者都映到原来的 <span class="tex">(0,0)</span></strong>。而 <span class="tex">t=y/x</span> 正好是从原点连到 <span class="tex">(x,y)</span> 的斜率。靠近原点时，一条分支的斜率趋向 <span class="tex">1</span>，另一条趋向 <span class="tex">-1</span>。 </p>
+<p><a href="https://math.stanford.edu/~eliash/Public/m244/donaldson-RSPREF.PDF#page=48">Donaldson 的交叉点例 1</a> 写作 <span class="tex">w^2=z^2(1-z)</span>。取 <span class="tex">z=-x,\ w=-y</span>，就得到这里的方程，且 <span class="tex">w/z=y/x</span>，两处参数仍为 <span class="tex">1</span> 和 <span class="tex">-1</span>。</p>
 <p>所以，正规化把原来挤在同一个结点上的<strong>两条分支分开</strong>。在 <span class="tex">t</span> 平面里，<span class="tex">1</span> 和 <span class="tex">-1</span> 各有自己的小圆盘、自己的局部坐标。</p>
 <p>这和前面讲的<strong>平方映射的分歧</strong>有一个重要区别。对于 <span class="tex">z\mapsto z^2</span>，源和目标本来都是光滑曲面，分歧描述的是<strong>映射</strong>的局部行为。这里的尖点和结点则出现在<strong>方程给出的曲线本身</strong>，正规化提供了一张光滑曲面来描述它的各条分支。</p>
 </article><section class="experiment" id="experiment" data-studio="algebraic-real" ><div class="lab-bar"><strong>MathStudio</strong>

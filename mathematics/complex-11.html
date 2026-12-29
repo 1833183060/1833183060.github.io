@@ -63,8 +63,11 @@ m(z-a)^{m-1}g(z)
 =
 m.
 }</div>
+<p><strong>先看看一个根会让函数值绕原点转几圈。</strong> 若 <span class="tex">f(z)=(z-a)^m</span>，让 <span class="tex">z=a+re^{it}</span>，则 <span class="tex">f(z)=r^m e^{imt}</span>，显然转了 <span class="tex">m</span> 圈。若再乘一个不为零的因子，会不会多转几圈？若这个因子在整个闭盘附近全纯且在闭盘上处处非零，就可以沿半径把圆周收缩到圆心。在这个过程中，因子始终不为零，所以它的绕数为零。仅知道在圆周上不为零可不够。</p>
+<a class="target" id="sec-11-0-2"></a>
 <a class="target" id="sec-11-2-1"></a>
 <h2>11.2.1 辐角原理（全纯无极点版本）</h2>
+<p>考虑 <span class="tex">P(z)=z^5+3z+1</span>。只问单位圆里有几个根。先把 <span class="tex">z=e^{it}</span> 代进去，<span class="tex">t</span> 从 <span class="tex">0</span> 增到 <span class="tex">2\pi</span>。你会看见两条不同的闭路，一条是笔尖在定义域里画的圆，另一条是 <span class="tex">P(e^{it})</span> 在值域里画的曲线。要数根，应该盯着第二条曲线看它绕<strong>值域中的原点</strong>转了几圈。</p>
 <p>设</p>
 <div class="tex">\gamma:[0,1]\to\mathbb C</div>
 <p>是分段 <span class="tex">C^1</span> 的正向简单闭曲线，即</p>
@@ -78,7 +81,7 @@ m.
 <div class="tex">f(z)\neq0
 \qquad
 \text{对所有 }z\in\gamma([0,1]).</div>
-<p>由零点孤立性和 <span class="tex">\overline D</span> 的紧性，<span class="tex">f</span> 在 <span class="tex">D</span> 内只有有限多个零点。设这些不同零点为</p>
+<p>由零点孤立性和 <span class="tex">\overline D</span> 的紧性，<span class="tex">f</span> 在 <span class="tex">D</span> 内只有有限多个零点。将这些互不相同的零点记为</p>
 <div class="tex">a_1,\dots,a_N</div>
 <p>并令其零点阶数分别为</p>
 <div class="tex">m_1,\dots,m_N.</div>
@@ -91,6 +94,10 @@ m.
 \sum_{j=1}^{N}m_j.
 }</div>
 <p>右边称为 <span class="tex">D</span> 内零点的总重数。</p>
+<p><strong>为什么恰好数到内部的根？</strong> 把零点因子 <span class="tex">\prod_{j=1}^N(z-a_j)^{m_j}</span> 全部除去，在 <span class="tex">a_j</span> 处用第 7.1.2 节的分解补值。得到在闭区域的某个邻域内全纯且无零点的 <span class="tex">g</span>。对乘积求导，再除以原来的乘积，</p>
+<div class="tex">\frac{f'(z)}{f(z)}
+=\sum_j\frac{m_j}{z-a_j}+\frac{g'(z)}{g(z)}.</div>
+<p>最后一项的边界积分为零。这里可用 Green 公式，因为第 6 讲已给出全纯函数的连续偏导。具体说，若被积函数为 <span class="tex">u+iv</span>，积分实部和虚部分别化成 <span class="tex">-v_x-u_y</span> 和 <span class="tex">u_x-v_y</span> 的面积积分，由 Cauchy–Riemann 方程可知，两者都为零。对于每个 <span class="tex">1/(z-a_j)</span>，挖去以 <span class="tex">a_j</span> 为中心的小圆盘，再用同一个论证，外圈积分就等于逆时针小圈积分 <span class="tex">2\pi i</span>。所以总绕数正好是 <span class="tex">\sum_j m_j</span>。</p>
 <a class="target" id="sec-11-2-2"></a>
 <h2>11.2.2 像闭路的连续辐角与绕数</h2>
 <p>设 <span class="tex">\gamma:[0,1]\to\mathbb C</span> 是第 11.2.1 节所定义的正向简单闭曲线，设 <span class="tex">f</span> 是该节所定义的全纯函数，并定义非零闭路</p>
@@ -113,9 +120,10 @@ e^{i\theta(t)}.</div>
 <div class="tex">\rho(t):=|\eta(t)|&gt;0.</div>
 <p>于是</p>
 <div class="tex">\eta(t)=\rho(t)e^{i\theta(t)}.</div>
-<p>在 <span class="tex">\gamma</span> 与 <span class="tex">f\circ\gamma</span> 的每个 <span class="tex">C^1</span> 子区间上，可以取同一个提升 <span class="tex">\theta</span> 为 <span class="tex">C^1</span>，并定义</p>
+<p>怎样沿路连续跟踪角度？可以把路径分成落在小圆盘里的短段，在每个圆盘内选取连续的辐角，在相接处加上 <span class="tex">2\pi</span> 的适当整数倍，使前后两段衔接起来。选取的这些小圆盘都要避开零点。</p>
+<p>可以选取一个辐角提升 <span class="tex">\theta</span>，使它在 <span class="tex">\gamma</span> 与 <span class="tex">f\circ\gamma</span> 同为 <span class="tex">C^1</span> 的每个子区间上也是 <span class="tex">C^1</span> 的。定义</p>
 <div class="tex">L(t):=\ln\rho(t)+i\theta(t).</div>
-<p>这里 <span class="tex">L</span> 只是沿给定路径定义的复值函数，并不是 <span class="tex">\mathbb C^\times</span> 上的全局复对数。严格有</p>
+<p>这里 <span class="tex">L</span> 只是沿给定路径定义的复值函数，并不是 <span class="tex">\mathbb C^\times</span> 上的全局复对数。按定义有</p>
 <div class="tex">e^{L(t)}=\eta(t).</div>
 <p>在每个 <span class="tex">C^1</span> 子区间上求导：</p>
 <div class="tex">L'(t)
@@ -129,13 +137,17 @@ f(\gamma(t))
 }.</div>
 <p>由于 <span class="tex">\eta(1)=\eta(0)</span>，</p>
 <div class="tex">e^{i(\theta(1)-\theta(0))}=1.</div>
-<p>因此存在唯一整数 <span class="tex">\nu\in\mathbb Z</span> 使</p>
+<p>因此存在唯一的整数 <span class="tex">\nu\in\mathbb Z</span> 使</p>
 <div class="tex">\theta(1)-\theta(0)=2\pi\nu.</div>
 <p>定义这个整数为闭路 <span class="tex">\eta</span> 绕原点的绕数：</p>
 <div class="tex">\boxed{
 \operatorname{wind}(\eta,0):=\nu.
 }</div>
 <p>逐段积分 <span class="tex">L'</span> 得</p>
+<div class="tex">\frac1{2\pi i}\int_0^1\frac{\eta'(t)}{\eta(t)}\,dt
+=\frac{\log\rho(1)-\log\rho(0)}{2\pi i}
++\frac{\theta(1)-\theta(0)}{2\pi}.</div>
+<p>第一项为零，第二项是整数。由 <span class="tex">\eta=f\circ\gamma</span>，应用链式法则，左边就等于沿原曲线 <span class="tex">\gamma</span> 对 <span class="tex">f'/f</span> 积分后再除以 <span class="tex">2\pi i</span>。</p>
 <div class="tex">\boxed{
 \frac1{2\pi i}
 \int_\gamma
@@ -163,16 +175,21 @@ i(\theta+2\pi k),
 \qquad
 k\in\mathbb Z.
 }</div>
-<p>因此在整个 <span class="tex">\mathbb C^\times</span> 上不存在由公式</p>
+<p>对每个 <span class="tex">z</span> 单独选取一个辐角 <span class="tex">\theta</span>，就能用公式</p>
 <div class="tex">\ln|z|+i\theta</div>
-<p>自动给出的单值连续复对数，因为辐角 <span class="tex">\theta</span> 本身只确定到 <span class="tex">2\pi\mathbb Z</span>。</p>
-<p>只有在以下情形中才能得到单值对象：</p>
+<p>得到一个对数值。能不能让选出的辐角随 <span class="tex">z</span> 连续变化？沿单位圆逆时针走一圈，连续跟踪的辐角会增加 <span class="tex">2\pi</span>。回到同一点时，单值函数却必须取回原来的值。因此，在整个 <span class="tex">\mathbb C^\times</span> 上无法选出连续的单值辐角，也就不存在全局连续的复对数。</p>
+<p>要得到单值的对数，可以采用以下三种做法。</p>
 <ol>
-<li>在适当开集上选择一个连续或全纯的辐角分支；</li>
-<li>沿一条给定路径选择连续辐角提升；</li>
-<li>在第 18 讲构造的对数 Riemann 曲面上定义一个真正的单值全纯函数，其值满足指数映射方程。</li>
+<li>在适当的开集 <span class="tex">U\subseteq\mathbb C^\times</span> 上选取连续的辐角分支 <span class="tex">\theta</span>，由此得到全纯的对数分支 <span class="tex">L(z)=\ln|z|+i\theta(z)</span>。</li>
+<li>沿 <span class="tex">\mathbb C^\times</span> 中一条给定的路径连续跟踪辐角，像第 11.2.2 节那样把对数写成路径参数的单值函数。</li>
+<li>在第 18 讲构造的对数 Riemann 曲面上定义单值全纯函数 <span class="tex">(z,w)\mapsto w</span>，其中 <span class="tex">e^w=z</span>。</li>
 </ol>
-<p>第 18 讲将正式构造第三种对象。</p>
+<p><strong>第一种做法里，哪个函数全纯？</strong> 辐角分支 <span class="tex">\theta:U\to\mathbb R</span> 满足 <span class="tex">e^{i\theta(z)}=z/|z|</span>，它是对数分支 <span class="tex">L</span> 的虚部。根据第 10.4.1 节，实值函数若在一个区域上全纯，就只能是常数。可是，在任何非空开圆盘内，点 <span class="tex">z</span> 相对于原点的方向都不可能处处相同。因此，辐角分支本身不可能在非空开集上全纯。</p>
+<p>例如，在右半平面 <span class="tex">x&gt;0</span> 上，取 <span class="tex">z=x+iy</span>，令</p>
+<div class="tex">\theta(z)=\arctan(y/x),\qquad
+L(z)=\tfrac12\ln(x^2+y^2)+i\theta(z).</div>
+<p>这里 <span class="tex">\theta(1)=0</span>，而 <span class="tex">\theta(1+i)=\pi/4</span>。这个连续的辐角分支显然不是常数。把它与 <span class="tex">\ln|z|</span> 组合起来，为什么就能得到全纯函数呢？</p>
+<p>一般地，对 <span class="tex">U</span> 中任意一点，取一个包含该点且完全落在 <span class="tex">U</span> 内的小圆盘。第 18.4.1 节将证明，这样的圆盘上存在全纯对数分支 <span class="tex">L_0</span>。由于 <span class="tex">e^L=e^{L_0}=z</span>，连续函数 <span class="tex">L-L_0</span> 只取 <span class="tex">2\pi i\mathbb Z</span> 中的值。圆盘连通，所以这个差是常数。于是 <span class="tex">L</span> 在每个这样的小圆盘上都全纯，因而在 <span class="tex">U</span> 上全纯。对 <span class="tex">e^{L(z)}=z</span> 求导，还得到 <span class="tex">L'(z)=1/z</span>。</p>
 <a class="target" id="sec-11-4-1"></a>
 <h2>11.4.1 Rouché 定理</h2>
 <p>设</p>
@@ -222,11 +239,13 @@ H(z,t):=|F_t(z)|</div>
 <p>于是</p>
 <div class="tex">(z,t)\mapsto
 \frac{F_t'(z)}{F_t(z)}</div>
-<p>在 <span class="tex">K</span> 上连续。将 <span class="tex">\gamma</span> 的各个 <span class="tex">C^1</span> 子区间参数化后，参数积分对 <span class="tex">t</span> 连续，因此 <span class="tex">N:[0,1]\to\mathbb C</span> 连续。</p>
+<p>在 <span class="tex">K</span> 上连续。把沿 <span class="tex">\gamma</span> 的积分按各个 <span class="tex">C^1</span> 子区间分段写出后，参数积分对 <span class="tex">t</span> 连续，因此 <span class="tex">N:[0,1]\to\mathbb C</span> 连续。</p>
 <p>另一方面 <span class="tex">N(t)\in\mathbb Z</span>。因为 <span class="tex">[0,1]</span> 连通而 <span class="tex">\mathbb Z</span> 在 <span class="tex">\mathbb C</span> 的子空间拓扑中是离散集，连续函数 <span class="tex">N</span> 必为常数。</p>
 <p>因此</p>
 <div class="tex">N(0)=N(1),</div>
 <p>即 <span class="tex">f</span> 与 <span class="tex">f+g</span> 在 <span class="tex">D</span> 内的零点总重数相同。</p>
+<p><strong>回到五次多项式 <span class="tex">P(z)=z^5+3z+1</span>。</strong> 在单位圆上，<span class="tex">|z^5+1|\le2&lt;3=|3z|</span>。把 <span class="tex">P_s(z)=3z+s(z^5+1)</span> 中的实参数 <span class="tex">s</span> 从 <span class="tex">0</span> 连续推到 <span class="tex">1</span>，边界始终满足 <span class="tex">|P_s(z)|\ge1</span>。所以 <span class="tex">P_s'/P_s</span> 在参数区间与单位圆周的乘积空间上连续，积分也随 <span class="tex">s</span> 连续。这个积分除以 <span class="tex">2\pi i</span> 后总是整数。连续变化的整数只能保持不变。<span class="tex">3z</span> 在盘内有一个单根，故 <span class="tex">P</span> 在盘内也恰好有一个根，且为单根。这就是 Rouché 定理的用法。</p>
+<p>把观察半径改为 <span class="tex">2</span>，这次 <span class="tex">|z^5|=32&gt;7\ge|3z+1|</span>，圆内有五个根。两次比较都排除了边界上的根，所以 <span class="tex">1&lt;|z|&lt;2</span> 内按重数恰有四个。若把严格不等式放宽为非严格不等式，拿 <span class="tex">z</span> 与 <span class="tex">z-1</span> 在单位圆上比较，就会看到根可以正好跑到边界上。</p>
 <a class="target" id="sec-11-5-1"></a>
 <h2>11.5.1 局部重数控制附近方程的解数</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，</p>
@@ -263,7 +282,7 @@ G(z):=f(a)-w</div>
 <div class="tex">\boxed{
 f(z)=w
 }</div>
-<p>在固定圆盘 <span class="tex">D(a,r)</span> 内的所有解按重数计算后总数恰为 <span class="tex">m</span>。</p>
+<p>在固定的圆盘 <span class="tex">D(a,r)</span> 内的解按重数计算恰有 <span class="tex">m</span> 个。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-residue" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-residue">极点穿过积分路径</option><option value="lab-power">局部重数与分歧</option></select>

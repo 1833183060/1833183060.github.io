@@ -18,6 +18,7 @@
 <h1>14.0.1 第14讲：留数法计算实积分</h1>
    <a class="target" id="sec-14-1-1"></a>
 <h2>14.1.1 上半圆轮廓计算 <span class="tex">\int_{-\infty}^{\infty}(x^2+1)^{-1}\,dx</span></h2>
+<p><strong>为什么要把实轴上的积分绕到复平面去？</strong> 保留要算的实轴线段，再添一段容易控制的弧，把问题变成上一讲的闭路积分。先固定半径，算清楚每一段，再让半径趋于无穷。</p>
 <p>定义亚纯函数</p>
 <div class="tex">f(z):=\frac1{z^2+1}
 =
@@ -49,6 +50,7 @@ C_R(t)=Re^{it}.</div>
 <div class="tex">\int_{\ell_R}f(z)\,dz
 =
 \int_{-R}^{R}\frac{dx}{x^2+1}.</div>
+<a class="target" id="sec-14-0-2"></a>
 <a class="target" id="sec-14-1-2"></a>
 <h2>14.1.2 大半圆弧积分趋于零</h2>
 <p>在圆弧 <span class="tex">C_R</span> 上，</p>
@@ -76,13 +78,28 @@ R^2-1.</div>
 \int_{-R}^{R}\frac{dx}{x^2+1}
 =
 \pi.</div>
-<p>由于被积函数非负并且两侧普通广义积分均收敛，这个对称极限等于普通广义积分，所以</p>
+<p>由于被积函数非负并且两侧的普通广义积分分别收敛，这个对称极限等于普通广义积分，所以</p>
 <div class="tex">\boxed{
 \int_{-\infty}^{\infty}
 \frac{dx}{x^2+1}
 =
 \pi.
 }</div>
+<p>只说函数值趋于零还少一步。弧本身也在变长。例如 <span class="tex">1/z</span> 在这条弧上的模为 <span class="tex">1/R</span>，弧积分却始终等于 <span class="tex">i\pi</span>。</p>
+<p><strong>再看一个不容易用实变量换元法计算的例子。</strong></p>
+<p>求</p>
+<div class="tex">I=\int_{-\infty}^{\infty}\frac{dx}{1+x^4}.</div>
+<p>分母在实轴上从不为零，远处被积函数不超过 <span class="tex">1/x^4</span>，所以两端分别收敛。</p>
+<p><strong>别急着让半径趋于无穷。</strong> 固定 <span class="tex">R&gt;1</span>，先从 <span class="tex">-R</span> 走到 <span class="tex">R</span>，再沿 <span class="tex">C_R(t)=Re^{it}</span>，<span class="tex">0\le t\le\pi</span>，从右回到左。区域始终在左手边。设 <span class="tex">f(z)=1/(1+z^4)</span>，在这个有限轮廓上有</p>
+<div class="tex">\int_{-R}^R\frac{dx}{1+x^4}+\int_{C_R}f(z)\,dz
+=2\pi i\sum_{\operatorname{Im}p&gt;0,\ p^4=-1}\operatorname{Res}(f,p).</div>
+<p>为什么挑半圆？因为在弧上 <span class="tex">|z|=R</span>，反三角不等式给出一个与角度无关的下界 <span class="tex">|1+z^4|\ge R^4-1</span>。于是</p>
+<div class="tex">\left|\int_{C_R}f(z)\,dz\right|\le\frac{\pi R}{R^4-1}\longrightarrow0.</div>
+<p><strong>把四个根在纸上标出来。</strong> <span class="tex">-1</span> 的辐角是 <span class="tex">\pi+2k\pi</span>，除以四，得到 <span class="tex">\pi/4,3\pi/4,5\pi/4,7\pi/4</span>。只圈出上面的两个 <span class="tex">p_1=(1+i)/\sqrt2</span>、<span class="tex">p_2=(-1+i)/\sqrt2</span>。分母在这两点处的导数 <span class="tex">4p_j^3</span> 非零，故这两点都是简单极点。遇到三次幂，利用 <span class="tex">p_j^4=-1</span> 可以省掉复杂的乘法。</p>
+<div class="tex">\operatorname{Res}(f,p_j)=\frac1{4p_j^3}=-\frac{p_j}{4},
+\qquad
+-\frac{p_1+p_2}4=-\frac{i\sqrt2}4.</div>
+<p>现在让 <span class="tex">R</span> 趋于无穷，得到 <span class="tex">I=2\pi i(-i\sqrt2/4)=\pi/\sqrt2</span>。被积函数取正实值，积分结果也应是正实数。可以用这一点检查符号。若只从 <span class="tex">0</span> 积到无穷，利用偶性再除以二。</p>
 <a class="target" id="sec-14-2-1"></a>
 <h2>14.2.1 二阶极点例子：<span class="tex">\int_{-\infty}^{\infty}(x^2+1)^{-2}\,dx</span></h2>
 <p>定义</p>
@@ -92,7 +109,8 @@ R^2-1.</div>
 =
 \frac1{(z-i)^2(z+i)^2}.</div>
 <p>仍使用第 14.1.1 节定义的上半圆轮廓 <span class="tex">\Gamma_R</span>，其中 <span class="tex">R&gt;1</span>。</p>
-<p>上半圆内部只有二阶极点 <span class="tex">z=i</span>。由第 13.3.2 节，</p>
+<p>上半圆内部只有二阶极点 <span class="tex">z=i</span>。</p>
+<p>乘回 <span class="tex">(z-i)^2</span>，余下 <span class="tex">(z+i)^{-2}</span>。我们要的是它在 <span class="tex">i</span> 处的 Taylor 展开式中的一次项系数。由第 13.3.2 节，</p>
 <div class="tex">\begin{aligned}
 \operatorname{Res}(F,i)
 &amp;=
@@ -141,6 +159,7 @@ R^2-1,</div>
 =
 \frac\pi2.
 }</div>
+<p>用 <span class="tex">x=\tan t</span> 换元复核，就只需从 <span class="tex">-\pi/2</span> 到 <span class="tex">\pi/2</span> 对 <span class="tex">\cos^2 t</span> 积分，确实得到 <span class="tex">\pi/2</span>。</p>
 <a class="target" id="sec-14-3-1"></a>
 <h2>14.3.1 留数法计算实积分时必须逐项检查的条件</h2>
 <p>利用闭合轮廓计算实积分时，至少需要明确以下对象和条件：</p>
@@ -149,18 +168,19 @@ R^2-1,</div>
 </ol>
 <div class="tex">F:U\setminus P\to\mathbb C.</div>
 <ol start="2">
-<li><p>明确给出闭合轮廓的每一段参数化和方向。</p>
+<li><p>明确给出闭合轮廓的每一段的参数化和方向。</p>
 </li>
 <li><p>确定轮廓内部的全部孤立奇点，并计算它们的留数。</p>
 </li>
 <li><p>使用留数定理计算完整闭合轮廓积分。</p>
 </li>
-<li><p>对不属于原实积分的附加轮廓段分别证明其积分趋于零或计算其极限。</p>
+<li><p>对原实积分之外的每一段轮廓，分别证明相应的积分趋于零，或算出它的极限。</p>
 </li>
-<li><p>最后证明实轴有限区间积分的极限确实等于所要求的普通广义积分或 Cauchy 主值。</p>
+<li><p>最后证明沿实轴上有限区间所作积分的极限确实等于所要求的普通广义积分或 Cauchy 主值。</p>
 </li>
 </ol>
 <p>这些步骤中的任何一个都不能只由“闭合轮廓”四个字自动得到。</p>
+<p>下一次看到有理函数时，可以先在纸上写下有限半径的等式。若分母的次数比分子的次数至少大 2，大弧上通常有 <span class="tex">O(R^{-2})</span> 的一致界，乘弧长后仍趋于零。若只大 1，就需要借助其他因子来加强衰减。下一讲让指数因子来做这件事。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-fourier" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-fourier">半圆轮廓与指数衰减</option></select>

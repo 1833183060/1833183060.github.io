@@ -35,6 +35,7 @@ M_n(\mathbb R)\to T_A M_n(\mathbb R)</div>
 <div class="tex">dj_A:T_AG\to T_A M_n(\mathbb R).</div>
 <p>若把 <span class="tex">T_AG</span> 中的切向量写成矩阵 <span class="tex">H\in M_n(\mathbb R)</span>，其严格含义是：先使用 <span class="tex">dj_A</span> 把该切向量送入 <span class="tex">T_A M_n(\mathbb R)</span>，再使用 <span class="tex">\iota_A^{-1}</span> 得到矩阵 <span class="tex">H</span>。</p>
 <p>后文每当需要由矩阵表示切向量时，都应由当前公式附近的包含映射和 <span class="tex">\iota_A</span> 说明这一表示，而不是依赖一个永久生效的省略规则。</p>
+<p>若两条矩阵曲线经过同一个 <span class="tex">A</span>，在矩阵元坐标里逐项求导得到相同的数表，它们作为环境曲线就代表同一切向量。由于嵌入的微分 <span class="tex">dj_A</span> 单射，它们在群中也代表同一切向量。这里有个容易混淆的地方。给出环境代表 <span class="tex">H</span>，直线 <span class="tex">A+tH</span> 只用来定义 <span class="tex">\iota_A(H)</span>，它未必留在群中。例如旋转矩阵曲线在单位矩阵处的速度代表可取 <span class="tex">\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span>，相应直线的行列式为 <span class="tex">1+t^2</span>，非零时刻全都离开了旋转群。</p>
 <a class="target" id="sec-5-2"></a>
 <h2>5.2 <span class="tex">GL(n,\mathbb R)</span> 的李代数</h2>
 <p>因为 <span class="tex">GL(n,\mathbb R)</span> 是 <span class="tex">M_n(\mathbb R)</span> 的开子集，</p>
@@ -46,19 +47,69 @@ M_n(\mathbb R)\to T_A M_n(\mathbb R)</div>
 M_n(\mathbb R)
 }</div>
 <p>在上述标准识别下成立。</p>
+<p>任取 <span class="tex">H\in M_n(\mathbb R)</span>，由于 <span class="tex">t\mapsto\det(I+tH)</span> 连续且在零处等于一，充分小的 <span class="tex">|t|</span> 下曲线留在一般线性群。其初速度经包含映射 <span class="tex">j</span> 的微分再经 <span class="tex">\iota_I^{-1}</span> 恰好读成 <span class="tex">H</span>。这就证明任意矩阵都能出现，包括不可逆的零矩阵。单位矩阵是群里的单位元，零矩阵表示那里的静止速度，两者没有冲突。</p>
 <a class="target" id="sec-5-3"></a>
 <h2>5.3 矩阵群的左不变向量场</h2>
-<p>固定</p>
-<div class="tex">X\in T_I G\subseteq M_n(\mathbb R).</div>
+<p>设 <span class="tex">G</span> 是嵌入矩阵李群，<span class="tex">j</span> 为包含映射。固定单位元处速度 <span class="tex">v</span>，在每个 <span class="tex">A</span> 处用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 读取矩阵代表。令</p>
+<div class="tex">X=\iota_I^{-1}(dj_I(v))\in M_n(\mathbb R).</div>
 <p>对矩阵李群 <span class="tex">G</span>，</p>
 <div class="tex">L_A(B)=AB.</div>
 <p>于是</p>
-<div class="tex">d(L_A)_I(X)=AX.</div>
-<p>所以对应的左不变向量场为</p>
+<div class="tex">\iota_A^{-1}\bigl(dj_A(d(L_A)_I(v))\bigr)=AX.</div>
+<p>所以对应的左不变向量场 <span class="tex">v^L</span> 用矩阵表示时，记其在 <span class="tex">A</span> 处的代表为 <span class="tex">X^L(A)</span>，便有</p>
 <div class="tex">X^L(A)=AX.</div>
+<h3>矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 的例子</h3>
+<p>取</p>
+<div class="tex">G=GL(n,\mathbb R).</div>
+<p>对每个 <span class="tex">B\in G</span>，令 <span class="tex">j</span> 是到矩阵空间的包含映射，以 <span class="tex">\iota_B^{-1}\circ dj_B</span> 读取速度的矩阵代表。在目标点 <span class="tex">AB</span> 则使用 <span class="tex">\iota_{AB}^{-1}\circ dj_{AB}</span>。</p>
+<p>因为矩阵乘法对 <span class="tex">B</span> 是线性的，所以</p>
+<div class="tex">d(L_A)_B(H)=AH.</div>
+<p>固定单位元 <span class="tex">I</span> 处的一个切向量，在这个表示中固定矩阵</p>
+<div class="tex">V\in M_n(\mathbb R),\qquad t\mapsto I+tV.</div>
+<p>相应的左不变向量场是</p>
+<div class="tex">X_A=d(L_A)_I(V)=AV.</div>
+<p>验证左不变性。对任意 <span class="tex">A,B\in GL(n,\mathbb R)</span>，</p>
+<div class="tex">d(L_A)_B(X_B)
+=
+A(BV)
+=
+(AB)V
+=
+X_{AB}.</div>
+<p>例如取</p>
+<div class="tex">V=
+\begin{pmatrix}
+0&amp;-1\\
+1&amp;0
+\end{pmatrix},
+\qquad
+A=
+\begin{pmatrix}
+2&amp;1\\
+0&amp;1
+\end{pmatrix}.</div>
+<p>那么</p>
+<div class="tex">X_A=AV
+=
+\begin{pmatrix}
+2&amp;1\\
+0&amp;1
+\end{pmatrix}
+\begin{pmatrix}
+0&amp;-1\\
+1&amp;0
+\end{pmatrix}
+=
+\begin{pmatrix}
+1&amp;-2\\
+1&amp;0
+\end{pmatrix}.</div>
+<p>这不是说每个点的向量都等于 <span class="tex">V</span>，而是说点 <span class="tex">A</span> 处的向量是</p>
+<div class="tex">AV,</div>
+<p>即把单位元处的 <span class="tex">V</span> 通过左乘 <span class="tex">A</span> 搬过去。</p>
 <a class="target" id="sec-5-4"></a>
 <h2>5.4 矩阵李括号</h2>
-<p>对</p>
+<p>设 <span class="tex">G</span> 是嵌入矩阵李群，<span class="tex">j</span> 是包含映射。这里 <span class="tex">\mathfrak g</span> 表示 <span class="tex">\operatorname{Lie}(G)</span> 经 <span class="tex">\iota_I^{-1}\circ dj_I</span> 得到的矩阵空间，各场在 <span class="tex">A</span> 处用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 表示。对</p>
 <div class="tex">X,Y\in\mathfrak g\subseteq M_n(\mathbb R),</div>
 <p>相应左不变向量场满足</p>
 <div class="tex">X^L(A)=AX,
@@ -85,6 +136,8 @@ A(XY-YX).
 [X,Y]=XY-YX
 }</div>
 <p>是矩阵李代数的李括号。</p>
+<p>在矩阵元坐标里，<span class="tex">Y^L</span> 的代表是 <span class="tex">A\mapsto AY</span>，所以沿 <span class="tex">X^L</span> 求它的变化得到 <span class="tex">(AX)Y</span>。反序得到 <span class="tex">(AY)X</span>。在每个 <span class="tex">A</span> 处均用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 读取速度，<span class="tex">j</span> 是群到矩阵空间的包含映射。相减后能提出左因子 <span class="tex">A</span>，这再次验证了括号是左不变场。</p>
+<p>记 <span class="tex">E_{ij}</span> 是仅第 <span class="tex">i</span> 行第 <span class="tex">j</span> 列为一、其余为零的矩阵。乘积 <span class="tex">E_{ij}E_{kl}</span> 在 <span class="tex">j=k</span> 时等于 <span class="tex">E_{il}</span>，否则为零。于是二阶矩阵中 <span class="tex">[E_{12},E_{21}]=E_{11}-E_{22}</span>。两支只含非对角元的速度，括号竟能得到纯对角方向。</p>
 <hr>
 <a class="target" id="sec-6"></a>
 <h1>6. 典型矩阵李群的李代数</h1>
@@ -112,6 +165,9 @@ A(XY-YX).
 =
 \{X\in M_n(\mathbb R):\operatorname{tr}X=0\}.
 }</div>
+<p>上面只证明了每条允许曲线的速度迹为零。先看行列式的导数。按列展开 <span class="tex">\det(I+tX)</span>，一次项恰从某一列取 <span class="tex">tX</span>、其余列取标准基。第 <span class="tex">j</span> 列的贡献为 <span class="tex">tX_{jj}</span>，相加给出迹。若 <span class="tex">\operatorname{tr}X=0</span>，在零附近行列式为正，令</p>
+<div class="tex">\gamma(t)=(\det(I+tX))^{-1/n}(I+tX).</div>
+<p>标量乘在全部 <span class="tex">n</span> 列上，故行列式恰为一。前面标量在零处的导数为 <span class="tex">-\operatorname{tr}X/n=0</span>，因而 <span class="tex">\gamma'(0)</span> 经 <span class="tex">\iota_I^{-1}\circ dj_I</span> 读成 <span class="tex">X</span>，其中 <span class="tex">j</span> 是特殊线性群的包含映射。充分性也证明了。举例说，<span class="tex">X=\operatorname{diag}(1,-1)</span> 的直线行列式是 <span class="tex">1-t^2</span>，需要上述校正才始终留在群内。</p>
 <a class="target" id="sec-6-2"></a>
 <h2>6.2 正交群与特殊正交群</h2>
 <p>定义</p>
@@ -136,6 +192,7 @@ A(XY-YX).
 =
 \{X\in M_n(\mathbb R):X^T=-X\}.
 }</div>
+<p>反过来给定 <span class="tex">X^T=-X</span>，令 <span class="tex">B(t)=I-tX/2</span>、<span class="tex">C(t)=I+tX/2</span>。两者在零附近可逆，互为转置且可交换。于是 <span class="tex">\gamma(t)=C(t)B(t)^{-1}</span> 的转置等于自身的逆，行列式由连续性和初值一保持为一。对 <span class="tex">\gamma(t)B(t)=C(t)</span> 在零点求导，得到速度的矩阵代表 <span class="tex">X/2+X/2=X</span>。这里用 <span class="tex">j:SO(n)\hookrightarrow M_n(\mathbb R)</span> 和 <span class="tex">\iota_I^{-1}\circ dj_I</span> 读取速度。这些曲线也在 <span class="tex">O(n)</span> 内，所以两个群的李代数相同。反射所在的另一支不会在单位元附近出现。</p>
 <a class="target" id="sec-6-3"></a>
 <h2>6.3 <span class="tex">SO(2)</span></h2>
 <p>所有 <span class="tex">2\times2</span> 反对称矩阵都形如</p>
@@ -165,6 +222,7 @@ A(XY-YX).
 \qquad
 R'(0)=J.</div>
 <p>因此 <span class="tex">J</span> 是单位旋转处的一个切向量。</p>
+<p>将 <span class="tex">t</span> 换成 <span class="tex">\omega t</span>，则 <span class="tex">R(\omega t)</span> 在零处的速度经包含映射的微分与 <span class="tex">\iota_I^{-1}</span> 读成 <span class="tex">\omega J</span>。对平面点 <span class="tex">(x,y)</span>，转动造成的初速度为 <span class="tex">(-\omega y,\omega x)</span>，和半径向量的点积为零。点 <span class="tex">(2,0)</span> 的速率是点 <span class="tex">(1,0)</span> 的两倍，角速度却相同。由此可见用一个实参数表示整张平面的转动时，参数记录的是角速度。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-rotations" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-rotations">一参数子群与旋转生成元</option><option value="lab-bracket">不交换的两次剪切</option></select>

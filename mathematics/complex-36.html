@@ -18,6 +18,7 @@
 <h1>36.0.1 第36讲：Riemann--Roch 定理入门</h1>
    <a class="target" id="sec-36-1-1"></a>
 <h2>36.1.1 除子 <span class="tex">D</span> 对应的亚纯函数向量空间 <span class="tex">L(D)</span></h2>
+<p>为什么这里要约定曲面 <span class="tex">X</span> 连通？如果有两个连通分支，一个函数在第一支上恒为 <span class="tex">1</span>，在另一支上恒为 <span class="tex">0</span>，它虽非零却没有亚纯倒数。以下取 <span class="tex">X</span> 连通，这样才能把所有亚纯函数放在一个域里计算。</p>
 <p>设 <span class="tex">X</span> 是紧 Riemann 曲面。定义</p>
 <div class="tex">\mathcal M(X)</div>
 <p>为 <span class="tex">X</span> 上所有亚纯函数组成的域。</p>
@@ -44,7 +45,12 @@ f\in\mathcal M(X)\setminus\{0\}:
 :=
 \dim_{\mathbb C}L(D).
 }</div>
-<p>Riemann--Roch 定理的一部分保证紧 Riemann 曲面情形下这个维数是有限的。</p>
+<p>由 Riemann--Roch 定理可知，当 Riemann 曲面紧时，这个维数是有限的。</p>
+<p>先别急着套用维数公式，看看下面这个除子规定了什么条件。取 <span class="tex">D=2[p]-[q]</span>，其中 <span class="tex">p\ne q</span>。把不等式移项，在 <span class="tex">p</span> 处得到 <span class="tex">\operatorname{ord}_p f\ge-2</span>，在 <span class="tex">q</span> 处得到 <span class="tex">\operatorname{ord}_q f\ge1</span>，其余各处都要求全纯。也就是说，函数在 <span class="tex">p</span> 处至多可以有二阶极点，在 <span class="tex">q</span> 处则必须至少有一阶零点。连常函数 <span class="tex">1</span> 都不满足第二个条件。零函数单独放入，是为了避开对它取有限阶数的问题。</p>
+<p>为什么满足这些条件的函数组成线性空间？在每一点选参数 <span class="tex">t</span>，条件等价于 <span class="tex">t^{n_p}f</span> 在该点全纯。这对 <span class="tex">f</span> 是线性的，因此同时满足所有条件的函数所成的集合对线性组合仍然封闭。对照第 30 讲，<span class="tex">t^{-n_p}</span> 就是局部生成元，<span class="tex">t^{n_p}f</span> 是相应的全纯系数。因此 <span class="tex">L(D)</span> 正是 <span class="tex">\mathcal O(D)</span> 的全局全纯截面空间。</p>
+<p>再把 <span class="tex">D</span> 换成 <span class="tex">D+[p]</span>。若原系数是 <span class="tex">n_p</span>，取新允许的那一项 <span class="tex">t^{-n_p-1}</span> 的系数，就得到从 <span class="tex">L(D+[p])</span> 到 <span class="tex">\mathbb C</span> 的线性映射。核恰好是 <span class="tex">L(D)</span>，故</p>
+<div class="tex">0\le\ell(D+[p])-\ell(D)\le1.</div>
+<p>把这个条件放宽一级后，维数是否增加，取决于能否找到一个全局函数，使这项系数非零。</p>
 <a class="target" id="sec-36-2-1"></a>
 <h2>36.2.1 Riemann--Roch 定理</h2>
 <p>对紧 Riemann 曲面 <span class="tex">X</span>、除子 <span class="tex">D</span>，</p>
@@ -59,12 +65,55 @@ f\in\mathcal M(X)\setminus\{0\}:
 <div class="tex">\operatorname{div}(\eta)-\operatorname{div}(\omega)
 =\operatorname{div}(\eta/\omega),</div>
 <p>所以两个 canonical divisor 线性等价。由于线性等价除子给出同构的 <span class="tex">L(D)</span> 空间（乘以相应亚纯函数给出同构），<span class="tex">\ell(K-D)</span> 与所选 <span class="tex">K</span> 的代表无关。</p>
+<p>我们把定理本身作为已知结果，先解释左边第二项。固定 <span class="tex">\omega</span> 后，<span class="tex">f\mapsto f\omega</span> 把 <span class="tex">L(K-D)</span> 送到满足 <span class="tex">\operatorname{div}(\eta)\ge D</span> 的亚纯微分及零微分组成的空间。因为 <span class="tex">\operatorname{div}(f\omega)=\operatorname{div}(f)+K</span>，除以 <span class="tex">\omega</span> 就是逆映射。特别地，当 <span class="tex">D</span> 有效时，这一项就是按指定重数消失的全纯微分所成空间的维数。</p>
+<p>把公式用两次。由曲面的紧性和连通性可知，<span class="tex">\ell(0)=1</span>。先代 <span class="tex">D=0</span> 得 <span class="tex">1-\ell(K)=1-g</span>，所以 <span class="tex">\ell(K)=g</span>，这也给出了第 35 讲维数定理的一种推导。再代 <span class="tex">D=K</span>，得到</p>
+<div class="tex">g-1=\deg K+1-g,\qquad \deg K=2g-2.</div>
+<p>这里没有预先假设典范除子的次数。若 <span class="tex">\deg A&lt;0</span> 而 <span class="tex">0\ne f\in L(A)</span>，有效除子 <span class="tex">\operatorname{div}(f)+A</span> 的次数就等于 <span class="tex">\deg A&lt;0</span>，与有效性矛盾。故当 <span class="tex">\deg D&gt;2g-2</span> 时，<span class="tex">\ell(K-D)=0</span>，从而</p>
+<div class="tex">\ell(D)=\deg D+1-g.</div>
+<p>这里的“大于”不能随意改成“大于等于”。恰取 <span class="tex">D=K</span> 时，第二项是 <span class="tex">\ell(0)=1</span>，删去它就少算一维。</p>
 <a class="target" id="sec-36-3-1"></a>
 <h2>36.3.1 它在说什么</h2>
 <p>左边是两个解析函数空间维数之差，右边却只依赖除子次数和拓扑亏格。这是复分析、代数几何和拓扑之间最经典的桥梁之一。</p>
+<p>以第 34 讲的 <span class="tex">E</span> 为例，<span class="tex">g=1</span>，而 <span class="tex">dx/y</span> 给出 <span class="tex">K=0</span>。若 <span class="tex">m\ge1</span>，则 <span class="tex">\ell(-m[O])=0</span>，所以 <span class="tex">\ell(m[O])=m</span>。把 <span class="tex">m=0,1,2,3</span> 依次写出来，就能看清每一步究竟增加了什么。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>允许的除子</th>
+<th>维数</th>
+<th>一组基</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">[O]</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">2[O]</span></td>
+<td><span class="tex">2</span></td>
+<td><span class="tex">1,x</span></td>
+</tr>
+<tr>
+<td><span class="tex">3[O]</span></td>
+<td><span class="tex">3</span></td>
+<td><span class="tex">1,x,y</span></td>
+</tr>
+</tbody></table></div>
+<p>为什么第一步维数没有增加？假如 <span class="tex">f</span> 只有一个一阶极点 <span class="tex">O</span>，在参数 <span class="tex">u</span> 下写 <span class="tex">f=c/u+\cdots</span>，<span class="tex">c\ne0</span>。第 35 讲算出 <span class="tex">dx/y</span> 在这里的系数为 <span class="tex">-2+O(u)</span>，于是 <span class="tex">f\,dx/y</span> 只有一个极点，留数为 <span class="tex">-2c\ne0</span>，违反全局留数定理。到了二阶、三阶，前面已经构造出了 <span class="tex">x,y</span>。它们和常函数的极点阶数互不相同，线性组合中最高阶的项无法被低阶项抵消，故线性无关。再对照空间的维数，就知道这些函数已构成一组基。</p>
+<p>还可以继续算。<span class="tex">x^a</span> 的极点阶数是 <span class="tex">2a</span>，<span class="tex">x^a y</span> 的极点阶数是 <span class="tex">2a+3</span>，其中 <span class="tex">a\ge0</span>。取不超过 <span class="tex">m</span> 的那些项，恰好得到阶数 <span class="tex">0,2,3,\ldots,m</span>（<span class="tex">m=1</span> 时只有 <span class="tex">0</span>），共 <span class="tex">m</span> 项，故已是一组基。比如到六阶时 <span class="tex">y^2</span> 和 <span class="tex">x^3</span> 同阶，关系 <span class="tex">y^2=x^3-3x^2+2x</span> 正好解释了为什么不能把两项都算作新方向。</p>
 <a class="target" id="sec-36-4-1"></a>
 <h2>36.4.1 球面的特殊情况</h2>
 <p>对 <span class="tex">\mathbb{CP}^1</span>，<span class="tex">g=0</span> 且 <span class="tex">\deg K=-2</span>。因此很多维数公式可以直接化为初等多项式维数计算。</p>
+<p>在球面上取 <span class="tex">D=m[\infty]</span>，<span class="tex">m\ge0</span>。有限平面上不许有极点，所以 <span class="tex">f</span> 是整函数。把 Taylor 级数 <span class="tex">f(z)=\sum_{k\ge0}a_kz^k</span> 换到 <span class="tex">w=1/z</span>，得到 <span class="tex">\sum_{k\ge0}a_kw^{-k}</span>。由于无穷远点处的极点阶数至多为 <span class="tex">m</span>，所以 <span class="tex">k&gt;m</span> 的各项系数全部为零，故基为 <span class="tex">1,z,\ldots,z^m</span>。这给出 <span class="tex">\ell(D)=m+1</span>。</p>
+<p>若再要求在 <span class="tex">1</span> 处至少有二阶零点，例如 <span class="tex">D=3[\infty]-2[1]</span>，则 <span class="tex">f(1)=f'(1)=0</span>，所以 <span class="tex">f=(z-1)^2(az+b)</span>。还剩两个自由系数，正好是 <span class="tex">\deg D+1=2</span>。</p>
+<p>最后处理任意除子。对每个有限点 <span class="tex">a</span>，有 <span class="tex">\operatorname{div}(z-a)=[a]-[\infty]</span>。令 <span class="tex">R(z)=\prod_{a\ne\infty}(z-a)^{n_a}</span>，乘积只取遍系数非零的有限多个点，就有 <span class="tex">D=\operatorname{div}(R)+(\deg D)[\infty]</span>。于是 <span class="tex">f\mapsto fR</span> 给出了 <span class="tex">L(D)</span> 到 <span class="tex">L((\deg D)[\infty])</span> 的同构，因为两边要检验的有效除子完全相同。结合负次数的情形，</p>
+<div class="tex">\ell(D)=\max\{\deg D+1,0\}.</div>
+<p>和上一节比较，同样只允许在指定的一点至多有一阶极点，球面上相应函数空间的维数是二，亏格为一的曲面上却只有一。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-divisor" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-divisor">球面上的极点与截面</option></select>

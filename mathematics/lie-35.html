@@ -43,6 +43,7 @@
 <p>是</p>
 <div class="tex">\mathbb R^3\to\mathfrak{so}(3)</div>
 <p>的线性同构。</p>
+<p>三阶反对称矩阵只需给出三个独立的非对角元。若矩阵为 <span class="tex">A</span>，按上面的符号，逆映射就是 <span class="tex">A\mapsto(A_{32},A_{13},A_{21})^{\mathsf T}</span>。先用 <span class="tex">\omega=(0,0,1)^{\mathsf T}</span> 试一次，所得矩阵把 <span class="tex">(x,y,z)^{\mathsf T}</span> 送到 <span class="tex">(-y,x,0)^{\mathsf T}</span>，在水平面内正是第 23.1 节的旋转速度。若误把第一个分量取成 <span class="tex">A_{23}</span>，就会把绕第一轴的转动方向反过来。</p>
 <a class="target" id="sec-35-2"></a>
 <h2>35.2 李括号</h2>
 <p>可以验证</p>
@@ -56,6 +57,14 @@
 (\mathbb R^3,\times).
 }</div>
 <p>注意右边不是把叉积当成普通乘法，而是把叉积作为李括号。</p>
+<p>将两个算子的交换子作用在任意 <span class="tex">v\in\mathbb R^3</span> 上，应用向量三重积公式，</p>
+<div class="tex">\begin{aligned}
+[\widehat\omega,\widehat\eta]v
+&amp;=\omega\times(\eta\times v)-\eta\times(\omega\times v)\\
+&amp;=\eta(\omega\cdot v)-\omega(\eta\cdot v)
+=(\omega\times\eta)\times v .
+\end{aligned}</div>
+<p>还有一个结构结论。若叉积代数的理想含有非零向量 <span class="tex">u</span>，则含有所有 <span class="tex">u\times v</span>，它们填满 <span class="tex">u^\perp</span>。具体地，对 <span class="tex">w\perp u</span>，取 <span class="tex">v=(w\times u)/\|u\|^2</span> 就有 <span class="tex">u\times v=w</span>。连同 <span class="tex">u</span> 本身得到全空间，因此这个实李代数是单的。再由 <span class="tex">\widehat\omega\widehat\eta=\eta\omega^{\mathsf T}-(\omega\cdot\eta)I</span> 取迹，得到 Killing 型 <span class="tex">-2\,\omega\cdot\eta</span>，确实非退化。</p>
 <hr>
 <a class="target" id="sec-36"></a>
 <h1>36. <span class="tex">SO(3)</span> 中的指数映射与 Rodrigues 公式</h1>
@@ -71,6 +80,7 @@
 u=\frac{\omega}{\|\omega\|}.</div>
 <p>则</p>
 <div class="tex">X=\theta\widehat u.</div>
+<p>在 <span class="tex">SO(3)</span> 中用包含映射 <span class="tex">j</span> 和 <span class="tex">\iota_I^{-1}\circ dj_I</span> 将初速度写成 <span class="tex">X=\widehat\omega</span>。若 <span class="tex">v</span> 在转轴上，<span class="tex">Xv=0</span>。若 <span class="tex">v</span> 与轴正交，<span class="tex">\|Xv\|=\|\omega\|\|v\|</span>。一般点只需保留垂直于轴的分量，因此线速度大小是角速率乘到轴的距离。零角速度时不需要除以 <span class="tex">\|\omega\|</span>，指数就是单位矩阵，不能从静止状态选出唯一转轴。</p>
 <a class="target" id="sec-36-2"></a>
 <h2>36.2 Rodrigues 公式</h2>
 <p>有</p>
@@ -85,6 +95,11 @@ I
 }</div>
 <p>这给出了绕单位轴 <span class="tex">u</span> 旋转角度 <span class="tex">\theta</span> 的旋转矩阵。</p>
 <p>因此 <span class="tex">\mathfrak{so}(3)</span> 中的向量可以具体解释为瞬时角速度。</p>
+<p>单位向量 <span class="tex">u</span> 满足</p>
+<div class="tex">\widehat u^2v=u(u\cdot v)-v,\qquad \widehat u^3=-\widehat u.</div>
+<p>所以正奇次幂在 <span class="tex">\widehat u,-\widehat u</span> 间交替，正偶次幂在 <span class="tex">\widehat u^2,-\widehat u^2</span> 间交替。把指数级数的常数项单独留下，奇次项给正弦，剩余偶次项给 <span class="tex">1-\cos\theta</span>。若 <span class="tex">v=v_\parallel+v_\perp</span> 为沿轴和垂直于轴的分解，结果正是</p>
+<div class="tex">v_\parallel+\cos\theta\,v_\perp+\sin\theta\,(u\times v_\perp).</div>
+<p>取 <span class="tex">u=(0,0,1)^{\mathsf T}</span>、<span class="tex">\theta=\pi/2</span>，第一坐标向量转到第二坐标向量。取 <span class="tex">\theta=\pi</span>，整张垂直平面变号而轴不动，得到 <span class="tex">2uu^{\mathsf T}-I</span>。此时换成 <span class="tex">-u</span> 所得矩阵完全一样。</p>
 <hr>
 <a class="target" id="sec-37"></a>
 <h1>37. 积分曲线、流与李群结构</h1>
@@ -97,6 +112,7 @@ I
 <div class="tex">\frac{d}{dt}\Phi_t(p)
 =
 X(\Phi_t(p)).</div>
+<p>流还应满足初值 <span class="tex">\Phi_0(p)=p</span> 与在定义范围内的复合律 <span class="tex">\Phi_s(\Phi_t(p))=\Phi_{s+t}(p)</span>，后者来自解的唯一性。以实轴标准坐标中的场 <span class="tex">X=x^2\partial/\partial x</span> 为例，分离变量给出 <span class="tex">\Phi_t(p)=p/(1-tp)</span>，取包含零的最大时间区间。若 <span class="tex">p&gt;0</span>，解在 <span class="tex">t=1/p</span> 前趋于无穷，不能延拓过这个时刻。场在整个实轴上光滑，仍不保证积分曲线能走任意久。</p>
 <a class="target" id="sec-37-2"></a>
 <h2>37.2 左不变向量场是完备的</h2>
 <p>李群上的任意左不变向量场 <span class="tex">X^L</span> 都是完备向量场，其积分曲线可以对所有</p>
@@ -106,6 +122,7 @@ X(\Phi_t(p)).</div>
 <div class="tex">t\mapsto\exp_G(tX).</div>
 <p>经过一般点 <span class="tex">g</span> 的积分曲线是</p>
 <div class="tex">t\mapsto g\exp_G(tX).</div>
+<p>对左不变场，先解经过 <span class="tex">e_G</span> 的曲线，再用 <span class="tex">L_g</span> 把解移到任意起点。关键是这样移过去仍然解同一个方程，所以每个起点至少共享同一个正的局部存在时间。第 37.1 节的实轴例子中起点越大，解能向前走的时间越短，恰好缺少这个性质。在非紧群 <span class="tex">\mathbb R_{&gt;0}</span> 上，左不变场 <span class="tex">x\partial/\partial x</span> 的解为 <span class="tex">x_0e^t</span>，虽然无界，却只在时间趋于无穷时才发散。</p>
 <hr>
 <a class="target" id="sec-38"></a>
 <h1>38. 指数映射的常见误区</h1>
@@ -113,9 +130,10 @@ X(\Phi_t(p)).</div>
 <h2>38.1 误区：<span class="tex">\exp</span> 总是全局双射</h2>
 <p>错误。</p>
 <p>正确结论是：</p>
-<div class="tex">d(\exp_G)_0=\operatorname{id},</div>
-<p>所以 <span class="tex">\exp</span> 在 <span class="tex">0</span> 附近是局部微分同胚。</p>
+<div class="tex">d(\exp_G)_0\circ\iota_0=\operatorname{id}_{T_{e_G}G},</div>
+<p>这里 <span class="tex">\iota_0</span> 将 <span class="tex">X\in T_{e_G}G</span> 送到直线 <span class="tex">t\mapsto tX</span> 在零处的速度。所以 <span class="tex">\exp_G</span> 在 <span class="tex">0</span> 附近是局部微分同胚。</p>
 <p>全局是否单射、满射取决于具体群。</p>
+<p>甚至连通也不能保证满射。取 <span class="tex">G=SL(2,\mathbb R)</span> 中的 <span class="tex">A=\operatorname{diag}(-2,-1/2)</span>。路径 <span class="tex">t\mapsto R(\pi t)\operatorname{diag}(2^t,2^{-t})</span> 在 <span class="tex">0\le t\le1</span> 从单位矩阵走到 <span class="tex">A</span>。假设存在实矩阵 <span class="tex">X</span> 使 <span class="tex">e^X=A</span>，则 <span class="tex">X</span> 必与自己的指数交换。由于 <span class="tex">A</span> 的两个实特征值不同，<span class="tex">X</span> 必保持两根坐标轴，只能是实对角矩阵。但实对角矩阵的指数对角元全正，矛盾。这个反例甚至不需额外利用 <span class="tex">X</span> 无迹。该群的连通性也可由将第一列旋至正横轴、再连续缩去上三角矩阵的剪切与正伸缩看出。</p>
 <a class="target" id="sec-38-2"></a>
 <h2>38.2 误区：<span class="tex">\exp_G(X+Y)=\exp_G(X)\exp_G(Y)</span> 总成立</h2>
 <p>错误。</p>
@@ -123,18 +141,21 @@ X(\Phi_t(p)).</div>
 <div class="tex">[X,Y]=0,</div>
 <p>则成立。</p>
 <p>一般情况由 Baker--Campbell--Hausdorff 公式控制。</p>
+<p>用二阶矩阵取 <span class="tex">X=\operatorname{diag}(1,0)</span>、<span class="tex">Y=E_{12}</span>。则 <span class="tex">e^Xe^Y</span> 的右上角是 <span class="tex">e</span>，而 <span class="tex">X+Y</span> 是幂等矩阵，故 <span class="tex">e^{X+Y}=I+(e-1)(X+Y)</span> 的右上角只有 <span class="tex">e-1</span>。若两个输入交换，二项式定理才允许我们按总次数收集指数级数的乘积，得到相等。一般群中也可用 <span class="tex">\operatorname{Ad}_{\exp_G(tX)}Y=Y</span> 证明交换方向的两支一参数子群彼此交换。</p>
 <a class="target" id="sec-38-3"></a>
 <h2>38.3 误区：每个群元素都唯一写成 <span class="tex">e^X</span></h2>
 <p>错误。</p>
 <p>例如 <span class="tex">S^1</span> 中，</p>
 <div class="tex">e^{i(\theta+2\pi k)}=e^{i\theta}</div>
 <p>对所有 <span class="tex">k\in\mathbb Z</span> 成立，所以指数映射不是单射。</p>
+<p>三维旋转中还有另一种不唯一。固定任意单位轴 <span class="tex">u</span>，矩阵 <span class="tex">2\pi\widehat u</span> 的指数都是 <span class="tex">I</span>，轴本身也可以连续变化。这里便有无穷多个不同方向的原像。更具体地，在单位元切空间里用包含微分再经 <span class="tex">\iota_I^{-1}</span> 读取矩阵，<span class="tex">2\pi\widehat e_1</span> 与 <span class="tex">2\pi\widehat e_2</span> 的指数均为 <span class="tex">I</span>，和的转角却是 <span class="tex">2\pi\sqrt2</span>，指数不为 <span class="tex">I</span>。所以一般指数映射的单位元原像甚至未必是加法子群。</p>
 <a class="target" id="sec-38-4"></a>
 <h2>38.4 误区：李代数就是“群元素很小时的集合”</h2>
 <p>错误。</p>
 <p>李代数严格地是</p>
 <div class="tex">T_{e_G}G</div>
 <p>加上李括号结构，不是 <span class="tex">G</span> 中某个所谓“很小”的子集。</p>
+<p>在 <span class="tex">SO(2)</span> 上，<span class="tex">1000J</span> 和 <span class="tex">J/1000</span> 都表示单位元处的切向量，分别来自 <span class="tex">R(1000t)</span> 和 <span class="tex">R(t/1000)</span> 的初速度。反过来，离 <span class="tex">I</span> 很近的旋转矩阵 <span class="tex">R(t)</span> 通常也不反对称。要把小旋转送回切空间，用的是第 20.1 节的局部对数。零附近的开球一般对数乘不封闭，不能拿它代替整个向量空间。</p>
 <hr>
 <a class="target" id="sec-39"></a>
 <h1>39. Maurer--Cartan 形式</h1>
@@ -149,6 +170,7 @@ d(L_{g^{-1}})_g.</div>
 <p>于是得到一个 <span class="tex">\mathfrak g</span> 值 <span class="tex">1</span>-形式</p>
 <div class="tex">\omega\in\Omega^1(G;\mathfrak g).</div>
 <p>它把 <span class="tex">g</span> 点的切向量左平移回单位元。</p>
+<p>对矩阵李群 <span class="tex">G</span> 的一条曲线 <span class="tex">A(t)</span>，用 <span class="tex">\iota_{A(t)}^{-1}\circ dj_{A(t)}</span> 读出速度代表 <span class="tex">A'(t)</span>，其中 <span class="tex">j</span> 是包含映射。固定时刻 <span class="tex">t</span>，把附近的曲线左乘固定矩阵 <span class="tex">A(t)^{-1}</span>，再对曲线参数求导。所得单位元处的速度代表为 <span class="tex">A(t)^{-1}A'(t)</span>。若误把两个因子一起随时间求导，乘积恒等于 <span class="tex">I</span>，就会错得零。对正实数乘法群，这个计算给出 <span class="tex">dx/x</span>，解释了为什么对数微分会自然出现。</p>
 <a class="target" id="sec-39-2"></a>
 <h2>39.2 对左不变向量场的作用</h2>
 <p>若 <span class="tex">X^L</span> 是由 <span class="tex">X\in\mathfrak g</span> 生成的左不变向量场，则</p>
@@ -156,6 +178,9 @@ d(L_{g^{-1}})_g.</div>
 =
 X.</div>
 <p>所以 Maurer--Cartan 形式正好把“全群上的左不变向量场”还原为“单位元处的固定向量”。</p>
+<p>在保向仿射群的 <span class="tex">(a,b)</span> 坐标中，逆元左乘将速度分量 <span class="tex">(u,v)</span> 送成 <span class="tex">(u/a,v/a)</span>。取单位元处两根坐标向量为 <span class="tex">U,V</span>，则这个向量值一形式可逐点写成</p>
+<div class="tex">\omega=\frac{da}{a}\otimes U+\frac{db}{a}\otimes V .</div>
+<p>代入 <span class="tex">a\,\partial/\partial a</span> 和 <span class="tex">a\,\partial/\partial b</span> 分别得到常向量 <span class="tex">U,V</span>。若一条曲线上读数恒为 <span class="tex">uU+vV</span>，分量方程就是第 7.2 节的两条方程。因此知道这个形式和初始点，可以反求运动。</p>
 <a class="target" id="sec-39-3"></a>
 <h2>39.3 Maurer--Cartan 方程</h2>
 <p>设 <span class="tex">G</span> 是李群，</p>
@@ -182,6 +207,10 @@ d\omega+\frac12[\omega,\omega]=0.
 =
 0.</div>
 <p>这样公式中的形式括号已经在本节直接定义，不依赖文件外的符号约定。</p>
+<p>在 <span class="tex">X^L,Y^L</span> 上用外微分公式。前两项要对常值 <span class="tex">Y,X</span> 求导，所以都为零，只剩</p>
+<div class="tex">d\omega(X^L,Y^L)=-\omega([X^L,Y^L])=-[X,Y]_{\operatorname{Lie}(G)} .</div>
+<p>形式括号在这两支场上的值为 <span class="tex">[X,Y]-[Y,X]=2[X,Y]</span>，因此系数必须是 <span class="tex">1/2</span>。两边都是二形式，且左不变场在每一点能给出任意输入，故证明已经覆盖所有场。</p>
+<p>再拿仿射群核对。第一分量 <span class="tex">d(da/a)=0</span>，第二分量 <span class="tex">d(db/a)=-da\wedge db/a^2</span>。因为 <span class="tex">[U,V]=V</span>，括号项给出 <span class="tex">da\wedge db/a^2</span> 乘 <span class="tex">V</span>，正好抵消。这项非零也说明不能找到局部函数 <span class="tex">f</span> 使 <span class="tex">df=db/a</span>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-rotation3" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-rotation3">Rodrigues 公式与旋转轴</option><option value="lie-bracket">向量场与李括号</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

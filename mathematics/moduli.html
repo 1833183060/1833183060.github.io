@@ -86,6 +86,12 @@ F'(z+\lambda)=F'(z).</div>
 <li><strong>单射给出 <span class="tex">\Lambda_2\subseteq a\Lambda_1</span>。</strong> 任取 <span class="tex">\mu\in\Lambda_2</span>。<span class="tex">F(0)=b</span> 与 <span class="tex">F(\mu/a)=b+\mu</span> 在目标环面上表示同一点。由于 <span class="tex">f</span> 是单射，<span class="tex">0</span> 和 <span class="tex">\mu/a</span> 在源环面上也表示同一点，所以 <span class="tex">\mu/a\in\Lambda_1</span>。</li>
 </ol>
 <p>反过来，只要有非零复数 <span class="tex">a</span> 满足 <span class="tex">a\Lambda_1=\Lambda_2</span>，乘以 <span class="tex">a</span> 就诱导一个双全纯映射 <span class="tex">[z]_1\mapsto[az]_2</span>，其逆由乘以 <span class="tex">1/a</span> 给出。<strong>所以分类时要看两个格子能否通过整体旋转和等比例缩放互相得到。</strong> 平移量 <span class="tex">b</span> 在取差时消掉了。</p>
+<p><strong>两格只差有限个陪集时，会得到什么映射？</strong> 取 <span class="tex">\Lambda=\mathbb Z+i\mathbb Z</span>，先在同一座环面上研究 <span class="tex">[z]\mapsto[2z]</span>。因为 <span class="tex">2\Lambda\subseteq\Lambda</span>，它良定义。任给 <span class="tex">[w]</span>，取 <span class="tex">[w/2]</span> 就找到一个原像。可是把 <span class="tex">w</span> 换成 <span class="tex">w+1</span>，这个候选逆像就多出 <span class="tex">1/2</span>，从而变成另一个点。</p>
+<p>把 <span class="tex">2z-w=m+ni</span> 解开，<span class="tex">m,n</span> 分别按奇偶分类，恰好给出四个不同的原像。于是得到一个满的、处处局部双全纯的四重覆盖。一般地，若 <span class="tex">a\ne0</span> 且 <span class="tex">a\Lambda_1\subseteq\Lambda_2</span>，在 <span class="tex">[0]</span> 上的原像为</p>
+<div class="tex">a^{-1}\Lambda_2/\Lambda_1
+\xrightarrow{\ [z]\mapsto[az]\ }
+\Lambda_2/a\Lambda_1.</div>
+<p>这里右边按较小的格 <span class="tex">a\Lambda_1</span> 取类，所以能区分各个原像。对任意其他纤维，平移一个已知的原像便可回到零纤维。因而包含关系足够定义映射，等号才使每个纤维只剩一点。</p>
 <h2>4. 第十五课：参数 <span class="tex">\tau</span>、换基与基本域</h2>
 <h3>两条基本周期为什么能用一个复参数表示？</h3>
 <p>一个格子需要两条实线性无关的基向量 <span class="tex">\omega_1,\omega_2</span>。把整个格子除以 <span class="tex">\omega_1</span>，两条基向量同时变成</p>
@@ -647,6 +653,8 @@ E_\tau\cong E_{\tau'}
 <td>一类复环面</td>
 </tr>
 </tbody></table></div>
+<p><strong>同一格子为什么会对应基本域边界上的特殊点？</strong> 取 <span class="tex">\tau=i</span>，用基 <span class="tex">(i,-1)</span> 代替 <span class="tex">(1,i)</span>。新比值是 <span class="tex">-1/i=i</span>。对应的矩阵并非恒等矩阵，但参数没有变。在环面上就能看见这个对称，乘 <span class="tex">i</span> 将 <span class="tex">m+ni</span> 变成 <span class="tex">-n+mi</span>，把正方格整体送回自身。</p>
+<p>有了这个例子，还可以具体数一数固定原点的自同构。若 <span class="tex">a\Lambda=\Lambda</span>，乘 <span class="tex">a</span> 把一个基本平行四边形的面积放大 <span class="tex">|a|^2</span> 倍，同一个格子的基本面积不变，所以 <span class="tex">|a|=1</span>。又因 <span class="tex">1\in\Lambda</span>，有 <span class="tex">a\in\Lambda</span>。解 <span class="tex">m^2+n^2=1</span> 得 <span class="tex">\pm1,\pm i</span>，四个都可行。这里固定原点排除了任意平移。若只研究参数的分式线性作用，相差整体负号的两个矩阵作用相同，所以在模参数上看到的对称数与在环面上数到的可以不同。</p>
 <h2>5. 矩形格子、最短向量与投影</h2>
 <h3>什么情况下只需知道竖边和横边之比？</h3>
 <p>若两条<strong>基向量</strong>是实数 <span class="tex">a&gt;0</span> 和纯虚数 <span class="tex">ib</span>（<span class="tex">b&gt;0</span>），归一化后是 <span class="tex">(1,ib/a)</span>。竖边与横边之比就是 <span class="tex">b/a</span>，其中 <span class="tex">i</span> 表示竖直方向。若规定长宽比是较长边除以较短边，则它是 <span class="tex">\max(a,b)/\min(a,b)</span>。</p>

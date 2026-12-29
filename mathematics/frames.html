@@ -16,6 +16,8 @@
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="supplement.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>3　黎曼曲面中容易混淆的对象</h2>
 <p><strong>割线取正实轴逆时针 30 度时，谁发生跳跃？</strong> 在删去该射线的平面上取 <span class="tex">\pi/6&lt;\theta&lt;13\pi/6</span>，则 <span class="tex">\sqrt z=\sqrt r\,e^{i\theta/2}</span>。从割线两侧趋近同一个非零点，极限相差因子 <span class="tex">-1</span>。底面的 <span class="tex">z</span> 连续，跳跃出现在这个单值分支的边界值。</p>
+<p><strong>把割线的两个边界值算到同一个底点上。</strong> 取 <span class="tex">z_0=4e^{i\pi/6}</span>。从角度稍大的一侧靠近，<span class="tex">\theta\downarrow\pi/6</span>，平方根趋向 <span class="tex">2e^{i\pi/12}</span>。从角度稍小的一侧靠近，在选定范围内要把角写成接近 <span class="tex">13\pi/6</span> 的数，故另一极限为 <span class="tex">2e^{13\pi i/12}=-2e^{i\pi/12}</span>。两个极限平方以后确实都等于 <span class="tex">z_0</span>。</p>
+<p>若使用带平移的方程 <span class="tex">z^2=w-1</span>，底面改为 <span class="tex">w</span> 平面，割线应从 <span class="tex">1</span> 出发。取 <span class="tex">w=1+4e^{i\theta}</span>，沿路一直用实数 <span class="tex">\theta</span> 跟踪角度，就有 <span class="tex">z=2e^{i\theta/2}</span>。跨过选定射线时若不强行把角度减去 <span class="tex">2\pi</span>，提升路径仍连续。为了在两张割开的图中表达这条连续路径，恰好需要从一张图换到另一张。</p>
 <h3>怎样画出平方根曲面的两层？</h3>
 <p>黎曼曲面的可视化是一个非常有意思的问题。尤其是我们之前研究的椭圆曲线</p>
 <div class="tex">S:\quad y^2=x(x-1)(x-2)</div>
@@ -649,6 +651,36 @@ w=\pm\sqrt{t+ib}.
 <p>时，右图只有一个点</p>
 <div class="tex">w=0.</div>
 <p>这也能帮助我们理解，<strong>分歧点是相对于具体映射而言的。</strong> 同一个点对于一个投影可能是分歧点，对于另一个投影却是正则点。</p>
+<h5>把投影反过来，哪两个根会相遇？</h5>
+<p>先在曲面上选定一点 <span class="tex">(z,w)</span>。记 <span class="tex">P(z)=z(z-1)(z-2)</span>，<span class="tex">F(z,w)=w^2-P(z)</span>。向 <span class="tex">z</span> 平面投影时，两个平方根在 <span class="tex">w=0</span> 处合并。此时 <span class="tex">P'(0)=2</span>、<span class="tex">P'(1)=-1</span>、<span class="tex">P'(2)=2</span>，都不为零，所以可以用 <span class="tex">w</span> 作局部坐标。在 <span class="tex">a=0,1,2</span> 附近反解得</p>
+<div class="tex">z-a=\frac{w^2}{P'(a)}+O(w^4).</div>
+<p>最低次项是二次项，因此 <span class="tex">\pi_z</span> 的分歧指数为 <span class="tex">2</span>。反过来，<span class="tex">\pi_w</span> 在这个坐标里就是恒等映射。这个计算解释了为什么右图的原点能对应三个彼此分开的点。</p>
+<p>要找 <span class="tex">\pi_w</span> 的有限分支值，可以固定 <span class="tex">w</span>，问三次方程什么时候有重根。平移 <span class="tex">x=z-1</span>，同时列出方程和对 <span class="tex">x</span> 的导数条件，</p>
+<div class="tex">x^3-x-w^2=0,\qquad 3x^2-1=0.</div>
+<p>把 <span class="tex">x_0=\pm1/\sqrt3</span> 代回去。由于 <span class="tex">x_0^3=x_0/3</span>，有 <span class="tex">w_0^2=-2x_0/3</span>。记 <span class="tex">\rho=\sqrt{2/(3\sqrt{3})}</span>，就得到下表。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>曲面上分歧点的 <span class="tex">z</span> 坐标</th>
+<th>目标平面中的分支值 <span class="tex">w_0</span></th>
+<th>同一纤维里另一个点的 <span class="tex">z</span> 坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">1-1/\sqrt3</span></td>
+<td><span class="tex">\rho</span> 或 <span class="tex">-\rho</span></td>
+<td><span class="tex">1+2/\sqrt3</span></td>
+</tr>
+<tr>
+<td><span class="tex">1+1/\sqrt3</span></td>
+<td><span class="tex">i\rho</span> 或 <span class="tex">-i\rho</span></td>
+<td><span class="tex">1-2/\sqrt3</span></td>
+</tr>
+</tbody></table></div>
+<p>第三列怎样算？把三次式分解成 <span class="tex">(x-x_0)^2(x+2x_0)</span>，一次就读出了三个根及其重数。在重根处令 <span class="tex">x=x_0+h</span>，则</p>
+<div class="tex">(w-w_0)(w+w_0)=3x_0h^2+h^3.</div>
+<p>左边第二个因子趋于 <span class="tex">2w_0\ne0</span>，所以 <span class="tex">w-w_0</span> 恰好二阶消失。绕 <span class="tex">w_0</span> 一小圈，靠近 <span class="tex">x_0</span> 的两个根交换，靠近 <span class="tex">-2x_0</span> 的单根可以全纯地延伸过圆心，回到自己。</p>
+<p>还要检查紧化后唯一的无穷远点。取局部参数 <span class="tex">t=z/w</span>，令 <span class="tex">v=1/z</span>，则 <span class="tex">v=t^2(1-v)(1-2v)</span>。在 <span class="tex">(t,v)=(0,0)</span> 附近可解出 <span class="tex">v=t^2+O(t^4)</span>，而 <span class="tex">1/w=tv</span>。因此两次投影在这里的分歧指数分别为 <span class="tex">2</span> 和 <span class="tex">3</span>。用黎曼–赫尔维茨公式验算，种数为 <span class="tex">1</span> 的曲面到球面的 <span class="tex">d</span> 重覆盖需要总分歧量 <span class="tex">2d</span>。左图给出 <span class="tex">3+1=4</span>，右图给出 <span class="tex">4+(3-1)=6</span>。</p>
 <h4>这种方式有一个需要解决的核心问题</h4>
 <p>假设有四维空间中的两个点</p>
 <div class="tex">P_1=(z_1,w_1),\qquad P_2=(z_2,w_2).</div>
@@ -668,6 +700,86 @@ w=\pm\sqrt{t+ib}.
 <li>支持从任意一个平面反向查询另一个平面。</li>
 <li>动态追踪各个分支，保证解析延拓的连续性。</li>
 </ul>
+<h5>连续追踪时，怎样知道下一步该接哪个根？</h5>
+<p>设给定 <span class="tex">z(t)</span> 和初始点 <span class="tex">(z(0),w_0)</span>。只要路径避开分支值，从这个点出发就有唯一提升 <span class="tex">\Gamma(t)=(z(t),w(t))</span>。也可以从初始纤维的每个点同时出发，各保留一个编号。给定 <span class="tex">w(t)</span> 时交换两个坐标的角色。每个时刻都要把参数和成对的坐标一起记下。</p>
+<p>试想 <span class="tex">z</span> 绕 <span class="tex">0</span> 一圈。每一步都取主值平方根，回到同一个输入时一定会得到同一个输出，恰好漏掉了想观察的换层现象。跨过人为选定的割线时仍要沿原来的局部函数延拓。三次方程求根器返回的数组顺序也不能充当分支编号。</p>
+<p>从 <span class="tex">F_z\,dz+F_w\,dw=0</span> 得到两个方向的预测公式，分别在分母非零时使用。</p>
+<div class="tex">\frac{dw}{dz}=-\frac{F_z}{F_w}=\frac{3z^2-6z+2}{2w},
+\qquad
+\frac{dz}{dw}=-\frac{F_w}{F_z}=\frac{2w}{3z^2-6z+2}.</div>
+<p>例如由 <span class="tex">w</span> 追踪 <span class="tex">z</span>，在当前三个根 <span class="tex">z_j</span> 上分别计算 <span class="tex">\widehat z_j=z_j+2w\,\Delta w/P'(z_j)</span>。再解出 <span class="tex">P(b)=(w+\Delta w)^2</span> 的全部根 <span class="tex">b_1,b_2,b_3</span>，枚举六种排列，选取使下式最小的排列 <span class="tex">\sigma</span>，把 <span class="tex">b_{\sigma(j)}</span> 接到第 <span class="tex">j</span> 条路径上。</p>
+<div class="tex">\sum_{j=1}^3\left|b_{\sigma(j)}-\widehat z_j\right|^2.</div>
+<p>这样每个新根恰好用一次。反方向只需比较两种排列。即使只关心一条提升，也可以先做整体匹配再取指定编号。检查 <span class="tex">|F(z,w)|</span> 能发现偏离曲面的点，但接错的另一个根同样可以有零残差。</p>
+<p>若输入步长过大、接近分支值、导数变大、根间距变小、预测误差接近根间距，或最优与次优代价难以区分，就在原参数区间中点加样再算。可以把步长减半复查终点置换，再反向走一遍检查是否得到逆置换。达到最小步长或最大细分深度仍不能在给定容差内判定时，应保留未定标记。仅靠离散样本还可能漏掉两点之间的一整圈绕行。</p>
+<h5>八条路径，分别要走几圈？</h5>
+<p>先看平方根。沿避开 <span class="tex">0,1,2</span> 的有限闭路，<span class="tex">P(z)</span> 的连续辐角增量等于三个因子的辐角增量之和。于是</p>
+<div class="tex">w_{\rm end}=(-1)^Nw_{\rm start},\qquad
+N=\operatorname{Ind}_\gamma(0)+\operatorname{Ind}_\gamma(1)+\operatorname{Ind}_\gamma(2).</div>
+<p>例如第二行中，圆心到三个点的距离依次是 <span class="tex">0.5,0.5,1.5</span>。半径 <span class="tex">0.8</span> 只包住前两个点，辐角共增加 <span class="tex">4\pi</span>，开平方后增加 <span class="tex">2\pi</span>。除特别注明外，表中 <span class="tex">0\le t\le2\pi</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>输入路径</th>
+<th>走完给定路径后</th>
+<th>提升何时闭合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">z=0.3e^{it}</span></td>
+<td>两根交换</td>
+<td>两圈</td>
+</tr>
+<tr>
+<td><span class="tex">z=0.5+0.8e^{it}</span></td>
+<td>恒等</td>
+<td>一圈</td>
+</tr>
+<tr>
+<td><span class="tex">z=1+1.5e^{it}</span></td>
+<td>两根交换</td>
+<td>两圈</td>
+</tr>
+<tr>
+<td><span class="tex">z=0.3e^{it}</span>，走到 <span class="tex">4\pi</span></td>
+<td>两次交换相消</td>
+<td>已走满两圈</td>
+</tr>
+<tr>
+<td><span class="tex">z=3+0.3e^{it}</span></td>
+<td>恒等</td>
+<td>一圈</td>
+</tr>
+<tr>
+<td><span class="tex">w=\rho+0.1e^{it}</span></td>
+<td>一个对换</td>
+<td>单根那一支一圈，另两支两圈</td>
+</tr>
+<tr>
+<td><span class="tex">w=2e^{it}</span></td>
+<td>三循环</td>
+<td>每支都要三圈</td>
+</tr>
+<tr>
+<td>局部模型 <span class="tex">\xi=\eta^2</span> 中 <span class="tex">\xi(t)=t^2</span>，<span class="tex">-1\le t\le1</span></td>
+<td>穿过分支值，无法唯一指定置换</td>
+<td>取决于接法</td>
+</tr>
+</tbody></table></div>
+<p>在第六行，把圆心换成其余任一有限分支值，只要圆足够小，结论相同。第七行的大圆可以向外推到无穷远点附近，在 <span class="tex">1/w</span> 坐标中方向反转。这里局部映射等价于三次幂，绕一圈使三个立方根循环移位。三条分支的编号取决于初始标记，可能的置换为恒等、<span class="tex">(1\,2)</span>、<span class="tex">(1\,3)</span>、<span class="tex">(2\,3)</span>、<span class="tex">(1\,2\,3)</span>、<span class="tex">(1\,3\,2)</span>。指定一支要走几圈，看该编号所在循环的长度。</p>
+<p>最后一行从 <span class="tex">\eta(-1)=-1</span> 出发，<span class="tex">\eta(t)=t</span> 与 <span class="tex">\eta(t)=-|t|</span> 在前半段完全相同，经过 <span class="tex">0</span> 后一条到 <span class="tex">1</span>，另一条到 <span class="tex">-1</span>。这里只要求连续提升。真遇到分支值时，应在合并处停下或明确指定接法。</p>
+<h5>再加一个积分平面，为什么两张图都闭合了，第三张还没有？</h5>
+<p>在同一条分段光滑提升路径上同时画出 <span class="tex">z(t)</span>、<span class="tex">w(t)</span> 和沿途累积的积分</p>
+<div class="tex">u(t)=\int_{\Gamma|_{[0,t]}}\omega,\qquad
+\omega=\frac{dz}{w},\qquad
+u(t)=\int_0^t\frac{z'(s)}{w(s)}\,ds
+\quad(w(s)\ne0).</div>
+<p>在 <span class="tex">w=0</span> 附近用 <span class="tex">2w\,dw=P'(z)\,dz</span> 改写为 <span class="tex">\omega=2\,dw/P'(z)</span>，分母此时非零。这样可以沿曲面平滑地经过两个平方根汇合的点。</p>
+<p>从 <span class="tex">(0,0)</span> 沿实区间 <span class="tex">[0,1]</span> 取正平方根走到 <span class="tex">(1,0)</span>，再取负平方根沿原区间走回来。返回时 <span class="tex">dz</span> 和 <span class="tex">w</span> 同时变号，所以两段积分相加，得到</p>
+<div class="tex">u(1)-u(0)=\oint_\Gamma\omega
+=2\int_0^1\frac{dx}{\sqrt{x(1-x)(2-x)}}&gt;0.</div>
+<p>用 <span class="tex">x=\sin^2\theta</span> 代入，右端变成 <span class="tex">4\int_0^{\pi/2}(2-\sin^2\theta)^{-1/2}d\theta</span>，也看出两端的积分都收敛。尽管 <span class="tex">z(1)=z(0)</span> 且 <span class="tex">w(1)=w(0)</span>，积分平面的终点仍与起点相差一个非零周期。闭路的这个位移只依赖其同调类，所有周期组成格 <span class="tex">\Lambda</span>。将积分对 <span class="tex">\Lambda</span> 取模，才得到与选路无关的 Abel–Jacobi 映射。周期格怎样记录提升终点，见「曲线与空间专题」《从椭圆曲线到复环面》第 5、6 节。</p>
+<h5>换成更高次的根会怎样？</h5>
+<p>对 <span class="tex">w^n=P(z)</span>，同样可以把连续辐角的变化除以 <span class="tex">n</span>。设 <span class="tex">P(z(t))</span> 沿闭路不为零，绕数为 <span class="tex">N</span>，则每个初始根走完一圈都乘上 <span class="tex">e^{2\pi iN/n}</span>，最少走 <span class="tex">n/\gcd(n,N)</span> 圈才闭合。对于一般的 <span class="tex">F(z,w)=0</span>，仍可在偏导非零处用隐函数定理追踪分支，但各条提升不一定具有相同的闭合圈数，前面的三次反向投影就是一个例子。</p>
 <h4>还可以进一步推广到任意黎曼曲面</h4>
 <p>从更一般的角度看，假设在黎曼曲面 <span class="tex">S</span> 上选择两个亚纯函数</p>
 <div class="tex">f,g:S\longrightarrow\widehat{\mathbb C}.</div>
@@ -682,8 +794,8 @@ P&amp;\longmapsto(f(P),g(P)).
 <p>这实际上已经涉及代数几何中利用亚纯函数研究黎曼曲面的思想了。</p>
 <p>两张图之间可以用网格映射、颜色对应或鼠标交互联动。</p>
 <p>沿路径移动输入点时，需要记录当前的分支。要说明两次选出的局部函数是否代表同一个分支，就要比较它们在一点附近的取值。</p>
-<p><strong>芽和茎有什么关系？</strong> 两个局部函数若在点 <span class="tex">P</span> 的某个邻域相等，就代表同一个芽。所有全纯函数芽组成茎 <span class="tex">\mathcal O_{X,P}</span>。若局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 取零，换坐标导数非零，泰勒展开给出 <span class="tex">t=s b(s)</span> 且 <span class="tex">b(0)\ne0</span>，因此零极点阶数与坐标选择无关。</p>
 <h3>在同一点收集所有芽</h3>
+<p><strong>芽和茎有什么关系？</strong> 先从两份定义域不同的函数出发，检查它们在同一点附近是否给出同一个局部对象。</p>
 <p>在层论/代数几何里，<strong>茎</strong>和<strong>函数的芽</strong>关系非常近：</p>
 <blockquote>
 <p><strong>芽是“一个局部对象的等价类”；茎是“所有芽组成的集合/环/群/模”。</strong></p>
@@ -692,12 +804,8 @@ P&amp;\longmapsto(f(P),g(P)).
 <h4>函数的芽是什么？</h4>
 <p>先在普通微积分语境里说。</p>
 <p>设 <span class="tex">X</span> 是一个空间，比如 <span class="tex">X=\mathbb R</span>。取一点 <span class="tex">p\in X</span>，比如 <span class="tex">p=0</span>。</p>
-<p>考虑在 <span class="tex">p</span> 附近定义的函数：</p>
-<div class="tex">f:U\to \mathbb R</div>
-<p>其中 <span class="tex">U</span> 是包含 <span class="tex">p</span> 的某个开集。</p>
-<p>现在有两个函数：</p>
-<div class="tex">f:U\to \mathbb R</div>
-<div class="tex">g:V\to \mathbb R</div>
+<p>取包含 <span class="tex">p</span> 的两个开集 <span class="tex">U,V</span>，考虑分别在这两个邻域上定义的函数</p>
+<div class="tex">f:U\to\mathbb R,\qquad g:V\to\mathbb R.</div>
 <p>我们说它们在 <span class="tex">p</span> 点有<strong>同一个芽</strong>，意思是：</p>
 <p>存在一个更小的开邻域 <span class="tex">W</span>，满足</p>
 <div class="tex">p\in W\subseteq U\cap V</div>
@@ -841,8 +949,18 @@ x^2, &amp; |x|&lt;1 \\
 =
 \text{点 }p\text{ 附近所有正则函数的芽组成的局部环。}
 }</div>
+<p><strong>把换坐标也放到茎里看。</strong> 所有在 <span class="tex">P</span> 附近定义的全纯函数的芽组成茎 <span class="tex">\mathcal O_{X,P}</span>。若局部坐标 <span class="tex">s,t</span> 都在 <span class="tex">P</span> 取零，换坐标导数非零，泰勒展开给出 <span class="tex">t=s b(s)</span> 且 <span class="tex">b(0)\ne0</span>。因此 <span class="tex">b</span> 在这个局部环中可逆。把一个亚纯函数写成 <span class="tex">t^m a(t)</span>，其中 <span class="tex">a(0)\ne0</span>，代入后得到 <span class="tex">s^m b(s)^m a(t(s))</span>。后面的因子即使在 <span class="tex">m&lt;0</span> 时也全纯且不为零，所以零点、极点的阶数与坐标选择无关。</p>
+<p><strong>只留下一个点的值，还能不能恢复这个芽？</strong> 在 <span class="tex">0</span> 附近取 <span class="tex">f(z)=z</span>、<span class="tex">g(z)=z+z^2</span>。它们在原点的值和一阶导数相同，但差为 <span class="tex">z^2</span>，任何原点邻域都能找到两者不相等的点。因此它们在茎 <span class="tex">\mathcal O_0</span> 里是两个元素。反过来，把同一个 <span class="tex">f</span> 分别限制在半径 <span class="tex">1</span> 与 <span class="tex">1/10</span> 的圆盘上，定义域虽不相同，却给出同一个芽。</p>
+<p>在环同态 <span class="tex">\operatorname{ev}_0:\mathcal O_0\to\mathbb C</span> 下，所有在原点消失的芽都映成零。写 Taylor 展开可见它们恰好组成理想 <span class="tex">(z)</span>。模掉 <span class="tex">(z)</span> 只看常数项，模掉 <span class="tex">(z^2)</span> 还保留一次项，模掉 <span class="tex">(z^3)</span> 才能区分上面两个例子。沿着这三个商环比较，就能看清取值时到底丢掉了哪部分局部信息。</p>
+<h3>曲线上的局部原函数</h3>
 <p><strong>为什么 <span class="tex">dx/y</span> 能局部求原函数？</strong> 在 <span class="tex">y^2=p(x)</span> 的简单根上用 <span class="tex">t=y</span>，由 <span class="tex">2y\,dy=p'(x)dx</span> 得 <span class="tex">dx/y=2\,dt/p'(x(t))</span>，右端全纯。把系数展开成 <span class="tex">\sum a_nt^n</span>，逐项积分得 <span class="tex">\sum a_nt^{n+1}/(n+1)</span>。全局原函数还要求闭路积分全部为零。</p>
+<p>以 <span class="tex">p(x)=x(x-1)(x-2)</span>、<span class="tex">P=(1,0)</span> 为例。令 <span class="tex">t=y</span>，有 <span class="tex">p'(1)=-1</span> 和 <span class="tex">x(t)=1-t^2+O(t^6)</span>。因此 <span class="tex">p'(x(t))=-1+3t^4+O(t^8)</span>，并且</p>
+<div class="tex">\frac{dx}{y}=(-2-6t^4+O(t^8))\,dt,\qquad
+G(t)=-2t-\frac65t^5+O(t^9).</div>
+<p>把 <span class="tex">G(0)</span> 定为零后，这就是一个局部原函数，求导可核对。若试图只按 <span class="tex">x</span> 写它，<span class="tex">t</span> 和 <span class="tex">-t</span> 给出相同的 <span class="tex">x</span>，但 <span class="tex">G</span> 在两点的值通常不同。原函数的定义域是曲线上的邻域，选对局部参数才能看清它的单值性。</p>
+<h3>环境空间与函数的零点</h3>
 <p><strong>交点 <span class="tex">P</span> 属于谁？</strong> 在仿射部分 <span class="tex">E_{\rm aff}</span> 上定义 <span class="tex">f(P)=y(P)-mx(P)-b</span>，所以 <span class="tex">f^{-1}(0)=E_{\rm aff}\cap L</span>。若三个交点互异，紧化后函数的除子为 <span class="tex">P+Q+R-3O</span>。以 <span class="tex">O</span> 为基点，阿贝尔定理给出 <span class="tex">A(P)+A(Q)+A(R)=0</span>。相切时按交数计重。</p>
+<h3>同一点的两套标架</h3>
 <p><strong>两个局部基底怎么比较？</strong> 在 <span class="tex">\mathcal O(2O)</span> 中，取含 <span class="tex">O</span> 的坐标邻域 <span class="tex">U</span> 和 <span class="tex">V=X\setminus\{O\}</span>，局部生成元为 <span class="tex">e_U=u^{-2}</span> 和 <span class="tex">e_V=1</span>。在交集的同一点 <span class="tex">P</span>，它们都落在 <span class="tex">L_P</span> 中，且 <span class="tex">e_U(P)=u(P)^{-2}e_V(P)</span>。在 <span class="tex">O</span> 处只有前一标架适用。亚纯函数 <span class="tex">f</span> 所给截面的局部系数是 <span class="tex">u^2 f</span>。因此 <span class="tex">f=1</span> 给出的截面在 <span class="tex">O</span> 有二阶零点，恰有二阶极点的 <span class="tex">f</span> 给出的截面在那里非零。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-power" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-power">局部重数与分歧</option><option value="lab-lattice">一个点的所有代表元</option></select>

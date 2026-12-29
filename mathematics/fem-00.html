@@ -15,7 +15,9 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　<a href="fem.html">全文</a> </div>
    <h1>有限元方法：从弱形式到数值实现</h1>
-   <h2>0. 课程说明</h2>
+   <a class="target" id="sec-0"></a>
+<h2>0. 课程说明</h2>
+<a class="target" id="sec-0-1"></a>
 <h3>0.1 课程目标</h3>
 <p>本课程系统学习有限元方法（Finite Element Method，FEM）。课程不把有限元方法仅仅解释为一种矩阵计算技巧，而是从偏微分方程、弱导数、Sobolev 空间、变分问题、Galerkin 方法、有限元空间和误差分析之间的逻辑关系出发，逐步建立完整理论与实现框架。</p>
 <p>完成课程后，应当能够：</p>
@@ -30,6 +32,7 @@
 <li>独立实现 Poisson 方程的基础有限元求解器；</li>
 <li>继续学习弹性力学、热方程、波动方程、非线性问题和混合有限元方法。</li>
 </ol>
+<a class="target" id="sec-0-2"></a>
 <h3>0.2 写作规则</h3>
 <p>本课程遵循以下规则：</p>
 <ol>
@@ -42,6 +45,7 @@
 <li>每个证明说明所使用的假设；</li>
 <li>所有章节采用稳定、唯一的编号，后续扩充时不随意改动已有编号。</li>
 </ol>
+<a class="target" id="sec-0-3"></a>
 <h3>0.3 先修知识</h3>
 <p>核心先修内容包括：</p>
 <ul>
@@ -52,6 +56,12 @@
 <li>度量空间、完备性和 Hilbert 空间的基础概念。</li>
 </ul>
 <p>泛函分析和偏微分方程中本课程真正需要的部分，将在使用前重新建立，不要求事先完整学过。</p>
+<p>先用一个计算检查需要哪些先修知识。取区间 <span class="tex">[0,1]</span>，给定 <span class="tex">w(x)=x(1-x)</span>。对它求导、积分，再算一个平方积分，</p>
+<div class="tex">w'(x)=1-2x,\qquad \int_0^1 w(x)\,dx=\frac16,\qquad
+\int_0^1 |w'(x)|^2\,dx=\frac13 .</div>
+<p>最后一个积分为什么不等于零？斜率在左右两半一正一负，直接积分得到 <span class="tex">w(1)-w(0)=0</span>，平方以后两边的贡献却会相加。第 4 章用这个区别衡量变形代价。</p>
+<p>线性代数里也有相同的区分。向量 <span class="tex">(1,-1)^{\mathsf T}</span> 的分量和为零，长度平方却为二。以后用矩阵计算函数的能量时，要问矩阵测量的是函数值、斜率还是相邻节点值的差。把测量方式说清楚，才知道一个数值为零究竟意味着什么。</p>
+<a class="target" id="sec-0-4"></a>
 <h3>0.4 全课程路线</h3>
 <ol>
 <li>一维 Poisson 边值问题与有限元方法全流程；</li>
@@ -70,6 +80,8 @@
 <li>稳定化方法及对流占优问题；</li>
 <li>软件架构、验证方法与综合项目。</li>
 </ol>
+<p><strong>原稿与对读资料。</strong> 本课沿用《有限元方法：从弱形式到数值实现》的原编号。未找到对应的完整课程对话。第 3 章对照了已有的分部积分讨论，其余课堂推导、算例和图示依据原稿补写。第 11 章在原有六个条目下继续展开，分别给出所需的分析工具、误差证明和后续模型的算例。</p>
+<p>弱形式可对照 FEniCSx 教程的 <a href="https://jsdokken.com/dolfinx-tutorial/stable/chapter1/fundamentals.html">Poisson 方程</a>与<a href="https://jsdokken.com/dolfinx-tutorial/stable/chapter3/robin_neumann_dirichlet.html">混合边界条件</a>。Galerkin 逼近和误差估计可对照 <a href="https://people.tamu.edu/~guermond/M661_FALL_2017/chap22.pdf">Guermond 讲义第 22 章</a>。时间离散可对照 <a href="https://jsdokken.com/dolfinx-tutorial/stable/chapter2/heat_equation.html">热方程的后向 Euler 格式</a>。阅读不同资料时，请先看边界数据指外法向导数还是它的相反数。</p>
 <hr>
 </article>
    <nav class="turn"><a href="index.html#fem">返回系列目录</a><a href="fem-01.html"><small>下一篇 →</small>1. 有限元方法要解决什么问题</a></nav></div></main>

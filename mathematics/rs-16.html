@@ -17,6 +17,7 @@
    <h2>第三篇　复结构、覆盖与拓扑</h2>
 <h3>第十六课　一致化定理：黎曼曲面的三种万有覆盖</h3>
 <p>前面我们把复环面写成 <span class="tex">\mathbb C/\Lambda</span>：从复平面出发，把相差一个格点的点认成同一点。一致化定理把这个思路推广到<strong>任意连通黎曼曲面</strong>。</p>
+<p>先看 <a href="https://people.math.harvard.edu/~lurie/937notes/937Lecture34.pdf">Lurie 第 34 讲</a> 中的两个步骤。先确定单连通的覆盖空间，再记录哪些覆盖变换把点送到同一纤维。忘掉第二步就无法恢复原曲面。</p>
 <h4>1. 什么是万有覆盖？</h4>
 <p>如果 <span class="tex">p:\widetilde X\to X</span> 是一个覆盖映射，并且源空间 <span class="tex">\widetilde X</span> <strong>连通且单连通</strong>，就叫 <span class="tex">X</span> 的<strong>万有覆盖</strong>。单连通就是说，里面的每条闭路都能连续缩成一个点。</p>
 <p>我们已经见过两个例子：</p>
@@ -46,6 +47,7 @@
 \text{复平面 }\mathbb C,\qquad
 \text{开单位圆盘 }\mathbb D.}</div>
 <p>因此，任意连通黎曼曲面的万有覆盖，都是这三者之一。</p>
+<p>这里用到的是 <a href="https://people.math.harvard.edu/~lurie/937notes/937Lecture34.pdf">一致化定理，定理 1</a>。例如平面与圆盘虽同胚，若有从平面到圆盘的双全纯映射，它就会是一个有界的非常值整函数，与刘维尔定理矛盾。</p>
 <p>这里的分类用的是<strong>双全纯同构</strong>。比如，复平面和开圆盘虽然可以连续地互相变形，但如果存在一个双全纯映射 <span class="tex">\mathbb C\to\mathbb D</span>，它就是一个有界的整函数。由刘维尔定理，它只能是常数，所以这样的对应不存在。</p>
 <h4>3. 对紧致曲面，可以用种数直接判断</h4>
 <div class="table"><table>
@@ -69,6 +71,7 @@
 </tr>
 </tbody></table></div>
 <p>这个分类接上了前面学过的种数。比如，<strong>所有复环面都由同一个复平面覆盖</strong>，但正方形环面和长方形环面仍可有不同的复结构。区别就在于<strong>把覆盖空间里的哪些点认成同一点</strong>：对于环面，这个信息由周期格子 <span class="tex">\Lambda</span> 给出；到了种数 <span class="tex">g\ge2</span>，就要研究单位圆盘上的一组全纯变换。</p>
+<p>在 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=158">McMullen 第 17 节</a> 的商表示中，作用必须保证各点都有均匀覆盖邻域。特别地，非恒等覆盖变换不能固定圆盘内部的一点，否则从这个点出发做路径提升，唯一性会迫使它处处等于恒等变换。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-logarithm" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-logarithm">对数如何累积圈数</option><option value="lab-lattice">一个点的所有代表元</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -62,6 +62,21 @@
 </tr>
 </tbody></table></div>
 <p>微分几何的前置知识可以随用随补。学第 3–4 章时，重点是<strong>切丛与余切丛、微分形式、外微分、拉回、向量场的流和 Cartan 公式</strong>。学第 7 章时，再集中补<strong>李群、李代数和群作用</strong>。</p>
+<h3>1　从一对向量开始构造辛基</h3>
+<p>在实向量空间 <span class="tex">V</span> 中给定非退化交替型 <span class="tex">\omega</span>。任选 <span class="tex">e_1\ne0</span>，非退化性保证能找到 <span class="tex">v</span> 使 <span class="tex">\omega(e_1,v)\ne0</span>。取 <span class="tex">f_1=v/\omega(e_1,v)</span>，这就把第一对配成了 <span class="tex">\omega(e_1,f_1)=1</span>。现在怎样处理其余方向？给定 <span class="tex">w</span>，减去在这对方向上的分量，</p>
+<div class="tex">w_0=w-\omega(w,f_1)e_1+\omega(w,e_1)f_1.</div>
+<p>把右边分别与 <span class="tex">e_1,f_1</span> 配对，两个结果都是零。令 <span class="tex">W=\operatorname{span}(e_1,f_1)</span>，<span class="tex">W^\omega</span> 表示与 <span class="tex">W</span> 中所有向量辛正交的向量组成的空间。上式给出了分解 <span class="tex">V=W\oplus W^\omega</span>。交集只有零向量，因为 <span class="tex">ae_1+bf_1</span> 分别与 <span class="tex">e_1,f_1</span> 配对得到 <span class="tex">-b,a</span>。若 <span class="tex">W^\omega</span> 中有向量与整个 <span class="tex">W^\omega</span> 配对为零，它也与 <span class="tex">W</span> 配对为零，于是原空间的非退化性迫使它为零。现在可以在 <span class="tex">W^\omega</span> 内重复。有限维时每次减少两维，直到没有方向剩下。这证明了维数是偶数，也给出了辛基。</p>
+<p>在 <span class="tex">\mathbb R^4</span> 中取标准坐标 <span class="tex">q_1,q_2,p_1,p_2</span>。令 <span class="tex">L</span> 由两个 <span class="tex">q</span> 方向张成。向量与它们配对为零，等价于两个 <span class="tex">p</span> 分量为零，所以 <span class="tex">L^\omega=L</span>。若只取第一个 <span class="tex">q</span> 方向得到直线 <span class="tex">D</span>，则 <span class="tex">D^\omega</span> 只要求第一个 <span class="tex">p</span> 分量为零，故 <span class="tex">D\subsetneq D^\omega</span>。又因为 <span class="tex">(D^\omega)^\omega=D</span>，三维空间 <span class="tex">D^\omega</span> 给出余各向同性的例子。把两个 <span class="tex">q</span> 方向改成同一对 <span class="tex">q_1,p_1</span>，限制的形式就非退化了。光看维数是两维，无法判定它是拉格朗日平面。</p>
+<h3>2　直线只转半圈，为什么已经走完一个闭路？</h3>
+<p>平面中任何过原点的直线都是拉格朗日子空间。令 <span class="tex">L_\theta=\mathbb R(\cos\theta,\sin\theta)</span>。向量在角度增加 <span class="tex">\pi</span> 时变成相反数，但张成的直线回到出发位置。要在不选择方向的情况下记录角度，可以用</p>
+<div class="tex">L_\theta\longmapsto e^{2i\theta}.</div>
+<p>当 <span class="tex">\theta</span> 从 <span class="tex">0</span> 到 <span class="tex">\pi</span>，右侧正好逆时针走一圈。采用以这个绕数定义 Maslov 指标的约定，得到 <span class="tex">1</span>。若让一支有向箭头转满一圈，它所张的直线已走了两圈，指标为 <span class="tex">2</span>。</p>
+<p>高维的平方也有同样的来由。把 <span class="tex">\mathbb R^{2n}</span> 看成 <span class="tex">\mathbb C^n</span>，酉变换 <span class="tex">U</span> 把标准实平面送到一个拉格朗日平面。反过来，在任意拉格朗日平面上取实正交标准基，因辛配对为零，其 Hermite 内积的虚部全为零，故这些列组成酉矩阵。换一组实正交标准基相当于右乘 <span class="tex">O\in O(n)</span>。这给出 <span class="tex">U(n)/O(n)</span> 的描述，而 <span class="tex">\det(UO)^2=\det(U)^2</span>，故沿闭路计算平方行列式的绕数无须选定全程一致的有向标架。</p>
+<h3>3～4　非退化、闭合与局部标准形</h3>
+<p>在平面上看 <span class="tex">\omega=e^q\,dq\wedge dp</span>。系数永远为正，故非退化。外微分是三形式，在二维自动为零。试着把系数吸收到新坐标里，令 <span class="tex">Q=e^q,P=p</span>，则 <span class="tex">dQ\wedge dP=\omega</span>。这张图只填满 <span class="tex">Q&gt;0</span>，所以得到标准表达式后仍要写明坐标范围。</p>
+<p>到了四维，取 <span class="tex">\omega=dq_1\wedge dp_1+e^{q_1}dq_2\wedge dp_2</span>。它的外平方是处处非零的体积形式的两倍，但</p>
+<div class="tex">d\omega=e^{q_1}dq_1\wedge dq_2\wedge dp_2\ne0.</div>
+<p>若能从标准辛形式通过坐标变换得到它，拉回与外微分可交换就会推出 <span class="tex">d\omega=0</span>，矛盾。这一步说明 Darboux 定理中闭合条件的必要性。</p>
 <h2>二、进阶方向</h2>
 <div class="table"><table>
 <thead>
@@ -97,6 +112,12 @@
 <td>当 Poisson 括号允许退化时，辛结构怎样出现在各片辛叶上？</td>
 </tr>
 </tbody></table></div>
+<h3>体积检验能走到哪一步？</h3>
+<p>在 <span class="tex">(q_1,p_1,q_2,p_2)</span> 坐标中看线性变换 <span class="tex">(2q_1,p_1,q_2/2,p_2)</span>。它的行列式等于 <span class="tex">1</span>，所以保持体积。但把标准辛形式拉回后第一项变为两倍，第二项变成一半，连第一对坐标向量的配对值都变了。若把缩小的方向改为 <span class="tex">p_1</span>，变换 <span class="tex">(2q_1,p_1/2,q_2,p_2)</span> 就保持两项。这是一个可直接检验的局部区别。它没有证明非挤压定理，后者还要排除所有可能的非线性辛嵌入。</p>
+<h3>辛形式怎样在超曲面上留下接触结构？</h3>
+<p>在 <span class="tex">\mathbb R^{2n}</span> 上取 <span class="tex">\lambda=\tfrac12\sum_j(q_j\,dp_j-p_j\,dq_j)</span>，则 <span class="tex">d\lambda=\omega</span>。令 <span class="tex">Y</span> 为径向位置向量场的一半，有 <span class="tex">\iota_Y\omega=\lambda</span>。将 <span class="tex">\lambda</span> 限制到单位球面得到 <span class="tex">\alpha</span>。因为</p>
+<div class="tex">\iota_Y(\omega^n)=n\lambda\wedge\omega^{n-1},</div>
+<p>且 <span class="tex">Y</span> 横穿球面，把 <span class="tex">Y</span> 与球面上一组切基合在一起就是环境空间的一组基。左侧在切基上的取值非零，于是 <span class="tex">\alpha\wedge(d\alpha)^{n-1}</span> 处处非零。这正是接触条件。球面上的向量场 <span class="tex">R=2\sum_j(-p_j\partial_{q_j}+q_j\partial_{p_j})</span> 满足 <span class="tex">\alpha(R)=1</span>，而 <span class="tex">\iota_R\omega=-d\sum_j(q_j^2+p_j^2)</span> 在球面切方向上为零。因此它是这个接触形式的 Reeb 向量场，流让所有复坐标同时乘以 <span class="tex">e^{2it}</span>。</p>
 <h2>三、用余切丛串起前六章</h2>
 <p>学完 Maslov 指标的基本例子后，可以接着学 <strong><span class="tex">T^*Q</span> 上的标准辛形式</strong>。同一个 <span class="tex">T^*Q</span> 能把前面的线性代数和后面的哈密顿动力学连起来。</p>
 <ol>
@@ -105,6 +126,14 @@
 <li><strong>从辛形式到运动方程。</strong> 取 <span class="tex">Q=\mathbb R</span>，设 <span class="tex">H(q,p)=\tfrac12(p^2+q^2)</span>。用约定 <span class="tex">\iota_{X_H}\omega=dH</span> 求出 <span class="tex">\dot q=p,\ \dot p=-q</span>，再画出相平面中的圆形轨道。</li>
 </ol>
 <p>第 2 步直接用到拉格朗日子空间：<strong>拉格朗日子流形 <span class="tex">L</span> 的定义，就是对每个 <span class="tex">x\in L</span>，要求 <span class="tex">T_xL</span> 是辛向量空间 <span class="tex">(T_xM,\omega_x)</span> 的拉格朗日子空间。</strong></p>
+<h3>第 5 章的图像计算</h3>
+<p>这里先把线性判别直接用在第 2 个问题上。设 <span class="tex">\pi:T^*Q\to Q</span>，典范一形式在 <span class="tex">(q,p)</span> 处把切向量 <span class="tex">v</span> 送到 <span class="tex">p(d\pi(v))</span>。记它为 <span class="tex">\theta</span>，取 <span class="tex">\omega=-d\theta</span>。对截面 <span class="tex">s_\alpha(q)=(q,\alpha_q)</span>，利用 <span class="tex">\pi\circ s_\alpha=\operatorname{id}</span> 逐个输入切向量 <span class="tex">u</span>，</p>
+<div class="tex">(s_\alpha^*\theta)_q(u)=\alpha_q(d\pi\,ds_\alpha(u))=\alpha_q(u),\qquad
+s_\alpha^*\omega=-d\alpha.</div>
+<p>图像已有一半维数，只差检查形式在切空间上是否为零。例如在 <span class="tex">\mathbb R^2</span> 上取 <span class="tex">\alpha=x\,dy</span>，则 <span class="tex">d\alpha=dx\wedge dy</span>，图像不满足条件。若再加 <span class="tex">y\,dx</span>，两个外微分正好抵消，得到 <span class="tex">d(xy)</span> 的图像。</p>
+<h3>第 6 章的流与第 7 章的约化</h3>
+<p>在 <span class="tex">\mathbb C^{n+1}</span> 中令 <span class="tex">z_j=q_j+ip_j</span>，取 <span class="tex">H=\tfrac12\sum |z_j|^2</span>。按本篇符号，<span class="tex">\dot q_j=p_j,\dot p_j=-q_j</span>，所以 <span class="tex">z_j(t)=e^{-it}z_j(0)</span>。对能量 <span class="tex">H=1/2</span>，水平集就是单位球面，每条轨道恰好扫过一条相位圆。送 <span class="tex">z</span> 到 <span class="tex">[z_0:\cdots:z_n]</span>，两个单位向量有相同射影像当且仅当它们相差一个相位。因此轨道空间是 <span class="tex">\mathbb{CP}^n</span>。</p>
+<p>为什么还要取商？水平集的切空间是 <span class="tex">\ker dH</span>，对其中任意 <span class="tex">v</span> 都有 <span class="tex">\omega(X_H,v)=0</span>。在正则水平上这是一个超平面，它的辛正交补恰好一维，正由非零的 <span class="tex">X_H</span> 张成。因此限制的二形式只沿轨道方向退化。流保持辛形式，沿同一轨道换代表不影响配对，给切向量加上轨道方向也不影响配对。于是商空间上得到非退化二形式，闭合性可在局部截面上拉回检验。实维数由 <span class="tex">2n+2</span> 先减一，再减一，恰为 <span class="tex">2n</span>。若取能量零，轨道缩成原点，前面的正则性与自由作用都失效。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-symplectic" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-symplectic">相平面的面积保持</option><option value="lab-phase">谐振子的相轨道</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

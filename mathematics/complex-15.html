@@ -18,6 +18,7 @@
 <h1>15.0.1 第15讲：复指数、Jordan 型估计与 Fourier 积分</h1>
    <a class="target" id="sec-15-1-1"></a>
 <h2>15.1.1 复指数在上、下半平面的模</h2>
+<p><strong>为什么把正弦换成指数？</strong> 对实数 <span class="tex">x</span>，<span class="tex">\sin(ax)</span> 是 <span class="tex">e^{iax}</span> 的虚部。若直接把正弦延伸到复平面，它包含 <span class="tex">e^{iaz}</span> 和 <span class="tex">e^{-iaz}</span> 两项，一项变小时另一项会变大。我们先在实轴的有限区间上用复指数代替正弦来计算积分，最后再取积分的虚部。写 <span class="tex">z=x+iy</span> 就能判断应该往哪边闭合。</p>
 <p>设</p>
 <div class="tex">a\in\mathbb R,
 \qquad
@@ -32,11 +33,11 @@ e^{iax-ay},</div>
 }</div>
 <p>因此：</p>
 <ul>
-<li>若 <span class="tex">a&gt;0</span> 且 <span class="tex">y&gt;0</span>，则 <span class="tex">e^{-ay}&lt;1</span>，并且随着 <span class="tex">y</span> 增大指数衰减；</li>
+<li>若 <span class="tex">a&gt;0</span> 且 <span class="tex">y&gt;0</span>，则 <span class="tex">e^{-ay}&lt;1</span>，并且它随 <span class="tex">y</span> 的增大而呈指数衰减；</li>
 <li>若 <span class="tex">a&lt;0</span> 且 <span class="tex">y&lt;0</span>，则同样有指数衰减；</li>
 <li>若 <span class="tex">a=0</span>，则 <span class="tex">e^{iaz}=1</span>。</li>
 </ul>
-<p>这就是选择上半平面或下半平面闭合 Fourier 型轮廓时所使用的符号依据。</p>
+<p>因此，计算 Fourier 型积分时，可以根据参数的符号决定在上半平面还是下半平面闭合轮廓。若沿实轴从左到右，再沿下半圆从右回到左，整条轮廓是顺时针方向，留数和前要带负号。</p>
 <a class="target" id="sec-15-2-1"></a>
 <h2>15.2.1 经典 Fourier 型积分</h2>
 <p>定义</p>
@@ -95,7 +96,7 @@ e^{iax-ay},</div>
 \right|
 =
 \frac1{x^2+1}</div>
-<p>在 <span class="tex">\mathbb R</span> 上可积，这里是普通的绝对收敛广义积分。</p>
+<p>在 <span class="tex">\mathbb R</span> 上可积，所以这里的广义积分按通常的定义就绝对收敛。</p>
 <p>取实部得到</p>
 <div class="tex">\boxed{
 \int_{-\infty}^{\infty}
@@ -123,7 +124,7 @@ e^{iax-ay},</div>
 \frac1{x^2+1},</div>
 <p>这个积分对每个实数 <span class="tex">a</span> 都绝对收敛。</p>
 <h3>情形一：<span class="tex">a&gt;0</span></h3>
-<p>在上半平面闭合。唯一内部极点是 <span class="tex">i</span>，留数为</p>
+<p>在上半平面闭合。轮廓内部唯一的极点是 <span class="tex">i</span>，留数为</p>
 <div class="tex">\operatorname{Res}
 \left(
 \frac{e^{iaz}}{z^2+1},
@@ -134,8 +135,8 @@ i
 <p>第 15.3.1 节给出的估计证明大圆弧积分趋于零，因此</p>
 <div class="tex">I(a)=\pi e^{-a}.</div>
 <h3>情形二：<span class="tex">a&lt;0</span></h3>
-<p>在下半平面闭合。为保持闭合轮廓的正向，实轴仍从 <span class="tex">-R</span> 走到 <span class="tex">R</span> 后，下半圆从 <span class="tex">R</span> 顺时针走回 <span class="tex">-R</span>。整个轮廓相对于下半圆内部是顺时针，因此留数定理产生负号。</p>
-<p>唯一内部极点是 <span class="tex">-i</span>，且</p>
+<p>在下半平面闭合时，仍沿实轴从 <span class="tex">-R</span> 走到 <span class="tex">R</span>，再沿下半圆从 <span class="tex">R</span> 回到 <span class="tex">-R</span>。这样走，整个轮廓的方向是顺时针的，因此应用留数定理时要加上负号。</p>
+<p>轮廓内部唯一的极点是 <span class="tex">-i</span>，且</p>
 <div class="tex">\operatorname{Res}
 \left(
 \frac{e^{iaz}}{z^2+1},
@@ -169,6 +170,7 @@ i
 =
 \pi e^{-|a|}.
 }</div>
+<a class="target" id="sec-15-0-2"></a>
 <a class="target" id="sec-15-3-1"></a>
 <h2>15.3.1 <span class="tex">a&gt;0</span> 时的上半圆指数衰减估计</h2>
 <p>设</p>
@@ -183,6 +185,7 @@ C_R(t)=Re^{it}.</div>
 <div class="tex">|e^{iaC_R(t)}|
 =
 e^{-aR\sin t}.</div>
+<p><strong>大弧的两端怎么办？</strong> 在 <span class="tex">t=0,\pi</span> 处，指数的模始终等于 <span class="tex">1</span>，所以不能说它在整段圆弧上一致趋于零。可以用对称性把弧分成两半，先在前一半上用一条弦估计正弦函数。</p>
 <p>在区间</p>
 <div class="tex">0\le t\le\frac\pi2</div>
 <p>上，函数 <span class="tex">\sin t</span> 是凹函数，并且连接 <span class="tex">(0,0)</span> 与 <span class="tex">(\pi/2,1)</span> 的弦位于图像下方，因此</p>
@@ -212,7 +215,22 @@ e^{-aR\sin t}\,dt
 \le
 \frac{\pi}{aR}.
 }</div>
-<p>这是第 15.2.1--15.2.2 节中上半圆弧积分估计所使用的明确不等式。对于 <span class="tex">a&lt;0</span>，应在下半圆参数化后使用同样的正指数衰减机制，而不是直接把本式中的 <span class="tex">a</span> 取负数。</p>
+<p>这就是第 15.2.1--15.2.2 节估计上半圆弧积分时用到的不等式。对于 <span class="tex">a&lt;0</span>，应先将下半圆参数化，再利用同样的指数衰减来估计，不能直接在本式中取负的 <span class="tex">a</span>。</p>
+<p><strong>有理因子只衰减到 <span class="tex">1/|x|</span> 时，估计还够用吗？</strong></p>
+<p>我们想算 <span class="tex">a&gt;0</span> 时的积分</p>
+<div class="tex">J(a)=\int_{-\infty}^{\infty}\frac{x\sin(ax)}{1+x^2}\,dx.</div>
+<p>它比上一讲难一点。把正弦的绝对值简单估成 <span class="tex">1</span>，在无穷远处只能得到 <span class="tex">1/|x|</span> 量级的上界，既不能证明绝对收敛，也不能直接略去大半圆上的积分。</p>
+<p><strong>先把收敛问题说清楚。</strong> 记 <span class="tex">g(x)=x/(1+x^2)</span>。在 <span class="tex">x&gt;1</span> 上它递减到零，且对 <span class="tex">B&gt;A&gt;1</span> 有</p>
+<div class="tex">\int_A^B g(x)e^{iax}\,dx
+=\left[\frac{g(x)e^{iax}}{ia}\right]_A^B
+-\frac1{ia}\int_A^B g'(x)e^{iax}\,dx.</div>
+<p>右端的模至多是 <span class="tex">(g(A)+g(B)+g(A)-g(B))/a=2g(A)/a</span>。所以右尾收敛，左尾换元 <span class="tex">x=-t</span> 同理。这保证稍后算出的对称极限也等于通常的反常积分。</p>
+<p><strong>用刚才的估计控制大弧。</strong> 固定 <span class="tex">R&gt;1</span>，在上半平面闭合。对 <span class="tex">F(z)=ze^{iaz}/(1+z^2)</span>，有理因子在弧上的模至多为 <span class="tex">R/(R^2-1)</span>。乘上弧长元里的 <span class="tex">R</span> 和刚才的积分界，得到</p>
+<div class="tex">\left|\int_{C_R} F(z)\,dz\right|
+\le\frac{R^2}{R^2-1}\frac{\pi}{aR}\longrightarrow0.</div>
+<p>这就是 Jordan 型估计真正帮忙的地方。靠近两端的确有衰减慢的部分，但它们所占的角度越来越小。</p>
+<p><strong>剩下一个极点。</strong> 在 <span class="tex">i</span> 处乘回 <span class="tex">z-i</span>，得到 <span class="tex">ie^{-a}/(2i)=e^{-a}/2</span>。所以沿整条实轴的复积分为 <span class="tex">\pi i e^{-a}</span>。取虚部，<span class="tex">J(a)=\pi e^{-a}</span>。被积函数关于 <span class="tex">x</span> 为偶函数，半轴积分就是 <span class="tex">\pi e^{-a}/2</span>。</p>
+<p><strong>把参数推到零会怎样？</strong> 对 <span class="tex">a&lt;0</span> 利用正弦的奇性得 <span class="tex">J(a)=-\pi e^{a}</span>，而 <span class="tex">J(0)=0</span>。从右侧逼近零时，积分却趋于 <span class="tex">\pi</span>。上面的尾估计含有 <span class="tex">1/a</span>，当参数趋于零时，无法用这个估计统一控制尾部积分。对比把分子换成 <span class="tex">\cos(ax)</span> 的题，后者可用可积函数 <span class="tex">1/(1+x^2)</span> 统一控制，因此在 <span class="tex">a=0</span> 处连续。多出的因子 <span class="tex">x</span> 使原来的可积上界失效。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-fourier" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-fourier">半圆轮廓与指数衰减</option></select>

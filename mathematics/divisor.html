@@ -119,6 +119,10 @@
 =\frac{1}{(1-1/x)(1-2/x)}\longrightarrow 1
 \quad(P\to O).</div>
 <p>在这套标架下，<span class="tex">s_x(O)=e_1(O)</span>，而 <span class="tex">s_1(O)=0_O</span>。同一条纤维中的这两个值，正好说明了极点如何影响截面的取值。</p>
+<p><strong>如果把局部参数加倍，截面在 <span class="tex">O</span> 的值也会变成四倍吗？</strong> 设 <span class="tex">\tilde t=h(t)t</span>，其中 <span class="tex">h(0)\ne0</span>。仍保留 <span class="tex">U_0</span> 上的标架。新的局部系数为 <span class="tex">\tilde f_1=h^2 f_1</span>，于是 <span class="tex">\tilde f_1(O)=h(0)^2a_{-2}</span>。但同一段上 <span class="tex">e_0=t^2e_1=\tilde t^2\tilde e_1</span>，所以 <span class="tex">\tilde e_1=h^{-2}e_1</span>，并由连续性延拓到中心。因此</p>
+<div class="tex">\tilde f_1(O)\tilde e_1(O)
+=h(0)^2a_{-2}\,h(0)^{-2}e_1(O)=s_f(O).</div>
+<p>以 <span class="tex">\tilde t=2t</span> 为例，系数变成原来的四倍，基向量变成原来的四分之一。这个算例能帮我们识别一句容易误读的话。说“取 Laurent 展开中的最高极项系数”时，已经约定了与参数相配的标架。</p>
 <h2>6. 全局截面空间</h2>
 <p>由上述构造，全局全纯截面与满足 <span class="tex">\operatorname{div}(f)+2O\ge0</span> 的非零亚纯函数及零函数一一对应。椭圆曲线的亏格为 1，除子 <span class="tex">2O</span> 的次数为 2。由黎曼–罗赫定理，全局截面空间的复维数为 2。由于 <span class="tex">x</span> 非常数，<span class="tex">s_1,s_x</span> 线性无关，因此</p>
 <div class="tex">H^0(X,\mathcal O_X(2O))
@@ -126,6 +130,13 @@
 <p>最后区分两种基底。<span class="tex">\{e_1(O)\}</span> 是一维纤维 <span class="tex">L_O</span> 的一组基底，<span class="tex">\{s_1,s_x\}</span> 是二维全局截面空间的一组基底。把全局截面在 <span class="tex">O</span> 处取值，就得到线性映射</p>
 <div class="tex">a s_1+b s_x\longmapsto b\,e_1(O).</div>
 <p>这也解释了为什么一个全局截面可以在某点取零，却仍然是截面空间的基向量。</p>
+<p><strong>用两个截面再找回投影。</strong> 在任意有限点，<span class="tex">s_1</span> 在 <span class="tex">e_0</span> 下的系数为 <span class="tex">1</span>。到了 <span class="tex">O</span>，改用 <span class="tex">e_1</span>，此时 <span class="tex">s_x</span> 的系数为 <span class="tex">1</span>。两个截面没有公共零点，故可以在每一点把它们在同一标架下的系数取比例，</p>
+<div class="tex">P\longmapsto
+\begin{cases}
+[1:x(P)],&amp;P\ne O,\\
+[0:1],&amp;P=O.
+\end{cases}</div>
+<p>若想知道哪一个截面在给定的有限点消失，解 <span class="tex">a+bx(P)=0</span> 即可。比如 <span class="tex">x(P)=3</span>，取 <span class="tex">s_x-3s_1</span>，它也在同一根竖线上另一点消失，两个零点是 <span class="tex">(3,\pm\sqrt6)</span>。若指定 <span class="tex">x(P)=1</span>，则两点合并成 <span class="tex">(1,0)</span>，以 <span class="tex">y</span> 作参数有 <span class="tex">x-1=-y^2+O(y^6)</span>，零点重数变成 <span class="tex">2</span>。把目标换成无穷远点，截面 <span class="tex">s_1</span> 在那里恰有二阶零点。三种纤维都按重数给出次数 <span class="tex">2</span>，从线丛的截面就能重新读出二重投影。</p>
 <h2>把这个构造推广到一般除子与 Picard 群</h2>
 <p><strong>线丛（Line Bundle）、除子（Divisor）和 Picard 群（Picard Group）</strong> 是代数几何中紧密联系的三个概念。</p>
 <p>它们从三个不同角度描述同一种几何结构：</p>

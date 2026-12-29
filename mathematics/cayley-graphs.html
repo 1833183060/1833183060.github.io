@@ -33,16 +33,21 @@
 <li>群同态可视化</li>
 </ul>
 <p>内置所有阶数不超过 20 的群，以及部分更高阶的群。</p>
+<p>在 <a href="https://nathancarter.github.io/group-explorer/">Group Explorer 群库</a>里先按阶数筛选，再比较同阶群。四阶循环群有一个元素能生成全部四个点，克莱因四元群中的非单位元却都只能走出两点循环。只比较顶点总数就看不到这个区别。</p>
 <p>它的作者 Nathan Carter 还写了一本很值得阅读的书《Visual Group Theory》。</p>
+<p>若从介绍页找不到群表，可直接打开 <a href="https://nathancarter.github.io/group-explorer/GroupExplorer.html">Group Explorer 的群库</a>。先选群，再看 Cayley diagram 一列。若只有表头或一直停在加载提示，先区分群表是否已载入、选中的群能否打开图，这两步都不影响下面的手算。源码与部署说明可从上面的项目仓库查阅。</p>
+<p><strong>读图时先找单位元。</strong> 每个顶点表示一个群元素，颜色区分生成元。本文沿一条颜色为 <span class="tex">s</span> 的箭头从 <span class="tex">g</span> 走到 <span class="tex">gs</span>。若同一种颜色从每个顶点恰好发出一次，也恰好到达一次，就能从任何位置正走或反走一步，因为乘 <span class="tex">s</span> 可逆。若 <span class="tex">s^2=e</span>，两条反向的箭头常合成一条无向边。图上少了箭头，乘法表中的两次操作仍然都在。</p>
 <h3>Cayleidoscope</h3>
 <ul>
 <li><a href="https://www.graph.monster/">在线使用</a></li>
 </ul>
 <p>提供交互式有限群可视化，可以通过不同颜色的箭头表示各个生成元的作用。</p>
+<p>在 <a href="https://www.graph.monster/">Cayleidoscope 的 Cayley Diagram 视图</a>中，只跟一种颜色走，第一次回到起点所用的步数就是该生成元的阶。因为 <span class="tex">gs^m=g</span> 等价于 <span class="tex">s^m=e</span>，这个数字不依赖从哪个顶点出发。</p>
 <h2>数学计算软件</h2>
 <h3>Mathematica ⭐</h3>
 <p>Mathematica 也内置了凯莱图绘制函数。</p>
 <p><a href="https://reference.wolfram.com/language/ref/CayleyGraph.html">官方文档 CayleyGraph</a> </p>
+<p>读 <a href="https://reference.wolfram.com/language/ref/CayleyGraph.html"><code>CayleyGraph</code> 的参数说明</a>时，先分清群本身和画图所选的生成元。例如 <span class="tex">S_3</span> 有六个元素，取两个相邻对换时每种操作走两次返回；若改用一个对换与一个三循环，其中一种操作就要走三次。两幅图的局部形状可以不同。</p>
 <p>例如绘制对称群 <span class="tex">S_3</span>：</p>
 <pre><code class="language-mathematica">CayleyGraph[SymmetricGroup[3],
  VertexLabels -&gt; &quot;Name&quot;]
@@ -56,6 +61,8 @@
  VertexLabels -&gt; &quot;Name&quot;]
 </code></pre>
 <p>优点是可以将群论计算和图形绘制结合起来。</p>
+<p>先对循环群试着预测图。用加法记 <span class="tex">\mathbb Z_8</span>，只取生成元一，从零出发依次得到 <span class="tex">0,1,2,\ldots,7,0</span>。若改为三，就沿 <span class="tex">0,3,6,1,4,7,2,5,0</span> 绕一圈。两个图都是八边形，顶点出现的顺序不同。若只取二，会分成偶数和奇数两个四边形。原因是重复加二只能得到子群 <span class="tex">\{0,2,4,6\}</span>，另一个分量是它的陪集。这次选的集合没有生成整个群。</p>
+<p>同一个群可以有多套生成元。软件默认展示的图若与手画图不一致，先核对所选元素、边的方向和是否把逆向边合并。仅凭群名不能确定那一组彩色边。</p>
 <h3>SageMath ⭐</h3>
 <ul>
 <li><a href="https://www.sagemath.org/">官方网站</a></li>
@@ -63,6 +70,7 @@
 <li><a href="https://doc.sagemath.org/html/en/reference/categories/sage/categories/semigroups.html">cayley_graph 文档</a></li>
 </ul>
 <p>开源数学计算系统，支持指定生成元构造凯莱图。</p>
+<p>若图上的边与手算不合，核对 <a href="https://doc.sagemath.org/html/en/reference/categories/sage/categories/semigroups.html#sage.categories.semigroups.Semigroups.ParentMethods.cayley_graph">SageMath 的 <code>cayley_graph</code> 选项</a>。<code>side=&quot;right&quot;</code> 连接 <span class="tex">g</span> 与 <span class="tex">gs</span>，<code>side=&quot;left&quot;</code> 则连接 <span class="tex">g</span> 与 <span class="tex">sg</span>。在非交换群中，同一顶点、同一生成元可能有不同的终点。</p>
 <pre><code class="language-python">G = SymmetricGroup(3)
 
 C = G.cayley_graph()
@@ -84,6 +92,51 @@ C = G.cayley_graph(generators=[a,b])
 C.show(color_by_label=True)
 </code></pre>
 <p>适合研究群的代数性质和图结构之间的关系。</p>
+<p><strong>把 <span class="tex">S_3</span> 的六个顶点逐个排出来。</strong> 令 <span class="tex">a=(12)</span>，<span class="tex">b=(123)</span>，置换复合按右边先作用。由 <span class="tex">a^2=e,b^3=e,aba=b^{-1}</span>，可以把词中的 <span class="tex">a</span> 全部移到右边，并将 <span class="tex">b</span> 的指数化为零、一或二。得到 <span class="tex">e,b,b^2,a,ba,b^2a</span>，它们对应六个不同置换，故一个也没漏。</p>
+<p>写成 <span class="tex">b^i a^j</span>，右乘 <span class="tex">a</span> 会翻转 <span class="tex">j</span>。右乘 <span class="tex">b</span> 时，<span class="tex">j=0</span> 给 <span class="tex">b^{i+1}</span>，<span class="tex">j=1</span> 则因 <span class="tex">ab=b^{-1}a</span> 给 <span class="tex">b^{i-1}a</span>。所以第二行的循环方向必须反过来。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>起点</th>
+<th>右乘 <span class="tex">a</span></th>
+<th>右乘 <span class="tex">b</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">e</span></td>
+<td><span class="tex">a</span></td>
+<td><span class="tex">b</span></td>
+</tr>
+<tr>
+<td><span class="tex">b</span></td>
+<td><span class="tex">ba</span></td>
+<td><span class="tex">b^2</span></td>
+</tr>
+<tr>
+<td><span class="tex">b^2</span></td>
+<td><span class="tex">b^2a</span></td>
+<td><span class="tex">e</span></td>
+</tr>
+<tr>
+<td><span class="tex">a</span></td>
+<td><span class="tex">e</span></td>
+<td><span class="tex">b^2a</span></td>
+</tr>
+<tr>
+<td><span class="tex">ba</span></td>
+<td><span class="tex">b</span></td>
+<td><span class="tex">a</span></td>
+</tr>
+<tr>
+<td><span class="tex">b^2a</span></td>
+<td><span class="tex">b^2</span></td>
+<td><span class="tex">ba</span></td>
+</tr>
+</tbody></table></div>
+<div class="diagram"><img src="figures/dialogue-2f422e33029f0e55.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 304&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;400&quot; height=&quot;304&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;200&quot; y=&quot;21&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;右乘 b&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;290&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;右乘 a&lt;/text&gt;&lt;path d=&quot;M60 97V201&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.7&quot; /&gt;&lt;path d=&quot;M200 97V201&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.7&quot; /&gt;&lt;path d=&quot;M340 97V201&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.7&quot; /&gt;&lt;circle cx=&quot;60&quot; cy=&quot;78&quot; r=&quot;21&quot; fill=&quot;#eaf0ff&quot; stroke=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;60&quot; y=&quot;83&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;e&lt;/text&gt;&lt;circle cx=&quot;60&quot; cy=&quot;220&quot; r=&quot;21&quot; fill=&quot;#eaf0ff&quot; stroke=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;60&quot; y=&quot;225&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;a&lt;/text&gt;&lt;circle cx=&quot;200&quot; cy=&quot;78&quot; r=&quot;21&quot; fill=&quot;#eaf0ff&quot; stroke=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;200&quot; y=&quot;83&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;b&lt;/text&gt;&lt;circle cx=&quot;200&quot; cy=&quot;220&quot; r=&quot;21&quot; fill=&quot;#eaf0ff&quot; stroke=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;200&quot; y=&quot;225&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;ba&lt;/text&gt;&lt;circle cx=&quot;340&quot; cy=&quot;78&quot; r=&quot;21&quot; fill=&quot;#eaf0ff&quot; stroke=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;340&quot; y=&quot;83&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;b²&lt;/text&gt;&lt;circle cx=&quot;340&quot; cy=&quot;220&quot; r=&quot;21&quot; fill=&quot;#eaf0ff&quot; stroke=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;340&quot; y=&quot;225&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;b²a&lt;/text&gt;&lt;path d=&quot;M83.00 78.00L176.00 78.00M168.00 74.00L176.00 78.00L168.00 82.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M176.00 220.00L83.00 220.00M91.00 224.00L83.00 220.00L91.00 216.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M223.00 78.00L316.00 78.00M308.00 74.00L316.00 78.00L308.00 82.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M316.00 220.00L223.00 220.00M231.00 224.00L223.00 220.00L231.00 216.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M340 56Q200 0 60 56M60 242Q200 298 340 242&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.3&quot; /&gt;&lt;path d=&quot;M72.00 51.00L60.00 56.00M68.92 56.62L60.00 56.00L65.85 49.23&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M328.00 247.00L340.00 242.00M331.08 241.38L340.00 242.00L334.15 248.77&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;225&quot; y=&quot;155&quot; text-anchor=&quot;start&quot; fill=&quot;#08776f&quot;&gt;a² = e&lt;/text&gt;&lt;text x=&quot;100&quot; y=&quot;155&quot; text-anchor=&quot;start&quot; fill=&quot;#2756b0&quot;&gt;b³ = e&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>上排沿蓝箭头向右走，下排向左走。绿色连线表示一次右乘 <span class="tex">a</span>，往返两次回到起点。</p>
+<p>沿 <span class="tex">a,b,a,b</span> 从单位元走一遍，依次到 <span class="tex">a,b^2a,b^2,e</span>，回到起点恰好对应 <span class="tex">abab=e</span>。从任意 <span class="tex">g</span> 出发走同一个词也回到 <span class="tex">g</span>，因为 <span class="tex">g(abab)=g</span>。若工具采用另一种置换复合顺序，先由实际乘积确认哪个顶点叫 <span class="tex">ba</span>，再按表比较。</p>
 <h2>用于自己开发的 JavaScript 库</h2>
 <p>如果你是想做一个可以部署在静态网站上的数学可视化系统，我更推荐考虑下面这些库。</p>
 <div class="table"><table>
@@ -155,6 +208,8 @@ C.show(color_by_label=True)
 </tr>
 </tbody></table></div>
 <p>其中 Cytoscape.js 提供了丰富的图布局算法和交互功能。</p>
+<p>按 <a href="https://js.cytoscape.org/#layouts">Cytoscape.js 的布局接口</a> 切换圆形布局与分层布局时，顶点位置可以变化。检验图是否仍表示同一个群作用，要看每条边的起点、终点与生成元标签。用屏幕上两点的距离代替图距离会随布局改变。</p>
+<p>布局只决定点放在哪里。先单独列一张乘法表，用顶点编号和生成元编号确定每条边，再交给绘图库布局。若每拖动一个点都要重算群乘法，说明把屏幕坐标和群元素混在了一起。对上面的 <span class="tex">S_3</span>，即使把六个点随手摆开，两种颜色仍应分别给出三个二循环和两个三循环。这个检查与布局完全无关。</p>
 <h2>其实自己实现凯莱图也很简单</h2>
 <p>凯莱图的数学定义非常适合编程实现。</p>
 <p>给定群 <span class="tex">G</span> 和生成元集合 <span class="tex">S</span>，定义</p>
@@ -181,6 +236,19 @@ C.show(color_by_label=True)
 }
 </code></pre>
 <p>然后交给图形库绘制即可。</p>
+<p>下面把抽象的乘法参数真正填上。用整数 <span class="tex">i+3j</span> 表示 <span class="tex">b^i a^j</span>，其中 <span class="tex">0\le i&lt;3,\ 0\le j&lt;2</span>。先预测编号三右乘编号一，应到达编号五。因为 <span class="tex">a^j b^k=b^{(-1)^j k}a^j</span>，乘法只需对两个指数分别取余。把下列代码接在上一段之后运行。</p>
+<pre><code class="language-javascript">function multiplyS3(g, h) {
+    const i = g % 3, j = Math.floor(g / 3);
+    const k = h % 3, l = Math.floor(h / 3);
+    const exponent = (i + (j ? -k : k) + 3) % 3;
+    return exponent + 3 * ((j + l) % 2);
+}
+
+const graph = cayleyGraph([0, 1, 2, 3, 4, 5], [3, 1], multiplyS3);
+console.log(graph.nodes.length, graph.edges.length);
+console.log(graph.edges.filter(edge =&gt; edge.source === 3));
+</code></pre>
+<p>结果有六个顶点、十二条有向边。编号三发出的两条边分别去零和五。若图上把 <span class="tex">a</span> 的反向边合并，画出来是三条连接线和六条有向弧，总共九条。这里传入可重复遍历的数组，元素编号固定。若换成一次性迭代器，前面展开节点时可能已耗尽它，须先存成数组再重复遍历。</p>
 <p>真正值得研究的是<strong>如何布局，使得凯莱图能够直观地体现群的代数结构</strong>。</p>
 <p>例如：</p>
 <div class="table"><table>
@@ -220,7 +288,7 @@ C.show(color_by_label=True)
 </tr>
 </tbody></table></div>
 <h2>按群的表示和绘图用途选择工具</h2>
-<p>结合 CayleyPy、静态网站，以及最近学习的模群，我推荐：</p>
+<p>结合 CayleyPy、静态网站和模群的例子，可按用途选择工具。</p>
 <ul>
 <li><strong>学习和观察有限群</strong>：Group Explorer。</li>
 <li><strong>数学计算与验证</strong>：SageMath、Mathematica。</li>
@@ -228,10 +296,12 @@ C.show(color_by_label=True)
 <li><strong>开发三维交互式凯莱图</strong>：Three.js、3d-force-graph。</li>
 <li><strong>研究无限群及双曲几何</strong>：自行实现群元素生成和几何布局。</li>
 </ul>
-<p>尤其是你最近学习的模群</p>
+<p>尤其对模群</p>
 <div class="tex">\mathrm{PSL}(2,\mathbb Z)
 \cong \mathbb Z_2*\mathbb Z_3</div>
 <p>可以将它的<strong>凯莱图、上半平面的基本域剖分、群作用</strong>放在同一个交互式网页里，联动展示。这对于理解模群和基本域之间的关系很有帮助。</p>
+<p>以模群的标准生成元 <span class="tex">S(z)=-1/z</span>、<span class="tex">T(z)=z+1</span> 为例，令 <span class="tex">R=ST</span>，即 <span class="tex">R(z)=-1/(z+1)</span>。直接算得 <span class="tex">R^2(z)=-(z+1)/z</span>，<span class="tex">R^3(z)=z</span>，另有 <span class="tex">S^2(z)=z</span>。取 <span class="tex">S,R</span> 为生成元，每个顶点都属于一个 <span class="tex">R</span> 的三循环，并经一条 <span class="tex">S</span> 边接到另一顶点。这里验证了关系，群的自由积表示还包含“没有别的独立关系”这一层，下结论时需要用到上面的表示定理。</p>
+<p>若只画距单位元至多两步的部分，最好先说明允许逆向走边与否。例如按无向距离，<span class="tex">R^{-1}=R^2</span> 距单位元只有一步。外圈有些边被截断，只表示相邻顶点落在图外。若把顶点放在上半平面中的轨道点 <span class="tex">g(z_0)</span>，还要注意 <span class="tex">S(i)=i</span>，以 <span class="tex">i</span> 作种子会让两个群元素画到同一位置。可改用稳定子平凡的点，或直接给基本域的各个副本做标记。</p>
 </article>
    <nav class="turn"><a href="ext-tor.html"><small>← 上一篇</small>Ext 与 Tor</a><a href="index.html#algebra">返回系列目录</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

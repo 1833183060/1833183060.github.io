@@ -107,6 +107,14 @@ Df(x)[v]=\left.\frac{d}{dt}\right|_0 f(x+tv).</div>
 <p>结合驻点条件和上面的证明，对可微凸函数有</p>
 <div class="tex">\boxed{f(x)+g(p)=\langle p,x\rangle\iff p=Df(x)}.</div>
 <p><strong>存在性要单独检查。</strong> 例如 <span class="tex">f(x)=e^x</span> 光滑且严格凸，但 <span class="tex">p=0</span> 时 <span class="tex">\sup_x(-e^x)=0</span>，没有有限的 <span class="tex">x</span> 取得它。若 <span class="tex">p</span> 在 <span class="tex">Df</span> 的像中且 <span class="tex">Df</span> 可逆，就能写 <span class="tex">x_*(p)=(Df)^{-1}(p)</span>。</p>
+<p><strong>没有光滑切线时，上确界还在说明什么？</strong> 取 <span class="tex">f(x)=|x|</span>。在 <span class="tex">x\ge0</span> 一边，<span class="tex">px-f(x)=(p-1)x</span>，在 <span class="tex">x\le0</span> 一边，它是 <span class="tex">(p+1)x</span>。要让两边都不往正无穷跑，必须有 <span class="tex">p\le1</span> 且 <span class="tex">p\ge-1</span>。所以</p>
+<div class="tex">f^*(p)=
+\begin{cases}
+0,&amp;-1\le p\le1,\\
++\infty,&amp;|p|&gt;1.
+\end{cases}</div>
+<p>当 <span class="tex">|p|&lt;1</span>，唯一接触点在原点。取 <span class="tex">p=1</span>，整个非负半轴都接触。取 <span class="tex">p=-1</span>，接触的是非正半轴。把接触条件写成 <span class="tex">f(y)\ge f(x)+p(y-x)</span> 对所有 <span class="tex">y</span> 成立，满足它的斜率组成次微分 <span class="tex">\partial f(x)</span>。本例 <span class="tex">\partial f(0)=[-1,1]</span>。</p>
+<p>由上确界的定义总有 <span class="tex">f(x)+f^*(p)\ge px</span>。等号恰好表示 <span class="tex">x</span> 实现了这个上确界，将等号对照每个 <span class="tex">y</span> 的不等式，就得到上面的接触条件。再变换一次只需算 <span class="tex">\sup_{|p|\le1}px</span>，取 <span class="tex">p</span> 与 <span class="tex">x</span> 同号并令 <span class="tex">|p|=1</span>，便回到 <span class="tex">|x|</span>。</p>
 <h2>6　为什么两个导数互为反函数？</h2>
 <p>一维情形下，假设 <span class="tex">f'</span> 在所讨论的区间上有光滑逆映射。由 <span class="tex">p=f'(x_*(p))</span> 和链式法则，</p>
 <div class="tex">\begin{aligned}
@@ -118,6 +126,10 @@ g'(p)&amp;=\frac{d}{dp}\big[p\,x_*(p)-f(x_*(p))\big]\\
 <div class="tex">\boxed{g'=(f')^{-1}},\qquad
 \boxed{g''(p)=1/f''(x)}.</div>
 <p>第二式由第一式的复合恒等式求导得到，要求对应点上二阶导数存在且 <span class="tex">f''(x)\ne0</span>。一阶导数作为映射互逆，二阶导数在对应点的数值互为倒数。</p>
+<p><strong>严格凸已经保证唯一，为什么还要检查二阶导数？</strong> 用 <span class="tex">f(x)=x^4/4</span> 试一试。因为 <span class="tex">x^3</span> 严格递增，每个 <span class="tex">p</span> 都唯一确定 <span class="tex">x_*=\sqrt[3]{p}</span>。代回得</p>
+<div class="tex">g(p)=\tfrac34|p|^{4/3},\qquad g'(p)=\sqrt[3]{p}.</div>
+<p>在 <span class="tex">p=0</span>，由差商也能得到 <span class="tex">g'(0)=0</span>。但 <span class="tex">g'</span> 在这里的差商为 <span class="tex">|p|^{-2/3}</span>，没有有限极限。正好 <span class="tex">f''(0)=0</span>。一阶互逆仍成立，不能把二阶倒数公式套到这一点上。</p>
+<p>再看上节的 <span class="tex">f(x)=e^x</span>。若 <span class="tex">p&gt;0</span>，有 <span class="tex">x_*=\ln p</span> 和 <span class="tex">g(p)=p\ln p-p</span>。若 <span class="tex">p&lt;0</span>，令 <span class="tex">x\to-\infty</span> 就使 <span class="tex">px-e^x\to+\infty</span>。加上 <span class="tex">p=0</span> 的情形，同一个光滑严格凸函数展示了三种结果，分别是取到最大值、只有有限上确界、上确界为无穷大。</p>
 <h3>二维验算</h3>
 <p>取 <span class="tex">f(x)=(x^1)^2+2(x^2)^2</span>。驻点方程为 <span class="tex">p_1=2x^1,\ p_2=4x^2</span>。代入得</p>
 <div class="tex">x_*(p)=\left(\frac{p_1}{2},\frac{p_2}{4}\right),\qquad
@@ -187,6 +199,10 @@ H(q,p)=\frac{p^2}{2m}+U(q).</div>
 <div class="tex">\boxed{\dot q^i=\frac{\partial H}{\partial p_i},\qquad
 \dot p_i=-\frac{\partial H}{\partial q^i}}.</div>
 <p>同时 <span class="tex">\partial H/\partial t=-\partial L/\partial t</span>。对前面的一维质点，<span class="tex">\dot q=p/m</span>，<span class="tex">\dot p=-U'(q)</span>，消去动量就得到 <span class="tex">m\ddot q=-U'(q)</span>。</p>
+<p><strong>速度和动量不成比例时，哪一项会变号？</strong> 取一维拉格朗日量 <span class="tex">L(q,v)=mv^2/2+A(q)v-V(q)</span>，其中 <span class="tex">m&gt;0</span>，<span class="tex">A,V</span> 光滑。先固定 <span class="tex">q</span> 求导，得 <span class="tex">p=mv+A(q)</span>。解出 <span class="tex">v=(p-A(q))/m</span>，代入</p>
+<div class="tex">H(q,p)=(p-A(q))v-\tfrac12mv^2+V(q)
+=\frac{(p-A(q))^2}{2m}+V(q).</div>
+<p>在 <span class="tex">p</span> 固定时对 <span class="tex">q</span> 求导不能漏掉 <span class="tex">A(q)</span>。正则方程给出 <span class="tex">\dot q=(p-A)/m</span>、<span class="tex">\dot p=A'(q)\dot q-V'(q)</span>。另一方面，沿轨迹对动量的定义求时间导数，<span class="tex">\dot p=m\ddot q+A'(q)\dot q</span>。两式相减，恰好留下 <span class="tex">m\ddot q=-V'(q)</span>。在实直线上可取 <span class="tex">B'=A</span>，于是 <span class="tex">A(q)\dot q=dB(q)/dt</span> 对固定端点的作用量只增加一个边界常数。它改变了正则动量的表达式，却没有改变位置的运动方程。</p>
 <h3>为什么动量属于余切空间？</h3>
 <p>固定时间和基点 <span class="tex">q</span>，取 <span class="tex">v_q,w_q\in T_qQ</span>。在同一切空间内沿 <span class="tex">w_q</span> 改变速度，定义纤维导数</p>
 <div class="tex">\mathbb FL(v_q)[w_q]=

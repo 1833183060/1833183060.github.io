@@ -17,6 +17,10 @@
    <h1>张量积的构造</h1>
    <p><strong>从有序对构造张量积时，要先把 <span class="tex">V\times W</span> 变成一个自由向量空间，再商掉一个子空间。</strong> 不能直接把 <span class="tex">V\times W</span> 商掉一个等价关系，就得到张量积。</p>
 <p>设 <span class="tex">V,W</span> 是域 <span class="tex">k</span> 上的向量空间。构造分两步。</p>
+<p>先检查一下最直接的想法。把 <span class="tex">V\times W</span> 按分量加法看成向量空间，假如所求映射 <span class="tex">q(v,w)=v\otimes w</span> 是这个空间的线性商映射，它就会满足</p>
+<div class="tex">q(v,w)=q(v,0)+q(0,w).</div>
+<p>可是双线性要求 <span class="tex">q(v,0)=q(0,w)=0</span>，于是 <span class="tex">q</span> 只能恒为零。取 <span class="tex">V=W=k</span>，普通乘法 <span class="tex">(a,b)\mapsto ab</span> 明明是非零双线性映射，代入 <span class="tex">(1,1)</span> 就得到一。零商不可能替我们表达这个乘法。问题出在把“固定一边后对另一边线性”误作“对整个有序对线性”。</p>
+<p>下面暂时忘去笛卡尔积原有的加法，只把每个有序对看成一个标签。标签内部的加法与标签之间的形式加法要等到下一步才建立联系。</p>
 <p><strong>第一步：把每个有序对当成一个独立符号，允许这些符号作形式线性组合。</strong></p>
 <p>为每个 <span class="tex">(v,w)\in V\times W</span> 引入符号 <span class="tex">[v,w]</span>，构造自由向量空间</p>
 <div class="tex">F=\left\{
@@ -25,6 +29,7 @@
 a_i\in k,\ v_i\in V,\ w_i\in W
 \right\}.</div>
 <p>注意，此时 <span class="tex">[v_1+v_2,w]</span> 与 <span class="tex">[v_1,w]+[v_2,w]</span> <strong>还没有被规定为相等</strong>。</p>
+<p>例如 <span class="tex">V=W=\mathbb R</span> 时，自由空间里 <span class="tex">[2,3]</span> 和 <span class="tex">2[1,3]</span> 是不同的向量。前者只在标签 <span class="tex">(2,3)</span> 处系数为一，后者只在 <span class="tex">(1,3)</span> 处系数为二。更严格地说，<span class="tex">F</span> 是从标签集 <span class="tex">V\times W</span> 到 <span class="tex">k</span> 的有限支撑函数组成的空间，<span class="tex">[v,w]</span> 是仅在 <span class="tex">(v,w)</span> 取一的函数。这也解释了为什么即便向量空间很大，每个元素仍只需要有限多项。</p>
 <p><strong>第二步：通过取商，强制双线性关系成立。</strong></p>
 <p>令 <span class="tex">R\subseteq F</span> 是由以下所有元素张成的子空间：</p>
 <div class="tex">\begin{aligned}
@@ -44,6 +49,15 @@ x-y\in R,</div>
 <div class="tex">(v_1+v_2)\otimes w
 =v_1\otimes w+v_2\otimes w,</div>
 <p>以及其余双线性关系，因为两边之差已经被商成了零。</p>
+<p><strong>怎样判断取商时恰好加了所需的关系？</strong> 任给向量空间 <span class="tex">U</span> 与双线性映射 <span class="tex">b:V\times W\to U</span>。在自由空间中，先只规定每个基向量的像，再线性延拓，</p>
+<div class="tex">\widetilde b\left(\sum_i a_i[v_i,w_i]\right)=\sum_i a_i b(v_i,w_i).</div>
+<p>例如关系 <span class="tex">[v_1+v_2,w]-[v_1,w]-[v_2,w]</span> 的像是 <span class="tex">b(v_1+v_2,w)-b(v_1,w)-b(v_2,w)=0</span>。另外三类关系也都落在核中，故它们的线性组合全在核里。于是 <span class="tex">R\subseteq\ker\widetilde b</span>，可定义</p>
+<div class="tex">\bar b:F/R\longrightarrow U,\qquad z+R\longmapsto\widetilde b(z).</div>
+<p>换代表只会多出核里的元素，故这个定义不受影响。它满足 <span class="tex">\bar b(v\otimes w)=b(v,w)</span>。由于所有纯张量张成商空间，任何线性映射在这些元素上的值一旦给定，就没有别的选择。</p>
+<p>这就是张量积的万有性质。反方向也成立，给定 <span class="tex">L:V\otimes W\to U</span> 线性，将 <span class="tex">(v,w)</span> 送到 <span class="tex">L(v\otimes w)</span> 就得到双线性映射。若另一个空间带有同样性质，两边的典范双线性映射分别诱导出一条指向对方的线性映射。复合在每个纯张量上都是恒等，故在整个空间上恒等。由此可放心使用别的具体模型计算同一个张量积。</p>
+<div class="diagram"><img src="figures/dialogue-e79447fe44a0673b.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 246&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;400&quot; height=&quot;246&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;200&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;双线性映射 b&lt;/text&gt;&lt;text x=&quot;58&quot; y=&quot;60&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;V × W&lt;/text&gt;&lt;text x=&quot;343&quot; y=&quot;60&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;U&lt;/text&gt;&lt;path d=&quot;M95.00 55.00L320.00 55.00M312.00 51.00L320.00 55.00L312.00 59.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M60.00 77.00L60.00 162.00M64.00 154.00L60.00 162.00L56.00 154.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;76&quot; y=&quot;124&quot; text-anchor=&quot;start&quot; fill=&quot;#08776f&quot;&gt;(v,w) ↦ v ⊗ w&lt;/text&gt;&lt;text x=&quot;60&quot; y=&quot;188&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;V ⊗ W&lt;/text&gt;&lt;path d=&quot;M105.00 181.00L327.00 77.00M318.06 76.77L327.00 77.00L321.45 84.02&quot; fill=&quot;none&quot; stroke=&quot;#ae460b&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;278&quot; y=&quot;149&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;唯一的线性映射&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;225&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;先取纯张量再送到 U，两条路径一致&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>上边允许两个输入分别线性。斜边是商空间上的线性映射，作用在任意有限和上都由上边的 <span class="tex">b</span> 决定。</p>
 <hr>
 <p><strong>为什么必须先允许形式线性组合？</strong></p>
 <p>因为张量积中的元素一般是</p>
@@ -53,6 +67,13 @@ x-y\in R,</div>
 <div class="tex">e_1\otimes e_1+e_2\otimes e_2</div>
 <p>不能写成单个 <span class="tex">v\otimes w</span>。</p>
 <p>而 <span class="tex">V\times W</span> 中的每个元素只是一个有序对；直接取等价类，只会合并已有的有序对，无法提供这些一般的张量和。</p>
+<p>把这个断言证明出来。令 <span class="tex">v=(a,b)^{\mathsf T}</span>、<span class="tex">w=(c,d)^{\mathsf T}</span>，取双线性映射 <span class="tex">(v,w)\mapsto vw^{\mathsf T}</span>。由刚才的性质，它诱导一个线性映射，将纯张量送到</p>
+<div class="tex">\begin{pmatrix}ac&amp;ad\\bc&amp;bd\end{pmatrix}.</div>
+<p>这个矩阵的行列式为 <span class="tex">abcd-abcd=0</span>。而 <span class="tex">e_1\otimes e_1+e_2\otimes e_2</span> 的像是单位矩阵，行列式为一，故两者不可能相等。证明这个反例时甚至不用事先知道线性映射是同构。</p>
+<p><strong>怎样得到一组基？</strong> 设 <span class="tex">e_1,\ldots,e_m</span> 与 <span class="tex">f_1,\ldots,f_n</span> 分别是两个空间的基。展开</p>
+<div class="tex">\left(\sum_i a_i e_i\right)\otimes\left(\sum_j b_j f_j\right)
+=\sum_{i,j}a_i b_j(e_i\otimes f_j),</div>
+<p>可知这 <span class="tex">mn</span> 个向量张成张量积。为验证线性无关，固定 <span class="tex">p,q</span>，将 <span class="tex">(v,w)</span> 送到 <span class="tex">v</span> 的第 <span class="tex">p</span> 个坐标乘 <span class="tex">w</span> 的第 <span class="tex">q</span> 个坐标。相应线性泛函在 <span class="tex">e_i\otimes f_j</span> 上取 <span class="tex">\delta_{pi}\delta_{qj}</span>，所以对零线性组合应用一次，就读出第 <span class="tex">(p,q)</span> 项系数为零。逐项读取，所有系数都为零。这样也证明了矩阵模型确实给出同构。</p>
 <p>所以准确地说：</p>
 <div class="tex">\boxed{
 \text{张量积}
@@ -60,6 +81,15 @@ x-y\in R,</div>
 \frac{\text{以 }V\times W\text{ 为基的自由向量空间}}
 {\text{由双线性关系生成的子空间}}
 }</div>
+<h2>把底域换成环，标量怎样越过张量符号</h2>
+<p>换成右 <span class="tex">A</span>-模 <span class="tex">M</span> 和左 <span class="tex">A</span>-模 <span class="tex">N</span> 时，先在有序对上作自由阿贝尔群，再对两个输入的加法关系与平衡关系取商。平衡关系是</p>
+<div class="tex">(ma)\otimes n=m\otimes(an).</div>
+<p>一般环上，两个模的方向由这个式子决定。若 <span class="tex">A</span> 交换，可以把左模兼作右模，张量积本身也自然成为 <span class="tex">A</span>-模。可对照 <a href="https://stacks.math.columbia.edu/tag/00CV">Stacks Project 第 10.12 节</a>。</p>
+<p>看一个以后计算 Tor 时会直接用到的公式。取交换环 <span class="tex">A</span>、理想 <span class="tex">I</span> 及 <span class="tex">A</span>-模 <span class="tex">M</span>。有</p>
+<div class="tex">(A/I)\otimes_A M\longrightarrow M/IM,\qquad
+\bar a\otimes m\longmapsto am+IM.</div>
+<p>若 <span class="tex">a</span> 换成 <span class="tex">a+i</span>，结果只多 <span class="tex">im</span>，在商模里消失。反向把 <span class="tex">m+IM</span> 送到 <span class="tex">\bar1\otimes m</span>。若 <span class="tex">m</span> 增加一项 <span class="tex">in</span>，张量只增加 <span class="tex">\bar1\otimes in=\bar i\otimes n=0</span>，有限项之和也一样。一个方向复合直接还原，另一个方向利用 <span class="tex">\bar1\otimes am=\bar a\otimes m</span>。这就证明了同构。</p>
+<p>例如 <span class="tex">(\mathbb Z/6)\otimes_{\mathbb Z}(\mathbb Z/4)</span> 是将 <span class="tex">\mathbb Z/4</span> 再除以六倍元素组成的子群 <span class="tex">\{\bar0,\bar2\}</span>，结果为 <span class="tex">\mathbb Z/2</span>。若改成模三与模四，乘三在 <span class="tex">\mathbb Z/4</span> 上满射，结果为零。两个输入都非零，并不足以推出张量积非零。</p>
 </article>
    <nav class="turn"><a href="universal-properties.html"><small>← 上一篇</small>积、余积与模同构定理</a><a href="projective-modules.html"><small>下一篇 →</small>投射模与内射模</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

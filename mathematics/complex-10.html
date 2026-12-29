@@ -20,13 +20,14 @@
 <h2>10.1.1 开映射的定义</h2>
 <p>设 <span class="tex">X</span> 与 <span class="tex">Y</span> 是拓扑空间，并设</p>
 <div class="tex">F:X\to Y.</div>
-<p>称 <span class="tex">F</span> 为开映射，如果对每个开集</p>
+<p>如果对每个开集</p>
 <div class="tex">O\subseteq X,</div>
 <p>像集</p>
 <div class="tex">F(O)
 :=
 \{F(x):x\in O\}</div>
-<p>都是 <span class="tex">Y</span> 中的开集。</p>
+<p>都是 <span class="tex">Y</span> 中的开集，就称 <span class="tex">F</span> 为开映射。</p>
+<a class="target" id="sec-10-0-2"></a>
 <a class="target" id="sec-10-2-1"></a>
 <h2>10.2.1 开映射定理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>
@@ -38,14 +39,14 @@ f:U\to\mathbb C
 \text{ 是开映射}.
 }</div>
 <p>也就是说，对每个开集 <span class="tex">O\subseteq U</span>，集合 <span class="tex">f(O)</span> 是 <span class="tex">\mathbb C</span> 中的开集。</p>
+<p>先把 <span class="tex">z^2</span> 限制在实轴上。区间 <span class="tex">(-r,r)</span> 的像是 <span class="tex">[0,r^2)</span>，原点落在像集的边界上。换成复平面，任取 <span class="tex">w=\rho e^{i\theta}</span> 且 <span class="tex">0&lt;\rho&lt;r^2</span>，就有两个原像 <span class="tex">\pm\sqrt\rho\,e^{i\theta/2}</span>，模都小于 <span class="tex">r</span>。再加上 <span class="tex">0</span> 的原像 <span class="tex">0</span>，整个像恰好是开圆盘。实轴上缺少的那些方向，在复平面里都可以通过改变辐角得到。</p>
 <a class="target" id="sec-10-2-2"></a>
 <h2>10.2.2 开映射定理中需要证明的局部命题</h2>
-<p>要证明第 10.2.1 节，只需证明下面的局部命题：</p>
-<p>对任意 <span class="tex">a\in U</span>，存在 <span class="tex">\varepsilon&gt;0</span> 使</p>
-<div class="tex">D(f(a),\varepsilon)
-\subseteq
-f(U).</div>
-<p>更强地，可以在 <span class="tex">a</span> 的一个小圆盘 <span class="tex">D(a,r)</span> 中寻找所有这些原像。</p>
+<p><strong>一般的函数不能靠开方求原像，怎样证明它确实能取到附近的值？</strong> 设 <span class="tex">U</span> 是区域，<span class="tex">f:U\to\mathbb C</span> 全纯且非常值，<span class="tex">a\in U</span>。要证明 <span class="tex">f</span> 是开映射，应该从任意包含 <span class="tex">a</span> 的开集 <span class="tex">V\subseteq U</span> 出发，让找到的原像留在 <span class="tex">V</span> 中。</p>
+<p>具体地，给定开集 <span class="tex">V\subseteq U</span> 和 <span class="tex">a\in V</span>，要找到 <span class="tex">r&gt;0</span> 和 <span class="tex">\varepsilon&gt;0</span>，使</p>
+<div class="tex">\overline{D(a,r)}\subseteq V,\qquad
+D(f(a),\varepsilon)\subseteq f(D(a,r))\subseteq f(V).</div>
+<p>这样 <span class="tex">f(V)</span> 的每一点都是内点。取 <span class="tex">V=U</span> 也就得到 <span class="tex">D(f(a),\varepsilon)\subseteq f(U)</span>。</p>
 <p>因此在证明中，先取一个满足</p>
 <div class="tex">|w-f(a)|&lt;\varepsilon</div>
 <p>的目标点 <span class="tex">w</span>，然后暂时假设方程</p>
@@ -53,7 +54,7 @@ f(U).</div>
 <p>在所选小圆盘内无解。这个“无原像”条件是反证法中的临时假设，并不是已经知道的事实。</p>
 <a class="target" id="sec-10-3-1"></a>
 <h2>10.3.1 边界距离证明</h2>
-<p>固定 <span class="tex">a\in U</span>。由于 <span class="tex">f-f(a)</span> 不是恒零函数，它在 <span class="tex">a</span> 的零点是孤立的。选取 <span class="tex">r&gt;0</span>，使闭圆盘 <span class="tex">\overline{D(a,r)}\subset U</span>，并且</p>
+<p>固定开集 <span class="tex">V\subseteq U</span> 和 <span class="tex">a\in V</span>。由于 <span class="tex">f-f(a)</span> 不是恒零函数，所以 <span class="tex">a</span> 是它的孤立零点。选取 <span class="tex">r&gt;0</span>，使闭圆盘 <span class="tex">\overline{D(a,r)}\subseteq V</span>，并且</p>
 <div class="tex">f(z)\ne f(a)
 \qquad(0&lt;|z-a|\le r).</div>
 <p>在边界圆周上定义</p>
@@ -65,14 +66,14 @@ f(U).</div>
 <p>任取满足</p>
 <div class="tex">|w-f(a)|&lt;\frac\delta2</div>
 <p>的 <span class="tex">w</span>。反设闭圆盘内没有 <span class="tex">z</span> 满足 <span class="tex">f(z)=w</span>。</p>
-<p>边界上由反三角不等式，</p>
+<p>在边界上，由反三角不等式可得，</p>
 <div class="tex">|f(z)-w|
 \ge |f(z)-f(a)|-|w-f(a)|
 &gt;\frac\delta2.</div>
 <p>而在中心 <span class="tex">a</span>，</p>
 <div class="tex">|f(a)-w|&lt;\frac\delta2.</div>
-<p>所以连续函数 <span class="tex">|f-w|</span> 在闭圆盘上的最小值不能出现在边界，只能在内部某点取得。反设又保证 <span class="tex">f-w</span> 在圆盘内处处非零，因此最小模原理迫使 <span class="tex">f-w</span> 为常数，与 <span class="tex">f</span> 非常数矛盾。</p>
-<p>故每个满足 <span class="tex">|w-f(a)|&lt;\delta/2</span> 的 <span class="tex">w</span> 都有圆盘内原像，于是 <span class="tex">f(a)</span> 是像集的内点。</p>
+<p>圆心的像与目标点的距离小于 <span class="tex">\delta/2</span>，圆周上各点的像与目标点的距离却都大于 <span class="tex">\delta/2</span>。所以连续函数 <span class="tex">|f-w|</span> 在闭圆盘上的最小值只能在内部取得。假如最小值为正，<span class="tex">1/(f-w)</span> 就在盘内全纯，且模在内部取到最大值。第 8 讲的最大模原理迫使它在盘内为常数，这正是最小模原理对 <span class="tex">f-w</span> 的应用。于是 <span class="tex">f</span> 在盘内为常数，由恒等定理可知，它在整个区域 <span class="tex">U</span> 上都是常数，矛盾。</p>
+<p>故每个满足 <span class="tex">|w-f(a)|&lt;\delta/2</span> 的 <span class="tex">w</span> 在圆盘内都有原像，即 <span class="tex">D(f(a),\delta/2)\subseteq f(D(a,r))\subseteq f(V)</span>。</p>
 <a class="target" id="sec-10-4-1"></a>
 <h2>10.4.1 连通区域上的实值全纯函数必为常数</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>
@@ -80,9 +81,7 @@ f(U).</div>
 <p>全纯，而且</p>
 <div class="tex">f(U)\subseteq\mathbb R.</div>
 <p>如果 <span class="tex">f</span> 不是常值函数，则由第 10.2.1 节，<span class="tex">f(U)</span> 必须是 <span class="tex">\mathbb C</span> 中的非空开集。</p>
-<p>但是</p>
-<div class="tex">f(U)\subseteq\mathbb R</div>
-<p>而实轴 <span class="tex">\mathbb R\subseteq\mathbb C</span> 不包含任何非空的复平面开圆盘，所以它不包含任何非空的 <span class="tex">\mathbb C</span>-开集。这产生矛盾。</p>
+<p>取 <span class="tex">a\in f(U)</span>。开性保证存在 <span class="tex">r&gt;0</span> 使 <span class="tex">D(a,r)\subseteq f(U)</span>，于是 <span class="tex">a+ir/2</span> 也在像中。可是假设要求像中的每个数都是实数，而 <span class="tex">a+ir/2</span> 的虚部是 <span class="tex">r/2&gt;0</span>。这正说明实轴 <span class="tex">\mathbb R\subseteq\mathbb C</span> 不包含复平面中的任何开圆盘，也不可能包含非空开集，矛盾。</p>
 <p>因此</p>
 <div class="tex">\boxed{
 f\text{ 是常值函数}.
@@ -94,7 +93,7 @@ f\text{ 是常值函数}.
 <p>全纯且非常值，并取 <span class="tex">a\in U</span>。</p>
 <p>函数</p>
 <div class="tex">z\mapsto f(z)-f(a)</div>
-<p>在 <span class="tex">a</span> 处有零点。由第 7.1.1--7.1.2 节，存在唯一整数 <span class="tex">m\ge1</span>、<span class="tex">a</span> 的开邻域 <span class="tex">V\subseteq U</span> 和全纯函数</p>
+<p>在 <span class="tex">a</span> 处有零点。由第 7.1.1--7.1.2 节，存在唯一的整数 <span class="tex">m\ge1</span>、<span class="tex">a</span> 的开邻域 <span class="tex">V\subseteq U</span> 和全纯函数</p>
 <div class="tex">g:V\to\mathbb C</div>
 <p>使</p>
 <div class="tex">f(z)-f(a)
@@ -109,12 +108,19 @@ f\text{ 是常值函数}.
 <p>并称 <span class="tex">m</span> 为 <span class="tex">f</span> 在 <span class="tex">a</span> 处的局部重数。</p>
 <p>若 <span class="tex">m=1</span>，则</p>
 <div class="tex">f'(a)=g(a)\neq0.</div>
-<p>一复变量全纯反函数定理于是给出 <span class="tex">a</span> 的开邻域 <span class="tex">V_0</span> 与 <span class="tex">f(a)</span> 的开邻域 <span class="tex">W_0</span>，使限制映射</p>
+<p>于是，由单复变函数的全纯反函数定理可知，存在 <span class="tex">a</span> 的开邻域 <span class="tex">V_0</span> 与 <span class="tex">f(a)</span> 的开邻域 <span class="tex">W_0</span>，使限制映射</p>
 <div class="tex">f|_{V_0}:V_0\to W_0</div>
 <p>是双全纯映射。</p>
 <p>若 <span class="tex">m\ge2</span>，则</p>
 <div class="tex">f'(a)=0.</div>
 <p>此时称 <span class="tex">a</span> 是 <span class="tex">f</span> 的临界点。</p>
+<p><strong>能进一步数一数原像吗？</strong> 记 <span class="tex">b=f(a)</span>，沿用上面的分解。在足够小的开盘中，<span class="tex">g</span> 处处非零。用第 5 讲的方法为 <span class="tex">g'/g</span> 找原函数 <span class="tex">L</span>，选定积分常数使 <span class="tex">e^{L(a)}=g(a)</span>。因为</p>
+<div class="tex">(ge^{-L})'=e^{-L}(g'-gL')=0,</div>
+<p>所以 <span class="tex">ge^{-L}</span> 恒为 <span class="tex">1</span>。令 <span class="tex">\xi(z)=(z-a)e^{L(z)/m}</span>，就得到</p>
+<div class="tex">f(z)=b+\xi(z)^m,\qquad
+\xi(a)=0,\qquad \xi'(a)=e^{L(a)/m}\ne0.</div>
+<p>这里借用实多元微积分的逆函数定理。<span class="tex">\xi</span> 的实 Jacobian 行列式在 <span class="tex">a</span> 处为 <span class="tex">|\xi'(a)|^2&gt;0</span>，且偏导数连续，所以它在某个小邻域内有连续可微的逆映射。逆映射的实微分是乘以 <span class="tex">1/\xi'(z)</span>，仍是复线性的，因而逆映射也全纯。把像邻域再缩小为以原点为圆心的小圆盘，便有了一张真正可逆的局部坐标图。</p>
+<p>在这张坐标图中，问题就归结为第 10.2.1 节的幂映射。足够接近 <span class="tex">b</span> 而不等于 <span class="tex">b</span> 的值有 <span class="tex">m</span> 个不同的局部原像，<span class="tex">b</span> 本身只有一个，阶数为 <span class="tex">m</span>。例如 <span class="tex">f(z)=z^2(1+z)</span> 在零点附近是两重的。方程在 <span class="tex">-1</span> 附近还有解，为什么不计入？因为我们数的是选定邻域里的原像。下一讲会沿着这个邻域的边界直接计数。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-power" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-power">局部重数与分歧</option></select>

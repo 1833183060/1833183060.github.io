@@ -18,6 +18,11 @@
 <h1>16.0.1 第16讲：Cauchy 主值与实轴极点</h1>
    <a class="target" id="sec-16-1-1"></a>
 <h2>16.1.1 同时含无穷远端与内部奇点时的对称 Cauchy 主值</h2>
+<p>先把复积分放一放。试算 <span class="tex">\int_{-1}^1 dx/x</span>。有人说奇函数的积分是零。我们实际从两侧各切掉一段，设左侧切去的长度为 <span class="tex">\delta&gt;0</span>，右侧为 <span class="tex">\varepsilon&gt;0</span>。</p>
+<div class="tex">\int_{-1}^{-\delta}\frac{dx}{x}
++\int_{\varepsilon}^{1}\frac{dx}{x}
+=\log\frac{\delta}{\varepsilon}.</div>
+<p>若 <span class="tex">\delta=\varepsilon</span>，结果是零。若 <span class="tex">\delta=2\varepsilon</span>，结果是 <span class="tex">\log 2</span>。两侧分别积分的极限一个是负无穷，一个是正无穷。通常的反常积分并不存在，在两侧各删去同样长的一段，再取极限，才得到这里所说的 Cauchy 主值。</p>
 <p>设</p>
 <div class="tex">f:\mathbb R\setminus\{0\}\to\mathbb C</div>
 <p>在每个紧区间</p>
@@ -48,10 +53,11 @@ L.
 <p>这个定义同时要求：</p>
 <ul>
 <li>无穷远处使用对称截断 <span class="tex">[-R,R]</span>；</li>
-<li>内部奇点 <span class="tex">0</span> 两侧使用相同距离 <span class="tex">\varepsilon</span> 排除；</li>
+<li>在内部奇点 <span class="tex">0</span> 的两侧各去掉长度为 <span class="tex">\varepsilon</span> 的一段；</li>
 <li>极限不依赖 <span class="tex">R\to+\infty</span> 与 <span class="tex">\varepsilon\to0^+</span> 的相对速度。</li>
 </ul>
 <p>普通广义积分要求左右各部分分别收敛；Cauchy 主值不要求这一点。因此两者是不同概念。</p>
+<a class="target" id="sec-16-0-2"></a>
 <a class="target" id="sec-16-2-1"></a>
 <h2>16.2.1 用上半平面小半圆绕开 <span class="tex">e^{iz}/z</span> 的实轴极点</h2>
 <p>考虑</p>
@@ -79,7 +85,7 @@ c_\varepsilon(t)
 <div class="tex">C_R:[0,\pi]\to\mathbb C,
 \qquad
 C_R(t)=Re^{it}.</div>
-<p>拼接后得到一个正向围绕“上半圆去掉原点附近半圆凹口”的闭曲线。函数 <span class="tex">F</span> 在该闭曲线及其内部全纯，因为奇点 <span class="tex">0</span> 被凹口排除在区域外。因此 Cauchy 定理给出</p>
+<p>在上半圆盘中挖去原点附近的一个小半圆盘，留下一个半圆形凹口。把这四段曲线依次拼接起来，恰好得到剩余区域的正向边界。函数 <span class="tex">F</span> 在该闭曲线及其内部全纯，因为奇点 <span class="tex">0</span> 被凹口排除在区域外。因此 Cauchy 定理给出</p>
 <div class="tex">\int_{\ell^-_{R,\varepsilon}}F(z)\,dz
 +
 \int_{c_\varepsilon}F(z)\,dz
@@ -89,6 +95,35 @@ C_R(t)=Re^{it}.</div>
 \int_{C_R}F(z)\,dz
 =
 0.</div>
+<div class="diagram"><img src="figures/dialogue-937c7d1388add122.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 262&quot; width=&quot;640&quot; height=&quot;262&quot;&gt;
+&lt;rect width=&quot;640&quot; height=&quot;262&quot; rx=&quot;14&quot; fill=&quot;#f4f8fa&quot;/&gt;
+&lt;g fill=&quot;#193949&quot; font-family=&quot;Microsoft YaHei, sans-serif&quot; font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;path d=&quot;M38 158h244&quot; stroke=&quot;#91a8b3&quot; stroke-width=&quot;1&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M54 158h81a25 25 0 0 1 50 0h81a106 106 0 0 0 -212 0Z&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.6&quot; fill=&quot;#d9efeb&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M135 158a25 25 0 0 1 50 0&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.6&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path transform=&quot;translate(160 133) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;path transform=&quot;translate(160 52) rotate(180)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(98 158) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(222 158) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;circle cx=&quot;160&quot; cy=&quot;158&quot; r=&quot;3&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.5&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;text x=&quot;203&quot; y=&quot;179&quot;&gt;ε&lt;/text&gt;
+&lt;text x=&quot;112&quot; y=&quot;179&quot;&gt;−ε&lt;/text&gt;
+&lt;path d=&quot;M358 158h244&quot; stroke=&quot;#91a8b3&quot; stroke-width=&quot;1&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M374 158h81a25 25 0 0 0 50 0h81a106 106 0 0 0 -212 0Z&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.6&quot; fill=&quot;#d9efeb&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M455 158a25 25 0 0 0 50 0&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.6&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path transform=&quot;translate(480 183) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;path transform=&quot;translate(480 52) rotate(180)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(418 158) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(542 158) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;circle cx=&quot;480&quot; cy=&quot;158&quot; r=&quot;3&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.5&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;text x=&quot;523&quot; y=&quot;179&quot;&gt;ε&lt;/text&gt;
+&lt;text x=&quot;432&quot; y=&quot;179&quot;&gt;−ε&lt;/text&gt;
+&lt;text x=&quot;160&quot; y=&quot;236&quot;&gt;从上绕，原点在外&lt;/text&gt;
+&lt;text x=&quot;480&quot; y=&quot;236&quot;&gt;从下绕，原点在内&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+</code></pre></div>
+<p>左图是上方绕行，右图是下方绕行。先沿左图从 <span class="tex">-\varepsilon</span> 走到 <span class="tex">+\varepsilon</span>，注意小弧的角度从 <span class="tex">\pi</span> <strong>减到</strong> <span class="tex">0</span>。</p>
 <p>计算小半圆。由</p>
 <div class="tex">c_\varepsilon'(t)
 =
@@ -101,7 +136,7 @@ C_R(t)=Re^{it}.</div>
 \int_0^\pi
 e^{i\varepsilon e^{i(\pi-t)}}\,dt.
 \end{aligned}</div>
-<p>当 <span class="tex">\varepsilon\to0^+</span> 时，被积函数一致趋于 <span class="tex">1</span>，因此</p>
+<p>由于 <span class="tex">e^{iz}</span> 在原点连续，当 <span class="tex">\varepsilon\to0^+</span> 时，<span class="tex">e^{i\varepsilon e^{it}}</span> 在整条小弧上一致趋于 <span class="tex">1</span>。可以交换取极限与积分的次序，因此</p>
 <div class="tex">\boxed{
 \lim_{\varepsilon\to0^+}
 \int_{c_\varepsilon}\frac{e^{iz}}z\,dz
@@ -119,6 +154,7 @@ C_R'(t)
 \right|
 =
 e^{-R\sin t}.</div>
+<p>分母中的 <span class="tex">R</span> 与弧长元中的 <span class="tex">R</span> 抵消。</p>
 <p>所以</p>
 <div class="tex">\left|
 \int_{C_R}\frac{e^{iz}}z\,dz
@@ -159,13 +195,16 @@ e^{-R\sin t}\,dt.</div>
 =
 i\pi.
 }</div>
+<p>小弧误差只依赖 <span class="tex">\varepsilon</span>，大弧误差只依赖 <span class="tex">R</span>，无需指定两者趋于极限的相对速度。</p>
+<p><strong>若从下边绕呢？</strong> 保持上方大弧不变，小弧的辐角从 <span class="tex">-\pi</span> 增至 <span class="tex">0</span>，贡献变成 <span class="tex">+i\pi</span>。与此同时原点已经进入轮廓内部，整圈积分变成 <span class="tex">2\pi i</span>。扣掉小弧，实轴部分仍是 <span class="tex">i\pi</span>。只改小弧的符号而忘记重新数内部的极点，就会把这道题算出两个答案。</p>
 <p>取实部：</p>
 <div class="tex">\operatorname{PV}
 \int_{-\infty}^{\infty}
 \frac{\cos x}{x}\,dx
 =
 0,</div>
-<p>这也与被积函数 <span class="tex">\cos x/x</span> 的奇函数性一致。</p>
+<p>这也与被积函数 <span class="tex">\cos x/x</span> 是奇函数这一点相符。</p>
+<p><strong>取虚部后还需要主值吗？</strong> 实部的 <span class="tex">\cos x/x</span> 在零点有一阶发散，虚部的情况不同。</p>
 <p>取虚部得到</p>
 <div class="tex">\lim_{R\to+\infty}
 \lim_{\varepsilon\to0^+}
@@ -180,7 +219,11 @@ i\pi.
 \pi.</div>
 <p>函数</p>
 <div class="tex">x\mapsto\frac{\sin x}{x}</div>
-<p>在 <span class="tex">x=0</span> 处有可去奇点，并且是偶函数。因此</p>
+<p>在 <span class="tex">x=0</span> 处的极限为 <span class="tex">1</span>，补值后连续。远处的收敛可以单独验证。对 <span class="tex">B&gt;A&gt;0</span>，分部积分得</p>
+<div class="tex">\int_A^B\frac{\sin x}{x}\,dx
+=\left[-\frac{\cos x}{x}\right]_A^B
+-\int_A^B\frac{\cos x}{x^2}\,dx.</div>
+<p>右端的模至多为 <span class="tex">2/A</span>。两端各自收敛，再用 <span class="tex">\sin x/x</span> 的偶性得到</p>
 <div class="tex">2\int_0^R\frac{\sin x}{x}\,dx
 \longrightarrow
 \pi.</div>
@@ -191,10 +234,10 @@ i\pi.
 =
 \frac\pi2.
 }</div>
-<p>这里右边是普通的条件收敛广义积分；它不是绝对收敛积分。</p>
+<p>右边的广义积分按通常的定义收敛，但不绝对收敛，也就是说，它是条件收敛的。</p>
 <a class="target" id="sec-16-3-1"></a>
 <h2>16.3.1 小半圆贡献与“半留数”说法的精确条件</h2>
-<p>设 <span class="tex">a\in\mathbb R</span>。假设函数 <span class="tex">F</span> 在 <span class="tex">a</span> 的穿孔邻域亚纯，并且 <span class="tex">a</span> 是简单极点。于是存在在 <span class="tex">a</span> 邻域全纯的函数 <span class="tex">h</span>，使</p>
+<p>设 <span class="tex">a\in\mathbb R</span>。假设函数 <span class="tex">F</span> 在 <span class="tex">a</span> 的某个穿孔邻域内亚纯，并且 <span class="tex">a</span> 是简单极点。于是存在函数 <span class="tex">h</span>，它在 <span class="tex">a</span> 的某个邻域内全纯，且满足</p>
 <div class="tex">F(z)
 =
 \frac{c}{z-a}
@@ -229,14 +272,15 @@ a+\varepsilon e^{i(\pi-t)}.</div>
 =
 -i\pi\operatorname{Res}(F,a).
 }</div>
-<p>如果改为上方逆时针小半圆，符号变为正；如果从下方绕行，参数化和方向又会改变符号。</p>
-<p>所以“实轴简单极点贡献半个留数”不是一个脱离轮廓方向即可使用的独立规则。必须先明确：</p>
+<p>如果改为沿上方的小半圆逆时针走，符号就变为正。如果从下方绕行，也要根据参数化和绕行方向确定符号。</p>
+<p>所以，使用“实轴上的简单极点贡献半个留数”这条规则时，必须先弄清轮廓的方向。具体要看以下几点。</p>
 <ul>
 <li>极点阶数；</li>
 <li>从上方还是下方绕行；</li>
 <li>小圆弧从哪一端走向哪一端；</li>
 <li>整个闭合轮廓的方向。</li>
 </ul>
+<p>最后把 <span class="tex">1/z</span> 换成 <span class="tex">1/z^2</span> 检查直觉。上方小弧积分可用原函数 <span class="tex">-1/z</span> 直接算出 <span class="tex">-2/\varepsilon</span>。小弧虽短，积分却发散。所谓半圆给出“半个留数”，依据是简单极点的主部加上有界余项，遇到高阶极点必须重新估计。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-residue" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-residue">极点穿过积分路径</option></select>

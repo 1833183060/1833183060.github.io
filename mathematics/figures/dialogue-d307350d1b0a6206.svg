@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 262" width="640" height="262">
+<rect width="640" height="262" rx="14" fill="#f4f8fa"/>
+<g fill="#193949" font-family="Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle">
+<circle cx="166" cy="130" r="108" stroke="#06766e" stroke-width="2.5" fill="none"/>
+<circle cx="194" cy="130" r="67" stroke="#91a8b3" stroke-width="2.5" fill="none"/>
+<circle cx="222" cy="130" r="26" stroke="#b44420" stroke-width="2.5" fill="none"/>
+<circle cx="166" cy="130" r="2" stroke="#06766e" stroke-width="2.5" fill="#06766e"/>
+<circle cx="222" cy="130" r="2" stroke="#b44420" stroke-width="2.5" fill="#b44420"/>
+<text x="154" y="153">a</text>
+<text x="230" y="125">z</text>
+<path transform="translate(166 22) rotate(180)" d="M8 0L-6 -6V6Z" fill="#06766e"/>
+<path transform="translate(222 104) rotate(180)" d="M8 0L-6 -6V6Z" fill="#b44420"/>
+<path d="M322 76h36" stroke="#06766e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<text x="480" y="82">外圆以 a 为中心</text>
+<path d="M322 129h36" stroke="#91a8b3" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<text x="480" y="135">中间圆也围住 z</text>
+<path d="M322 182h36" stroke="#b44420" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<text x="480" y="188">小圆以 z 为中心</text>
+</g>
+</svg>

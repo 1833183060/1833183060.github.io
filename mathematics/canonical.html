@@ -20,16 +20,27 @@
 <p><strong>12 月 5—6 日 · 典范线丛、黎曼–罗赫与超椭圆曲线。</strong> 第二卷常用三次方程。这里换成五次方程 <span class="tex">y^2=x^5-1</span>，取光滑紧化 <span class="tex">X</span>，无穷远点记作 <span class="tex">O</span>。</p>
 <p>投影 <span class="tex">x:X\to\mathbb P^1</span> 有五个有限分支值和无穷远这个分支值，每处的分歧指数都是 2。黎曼–赫尔维茨公式给出</p>
 <div class="tex">2g-2=2(-2)+6=2,\qquad g=2.</div>
+<p><strong>先把无穷远点找出来，为什么它只算一个点？</strong> 在 <span class="tex">x\ne0</span> 处令 <span class="tex">u=1/x</span>、<span class="tex">v=y/x^3</span>，方程变成</p>
+<div class="tex">v^2=u-u^6.</div>
+<p>补入 <span class="tex">u=0</span> 时只能有 <span class="tex">v=0</span>。方程 <span class="tex">u-u^6-v^2=0</span> 对 <span class="tex">u</span> 的偏导在原点为 <span class="tex">1</span>，所以在光滑模型上 <span class="tex">v</span> 是一个局部参数，<span class="tex">u</span> 是它的全纯函数。由 <span class="tex">u(1-u^5)=v^2</span> 得 <span class="tex">\operatorname{ord}_O u=2</span>。取在原点为 <span class="tex">1</span> 的全纯平方根，令 <span class="tex">t=v/\sqrt{1-u^5}</span>，便有 <span class="tex">t^2=u</span> 且 <span class="tex">dt/dv</span> 在原点为 <span class="tex">1</span>。这一步给出了下面参数的来历，也说明映到无穷远的局部次数是 <span class="tex">2</span>。</p>
+<p>有限分歧点上 <span class="tex">x=a</span>、<span class="tex">a^5=1</span>。因为 <span class="tex">5a^4\ne0</span>，在 <span class="tex">y</span> 坐标中 <span class="tex">x-a=y^2/(5a^4)+O(y^4)</span>。因此每个这样的点只贡献 <span class="tex">2-1=1</span>。五个有限点和一个补点合计六份贡献。把次数和分歧贡献分开数，就不会把两张普通的覆盖层也重复算进去。</p>
 <p>在有限分歧点用 <span class="tex">y</span> 作坐标，<span class="tex">dx/y=2\,dy/(5x^4)</span>，全纯且不为零。在 <span class="tex">O</span> 附近取 <span class="tex">x=t^{-2}</span>，选择 <span class="tex">t</span> 的符号使 <span class="tex">y=t^{-5}\sqrt{1-t^{10}}</span>，于是</p>
 <div class="tex">\omega_0=\frac{dx}{y}=\frac{-2t^2\,dt}{\sqrt{1-t^{10}}},\qquad
 \omega_1=x\frac{dx}{y}=\frac{-2\,dt}{\sqrt{1-t^{10}}}.</div>
 <p>这说明 <span class="tex">\operatorname{div}(\omega_0)=2O</span>。两个微分的比值是非常数 <span class="tex">x</span>，故线性无关。全纯微分空间的维数是 2，它们构成一组基。</p>
 <p><strong>不同纤维的向量怎样拿来作射影坐标？</strong> 在固定点 <span class="tex">P</span>，两个微分同属余切线 <span class="tex">K_{X,P}</span> 的纤维。写成 <span class="tex">\omega_i=f_i(s)\,ds</span>，用 <span class="tex">[f_0(P):f_1(P)]</span> 定义像。换坐标时两项同时乘以同一非零数，射影点不变。有限点映到 <span class="tex">[1:x]</span>，无穷远点映到 <span class="tex">[0:1]</span>。一般情形下 <span class="tex">(x,y)</span> 与 <span class="tex">(x,-y)</span> 的像重合。</p>
+<p><strong>在系数为零的地方怎样取比值？</strong> 若把两个系数当成一对普通复数再相除，分母为零时就会卡住。射影坐标允许换分母。比如 <span class="tex">[2:6]=[1:3]</span>，在这一张图中读数为 <span class="tex">3</span>。到了 <span class="tex">O</span>，取上面的 <span class="tex">t</span>，两个系数在中心为 <span class="tex">0,-2</span>，可以改读第一项除以第二项。这个比值正好是 <span class="tex">t^2=1/x</span>，在原点有二阶零点。由此同时看出了映射在 <span class="tex">O</span> 全纯和它在这里分歧。</p>
+<p>取 <span class="tex">x=0</span> 时两点为 <span class="tex">(0,i)</span> 和 <span class="tex">(0,-i)</span>。它们的 <span class="tex">dx/y</span> 在 <span class="tex">x</span> 坐标中的系数互为相反数，但第二项都为零，射影像同为 <span class="tex">[1:0]</span>。更一般地，换坐标会把同一点的两项同时乘以一个非零导数。不同点的余切向量不必先搬到同一个余切空间里比较。</p>
 <h3>怎样判定哪两个点被合并？</h3>
 <p>设 <span class="tex">P\ne Q</span>，<span class="tex">g\ge2</span>，<span class="tex">K</span> 为典范除子，<span class="tex">\ell(D)=\dim H^0(X,\mathcal O(D))</span>。在 <span class="tex">P,Q</span> 分别选择局部标架，考察把全纯微分送到两处系数的线性映射。其核的维数是 <span class="tex">\ell(K-P-Q)</span>。典范系无基点，故两个像重合恰好意味着该映射秩为 1，即核维数为 <span class="tex">g-1</span>。</p>
+<p><strong>无基点和秩的判断各用到了什么？</strong> 先证 <span class="tex">\ell(P)=1</span>。若有非常数函数只有一个至多一阶的极点，它就给出到球面的次数一映射。次数一迫使每个纤维只有一个普通点，局部逆拼成双全纯逆，这与 <span class="tex">g\ge2</span> 矛盾。由黎曼–罗赫得</p>
+<div class="tex">\ell(K-P)=\ell(P)+g-2=g-1&lt;g.</div>
+<p>故总有一个形式在 <span class="tex">P</span> 不消失。在 <span class="tex">Q</span> 也一样。取全纯微分的一组基，分别把它们在两点的局部系数排成两行。两行都非零，表示同一个射影点恰好意味着两行成比例，也等价于在 <span class="tex">P</span> 消失的形式与在 <span class="tex">Q</span> 消失的形式完全相同。用矩阵语言，秩从二降到一，核的维数便从 <span class="tex">g-2</span> 增到 <span class="tex">g-1</span>。</p>
 <p>对 <span class="tex">P+Q</span> 应用黎曼–罗赫，</p>
 <div class="tex">\ell(K-P-Q)=g-3+\ell(P+Q).</div>
 <p>因此两点被合并当且仅当 <span class="tex">\ell(P+Q)=2</span>。例如 <span class="tex">x(P)=x(Q)=a</span> 的两个不同原像上，<span class="tex">1/(x-a)</span> 恰在这两处有简单极点，和常数函数一起给出所需的两个独立函数。</p>
+<p><strong>两点靠到一起时要检查哪一个量？</strong> 令 <span class="tex">Q=P</span>，原先的两次取值会成为完全相同的两行。要检测切方向，应改用系数的常数项和一次项。选择 <span class="tex">\omega_0</span> 在 <span class="tex">P</span> 不为零，其他形式减去它的合适倍数，使其在 <span class="tex">P</span> 消失。若其中一个恰好一阶消失，除以 <span class="tex">\omega_0</span> 后就有非零导数，能看见切方向。若全都至少二阶消失，就有 <span class="tex">\ell(K-2P)=g-1</span>，由同一公式等价于 <span class="tex">\ell(2P)=2</span>。</p>
+<p>于是，不同点未被分开或某点的切方向未被分开，都会给出一个总极点阶数至多二的非常数函数。次数一已被排除，剩下的恰是二重覆盖。反过来，二重覆盖的一般纤维给出这样的 <span class="tex">P+Q</span>，把对应的目标值移到无穷远就得到所需函数。这解释了非超椭圆情形下典范映射为何能分离点和切向量。再用源曲面紧致，就得到到射影空间的全纯嵌入。</p>
 <h3>Picard 群在这里做什么？</h3>
 <p>两个除子相差某个亚纯函数的主除子时，给出同构的线丛。除子相加对应线丛张量积，得到 <span class="tex">\mathrm{Pic}(X)=\mathrm{Div}(X)/\mathrm{Prin}(X)</span>。零次数部分 <span class="tex">\mathrm{Pic}^0(X)</span> 同构于雅可比簇。上例直接给出 <span class="tex">K\sim2O</span>。注意第二卷椭圆曲线的典范丛是平凡的，同一个符号 <span class="tex">2O</span> 在两条曲线上承担不同角色。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-genus" ><div class="lab-bar"><strong>MathStudio</strong>

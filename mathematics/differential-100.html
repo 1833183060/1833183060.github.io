@@ -25,6 +25,7 @@
 <p>测地完备意味着：</p>
 <div class="tex">I_{p,v}=\mathbb R</div>
 <p>对所有初值成立。</p>
+<p><strong>“最大”修饰的是定义区间。</strong> 在去掉原点的欧氏平面内，从 <span class="tex">(1,0)</span> 以速度 <span class="tex">(-1,0)</span> 出发，测地线为 <span class="tex">\gamma(t)=(1-t,0)</span>，最大区间是 <span class="tex">(-\infty,1)</span>。即使在 <span class="tex">t&gt;1</span> 也能写出这条直线的坐标，两段仍不能接成定义在整个实轴上的连续曲线。连接处需要的点恰被挖掉了。沿同一条路取 <span class="tex">t_j=1-1/j</span>，两项之间的线段还在流形内，距离为 <span class="tex">|1/j-1/k|</span>。这又给出一列没有极限的 Cauchy 列，直接看到两种不完备怎样同时发生。</p>
 <a class="target" id="sec-100-2"></a>
 <h2>100.2. 紧黎曼流形完备</h2>
 <p>若 <span class="tex">M</span> 紧，则任意黎曼度量下：</p>
@@ -32,6 +33,9 @@
 M\text{ 测地完备}.
 }</div>
 <p>这是 Hopf–Rinow 的直接推论。</p>
+<p>也可以从微分方程看紧性救了哪一步。以下流形无边界。沿测地线，速度平方的导数是速度与协变加速度内积的两倍，故速度长度恒为初值 <span class="tex">c</span>。初值为零时直接得到常值曲线。当 <span class="tex">c&gt;0</span>，位置与速度这对数据始终留在</p>
+<div class="tex">\{(p,v)\in TM:\|v\|_{g,p}=c\}.</div>
+<p>这个集合紧。用有限多个带正交标架的开集覆盖底流形，先使各开集的闭包仍落在标架定义域中。在每个闭包上，上面的集合是紧底集和半径 <span class="tex">c</span> 的球面的乘积。测地线方程在切丛上是光滑的一阶方程，紧集上可由有限覆盖取到统一的正存在时间。假如最大区间有有限右端点，从距端点不到这个时间的一半处重新起步，唯一性就把解延过端点。左端同理。整个切丛可以不紧，固定速度这一步不能略去。</p>
 <hr>
 <a class="target" id="sec-101"></a>
 <h1>101. Convex normal neighborhood</h1>
@@ -40,6 +44,8 @@ M\text{ 测地完备}.
 <p>之间存在唯一完全位于 <span class="tex">U</span> 内的最短测地线。</p>
 <p>这种 <span class="tex">U</span> 称为 strongly convex normal neighborhood。</p>
 <p>它提供了黎曼几何中的局部“直线段”结构。</p>
+<p>以一点 <span class="tex">p</span> 为中心作正规坐标，只直接控制从 <span class="tex">p</span> 出发的射线。现在把起点也放开。考察零截面附近的映射 <span class="tex">(q,v)\mapsto(q,\exp_q v)</span>，目标是 <span class="tex">M\times M</span>。在 <span class="tex">(p,0_p)</span> 处用同一坐标图作切丛坐标，它的微分把坐标增量 <span class="tex">(a,b)</span> 送到 <span class="tex">(a,a+b)</span>，可以反解。因此靠得足够近的两个端点唯一决定一条随端点光滑变化的短测地线。</p>
+<p>还要让短线段留在球里。令 <span class="tex">f(x)=d_g(p,x)^2</span>，在上述正规坐标中它是坐标平方和，所以在中心的 Hessian 为 <span class="tex">2g_p</span>，缩小邻域后仍正定。沿其中的非恒定测地线，<span class="tex">f</span> 的二阶导数为正，线段内部的值不超过两端较大的值。先选这样的较大邻域，再把端点限制在更小球中，使短段全在大邻域内，前一句便保证短段其实留在小球。绕出大邻域的曲线至少要跨过两球间的距离，把小球半径取得足够小，这个代价就超过经球心走的长度。</p>
 <hr>
 <a class="target" id="sec-102"></a>
 <h1>102. Convexity radius</h1>
@@ -58,6 +64,7 @@ M\text{ 测地完备}.
 \inf_{p\in M}\operatorname{ConvexityRadius}(p).
 }</div>
 <p>它与 injectivity radius、conjugate radius 有密切关系，但三者定义不同，不能直接混同。</p>
+<p>在半径 <span class="tex">R</span> 的圆周上，把点 <span class="tex">p</span> 放在角度零。半径 <span class="tex">r\le\pi R/2</span> 的开球对应开区间 <span class="tex">(-r/R,r/R)</span>。其中任意两角的差严格小于 <span class="tex">\pi</span>，所以唯一短弧就是区间内的那一段。只要 <span class="tex">r&gt;\pi R/2</span>，角度 <span class="tex">\pm\pi/2</span> 的两个对径点同时入球，短弧有两条。于是凸性半径为 <span class="tex">\pi R/2</span>。固定起点 <span class="tex">p</span> 到自己的对径点才会失去最短路唯一性，故单射半径是 <span class="tex">\pi R</span>。一维的 Jacobi 方程又没有非零两端消失解。三个半径在同一个例子里已能区分。</p>
 <hr>
 <a class="target" id="sec-103"></a>
 <h1>103. Jacobi 场的进一步结构</h1>
@@ -79,6 +86,8 @@ R(J,\frac{d\gamma}{dt})\frac{d\gamma}{dt}
 <p>以及：</p>
 <div class="tex">J(t)=t\frac{d\gamma}{dt}(t)</div>
 <p>来自参数平移和缩放。</p>
+<p>沿 <span class="tex">\gamma</span> 平行移动一组初始正交标准基，得到标架 <span class="tex">(E_i)_{i=1}^n</span>。写 <span class="tex">J(t)=\sum_{i=1}^n f_i(t)E_i(t)</span>，由于每个 <span class="tex">E_i</span> 的协变导数为零，初值恰为 <span class="tex">n</span> 个 <span class="tex">f_i(0)</span> 和 <span class="tex">n</span> 个一阶导数值，这里把初始时刻平移到了零。线性方程的存在唯一性给出从解空间到 <span class="tex">T_{\gamma(0)}M\times T_{\gamma(0)}M</span> 的线性双射。若还要求 <span class="tex">J(0)=0_{\gamma(0)}</span>，就只剩 <span class="tex">n</span> 个自由参数。</p>
+<p>具体把 <span class="tex">\gamma(t)</span> 换成 <span class="tex">\gamma(t+s)</span> 和 <span class="tex">\gamma((1+s)t)</span>，在各自有定义的小区间内对 <span class="tex">s</span> 求导，链式法则正给出上面两支解。对非恒定测地线，它们的初始数据分别占据位置和速度两栏，因此线性无关。</p>
 <hr>
 <a class="target" id="sec-104"></a>
 <h1>104. Index Form 的完整定义</h1>
@@ -136,6 +145,11 @@ W(t)
 \operatorname{IndexForm}_{\gamma}(V,V).
 }</div>
 <p>这与第 43 节是同一个公式；本节把它放在 Jacobi 场和 Morse index theorem 之前再次完整陈述，以便后续引用。</p>
+<p><strong>为什么 Jacobi 方程会出现在二次变分里？</strong> 设 <span class="tex">V</span> 光滑，<span class="tex">W</span> 连续分段光滑且两端消失。对内积 <span class="tex">g_{\gamma(t)}(\frac{DV}{dt}(t),W(t))</span> 求导，利用度量相容性，再积分。分段的内部端点两两抵消，得到</p>
+<div class="tex">\operatorname{IndexForm}_{\gamma}(V,W)=
+-\int_a^b g_{\gamma(t)}\left(
+\frac{D^2V}{dt^2}(t)+R_{\gamma(t)}\left(V(t),\frac{d\gamma}{dt}(t)\right)\frac{d\gamma}{dt}(t),W(t)\right)\,dt.</div>
+<p>所以两端为零的 Jacobi 场和所有试验场配对都为零。反过来，可在任意小区间取一个非负光滑截断函数乘括号里的场作为 <span class="tex">W</span>，由平方范数积分为零推出括号逐点为零。若 <span class="tex">V</span> 也只是分段光滑，先在各段内部做，再在分点任取 <span class="tex">W</span> 的值，留下的边界项就迫使左右协变导数相等。</p>
 <a class="target" id="sec-105"></a>
 <h1>105. Morse index theorem</h1>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，并设</p>
@@ -168,6 +182,10 @@ J(t)=0_{\gamma(t)}</div>
 <p>若终点 <span class="tex">\gamma(b)</span> 本身与 <span class="tex">\gamma(a)</span> 共轭，则
 <span class="tex">\operatorname{IndexForm}_{\gamma}</span> 的零空间维数等于终点共轭重数，而 Morse index 仍由开区间 <span class="tex">(a,b)</span> 中各共轭点的重数总和给出。</p>
 <p>因此，共轭点精确控制测地线能量二阶变分中负方向和零方向出现的方式。</p>
+<p>在单位二维球面上沿单位速度大圆取平行的单位横向场 <span class="tex">E</span>，区间为 <span class="tex">[0,L]</span>。对正整数 <span class="tex">j</span> 令 <span class="tex">V_j(t)=\sin(j\pi t/L)E(t)</span>。把速度项和曲率项分别积分，利用正弦平方和余弦平方在该区间的积分都为 <span class="tex">L/2</span>，得到</p>
+<div class="tex">\operatorname{IndexForm}_{\gamma}(V_j,V_j)
+=\frac L2\left(\frac{j^2\pi^2}{L^2}-1\right).</div>
+<p><span class="tex">L=\pi</span> 时第一支恰为零方向，第 104 节的分部积分说明它与每个试验场配对都为零。稍微越过 <span class="tex">\pi</span>，第一支变成负方向。到 <span class="tex">L=2\pi</span>，第一支仍为负，第二支刚成为零方向。由第 38 节的方程，每隔 <span class="tex">\pi</span> 出现一个重数为一的共轭时刻，所以此时指数为一、零度为一。这里数的是参数时刻，哪怕大圆已经回到起点。</p>
 <a class="target" id="sec-106"></a>
 <h1>106. Rauch 比较定理</h1>
 <p>下面陈述一个常用的正交 Jacobi 场比较形式。</p>
@@ -231,7 +249,11 @@ J(t)
 \widetilde J(t)
 \right\}
 \subset T_{\widetilde\gamma(t)}\widetilde M.</div>
-<p>假设对所有这样的 <span class="tex">t</span>，</p>
+<p>在每个 <span class="tex">0&lt;t\le T</span>，考虑分别包含两条测地线速度向量的任意二维切平面 <span class="tex">\sigma\subset T_{\gamma(t)}M</span> 与 <span class="tex">\widetilde\sigma\subset T_{\widetilde\gamma(t)}\widetilde M</span>。假设对每一对这样的平面都有</p>
+<div class="tex">\operatorname{SectionalCurvature}_{g,\gamma(t)}(\sigma)
+\le
+\operatorname{SectionalCurvature}_{\widetilde g,\widetilde\gamma(t)}(\widetilde\sigma).</div>
+<p>特别地，在上面两支场非零的时刻有</p>
 <div class="tex">\operatorname{SectionalCurvature}_{g,\gamma(t)}
 \left(
 \sigma(t)
@@ -240,8 +262,8 @@ J(t)
 \operatorname{SectionalCurvature}_{\widetilde g,\widetilde\gamma(t)}
 \left(
 \widetilde\sigma(t)
-\right),</div>
-<p>并假设比较区间内 <span class="tex">\widetilde J(t)</span> 在 <span class="tex">t&gt;0</span> 时不为零。则 Rauch 比较定理给出</p>
+\right).</div>
+<p>另假设沿 <span class="tex">\widetilde\gamma</span> 在 <span class="tex">(0,T]</span> 内没有与 <span class="tex">\widetilde\gamma(0)</span> 共轭的点。这样，若初始导数非零，<span class="tex">\widetilde J(t)</span> 在 <span class="tex">0&lt;t\le T</span> 时不为零。若初始导数为零，两场都恒为零。在这些条件下，Rauch 比较定理给出</p>
 <div class="tex">\boxed{
 \|J(t)\|_{g,\gamma(t)}
 \ge
@@ -250,6 +272,11 @@ J(t)
 \text{对每个 }t\in[0,T].
 }</div>
 <p>这个形式表达的几何事实是：在相同初始横向变化大小下，较大的正截面曲率使从同一点出发的邻近测地线更快聚焦。</p>
+<p><strong>为什么要比较所有经过速度的截面？</strong> 在曲面上横向只有一个方向，在高维却可能有两个方向以不同速度聚焦。例如单位球面与实直线的乘积上，取只沿球面大圆运动的单位速度测地线。实直线方向的 Jacobi 场是 <span class="tex">tE_1(t)</span>，球面内正交于速度的则有 <span class="tex">\sin t\,E_2(t)</span>，其中两个单位场均平行。前者在正时刻从不消失，后者在 <span class="tex">\pi</span> 消失。只盯住第一支就看漏了共轭点。</p>
+<p>先证明两个曲面的情形。沿两条曲线选择平行单位法向切向量，使两个场的标量系数 <span class="tex">f,\widetilde f</span> 有相同的正初始导数。令 <span class="tex">K(t),\widetilde K(t)</span> 分别为沿两曲线的高斯曲率。两系数从零出发，在都为正的区间内由标量 Jacobi 方程得</p>
+<div class="tex">\frac d{dt}\left(\frac{df}{dt}\widetilde f-f\frac{d\widetilde f}{dt}\right)
+=(\widetilde K-K)f\widetilde f\ge0.</div>
+<p>括号从零开始，除以 <span class="tex">\widetilde f^2</span> 就是比值 <span class="tex">f/\widetilde f</span> 的导数。比值在起点右侧趋于一，因此不会小于一，也排除了 <span class="tex">f</span> 先归零。取平面和单位球面便是 <span class="tex">t\ge\sin t</span> 在 <span class="tex">0&lt;t&lt;\pi</span> 上的比较。一般维数需要控制标架中不同分量的耦合，不能把这个标量证明逐分量照搬。</p>
 <a class="target" id="sec-107"></a>
 <h1>107. Bonnet--Myers 定理</h1>
 <p>设 <span class="tex">(M^n,g)</span> 是连通、完备黎曼流形，并且 <span class="tex">n\ge2</span>。设 <span class="tex">k&gt;0</span> 是实常数。假设对每个 <span class="tex">p\in M</span> 和每个 <span class="tex">v\in T_pM</span>，都有</p>
@@ -267,6 +294,15 @@ J(t)
 \frac{\pi}{\sqrt{k}}.
 }</div>
 <p>此外 <span class="tex">M</span> 是紧流形，并且其基本群 <span class="tex">\pi_1(M)</span> 是有限群。这里把 Ricci 下界逐点写在切向量上，因此没有使用两个 <span class="tex">(0,2)</span> 型张量之间的不等号作为未说明的简写。</p>
+<p><strong>只控制 Ricci 曲率，为什么仍能限制直径？</strong> 任取两不同点，完备性保证存在长为 <span class="tex">L</span> 的单位速度最短段 <span class="tex">\gamma:[0,L]\to M</span>。沿它平行移动垂直于速度的正交标准基，记为 <span class="tex">(E_i)_{i=1}^{n-1}</span>。取两端为零的试验场 <span class="tex">V_i(t)=\sin(\pi t/L)E_i(t)</span>。最短段在固定时间下也极小化能量，所以每个指标型非负。将它们相加，曲率项正好取迹。</p>
+<div class="tex">\begin{aligned}
+0&amp;\le \sum_{i=1}^{n-1}\operatorname{IndexForm}_{\gamma}(V_i,V_i)\\
+&amp;=\int_0^L\left[(n-1)\frac{\pi^2}{L^2}\cos^2(\pi t/L)
+-\operatorname{RicciCurvature}_{g,\gamma(t)}
+\left(\frac{d\gamma}{dt}(t),\frac{d\gamma}{dt}(t)\right)\sin^2(\pi t/L)\right]dt\\
+&amp;\le\frac{(n-1)L}{2}\left(\frac{\pi^2}{L^2}-k\right).
+\end{aligned}</div>
+<p>于是 <span class="tex">L\le\pi/\sqrt k</span>。整个流形就是这个半径的一个闭球，Hopf–Rinow 给出紧性。再给万有覆盖配备拉回度量，测地线可由底空间的完整测地线提升，故覆盖也完备，同样的曲率界使它也紧。单点的逆像是闭的离散子集，在紧空间中只能有有限个点。万有覆盖的这组点与基本群元素一一对应，得到最后一个结论。</p>
 <hr>
 <a class="target" id="sec-108"></a>
 <h1>108. Cartan--Hadamard 定理</h1>
@@ -287,6 +323,8 @@ E(a^1,\ldots,a^n)=\sum_{i=1}^{n}a^ie_i.</div>
 }</div>
 <p>是一个明确的全局微分同胚。因此 <span class="tex">M</span> 的底层光滑流形可以通过这个具体映射与 <span class="tex">\mathbb R^n</span> 比较，而不需要只写一个抽象同构符号。</p>
 <p>此外，<span class="tex">M</span> 没有共轭点，并且任意两点之间存在唯一最短测地线。</p>
+<p>非正曲率先给出一个局部结论。若 <span class="tex">J</span> 是两端消失的 Jacobi 场，则由第 104 节，<span class="tex">\operatorname{IndexForm}_{\gamma}(J,J)=0</span>。被积函数中导数平方非负，曲率项带负号后也非负，故 <span class="tex">J</span> 平行，从起点值为零得它恒为零。这排除了共轭点，保证指数映射处处局部可逆。</p>
+<p>再看局部逆为何能延拓。第 106 节与平面比较给出角向微分不缩短，径向由 Gauss 引理等长且与角向垂直。于是局部逆提升一条有限长光滑路径时，提升长度不超过原长。若提升在有限终点前中断，其尾段长度趋零，在完备的 <span class="tex">T_pM</span> 中就有极限，极限处的局部逆可以接着提升。在每个小正规球内从球心的各个原像分别提升径向线段，由反向提升的唯一性得到互不相交的覆盖片。此时单连通性才把覆盖化成一张。无限圆柱满足前面的局部结论，却因绕圈而有无穷多张覆盖片。</p>
 <hr>
 <a class="target" id="sec-109"></a>
 <h1>109. Bishop--Gromov 体积比较定理</h1>
@@ -345,6 +383,12 @@ r\longmapsto
 \le
 \operatorname{ModelBallVolume}_{n,k}(r).
 }</div>
+<p>用单位二维球面和 <span class="tex">k=0</span> 的欧氏模型来检验单调方向。极坐标中距北极 <span class="tex">t</span> 的纬圈长为 <span class="tex">2\pi\sin t</span>，故对 <span class="tex">0&lt;r\le\pi</span>，</p>
+<div class="tex">\frac{\operatorname{RiemannianVolume}_g(\operatorname{GeodesicBall}_g(p,r))}
+{\operatorname{ModelBallVolume}_{2,0}(r)}
+=\frac{2\pi(1-\cos r)}{\pi r^2}
+=\left(\frac{\sin(r/2)}{r/2}\right)^2.</div>
+<p>令 <span class="tex">x=r/2</span>，<span class="tex">\sin x-x\cos x</span> 从零起步，导数为 <span class="tex">x\sin x\ge0</span>，所以 <span class="tex">\sin x/x</span> 不增。比值由一逐渐降到 <span class="tex">4/\pi^2</span>。半径再大时分子固定为 <span class="tex">4\pi</span>，分母继续增长。这个例子还提醒我们，过了割点若还照旧积分带符号的 <span class="tex">\sin t</span>，就会算出球越大面积反而越小的荒谬结果。</p>
 <hr>
 <a class="target" id="sec-110"></a>
 <h1>110. Toponogov 比较定理</h1>
@@ -355,6 +399,8 @@ r\longmapsto
 <p>取 <span class="tex">M</span> 中三个点，并用三条最短测地线段连接它们，得到一个测地三角形。设三条边的长度分别为 <span class="tex">a,b,c</span>。如果 <span class="tex">k&gt;0</span>，再要求该三角形处在常曲率 <span class="tex">k</span> 模型空间的标准比较范围内，例如周长严格小于 <span class="tex">2\pi/\sqrt{k}</span>。</p>
 <p>在二维、单连通、常截面曲率等于 <span class="tex">k</span> 的模型空间中，取一个三边长度也分别为 <span class="tex">a,b,c</span> 的比较三角形。Toponogov 定理断言：原三角形的每一个内角都不小于比较三角形中与它对应的内角。</p>
 <p>完整形式还给出边上对应点之间的距离比较；以后如果使用该形式，会在使用处给出两条边的具体参数化和完整距离不等式。</p>
+<p>回到第 14.4 节的球面三角形。单位球面的截面曲率为一，可以故意只用较弱的下界 <span class="tex">k=0</span>。三条短大圆弧长度都是 <span class="tex">\pi/2</span>，平面比较三角形因此为等边三角形，内角全是 <span class="tex">\pi/3</span>。原三角形在每个顶点的两条边沿两条正交坐标轴相切，内角都是 <span class="tex">\pi/2</span>。这就直接核对了角比较的方向。若改用 <span class="tex">k=1</span>，模型就是单位球面本身，周长 <span class="tex">3\pi/2&lt;2\pi</span>，三处都取等号。</p>
+<p>为什么有时又说“正曲率使对边变短”？这次固定两条长为 <span class="tex">\pi/2</span> 的边和夹角 <span class="tex">\pi/2</span>。在平面勾股定理给出对边 <span class="tex">\pi/\sqrt2</span>，球面上对边只有 <span class="tex">\pi/2</span>。先分清固定的是三边还是两边及夹角，两种说法就能互相核对。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-jacobi">球面测地线与共轭点</option></select>

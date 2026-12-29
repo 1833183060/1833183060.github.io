@@ -26,6 +26,7 @@
 <p>是线性映射。</p>
 <p>称 <span class="tex">\operatorname{ad}_X</span> 为幂零线性算子，如果存在正整数 <span class="tex">m</span> 使</p>
 <div class="tex">(\operatorname{ad}_X)^m=0.</div>
+<p>要检查的是 <span class="tex">\operatorname{ad}_X</span> 在整个李代数上的幂。以一维实矩阵李代数 <span class="tex">\mathbb RI</span> 为例，矩阵 <span class="tex">I</span> 的任何正次幂都不是零，但 <span class="tex">\operatorname{ad}_I</span> 恒为零。再看仿射李代数 <span class="tex">[U,V]=V</span>。这里 <span class="tex">(\operatorname{ad}_V)^2=0</span>，而 <span class="tex">(\operatorname{ad}_U)^m(V)=V</span> 对一切正整数 <span class="tex">m</span> 成立。只找到某个元素的伴随算子幂零，远不足以判断整个代数。</p>
 <a class="target" id="sec-49-2"></a>
 <h2>49.2 Engel 定理</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
@@ -37,6 +38,12 @@
 \iff
 \operatorname{ad}_X\text{ 对所有 }X\in\mathfrak g\text{ 都幂零}.
 }</div>
+<p>若下中心列在第 <span class="tex">c+1</span> 项为零，<span class="tex">(\operatorname{ad}_X)^c(Y)</span> 必在这一项中，故正向立即成立。困难在反向，条件只说同一算子反复作用归零，结论还要允许每次换一个算子。</p>
+<p>先证明一个线性引理。设 <span class="tex">L\subseteq\operatorname{End}(V)</span> 是由幂零算子组成的有限维李子代数，<span class="tex">V</span> 有限维且非零，则存在一个非零向量被 <span class="tex">L</span> 全部消掉。对 <span class="tex">\dim L</span> 归纳，零维显然。取极大真子代数 <span class="tex">K</span>。若 <span class="tex">A\in K</span> 且 <span class="tex">A^r=0</span>，则在算子空间上</p>
+<div class="tex">(\operatorname{ad}_A)^m(B)=\sum_{j=0}^m(-1)^j\binom mj A^{m-j}BA^j.</div>
+<p>这是因为左乘和右乘算子可交换。取 <span class="tex">m=2r-1</span>，每项至少一端为零。于是 <span class="tex">K</span> 在非零空间 <span class="tex">L/K</span> 上的作用 <span class="tex">B+K\mapsto[A,B]+K</span> 也由幂零算子组成。这里仅把 <span class="tex">L/K</span> 当向量空间用。由归纳假设可取 <span class="tex">B\notin K</span> 满足 <span class="tex">[K,B]\subseteq K</span>。因此 <span class="tex">K</span> 加上 <span class="tex">B</span> 的张成空间是更大的子代数，只能等于 <span class="tex">L</span>。</p>
+<p>对 <span class="tex">K</span> 在 <span class="tex">V</span> 上的作用再用归纳，公共零空间 <span class="tex">W</span> 非零。对 <span class="tex">w\in W</span>，<span class="tex">A(Bw)=B(Aw)+[A,B]w=0</span>，故 <span class="tex">B</span> 保持 <span class="tex">W</span>。它在 <span class="tex">W</span> 上仍幂零，于是能在 <span class="tex">W</span> 中找到被 <span class="tex">B</span> 消掉的非零向量，引理得证。</p>
+<p>应用于 <span class="tex">L=\operatorname{ad}(\mathfrak g)</span>、<span class="tex">V=\mathfrak g</span>，非零代数便有非零中心。将中心商掉，伴随算子的幂零性仍成立，按代数维数归纳可知商幂零。原下中心列于是有一项落到中心，再括一次就为零。这才把单个算子的条件转成了任意混合括号的结论。</p>
 <a class="target" id="sec-49-3"></a>
 <h2>49.3 意义</h2>
 <p>Engel 定理把一个由反复李括号定义的抽象条件，转化成了线性代数中的幂零算子条件。</p>
@@ -48,6 +55,7 @@
 \longrightarrow
 \text{线性算子}.
 }</div>
+<p>在三维 Heisenberg 代数中，任取 <span class="tex">A=aX+bY+cZ</span>，则 <span class="tex">\operatorname{ad}_A</span> 将 <span class="tex">X,Y,Z</span> 分别送到 <span class="tex">-bZ,aZ,0</span>。所以对所有系数同时有 <span class="tex">(\operatorname{ad}_A)^2=0</span>。这里直接处理一般线性组合很重要。两个矩阵 <span class="tex">E_{12},E_{21}</span> 各自平方为零，和的平方却为单位矩阵，一般不能只检查一组基再凭线性推出幂零性。</p>
 <hr>
 <a class="target" id="sec-50"></a>
 <h1>50. 李定理与可解李代数的三角化</h1>
@@ -60,6 +68,7 @@
 <li>给定表示</li>
 </ul>
 <div class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V).</div>
+<p>为什么要求复数域？实一维阿贝尔李代数的生成元可作用为平面上的直角旋转矩阵 <span class="tex">J</span>。它的特征多项式是 <span class="tex">t^2+1</span>，没有实根，因此连一根实特征向量都找不到。复化以后 <span class="tex">(1,-i)^{\mathsf T}</span> 就是特征值 <span class="tex">i</span> 的向量。可解性也不能随意拿掉，二阶无迹复矩阵中的 <span class="tex">E_{12}</span> 与 <span class="tex">E_{21}</span> 只有特征值零，核分别为两根不同坐标轴，不存在公共非零特征向量。</p>
 <a class="target" id="sec-50-2"></a>
 <h2>50.2 李定理</h2>
 <p>在上述条件下，存在非零向量</p>
@@ -70,23 +79,29 @@
 <div class="tex">\lambda:\mathfrak g\to\mathbb C</div>
 <p>是某个线性泛函。</p>
 <p>也就是说，所有 <span class="tex">\rho(X)</span> 有一个公共特征向量。</p>
+<p>下面说明公共特征向量怎样得到。按 <span class="tex">\dim\mathfrak g</span> 归纳，零维时任取非零向量即可。非零可解代数的导出代数是真子空间，故可选包含它的余维一子空间 <span class="tex">\mathfrak a</span>。因所有括号都落入其中，它自动是理想。写 <span class="tex">\mathfrak g=\mathfrak a\oplus\mathbb CX</span>。由归纳，<span class="tex">\mathfrak a</span> 有公共特征向量 <span class="tex">v</span>，相应线性泛函记为 <span class="tex">\mu</span>。</p>
+<p>记 <span class="tex">A=\rho(X)</span>，依次取 <span class="tex">v,Av,A^2v,\ldots</span>，遇到第一次相关就停，前面独立的 <span class="tex">m</span> 个向量张成 <span class="tex">A</span> 不变子空间 <span class="tex">W</span>。对 <span class="tex">Y\in\mathfrak a</span> 使用</p>
+<div class="tex">\rho(Y)A=A\rho(Y)+\rho([Y,X]).</div>
+<p>因 <span class="tex">[Y,X]\in\mathfrak a</span>，归纳可知 <span class="tex">\rho(Y)A^jv</span> 等于 <span class="tex">\mu(Y)A^jv</span> 加上更低次的向量。于是各 <span class="tex">\rho(Y)</span> 保持 <span class="tex">W</span>，在上述基中上三角且对角元全为 <span class="tex">\mu(Y)</span>。尤其 <span class="tex">\rho([Y,X])</span> 在 <span class="tex">W</span> 上的迹等于 <span class="tex">m\mu([Y,X])</span>，另一方面它是两个限制算子的交换子，迹为零，故 <span class="tex">\mu([Y,X])=0</span>。</p>
+<p>现在取 <span class="tex">\mathfrak a</span> 对应 <span class="tex">\mu</span> 的整个公共特征空间。上面的交换公式说明 <span class="tex">A</span> 保持这个空间。它非零，在复数域可从中选出 <span class="tex">A</span> 的特征向量，于是同时解决了最后一个方向。特征值对输入线性，直接由表示的线性和向量非零得到。</p>
 <a class="target" id="sec-50-3"></a>
 <h2>50.3 上三角化</h2>
 <p>进一步选择适当基后，可以使所有</p>
 <div class="tex">\rho(X)</div>
 <p>同时表示为上三角矩阵。</p>
 <p>因此复可解李代数的有限维表示具有强烈的三角结构。</p>
+<p>公共特征向量 <span class="tex">v_1</span> 张成一条不变直线 <span class="tex">V_1</span>。表示于是能作用在 <span class="tex">V/V_1</span> 上，再取一条公共特征直线，拉回原空间得到二维不变子空间 <span class="tex">V_2</span>。逐次得到</p>
+<div class="tex">0\subset V_1\subset V_2\subset\cdots\subset V_n=V,\qquad \dim V_j=j .</div>
+<p>选 <span class="tex">v_j\in V_j\setminus V_{j-1}</span>，每个 <span class="tex">\rho(X)v_j</span> 只能用前 <span class="tex">j</span> 根基表示，所以矩阵第 <span class="tex">j</span> 列在对角线下全为零。不能保证同时对角化，单个非零二阶严格上三角矩阵已只有一条特征直线。</p>
 <hr>
 <a class="target" id="sec-51"></a>
 <h1>51. Levi 分解</h1>
 <a class="target" id="sec-51-1"></a>
 <h2>51.1 可解根基回顾</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
-<p>第 33.2 节定义了它的最大可解理想</p>
+<p>本章沿用第 33.2 节的完整符号，把 <span class="tex">\mathfrak g</span> 的最大可解理想记为</p>
 <div class="tex">\operatorname{rad}(\mathfrak g).</div>
-<p>本章继续直接使用完整符号</p>
-<div class="tex">\operatorname{rad}(\mathfrak g)</div>
-<p>表示这个理想。</p>
+<p>取 <span class="tex">\mathfrak{gl}_2(\mathbb C)</span>。任一矩阵唯一写成 <span class="tex">A=(A-\tfrac12\operatorname{tr}(A)I)+\tfrac12\operatorname{tr}(A)I</span>。第一项无迹，第二项在中心。商去中心后得到 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span>，它是单李代数，第 57.2 节将用三个括号直接证明。因此任意可解理想在商中只能投到零，必包含在标量矩阵中。反过来标量矩阵组成阿贝尔理想，所以可解根基恰为 <span class="tex">\mathbb CI</span>。</p>
 <a class="target" id="sec-51-2"></a>
 <h2>51.2 Levi 子代数</h2>
 <p>在特征零的有限维情形中，存在半单 李子代数</p>
@@ -103,6 +118,9 @@
 \mathfrak s\ltimes\operatorname{rad}(\mathfrak g).
 }</div>
 <p>这称为 Levi 分解。</p>
+<p>在上例中无迹矩阵给出一支 Levi 子代数，两部分之间的括号恰为零。再看实三维空间的刚体运动，用分块矩阵</p>
+<div class="tex">\begin{pmatrix}A&amp;u\\0&amp;0\end{pmatrix},\qquad A^T=-A,\quad u\in\mathbb R^3</div>
+<p>表示无穷小旋转和平移。两矩阵的交换子按两栏记录为 <span class="tex">([A,B],Av-Bu)</span>。纯平移组成阿贝尔理想，商去它得到第 35.2 节证明为单的旋转代数，所以这次根基恰为全部平移。纯旋转给出一个半单补空间，但 <span class="tex">[(A,0),(0,v)]=(0,Av)</span> 可以非零。向量空间分解不会自动消掉这项。</p>
 <a class="target" id="sec-51-3"></a>
 <h2>51.3 结构意义</h2>
 <p>因此一般有限维特征零李代数可以理解为：</p>
@@ -112,6 +130,7 @@
 \text{可解部分}.
 }</div>
 <p>半单理论和可解理论由此成为整个有限维李代数结构论的两条主线。</p>
+<p>若把上例的旋转中心从原点换到固定点 <span class="tex">p</span>，速度场从 <span class="tex">x\mapsto Ax</span> 变为 <span class="tex">x\mapsto A(x-p)</span>。新的补空间是所有 <span class="tex">(A,-Ap)</span>。代入括号，平移部分为 <span class="tex">-ABp+BAp=-[A,B]p</span>，故它仍为子代数。任意 <span class="tex">(A,u)</span> 唯一分成 <span class="tex">(A,-Ap)+(0,u+Ap)</span>，所以仍是补空间。由此可见根基由全代数唯一确定，选取半单补空间却可能有自由度。</p>
 <hr>
 <a class="target" id="sec-52"></a>
 <h1>52. 半直积</h1>
@@ -119,7 +138,7 @@
 <h2>52.1 李代数半直积</h2>
 <p>设 <span class="tex">\mathfrak h,\mathfrak n</span> 是李代数，并给定李代数同态</p>
 <div class="tex">\varphi:\mathfrak h\to\operatorname{Der}(\mathfrak n),</div>
-<p>其中 <span class="tex">\operatorname{Der}(\mathfrak n)</span> 表示 <span class="tex">\mathfrak n</span> 的导子李代数。</p>
+<p>其中 <span class="tex">\operatorname{Der}(\mathfrak n)</span> 表示 <span class="tex">\mathfrak n</span> 的导子李代数，即满足 <span class="tex">D([u,v])=[D(u),v]+[u,D(v)]</span> 的线性算子 <span class="tex">D:\mathfrak n\to\mathfrak n</span> 全体，括号取算子交换子。</p>
 <p>在向量空间</p>
 <div class="tex">\mathfrak h\oplus\mathfrak n</div>
 <p>上定义</p>
@@ -133,6 +152,9 @@
 \right).</div>
 <p>所得李代数记为</p>
 <div class="tex">\mathfrak h\ltimes_\varphi\mathfrak n.</div>
+<p>把 <span class="tex">(X,u)</span> 先写成 <span class="tex">(X,0)+(0,u)</span>，双线性展开产生四项。同一因子内的两项给出各自原来的括号，混合项由 <span class="tex">[(X,0),(0,v)]=(0,\varphi(X)v)</span> 和反对称性给出。为什么 <span class="tex">\varphi(X)</span> 要是导子？把一个第一因子元素和两个第二因子元素放进 Jacobi 恒等式，得到</p>
+<div class="tex">\varphi(X)[u,v]=[\varphi(X)u,v]+[u,\varphi(X)v].</div>
+<p>若换成两个第一因子元素和一个第二因子元素，恰要求 <span class="tex">\varphi([X,Y])=\varphi(X)\varphi(Y)-\varphi(Y)\varphi(X)</span>。这两组条件正好处理全部混合情形。</p>
 <a class="target" id="sec-52-2"></a>
 <h2>52.2 群层面的半直积</h2>
 <p>若李群 <span class="tex">H</span> 通过自同构作用在李群 <span class="tex">N</span> 上，则可构造群</p>
@@ -141,6 +163,9 @@
 <p>Euclidean 群</p>
 <div class="tex">E(n)=O(n)\ltimes\mathbb R^n</div>
 <p>是重要例子。</p>
+<p>设光滑作用 <span class="tex">\Phi:H\times N\to N</span> 对每个 <span class="tex">h</span> 给出群自同构 <span class="tex">n\mapsto\Phi(h,n)</span>。按第一栏放作用群的顺序，乘法为</p>
+<div class="tex">(h,n)(k,m)=(hk,n\,\Phi(h,m)).</div>
+<p>在欧氏群中把 <span class="tex">(A,u)</span> 理解成 <span class="tex">x\mapsto Ax+u</span>，连续复合两次即得 <span class="tex">(A,u)(B,v)=(AB,u+Av)</span>，逆为 <span class="tex">(A^{-1},-A^{-1}u)</span>。若把平移部分误写成 <span class="tex">u+v</span>，先把物体平移到右侧，再绕原点转直角，就无法解释它为什么到了上方。</p>
 <hr>
 <a class="target" id="sec-53"></a>
 <h1>53. 导子与内导子</h1>
@@ -157,6 +182,7 @@
 <p>所有导子组成李代数</p>
 <div class="tex">\operatorname{Der}(\mathfrak g)</div>
 <p>其括号为线性算子交换子。</p>
+<p>若 <span class="tex">D_1,D_2</span> 都满足乘积法则，展开 <span class="tex">D_1D_2([X,Y])</span> 和反序表达式，两项含不同导子分别作用在两栏的交叉项相消，只留下 <span class="tex">[D_1,D_2]</span> 分别作用在两栏，故交换子仍是导子。在 Heisenberg 代数中令 <span class="tex">D(X)=X,D(Y)=Y</span>，由 <span class="tex">Z=[X,Y]</span> 强制得到 <span class="tex">D(Z)=2Z</span>。对其余两对基验证两边都为零，故确实得到导子。括号把两个方向的伸缩速率相加了。</p>
 <a class="target" id="sec-53-2"></a>
 <h2>53.2 内导子</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是李代数。</p>
@@ -189,6 +215,9 @@
 \subseteq
 \operatorname{Der}(\mathfrak g).</div>
 <p><span class="tex">\operatorname{InnDer}(\mathfrak g)</span> 称为内导子组成的李子代数。这里直接给出该集合的完整定义，不再只写一个可能与映射 <span class="tex">\operatorname{ad}</span> 混淆的符号。</p>
+<p>内导子满足导子法则正是 Jacobi 恒等式。任取导子 <span class="tex">D</span>，在 <span class="tex">Y</span> 上求值，</p>
+<div class="tex">[D,\operatorname{ad}_X](Y)=D([X,Y])-[X,D(Y)]=[D(X),Y].</div>
+<p>因此内导子甚至构成导子代数的理想。上一节的 <span class="tex">D</span> 不是内导子，因为所有内导子都把中心元素 <span class="tex">Z</span> 送到零，而 <span class="tex">D(Z)=2Z</span>。还有一个极端例子，非零阿贝尔代数上的任意线性算子都是导子，内导子却只有零。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-nilpotent" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-nilpotent">幂零矩阵与指数截断</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

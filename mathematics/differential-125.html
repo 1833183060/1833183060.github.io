@@ -45,6 +45,10 @@
 \operatorname{RightTranslation}_{g^{-1}}.</div>
 <p>因此其微分给出不同点切空间之间的线性同构，例如</p>
 <div class="tex">d(\operatorname{LeftTranslation}_g)_e:T_eG\to T_gG.</div>
+<p>把直线上的保向仿射变换 <span class="tex">x\mapsto ax+b</span> 用 <span class="tex">(a,b)</span> 表示，<span class="tex">a&gt;0</span>。参数域是平面中的开半平面，群乘法就是复合。将 <span class="tex">cx+d</span> 代进第一条公式，得到</p>
+<div class="tex">(a,b)(c,d)=(ac,ad+b),\qquad
+(a,b)^{-1}=(1/a,-b/a).</div>
+<p>单位元为 <span class="tex">(1,0)</span>，两映射在各自定义域都光滑。先平移一格再放大两倍给出 <span class="tex">2x+2</span>，反过来给出 <span class="tex">2x+1</span>。因此要比较不同点的切向量，先说清楚用左平移还是右平移。这个不交换的小例子会让两种选择的区别一直看得见。</p>
 <hr>
 <a class="target" id="sec-126"></a>
 <h1>126. Lie algebra</h1>
@@ -54,6 +58,8 @@
 <div class="tex">\boxed{
 d(\operatorname{LeftTranslation}_g)_h(X(h))=X(gh).
 }</div>
+<p><strong>“不变”时究竟比较了哪两个向量？</strong> <span class="tex">X(h)</span> 在 <span class="tex">T_hG</span> 中，<span class="tex">X(gh)</span> 在 <span class="tex">T_{gh}G</span> 中。取经过 <span class="tex">h</span>、初速度为 <span class="tex">X(h)</span> 的曲线 <span class="tex">c(t)</span>，把曲线上的每一点都左乘 <span class="tex">g</span>。链式法则告诉我们，所得曲线在零时刻的速度是 <span class="tex">d(\operatorname{LeftTranslation}_g)_h(X(h))</span>。现在它和 <span class="tex">X(gh)</span> 已经属于同一个空间，才可以检验相等。</p>
+<p>例如上节群在坐标 <span class="tex">(a,b)</span> 下的向量场 <span class="tex">Y=a\,\partial/\partial b</span>，在 <span class="tex">(1,0)</span> 的第二分量为一，在 <span class="tex">(3,7)</span> 却为三。把曲线 <span class="tex">(1,t)</span> 左乘 <span class="tex">(3,7)</span> 得 <span class="tex">(3,3t+7)</span>，速度第二分量也恰好变成三。分量的改变正是左不变性所要求的。</p>
 <a class="target" id="sec-126-2"></a>
 <h2>126.2. 单位元切空间与左不变向量场</h2>
 <p>固定 <span class="tex">v\in T_eG</span>。定义向量场 <span class="tex">\operatorname{LeftInvariantField}(v)</span> 为</p>
@@ -74,6 +80,14 @@ T_eG
 v\mapsto\operatorname{LeftInvariantField}(v)
 }</div>
 <p>是线性同构。</p>
+<p>将上节的计算推广到任意初始速度。用仿射群的全局坐标，过单位元的曲线 <span class="tex">t\mapsto(1+tu,tv)</span> 在足够小的时间内有定义。左乘 <span class="tex">(a,b)</span> 得 <span class="tex">(a+atu,b+atv)</span>。因此由单位元处的坐标分量 <span class="tex">(u,v)</span> 生成的场为</p>
+<div class="tex">au\,\frac{\partial}{\partial a}+av\,\frac{\partial}{\partial b}.</div>
+<p>对任意 Lie 群，先左乘 <span class="tex">h</span> 再左乘 <span class="tex">g</span> 等于一次左乘 <span class="tex">gh</span>。在单位元处对这条映射恒等式求微分，就证明构造出的场确实左不变。反方向只要在左不变性中令 <span class="tex">h=e</span>，就恢复构造式。于是求单位元处的值与向各点左移互为逆运算。</p>
+<p>把这个构造放到三个熟悉的群中再试一遍。在加法群 <span class="tex">\mathbb R^n</span>，平移曲线的初速度分量完全不变，所以左不变场恰是常向量场。在复平面中的单位圆群，单位元 <span class="tex">1</span> 处取速度 <span class="tex">i</span>，把曲线 <span class="tex">e^{it}</span> 左乘 <span class="tex">z</span>，得到 <span class="tex">ze^{it}</span>。初速度的环境代表为 <span class="tex">iz</span>，它沿圆周不断转向，长度仍为一。</p>
+<p>在实可逆矩阵群里，利用它是矩阵空间的开集，把单位元处的速度表示为矩阵 <span class="tex">A</span>。曲线 <span class="tex">I+tA</span> 对充分小的 <span class="tex">t</span> 可逆。左乘 <span class="tex">g</span> 得 <span class="tex">g+tgA</span>，右乘得 <span class="tex">g+tAg</span>，因此两种平移给出的速度分别为 <span class="tex">gA</span> 和 <span class="tex">Ag</span>。若取</p>
+<div class="tex">g=\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix},\qquad
+A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix},</div>
+<p>则 <span class="tex">gA=2A</span> 而 <span class="tex">Ag=A</span>。这一步能查出左、右乘次序写反的错误。</p>
 <a class="target" id="sec-126-3"></a>
 <h2>126.3. Lie bracket</h2>
 <p>左不变向量场对向量场 Lie bracket 封闭。定义 <span class="tex">\mathfrak g:=T_eG</span> 上的 Lie bracket：对 <span class="tex">u,v\in T_eG</span>，</p>
@@ -85,6 +99,10 @@ v\mapsto\operatorname{LeftInvariantField}(v)
 \operatorname{LeftInvariantField}(v)
 \bigr](e).
 }</div>
+<p>取 <span class="tex">X=a\,\partial/\partial a</span> 和 <span class="tex">Y=a\,\partial/\partial b</span>，对任意光滑实函数 <span class="tex">f</span> 计算</p>
+<div class="tex">X(Y(f))=a\frac{\partial f}{\partial b}+a^2\frac{\partial^2 f}{\partial a\partial b},\qquad
+Y(X(f))=a^2\frac{\partial^2 f}{\partial b\partial a}.</div>
+<p>混合偏导相消，留下 <span class="tex">[X,Y]=Y</span>。在单位元取值，得到两根基向量的 Lie 括号等于第二根。若只记住它们在单位元的两个数对，直接把数对当常向量场，就会误算成零。还可以从流看出差别。从 <span class="tex">(a,b)</span> 出发先沿 <span class="tex">X</span> 走 <span class="tex">s</span> 再沿 <span class="tex">Y</span> 走 <span class="tex">t</span>，第二坐标变为 <span class="tex">b+ae^s t</span>，反过来为 <span class="tex">b+at</span>。差的最低混合项恰为 <span class="tex">ast</span>。</p>
 <hr>
 <a class="target" id="sec-127"></a>
 <h1>127. 左不变黎曼度量</h1>
@@ -115,6 +133,10 @@ d(\operatorname{LeftTranslation}_g)_e z\bigr)
 <div class="tex">\operatorname{LeftTranslation}_a^*g=g</div>
 <p>对所有 <span class="tex">a\in G</span> 成立，因此称为 left-invariant metric。</p>
 <p>这说明 Lie 群上的左不变黎曼度量与 <span class="tex">T_eG</span> 上的内积一一对应。</p>
+<p>在仿射群单位元取使 <span class="tex">X(e),Y(e)</span> 正交且单位的内积。左移后 <span class="tex">X,Y</span> 处处正交且单位，所以整个开半平面上的度量为</p>
+<div class="tex">g=\frac{da\otimes da+db\otimes db}{a^2}.</div>
+<p>固定 <span class="tex">(c,d)</span> 左乘使 <span class="tex">(a,b)</span> 变为 <span class="tex">(ca,cb+d)</span>，分子和分母同乘 <span class="tex">c^2</span>，拉回果然不变。但右乘 <span class="tex">(1,d)</span> 使 <span class="tex">b</span> 变为 <span class="tex">b+ad</span>，沿 <span class="tex">a</span> 方向的速度多出一个 <span class="tex">d</span> 分量，<span class="tex">d\ne0</span> 时长度变了。</p>
+<p>再用 Koszul 公式检验一条单参数子群。左不变标架的内积为常数，故 <span class="tex">2g(\nabla_Y Y,X)=2g([X,Y],Y)=2</span>，而 <span class="tex">g(\nabla_Y Y,Y)=0</span>。因此 <span class="tex">\nabla_Y Y=X</span>，曲线 <span class="tex">t\mapsto(1,t)</span> 尽管按群乘法把时间相加，却有非零协变加速度。</p>
 <hr>
 <a class="target" id="sec-128"></a>
 <h1>128. 双边不变黎曼度量</h1>
@@ -178,6 +200,10 @@ g_e
 \ge0.
 }</div>
 <p>因此具有双边不变黎曼度量的 Lie 群具有非负截面曲率。</p>
+<p>双边不变时，共轭是固定单位元的等距映射。沿单参数子群对其微分保持内积这一等式求导，得到</p>
+<div class="tex">g_e([u,v]_{\mathfrak g},w)+g_e(v,[u,w]_{\mathfrak g})=0</div>
+<p>对任意 <span class="tex">u,v,w\in T_eG</span> 成立。于是左不变场的 Koszul 公式中三个括号项可以循环换位，合并得到 <span class="tex">\nabla_XY=\tfrac12[X,Y]</span>。代入 <span class="tex">Y=X</span> 就知道每条过单位元的单参数子群都是测地线。这一步在上一节的仿射群上失败，因为取 <span class="tex">u=X(e)</span>、<span class="tex">v=w=Y(e)</span> 时左侧等于二。</p>
+<p>再将这个联络代入本文曲率定义。前两项借 Jacobi 恒等式合为 <span class="tex">\tfrac14[[X,Y],Z]</span>，第三项为 <span class="tex">-\tfrac12[[X,Y],Z]</span>。取 <span class="tex">Z=Y</span>，再用上面的内积等式把一个括号移到另一栏，便得到正文中的正号和系数 <span class="tex">1/4</span>。特别地，交换的两个独立方向张成平坦截面。</p>
 <a class="target" id="sec-129"></a>
 <h1>129. 齐性空间</h1>
 <p>设 Lie 群 <span class="tex">G</span> 光滑作用在流形 <span class="tex">M</span> 上，并且作用传递：对任意 <span class="tex">p,q\in M</span>，存在 <span class="tex">g\in G</span> 使 <span class="tex">g\cdot p=q</span>。固定 <span class="tex">p\in M</span>，定义稳定子群</p>
@@ -191,6 +217,11 @@ G_p:=\{g\in G:g\cdot p=p\}.
 \Phi_p(gG_p):=g\cdot p.
 }</div>
 <p>这个映射良定义，并且是微分同胚。因此齐性空间 <span class="tex">M</span> 可以通过具体微分同胚 <span class="tex">\Phi_p</span> 表示为商流形 <span class="tex">G/G_p</span>。</p>
+<p>让三维旋转群作用在单位球面，取北极 <span class="tex">p=(0,0,1)</span>。每一点都可由旋转送达，固定北极的旋转恰是在赤道平面内的旋转，构成与二维特殊正交群同构的子群。给定两旋转 <span class="tex">A,B</span>，有</p>
+<div class="tex">Ap=Bp\ \Longleftrightarrow\ B^{-1}Ap=p
+\ \Longleftrightarrow\ B^{-1}A\in G_p
+\ \Longleftrightarrow\ AG_p=BG_p.</div>
+<p>因此忘掉标架绕自身第三轴的转角，就从三维旋转群得到二维球面。这里被取商的是同一个目标点的所有选择。稳定子群一般不正规，例如绕北极轴的旋转经共轭后可以变成绕另一条轴的旋转，所以商流形不一定继承群乘法。</p>
 <hr>
 <a class="target" id="sec-130"></a>
 <h1>130. Symmetric space</h1>
@@ -214,6 +245,7 @@ sphere
 hyperbolic space
 compact/noncompact Lie-theoretic symmetric spaces
 </code></pre>
+<p>单位球面上取 <span class="tex">p</span>，定义 <span class="tex">s_p(x)=2\langle x,p\rangle p-x</span>。它保留环境中平行于 <span class="tex">p</span> 的分量，反转正交分量，故由正交线性变换限制而来，保持球面度量。它固定 <span class="tex">p</span>，在 <span class="tex">T_pS^2</span> 上微分恰是负恒等。对任何以 <span class="tex">p</span> 为起点的测地线 <span class="tex">\gamma</span>，<span class="tex">s_p\circ\gamma</span> 与 <span class="tex">t\mapsto\gamma(-t)</span> 初始位置和速度相同，由唯一性二者重合。这说明点对称怎样把每条经过该点的测地线反向。任意正规坐标里都可以局部把 <span class="tex">v</span> 换成 <span class="tex">-v</span>，真正要检查的是这样做能否保持度量并延拓到整个空间。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-rotation3" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-rotation3">Rodrigues 公式与旋转轴</option><option value="lab-rotations">一参数子群与旋转生成元</option><option value="lab-bracket">不交换的两次剪切</option><option value="lie-bracket">向量场与李括号</option></select>

@@ -39,6 +39,7 @@ T_{e_G}G
 <li>向量场的李括号诱导 <span class="tex">T_{e_G}G</span> 上的李括号；</li>
 <li>得到李代数 <span class="tex">\mathfrak g</span>。</li>
 </ol>
+<p>换一个群检验全套步骤。令 <span class="tex">G</span> 为所有形如 <span class="tex">\begin{pmatrix}1&amp;x\\0&amp;1\end{pmatrix}</span> 的实矩阵。矩阵元 <span class="tex">x</span> 给出全局坐标，群乘法在此图中为加法。左平移的微分保持速度分量，所以每个左不变场都是 <span class="tex">c\,\partial/\partial x</span>，<span class="tex">c</span> 为常数。任意两支这样的场交换，得到一维阿贝尔李代数。</p>
 <a class="target" id="sec-45-2"></a>
 <h2>45.2 从李代数返回李群运动</h2>
 <p>另一条核心链是</p>
@@ -58,6 +59,7 @@ X^L
 <li>一参数子群的初速度；</li>
 <li>一参数群运动的生成元。</li>
 </ul>
+<p>在上一节的群里给单位元处速度指定坐标分量三，积分方程就是 <span class="tex">x'(t)=3</span>、<span class="tex">x(0)=0</span>。故一参数子群的右上角为 <span class="tex">3t</span>，时间一得到 <span class="tex">I+3E_{12}</span>。反过来若从右上角为五的点出发，则 <span class="tex">x(t)=5+3t</span>。后一条也是积分曲线，却不把时间零送到单位元，所以不能叫一参数子群。</p>
 <a class="target" id="sec-45-3"></a>
 <h2>45.3 非交换性的层层表现</h2>
 <p>群层面：</p>
@@ -71,6 +73,7 @@ X^L
 =
 X+Y+\frac12[X,Y]+\cdots.</div>
 <p>因此李括号不是额外人为添加的运算，而是群乘法非交换性在线性化层面的精确遗迹。</p>
+<p>把刚才的一维群嵌入仿射矩阵群，再允许左上角正数变化。原来的平移方向 <span class="tex">E_{12}</span> 和新出现的伸缩方向 <span class="tex">E_{11}</span> 满足 <span class="tex">[E_{11},E_{12}]=E_{12}</span>。把伸缩 <span class="tex">e^s</span> 与平移 <span class="tex">t</span> 做群交换子，结果的平移量为 <span class="tex">(e^s-1)t</span>。先对 <span class="tex">t</span> 求导再对 <span class="tex">s</span> 在零处求导得到一，正是括号沿平移方向的系数。</p>
 <a class="target" id="sec-45-4"></a>
 <h2>45.4 子结构对应</h2>
 <p>主要对应关系为</p>
@@ -86,6 +89,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \text{一参数子群} &amp; X\in\mathfrak g
 \end{array}
 }</div>
+<p>仍在仿射矩阵群中，投影到左上角给出到正实数乘法群的满同态。核是第 45.1 节的平移群。对这条投影求微分，核是 <span class="tex">\mathbb RE_{12}</span>，商代数由 <span class="tex">E_{11}</span> 的剩余类生成。算完后回看表格，子群、正规性、同态和商的四行在这个例子里其实是同一条投影的不同信息。</p>
 <a class="target" id="sec-45-5"></a>
 <h2>45.5 局部与全局的最终区分</h2>
 <p>李代数决定连通单连通李群到同构为止。</p>
@@ -98,6 +102,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <div class="tex">\boxed{
 \text{全局层：李群拓扑与群结构}.
 }</div>
+<p>如何知道哪些离散方向可以商掉？先在连通单连通群中求中心。仿射群中若 <span class="tex">(a,b)</span> 与所有平移交换，则 <span class="tex">a=1</span>，再与所有伸缩交换得 <span class="tex">b=0</span>。它的底流形由 <span class="tex">(a,b)\mapsto(\log a,b)</span> 与平面微分同胚，故单连通。它没有非平凡离散中心子群，所以实现该李代数的连通李群只有这一种，同一维数的阿贝尔情形却有平面、圆柱和环面。</p>
 <hr>
 <a class="target" id="sec-46"></a>
 <h1>46. 后续深入学习路线</h1>
@@ -114,6 +119,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>Cartan 矩阵；</li>
 <li>最高根与权格。</li>
 </ul>
+<p>可以带着一个计算进入第 54～58 节。取无迹对角矩阵 <span class="tex">D=\operatorname{diag}(1,-1)</span>，算 <span class="tex">[D,E_{12}]=2E_{12}</span>、<span class="tex">[D,E_{21}]=-2E_{21}</span>。把 <span class="tex">D</span> 换成 <span class="tex">tD</span>，两个数变为 <span class="tex">2t,-2t</span>。接下来要研究的正是随对角输入线性变化的这两个特征值，以及它们标出的方向。</p>
 <a class="target" id="sec-46-2"></a>
 <h2>46.2 表示论</h2>
 <ul>
@@ -125,6 +131,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>紧李群 Peter--Weyl 理论；</li>
 <li>半单李代数最高权分类。</li>
 </ul>
+<p>对同一矩阵 <span class="tex">D</span>，让它直接乘列向量，特征值却是 <span class="tex">1,-1</span>。因此要问“特征值是多少”，必须先说明它作用在哪个空间上。第 63～65 节会比较原来的二维空间和矩阵自身组成的三维空间，并找出更高维的例子。</p>
 <a class="target" id="sec-46-3"></a>
 <h2>46.3 微分几何方向</h2>
 <ul>
@@ -137,6 +144,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>Cartan 几何；</li>
 <li>规范理论。</li>
 </ul>
+<p>把 <span class="tex">SO(3)</span> 的一个元素看成三根正向正交单位向量组成的标架。固定最后一列，就只剩让前两列绕它旋转的自由度。沿球面曲线选择一族这样的标架时，位置的变化和绕法线的转动同时发生。给定一个平行移动规则，才能从所有选择里选出由初始标架决定的一条提升。这是从齐性空间走向标架丛与联络的具体问题。</p>
 <a class="target" id="sec-46-4"></a>
 <h2>46.4 数学物理方向</h2>
 <ul>
@@ -147,6 +155,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>李代数表示与量子态；</li>
 <li>规范群与规范场。</li>
 </ul>
+<p>第 43.2 节中转一圈的提升终点是 <span class="tex">-I</span>。在 <span class="tex">SU(2)</span> 对 <span class="tex">\mathbb C^2</span> 的通常矩阵作用下，它把每个向量送到其负向量。在共轭作用下，它却固定全部输入。哪一种作用可以只用下方的三维旋转来定义？判断标准是同一旋转的两个原像是否始终给出同一个算子。第 68.3 节会对所有次数统一回答。</p>
 <hr>
 <a class="target" id="sec-47"></a>
 <h1>47. 最终概念表</h1>
@@ -226,6 +235,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <td>有限维李代数的 Killing 型</td>
 </tr>
 </tbody></table></div>
+<p>读表时可用底点检验等式。对矩阵群 <span class="tex">G</span> 和 <span class="tex">g\in G</span>，若 <span class="tex">v\in T_gG</span>，能直接代入的是 <span class="tex">\omega_g</span>。先得 <span class="tex">X=\omega_g(v)\in T_{e_G}G</span>，才可以写 <span class="tex">\exp_G(tX)</span>。要回到以 <span class="tex">g</span> 为起点的运动，还须左乘 <span class="tex">g</span>。对结果在零处求导得到 <span class="tex">d(L_g)_{e_G}(X)=v</span>。这样沿表走了一圈，最后确实回到原来的切向量。</p>
 </article>
    <nav class="turn"><a href="lie-40.html"><small>← 上一篇</small>40. 李代数上同调方向的入口</a><a href="lie-48.html"><small>下一篇 →</small>48. 当前版本的严谨性检查结果</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

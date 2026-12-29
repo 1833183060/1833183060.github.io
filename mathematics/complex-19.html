@@ -16,7 +16,8 @@
    <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <a class="target" id="sec-19-0-1"></a>
 <h1>19.0.1 第19讲：解析延拓、函数芽与 Monodromy</h1>
-   <a class="target" id="sec-19-1-1"></a>
+   <a class="target" id="sec-19-0-2"></a>
+<a class="target" id="sec-19-1-1"></a>
 <h2>19.1.1 解析延拓</h2>
 <p>设</p>
 <div class="tex">U\subseteq V\subseteq\mathbb C</div>
@@ -34,7 +35,13 @@
 <div class="tex">F_1=F_2
 \qquad
 \text{在整个 }V\text{ 上}.</div>
-<p>因此在上述定义域条件下，解析延拓如果存在就是唯一的。</p>
+<p>因此，在上述定义域条件下，解析延拓一旦存在就必定唯一。</p>
+<p>从幂级数 <span class="tex">1+z+z^2+\cdots</span> 出发，能不能沿负实轴走到 <span class="tex">-2</span>？直接代入当然发散。可是它在 <span class="tex">|z|&lt;1</span> 内等于 <span class="tex">1/(1-z)</span>，沿负实轴并没有碰到分母为零的点。即使只用幂级数，也能一步步接过去。</p>
+<p><strong>挪动展开中心。</strong> 在 <span class="tex">a=-1/2</span> 附近，写 <span class="tex">1-z=3/2-(z+1/2)</span>，所以</p>
+<div class="tex">\frac1{1-z}=\frac23\sum_{n=0}^\infty
+\left(\frac{z+1/2}{3/2}\right)^n,\qquad |z+1/2|&lt;3/2.</div>
+<p>两个圆盘在 <span class="tex">-1/2</span> 附近重叠，那里两种表达式给出同一个函数。第二个圆盘已经包含 <span class="tex">-1</span>，但 <span class="tex">-2</span> 还在它的边界上。再以 <span class="tex">-1</span> 为中心展开，得到 <span class="tex">\frac12\sum_{n\ge0}((z+1)/2)^n</span>，这次 <span class="tex">-2</span> 落到内部，代入得到 <span class="tex">1/3</span>。我们算出的是延拓后的函数值，最早那个发散级数依然发散。</p>
+<p>这里两个展开圆盘未必互相包含。在每一步中，先在交集上核对两式相等，再把它们拼成定义在两盘并集上的全纯函数。这样得到的并集包含原来的圆盘，符合上面的定义。</p>
 <a class="target" id="sec-19-2-1"></a>
 <h2>19.2.1 点 <span class="tex">a</span> 处的全纯函数芽</h2>
 <p>固定</p>
@@ -59,17 +66,18 @@
 }</div>
 <p>若 <span class="tex">(U,f)\in\mathcal P_a</span>，它所确定的等价类写成</p>
 <div class="tex">[(U,f)]_{\sim_a}\in\mathscr G_a.</div>
-<p>后续若需要讨论某个具体局部函数的芽，将使用这个完整等价类对象，不用只写 <span class="tex">[f]_a</span> 来隐藏其定义域。</p>
+<p>后续若需要讨论某个具体局部函数的芽，将完整写出这个等价类，避免因只写 <span class="tex">[f]_a</span> 而看不出函数的定义域。</p>
+<p><strong>每次交接的是什么？</strong> 芽 <span class="tex">[(U,f)]_{\sim_a}</span> 保留的是任意缩小定义域之后仍能看到的局部函数。由 Taylor 展开可知，两个全纯函数在 <span class="tex">a</span> 处的芽相同，等价于它们在该点的各阶导数（包括零阶导数）都相同。只知道一个函数值远远不够，例如 <span class="tex">z</span> 和 <span class="tex">z^2</span> 在零点取值相等，一阶导数已经不同。</p>
 <a class="target" id="sec-19-3-1"></a>
 <h2>19.3.1 沿路径解析延拓</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>
 <div class="tex">\gamma:[0,1]\to U</div>
 <p>是连续路径。定义</p>
 <div class="tex">a:=\gamma(0).</div>
-<p>给定一个点 <span class="tex">a</span> 处的全纯函数芽</p>
+<p>在点 <span class="tex">a</span> 处给定一个全纯函数芽</p>
 <div class="tex">\mathfrak g_a\in\mathscr G_a,</div>
 <p>其中 <span class="tex">\mathscr G_a</span> 是第 19.2.1 节定义的商集合。</p>
-<p>称 <span class="tex">\mathfrak g_a</span> 可以沿 <span class="tex">\gamma</span> 解析延拓，如果存在整数 <span class="tex">N\ge1</span>、分割</p>
+<p>说 <span class="tex">\mathfrak g_a</span> 可以沿 <span class="tex">\gamma</span> 解析延拓，意思是存在整数 <span class="tex">N\ge1</span>、分割</p>
 <div class="tex">0=t_0&lt;t_1&lt;\cdots&lt;t_N=1,</div>
 <p>开集</p>
 <div class="tex">V_1,\dots,V_N\subseteq U</div>
@@ -77,7 +85,7 @@
 <div class="tex">f_j:V_j\to\mathbb C,
 \qquad
 j=1,\dots,N,</div>
-<p>满足：</p>
+<p>使下列条件成立。</p>
 <ol>
 <li>对每个 <span class="tex">j</span>，</li>
 </ol>
@@ -99,6 +107,7 @@ j=1,\dots,N,</div>
 <p>处，最后一个二元组 <span class="tex">(V_N,f_N)</span> 确定等价类</p>
 <div class="tex">[(V_N,f_N)]_{\sim_b}\in\mathscr G_b.</div>
 <p>这个等价类称为该延拓链得到的终点芽。</p>
+<p><strong>固定一条路，为什么不会接出两个结果？</strong> 设 <span class="tex">\gamma:[0,1]\to U</span> 连续，<span class="tex">U</span> 是复平面里的区域。从同一个芽出发的两种延拓，在任意时刻附近各有一个局部全纯代表。把这两个代表限制到包含当前路径点的小圆盘上，连续性保证附近一小段路径都在盘里。若这两个芽在这一段的某一点相同，两个代表就在该点的某个开邻域上相等。由恒等定理，它们在整个小圆盘上都相等。因此在这段上要么处处相同，要么处处不同。两个芽相同的那些时刻组成既开又闭的集合，包含 <span class="tex">0</span>，而 <span class="tex">[0,1]</span> 连通，所以终点芽唯一。</p>
 <a class="target" id="sec-19-4-1"></a>
 <h2>19.4.1 沿闭路解析延拓产生的 monodromy</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，取基点 <span class="tex">a\in U</span>，并设</p>
@@ -107,13 +116,14 @@ j=1,\dots,N,</div>
 <div class="tex">\gamma(0)=\gamma(1)=a.</div>
 <p>给定起点芽</p>
 <div class="tex">\mathfrak g_a\in\mathscr G_a.</div>
-<p>如果 <span class="tex">\mathfrak g_a</span> 可以沿 <span class="tex">\gamma</span> 解析延拓，则第 19.3.1 节产生一个终点芽</p>
+<p>如果 <span class="tex">\mathfrak g_a</span> 可以沿 <span class="tex">\gamma</span> 解析延拓，则按第 19.3.1 节的构造可以得到一个终点芽</p>
 <div class="tex">\mathfrak g_a'\in\mathscr G_a.</div>
 <p>即使起点与终点是同一个点 <span class="tex">a</span>，也可能有</p>
 <div class="tex">\mathfrak g_a'\neq\mathfrak g_a.</div>
 <p>这种“沿闭路解析延拓后函数芽发生变化”的现象称为 monodromy。</p>
-<p>例如，对局部复对数分支，沿绕原点一周的闭路延拓后，终点局部分支与起点局部分支之差为常数 <span class="tex">2\pi i</span>。</p>
+<p>例如，把复对数的一个局部分支沿正向绕原点一周的闭路延拓后，终点局部分支与起点局部分支之差为常数 <span class="tex">2\pi i</span>。</p>
 <p>对局部平方根分支，沿绕原点一周的闭路延拓后，终点分支等于起点分支的负值。</p>
+<p><strong>换一条路呢？</strong> 从 <span class="tex">1</span> 处满足 <span class="tex">L(1)=0</span> 的对数芽出发，沿圆弧延拓到 <span class="tex">-1</span>。上半圆的延拓值为 <span class="tex">i\pi</span>，下半圆为 <span class="tex">-i\pi</span>。沿上半圆去，再沿下半圆返回，正好绕原点一周。在同一终点得到不同的芽，和刚才的唯一性没有冲突。</p>
 <a class="target" id="sec-19-5-1"></a>
 <h2>19.5.1 基本群与穿孔平面的绕数同构</h2>
 <p>设 <span class="tex">U</span> 是拓扑空间并取基点 <span class="tex">a\in U</span>。</p>
@@ -121,13 +131,14 @@ j=1,\dots,N,</div>
 <div class="tex">\gamma:[0,1]\to U,
 \qquad
 \gamma(0)=\gamma(1)=a.</div>
-<p>如果两个闭路可以通过第 5.2.1 节定义的端点固定同伦互相变形，则把它们放在同一个等价类中。</p>
+<p>如果两条闭路能通过<strong>端点固定同伦</strong>互相变形，就把它们放在同一个等价类中。具体地，设 <span class="tex">H:[0,1]^2\to U</span> 连续，<span class="tex">H(s,0)=\gamma_0(s)</span>，<span class="tex">H(s,1)=\gamma_1(s)</span>。第 5.2.1 节允许公共端点随变形移动，只要求 <span class="tex">H(0,t)=H(1,t)</span>。构造基本群还须对每个 <span class="tex">t</span> 固定基点，要求</p>
+<div class="tex">H(0,t)=H(1,t)=a.</div>
 <p>这些等价类在闭路拼接下构成群，定义为基本群</p>
 <div class="tex">\pi_1(U,a).</div>
 <p>现在取</p>
 <div class="tex">U=\mathbb C^\times</div>
 <p>以及基点 <span class="tex">a=1</span>。</p>
-<p>对每个闭路 <span class="tex">\gamma</span>，第 11.2.2 节的连续辐角提升定义整数</p>
+<p>对每条闭路 <span class="tex">\gamma</span>，第 11.2.2 节的连续辐角提升定义整数</p>
 <div class="tex">\operatorname{wind}(\gamma,0)\in\mathbb Z.</div>
 <p>绕数在端点固定同伦下不变，因此定义群同态</p>
 <div class="tex">\boxed{
@@ -140,12 +151,14 @@ W([\gamma])
 :=
 \operatorname{wind}(\gamma,0).
 }</div>
-<p>基本群的标准计算证明 <span class="tex">W</span> 是群同构。其逆映射把整数 <span class="tex">n</span> 送到闭路</p>
+<p>我们来证明 <span class="tex">W</span> 是群同构。先写出整数 <span class="tex">n</span> 对应的标准闭路</p>
 <div class="tex">\gamma_n:[0,1]\to\mathbb C^\times,
 \qquad
 \gamma_n(t)=e^{2\pi i n t}</div>
-<p>的同伦类。</p>
-<p>因此这里的同构不是未说明的符号，而是明确的映射</p>
+<p>它的绕数正好是 <span class="tex">n</span>，所以 <span class="tex">W</span> 是满射。</p>
+<p><strong>再算一般的闭路。</strong> 穿孔平面内以 <span class="tex">1</span> 为基点的连续闭路可以写为 <span class="tex">\gamma(t)=e^{u(t)+i\theta(t)}</span>，取连续辐角使 <span class="tex">\theta(0)=0</span>，其中 <span class="tex">u(t)=\log|\gamma(t)|</span>。终点满足 <span class="tex">u(1)=u(0)=0</span>、<span class="tex">\theta(1)=2\pi n</span>。辐角可以像第 11 讲那样分段接起来，连续路径不需要可微。在下面的公式中，<span class="tex">s</span> 表示变形参数，<span class="tex">t</span> 表示路径参数。用显式变形</p>
+<div class="tex">H(s,t)=\exp\!\big((1-s)(u(t)+i\theta(t))+s\,2\pi i nt\big)</div>
+<p>便能固定两端，把闭路变成标准的 <span class="tex">n</span> 圈。反过来，第 18 讲的局部对数能沿任意路径接续。下一节的端点固定同伦论证可直接用于这个对数芽，保证终点增量 <span class="tex">2\pi i n</span> 在端点固定同伦下不变。拼接路径时增量相加，同绕数的闭路都能变到同一条标准闭路。因此逆映射把 <span class="tex">n</span> 送到 <span class="tex">\gamma_n</span> 的同伦类。这就证明了绕数给出 <span class="tex">\pi_1(\mathbb C^\times,1)</span> 到 <span class="tex">\mathbb Z</span> 的同构。对数记录整个整数，平方根只记录它的奇偶性。</p>
 <div class="tex">\boxed{
 W:
 \pi_1(\mathbb C^\times,1)
@@ -160,10 +173,12 @@ W:
 <p>Monodromy 定理断言：如果两条路径</p>
 <div class="tex">\gamma_0,\gamma_1:[0,1]\to U</div>
 <p>具有相同起点 <span class="tex">a</span> 和相同终点 <span class="tex">b</span>，则沿 <span class="tex">\gamma_0</span> 与 <span class="tex">\gamma_1</span> 得到的终点芽相同。</p>
-<p>因此可对每个 <span class="tex">b\in U</span> 定义唯一终点芽 <span class="tex">\mathfrak g_b</span>。这些局部函数芽彼此兼容并粘合成唯一全纯函数</p>
+<p>因此可对每个 <span class="tex">b\in U</span> 定义唯一的终点芽 <span class="tex">\mathfrak g_b</span>。这些局部函数芽彼此兼容并粘合成唯一的全纯函数</p>
 <div class="tex">F:U\to\mathbb C</div>
 <p>使 <span class="tex">F</span> 在 <span class="tex">a</span> 处的函数芽等于 <span class="tex">\mathfrak g_a</span>。</p>
-<p>这是本节引用的 monodromy 定理。</p>
+<p>何时能把路径也换掉？先只假定区域连通且给定芽能沿从起点出发的每条路径延拓，暂时不用单连通性。令 <span class="tex">H:[0,1]^2\to U</span> 是连续变形，写 <span class="tex">\gamma_s(t)=H(s,t)</span>，要求所有 <span class="tex">s</span> 都有 <span class="tex">H(s,0)=a</span>、<span class="tex">H(s,1)=b</span>。这就是<strong>端点固定</strong>的同伦。</p>
+<p>固定 <span class="tex">s_0</span>，把 <span class="tex">\gamma_{s_0}</span> 的延拓写成有限段。每段的像是紧集，包含在对应代表的开定义域里，每个接点还落在相邻代表相等的开邻域内。由于路径只分成有限段，接点也只有有限个，且 <span class="tex">H</span> 一致连续，<span class="tex">s</span> 充分接近 <span class="tex">s_0</span> 时，原来的分段、局部代表和接点处的邻域都仍然适用。最后一段的代表和终点都没变，终点芽自然也没变。由固定路径的唯一性，这就是 <span class="tex">\gamma_s</span> 的终点芽。于是终点芽随 <span class="tex">s</span> 局部不变，参数区间连通，故始终不变。</p>
+<p>在单连通区域内，起点相同、终点也相同的任意两条路径，都可以通过保持端点不动的同伦互相变形。因而可以在每个终点取唯一的芽。沿最后一个小圆盘内的短线段继续走，就知道这些值在该盘内由同一个全纯代表给出，于是拼成一个全局全纯函数。这就是单值性定理。别漏掉<strong>每条路径都能延拓</strong>这个前提。整个复平面单连通，但第 19.1.1 节的几何级数所确定的芽仍然无法穿过 <span class="tex">1</span>，否则恒等式 <span class="tex">(1-z)f(z)=1</span> 在 <span class="tex">1</span> 处会变成 <span class="tex">0=1</span>。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-lift" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lift">平方根的两层</option><option value="lab-logarithm">对数如何累积圈数</option><option value="continuation">解析延拓</option></select>

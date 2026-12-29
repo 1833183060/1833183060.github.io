@@ -161,6 +161,8 @@ v\in\mathbb R^n,</div>
 <li>不把 <span class="tex">T_pM=\ker DF(p)</span> 当作预先约定，而作为正则水平集定理证明；</li>
 <li>对变量替换、反函数、隐函数等章节补充局部邻域与限制映射的作用范围。</li>
 </ul>
+<p><strong>读法与出处。</strong> 第 1～21 章沿用多元微积分课程原稿。第 16 章保留了分部积分和分布导数的三轮原答，合并其中重复的公式。未找到全课程逐章对应的原始对话。微积分基本定理、微分与对偶、形式积分等专题结合已有追问讲解，其余推导、例题与图示按知识点补写。第 1 章提出的薄板问题在第 5、9、20 章分步解答。第 15、17、18 章用同一个抛物面比较体积、面积和通量。</p>
+<p>可对照 MIT <a href="https://ocw.mit.edu/courses/18-101-analysis-ii-fall-2005/pages/lecture-notes/">Analysis II 讲义</a>第 1～7 讲的度量空间、微分与逆函数定理，第 8～11 讲的多重积分与 Fubini 定理，以及第 16～18 讲的对偶、拉回与交替张量。计算与几何例题可参看 <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/">Multivariable Calculus</a> 第 2 单元的偏导与约束极值、第 3 单元的平面线积分和第 4 单元的曲面积分。</p>
 <hr>
 <a class="target" id="sec-toc"></a>
 <h1>目录</h1>
@@ -203,6 +205,30 @@ v\in\mathbb R^n,</div>
 <li>Riemann 积分；</li>
 <li>函数列与一致收敛。</li>
 </ol>
+<p><strong>完备性到底在哪一步起作用？</strong> 在 <span class="tex">[1,2]</span> 上找 <span class="tex">x^2=2</span> 的正根。取中点，比一比它的平方和 <span class="tex">2</span>，留下端点平方夹住 <span class="tex">2</span> 的那一半。第 <span class="tex">n</span> 步的闭区间记为 <span class="tex">[a_n,b_n]</span>。左端点递增而且有上界，实数的上确界性质给出 <span class="tex">s=\sup_n a_n</span>。每个 <span class="tex">b_n</span> 都是所有左端点的上界，所以</p>
+<div class="tex">a_n\le s\le b_n,\qquad b_n-a_n=2^{-n}.</div>
+<p>两端都趋于 <span class="tex">s</span>。从 <span class="tex">a_n^2\le2\le b_n^2</span> 取极限得 <span class="tex">s^2=2</span>。如果只允许有理数，前面每次取中点都能做，最后却找不到有理数 <span class="tex">s</span>。第 10 章构造反函数时同样会遇到这个问题，算法给出一列越来越接近的点，需要证明极限还在允许的空间里。</p>
+<p><strong>连续和一致连续，量词差在哪里？</strong> 在区间 <span class="tex">I</span> 上，给定误差 <span class="tex">\varepsilon&gt;0</span>。逐点连续允许先指定 <span class="tex">x</span> 再选 <span class="tex">\delta</span>，一致连续则要求同一个 <span class="tex">\delta</span> 对任意 <span class="tex">x,y\in I</span> 都有用。以 <span class="tex">f(x)=x^2</span> 为例，在 <span class="tex">[-M,M]</span> 上有</p>
+<div class="tex">|x^2-y^2|\le 2M|x-y|.</div>
+<p>若 <span class="tex">M&gt;0</span>，取 <span class="tex">\delta=\varepsilon/(2M)</span> 就行。到了整个实轴，取 <span class="tex">x_n=n</span>，<span class="tex">y_n=n+1/n</span>，输入距离趋零，输出距离却趋于 <span class="tex">2</span>。第 13 章要让一个网格尺度同时管住所有小矩形，靠的正是一致连续。</p>
+<p><strong>导数怎样给出整段的控制？</strong> 若 <span class="tex">f</span> 在 <span class="tex">[a,b]</span> 连续，在内部可导，减去端点连线，得到</p>
+<div class="tex">g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).</div>
+<p>两端函数值都为零。若 <span class="tex">g</span> 不恒为零，最大值或最小值必有一个在内部取得，那里 <span class="tex">g'=0</span>。若恒为零，任选内点即可。这样就得到中值定理。特别地，若 <span class="tex">|f'|\le C</span>，则 <span class="tex">|f(b)-f(a)|\le C|b-a|</span>。这个结论对实值函数成立。向量值曲线 <span class="tex">t\mapsto(\cos t,\sin t)</span> 走完一周，首尾差是零，速度却从不为零，所以不能要求所有分量共用一个中值点。</p>
+<p><strong>为什么变上限积分求导就能取回被积函数？</strong> 设 <span class="tex">f</span> 在闭区间上连续，令 <span class="tex">A(x)=\int_a^x f(t)\,dt</span>。先用积分的区间可加性，再把常数 <span class="tex">f(x)</span> 写成一段积分的平均值。对内点 <span class="tex">x</span> 和足够小的 <span class="tex">h\ne0</span>，</p>
+<div class="tex">\frac{A(x+h)-A(x)}{h}-f(x)
+=\frac1h\int_x^{x+h}\bigl(f(t)-f(x)\bigr)\,dt.</div>
+<p>右边的绝对值至多为 <span class="tex">\sup_{|t-x|\le |h|}|f(t)-f(x)|</span>，由连续性趋于零。<span class="tex">h&lt;0</span> 时积分限和分母一起变号，估计仍成立。端点处取单侧导数。若 <span class="tex">F'=f</span>，中值定理告诉我们 <span class="tex">F-A</span> 为常数，所以 <span class="tex">\int_a^b f=F(b)-F(a)</span>。这两步分别解释了怎样造出原函数，以及为何任取一支原函数都能算定积分。</p>
+<p>还有一种直接从 Riemann 和出发的证明。设 <span class="tex">F</span> 在闭区间连续、内部可导，且 <span class="tex">F'</span> 有界并可作 Riemann 积分。把 <span class="tex">[a,b]</span> 分成小段，每一段单独使用中值定理，</p>
+<div class="tex">F(b)-F(a)=\sum_j\bigl(F(x_j)-F(x_{j-1})\bigr)
+=\sum_j F'(\xi_j)(x_j-x_{j-1}).</div>
+<p>右端是允许的取样和，网格趋零就得到 <span class="tex">\int_a^b F'</span>。这里无须假定导数连续。两种证明用的假设略有差别。</p>
+<p><strong>从一次变化到二次余项。</strong> 若 <span class="tex">f\in C^2</span>，先写 <span class="tex">f(x+h)-f(x)=\int_0^1 f'(x+th)h\,dt</span>，再对 <span class="tex">f'</span> 作同样的事。把三角形 <span class="tex">0\le s\le t\le1</span> 上的连续函数换序积分，得到</p>
+<div class="tex">f(x+h)=f(x)+f'(x)h+h^2\int_0^1(1-s)f''(x+sh)\,ds.</div>
+<p>把积分中的 <span class="tex">f''(x)</span> 单独拿出来，因 <span class="tex">\int_0^1(1-s)\,ds=1/2</span>，二阶系数就出现了。余下项除以 <span class="tex">h^2</span> 后，由 <span class="tex">f''</span> 在 <span class="tex">x</span> 处连续而趋零。第 7 章将沿一条线段使用同一个公式。</p>
+<p><strong>取极限能否穿过积分号？</strong> 若连续函数列 <span class="tex">f_n</span> 在 <span class="tex">[a,b]</span> 一致收敛到 <span class="tex">f</span>，则 <span class="tex">f</span> 连续。证明时固定一个足够大的 <span class="tex">n</span>，把 <span class="tex">|f(x)-f(y)|</span> 拆成两头的一致误差和中间的 <span class="tex">|f_n(x)-f_n(y)|</span>，各控制在 <span class="tex">\varepsilon/3</span> 内即可。于是</p>
+<div class="tex">\left|\int_a^b f_n-\int_a^b f\right|
+\le (b-a)\sup_{[a,b]}|f_n-f|\longrightarrow0.</div>
+<p>只逐点收敛会怎样？在 <span class="tex">[0,1]</span> 上画一个底为 <span class="tex">[0,1/n]</span>、顶点为 <span class="tex">(1/(2n),2n)</span> 的三角形，底外函数恒为零。任意固定点最终都取值零，每个三角形的面积却都是 <span class="tex">1</span>。这个反例在第 21 章还会用到。</p>
 <a class="target" id="sec-1-2"></a>
 <h2>1.2 多元微积分主线</h2>
 <p>本课程当前主线为：</p>
@@ -237,6 +263,7 @@ v\in\mathbb R^n,</div>
 \text{曲线/曲面积分}
 \to
 \text{Green/Gauss/Stokes}.</div>
+<p>带着一个具体问题往下走。设一块薄板占据圆盘 <span class="tex">x^2+y^2\le1</span>，温度为 <span class="tex">T(x,y)=x+2y</span>。在某点朝哪边走升温最快？若只能沿圆周走，答案怎样改变？整块板的平均温度是多少？第一个问题要让一个线性映射接收方向，第二个问题先要知道哪些方向允许，第三个问题要明确按面积还是按弧长加权。先猜一下最高温度的位置，再到第 9 章核对。</p>
 <hr>
 <a class="target" id="sec-2"></a>
 <h1>2. 欧氏空间 <span class="tex">\mathbb R^n</span> 的基础结构</h1>
@@ -253,6 +280,11 @@ v\in\mathbb R^n,</div>
 <div class="tex">q-p\in\mathbb R^n</div>
 <p>表示从点 <span class="tex">p</span> 指向点 <span class="tex">q</span> 的位移向量。</p>
 <p>虽然点与向量在这个模型中都用实数 <span class="tex">n</span> 元组表示，正文仍会在需要处明确当前对象的角色，而不把这种识别当作可任意省略说明的约定。</p>
+<p><strong>底点和速度都能写成有序数对，它们各管什么？</strong> 取 <span class="tex">p=(2,1)</span>、<span class="tex">v=(3,-2)</span>。曲线 <span class="tex">\gamma(t)=p+tv</span> 在 <span class="tex">t=0</span> 经过 <span class="tex">p</span>，速度是 <span class="tex">v</span>，而 <span class="tex">\gamma(2)=(8,-3)</span> 是两单位时间后的位置。把坐标原点平移到 <span class="tex">p</span>，同一条曲线写成 <span class="tex">tv</span>，底点的坐标变成 <span class="tex">(0,0)</span>，速度的坐标仍是 <span class="tex">(3,-2)</span>。</p>
+<p>若用 <span class="tex">V</span> 表示平移向量空间，固定 <span class="tex">p</span> 后有自然对应</p>
+<div class="tex">\iota_p:V\to T_pV,\qquad v\longmapsto
+\left.\frac{d}{dt}\right|_{t=0}(p+tv).</div>
+<p>这里 <span class="tex">T_pV</span> 收集所有经过 <span class="tex">p</span> 的曲线在该点的速度。两条曲线在 <span class="tex">p</span> 的各坐标导数相同，就代表同一速度。给定任意一条曲线，取它的坐标导数组成 <span class="tex">v</span>，直线 <span class="tex">p+tv</span> 就实现了这支速度，所以对应是满的。不同的 <span class="tex">v</span> 给出不同的坐标导数，故又是单的。坐标导数逐项相加、数乘，这个对应也就保持线性。</p>
 <a class="target" id="sec-2-2"></a>
 <h2>2.2 范数</h2>
 <p>欧氏范数定义为</p>
@@ -264,11 +296,18 @@ v\in\mathbb R^n,</div>
 <div class="tex">\|x\|=0\iff x=0,</div>
 <div class="tex">\|\lambda x\|=|\lambda|\|x\|,</div>
 <div class="tex">\|x+y\|\le\|x\|+\|y\|.</div>
+<p>前三条可以逐项代入平方根核对。三角不等式需要控制交叉项。当 <span class="tex">y\ne0</span> 时，把 <span class="tex">x</span> 中沿 <span class="tex">y</span> 的分量减去，剩下向量的长度平方非负，</p>
+<div class="tex">0\le\left\|x-\frac{\langle x,y\rangle}{\|y\|^2}y\right\|^2
+=\|x\|^2-\frac{\langle x,y\rangle^2}{\|y\|^2}.</div>
+<p>得到 <span class="tex">|\langle x,y\rangle|\le\|x\|\|y\|</span>，这就是 Cauchy–Schwarz 不等式，<span class="tex">y=0</span> 时也成立。于是 <span class="tex">\|x+y\|^2\le(\|x\|+\|y\|)^2</span>。两边非负，开平方即得所求。对非零向量，最后取等要求它们同向，反向时交叉项为负。</p>
 <a class="target" id="sec-2-3"></a>
 <h2>2.3 距离</h2>
 <p>定义</p>
 <div class="tex">d(p,q)=\|p-q\|.</div>
 <p>于是多元极限中的“趋近”全部由距离表达。</p>
+<p>从 <span class="tex">p</span> 先到 <span class="tex">q</span> 再到 <span class="tex">a</span>，三角不等式给出 <span class="tex">\|p-a\|\le\|p-q\|+\|q-a\|</span>。交换 <span class="tex">p,q</span> 再合起来，</p>
+<div class="tex">\bigl|\|p-a\|-\|q-a\|\bigr|\le\|p-q\|.</div>
+<p>这说明测量点到固定点的距离时，把测量点挪动 <span class="tex">0.01</span>，读数至多改变 <span class="tex">0.01</span>。下面证明开球是开集就靠这个估计。</p>
 <a class="target" id="sec-2-4"></a>
 <h2>2.4 点列收敛</h2>
 <p>点列</p>
@@ -277,6 +316,9 @@ v\in\mathbb R^n,</div>
 <div class="tex">\|x_k-a\|\to0.</div>
 <p>等价地，对每个坐标 <span class="tex">i</span>，</p>
 <div class="tex">(x_k)_i\to a_i.</div>
+<p>把所有坐标中误差最大的一个记作 <span class="tex">m_k=\max_i|(x_k)_i-a_i|</span>。从平方和里只保留最大项得到下界，把每项都换成最大项得到上界，</p>
+<div class="tex">m_k\le\|x_k-a\|\le\sqrt n\,m_k.</div>
+<p>若每个坐标都收敛，给定 <span class="tex">\varepsilon&gt;0</span>，第 <span class="tex">i</span> 个坐标从 <span class="tex">N_i</span> 起误差小于 <span class="tex">\varepsilon/\sqrt n</span>。取有限多个 <span class="tex">N_i</span> 的最大值，就能同时控制所有坐标。反向直接用左侧不等式。有限维在这里很关键。在平方可和的无限序列空间里，第 <span class="tex">k</span> 个位置为 <span class="tex">1</span>、其余全为 <span class="tex">0</span> 的向量 <span class="tex">e_k</span> 每个固定坐标都趋零，长度却始终是 <span class="tex">1</span>。</p>
 <hr>
 <a class="target" id="sec-3"></a>
 <h1>3. 多元极限、开集与连续性</h1>
@@ -286,6 +328,7 @@ v\in\mathbb R^n,</div>
 <div class="tex">B(a,r)
 =
 \{x\in\mathbb R^n:\|x-a\|&lt;r\}.</div>
+<p>若 <span class="tex">q\in B(a,r)</span>，距球面的余量为 <span class="tex">\eta=r-\|q-a\|&gt;0</span>。任取 <span class="tex">x</span> 满足 <span class="tex">\|x-q\|&lt;\eta</span>，就有 <span class="tex">\|x-a\|\le\|x-q\|+\|q-a\|&lt;r</span>。所以每个内点都能以自己为中心再放一个球。靠近球面时这个半径可以很小，定义并没有要求所有点共用同一个半径。</p>
 <a class="target" id="sec-3-2"></a>
 <h2>3.2 开集</h2>
 <p>集合 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，是指：</p>
@@ -293,11 +336,13 @@ v\in\mathbb R^n,</div>
 \exists r&gt;0,\quad
 B(a,r)\subseteq U.</div>
 <p>任意多个开集的并仍为开集；有限多个开集的交仍为开集。</p>
+<p>落在并集中的点至少属于其中一个开集，沿用那个开集给的半径即可。落在有限交集中的点要同时满足所有要求，把各个正半径取最小值仍然为正。若改成无限交，考虑实轴上的 <span class="tex">U_k=(-1/k,1/k)</span>。它们都开，但 <span class="tex">\bigcap_{k\ge1} U_k=\{0\}</span>，在零点放不下任何正半径开区间。</p>
 <a class="target" id="sec-3-3"></a>
 <h2>3.3 邻域</h2>
 <p>集合 <span class="tex">N\subseteq\mathbb R^n</span> 是点 <span class="tex">a</span> 的邻域，是指存在 <span class="tex">r&gt;0</span>，使得</p>
 <div class="tex">B(a,r)\subseteq N.</div>
 <p>邻域本身不要求是开集。</p>
+<p>闭区间 <span class="tex">[-1,1]</span> 是 <span class="tex">0</span> 的邻域，也是 <span class="tex">1/2</span> 的邻域，却不是 <span class="tex">1</span> 的邻域。邻域要指定中心点，开集则要求集合对自己的每个点都是邻域。特别是当函数只定义在某个集合 <span class="tex">U</span> 上时，我们只能代入 <span class="tex">U</span> 中的点，球有一部分落在 <span class="tex">U</span> 外也无妨。</p>
 <a class="target" id="sec-3-4"></a>
 <h2>3.4 多元函数极限</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span>，取聚点 <span class="tex">a\in\mathbb R^n</span> 满足每个以 <span class="tex">a</span> 为中心的开球都与 <span class="tex">U\setminus\{a\}</span> 相交，并设</p>
@@ -313,6 +358,10 @@ B(a,r)\subseteq U.</div>
 <div class="tex">0&lt;\|x-a\|&lt;\delta,</div>
 <p>就有</p>
 <div class="tex">\|F(x)-b\|&lt;\varepsilon.</div>
+<p>在上面的蕴含中，变量 <span class="tex">x</span> 取自 <span class="tex">U</span>。聚点的要求保证任意小的去心球中都有可用的输入，避免把没有输入的检验误当成对任意 <span class="tex">b</span> 都成立的极限。</p>
+<p><strong>怎样真的给出一个 <span class="tex">\delta</span>？</strong> 取 <span class="tex">F(x,y)=x^2+xy</span>，在 <span class="tex">(1,2)</span> 附近写 <span class="tex">x=1+u,y=2+v</span>，令 <span class="tex">r=\sqrt{u^2+v^2}</span>。展开得到</p>
+<div class="tex">F(1+u,2+v)-3=4u+v+u^2+uv.</div>
+<p>每个分量的绝对值都不超过 <span class="tex">r</span>，所以右边绝对值至多 <span class="tex">5r+2r^2</span>。先要求 <span class="tex">r&lt;1</span>，就可把它压到 <span class="tex">7r</span> 以内。再取 <span class="tex">\delta=\min(1,\varepsilon/7)</span>。这里先缩到固定小球，是为了把二次项也用一次项控制，最后的半径同方向无关。</p>
 <a class="target" id="sec-3-5"></a>
 <h2>3.5 路径检验的逻辑</h2>
 <p>若沿两条趋近路径得到不同极限，则多元极限不存在。</p>
@@ -324,6 +373,12 @@ B(a,r)\subseteq U.</div>
 <p>沿 <span class="tex">y=-x</span>：</p>
 <div class="tex">f(x,-x)=-\frac12.</div>
 <p>因此原点处极限不存在。</p>
+<p>把所有穿过原点的直线都试完够不够？改看</p>
+<div class="tex">g(x,y)=\frac{x^2y}{x^4+y^2},\qquad (x,y)\ne(0,0).</div>
+<p>在 <span class="tex">y=mx</span> 上，<span class="tex">m\ne0</span> 时得到 <span class="tex">mx/(x^2+m^2)\to0</span>，两条坐标轴上也恒为零。但沿 <span class="tex">y=x^2</span> 代入，分子是 <span class="tex">x^4</span>，分母是 <span class="tex">2x^4</span>，商恒为 <span class="tex">1/2</span>。这条曲线怎样找出来的？让分母中的两项同阶，<span class="tex">y^2=x^4</span> 自然提示了它。一条固定直线只考察一个固定斜率，抛物线上的斜率 <span class="tex">y/x=x</span> 会随位置趋零。</p>
+<div class="diagram"><img src="figures/dialogue-f055d56687572a54.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 405 208&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;405&quot; height=&quot;208&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;path d=&quot;M18 176H386 M160 192V16 M154 24L160 16L166 24 M378 170L386 176L378 182&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;386&quot; y=&quot;195&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;145&quot; y=&quot;20&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;y&lt;/text&gt;&lt;path d=&quot;M20 36Q160 316 300 36&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M136 200L310 26&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;path d=&quot;M124 194L344 84&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;text x=&quot;67&quot; y=&quot;31&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;y = x²&lt;/text&gt;&lt;text x=&quot;337&quot; y=&quot;26&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;y = x&lt;/text&gt;&lt;text x=&quot;351&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;y = x/2&lt;/text&gt;&lt;circle cx=&quot;160&quot; cy=&quot;176&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;174&quot; y=&quot;196&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;O&lt;/text&gt;&lt;circle cx=&quot;230&quot; cy=&quot;141&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;circle cx=&quot;195&quot; cy=&quot;167.25&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>蓝色虚线各有固定斜率。沿绿色抛物线上的点走向原点时，连接该点与原点的直线斜率却在不断改变。</p>
 <a class="target" id="sec-3-6"></a>
 <h2>3.6 连续性</h2>
 <p>设</p>
@@ -337,10 +392,13 @@ B(a,r)\subseteq U.</div>
 <div class="tex">x\in U,\qquad \|x-a\|&lt;\delta,</div>
 <p>则</p>
 <div class="tex">\|F(x)-F(a)\|&lt;\varepsilon.</div>
+<p>按第 3.4 节对极限的约定，上面的极限写法用于 <span class="tex">a</span> 同时是 <span class="tex">U</span> 的聚点时。若 <span class="tex">a</span> 孤立，直接用后一条不等式定义连续。例如 <span class="tex">U=\{0\}\cup[1,2]</span>，在 <span class="tex">a=0</span> 取 <span class="tex">\delta=1/2</span>，唯一需要检查的就是 <span class="tex">x=0</span>，所以任意定义在 <span class="tex">U</span> 上的函数在这里都连续。</p>
 <a class="target" id="sec-3-7"></a>
 <h2>3.7 序列刻画</h2>
 <p>在欧氏空间中，<span class="tex">F</span> 在 <span class="tex">a</span> 连续，当且仅当对任何点列 <span class="tex">x_k\to a</span>，都有</p>
 <div class="tex">F(x_k)\to F(a).</div>
+<p>先设 <span class="tex">F</span> 连续，且 <span class="tex">x_k\in U</span>。对给定 <span class="tex">\varepsilon</span>，由连续性选出 <span class="tex">\delta</span>，再由 <span class="tex">x_k\to a</span> 选出 <span class="tex">N</span>。当 <span class="tex">k\ge N</span> 时，<span class="tex">x_k</span> 落入这个球，因而 <span class="tex">F(x_k)</span> 落入 <span class="tex">F(a)</span> 的 <span class="tex">\varepsilon</span> 球。</p>
+<p>反向要把“不连续”变成一列具体的坏点。否定连续性的量词，得到一个固定的 <span class="tex">\varepsilon_0&gt;0</span>，不论把半径取得多小，总能找到 <span class="tex">x\in U</span> 满足 <span class="tex">\|x-a\|&lt;\delta</span> 而 <span class="tex">\|F(x)-F(a)\|\ge\varepsilon_0</span>。逐次令 <span class="tex">\delta=1/k</span> 选出 <span class="tex">x_k</span>。输入趋于 <span class="tex">a</span>，输出却始终离目标至少 <span class="tex">\varepsilon_0</span>，与序列条件矛盾。这也解释了为何反例只要找到一列坏点就够。</p>
 <hr>
 <a class="target" id="sec-4"></a>
 <h1>4. 偏导数、方向导数与全微分</h1>
@@ -360,6 +418,7 @@ B(a,r)\subseteq U.</div>
 \lim_{h\to0}
 \frac{f(a,b+h)-f(a,b)}{h}.</div>
 <p>偏导数只是把其他变量固定后得到的一元函数的普通导数。</p>
+<p>用第 3.4 节的函数 <span class="tex">f(x,y)=x^2+xy</span> 看看固定另一个变量是什么意思。在 <span class="tex">p=(1,2)</span> 先截出 <span class="tex">y=2</span> 的那条线，得到 <span class="tex">x\mapsto x^2+2x</span>，在 <span class="tex">x=1</span> 求导得 <span class="tex">4</span>。再截出 <span class="tex">x=1</span> 的线，得到 <span class="tex">y\mapsto1+y</span>，在 <span class="tex">y=2</span> 求导得 <span class="tex">1</span>。这两个数已经出现在上章展开式的 <span class="tex">4u+v</span> 里。下面要查明，知道这两个数，能不能预测斜着走的变化。</p>
 <a class="target" id="sec-4-2"></a>
 <h2>4.2 方向导数</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，设</p>
@@ -383,6 +442,9 @@ v\in\mathbb R^n.</div>
 =
 \left.\frac{d}{dt}\right|_{t=0}
 f(\gamma(t)).</div>
+<p>取 <span class="tex">v=(2,-1)</span>。令 <span class="tex">u=2t</span>，第二个坐标的增量为 <span class="tex">-t</span>，直接代入得</p>
+<div class="tex">f(1+2t,2-t)=3+7t+2t^2,\qquad D_vf(p)=7.</div>
+<p>如果用同样的方向走得快一倍，令 <span class="tex">t</span> 换成 <span class="tex">2t</span>，导数就变成 <span class="tex">14</span>。本课的方向向量携带速度大小。若要问每走一个单位长度变化多少，应当用 <span class="tex">v/\|v\|</span>，此例为 <span class="tex">7/\sqrt5</span>。这里极限取双侧，故只要原极限存在，代换参数就得到 <span class="tex">D_{cv}f(p)=cD_vf(p)</span>，负数 <span class="tex">c</span> 也适用。<span class="tex">c=0</span> 时沿常曲线导数为零。</p>
 <a class="target" id="sec-4-3"></a>
 <h2>4.3 偏导数是特殊方向导数</h2>
 <p>设标准基为</p>
@@ -391,6 +453,7 @@ f(\gamma(t)).</div>
 <div class="tex">\frac{\partial f}{\partial x_i}(p)
 =
 D_{e_i}f(p).</div>
+<p>在 <span class="tex">\mathbb R^n</span> 中，走 <span class="tex">te_i</span> 只改变第 <span class="tex">i</span> 个分量，所以两个差商逐项相同。容易在这里多走一步，想把 <span class="tex">v=\sum_i v_i e_i</span> 代进去就写出 <span class="tex">D_vf(p)=\sum_i v_i D_{e_i}f(p)</span>。我们刚证明了数乘能提出，尚未证明两个方向相加时导数也能相加。第 4.5 节会看到其中的差别。</p>
 <a class="target" id="sec-4-4"></a>
 <h2>4.4 偏导存在不推出连续</h2>
 <p>例如</p>
@@ -407,10 +470,18 @@ D_{e_i}f(p).</div>
 <div class="tex">\text{偏导存在}
 \not\Rightarrow
 \text{连续}.</div>
+<p>把 <span class="tex">y=0</span> 固定住，整个差商的分子都是零，沿另一个坐标轴也是如此。可是取 <span class="tex">p_k=(1/k,1/k)</span>，有 <span class="tex">p_k\to(0,0)</span> 且 <span class="tex">f(p_k)=1/2</span>。这正是上一章的序列判据。这里已经不能期待函数有一张能描述所有方向变化的切平面。</p>
 <a class="target" id="sec-4-5"></a>
 <h2>4.5 所有方向导数存在仍不保证可微</h2>
 <p>即使每个方向的方向导数都存在，也可能无法由一个统一的线性映射同时描述。</p>
 <p>可微性要求的是“对所有小位移统一成立的线性一阶结构”。</p>
+<p>先造一个仍然连续的例子。令 <span class="tex">f(0,0)=0</span>，其余点取 <span class="tex">f(x,y)=x^3/(x^2+y^2)</span>。因为 <span class="tex">|f(x,y)|\le |x|</span>，它在原点连续。固定 <span class="tex">v=(a,b)\ne0</span>，代入直线后约掉 <span class="tex">t</span>，</p>
+<div class="tex">D_v f(0)=\lim_{t\to0}\frac{t^3 a^3}{t^3(a^2+b^2)}=\frac{a^3}{a^2+b^2}.</div>
+<p>分别取 <span class="tex">e_1,e_2,e_1+e_2</span>，读数为 <span class="tex">1,0,1/2</span>。最后一个不等于前两个之和，找不到一个线性映射同时给出这三个数。</p>
+<p>再追问一步。如果所有方向的读数都等于零，连线性也满足了，能不能仍然失败？把第 3.5 节的 <span class="tex">g</span> 在原点补成零，令 <span class="tex">h(x,y)=xg(x,y)</span>。由 <span class="tex">2|x^2y|\le x^4+y^2</span> 得 <span class="tex">|h|\le|x|/2</span>，所以 <span class="tex">h</span> 连续。对每个固定方向，<span class="tex">h(ta,tb)/t=a\,g(ta,tb)\to0</span>。可沿 <span class="tex">(x,x^2)</span> 趋近时，</p>
+<div class="tex">\frac{|h(x,x^2)|}{\|(x,x^2)\|}
+=\frac{|x|/2}{|x|\sqrt{1+x^2}}\longrightarrow\frac12.</div>
+<p>这里失败的是误差的统一控制。沿每个固定方向可各选一个尺度，下一节的可微定义却要求一个尺度对所有方向同时有效。</p>
 <a class="target" id="sec-4-6"></a>
 <h2>4.6 Fréchet 可微的定义</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，</p>
@@ -435,12 +506,22 @@ D_{e_i}f(p).</div>
 Df(p)(h)+R(h),</div>
 <p>其中</p>
 <div class="tex">\frac{\|R(h)\|}{\|h\|}\to0.</div>
+<p>把定义里的 <span class="tex">h</span> 当成一整支位移。对 <span class="tex">f(x,y)=x^2+xy</span>，固定底点 <span class="tex">p=(1,2)</span>，现在用 <span class="tex">h=(u,v)</span>。已经算出的恒等式给出候选映射和误差，</p>
+<div class="tex">L(u,v)=4u+v,\qquad R(u,v)=u^2+uv.</div>
+<p>先检查 <span class="tex">L</span> 线性，再估计 <span class="tex">|R|\le2\|h\|^2</span>，故 <span class="tex">|R|/\|h\|\le2\|h\|\to0</span>。这就完成了可微性的证明。比如位移 <span class="tex">(0.02,-0.01)</span> 给出的一阶变化为 <span class="tex">0.07</span>，实际变化为 <span class="tex">0.0702</span>。误差的上界是 <span class="tex">0.001</span>，实际误差 <span class="tex">0.0002</span> 落在界内。</p>
+<p><strong><span class="tex">df_p</span> 的下标和括号里的向量分别是什么？</strong> 下标 <span class="tex">p</span> 固定了在哪一点取微分，<span class="tex">df_p</span> 可以接收该点的切向量。第 2.1 节的平移同构 <span class="tex">\iota_p:V\to T_pV</span> 有对偶映射</p>
+<div class="tex">\iota_p^*:T_p^*V\to V^*,\qquad \alpha\longmapsto\alpha\circ\iota_p.</div>
+<p>对标量函数，把目标的速度用实数表示，有 <span class="tex">Df(p)=\iota_p^*(df_p)</span>。所以 <span class="tex">Df(p)(h)</span> 先把位移 <span class="tex">h</span> 看成从 <span class="tex">p</span> 出发的速度，再交给 <span class="tex">df_p</span>。取另一底点 <span class="tex">(0,0)</span>，同一函数的一阶映射就变成零，即使输入的 <span class="tex">h</span> 不变。</p>
 <a class="target" id="sec-4-7"></a>
 <h2>4.7 导数的唯一性</h2>
 <p>若两个线性映射 <span class="tex">L_1,L_2</span> 都满足可微定义，则对任意固定 <span class="tex">v\neq0</span>，取 <span class="tex">h=tv</span>，可得</p>
 <div class="tex">\frac{\|(L_1-L_2)(v)\|}{\|v\|}=0.</div>
 <p>因此</p>
 <div class="tex">L_1=L_2.</div>
+<p>把分别对应 <span class="tex">L_1,L_2</span> 的余项记作 <span class="tex">R_1,R_2</span>。两份增量公式相减，再代入 <span class="tex">h=tv</span>，对 <span class="tex">t\ne0</span> 有</p>
+<div class="tex">\frac{\|(L_1-L_2)v\|}{\|v\|}
+\le\frac{\|R_1(tv)\|+\|R_2(tv)\|}{\|tv\|}.</div>
+<p>右边趋零，而左边甚至不含 <span class="tex">t</span>，所以只能恒为零。两映射在零向量处又都取零。这个证明也给了一个找导数的办法，先沿基向量确定唯一候选，再回到全部小位移检查余项。</p>
 <a class="target" id="sec-4-8"></a>
 <h2>4.8 可微推出连续</h2>
 <p>若</p>
@@ -455,6 +536,10 @@ Df(p)(h)+R(h),</div>
 <div class="tex">\boxed{
 \text{可微}\Longrightarrow\text{连续}.
 }</div>
+<p>线性项的常数 <span class="tex">C</span> 从哪里来？把 <span class="tex">h</span> 展成标准基，令 <span class="tex">A=Df(p)</span>。由三角不等式和 Cauchy–Schwarz 不等式，</p>
+<div class="tex">\|Ah\|\le\sum_j |h_j|\,\|Ae_j\|
+\le\|h\|\left(\sum_j\|Ae_j\|^2\right)^{1/2}.</div>
+<p>有限项的平方和给出可用的常数。余项在足够小的球内满足 <span class="tex">\|R(h)\|\le\|h\|</span>，于是总变化不超过 <span class="tex">(C+1)\|h\|</span>。这里只控制了与固定底点的差，尚未比较球内任意两点。</p>
 <a class="target" id="sec-4-9"></a>
 <h2>4.9 可微时的方向导数</h2>
 <p>若 <span class="tex">f</span> 在 <span class="tex">p</span> 可微，则对任意 <span class="tex">v</span>：</p>
@@ -462,6 +547,11 @@ Df(p)(h)+R(h),</div>
 <p>因此</p>
 <div class="tex">v\mapsto D_vf(p)</div>
 <p>必须是线性的。</p>
+<p>固定 <span class="tex">v\ne0</span>，由可微定义，</p>
+<div class="tex">\frac{f(p+tv)-f(p)}t=Df(p)(v)+\frac{R(tv)}t,\qquad
+\left\|\frac{R(tv)}t\right\|
+=\|v\|\frac{\|R(tv)\|}{\|tv\|}.</div>
+<p>最后一项趋零。现在才有理由把一般方向拆成各坐标方向。回看第 4.5 节的第二个例子，若它可微，所有方向的值已经迫使导数是零映射，抛物线路径又排除了这一候选。</p>
 <hr>
 <a class="target" id="sec-5"></a>
 <h1>5. Jacobian、梯度与链式法则</h1>
@@ -482,6 +572,10 @@ Df(p)(h)+R(h),</div>
 \frac{\partial F_m}{\partial x_1}(p)&amp;\cdots&amp;
 \frac{\partial F_m}{\partial x_n}(p)
 \end{pmatrix}.</div>
+<p><strong>如果函数值是向量，微分该交出什么？</strong> 取 <span class="tex">F(x,y)=(x^2+xy,x-y,xy)</span>，把三个分量的变化分别排好。在 <span class="tex">p=(1,2)</span>，</p>
+<div class="tex">J_F(p)=\begin{pmatrix}4&amp;1\\1&amp;-1\\2&amp;1\end{pmatrix},\qquad
+DF(p)(u,v)=(4u+v,u-v,2u+v).</div>
+<p>第一列是让输入沿 <span class="tex">e_1</span> 运动时三个分量各自的速度，第一行则是第一个输出分量的微分。两者回答的问题不同。代入 <span class="tex">(2,-1)</span> 得 <span class="tex">(7,3,3)</span>，这是目标空间 <span class="tex">\mathbb R^3</span> 中的一支向量。若想用一形式来写，就把 <span class="tex">(dF_1,dF_2,dF_3)</span> 看成一个向量值一形式，三项同时接收同一支输入向量。</p>
 <a class="target" id="sec-5-2"></a>
 <h2>5.2 梯度</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，设</p>
@@ -509,6 +603,8 @@ f_{x_n}(p)
 <div class="tex">D_vf(p)
 =
 \nabla f(p)\cdot v.</div>
+<p>先让 <span class="tex">v</span> 只在单位球面上变化。由 Cauchy–Schwarz 不等式，<span class="tex">D_vf(p)\le\|\nabla f(p)\|</span>。梯度非零时取 <span class="tex">v=\nabla f(p)/\|\nabla f(p)\|</span> 就达到上界，反向达到下界。若梯度为零，所有方向的一阶读数都一样，不能据此挑出唯一最快方向。对于薄板温度 <span class="tex">T=x+2y</span>，最快升温方向为 <span class="tex">(1,2)/\sqrt5</span>，单位距离的变化率为 <span class="tex">\sqrt5</span>。</p>
+<p>再换一把量长度的尺子。对同一个 <span class="tex">T</span>，规定 <span class="tex">\langle u,v\rangle_G=4u_1v_1+u_2v_2</span>。要找向量 <span class="tex">w</span> 使 <span class="tex">\langle w,v\rangle_G=v_1+2v_2</span> 对任意 <span class="tex">v</span> 成立，逐项比较得 <span class="tex">w=(1/4,2)</span>。微分仍是原来的线性泛函，但把它表示成向量时用到了所选内积。也正因为单位球变了，对“最快”的回答会变。</p>
 <a class="target" id="sec-5-3"></a>
 <h2>5.3 链式法则</h2>
 <p>设</p>
@@ -527,9 +623,16 @@ J_{g\circ f}(p)
 =
 J_g(f(p))J_f(p).
 }</div>
+<p><strong>为什么两个小误差复合后仍然够小？</strong> 设 <span class="tex">q=f(p)</span>，<span class="tex">A=Df(p)</span>，<span class="tex">B=Dg(q)</span>，并把中间层的真实位移记作 <span class="tex">w=f(p+h)-q</span>。分别写出两份可微定义，</p>
+<div class="tex">w=Ah+r(h),\qquad g(q+w)-g(q)=Bw+s(w).</div>
+<p>代入后，减掉候选的线性部分 <span class="tex">B(Ah)</span>，剩下 <span class="tex">Br(h)+s(w)</span>。第一项除以 <span class="tex">\|h\|</span> 后由线性映射有界性趋零。对第二项，上一章已给出 <span class="tex">\|w\|\le C\|h\|</span>。若 <span class="tex">w\ne0</span>，</p>
+<div class="tex">\frac{\|s(w)\|}{\|h\|}
+=\frac{\|s(w)\|}{\|w\|}\frac{\|w\|}{\|h\|}
+\le C\frac{\|s(w)\|}{\|w\|}\longrightarrow0.</div>
+<p>若 <span class="tex">w=0</span>，直接用 <span class="tex">s(0)=0</span>，无需除以零。矩阵乘法的次序也可从这里读出，先把 <span class="tex">n</span> 个输入变为 <span class="tex">m</span> 个中间分量，再变成 <span class="tex">k</span> 个输出分量。</p>
 <a class="target" id="sec-5-4"></a>
 <h2>5.4 沿曲线的链式法则</h2>
-<p>若</p>
+<p>若下列映射分别在 <span class="tex">t</span> 和 <span class="tex">\gamma(t)</span> 处可微，</p>
 <div class="tex">\gamma:\mathbb R\to\mathbb R^n,
 \qquad
 f:\mathbb R^n\to\mathbb R,</div>
@@ -541,12 +644,25 @@ Df(\gamma(t))(\gamma'(t)).</div>
 <div class="tex">\frac{d}{dt}f(\gamma(t))
 =
 \nabla f(\gamma(t))\cdot\gamma'(t).</div>
+<p>取可微曲线 <span class="tex">\gamma(t)=(1+2t,2-t+t^2)</span> 和 <span class="tex">f(x,y)=x^2+xy</span>。在 <span class="tex">t=0</span>，曲线的速度仍是 <span class="tex">(2,-1)</span>，所以复合函数的导数是 <span class="tex">4\cdot2+1\cdot(-1)=7</span>。直接展开有</p>
+<div class="tex">f(\gamma(t))=3+7t+3t^2+2t^3.</div>
+<p>这条曲线和第 4.2 节的直线弯曲程度不同，初速度相同，故一阶变化相同。</p>
 <a class="target" id="sec-5-5"></a>
 <h2>5.5 偏导连续推出可微</h2>
 <p>若各一阶偏导在某邻域中存在并在点 <span class="tex">p</span> 连续，则 <span class="tex">f</span> 在 <span class="tex">p</span> 可微。</p>
 <p>二维情形可通过分解：</p>
 <div class="tex">f(a+u,b+v)-f(a,b)</div>
 <p>为先沿 <span class="tex">x</span> 再沿 <span class="tex">y</span> 的两个增量，再使用一元中值定理证明。</p>
+<p>把折线路径真的写出来。令 <span class="tex">p=(a,b)</span>，取一个包含在定义域中的小球，使下面两段都在球里。对实值函数，先加减 <span class="tex">f(a+u,b)</span>，再分别用中值定理，得到</p>
+<div class="tex">\begin{aligned}
+f(a+u,b+v)-f(a,b)
+&amp;=u f_x(a+\theta u,b)\\
+&amp;\quad+v f_y(a+u,b+\eta v),
+\end{aligned}</div>
+<p>其中 <span class="tex">0&lt;\theta,\eta&lt;1</span>，某段长度为零时该段对应的项直接为零。减去 <span class="tex">u f_x(p)+v f_y(p)</span>。给定 <span class="tex">\varepsilon&gt;0</span>，只要 <span class="tex">\sqrt{u^2+v^2}</span> 足够小，两个中间点都足够靠近 <span class="tex">p</span>，两个偏导与在 <span class="tex">p</span> 的读数之差都小于 <span class="tex">\varepsilon</span>。总余项于是满足</p>
+<div class="tex">|R(u,v)|\le\varepsilon(|u|+|v|)\le\sqrt2\,\varepsilon\sqrt{u^2+v^2}.</div>
+<p>由于 <span class="tex">\varepsilon</span> 任意，这正是所需极限。高维时沿各轴依次走，常数换成 <span class="tex">\sqrt n</span>。向量值时逐分量证明，各分量的中值点可以不同。</p>
+<p>这个充分条件能反推吗？令 <span class="tex">f(x,y)=x^2\sin(1/x)</span>（<span class="tex">x\ne0</span>），在 <span class="tex">x=0</span> 处取零。原点处 <span class="tex">|f|\le\|(x,y)\|^2</span>，所以可微且导数为零。但 <span class="tex">x\ne0</span> 时 <span class="tex">f_x=2x\sin(1/x)-\cos(1/x)</span>，沿 <span class="tex">x=1/(2\pi n)</span> 得 <span class="tex">-1</span>，在原点不连续。</p>
 <hr>
 <a class="target" id="sec-6"></a>
 <h1>6. 高阶导数、Hessian 与多线性形式</h1>
@@ -555,8 +671,8 @@ Df(\gamma(t))(\gamma'(t)).</div>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，设标量函数</p>
 <div class="tex">f:U\to\mathbb R</div>
 <p>在所讨论邻域内具有二阶 Fréchet 导数。</p>
-<p>一阶导数可视为映射</p>
-<div class="tex">Df:\mathbb R^n\to L(\mathbb R^n,\mathbb R).</div>
+<p>必要时把 <span class="tex">U</span> 缩小到上述开邻域。一阶导数可视为映射</p>
+<div class="tex">Df:U\to L(\mathbb R^n,\mathbb R).</div>
 <p>因此二阶导数</p>
 <div class="tex">D^2f(p)=D(Df)(p)</div>
 <p>最初具有类型</p>
@@ -570,6 +686,11 @@ D^2f(p):
 \mathbb R^n\times\mathbb R^n
 \to\mathbb R.
 }</div>
+<p><strong>第一次求导给出一把量变化的尺子，第二次量谁的变化？</strong> 取 <span class="tex">f(x,y)=x^2y</span>，固定一支试验向量 <span class="tex">v=(v_1,v_2)</span>，在点 <span class="tex">p=(x,y)</span> 有</p>
+<div class="tex">Df(p)(v)=2xyv_1+x^2v_2.</div>
+<p>现在保持 <span class="tex">v</span> 不动，让底点沿 <span class="tex">u=(u_1,u_2)</span> 移动。对 <span class="tex">t\mapsto Df(p+tu)(v)</span> 在零点求导，</p>
+<div class="tex">D^2f(p)(u,v)=2yu_1v_1+2x(u_2v_1+u_1v_2).</div>
+<p>先给 <span class="tex">u</span> 就得到一个仍在等待 <span class="tex">v</span> 的线性泛函，再给 <span class="tex">v</span> 才得到数。严格说，从 <span class="tex">A\in L(V,L(V,\mathbb R))</span> 得到 <span class="tex">B(u,v)=A(u)(v)</span>，逆操作是令 <span class="tex">A(u)</span> 为函数 <span class="tex">v\mapsto B(u,v)</span>。两个操作互逆，故可以在两种写法之间切换。底点 <span class="tex">p</span> 必须留在 <span class="tex">U</span> 里，输入的方向 <span class="tex">u,v</span> 可以是整个 <span class="tex">V=\mathbb R^n</span> 里的向量。</p>
 <a class="target" id="sec-6-2"></a>
 <h2>6.2 Hessian 矩阵</h2>
 <p>在标准基下，</p>
@@ -585,6 +706,9 @@ D^2f(p):
 <div class="tex">D^2f(p)(u,v)
 =
 u^{\mathsf T}H_f(p)v.</div>
+<p>仍取 <span class="tex">f=x^2y</span>，在 <span class="tex">p=(1,2)</span> 把两支输入依次选为各对标准基，得到</p>
+<div class="tex">H_f(p)=\begin{pmatrix}4&amp;2\\2&amp;0\end{pmatrix}.</div>
+<p>令 <span class="tex">u=(1,-1),v=(2,1)</span>，先算 <span class="tex">H_f(p)v=(10,4)^{\mathsf T}</span>，再同 <span class="tex">u</span> 配对得 <span class="tex">6</span>。若两次都送入 <span class="tex">h=(s,t)</span>，则得到 <span class="tex">4s^2+4st</span>。混合项系数为 <span class="tex">4</span>，因为矩阵的两个非对角位置各贡献 <span class="tex">2st</span>。第 7 章的二次项还要整体乘 <span class="tex">1/2</span>。</p>
 <a class="target" id="sec-6-3"></a>
 <h2>6.3 混合偏导的对称性</h2>
 <p>若 <span class="tex">f\in C^2</span>，则</p>
@@ -592,6 +716,14 @@ u^{\mathsf T}H_f(p)v.</div>
 <p>因此</p>
 <div class="tex">D^2f(p)(u,v)=D^2f(p)(v,u),</div>
 <p>并且 Hessian 对称。</p>
+<p>为什么交换两个求导方向不会改变结果？在 <span class="tex">(a,b)</span> 附近画一个小矩形，取 <span class="tex">s,t&gt;0</span>。对四个角作交错和</p>
+<div class="tex">E=f(a+s,b+t)-f(a+s,b)-f(a,b+t)+f(a,b).</div>
+<p>先对横向增量使用微积分基本定理，再处理纵向差，得到</p>
+<div class="tex">E=\int_a^{a+s}\int_b^{b+t}\partial_y(\partial_x f)(x,y)\,dy\,dx.</div>
+<p>若先配纵向两条边，得到 <span class="tex">\int_b^{b+t}\int_a^{a+s}\partial_x(\partial_y f)(x,y)\,dx\,dy</span>。两次都除以 <span class="tex">st</span>。连续函数在小矩形上的平均值与角点值之差至多为矩形内的最大偏差，随矩形缩小趋零。两边都从同一个 <span class="tex">E/(st)</span> 出发，极限自然相同。这个论证不需要先假设混合偏导可交换。</p>
+<p>若只知道两个混合偏导在一点存在，试取</p>
+<div class="tex">f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}\quad ((x,y)\ne0),\qquad f(0,0)=0.</div>
+<p>在纵轴上按定义求横向导数得 <span class="tex">\partial_x f(0,y)=-y</span>，包括原点。沿横轴同理得 <span class="tex">\partial_y f(x,0)=x</span>。再求导便分别得到 <span class="tex">-1</span> 和 <span class="tex">1</span>。两个数都算得出，却不能组成一个对称的二阶全微分。</p>
 <a class="target" id="sec-6-4"></a>
 <h2>6.4 三阶导数是三线性形式</h2>
 <p>若 <span class="tex">f</span> 三次可微，则</p>
@@ -613,6 +745,9 @@ D^3f(p):
 f(p+ru+sv+tw)
 \right|_{r=s=t=0}.</div>
 <p>若 <span class="tex">f\in C^3</span>，则 <span class="tex">D^3f(p)</span> 是对称三线性形式。</p>
+<p>对第 6.1 节的二阶式再沿 <span class="tex">w</span> 改变底点，得到</p>
+<div class="tex">D^3f(p)(u,v,w)=2(u_1v_1w_2+u_1v_2w_1+u_2v_1w_1).</div>
+<p>三个加数对应让哪一支向量提供第二坐标。于是 <span class="tex">D^3f(p)(e_1,e_1,e_2)=2</span>，而 <span class="tex">D^3f(p)(e_1,e_1,e_1)=0</span>。一个只有两个自变量的函数照样可以有三阶导数。把三支向量都取成 <span class="tex">(s,t)</span> 得 <span class="tex">6s^2t</span>，除以 <span class="tex">3!</span> 恰好恢复三次项。</p>
 <a class="target" id="sec-6-5"></a>
 <h2>6.5 一般 <span class="tex">k</span> 阶导数</h2>
 <p>若</p>
@@ -622,6 +757,9 @@ f(p+ru+sv+tw)
 (\mathbb R^n)^k\to\mathbb R</div>
 <p>是 <span class="tex">k</span> 线性形式。</p>
 <p>若 <span class="tex">f\in C^k</span>，则它是对称 <span class="tex">k</span> 线性形式。</p>
+<p>高阶映射的大小也有统一的量法。对 <span class="tex">k</span> 线性形式 <span class="tex">B</span> 令</p>
+<div class="tex">\|B\|=\sup_{\|v_1\|,\ldots,\|v_k\|\le1}|B(v_1,\ldots,v_k)|.</div>
+<p>有限维中把各输入展开成标准基，有限多个系数就给出上界。把各非零输入先除以自己的长度，再逐个提出长度，便有 <span class="tex">|B(h,\ldots,h)|\le\|B\|\|h\|^k</span>。若有一个输入为零，多线性直接给出零。这条估计可以同时控制所有方向，是下面从一元公式推到多元公式的关键。</p>
 <hr>
 <a class="target" id="sec-7"></a>
 <h1>7. 多元 Taylor 公式</h1>
@@ -647,6 +785,14 @@ f(p)
 \frac12h^{\mathsf T}H_f(p)h
 +
 o(\|h\|^2).</div>
+<p><strong>沿直线用一元公式，为什么最后能得到多元的余项？</strong> 设 <span class="tex">f</span> 在 <span class="tex">p</span> 的邻域内属于 <span class="tex">C^2</span>。选一个完全落在该邻域中的小球，让 <span class="tex">h</span> 足够小使整条线段都在球里。固定这次位移，令 <span class="tex">g(t)=f(p+th)</span>，<span class="tex">0\le t\le1</span>。链式法则给出</p>
+<div class="tex">g'(t)=Df(p+th)(h),\qquad g''(t)=D^2f(p+th)(h,h).</div>
+<p>第二次求导时 <span class="tex">h</span> 固定，故没有加速度项。用第 1.1 节的积分余项，把 <span class="tex">g(1)</span> 在 <span class="tex">0</span> 处展开。减去二次多项式后，</p>
+<div class="tex">R_2(h)=\int_0^1(1-t)\bigl(D^2f(p+th)-D^2f(p)\bigr)(h,h)\,dt.</div>
+<p>由多线性形式的范数估计，</p>
+<div class="tex">\frac{|R_2(h)|}{\|h\|^2}
+\le\frac12\sup_{\|q-p\|\le\|h\|}\|D^2f(q)-D^2f(p)\|.</div>
+<p>右端由连续性趋零。这一步保证即使 <span class="tex">h</span> 每次指向不同方向，估计仍然有效。</p>
 <a class="target" id="sec-7-2"></a>
 <h2>7.2 三阶项</h2>
 <p>若三阶导数存在并满足相应条件，则</p>
@@ -661,11 +807,20 @@ Df(p)(h)
 \frac1{3!}D^3f(p)(h,h,h)
 +
 o(\|h\|^3).</div>
+<p>若 <span class="tex">f</span> 在邻域内属于 <span class="tex">C^3</span>，再对上一节中的二阶导数积一次，三阶贡献为</p>
+<div class="tex">\frac12\int_0^1(1-t)^2D^3f(p+th)(h,h,h)\,dt.</div>
+<p>其中权重来自 <span class="tex">\int_t^1(1-s)\,ds=(1-t)^2/2</span>。用 <span class="tex">D^3f(p)</span> 替出常数部分，权重积分为 <span class="tex">1/6</span>，余下部分用上一节同样的上确界估计得 <span class="tex">o(\|h\|^3)</span>。若只知道三阶范数有界 <span class="tex">\|D^3f\|\le M</span> 且满足上述积分公式，截到二阶的误差至多为 <span class="tex">M\|h\|^3/6</span>。</p>
+<p>拿 <span class="tex">f=x^2y</span> 做一次完整核算，</p>
+<div class="tex">(1+s)^2(2+t)=2+(4s+t)+(2s^2+2st)+s^2t.</div>
+<p>四组依次来自函数值、一次项、二阶形式除以 <span class="tex">2!</span>、三阶形式除以 <span class="tex">3!</span>。这是三次多项式，算到这里余项恰为零。取 <span class="tex">s=0.1,t=-0.2</span>，二次展开给出 <span class="tex">2.18</span>，精确值为 <span class="tex">2.178</span>，差正是 <span class="tex">s^2t=-0.002</span>。</p>
 <a class="target" id="sec-7-3"></a>
 <h2>7.3 奇数阶首项与极值</h2>
 <p>若在临界点 <span class="tex">p</span> 处，前 <span class="tex">k-1</span> 阶导数全为零，而第一个非零 Taylor 齐次项的阶数 <span class="tex">k</span> 为奇数，则该点不能是局部极值点。</p>
 <p>因为</p>
 <div class="tex">P_k(-h)=(-1)^kP_k(h)=-P_k(h).</div>
+<p>要保证符号真的翻转，先选一支 <span class="tex">v</span> 使 <span class="tex">P_k(v)\ne0</span>，因为首项多项式不恒为零，这样的 <span class="tex">v</span> 一定存在。若有必要把 <span class="tex">v</span> 换成 <span class="tex">-v</span>，使 <span class="tex">P_k(v)&gt;0</span>。当 <span class="tex">t&gt;0</span> 足够小时，</p>
+<div class="tex">f(p\pm tv)-f(p)=\pm t^kP_k(v)+o(t^k).</div>
+<p>两边的余项绝对值都能压到 <span class="tex">t^kP_k(v)/2</span> 以下，一边严格为正，另一边严格为负。这里默认 <span class="tex">p</span> 是内点，这样两侧都能走。若只在 <span class="tex">[0,\infty)</span> 上看 <span class="tex">x^3</span>，原点却是最小值点。</p>
 <hr>
 <a class="target" id="sec-8"></a>
 <h1>8. 多元函数的极值</h1>
@@ -674,12 +829,14 @@ o(\|h\|^3).</div>
 <p><span class="tex">p</span> 是局部极小值点，是指存在 <span class="tex">r&gt;0</span>，使得</p>
 <div class="tex">f(x)\ge f(p)</div>
 <p>对所有足够靠近 <span class="tex">p</span> 的 <span class="tex">x</span> 成立。</p>
+<p>“足够靠近”指 <span class="tex">x</span> 同时在定义域和 <span class="tex">B(p,r)</span> 里。若再要求对 <span class="tex">0&lt;\|x-p\|&lt;r</span> 的这些点都有严格不等式，就得到严格局部极小。比如 <span class="tex">f(x,y)=x^2</span> 在整条 <span class="tex">y</span> 轴上都取最小值，但每个最小值点旁边都有同值的点，所以没有一个是严格的。把定义域限制在 <span class="tex">x</span> 轴上，原点就成了严格极小值点。</p>
 <a class="target" id="sec-8-2"></a>
 <h2>8.2 Fermat 必要条件</h2>
 <p>若 <span class="tex">p</span> 是定义域内部的局部极值点，且 <span class="tex">f</span> 在 <span class="tex">p</span> 可微，则</p>
 <div class="tex">Df(p)=0.</div>
 <p>对标量函数即</p>
 <div class="tex">\nabla f(p)=0.</div>
+<p>固定任意方向 <span class="tex">v</span>，取 <span class="tex">g(t)=f(p+tv)</span>。若 <span class="tex">p</span> 是局部极小值点，正的 <span class="tex">t</span> 给出非负差商，负的 <span class="tex">t</span> 给出非正差商。两侧极限相等就只能为零。由第 4.9 节，<span class="tex">Df(p)(v)=0</span> 对所有 <span class="tex">v</span> 成立。极大值情形对 <span class="tex">-f</span> 使用同一推理。边界点可能少掉一侧，若函数不可微，左右差商也可能各有不同极限，例如 <span class="tex">|t|</span> 在零点的情形。</p>
 <a class="target" id="sec-8-3"></a>
 <h2>8.3 临界点不一定是极值点</h2>
 <p>例如</p>
@@ -687,6 +844,7 @@ o(\|h\|^3).</div>
 <p>在原点：</p>
 <div class="tex">\nabla f(0,0)=0,</div>
 <p>但沿 <span class="tex">x</span> 轴函数值为正，沿 <span class="tex">y</span> 轴函数值为负，因此原点是鞍点。</p>
+<p>反过来，只查坐标轴也可能误判。取 <span class="tex">f(x,y)=x^2+4xy+y^2</span>，沿任意一根坐标轴都在原点取严格极小，沿 <span class="tex">y=-x</span> 却得到 <span class="tex">-2x^2</span>。混合项在两条坐标轴上都消失，单看两个纯二阶偏导会漏掉它。</p>
 <a class="target" id="sec-8-4"></a>
 <h2>8.4 Hessian 判别</h2>
 <p>设 <span class="tex">p</span> 是临界点，且 <span class="tex">f\in C^2</span>。</p>
@@ -694,6 +852,10 @@ o(\|h\|^3).</div>
 <p>若 <span class="tex">H_f(p)</span> 负定，则 <span class="tex">p</span> 是严格局部极大值点。</p>
 <p>若 <span class="tex">H_f(p)</span> 不定，则 <span class="tex">p</span> 是鞍点。</p>
 <p>若 Hessian 退化，则二阶判别可能失效。</p>
+<p>设 <span class="tex">Q(v)=v^{\mathsf T}H_f(p)v</span> 正定。要让二次项压住余项，关键是给所有单位方向找到同一个正下界。单位球面紧，<span class="tex">Q</span> 连续，所以它在球面上取得最小值 <span class="tex">m</span>。由于每个单位向量上都为正，取得的最小值也严格为正。由齐次性 <span class="tex">Q(h)\ge m\|h\|^2</span>，在足够小的球内便有</p>
+<div class="tex">f(p+h)-f(p)\ge\frac m2\|h\|^2-\frac m4\|h\|^2&gt;0\qquad(h\ne0).</div>
+<p>负定时换成 <span class="tex">-f</span>。不定时各挑一条二次型为正、为负的方向，沿这两条直线分别用余项估计即可。若方向上二次项为零，就要继续看。<span class="tex">x^2+y^4</span>、<span class="tex">x^2-y^4</span>、<span class="tex">x^2</span> 在原点的 Hessian 都是 <span class="tex">\operatorname{diag}(2,0)</span>，依次给出严格极小、鞍点、非严格极小。</p>
+<p>甚至每条固定直线上都取严格极小，也可能在平面上失败。考察 <span class="tex">(y-x^2)(y-2x^2)</span>。在 <span class="tex">y=mx</span> 且 <span class="tex">m\ne0</span> 时首项为 <span class="tex">m^2x^2</span>，横轴上等于 <span class="tex">2x^4</span>，纵轴上等于 <span class="tex">y^2</span>。沿 <span class="tex">y=3x^2/2</span> 却等于 <span class="tex">-x^4/4</span>。每条直线允许的小半径不同，无法保证有一个公用的小球。</p>
 <a class="target" id="sec-8-5"></a>
 <h2>8.5 二维判别式</h2>
 <p>设</p>
@@ -714,14 +876,18 @@ f_{xx}(p)f_{yy}(p)-f_{xy}(p)^2.</div>
 <li><span class="tex">\Delta&lt;0</span>：鞍点；</li>
 <li><span class="tex">\Delta=0</span>：二阶判别不能确定。</li>
 </ul>
+<p>判别式表沿用上一节的临界点与 <span class="tex">C^2</span> 假设。记对称矩阵的三个系数为 <span class="tex">a,b,c</span>，当 <span class="tex">a\ne0</span>，配方得</p>
+<div class="tex">as^2+2bst+ct^2=a\left(s+\frac ba t\right)^2+\frac{ac-b^2}{a}t^2.</div>
+<p>两个平方的系数同号就定号，异号就不定。若 <span class="tex">a=0</span>，行列式为 <span class="tex">-b^2</span>，当 <span class="tex">b\ne0</span> 时固定 <span class="tex">t=1</span>，让 <span class="tex">s</span> 一大一小就能使 <span class="tex">2bs+c</span> 异号。若 <span class="tex">b=0</span>，沿 <span class="tex">s</span> 轴无二次信息。回到 <span class="tex">x^2+4xy+y^2</span>，行列式是 <span class="tex">4-16=-12</span>，和前面找到的两条路径相符。</p>
 <hr>
 <a class="target" id="sec-9"></a>
 <h1>9. 约束极值与 Lagrange 乘子</h1>
 <a class="target" id="sec-9-1"></a>
 <h2>9.1 约束集合</h2>
-<p>设</p>
+<p>设 <span class="tex">G:\mathbb R^n\to\mathbb R</span> 在 <span class="tex">p</span> 的邻域中属于 <span class="tex">C^1</span>，<span class="tex">c\in\mathbb R</span>，令</p>
 <div class="tex">M=\{x\in\mathbb R^n:G(x)=c\}.</div>
-<p>若 <span class="tex">DG(p)\neq0</span>，则在正则情形下 <span class="tex">M</span> 在 <span class="tex">p</span> 附近是一个光滑超曲面。</p>
+<p>若 <span class="tex">p\in M</span> 且 <span class="tex">DG(p)\neq0</span>，则 <span class="tex">M</span> 在 <span class="tex">p</span> 附近是一个 <span class="tex">C^1</span> 超曲面。若 <span class="tex">G</span> 光滑，则该超曲面也光滑。</p>
+<p>回到第 1 章的薄板。先只允许在边缘上移动，令 <span class="tex">G(x,y)=x^2+y^2</span>，<span class="tex">c=1</span>，记 <span class="tex">M=M_c</span>。在圆上 <span class="tex">\nabla G=(2x,2y)</span> 从不为零。以下讨论极值时假设目标 <span class="tex">f</span> 在所考察点可微。第 12 章会解释为何可以把正则水平集局部写成图像。</p>
 <a class="target" id="sec-9-2"></a>
 <h2>9.2 切向量的曲线刻画</h2>
 <p>若</p>
@@ -734,6 +900,10 @@ f_{xx}(p)f_{yy}(p)-f_{xy}(p)^2.</div>
 <div class="tex">v\in T_pM</div>
 <p>都可找到这样的曲线，使得</p>
 <div class="tex">\gamma'(0)=v.</div>
+<p>在单位圆上取 <span class="tex">p=(1,0)</span>，任意曲线写作 <span class="tex">\gamma(t)=(x(t),y(t))</span>。对 <span class="tex">x(t)^2+y(t)^2=1</span> 在 <span class="tex">0</span> 求导，得 <span class="tex">2x'(0)=0</span>。所以速度必须形如 <span class="tex">(0,b)</span>。反过来，给定任意 <span class="tex">b</span>，曲线 <span class="tex">(\cos bt,\sin bt)</span> 的初速度正是 <span class="tex">(0,b)</span>。注意直线 <span class="tex">p+t(0,b)</span> 在 <span class="tex">b\ne0</span> 时会立刻离开圆，能作为切向量只要求存在一条符合约束的曲线实现这个速度。</p>
+<div class="diagram"><img src="figures/dialogue-867607e55e1c8ce4.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 320 232&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;320&quot; height=&quot;232&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;path d=&quot;M20 118H298 M128 222V13&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;circle cx=&quot;128&quot; cy=&quot;118&quot; r=&quot;88&quot; stroke=&quot;#08776f&quot; fill=&quot;#08776f&quot; fill-opacity=&quot;.05&quot; stroke-width=&quot;2.4&quot;/&gt;&lt;path d=&quot;M216 15V218&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;4 4&quot;/&gt;&lt;path d=&quot;M216 118V42 M210 51L216 42L222 51&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M128 118H216&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;path d=&quot;M205 118V107H216&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;117&quot; y=&quot;136&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;O&lt;/text&gt;&lt;circle cx=&quot;216&quot; cy=&quot;118&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;249&quot; y=&quot;136&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;p = (1,0)&lt;/text&gt;&lt;text x=&quot;266&quot; y=&quot;44&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;v = (0,1)&lt;/text&gt;&lt;text x=&quot;167&quot; y=&quot;106&quot; text-anchor=&quot;middle&quot; fill=&quot;#b45309&quot;&gt;半径&lt;/text&gt;&lt;text x=&quot;251&quot; y=&quot;207&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;切线&lt;/text&gt;&lt;text x=&quot;56&quot; y=&quot;32&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;单位圆&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>蓝色箭头是初速度。沿圆走和沿切线走可以有同一支初速度，只有前者始终满足约束。</p>
 <a class="target" id="sec-9-3"></a>
 <h2>9.3 为什么约束极值时 <span class="tex">Df(p)</span> 在切空间上为零</h2>
 <p>若 <span class="tex">p</span> 是 <span class="tex">f|_M</span> 的局部极值点，任取</p>
@@ -756,6 +926,7 @@ Df(p)(v)=0
 \qquad
 \forall v\in T_pM.
 }</div>
+<p>取目标 <span class="tex">T=x+2y</span>。在 <span class="tex">p=(1,0)</span> 沿圆的正向单位速度 <span class="tex">(0,1)</span> 有 <span class="tex">DT(p)(0,1)=2</span>，可直接排除这个点。即使在真正的最高温点，沿垂直于圆的方向仍可能继续升温，但那个方向不属于允许的速度，因而没有理由要求整个 <span class="tex">DT(p)</span> 消失。</p>
 <a class="target" id="sec-9-4"></a>
 <h2>9.4 切空间与约束微分</h2>
 <p>因为沿约束曲线恒有</p>
@@ -768,6 +939,7 @@ Df(p)(v)=0
 <div class="tex">\boxed{
 T_pM=\ker DG(p).
 }</div>
+<p>若把同一个圆写成 <span class="tex">\widetilde G=(x^2+y^2-1)^2=0</span>，其微分在整个圆上都是零，核变成整个平面，而切空间仍只有一维。集合本身没有改变，改变的是定义方程的一阶信息。遇到约束梯度为零，先检查能否换一种描述，再决定怎样求极值。</p>
 <a class="target" id="sec-9-5"></a>
 <h2>9.5 Lagrange 条件</h2>
 <p>若</p>
@@ -782,6 +954,10 @@ Df(p)=\lambda DG(p).
 <div class="tex">\boxed{
 \nabla f(p)=\lambda\nabla G(p).
 }</div>
+<p><strong>为什么消掉同一个核就得到一个乘数？</strong> 记 <span class="tex">A=DG(p)</span>，<span class="tex">B=Df(p)</span>。因 <span class="tex">A</span> 为非零实值线性泛函，可选 <span class="tex">w</span> 使 <span class="tex">A(w)=1</span>。对任意 <span class="tex">v</span> 做分解</p>
+<div class="tex">v=\bigl(v-A(v)w\bigr)+A(v)w.</div>
+<p>括号内的向量属于 <span class="tex">\ker A</span>，所以 <span class="tex">B</span> 作用后只剩下 <span class="tex">B(v)=A(v)B(w)</span>。取 <span class="tex">\lambda=B(w)</span> 即可，整个推导还没有用内积。</p>
+<p>对薄板边缘，解 <span class="tex">(1,2)=2\lambda(x,y)</span> 和 <span class="tex">x^2+y^2=1</span>。由 <span class="tex">1+4=4\lambda^2</span> 得 <span class="tex">\lambda=\pm\sqrt5/2</span>，对应点为 <span class="tex">\pm(1,2)/\sqrt5</span>，温度分别为 <span class="tex">\pm\sqrt5</span>。为什么能宣布是最大最小？圆紧，连续函数必取到两端极值，且所有点正则，两个候选已经穷尽。若允许在整个闭圆盘内走，内部梯度恒非零，极值仍然在这两个边界点。</p>
 <hr>
 <a class="target" id="sec-10"></a>
 <h1>10. 逆函数定理</h1>
@@ -809,6 +985,9 @@ F\in C^1(U).</div>
 <p>这里</p>
 <div class="tex">DF(G(y)):\mathbb R^n\to\mathbb R^n</div>
 <p>是可逆线性映射，而右边的上标 <span class="tex">(-1)</span> 表示该线性映射的逆映射，不表示集合的原像。</p>
+<p><strong>一个点的导数可逆，为什么结论只说局部？</strong> 看 <span class="tex">F(s,t)=(e^s\cos t,e^s\sin t)</span>。其 Jacobian 行列式为 <span class="tex">e^{2s}</span>，在每个点都非零。但 <span class="tex">t</span> 和 <span class="tex">t+2\pi</span> 给出同一个像，所以没有定义在整个像上的单值反函数能恢复全部原像。固定 <span class="tex">(0,0)</span>，把 <span class="tex">t</span> 限制到 <span class="tex">(-\pi/2,\pi/2)</span>，像在右半平面，此时可写</p>
+<div class="tex">G(x,y)=\left(\tfrac12\log(x^2+y^2),\arctan(y/x)\right).</div>
+<p>在 <span class="tex">(1,0)</span> 有 <span class="tex">DG=I</span>，与 <span class="tex">DF(0,0)</span> 互逆。若只要求集合上的逆，条件还可以更弱，例如 <span class="tex">x\mapsto x^3</span> 全局一一对应，但反函数在零点没有有限导数。定理同时给出反函数的存在性和可微性。</p>
 <a class="target" id="sec-10-2"></a>
 <h2>10.2 标准化</h2>
 <p>令</p>
@@ -870,6 +1049,9 @@ I_{\mathbb R^n}.</div>
 <div class="tex">\boxed{
 DH(0)=I_{\mathbb R^n}.
 }</div>
+<p>为什么要先做这么多平移和复合？取一元例子 <span class="tex">F(t)=t^2</span>，在 <span class="tex">a=2</span> 附近求逆。此时 <span class="tex">b=4</span>，<span class="tex">A(h)=4h</span>，所以</p>
+<div class="tex">H(x)=\frac{(2+x)^2-4}{4}=x+\frac{x^2}{4}.</div>
+<p>求 <span class="tex">F(t)=4.4</span> 现在等价于求 <span class="tex">H(x)=0.1</span>，最后令 <span class="tex">t=2+x</span>。一般情形也一样，目标值 <span class="tex">y</span> 先送到 <span class="tex">A^{-1}(y-b)</span>，解出位移后再加回 <span class="tex">a</span>。标准化把已经会逆的线性部分消去，只剩恒等映射与非线性余项。</p>
 <a class="target" id="sec-10-3"></a>
 <h2>10.3 直接从可微定义验证 <span class="tex">DH(0)=I_{\mathbb R^n}</span></h2>
 <p>由</p>
@@ -892,6 +1074,7 @@ h+A^{-1}r(h).</div>
 \to0.</div>
 <p>故导数为 <span class="tex">\mathbb R^n</span> 上的恒等线性映射：</p>
 <div class="tex">DH(0)=I_{\mathbb R^n}.</div>
+<p>这里 <span class="tex">\|A^{-1}\|</span> 是算子范数，即在所有单位向量上取 <span class="tex">\|A^{-1}v\|</span> 的上确界。<span class="tex">A^{-1}</span> 在整个求极限过程中固定，因此即使这个常数很大，乘一个趋于零的量仍趋于零。对刚才的平方函数，标准化后的误差是 <span class="tex">h^2/4</span>，除以 <span class="tex">|h|</span> 就是 <span class="tex">|h|/4</span>。</p>
 <a class="target" id="sec-10-4"></a>
 <h2>10.4 标准情形的局部控制</h2>
 <p>在标准情形</p>
@@ -910,6 +1093,10 @@ h+A^{-1}r(h).</div>
 \le
 \frac32\|x-y\|.</div>
 <p>因此 <span class="tex">F</span> 在该小球中单射。</p>
+<p>下面的 <span class="tex">F</span> 暂指标准化后的映射，取闭球整个包含在它的定义域里。令 <span class="tex">E(x)=F(x)-x</span>。前面只估计了 <span class="tex">E(x)</span> 与 <span class="tex">E(0)</span> 的差，证明单射却要比较任意 <span class="tex">x,y</span>。取 <span class="tex">\gamma(t)=y+t(x-y)</span>，闭球的凸性保证整条线段不出界。沿线段对各分量用微积分基本定理，</p>
+<div class="tex">E(x)-E(y)=\int_0^1\bigl(DF(\gamma(t))-I\bigr)(x-y)\,dt.</div>
+<p>取范数并把算子范数的上界提出，就得到 <span class="tex">\|E(x)-E(y)\|\le\|x-y\|/2</span>。再从 <span class="tex">F(x)-F(y)=(x-y)+E(x)-E(y)</span> 用三角不等式及其反向形式得到上下界。特别地，在像上把两个输出反求回去，输入距离至多为输出距离的两倍，逆映射的连续性已经有了估计。</p>
+<p>若只知道 <span class="tex">DF(0)=I</span>，上述线段上的每个点未必都受控制。例如 <span class="tex">F(x)=x+2x^2\sin(1/x)</span>，补 <span class="tex">F(0)=0</span>，则 <span class="tex">F'(0)=1</span>，而 <span class="tex">F'(1/(2\pi n))=-1</span>。连续的一元单射在区间上必严格单调，但这里任意小区间内都有正负两种导数，故在零点附近不可能单射。</p>
 <a class="target" id="sec-10-5"></a>
 <h2>10.5 压缩映射构造局部逆</h2>
 <p>要求解</p>
@@ -926,6 +1113,15 @@ T_z(x)=x.</div>
 \frac12\|x-y\|.</div>
 <p>对足够小的 <span class="tex">z</span>，<span class="tex">T_z</span> 把闭球映入自身。</p>
 <p>由 Banach 压缩映射原理，每个足够小的 <span class="tex">z</span> 对应唯一 <span class="tex">x</span>，从而得到局部反函数。</p>
+<p><strong>“足够小”究竟多小？</strong> 因为 <span class="tex">T_z(0)=z</span>，对 <span class="tex">\|x\|\le r</span> 和 <span class="tex">\|z\|\le r/2</span> 有</p>
+<div class="tex">\|T_z(x)\|\le\|T_z(x)-T_z(0)\|+\|z\|
+\le\tfrac12 r+\tfrac12 r=r.</div>
+<p>这解释了选择闭球的第一个理由，迭代不会走出去。令 <span class="tex">x_0=0</span>，<span class="tex">x_{j+1}=T_z(x_j)</span>。每走一步，相邻两次的距离至多为上一次的一半，所以 <span class="tex">m&gt;n</span> 时，</p>
+<div class="tex">\|x_m-x_n\|\le\sum_{j=n}^{m-1}2^{-j}\|x_1-x_0\|
+\le 2^{1-n}\|z\|.</div>
+<p>这是一列 Cauchy 点列。欧氏空间完备，闭球又包含其中收敛列的极限，这就是选择闭球的第二个理由。设极限为 <span class="tex">x_*</span>，由连续性有 <span class="tex">T_z(x_*)=x_*</span>。若另有不动点，两者的距离就至多为自身的一半，只能相同。让 <span class="tex">m\to\infty</span>，上式还给出迭代误差界。</p>
+<p>在平方函数的标准化例子中取 <span class="tex">r=1</span>，因 <span class="tex">|H'(x)-1|=|x|/2</span>，条件成立。对 <span class="tex">z=0.1</span>，迭代为 <span class="tex">x_{j+1}=0.1-x_j^2/4</span>。从零出发前三次为 <span class="tex">0.1,0.0975,0.0976234375</span>，加回 <span class="tex">2</span> 后可与 <span class="tex">\sqrt{4.4}</span> 核对。</p>
+<p><strong>定理里要求开邻域，闭球怎样换回去？</strong> 取 <span class="tex">V_0=B(0,r/2)</span>，令 <span class="tex">U_0=\{x\in B(0,r):F(x)\in V_0\}</span>。这是开集。每个 <span class="tex">z\in V_0</span> 的解满足 <span class="tex">\|x_*\|\le2\|z\|&lt;r</span>，确实在开球内。所以 <span class="tex">F|_{U_0}</span> 恰好一一映到 <span class="tex">V_0</span>。对于原来的映射，再把源、目标邻域分别变回 <span class="tex">a+U_0</span> 和 <span class="tex">b+A(V_0)</span>。</p>
 <a class="target" id="sec-10-6"></a>
 <h2>10.6 反函数导数</h2>
 <p>设局部反函数为 <span class="tex">G</span>。由</p>
@@ -941,6 +1137,12 @@ DF(G(z))\circ DG(z)
 =
 I</div>
 <p>推出。</p>
+<p>要避免循环论证，先从差商证明 <span class="tex">G</span> 可微。沿用标准情形，令 <span class="tex">x=G(z)</span>，<span class="tex">h=G(z+k)-G(z)</span>。前面的下界给出 <span class="tex">\|h\|\le2\|k\|</span>，因此 <span class="tex">k\to0</span> 时 <span class="tex">h\to0</span>。又因为 <span class="tex">\|DF(x)-I\|\le1/2</span>，有 <span class="tex">\|DF(x)v\|\ge\|v\|/2</span>。同维有限维空间中单射即满射，故 <span class="tex">B=DF(x)</span> 可逆且 <span class="tex">\|B^{-1}\|\le2</span>。</p>
+<p>从 <span class="tex">F(x+h)-F(x)=k</span> 得 <span class="tex">k=Bh+r(h)</span>，于是</p>
+<div class="tex">h-B^{-1}k=-B^{-1}r(h),\qquad
+\frac{\|h-B^{-1}k\|}{\|k\|}
+\le4\,\frac{\|r(h)\|}{\|h\|}\longrightarrow0.</div>
+<p>这里 <span class="tex">k\ne0</span> 时必有 <span class="tex">h\ne0</span>。这正是 <span class="tex">DG(z)=B^{-1}</span> 的定义。逆矩阵的每个元素都能写成余子式除以非零行列式，所以取逆在可逆矩阵集合上连续。结合 <span class="tex">DF</span> 和 <span class="tex">G</span> 连续，便得到 <span class="tex">DG</span> 连续。复合回标准化之前的线性变换与平移，原映射的局部逆也属于 <span class="tex">C^1</span>，这时再用链式法则就可以放心了。</p>
 <hr>
 <a class="target" id="sec-11"></a>
 <h1>11. 隐函数定理</h1>
@@ -959,6 +1161,7 @@ I</div>
 <div class="tex">F(x,y)=0
 \iff
 y=\varphi(x).</div>
+<p>在单位圆 <span class="tex">F(x,y)=x^2+y^2-1=0</span> 上选 <span class="tex">(a,b)=(3/5,4/5)</span>。此处 <span class="tex">F_y=8/5</span>，取 <span class="tex">I=(1/2,7/10)</span>，<span class="tex">J=(0,1)</span>，便只有正支 <span class="tex">y=\sqrt{1-x^2}</span> 落在这个矩形里。若把 <span class="tex">J</span> 放大到 <span class="tex">(-2,2)</span>，负支也出现了。定理的唯一性只在选好的邻域内成立。在 <span class="tex">(1,0)</span> 处，<span class="tex">F_y=0</span>，可以改用 <span class="tex">F_x\ne0</span> 把 <span class="tex">x</span> 解成 <span class="tex">y</span> 的函数。</p>
 <a class="target" id="sec-11-2"></a>
 <h2>11.2 从逆函数定理构造隐函数</h2>
 <p>定义</p>
@@ -975,6 +1178,7 @@ F_x(x,y)&amp;F_y(x,y)
 <p>所以</p>
 <div class="tex">\det J_\Phi(a,b)=F_y(a,b)\neq0.</div>
 <p>由逆函数定理，<span class="tex">\Phi</span> 在 <span class="tex">(a,b)</span> 附近有局部反函数。</p>
+<p>为什么把 <span class="tex">x</span> 留在第一分量？若只知道 <span class="tex">F(x,y)</span>，一条等值线上的点全给出同一个数，没法判断取的是哪一点。补上 <span class="tex">x</span> 后，给定 <span class="tex">x</span> 与等值线编号 <span class="tex">v</span>，局部只剩下解 <span class="tex">F(x,y)=v</span> 的问题。新映射的输入、输出都是两维，便可以使用上章的定理。</p>
 <a class="target" id="sec-11-3"></a>
 <h2>11.3 为什么反函数可写成 <span class="tex">(u,\psi(u,v))</span></h2>
 <p>先一般写成</p>
@@ -998,6 +1202,9 @@ F(\alpha(u,v),\beta(u,v))
 =
 (u,\psi(u,v)).
 }</div>
+<p>在圆的正支附近，解 <span class="tex">u=x,\ v=x^2+y^2-1</span> 得</p>
+<div class="tex">\psi(u,v)=\sqrt{1+v-u^2}.</div>
+<p>注意第二个自变量 <span class="tex">v</span> 此刻仍在变化。让它从 <span class="tex">0</span> 变到一个小正数，就从单位圆走到半径 <span class="tex">\sqrt{1+v}</span> 的圆。逆映射一次处理了附近许多条等值线。</p>
 <a class="target" id="sec-11-4"></a>
 <h2>11.4 为什么 <span class="tex">(x,y)=\Phi^{-1}(x,0)</span></h2>
 <p>若</p>
@@ -1026,6 +1233,7 @@ F(\alpha(u,v),\beta(u,v))
 <div class="tex">\varphi(x)=\psi(x,0),</div>
 <p>即得</p>
 <div class="tex">y=\varphi(x).</div>
+<p>也要核对反向蕴含。在所选值域中把 <span class="tex">(x,0)</span> 送回去，得到 <span class="tex">(x,\psi(x,0))</span>，再作用 <span class="tex">\Phi</span> 必须回到 <span class="tex">(x,0)</span>。比较第二分量，得到 <span class="tex">F(x,\psi(x,0))=0</span>。这一步说明构造出的函数确实给出解。前面从任意解出发的计算则说明没有别的局部解。</p>
 <a class="target" id="sec-11-5"></a>
 <h2>11.5 为什么 <span class="tex">\varphi</span> 定义在一个开区间上</h2>
 <p>逆函数定理给出的值域邻域 <span class="tex">W</span> 是 <span class="tex">(a,0)</span> 的开邻域。</p>
@@ -1039,6 +1247,7 @@ F(\alpha(u,v),\beta(u,v))
 <div class="tex">I=(a-\varepsilon,a+\varepsilon).</div>
 <p>对每个 <span class="tex">x\in I</span>，<span class="tex">\Phi^{-1}(x,0)</span> 都有定义。</p>
 <p>这就是隐函数定义域是一个开区间的来源。</p>
+<p>还须让源空间也有同一个宽度的矩形。设 <span class="tex">\Phi</span> 的可逆邻域为 <span class="tex">V</span>，先取 <span class="tex">I_1\times J\subset V</span> 包含 <span class="tex">(a,b)</span>。把上面选出的 <span class="tex">I</span> 与 <span class="tex">I_1</span> 取交。由于 <span class="tex">x\mapsto\psi(x,0)</span> 连续且在 <span class="tex">a</span> 取 <span class="tex">b\in J</span>，再缩小 <span class="tex">I</span> 就能保证所有 <span class="tex">\psi(x,0)</span> 都落在 <span class="tex">J</span>。现在任取 <span class="tex">(x,y)\in I\times J</span>，源点和要用的目标点都在逆映射允许的范围内。</p>
 <a class="target" id="sec-11-6"></a>
 <h2>11.6 为什么可以对 <span class="tex">F(x,\varphi(x))=0</span> 求导</h2>
 <p>隐函数定理保证：</p>
@@ -1072,6 +1281,10 @@ F_y(x,\varphi(x))\varphi'(x)
 \frac{F_x(x,\varphi(x))}
 {F_y(x,\varphi(x))}.
 }</div>
+<p>对单位圆代入得到 <span class="tex">\varphi'=-x/\varphi</span>，在 <span class="tex">(3/5,4/5)</span> 处斜率是 <span class="tex">-3/4</span>。若还想知道弯向哪边，因正支在这里足够光滑，可以对 <span class="tex">x+\varphi\varphi'=0</span> 再求导，</p>
+<div class="tex">1+(\varphi')^2+\varphi\varphi''=0,\qquad
+\varphi''=-\frac{1}{\varphi^3}.</div>
+<p>最后一步用了 <span class="tex">x^2+\varphi^2=1</span>。得到负数，和上半圆向下弯的形状一致。</p>
 <a class="target" id="sec-11-7"></a>
 <h2>11.7 与单点解的区别</h2>
 <p>对任意给定的 <span class="tex">F,\varphi</span>，函数</p>
@@ -1086,6 +1299,7 @@ F_y(x,\varphi(x))\varphi'(x)
 <p>而</p>
 <div class="tex">F(x,\varphi(x))\equiv0</div>
 <p>是在邻域上的恒等式，可以求导。</p>
+<p>例如把水平直线 <span class="tex">y=4/5</span> 代入同一个 <span class="tex">F</span>，得到 <span class="tex">H(x)=x^2-9/25</span>。它在 <span class="tex">3/5</span> 的确为零，导数却是 <span class="tex">6/5</span>。只有跟着刚才构造出的圆弧走，纵坐标的变化才会抵消这个 <span class="tex">6/5</span>，使复合函数在整段恒为零。</p>
 <a class="target" id="sec-11-8"></a>
 <h2>11.8 多变量版本</h2>
 <p>设</p>
@@ -1094,13 +1308,13 @@ F_y(x,\varphi(x))\varphi'(x)
 y\in\mathbb R^m,</div>
 <p>以及</p>
 <div class="tex">F:\mathbb R^n\times\mathbb R^m\to\mathbb R^m.</div>
-<p>若</p>
+<p>设 <span class="tex">F</span> 在 <span class="tex">(a,b)</span> 的开邻域中属于 <span class="tex">C^1</span>。若</p>
 <div class="tex">F(a,b)=0</div>
 <p>且</p>
 <div class="tex">D_yF(a,b):\mathbb R^m\to\mathbb R^m</div>
-<p>可逆，则局部存在唯一</p>
-<div class="tex">\varphi:\mathbb R^n\to\mathbb R^m</div>
-<p>满足</p>
+<p>可逆，则存在 <span class="tex">a,b</span> 的开邻域 <span class="tex">I\subseteq\mathbb R^n</span>、<span class="tex">J\subseteq\mathbb R^m</span>，以及唯一的 <span class="tex">C^1</span> 映射</p>
+<div class="tex">\varphi:I\to J</div>
+<p>满足 <span class="tex">\varphi(a)=b</span>，且在 <span class="tex">I\times J</span> 中全部解恰为 <span class="tex">(x,\varphi(x))</span>。因此对每个 <span class="tex">x\in I</span> 都有</p>
 <div class="tex">F(x,\varphi(x))=0.</div>
 <p>其导数为</p>
 <div class="tex">\boxed{
@@ -1110,6 +1324,9 @@ D\varphi(x)
 \bigl(D_yF(x,\varphi(x))\bigr)^{-1}
 D_xF(x,\varphi(x)).
 }</div>
+<p>把自由变量保留，令 <span class="tex">\Phi(x,y)=(x,F(x,y))</span>。在 <span class="tex">(a,b)</span> 的导数是分块矩阵</p>
+<div class="tex">\begin{pmatrix}I_n&amp;0\\D_xF&amp;D_yF\end{pmatrix}.</div>
+<p>右下角可逆时，给定输出 <span class="tex">(u,v)</span>，先解第一块得到输入的第一部分为 <span class="tex">u</span>，再解第二块得到 <span class="tex">(D_yF)^{-1}(v-D_xF\,u)</span>。因此整个导数可逆。沿用二维的局部逆构造，对恒等式求导得到 <span class="tex">D_xF+D_yF\circ D\varphi=0</span>。左乘 <span class="tex">D_yF</span> 的逆映射，就得到上面的导数公式。它先把 <span class="tex">\mathbb R^n</span> 中的位移送到 <span class="tex">\mathbb R^m</span>，再由一个 <span class="tex">m</span> 阶方阵作用，乘法次序不能颠倒。例取一个自由变量 <span class="tex">x</span>，两个待解变量 <span class="tex">u,v</span>，方程为 <span class="tex">u+v=x,\ u-v=x^2</span>。把右端移到左端，<span class="tex">D_{(u,v)}F</span> 的两行为 <span class="tex">(1,1)</span> 和 <span class="tex">(1,-1)</span>，行列式为 <span class="tex">-2</span>。公式给出 <span class="tex">(u',v')=((1+2x)/2,(1-2x)/2)</span>，与直接解出 <span class="tex">u=(x+x^2)/2,\ v=(x-x^2)/2</span> 再求导一致。</p>
 <hr>
 <a class="target" id="sec-12"></a>
 <h1>12. 正则值定理与水平集</h1>
@@ -1132,6 +1349,7 @@ D_xF(x,\varphi(x)).
 =
 \{(x,y,z)\in U:x^2+y^2+z^2=R^2\},</div>
 <p>即半径为 <span class="tex">R</span> 的球面。</p>
+<p>在球面例中取 <span class="tex">R&gt;0</span>，并取 <span class="tex">U=\mathbb R^3</span>。给定一个值不必能找回唯一输入。正值对应一整个球面，零只对应原点，负值的原像为空。这三种情况恰好能用来检查下一节的量词。</p>
 <a class="target" id="sec-12-2"></a>
 <h2>12.2 正则点与正则值</h2>
 <p>设 <span class="tex">F</span> 在 <span class="tex">p</span> 可微。若</p>
@@ -1144,6 +1362,8 @@ D_xF(x,\varphi(x)).
 <div class="tex">DF(p)\neq0.</div>
 <p>借助欧氏内积，也等价于</p>
 <div class="tex">\nabla F(p)\neq0.</div>
+<p>这里 <span class="tex">DF(p)v=2p\cdot v</span>。若 <span class="tex">p\ne0</span>，给定任意实数 <span class="tex">s</span>，取 <span class="tex">v=sp/(2\|p\|^2)</span> 就得到 <span class="tex">s</span>，因此所有正值都是正则值。零值的原像有一个非正则点，所以零不是正则值。负值没有原像，按“对每个原像点”的定义也是正则值，只是没有点供我们构造坐标。</p>
+<p>一个水平集还可能同时含两种点。取 <span class="tex">F(x,y)=xy</span>，零水平集是两条坐标轴。除去交点，其余位置都是正则点。然而只要原点这一个反例，就足以否定零为正则值。</p>
 <a class="target" id="sec-12-3"></a>
 <h2>12.3 正则值定理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，并设</p>
@@ -1152,8 +1372,10 @@ D_xF(x,\varphi(x)).
 <div class="tex">M_c=\{x\in U:F(x)=c\}</div>
 <p>在每个点附近都是维数</p>
 <div class="tex">n-m</div>
-<p>的光滑子流形。</p>
+<p>的 <span class="tex">C^1</span> 子流形。</p>
 <p>这个结论本质上来自隐函数定理：满秩条件保证可以从方程组中局部解出 <span class="tex">m</span> 个变量，留下 <span class="tex">n-m</span> 个自由变量。</p>
+<p>来看两个约束同时出现的情形。取 <span class="tex">F:\mathbb R^3\to\mathbb R^2</span>，<span class="tex">F(x,y,z)=(x^2+y^2+z^2,z)</span>，<span class="tex">c=(1,0)</span>。在水平集上，Jacobian 的两行为 <span class="tex">(2x,2y,0)</span> 和 <span class="tex">(0,0,1)</span>。由于 <span class="tex">x,y</span> 不同时为零，秩始终为 <span class="tex">2</span>。在 <span class="tex">(1,0,0)</span> 附近选出 <span class="tex">x,z</span> 两列，子式为 <span class="tex">2x\ne0</span>，以 <span class="tex">y</span> 为自由变量就得到 <span class="tex">(\sqrt{1-y^2},y,0)</span>。到 <span class="tex">(0,1,0)</span> 附近换选 <span class="tex">y,z</span> 两列，仍留下一个自由变量。所选列可以随点而变，维数始终为 <span class="tex">3-2=1</span>。</p>
+<p>一般地，满射保证存在一个可逆的 <span class="tex">m</span> 阶子式。重排坐标后，把这些列所对应的变量作为第 11.8 节的待解变量，对 <span class="tex">F-c</span> 应用隐函数定理。若 <span class="tex">F</span> 只有 <span class="tex">C^1</span>，这里得到的是 <span class="tex">C^1</span> 子流形。要得到 <span class="tex">C^\infty</span> 的图像，可相应假定 <span class="tex">F</span> 光滑。</p>
 <a class="target" id="sec-12-4"></a>
 <h2>12.4 切空间为什么是核</h2>
 <p>对任意</p>
@@ -1191,6 +1413,11 @@ T_pM_c
 <p>所以</p>
 <div class="tex">\operatorname{Im}DX(u)\subseteq\ker DF(X(u)).</div>
 <p>而两边维数均为 <span class="tex">n-m</span>，故相等。</p>
+<p>把最后的维数论证换成一次直接构造。记 <span class="tex">p=X(u_0)</span>，按自由变量和待解变量把 <span class="tex">v</span> 拆为 <span class="tex">(s,t)</span>。若 <span class="tex">DF(p)v=0</span>，则</p>
+<div class="tex">D_xF(p)s+D_yF(p)t=0,\qquad
+t=-D_yF(p)^{-1}D_xF(p)s=D\varphi(u_0)s.</div>
+<p>于是 <span class="tex">\gamma(\tau)=X(u_0+\tau s)</span> 留在水平集上，且 <span class="tex">\gamma'(0)=(s,t)=v</span>。它直接实现了从核中的任意向量返回约束曲线的那一步。</p>
+<p>对半径 <span class="tex">R&gt;0</span> 的球面，若 <span class="tex">p\cdot v=0</span>，还可直接写 <span class="tex">\gamma(\tau)=R(p+\tau v)/\|p+\tau v\|</span>。分母在零点的导数为 <span class="tex">p\cdot v/R=0</span>，故初速度正好是 <span class="tex">v</span>。这条曲线与直线有相同初速度，并且每一点都满足球面约束。</p>
 <hr>
 <a class="target" id="sec-13"></a>
 <h1>13. 多重 Riemann 积分</h1>
@@ -1200,6 +1427,8 @@ T_pM_c
 <div class="tex">R=[a_1,b_1]\times\cdots\times[a_n,b_n].</div>
 <p>将每个坐标区间分别分割，得到许多小矩形 <span class="tex">R_\alpha</span>。每个小矩形的 <span class="tex">n</span> 维体积记为</p>
 <div class="tex">|R_\alpha|.</div>
+<p>以 <span class="tex">R=[0,2]\times[0,1]</span> 为例。横向在 <span class="tex">1/2</span> 处分，纵向在 <span class="tex">1/3</span> 处分。四块的面积依次为 <span class="tex">1/6,1/2,1/3,1</span>，合起来正好是 <span class="tex">2</span>。注意这个分割故意取得不均匀。在下一节里，如果给四个样本同样的权重，面积大的部分就会被低估。</p>
+<p>把分割的网格大小记为 <span class="tex">\|P\|=\max_\alpha\operatorname{diam}R_\alpha</span>，其中直径是同一小矩形内两点距离的上确界。只在水平方向切成越来越细的条带并不能使网格趋零，因为每一条仍保留整个高度。</p>
 <a class="target" id="sec-13-2"></a>
 <h2>13.2 Riemann 和</h2>
 <p>在每个 <span class="tex">R_\alpha</span> 中选择样本点 <span class="tex">\xi_\alpha</span>，定义</p>
@@ -1210,10 +1439,21 @@ T_pM_c
 <div class="tex">\iint_R f(x,y)\,dx\,dy,</div>
 <p>三维中常写</p>
 <div class="tex">\iiint_R f(x,y,z)\,dx\,dy\,dz.</div>
+<p><strong>样本点到底能不能随便选？</strong> 给定一个候选积分值 <span class="tex">I</span>，要证明对每个 <span class="tex">\varepsilon&gt;0</span>，存在 <span class="tex">\delta&gt;0</span>，对所有满足 <span class="tex">\|P\|&lt;\delta</span> 的分割和所有样本选择，都有 <span class="tex">|S(P,f)-I|&lt;\varepsilon</span>。只算一种网格的一种选点，可以猜出候选值，还需证明它不依赖选择。</p>
+<p>在单位正方形上取 <span class="tex">f(x,y)=x+y</span>，两边各等分成 <span class="tex">n</span> 份。取左下角样本，</p>
+<div class="tex">S_n=\frac1{n^2}\sum_{i,j=0}^{n-1}\frac{i+j}{n}
+=\frac{n-1}{n}.</div>
+<p>取右上角时每个样本值多 <span class="tex">2/n</span>，故得到 <span class="tex">(n+1)/n</span>。这正好是此网格的下和与上和，任取样本都夹在中间。两者趋于 <span class="tex">1</span>。下一节的可积性证明保证任意细分也得到同一个值。</p>
 <a class="target" id="sec-13-3"></a>
 <h2>13.3 连续函数为什么可积</h2>
 <p>若 <span class="tex">R</span> 是闭有界矩形，<span class="tex">f:R\to\mathbb R</span> 连续，则 <span class="tex">R</span> 紧，从而 <span class="tex">f</span> 在 <span class="tex">R</span> 上一致连续。</p>
 <p>因此给定 <span class="tex">\varepsilon&gt;0</span>，只要每个小矩形直径足够小，函数在其中的振幅都能统一控制，从而上下 Darboux 和之差趋于零。因此连续函数在闭矩形上 Riemann 可积。</p>
+<p>具体写出估计。令 <span class="tex">M_\alpha,m_\alpha</span> 为小矩形上 <span class="tex">f</span> 的上、下确界。假定 <span class="tex">|R|&gt;0</span>，一致连续性给出 <span class="tex">\delta</span>，使距离小于 <span class="tex">\delta</span> 时函数值差小于 <span class="tex">\varepsilon/(2|R|)</span>。只要 <span class="tex">\|P\|&lt;\delta</span>，</p>
+<div class="tex">U(P,f)-L(P,f)
+=\sum_\alpha(M_\alpha-m_\alpha)|R_\alpha|
+\le\frac{\varepsilon}{2|R|}\sum_\alpha|R_\alpha|
+=\frac{\varepsilon}2.</div>
+<p>为什么下和能同上和比较，哪怕它们来自不同分割？合并每条轴上的所有分点得到公共加细，原下和只会增大，原上和只会减小，加细后的下和仍不超过上和。因此所有下和的上确界不大于所有上和的下确界。上述估计又使两者的差任意小，它们只能是同一个数 <span class="tex">I</span>。每个细分上的样本和与 <span class="tex">I</span> 都在该分割的上下和之间，故误差也小于 <span class="tex">\varepsilon</span>。</p>
 <a class="target" id="sec-13-4"></a>
 <h2>13.4 一般有界区域</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span> 有界，取包含它的矩形 <span class="tex">R</span>。定义零延拓</p>
@@ -1224,12 +1464,17 @@ f(x),&amp;x\in\Omega,\\
 \end{cases}</div>
 <p>若 <span class="tex">\widetilde f</span> 在 <span class="tex">R</span> 上 Riemann 可积，则定义</p>
 <div class="tex">\int_\Omega f=\int_R\widetilde f.</div>
+<p>若另选一个更大的矩形，先沿旧矩形的各面分割，新增各块的内部函数值都为零，分界面可以用任意薄的条带覆盖，对积分没有贡献。若两个矩形互不包含，把它们一起装入第三个矩形再比较即可。以上讨论假定函数有界，以便用条带体积乘上函数的界控制误差。</p>
+<p>取 <span class="tex">f\equiv1</span>，零延拓就是示性函数 <span class="tex">\mathbf1_\Omega</span>。于是 <span class="tex">\int_R\mathbf1_\Omega</span> 同时回答了两个问题，区域能否用这种积分测量，以及能测量时它的体积是多少。</p>
 <a class="target" id="sec-13-5"></a>
 <h2>13.5 Jordan 可测集</h2>
 <p>有界集合 <span class="tex">\Omega</span> 称为 Jordan 可测，如果它的边界</p>
 <div class="tex">\partial\Omega</div>
 <p>具有 Jordan 测度零。</p>
 <p>多元微积分里常见的分片光滑区域通常属于这一类。</p>
+<p>有界集具有 Jordan 测度零，指对每个 <span class="tex">\varepsilon&gt;0</span> 都能用有限多个矩形覆盖，使体积之和小于 <span class="tex">\varepsilon</span>。例如单位正方形的对角线可以用 <span class="tex">n</span> 个边长 <span class="tex">1/n</span> 的小正方形覆盖，总面积只有 <span class="tex">1/n</span>。有限多条这样的线段仍是零面积。三角形的边界因此不会影响其面积，边界点取进来或去掉都可以。</p>
+<p>对 <span class="tex">\mathbf1_\Omega</span>，完全落在内部或外部的小块振幅为零，只有碰到边界的块可能有贡献。先把零测边界罩在总体积很小的有限个开矩形中，再把网格取得足够细，就能使所有碰到边界的小块都落在这些矩形的并里。这里用到边界紧，它离覆盖之外的闭集有正距离。</p>
+<p>反例是 <span class="tex">[0,1]^2</span> 中两个坐标都为有理数的点集。任意有内部的小矩形既含这类点又含其余点，因而每份下和都为零，每份上和都为 <span class="tex">1</span>。点集虽可数，边界却是整个正方形。第 21 章将说明允许可数覆盖后有什么变化。</p>
 <hr>
 <a class="target" id="sec-14"></a>
 <h1>14. Fubini 定理与累次积分</h1>
@@ -1249,6 +1494,12 @@ f(x),&amp;x\in\Omega,\\
 =
 \int_c^d\left(\int_a^b f(x,y)\,dx\right)dy.
 }</div>
+<p>为什么一次二重积分会变成两次一元积分？设横向区间为 <span class="tex">I_i</span>，纵向区间为 <span class="tex">J_j</span>，在各乘积小块上取上、下界 <span class="tex">M_{ij},m_{ij}</span>。先固定 <span class="tex">x\in I_i</span>。在每段 <span class="tex">J_j</span> 上积分再相加，得到</p>
+<div class="tex">\sum_j m_{ij}|J_j|
+\le \int_c^d f(x,y)\,dy
+\le \sum_j M_{ij}|J_j|.</div>
+<p>中间的函数连续，理由见下一节。于是可以在 <span class="tex">I_i</span> 上再积分，最后对 <span class="tex">i</span> 求和。左右两端分别成为整个矩形的下和与上和。网格趋零时它们趋向同一个二重积分，中间的累次积分就被确定下来。把横纵交换，论证完全一样。</p>
+<p>这里的连续性条件不能无声地换成“二重 Riemann 积分存在就能对每条截线积分”。在 <span class="tex">[0,1]^2</span> 上只在 <span class="tex">x=1/2</span> 且 <span class="tex">y</span> 有理时取 <span class="tex">1</span>，其余取零。用一条任意窄的竖带包住支集，二重积分为零。但固定 <span class="tex">x=1/2</span> 后，纵向的一元 Riemann 积分根本不存在。</p>
 <a class="target" id="sec-14-2"></a>
 <h2>14.2 内层积分先产生一个函数</h2>
 <p>固定 <span class="tex">x</span> 后，</p>
@@ -1258,6 +1509,10 @@ f(x),&amp;x\in\Omega,\\
 <p>是一个关于 <span class="tex">x</span> 的新函数。外层积分才是</p>
 <div class="tex">\int_a^b g(x)\,dx.</div>
 <p>所以累次积分必须按照“先得到一个函数，再积分”的对象类型理解。</p>
+<p>把 <span class="tex">x</span> 从 <span class="tex">x_1</span> 移到 <span class="tex">x_2</span>，整个截面函数会一起变化。由</p>
+<div class="tex">|g(x_1)-g(x_2)|
+\le(d-c)\sup_{y\in[c,d]}|f(x_1,y)-f(x_2,y)|</div>
+<p>和闭矩形上的一致连续性可知 <span class="tex">g</span> 连续。关键是右边同一个 <span class="tex">|x_1-x_2|</span> 同时管住所有 <span class="tex">y</span>。例如在 <span class="tex">[0,2]\times[0,1]</span> 取 <span class="tex">f(x,y)=xy+y^2</span>，得到 <span class="tex">g(x)=x/2+1/3</span>，再算 <span class="tex">\int_0^2g(x)\,dx=5/3</span>。倒过来先按 <span class="tex">x</span> 积，得到 <span class="tex">2y+2y^2</span>，积分值仍为 <span class="tex">5/3</span>。</p>
 <a class="target" id="sec-14-3"></a>
 <h2>14.3 非矩形区域</h2>
 <p>若</p>
@@ -1277,6 +1532,18 @@ f(x),&amp;x\in\Omega,\\
 =
 \int_c^d\int_{\gamma(y)}^{\delta(y)}f(x,y)\,dx\,dy.</div>
 <p>交换次序的本质不是交换两个符号，而是重新描述同一个集合 <span class="tex">\Omega</span>。</p>
+<p>这里先取边界函数连续、下界不超过上界、<span class="tex">f</span> 在闭区域上连续的情形。看区域 <span class="tex">0\le x\le1,\ x^2\le y\le x</span>。竖线从抛物线进入，从直线离开。换成水平线，固定 <span class="tex">y</span> 后，<span class="tex">x^2\le y</span> 给出 <span class="tex">x\le\sqrt y</span>，<span class="tex">y\le x</span> 给出左端点 <span class="tex">x=y</span>。</p>
+<div class="diagram"><img src="figures/dialogue-cb31eaea56bd9890.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 445 221&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;445&quot; height=&quot;221&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;g transform=&quot;translate(0 0)&quot;&gt;&lt;path d=&quot;M20 193H204 M30 202V22&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;205&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;y&lt;/text&gt;&lt;text x=&quot;19&quot; y=&quot;209&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;190&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;16&quot; y=&quot;40&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M30 193L190 33Q110 193 30 193Z&quot; fill=&quot;#0d9488&quot; fill-opacity=&quot;.14&quot;/&gt;&lt;path d=&quot;M30 193L190 33&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M30 193Q110 193 190 33&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.4&quot; /&gt;&lt;path d=&quot;M110 113V153&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;3.5&quot; /&gt;&lt;circle cx=&quot;110&quot; cy=&quot;113&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;circle cx=&quot;110&quot; cy=&quot;153&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;68&quot; y=&quot;103&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;y = x&lt;/text&gt;&lt;text x=&quot;137&quot; y=&quot;177&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;y = x²&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;18&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;固定 x，竖着切&lt;/text&gt;&lt;/g&gt;&lt;g transform=&quot;translate(220 0)&quot;&gt;&lt;path d=&quot;M20 193H204 M30 202V22&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;205&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;y&lt;/text&gt;&lt;text x=&quot;19&quot; y=&quot;209&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;190&quot; y=&quot;210&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;16&quot; y=&quot;40&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M30 193L190 33Q110 193 30 193Z&quot; fill=&quot;#0d9488&quot; fill-opacity=&quot;.14&quot;/&gt;&lt;path d=&quot;M30 193L190 33&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M30 193Q110 193 190 33&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.4&quot; /&gt;&lt;path d=&quot;M70 153H110&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;3.5&quot; /&gt;&lt;circle cx=&quot;70&quot; cy=&quot;153&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;circle cx=&quot;110&quot; cy=&quot;153&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;53&quot; y=&quot;139&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;x = y&lt;/text&gt;&lt;text x=&quot;148&quot; y=&quot;172&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;x = √y&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;18&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;固定 y，横着切&lt;/text&gt;&lt;/g&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>橙色线段表示内层积分的范围。左图取 <span class="tex">x=1/2</span>，右图取 <span class="tex">y=1/4</span>，两条线段都落在同一片阴影中。</p>
+<p>先用 <span class="tex">f=1</span> 核对范围，</p>
+<div class="tex">\int_0^1(x-x^2)\,dx=\frac16
+=\int_0^1(\sqrt y-y)\,dy.</div>
+<p>再看一个换序才方便算的例子。对三角形 <span class="tex">0\le x\le y\le1</span>，</p>
+<div class="tex">\int_0^1\int_x^1 e^{y^2}\,dy\,dx
+=\int_0^1\int_0^y e^{y^2}\,dx\,dy
+=\int_0^1 y e^{y^2}\,dy=\frac{e-1}{2}.</div>
+<p>内层先按 <span class="tex">x</span> 积时，函数沿整条水平线段不变，直接乘线段长 <span class="tex">y</span>。这个长度恰好补出了换元所需的因子。如果一根水平线穿过区域得到两段不相连的区间，就要分别积分，不能把中间空隙也算进去。</p>
 <hr>
 <a class="target" id="sec-15"></a>
 <h1>15. 变量替换与 Jacobian 行列式</h1>
@@ -1289,6 +1556,7 @@ f(x),&amp;x\in\Omega,\\
 <p>因此</p>
 <div class="tex">|\det A|</div>
 <p>是 <span class="tex">n</span> 维体积缩放倍数；<span class="tex">\det A</span> 的符号还记录定向是否翻转。</p>
+<p>先拆开二维矩阵 <span class="tex">A=\begin{pmatrix}2&amp;1\\0&amp;3\end{pmatrix}</span>。它先把 <span class="tex">(u,v)</span> 变成 <span class="tex">(u+v/2,v)</span>，再把两个方向分别伸长 <span class="tex">2</span> 倍和 <span class="tex">3</span> 倍。第一步是剪切，每一条水平截线只作平移，长度保持，按截线积分就知道面积不变。第二步把面积乘以 <span class="tex">6</span>，恰好是行列式。若再交换两坐标，行列式变为 <span class="tex">-6</span>，面积仍乘 <span class="tex">6</span>。可逆矩阵可以分解成剪切、伸缩、交换这些初等变换，体积倍数与行列式绝对值都按乘法复合。</p>
 <a class="target" id="sec-15-2"></a>
 <h2>15.2 非线性映射的局部体积变化</h2>
 <p>若</p>
@@ -1299,6 +1567,11 @@ f(x),&amp;x\in\Omega,\\
 D\Phi(u)(h)+o(\|h\|).</div>
 <p>所以在足够小的尺度上，<span class="tex">\Phi</span> 由线性映射 <span class="tex">D\Phi(u)</span> 控制，局部体积缩放因子为</p>
 <div class="tex">|\det D\Phi(u)|.</div>
+<p>取 <span class="tex">\Phi(u,v)=(u,uv)</span>。在 <span class="tex">(a,b)</span> 附近把增量写开，</p>
+<div class="tex">\Phi(a+s,b+t)-\Phi(a,b)=(s,bs+at)+(0,st).</div>
+<p>线性部分的行列式为 <span class="tex">a</span>。对 <span class="tex">a&gt;0</span>，把小矩形 <span class="tex">[a,a+h]\times[b,b+k]</span> 映过去，固定 <span class="tex">x=u</span> 时，纵向长度为 <span class="tex">uk</span>。所以像的实际面积为</p>
+<div class="tex">\int_a^{a+h}uk\,du=ahk+\tfrac12 h^2k.</div>
+<p>这里 <span class="tex">h,k&gt;0</span>。除以原面积 <span class="tex">hk</span> 得 <span class="tex">a+h/2</span>，极限为 <span class="tex">a</span>。有限小块上的面积还有误差，点态的一阶公式只提示了极限中的权重。要把所有块的极限合在一起，还需要下一节的变量替换定理。</p>
 <a class="target" id="sec-15-3"></a>
 <h2>15.3 变量替换公式</h2>
 <p>在适当的可微、单射和区域正则性条件下：</p>
@@ -1318,6 +1591,11 @@ f(\Phi(u))
 \frac{\partial(x,y)}{\partial(u,v)}
 \right|du\,dv.
 }</div>
+<p>本课可采用这样一组充分条件。设 <span class="tex">U</span> 为有界 Jordan 可测开集，<span class="tex">\Phi</span> 在 <span class="tex">\overline U</span> 的某个开邻域上是到其像的 <span class="tex">C^1</span> 微分同胚，<span class="tex">f</span> 在 <span class="tex">\Phi(\overline U)</span> 上连续。此时可应用上述定理。完整的一般换元定理在此引用。下面用可直接积分的变换检验它。</p>
+<p>取 <span class="tex">1&lt;u&lt;2,\ 0&lt;v&lt;1</span> 和上一节的 <span class="tex">\Phi</span>。像为 <span class="tex">1&lt;x&lt;2,\ 0&lt;y&lt;x</span>，逆映射 <span class="tex">(x,y)\mapsto(x,y/x)</span> 定义良好。取 <span class="tex">f(x,y)=y</span>，</p>
+<div class="tex">\int_1^2\int_0^x y\,dy\,dx=\frac76,\qquad
+\int_1^2\int_0^1 (uv)u\,dv\,du=\frac76.</div>
+<p>右侧第一个 <span class="tex">u</span> 来自代入函数，第二个来自面积伸缩。若一张参数图把同一片区域完整覆盖两次，直接在参数域积分就会把那片区域算两次，绝对值并不能消除重复覆盖。</p>
 <a class="target" id="sec-15-4"></a>
 <h2>15.4 极坐标</h2>
 <p>定义</p>
@@ -1334,12 +1612,20 @@ f(\Phi(u))
 <p>因此</p>
 <div class="tex">\boxed{dx\,dy=r\,dr\,d\theta.}</div>
 <p>这里的 <span class="tex">r</span> 来自 Jacobian 行列式，而不是额外约定。</p>
+<p>若 <span class="tex">0&lt;r&lt;R</span> 且 <span class="tex">0&lt;\theta&lt;2\pi</span>，每个像点有唯一参数。原点和正实轴上的接缝可以先删掉，它们的面积为零。严谨地用上一节那组条件时，可先限制 <span class="tex">\varepsilon&lt;r&lt;R</span>，<span class="tex">\varepsilon&lt;\theta&lt;2\pi-\varepsilon</span> 再令 <span class="tex">\varepsilon\downarrow0</span>。对闭圆盘上的连续函数，漏掉的小圆盘和窄扇形面积都趋于零，乘以函数上界就控制了误差。</p>
+<p>计算半径 <span class="tex">R</span> 的圆盘上到圆心距离平方的平均值。分子为</p>
+<div class="tex">\int_0^{2\pi}\int_0^R r^2\,r\,dr\,d\theta=\frac{\pi R^4}{2}.</div>
+<p>分母同样计算，把 <span class="tex">r^2</span> 换成 <span class="tex">1</span> 得 <span class="tex">\pi R^2</span>。故均值为 <span class="tex">R^2/2</span>。若把半径当作均匀分布的变量会得到 <span class="tex">R^2/3</span>，漏算的是越靠外同样厚的圆环面积越大。</p>
 <a class="target" id="sec-15-5"></a>
 <h2>15.5 柱坐标</h2>
 <p>取</p>
 <div class="tex">x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,</div>
 <p>则</p>
 <div class="tex">\boxed{dx\,dy\,dz=r\,dr\,d\theta\,dz.}</div>
+<p>第三个坐标保持不变，导数矩阵的左上角就是极坐标矩阵，右下角为 <span class="tex">1</span>，其余新增项为零。考虑抛物面 <span class="tex">z=x^2+y^2</span> 和平面 <span class="tex">z=1</span> 夹成的区域。两面在 <span class="tex">r=1</span> 相交，沿竖线从 <span class="tex">z=r^2</span> 走到 <span class="tex">1</span>。体积为</p>
+<div class="tex">\int_0^{2\pi}\int_0^1\int_{r^2}^1 r\,dz\,dr\,d\theta
+=2\pi\int_0^1(r-r^3)\,dr=\frac{\pi}{2}.</div>
+<p>也可按高度切，<span class="tex">0\le z\le1</span> 时截面半径 <span class="tex">\sqrt z</span>，面积 <span class="tex">\pi z</span>，积分得到同一结果。</p>
 <a class="target" id="sec-15-6"></a>
 <h2>15.6 球坐标</h2>
 <p>采用约定</p>
@@ -1356,6 +1642,19 @@ dx\,dy\,dz
 =
 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta.
 }</div>
+<p>这里 <span class="tex">\varphi</span> 从正 <span class="tex">z</span> 轴量起，<span class="tex">\theta</span> 绕 <span class="tex">z</span> 轴转。固定另外两个参数依次求偏导，</p>
+<div class="tex">\begin{aligned}
+\Phi_\rho&amp;=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi),\\
+\Phi_\varphi&amp;=\rho(\cos\varphi\cos\theta,\cos\varphi\sin\theta,-\sin\varphi),\\
+\Phi_\theta&amp;=\rho\sin\varphi(-\sin\theta,\cos\theta,0).
+\end{aligned}</div>
+<p>两两点乘都为零，长度依次为 <span class="tex">1,\rho,\rho\sin\varphi</span>，所以平行六面体体积是三者之积。在两极 <span class="tex">\sin\varphi=0</span>，转动方位角不改变位置，参数化在那里失去秩。像极坐标一样，可避开极轴和接缝后取极限。</p>
+<p>半径为 <span class="tex">R</span> 的球体积就分成三个一元积分的乘积，</p>
+<div class="tex">\left(\int_0^R\rho^2\,d\rho\right)
+\left(\int_0^\pi\sin\varphi\,d\varphi\right)
+\left(\int_0^{2\pi}d\theta\right)
+=\frac{R^3}{3}\cdot2\cdot2\pi=\frac{4\pi R^3}{3}.</div>
+<p>若只取 <span class="tex">\varphi\le\pi/3</span> 的圆锥内部，第二项变成 <span class="tex">1-\cos(\pi/3)=1/2</span>，所以占整个球体积的四分之一。</p>
 <hr>
 <a class="target" id="sec-16"></a>
 <h1>16. 参数曲线与曲线积分</h1>
@@ -1366,12 +1665,21 @@ dx\,dy\,dz
 <p>其速度向量为</p>
 <div class="tex">\gamma'(t)\in\mathbb R^n.</div>
 <p>若 <span class="tex">\gamma'(t)\neq0</span>，称曲线在该点正则。</p>
+<p>看 <span class="tex">\gamma(t)=(\cos t,\sin t)</span>，<span class="tex">0\le t\le2\pi</span>。位置是从圆心指向圆周的向量，速度 <span class="tex">\gamma'(t)=(-\sin t,\cos t)</span> 同它垂直，长度为 <span class="tex">1</span>。换成 <span class="tex">\widetilde\gamma(s)=\gamma(2s)</span>，<span class="tex">0\le s\le\pi</span>，轨迹和走向都不变，速度加倍。若不缩短区间，仍让 <span class="tex">s</span> 走到 <span class="tex">2\pi</span>，就绕了两圈。积分需要知道这条曲线怎样走过，单给一个点集不够。</p>
+<p>参数速度为零也未必表示轨迹有尖点。<span class="tex">\sigma(t)=(t^3,0)</span> 在零点速度为零，但它的像仍是一条直线段，换参数 <span class="tex">\tau\mapsto(\tau,0)</span> 就得到正则表示。</p>
 <a class="target" id="sec-16-2"></a>
 <h2>16.2 弧长</h2>
 <p>定义</p>
 <div class="tex">\boxed{
 L(\gamma)=\int_a^b\|\gamma'(t)\|\,dt.
 }</div>
+<p><strong>为什么这个积分等于内接折线长度的上确界？</strong> 对 <span class="tex">C^1</span> 曲线和任意分割 <span class="tex">a=t_0&lt;\cdots&lt;t_N=b</span>，记 <span class="tex">\Delta t_j=t_j-t_{j-1}</span>，<span class="tex">\Delta\gamma_j=\gamma(t_j)-\gamma(t_{j-1})</span>。由微积分基本定理，</p>
+<div class="tex">\|\Delta\gamma_j\|
+=\left\|\int_{t_{j-1}}^{t_j}\gamma'(s)\,ds\right\|
+\le\int_{t_{j-1}}^{t_j}\|\gamma'(s)\|\,ds.</div>
+<p>相加得到每条折线的长度都不超过积分。要反向逼近，给定 <span class="tex">\varepsilon&gt;0</span>，用速度在闭区间上的一致连续性把分割取得足够细，使同一段里任意两支速度相差不超过 <span class="tex">\varepsilon</span>。于是</p>
+<div class="tex">\|\Delta\gamma_j-\gamma'(t_{j-1})\Delta t_j\|\le\varepsilon\Delta t_j.</div>
+<p>反三角不等式表明折线长与速度模的左端点和相差不超过 <span class="tex">\varepsilon(b-a)</span>。后者随网格趋零收敛到积分，故折线长的上确界也不小于积分。两种弧长定义相合。对分段 <span class="tex">C^1</span> 曲线，在各段分别证明再相加即可。</p>
 <a class="target" id="sec-16-3"></a>
 <h2>16.3 标量场的曲线积分</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span>，设</p>
@@ -1390,6 +1698,9 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 <p>由上式定义；这里的 <span class="tex">ds</span> 是弧长积分记号的一部分。若希望完全使用参数 <span class="tex">t</span> 表达，则右边</p>
 <div class="tex">\int_a^b f(\gamma(t))\|\gamma'(t)\|\,dt</div>
 <p>就是完整定义，不需要把 <span class="tex">ds</span> 视为一个独立的实数变量。</p>
+<p>沿单位圆的上半圈铺一根细线，线密度为 <span class="tex">f(x,y)=1+y</span>。用 <span class="tex">\gamma(t)=(\cos t,\sin t)</span>，<span class="tex">0\le t\le\pi</span>，总质量为</p>
+<div class="tex">\int_\gamma f\,ds=\int_0^\pi(1+\sin t)\,dt=\pi+2.</div>
+<p>反向走时，参数改成 <span class="tex">\pi-t</span>，速度多出负号，取长度后负号消失。一般地，若 <span class="tex">\sigma=\gamma\circ\phi</span>，<span class="tex">\phi</span> 是两个参数区间间严格单调的 <span class="tex">C^1</span> 双射，则 <span class="tex">\|\sigma'\|=\|\gamma'(\phi)\|\,|\phi'|</span>。用一元换元公式，无论保向还是反向质量都相同。</p>
 <a class="target" id="sec-16-4"></a>
 <h2>16.4 向量场的功积分</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^n</span>，设向量场</p>
@@ -1402,6 +1713,11 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 =
 \int_a^b X(\gamma(t))\cdot\gamma'(t)\,dt.
 }</div>
+<p>在同一条上半圆上取连续向量场 <span class="tex">X(x,y)=(-y,x)</span>。此时 <span class="tex">X(\gamma(t))</span> 恰好是 <span class="tex">\gamma'(t)</span>，点积恒为 <span class="tex">1</span>，功为 <span class="tex">\pi</span>。反向走时场在同一位置没有变，速度却反向了，功变成 <span class="tex">-\pi</span>。再从同一起点 <span class="tex">(-1,0)</span> 沿直径到 <span class="tex">(1,0)</span>，场与速度始终垂直，功为零。两个端点相同，沿不同路径做的功不同。</p>
+<p>把 <span class="tex">X</span> 换成 <span class="tex">\omega=-y\,dx+x\,dy</span>，每一点的 <span class="tex">\omega_p</span> 是一个线性泛函。对任意实数 <span class="tex">\Delta t</span>，都有精确等式</p>
+<div class="tex">\omega_{\gamma(t)}\bigl(\Delta t\,\gamma'(t)\bigr)
+=\Delta t\,\omega_{\gamma(t)}(\gamma'(t)).</div>
+<p>这是固定底点后的线性性。左边的输入是一支按比例放大的切向量，通常并不等于两点的弦 <span class="tex">\gamma(t+\Delta t)-\gamma(t)</span>。第 19 章将用拉回直接定义积分，无须把两者等同。</p>
 <a class="target" id="sec-16-5"></a>
 <h2>16.5 梯度场的基本定理</h2>
 <p>若</p>
@@ -1417,6 +1733,10 @@ f(\gamma(t))\|\gamma'(t)\|\,dt.
 f(\gamma(b))-f(\gamma(a)).
 }</div>
 <p>所以保守场的曲线积分只依赖端点。</p>
+<p>这里可假定 <span class="tex">f</span> 在包含曲线的开集上为 <span class="tex">C^1</span>。若曲线分成好几段，每段的终值减初值相加，中间端点一正一负消掉，仍只剩首尾。取 <span class="tex">f(x,y)=xy</span>，则 <span class="tex">\nabla f=(y,x)</span>，从 <span class="tex">(0,0)</span> 到 <span class="tex">(1,2)</span> 应做功 <span class="tex">2</span>。沿直线 <span class="tex">(t,2t)</span> 积分得到 <span class="tex">\int_0^1 4t\,dt=2</span>。改为先沿横轴到 <span class="tex">(1,0)</span>，再竖直到 <span class="tex">(1,2)</span>，两段分别做功 <span class="tex">0</span> 和 <span class="tex">2</span>。</p>
+<p>反过来，在开且道路连通的区域内，若连续场 <span class="tex">X</span> 沿所有分段光滑路径的功只依赖端点，固定 <span class="tex">p_0</span>，令 <span class="tex">f(p)</span> 为从 <span class="tex">p_0</span> 到 <span class="tex">p</span> 的功。沿坐标轴补一小段，就有</p>
+<div class="tex">\frac{f(p+he_i)-f(p)}h=\int_0^1 X_i(p+the_i)\,dt.</div>
+<p>由连续性右端趋于 <span class="tex">X_i(p)</span>。所以 <span class="tex">f</span> 的偏导连续，第 5.5 节给出 <span class="tex">f</span> 可微并且 <span class="tex">\nabla f=X</span>。因此路径无关也能用来构造势函数。</p>
 <h3>从乘积求导到分部积分</h3>
 <h4>经典公式与边界项</h4>
 <p>**分部积分公式（integration by parts formula）**的经典形式是：</p>
@@ -1450,6 +1770,9 @@ uv\Big|_a^b.</div>
 uv\Big|_a^b
 -
 \int_a^b uv'\,dx.</div>
+<p>例如要算 <span class="tex">\int_0^1 xe^x\,dx</span>，令 <span class="tex">u=e^x</span>、<span class="tex">v=x</span>。这样把求导转到一次多项式上，剩余积分更简单，</p>
+<div class="tex">\int_0^1 xe^x\,dx=[xe^x]_0^1-\int_0^1 e^x\,dx=e-(e-1)=1.</div>
+<p>边界项在这里等于 <span class="tex">e</span>，不能略去。只有端点取值或支集条件保证它消失时，才可以只写带负号的积分。</p>
 <h5>多维形式</h5>
 <p>设 <span class="tex">\Omega\subset\mathbb R^n</span>，<span class="tex">u,v</span> 足够光滑，则</p>
 <div class="tex">\int_\Omega (\partial_i u)\,v\,dx
@@ -1459,6 +1782,7 @@ uv\Big|_a^b
 \int_\Omega u\,(\partial_i v)\,dx,</div>
 <p>其中 <span class="tex">n_i</span> 是边界外法向量的第 <span class="tex">i</span> 个分量。</p>
 <p>这实际上来自于散度定理。</p>
+<p>用第 18 章的记号，取向量场 <span class="tex">V=uv\,e_i</span>。则 <span class="tex">\operatorname{div}V=v\partial_i u+u\partial_i v</span>，而 <span class="tex">V\cdot n=uv\,n_i</span>。在有界分片光滑区域上，令 <span class="tex">u,v</span> 在闭包的邻域内为 <span class="tex">C^1</span>，应用散度定理再移项就得到上式。回到一维区间，左端外法向为 <span class="tex">-1</span>、右端为 <span class="tex">1</span>，边界项恰好是 <span class="tex">u(b)v(b)-u(a)v(a)</span>。</p>
 <h5>变分法里最常见的形式</h5>
 <p>例如</p>
 <div class="tex">\int_a^b u'(x)\,\eta'(x)\,dx.</div>
@@ -1479,6 +1803,24 @@ uv\Big|_a^b
 <p>设 <span class="tex">u</span> 是一个分布，<span class="tex">\varphi\in C_c^\infty(\Omega)</span> 是测试函数，那么分布导数定义为</p>
 <div class="tex">\langle \partial_i u,\varphi\rangle := -\langle u,\partial_i \varphi\rangle.</div>
 <p>这就是分布意义下的分部积分。</p>
+<p>若 <span class="tex">u</span> 是局部可积函数，先把它当成分布 <span class="tex">T_u</span>，即 <span class="tex">\langle T_u,\varphi\rangle=\int_\Omega u\varphi</span>。测试函数 <span class="tex">\varphi</span> 光滑，且在 <span class="tex">\Omega</span> 中有紧支集，因而在边界附近为零。若 <span class="tex">u</span> 还属于 <span class="tex">C^1</span>，经典分部积分恰给出</p>
+<div class="tex">\langle T_{\partial_i u},\varphi\rangle
+=-\int_\Omega u\,\partial_i\varphi
+=-\langle T_u,\partial_i\varphi\rangle.</div>
+<p>左端要求先对 <span class="tex">u</span> 求导，右端只需要把 <span class="tex">u</span> 与一个光滑函数配对。保留右端作为定义，就能覆盖不具备经典导数的情形，并且在光滑时与原来的导数一致。</p>
+<p><strong>退回到一维，负号究竟从哪一步来？</strong> 在开区间 <span class="tex">\Omega</span> 上，设 <span class="tex">f</span> 局部可积，令 <span class="tex">T=T_f</span>。取 <span class="tex">\varphi\in C_c^\infty(\Omega)</span>，在 <span class="tex">\Omega</span> 内选 <span class="tex">[a,b]</span> 使 <span class="tex">\operatorname{supp}\varphi\subset(a,b)</span>。先把分布作用的写法换回积分，</p>
+<div class="tex">\langle T,\varphi\rangle=\int_\Omega f(x)\varphi(x)\,dx,\qquad
+\langle T',\varphi\rangle
+=-\langle T,\varphi'\rangle
+=-\int_a^b f(x)\varphi'(x)\,dx.</div>
+<p>到这里还没有对 <span class="tex">f</span> 求导。如果再假设 <span class="tex">f\in C^1(\Omega)</span>，就能沿相反的方向做一次经典分部积分，</p>
+<div class="tex">\begin{aligned}
+-\int_a^b f\varphi'\,dx
+&amp;=-[f\varphi]_a^b+\int_a^b f'\varphi\,dx\\
+&amp;=\int_\Omega f'(x)\varphi(x)\,dx
+=\langle T_{f'},\varphi\rangle.
+\end{aligned}</div>
+<p>第一行把导数从 <span class="tex">\varphi</span> 换回 <span class="tex">f</span>，第二行用 <span class="tex">\varphi(a)=\varphi(b)=0</span>。等式对所有测试函数成立，故 <span class="tex">(T_f)'=T_{f'}</span>。这也说明为什么定义要带负号。若少写这个负号，拿 <span class="tex">f(x)=x</span> 试算，得到的将是常数 <span class="tex">-1</span> 对应的分布。</p>
 <h5>更一般的高阶导数</h5>
 <p>对多重指标 <span class="tex">\alpha</span>，</p>
 <div class="tex">\langle \partial^\alpha u,\varphi\rangle
@@ -1493,25 +1835,32 @@ uv\Big|_a^b
 <li>只在积分意义下有意义的对象</li>
 </ul>
 <p>但只要能对测试函数做作用，就可以用这个公式来定义导数。</p>
-<p>比如</p>
-<div class="tex">\langle \delta',\varphi\rangle=-\varphi'(0).</div>
 <h5>一句话理解</h5>
 <p>分布的导数不是“函数值的导数”，而是：</p>
 <p><strong>把导数从分布身上挪到测试函数上，再带一个负号。</strong></p>
-<hr>
-<div class="tex">\int_a^b u'v = [uv]_a^b - \int_a^b uv'</div>
-<p>一一对应起来讲，这样会更直观。</p>
+<p>与前面的经典公式逐项对照时，测试函数起到 <span class="tex">v</span> 的作用，紧支集条件使边界项为零。</p>
 <h4>常见推广：光滑函数乘上分布</h4>
 <p>如果 <span class="tex">f\in C^\infty</span>，那么</p>
 <div class="tex">\langle fT,\varphi\rangle = \langle T,f\varphi\rangle</div>
 <p>并且有乘积求导公式：</p>
 <div class="tex">\partial_i(fT)= (\partial_i f)T + f\,\partial_i T</div>
+<p>用测试函数验证一次乘积公式。把 <span class="tex">f\partial_i\varphi</span> 写成 <span class="tex">\partial_i(f\varphi)-(\partial_i f)\varphi</span>，就有</p>
+<div class="tex">\begin{aligned}
+\langle\partial_i(fT),\varphi\rangle
+&amp;=-\langle T,f\partial_i\varphi\rangle\\
+&amp;=\langle\partial_i T,f\varphi\rangle
++\langle T,(\partial_i f)\varphi\rangle.
+\end{aligned}</div>
+<p>要求 <span class="tex">f</span> 光滑，是为了使 <span class="tex">f\varphi</span> 仍然是测试函数。这个推理并没有定义两个任意分布之间的乘法。</p>
 <h4>一个直观例子</h4>
 <p>狄拉克分布 <span class="tex">\delta</span> 满足</p>
 <div class="tex">\langle \delta,\varphi\rangle = \varphi(0)</div>
 <p>于是它的导数 <span class="tex">\delta'</span> 满足</p>
 <div class="tex">\langle \delta',\varphi\rangle = -\varphi'(0)</div>
 <p>这也正是“把导数移到测试函数上”的结果。</p>
+<p>再取阶跃函数 <span class="tex">H(x)=\mathbf1_{(0,\infty)}(x)</span>。作为普通函数，它在零点外导数均为零。但</p>
+<div class="tex">\langle H',\varphi\rangle=-\int_0^\infty\varphi'(x)\,dx=\varphi(0).</div>
+<p>所以 <span class="tex">H'=\delta</span>。零点处单独指定的函数值不影响积分，真正贡献这一项的是左右两侧的跳跃。再用上一段乘法规则，<span class="tex">x\delta=0</span>，求导得 <span class="tex">\delta+x\delta'=0</span>，即 <span class="tex">x\delta'=-\delta</span>。直接算 <span class="tex">-(x\varphi)'(0)=-\varphi(0)</span> 也得到同一个结论。</p>
 <hr>
 <a class="target" id="sec-17"></a>
 <h1>17. 参数曲面与曲面积分</h1>
@@ -1539,6 +1888,9 @@ X_v(u,v)=DX(u,v)(e_2).</div>
 <p>若</p>
 <div class="tex">X_u\times X_v\neq0,</div>
 <p>则参数化正则。</p>
+<p>取第 15.5 节的抛物面片 <span class="tex">S</span>，用 <span class="tex">X(u,v)=(u,v,u^2+v^2)</span>，<span class="tex">u^2+v^2\le1</span>。从开邻域上的同一公式限制到闭圆盘即可。固定 <span class="tex">v</span> 改变 <span class="tex">u</span>，得到一条抛物线，其切向量为 <span class="tex">(1,0,2u)</span>。另一族坐标曲线的切向量为 <span class="tex">(0,1,2v)</span>。两者叉积为</p>
+<div class="tex">X_u\times X_v=(-2u,-2v,1).</div>
+<p>最后一个分量恒为 <span class="tex">1</span>，故处处正则。投影到前两个坐标便能恢复参数，所以这张图没有重复覆盖。</p>
 <a class="target" id="sec-17-2"></a>
 <h2>17.2 切平面</h2>
 <p>在</p>
@@ -1549,6 +1901,9 @@ T_pS
 =
 \operatorname{span}\{X_u(u_0,v_0),X_v(u_0,v_0)\}.
 }</div>
+<p>固定 <span class="tex">p=X(1/2,0)=(1/2,0,1/4)</span>。若参数曲线在该处的速度为 <span class="tex">(a,b)</span>，像曲线的速度就是 <span class="tex">aX_u+bX_v=(a,b,a)</span>。反过来，每一个这样的速度都由一条参数直线实现。于是 <span class="tex">T_pS</span> 是经过零向量的线性平面，方程为 <span class="tex">h_z=h_x</span>。画在曲面上的切平面是它平移到 <span class="tex">p</span> 后的仿射平面，</p>
+<div class="tex">z-\tfrac14=x-\tfrac12.</div>
+<p>用水平集 <span class="tex">F(x,y,z)=z-x^2-y^2=0</span> 复算，<span class="tex">DF(p)h=h_z-h_x</span>，核恰好是刚才的速度空间。</p>
 <a class="target" id="sec-17-3"></a>
 <h2>17.3 面积元</h2>
 <p>设参数增量为</p>
@@ -1562,6 +1917,10 @@ X_v(u,v)\Delta v.</div>
 <p>因此参数化诱导的面积积分权重是</p>
 <div class="tex">\|X_u(u,v)\times X_v(u,v)\|.</div>
 <p>符号 <span class="tex">dS</span> 只作为曲面面积积分的标准记号使用；其参数化定义由后面的积分公式给出。</p>
+<p>参数化的 Jacobian 有三行两列，没法直接取行列式。把两列的内积排成 Gram 矩阵 <span class="tex">G=(DX)^{\mathsf T}DX</span>，就有</p>
+<div class="tex">\det G=\|X_u\|^2\|X_v\|^2-\langle X_u,X_v\rangle^2
+=\|X_u\times X_v\|^2.</div>
+<p>第一项把两边长度相乘再平方，减去的是平行分量的贡献。若换参数 <span class="tex">X\circ\phi</span>，新矩阵为 <span class="tex">(D\phi)^{\mathsf T}G(\phi)D\phi</span>，故面积权重多出 <span class="tex">|\det D\phi|</span>。这恰好是第 15 章二维换元所需的因子，从而同一曲面片换一套一一对应的正则参数，面积不变。</p>
 <a class="target" id="sec-17-4"></a>
 <h2>17.4 标量曲面积分</h2>
 <div class="tex">\boxed{
@@ -1571,6 +1930,13 @@ X_v(u,v)\Delta v.</div>
 f(X(u,v))
 \|X_u\times X_v\|du\,dv.
 }</div>
+<p>假设参数图正则、除边界接缝外一一覆盖，且被积函数连续。先取 <span class="tex">f=1</span>，由前面算出的叉积，抛物面片的面积为</p>
+<div class="tex">\begin{aligned}
+|S|&amp;=\iint_{u^2+v^2\le1}\sqrt{1+4u^2+4v^2}\,du\,dv\\
+&amp;=2\pi\int_0^1r\sqrt{1+4r^2}\,dr
+=\frac\pi6(5\sqrt5-1).
+\end{aligned}</div>
+<p>最后令 <span class="tex">s=1+4r^2</span>。这里有两个不同的权重，平方根来自平面提升到曲面，<span class="tex">r</span> 来自平面内部改用极坐标。曲面面积大于投影面积 <span class="tex">\pi</span>，符合面片倾斜后的长度变化。</p>
 <a class="target" id="sec-17-5"></a>
 <h2>17.5 定向与通量</h2>
 <p>若选定连续单位法向量场 <span class="tex">N</span>，则曲面被定向。</p>
@@ -1589,7 +1955,9 @@ f(X(u,v))
 \iint_U
 V(X(u,v))\cdot(X_u\times X_v)\,du\,dv.
 }</div>
-<a class="target" id="sec-18"></a>
+<p>给抛物面片选向上的法向，取常向量场 <span class="tex">V=(0,0,1)</span>。场与带方向的面积向量点乘给出 <span class="tex">V\cdot(-2u,-2v,1)=1</span>，所以通量为 <span class="tex">\pi</span>。这恰好是投影圆盘的面积。曲面越陡，相同投影对应的面积越大，可是竖直场在单位法向上的分量越小，两项严格抵消。</p>
+<p>若把它当作第 15.5 节立体的下边界，内部位于抛物面上方，外法向应朝下，此时通量为 <span class="tex">-\pi</span>。上盖 <span class="tex">z=1</span> 的外法向朝上，贡献 <span class="tex">\pi</span>。总通量为零，下一章的散度定理将从场的导数给出同一个答案。
+<a id="sec-18"></a></p>
 <h1>18. Green、Gauss 与 Stokes 定理</h1>
 <a class="target" id="sec-18-1"></a>
 <h2>18.1 Green 定理</h2>
@@ -1606,6 +1974,16 @@ V(X(u,v))\cdot(X_u\times X_v)\,du\,dv.
 \frac{\partial P}{\partial y}
 \right)\,dx\,dy.
 }</div>
+<p><strong>先在矩形上证明，符号就不会记反。</strong> 令 <span class="tex">\Omega=(a,b)\times(c,d)</span>，沿边界逆时针走，区域始终在左边。下边向右、上边向左，竖边上 <span class="tex">dx=0</span>，因此</p>
+<div class="tex">\oint_{\partial\Omega}P\,dx
+=\int_a^b(P(x,c)-P(x,d))\,dx
+=-\int_a^b\int_c^d P_y(x,y)\,dy\,dx.</div>
+<p>右边向上、左边向下，横边上 <span class="tex">dy=0</span>，所以</p>
+<div class="tex">\oint_{\partial\Omega}Q\,dy
+=\int_c^d(Q(b,y)-Q(a,y))\,dy
+=\int_c^d\int_a^b Q_x(x,y)\,dx\,dy.</div>
+<p>相加并用 Fubini 定理，便得矩形情形。对上下边是函数图像的区域，第一式把 <span class="tex">c,d</span> 换成下、上边界函数即可。对左右边是图像的区域，第二式同样处理。若可有限分片作上述计算，共用边的两次走向相反，积分抵消。更一般的分段光滑简单闭曲线情形在此引用定理。</p>
+<p>取 <span class="tex">P=-y/2,\ Q=x/2</span>，被积函数 <span class="tex">Q_x-P_y=1</span>，得到用边界求面积的公式。沿椭圆 <span class="tex">(a\cos t,b\sin t)</span>，<span class="tex">a,b&gt;0</span>，有 <span class="tex">x\,dy-y\,dx=ab\,dt</span>，故面积为 <span class="tex">\pi ab</span>。若把走向反过来，线积分就给出负的面积。</p>
 <a class="target" id="sec-18-2"></a>
 <h2>18.2 二维散度形式</h2>
 <p>定义二维向量场</p>
@@ -1625,6 +2003,9 @@ V(x,y)=(P(x,y),Q(x,y)).</div>
 =
 \iint_\Omega(\operatorname{div}V)(x,y)\,dx\,dy.
 }</div>
+<p>沿正向边界的单位切向量为 <span class="tex">(x',y')/\|\gamma'\|</span>，其中撇号表示参数导数。区域在左，外法向在右，故顺时针转九十度得到 <span class="tex">n=(y',-x')/\|\gamma'\|</span>。乘上弧长权重就有</p>
+<div class="tex">V\cdot n\,ds=P\,dy-Q\,dx.</div>
+<p>对一形式 <span class="tex">-Q\,dx+P\,dy</span> 使用上一节的 Green 公式，内部正好出现 <span class="tex">P_x+Q_y</span>。在半径 <span class="tex">R</span> 的圆上取 <span class="tex">V=(x,y)</span>，它同外法向的点积为 <span class="tex">R</span>，总通量 <span class="tex">2\pi R^2</span>。内部散度为 <span class="tex">2</span>，乘圆盘面积也是 <span class="tex">2\pi R^2</span>。同一个场沿圆周的功却为零，因为它处处垂直于切向量。</p>
 <a class="target" id="sec-18-3"></a>
 <h2>18.3 三维散度</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^3</span> 是开集，并设</p>
@@ -1643,6 +2024,10 @@ V(x,y,z)=(P(x,y,z),Q(x,y,z),R(x,y,z)),</div>
 +
 \frac{\partial R}{\partial z}(x,y,z).
 }</div>
+<p>在小盒子 <span class="tex">[x,x+h]\times[y,y+k]\times[z,z+\ell]</span> 上，只看垂直于第一坐标轴的两张面。右面外法向为 <span class="tex">e_1</span>，左面为 <span class="tex">-e_1</span>，它们的合通量是</p>
+<div class="tex">\int_y^{y+k}\int_z^{z+\ell}
+\bigl(P(x+h,s,t)-P(x,s,t)\bigr)\,dt\,ds.</div>
+<p>把括号内的差写成 <span class="tex">\int_x^{x+h}P_x(r,s,t)\,dr</span>，就得到盒内 <span class="tex">P_x</span> 的体积积分。另两对面分别给出 <span class="tex">Q_y,R_z</span>。加起来再除以盒子体积，就是散度的平均值。由连续性，让三条边长都趋零，极限等于该点的散度。这给出了“单位体积净流出量”的精确定义。</p>
 <a class="target" id="sec-18-4"></a>
 <h2>18.4 Gauss 散度定理</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^3</span> 为适当区域，边界取外法向，则</p>
@@ -1652,6 +2037,11 @@ V(x,y,z)=(P(x,y,z),Q(x,y,z),R(x,y,z)),</div>
 \iiint_\Omega(\operatorname{div}V)(x,y,z)\,dx\,dy\,dz.
 }</div>
 <p>左边是总流出通量，右边是内部源汇强度的总体积积分。</p>
+<p>可取 <span class="tex">\Omega</span> 为有界、边界分片光滑的区域，<span class="tex">V</span> 在包含其闭包的开集上为 <span class="tex">C^1</span>。上一节已经证明盒子的情形。相邻盒子公共面上的外法向相反，所以拼接时共面的通量抵消。对一般曲边区域还需处理边界，此处使用定理的完整结论。</p>
+<p>回到抛物面 <span class="tex">z=x^2+y^2</span> 与上盖 <span class="tex">z=1</span> 围成的立体，取 <span class="tex">V=(0,0,z)</span>。其散度为 <span class="tex">1</span>，所以通量应等于体积 <span class="tex">\pi/2</span>。上盖直接给出 <span class="tex">\pi</span>。下方抛物面取向下的面积向量 <span class="tex">(2u,2v,-1)</span>，贡献为</p>
+<div class="tex">-\iint_{u^2+v^2\le1}(u^2+v^2)\,du\,dv
+=-2\pi\int_0^1 r^3\,dr=-\frac\pi2.</div>
+<p>两项相加正好是 <span class="tex">\pi/2</span>。若只想算开口抛物面的通量，就先补盖，算完整闭面的通量后减去盖子的贡献。</p>
 <a class="target" id="sec-18-5"></a>
 <h2>18.5 三维旋度</h2>
 <p>对上一节的 <span class="tex">C^1</span> 向量场</p>
@@ -1670,6 +2060,8 @@ V=(P,Q,R),</div>
 \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}
 \right)(x,y,z).
 }</div>
+<p>看第三个分量 <span class="tex">Q_x-P_y</span>，它正是固定 <span class="tex">z</span> 时横截面上的 Green 公式被积函数。以 <span class="tex">p</span> 为中心取一块平行于 <span class="tex">xy</span> 平面的小正方形，从正 <span class="tex">z</span> 轴看去沿逆时针走。把环流除以面积，就得到 <span class="tex">Q_x-P_y</span> 在小方形上的平均值。令边长趋零，得到旋度在 <span class="tex">e_3</span> 上的分量。按循环顺序看 <span class="tex">yz,zx</span> 平面，就得到另两项。</p>
+<p>例如刚体绕 <span class="tex">z</span> 轴以角速度 <span class="tex">\lambda</span> 旋转，速度场为 <span class="tex">V=(-\lambda y,\lambda x,0)</span>。它的散度为零，旋度为 <span class="tex">(0,0,2\lambda)</span>。半径 <span class="tex">r</span> 的水平圆周上，沿正切向的速度分量是 <span class="tex">\lambda r</span>，乘周长再除以面积，结果也是 <span class="tex">2\lambda</span>，这解释了系数 <span class="tex">2</span>。</p>
 <a class="target" id="sec-18-6"></a>
 <h2>18.6 Stokes 定理</h2>
 <p>设 <span class="tex">S</span> 是定向曲面，<span class="tex">\partial S</span> 取相容方向，则</p>
@@ -1678,6 +2070,17 @@ V=(P,Q,R),</div>
 =
 \int_S(\operatorname{curl}V)\cdot N\,dS.
 }</div>
+<p>取分片光滑、紧且有定向的曲面，<span class="tex">V</span> 在曲面的开邻域中为 <span class="tex">C^1</span>。在一张 <span class="tex">C^2</span> 正则参数图 <span class="tex">X(u,v)</span> 上，先把边界功积分拉回参数平面，令 <span class="tex">A=V(X)\cdot X_u</span>，<span class="tex">B=V(X)\cdot X_v</span>。对它们应用 Green 定理时，</p>
+<div class="tex">\begin{aligned}
+B_u-A_v
+&amp;=DV(X)(X_u)\cdot X_v-DV(X)(X_v)\cdot X_u\\
+&amp;\quad+V(X)\cdot(X_{vu}-X_{uv}).
+\end{aligned}</div>
+<p>最后一项因混合偏导相等消失。第一行中含 <span class="tex">Q_x</span> 的系数是 <span class="tex">x_u y_v-x_v y_u</span>，含 <span class="tex">P_y</span> 的系数恰为它的相反数。另两对按坐标循环排列，合起来就是 <span class="tex">(\operatorname{curl}V)(X)\cdot(X_u\times X_v)</span>。这就从平面 Green 定理得到单张图上的 Stokes 公式。多片拼合时内部边取相反方向。</p>
+<p>取向上的单位上半球和同一赤道围住的向上平圆盘。两张曲面诱导的边界走向都是从正 <span class="tex">z</span> 轴看去逆时针。令 <span class="tex">V=(-y/2,x/2,0)</span>，旋度为 <span class="tex">(0,0,1)</span>。沿赤道积分为 <span class="tex">\pi</span>，在圆盘上旋度通量等于面积 <span class="tex">\pi</span>。在半球上用球坐标也可验算，</p>
+<div class="tex">\int_0^{2\pi}\int_0^{\pi/2}
+\cos\varphi\sin\varphi\,d\varphi\,d\theta=\pi.</div>
+<p>换曲面时要同时检查边界方向和场的定义域。若场在圆盘中心有奇点，即使边界上的积分存在，也不能直接在整张圆盘上应用定理。</p>
 <a class="target" id="sec-18-7"></a>
 <h2>18.7 三个定理的共同结构</h2>
 <p>Green、Gauss 与 Stokes 都是在表达：</p>
@@ -1687,6 +2090,7 @@ V=(P,Q,R),</div>
 \text{内部导数的积分}.
 }</div>
 <p>这一结构将在微分形式中统一为广义 Stokes 定理。</p>
+<p>做题时先辨认被积对象。若沿闭曲线给出切向做功，平面问题可找 <span class="tex">Q_x-P_y</span>，空间问题可选一张有相同定向边界的曲面算旋度通量。若给出闭曲面上的向外通量，则找散度。若给的只是一般标量面积积分，还要先找出能产生这个被积函数的场，不能仅凭积分区域有边界就直接套公式。</p>
 <hr>
 <a class="target" id="sec-19"></a>
 <h1>19. 微分形式与广义 Stokes 定理</h1>
@@ -1701,6 +2105,11 @@ V=(P,Q,R),</div>
 <div class="tex">v=(v^1,\dots,v^n),</div>
 <p>则</p>
 <div class="tex">\omega_p(v)=\sum_i a_i(p)v^i.</div>
+<p>在 <span class="tex">p=(2,1)</span> 取 <span class="tex">\omega=x\,dy-y\,dx</span>。它在这个点是规则 <span class="tex">(a,b)\mapsto2b-a</span>，对速度 <span class="tex">(3,-2)</span> 的读数是 <span class="tex">-7</span>。换一个点，系数跟着变。给定参数曲线 <span class="tex">\gamma:[a,b]\to\mathbb R^n</span>，在参数区间的 <span class="tex">t</span> 处取一支切向量 <span class="tex">c\,\partial_t</span>，切映射把它送到 <span class="tex">c\gamma'(t)</span>。所以拉回一形式满足</p>
+<div class="tex">(\gamma^*\omega)_t(c\,\partial_t)
+=\omega_{\gamma(t)}(c\gamma'(t))
+=c\,\omega_{\gamma(t)}(\gamma'(t)).</div>
+<p>由于 <span class="tex">dt(c\,\partial_t)=c</span>，这就确定了 <span class="tex">\gamma^*\omega=\omega_{\gamma(t)}(\gamma'(t))\,dt</span>。定义 <span class="tex">\int_\gamma\omega=\int_a^b\gamma^*\omega</span>，即对这个系数作普通定积分。从切向量到积分系数只用到了切映射和线性泛函，完全不必选内积。若再给定欧氏内积，才可以把系数组成向量场，读成第 16 章的功积分。</p>
 <a class="target" id="sec-19-2"></a>
 <h2>19.2 外积</h2>
 <p>基本一形式满足</p>
@@ -1708,6 +2117,11 @@ V=(P,Q,R),</div>
 <p>特别地，</p>
 <div class="tex">dx^i\wedge dx^i=0.</div>
 <p>一般的 <span class="tex">k</span>-形式是逐点给出的反对称 <span class="tex">k</span> 线性形式。</p>
+<p>给两支一形式 <span class="tex">\alpha,\beta</span>，外积在一对向量上的取值是</p>
+<div class="tex">(\alpha\wedge\beta)(u,v)=
+\begin{vmatrix}\alpha(u)&amp;\alpha(v)\\\beta(u)&amp;\beta(v)\end{vmatrix}.</div>
+<p>取 <span class="tex">\alpha=dx,\beta=dy</span>，<span class="tex">u=(2,1)</span>，<span class="tex">v=(-1,3)</span>，得到 <span class="tex">2\cdot3-(-1)\cdot1=7</span>。交换两支向量，平行四边形仍是同一块，读数变为 <span class="tex">-7</span>。这就是有向面积。一般地，<span class="tex">k</span> 个一形式的外积在 <span class="tex">k</span> 支向量上给出的值就是所有配对组成的 <span class="tex">k</span> 阶行列式。</p>
+<p>若 <span class="tex">X(u,v)</span> 参数化空间中的一片曲面，拉回 <span class="tex">dx\wedge dy</span> 后系数为 <span class="tex">x_u y_v-x_v y_u</span>，正是面积向量的第三个分量。它记录的是向 <span class="tex">xy</span> 平面投影的有向面积，不能直接替代标量曲面积分里的面积权重。</p>
 <a class="target" id="sec-19-3"></a>
 <h2>19.3 外微分</h2>
 <p>对标量函数 <span class="tex">f</span>：</p>
@@ -1720,6 +2134,10 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 <div class="tex">d\omega=\sum_i da_i\wedge dx^i.</div>
 <p>外微分满足</p>
 <div class="tex">\boxed{d(d\omega)=0.}</div>
+<p>对光滑形式，先把每一项写成 <span class="tex">a_I\,dx^{i_1}\wedge\cdots\wedge dx^{i_k}</span>，对系数求微分后放到最左边，再逐项相加。为什么做两次就为零？对 <span class="tex">C^2</span> 函数，</p>
+<div class="tex">d(df)=\sum_{i,j}\partial_j\partial_i f\,dx^j\wedge dx^i.</div>
+<p>对角项自己为零，交换 <span class="tex">i,j</span> 后系数相同，外积却反号，所以其余项两两抵消。一般形式只需在每一项右边保留原有的坐标外积，同样的消去仍然成立。</p>
+<p>对于向量值函数 <span class="tex">F=(F_1,\ldots,F_m)</span>，<span class="tex">dF</span> 是由 <span class="tex">dF_i</span> 组成的向量值一形式，接收 <span class="tex">v</span> 后返回 <span class="tex">(dF_1(v),\ldots,dF_m(v))</span>。在固定目标基下可以逐分量取外微分，仍有 <span class="tex">d(dF)=0</span>。这也解释了为什么第 5 章的 Jacobian 每一行都能单独读成一个一形式。</p>
 <a class="target" id="sec-19-4"></a>
 <h2>19.4 Green 定理的形式表达</h2>
 <p>二维一形式</p>
@@ -1732,6 +2150,16 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 =
 \int_\Omega d\omega.
 }</div>
+<p>把乘积法则逐项写出，</p>
+<div class="tex">\begin{aligned}
+d(P\,dx+Q\,dy)
+&amp;=(P_xdx+P_y dy)\wedge dx+(Q_xdx+Q_y dy)\wedge dy\\
+&amp;=-P_y\,dx\wedge dy+Q_x\,dx\wedge dy .
+\end{aligned}</div>
+<p>负号只来自交换了一次外积顺序。再追问，若 <span class="tex">d\omega=0</span>，沿闭路的积分一定为零吗？在穿孔平面取</p>
+<div class="tex">\omega=\frac{-y\,dx+x\,dy}{x^2+y^2}.</div>
+<p>直接求导得到 <span class="tex">Q_x=P_y=(y^2-x^2)/(x^2+y^2)^2</span>，故 <span class="tex">d\omega=0</span>。沿单位圆 <span class="tex">\gamma(t)=(\cos t,\sin t)</span> 拉回却得到 <span class="tex">dt</span>，积分为 <span class="tex">2\pi</span>。圆所围的整张圆盘不在定义域中。若挖去一个小圆盘，内圈要顺时针走，积分 <span class="tex">-2\pi</span> 抵消外圈，这才是 Green 定理对圆环给出的结论。</p>
+<p><strong>不用微小线段，能直接说明这个积分量到什么吗？</strong> 在参数区间定义 <span class="tex">A(t)=\int_a^t\omega_{\gamma(s)}(\gamma'(s))\,ds</span>。连续情形下有 <span class="tex">dA=\gamma^*\omega</span>，于是 <span class="tex">\int_\gamma\omega=A(b)-A(a)</span>。上例中 <span class="tex">A(t)=t</span>（从 <span class="tex">0</span> 起算），即沿曲线连续跟踪的转角。终点在平面上回到起点，参数区间上的累计角度却增加了 <span class="tex">2\pi</span>。若原来就有单值函数 <span class="tex">f</span> 使 <span class="tex">\omega=df</span>，则 <span class="tex">A(t)=f(\gamma(t))-f(\gamma(a))</span>，闭路上就不会出现这种差值。</p>
 <a class="target" id="sec-19-5"></a>
 <h2>19.5 广义 Stokes 定理</h2>
 <p>设 <span class="tex">M</span> 是有定向的光滑 <span class="tex">k</span> 维流形，<span class="tex">\partial M</span> 是其定向边界。若 <span class="tex">\omega</span> 是适当的 <span class="tex">(k-1)</span>-形式，则</p>
@@ -1741,6 +2169,17 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 \int_M d\omega.
 }</div>
 <p>它统一了微积分基本定理、Green 定理以及经典 Stokes 定理，并可通过恰当的形式语言联系 Gauss 散度定理。</p>
+<p>一个常用的充分条件是 <span class="tex">M</span> 为紧致定向光滑带边流形，<span class="tex">\omega</span> 为直到边界都光滑的 <span class="tex">(k-1)</span>-形式。非紧时可要求形式有紧支集。边界取“外向在先”的约定，即把一支外向横截向量放到边界正向基之前，得到 <span class="tex">M</span> 的正向基。对区间 <span class="tex">[a,b]</span>，这使右端取正号、左端取负号，公式退化成 <span class="tex">f(b)-f(a)=\int_a^b f'(t)\,dt</span>。</p>
+<p><strong>高维形式的积分怎样定义？</strong> 对一张保向参数图 <span class="tex">X:U\subset\mathbb R^k\to M</span>，把 <span class="tex">k</span> 形式 <span class="tex">\eta</span> 拉回，写成 <span class="tex">g(u)\,du^1\wedge\cdots\wedge du^k</span>，其中</p>
+<div class="tex">g(u)=\eta_{X(u)}\bigl(DX(u)e_1,\ldots,DX(u)e_k\bigr).</div>
+<p>在这张图覆盖的部分，积分就是 <span class="tex">\int_U g(u)\,du</span>。若一张图覆盖不了支集，取从属于图册的光滑单位分解 <span class="tex">\{\chi_i\}</span>，即各 <span class="tex">\chi_i\ge0</span>，支集落在相应图内，局部只有有限项非零且和为 <span class="tex">1</span>。把各 <span class="tex">\chi_i\eta</span> 在相应图内积分再相加。交叠处权重相加为 <span class="tex">1</span>，所以没有重复计数。坐标无关性依赖下一节的拉回公式和第 15 章的换元定理。</p>
+<p>在三维中，令 <span class="tex">\eta=P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy</span>。送入 <span class="tex">X_u,X_v</span>，三个小行列式正好给出 <span class="tex">(P,Q,R)\cdot(X_u\times X_v)</span>。又有</p>
+<div class="tex">d\eta=(P_x+Q_y+R_z)\,dx\wedge dy\wedge dz.</div>
+<p>因此对这个二形式使用广义 Stokes 定理就是 Gauss 公式。若改从一形式 <span class="tex">\alpha=P\,dx+Q\,dy+R\,dz</span> 出发，<span class="tex">d\alpha</span> 在上述三支二形式基下的系数正好是旋度的三个分量，所得就是经典 Stokes 公式。</p>
+<p>还可以看清一般证明的局部步骤。在定向坐标里把 <span class="tex">(k-1)</span>-形式写成</p>
+<div class="tex">\omega=\sum_{j=1}^k(-1)^{j-1}a_j\,
+du^1\wedge\cdots\wedge\widehat{du^j}\wedge\cdots\wedge du^k,</div>
+<p>帽号表示删掉该因子。取外微分后只剩 <span class="tex">\sum_j\partial_j a_j</span> 乘标准体积形式。若支集紧含在内部坐标图里，逐坐标积分时两端都为零。在半空间图 <span class="tex">u^k\ge0</span> 上，只有第 <span class="tex">k</span> 项留下 <span class="tex">-a_k(u^1,\ldots,u^{k-1},0)</span>，恰是外向为 <span class="tex">-e_k</span> 时的边界贡献。取单位分解对 <span class="tex">\chi_i\omega</span> 分别做这个计算再相加，因 <span class="tex">\sum_i d\chi_i=0</span>，所有额外的导数项抵消。这给出了从一元基本定理到一般公式的证明，所用单位分解的存在性在此引用。</p>
 <a class="target" id="sec-19-6"></a>
 <h2>19.6 与 Jacobian 的联系</h2>
 <p>若</p>
@@ -1751,6 +2190,7 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 \det D\Phi\,
  du^1\wedge\cdots\wedge du^n.</div>
 <p>所以 Jacobian 行列式在微分形式语言中自然出现为最高阶形式拉回的系数。</p>
+<p>按拉回的定义，在标准基 <span class="tex">e_1,\ldots,e_n</span> 上代入左端。第 <span class="tex">i</span> 支坐标一形式作用到第 <span class="tex">j</span> 支像向量上，给出 <span class="tex">\partial\Phi^i/\partial u^j</span>，外积把这些数排列成行列式。这就决定了最高次形式的唯一系数。对保向换图，行列式为正，恰好与普通换元的绝对值相同。对交换坐标的映射 <span class="tex">(u,v)\mapsto(v,u)</span>，<span class="tex">dx\wedge dy</span> 拉回为 <span class="tex">-du\wedge dv</span>，而普通面积仍保持。一个是有向积分，一个是面积测量，符号差别正来自这里。</p>
 <hr>
 <a class="target" id="sec-20"></a>
 <h1>20. 多元分析核心关系总图</h1>
@@ -1767,6 +2207,10 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 \text{ 是双线性形式},</div>
 <div class="tex">D^kf(p)
 \text{ 是 }k\text{ 线性形式}.</div>
+<p>用一道题把这张关系图走一遍。设薄板由 <span class="tex">F(x,y)=x^2+4y^2\le4</span> 确定，面密度为 <span class="tex">\sigma(x,y)=1+x^2+4y^2</span>。我们要找边界上温度 <span class="tex">T=x+2y</span> 的最大值，再算板的质量。先观察三个函数各自的作用。<span class="tex">F</span> 决定几何形状，<span class="tex">T</span> 是要比较大小的量，<span class="tex">\sigma</span> 要同面积一起积分。</p>
+<p>给定 <span class="tex">p=(x,y)</span>、<span class="tex">h=(s,t)</span>，直接展开得到</p>
+<div class="tex">F(p+h)-F(p)=2xs+8yt+s^2+4t^2.</div>
+<p>因此 <span class="tex">DF(p)h=2xs+8yt</span>，误差除以 <span class="tex">\|h\|</span> 后至多为 <span class="tex">4\|h\|</span>。二阶形式作用在 <span class="tex">h</span> 和 <span class="tex">k=(u,v)</span> 上得到 <span class="tex">2su+8tv</span>。它在同一输入上取值后除以二，正好给出上面的全部误差。三个函数均为多项式，所以后面需要的连续可微性都成立。</p>
 <a class="target" id="sec-20-2"></a>
 <h2>20.2 局部结构</h2>
 <div class="tex">DF(a)\text{ 可逆}
@@ -1779,7 +2223,9 @@ F(x,y)=0
 <div class="tex">DF(p):\mathbb R^n\to\mathbb R^m\text{ 满射}
 \Longrightarrow
 \{x\in U:F(x)=F(p)\}
-\text{ 在 }p\text{ 附近为光滑子流形}.</div>
+\text{ 在 }p\text{ 附近为 }C^1\text{ 子流形}.</div>
+<p>这里的箭头沿用第 10～12 章的条件，映射在所讨论点的开邻域内为 <span class="tex">C^1</span>，隐函数一行还要求 <span class="tex">F(a,b)=0</span>。对薄板边界先把方程写成 <span class="tex">F-4=0</span>。它的梯度 <span class="tex">(2x,8y)</span> 只在原点为零，原点不在边界上，所以 <span class="tex">4</span> 是 <span class="tex">F</span> 的正则值。</p>
+<p>在上半边，<span class="tex">F_y\ne0</span>，可把边界写为 <span class="tex">y=\frac12\sqrt{4-x^2}</span>。走到 <span class="tex">(2,0)</span> 时这个图失效，改用 <span class="tex">x=2\sqrt{1-y^2}</span>。若坚持用逆函数定理来做，取 <span class="tex">(x,y)\mapsto(y,F(x,y)-4)</span>，其行列式为 <span class="tex">-2x</span>，在 <span class="tex">(2,0)</span> 等于 <span class="tex">-4</span>，确实可以局部反解。换图只改变自由变量，曲线本身仍正则。</p>
 <a class="target" id="sec-20-3"></a>
 <h2>20.3 切空间与约束</h2>
 <p>设</p>
@@ -1794,6 +2240,9 @@ T_pM
 <div class="tex">Df(p)|_{T_pM}=0.</div>
 <p>一个标量约束时：</p>
 <div class="tex">Df(p)=\lambda DG(p).</div>
+<p>此处目标为 <span class="tex">T</span>，约束函数为 <span class="tex">F</span>。椭圆上的切向量 <span class="tex">(s,t)</span> 满足 <span class="tex">2xs+8yt=0</span>。取一支处处非零的切向量 <span class="tex">(-4y,x)</span>，极值点应有</p>
+<div class="tex">DT(p)(-4y,x)=-4y+2x=0.</div>
+<p>所以 <span class="tex">x=2y</span>，代回 <span class="tex">x^2+4y^2=4</span> 得两点 <span class="tex">\pm(\sqrt2,1/\sqrt2)</span>，温度分别为 <span class="tex">\pm2\sqrt2</span>。也可以解 <span class="tex">(1,2)=\lambda(2x,8y)</span>，消去 <span class="tex">\lambda</span> 后得到同一条件。逆向检查时令 <span class="tex">x=2\cos t,y=\sin t</span>，就有 <span class="tex">T=2\sqrt2\cos(t-\pi/4)</span>。三种做法给出同一最大值。</p>
 <a class="target" id="sec-20-4"></a>
 <h2>20.4 积分结构</h2>
 <div class="tex">\text{Riemann 和}
@@ -1815,6 +2264,13 @@ T_pM
 =
 \int_M d\omega.
 }</div>
+<p>令 <span class="tex">x=2r\cos\theta,\ y=r\sin\theta</span>，<span class="tex">0\le r\le1</span>。这是极坐标之后把第一轴拉长一倍，故面积权重为 <span class="tex">2r</span>。原来密度中的两个二次项合成 <span class="tex">4r^2</span>，质量为</p>
+<div class="tex">\int_0^{2\pi}\int_0^1(1+4r^2)2r\,dr\,d\theta=6\pi.</div>
+<p>再从边界核对。要找一个散度为 <span class="tex">\sigma</span> 的场，试取 <span class="tex">V=(x,y)(a+bF)</span>。由于 <span class="tex">xF_x+yF_y=2F</span>，其散度为 <span class="tex">2a+4bF</span>，所以取 <span class="tex">a=1/2,b=1/4</span> 即可。在边界上 <span class="tex">F=4</span>，故 <span class="tex">V=3(x,y)/2</span>。沿上节的逆时针参数化，</p>
+<div class="tex">\oint_{\partial\Omega}V_1\,dy-V_2\,dx
+=\frac32\int_0^{2\pi}(2\cos^2 t+2\sin^2 t)\,dt=6\pi.</div>
+<p>把这一步写成形式语言，令 <span class="tex">\omega=V_1\,dy-V_2\,dx</span>，就有 <span class="tex">d\omega=\sigma\,dx\wedge dy</span>。同一质量既能用内部的密度逐点积分，也能用特意构造出的场沿边界求通量。</p>
+<p>最后回答第 1 章留下的问题。若换回单位圆盘、取均匀面积权重，变换 <span class="tex">(x,y)\mapsto(-x,-y)</span> 保持圆盘和面积，却把 <span class="tex">T</span> 变成 <span class="tex">-T</span>，故温度积分等于自身的负数，平均温度为零。极值和平均值分别需要约束与积分，两者不可混用。</p>
 <hr>
 <a class="target" id="sec-21"></a>
 <h1>21. 后续可继续扩展的数学分析主线</h1>
@@ -1829,6 +2285,12 @@ T_pM
 <li>一致连续；</li>
 <li>Banach 压缩映射原理的一般形式。</li>
 </ul>
+<p><strong>把坐标拿掉，第 10 章的迭代还能走多远？</strong> 度量空间 <span class="tex">(X,d)</span> 只要求距离非负、对称、满足三角不等式，且 <span class="tex">d(x,y)=0</span> 恰好在 <span class="tex">x=y</span> 时成立。若对每个 <span class="tex">\varepsilon&gt;0</span> 都存在 <span class="tex">N</span>，使 <span class="tex">m,n\ge N</span> 时 <span class="tex">d(x_n,x_m)&lt;\varepsilon</span>，就称点列为 Cauchy 列。完备指每一支这样的列都在 <span class="tex">X</span> 中有极限。</p>
+<p>设非空完备空间上的自映射 <span class="tex">T</span> 满足 <span class="tex">d(Tx,Ty)\le qd(x,y)</span>，<span class="tex">0&lt;q&lt;1</span>。令 <span class="tex">x_{n+1}=T(x_n)</span>。由三角不等式和几何级数，</p>
+<div class="tex">d(x_m,x_n)\le\frac{q^n}{1-q}d(x_1,x_0)\qquad(m&gt;n).</div>
+<p>所以迭代有极限 <span class="tex">x_*</span>，压缩估计保证 <span class="tex">T</span> 连续，取极限得 <span class="tex">Tx_*=x_*</span>。两个不动点之间的距离至多为自身的 <span class="tex">q</span> 倍，故唯一。若取 <span class="tex">X=(0,1)</span>、<span class="tex">T(x)=x/2</span>，仍是到自身的压缩映射，唯一可能的极限却被排除在空间外。这正好指出完备性用在何处。</p>
+<p>紧性比完备性多要求了什么？在度量空间里，紧性等价于任意序列都有收敛到空间中某点的子列。Cauchy 列若有收敛子列，整列就趋于同一极限，故紧必完备。反向不成立，实轴中的序列 <span class="tex">n</span> 就没有收敛子列。紧集上的连续函数一定一致连续。否则存在两列点 <span class="tex">x_n,y_n</span>，距离趋零而像的距离始终大于某个正数。选出 <span class="tex">x_n</span> 的收敛子列，对应的 <span class="tex">y_n</span> 子列趋向同一点，连续性就给出矛盾。</p>
+<p>连通性另有作用。若空间不能拆成两个互不相交、非空的相对开集，就称它连通。连续实函数若在连通空间上取到一正一负两个值，就一定取到零。否则正值与负值的原像正好给出被禁止的分拆。区间上的介值定理由此推广到了没有坐标轴的空间。</p>
 <a class="target" id="sec-21-2"></a>
 <h2>21.2 Banach 空间微分学</h2>
 <ul>
@@ -1837,6 +2299,13 @@ T_pM
 <li>Banach 空间逆函数定理；</li>
 <li>Banach 空间隐函数定理。</li>
 </ul>
+<p>Banach 空间是由范数给出的距离下完备的向量空间。例取 <span class="tex">E=C([0,1])</span>，<span class="tex">\|u\|_\infty=\max_t|u(t)|</span>。若 <span class="tex">u_n</span> 在这个范数下为 Cauchy 列，固定任意 <span class="tex">t</span> 后实数列 <span class="tex">u_n(t)</span> 都有极限 <span class="tex">u(t)</span>。把 <span class="tex">\|u_n-u_m\|_\infty\le\varepsilon</span> 中的 <span class="tex">m</span> 逐点送到无穷，得到对所有 <span class="tex">t</span> 同时成立的 <span class="tex">|u_n(t)-u(t)|\le\varepsilon</span>。故一致收敛，极限仍连续，证明了完备性。</p>
+<p>现在把整个函数当成一个输入点。定义 <span class="tex">F:E\to E</span>，<span class="tex">F(u)(t)=u(t)^2</span>。在 <span class="tex">u</span> 处沿固定方向 <span class="tex">h</span> 做差商，</p>
+<div class="tex">\frac{F(u+sh)-F(u)}{s}=2uh+sh^2.</div>
+<p>当 <span class="tex">s\to0</span> 时得到方向极限 <span class="tex">2uh</span>。这里乘法逐点进行，<span class="tex">h\mapsto2uh</span> 是有界线性算子，这给出 Gâteaux 导数。要验证 Fréchet 可微，还要允许方向变化。由</p>
+<div class="tex">\|F(u+h)-F(u)-2uh\|_\infty\le\|h\|_\infty^2</div>
+<p>就能完成验证。导数关于 <span class="tex">u</span> 连续，因为两个乘法算子之差的算子范数至多为 <span class="tex">2\|u-v\|_\infty</span>。</p>
+<p>若 <span class="tex">\min_t|u(t)|&gt;0</span>，导数的逆就是 <span class="tex">k\mapsto k/(2u)</span>，仍有界。若 <span class="tex">u(t_0)=0</span>，所有输出在 <span class="tex">t_0</span> 必为零，导数不满射。Banach 空间逆函数定理要求在开集上连续 Fréchet 可微，且该点导数为有界线性同构并有有界逆。于是前一种情形有局部 <span class="tex">C^1</span> 逆。对 <span class="tex">G(u,v)=u^2-v</span>，同一条件使隐函数定理可以把 <span class="tex">u</span> 局部解成 <span class="tex">v</span> 的函数，若 <span class="tex">u</span> 处处为正，选出的就是逐点正平方根。一般定理在此引用，具体例子可直接验证。</p>
 <a class="target" id="sec-21-3"></a>
 <h2>21.3 测度与 Lebesgue 积分</h2>
 <ul>
@@ -1849,6 +2318,15 @@ T_pM
 <li>控制收敛定理；</li>
 <li>Tonelli 定理与 Lebesgue 版本的 Fubini 定理。</li>
 </ul>
+<p><strong>为什么把“有限”换成“可数”会改变积分？</strong> <span class="tex">\sigma</span>-代数是包含全集、对取补集与可数并封闭的集合族。测度 <span class="tex">\mu</span> 在其上取非负扩展实数值，空集测度为零，对两两不交的可测集满足可数可加性。以 Lebesgue 测度为例，单点测度为零，所以第 13.5 节的可数稠密点集测度为零。它的示性函数有 Lebesgue 积分且积分为零，尽管 Riemann 上下和不相等。</p>
+<p>若对每个实数 <span class="tex">a</span>，集合 <span class="tex">\{f&gt;a\}</span> 可测，就称实函数 <span class="tex">f</span> 可测。对只取有限个非负值的简单函数 <span class="tex">s=\sum_j c_j\mathbf1_{E_j}</span>，其中 <span class="tex">E_j</span> 两两不交且可测，先定义 <span class="tex">\int s\,d\mu=\sum_j c_j\mu(E_j)</span>，零系数项忽略。非负可测函数的积分取所有 <span class="tex">0\le s\le f</span> 的简单函数积分的上确界。一般实函数拆成正负两部分，若 <span class="tex">\int|f|&lt;\infty</span> 就可以安全相减。</p>
+<p>下面三条定理分别处理不同的极限问题，这里给出条件和用法。</p>
+<ul>
+<li><strong>单调收敛</strong>。若非负可测函数 <span class="tex">f_n\uparrow f</span>，则 <span class="tex">\int f_n\uparrow\int f</span>，允许无穷大。例如在 <span class="tex">(0,1)</span> 上，<span class="tex">f_n(x)=\min(n,x^{-1/2})</span> 随 <span class="tex">n</span> 递增。在 <span class="tex">1/n^2</span> 处分段积分得 <span class="tex">1/n+2(1-1/n)=2-1/n</span>，所以极限积分为 <span class="tex">2</span>。</li>
+<li><strong>Fatou 引理</strong>。对非负可测函数，有 <span class="tex">\int\liminf f_n\le\liminf\int f_n</span>。取 <span class="tex">g_n=\inf_{k\ge n}f_k</span>，它单调增加到下极限，且 <span class="tex">\int g_n\le\inf_{k\ge n}\int f_k</span>，用上一条即可。第 1 章的三角形函数给出严格不等式 <span class="tex">0&lt;1</span>。</li>
+<li><strong>控制收敛</strong>。若可测函数 <span class="tex">f_n</span> 几乎处处趋于可测函数 <span class="tex">f</span>，且有同一个可积函数 <span class="tex">g</span> 使 <span class="tex">|f_n|\le g</span> 几乎处处成立，则 <span class="tex">\int f_n\to\int f</span>。分别对 <span class="tex">g+f_n</span> 和 <span class="tex">g-f_n</span> 用 Fatou 引理，一次控制下极限，一次控制上极限。三角形例子因此不可能有公用的可积控制函数。</li>
+</ul>
+<p>在两个 <span class="tex">\sigma</span> 有限测度空间的乘积上，非负可测函数可用 Tonelli 定理交换积分顺序，结果可以是无穷。若允许正负抵消，Fubini 定理的一组充分条件是函数可测且绝对可积，这时截面几乎处处可积，两种累次积分相等。例如在 <span class="tex">(0,1)^2</span> 上取 <span class="tex">(x+y)^{-1}</span>，先由非负性使用 Tonelli，再算内层得 <span class="tex">\log(1+x)-\log x</span>，外层积分为 <span class="tex">2\log2</span>。这样又验证了绝对可积性。</p>
 <a class="target" id="sec-21-4"></a>
 <h2>21.4 函数空间与弱微分</h2>
 <ul>
@@ -1860,6 +2338,15 @@ T_pM
 <li>泛函分析基础。</li>
 </ul>
 <p>这些内容将自然连接到偏微分方程、微分几何、黎曼几何、概率论、变分法与泛函分析。</p>
+<p><span class="tex">C^k</span> 用连续的经典导数衡量光滑性。<span class="tex">L^p(\Omega)</span> 在 <span class="tex">1\le p&lt;\infty</span> 时要求 <span class="tex">\int_\Omega|u|^p&lt;\infty</span>，范数为该积分的 <span class="tex">1/p</span> 次幂，几乎处处相等的函数代表同一个元素。只修改一点不改变这个元素，却可能破坏该点的连续性。于是要找一种不依赖逐点取值的导数。</p>
+<p>对局部可积函数 <span class="tex">u</span>，若存在局部可积函数 <span class="tex">v</span> 使每个测试函数 <span class="tex">\varphi\in C_c^\infty(\Omega)</span> 都满足</p>
+<div class="tex">\int_\Omega u\,\partial_i\varphi=-\int_\Omega v\varphi,</div>
+<p>就称 <span class="tex">v</span> 是第 <span class="tex">i</span> 个弱偏导数。要求 <span class="tex">u</span> 和所有一阶弱偏导都属于 <span class="tex">L^p</span>，得到 Sobolev 空间 <span class="tex">W^{1,p}(\Omega)</span>。它把第 16 章分部积分中的符号和边界条件直接写进了定义。</p>
+<p>在 <span class="tex">(-1,1)</span> 上取 <span class="tex">u(x)=|x|</span>，把积分在零点拆开，</p>
+<div class="tex">\int_{-1}^1 |x|\varphi'(x)\,dx
+=\int_{-1}^0\varphi(x)\,dx-\int_0^1\varphi(x)\,dx.</div>
+<p>端点项由紧支集消失，零点处又有 <span class="tex">|0|=0</span>。所以弱导数是 <span class="tex">\operatorname{sgn}x</span>，它有界，<span class="tex">u\in W^{1,p}(-1,1)</span> 对每个有限的 <span class="tex">p\ge1</span> 成立。再求一次分布导数，跳跃为 <span class="tex">2</span>，故 <span class="tex">u''=2\delta_0</span>。</p>
+<p>为什么这里不能再说二阶弱导数是某个普通局部可积函数？取 <span class="tex">0\le\varphi_n\le1</span>，<span class="tex">\varphi_n(0)=1</span>，支集缩到 <span class="tex">(-1/n,1/n)</span> 的光滑测试函数。若 <span class="tex">2\delta_0</span> 可由局部可积函数 <span class="tex">w</span> 表示，就有 <span class="tex">2=\int w\varphi_n</span>。但右边的绝对值至多为 <span class="tex">\int_{-1/n}^{1/n}|w|</span>，由控制收敛趋零。矛盾。这样就能区分“分布导数存在”和“分布导数能由 <span class="tex">L^p</span> 函数表示”这两个要求。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-limits" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-limits">二元极限的路径依赖</option><option value="lab-pullback">沿着抛物面上升</option><option value="lab-jacobian">雅可比与有向面积</option><option value="lab-hessian">Hessian 与临界点</option><option value="lab-lagrange">约束圆上的极值</option><option value="lab-riemannsum">二重积分的矩形和</option><option value="lab-circulation">Green 公式与环流</option><option value="first-form">第一基本形式</option><option value="function-spaces">函数空间包含关系</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section></main>

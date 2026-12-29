@@ -27,29 +27,31 @@ D=\sum_{p\in X}n_p[p],
 <div class="tex">\operatorname{supp}D
 =
 \{p\in X:n_p\ne0\}</div>
-<p>是<strong>局部有限</strong>的：每个点都有一个邻域只与有限多个支集点相交。</p>
+<p>是<strong>局部有限</strong>的：每个点都有一个邻域，其中只含有限多个支集点。</p>
 <p>若 <span class="tex">X</span> 紧，则局部有限的离散子集必为有限集，所以紧 Riemann 曲面上的除子确实只有有限多个非零系数。</p>
-<p>对一般抽象除子，系数 <span class="tex">n_p</span> 只是整数数据；当除子来自亚纯函数或亚纯截面的零极点时，正系数对应零点阶数，负系数对应极点阶数。</p>
+<p>对于一般的抽象除子，系数 <span class="tex">n_p</span> 只是整数数据；当除子来自亚纯函数或亚纯截面的零极点时，正系数就是零点的阶数，负系数的绝对值则是极点的阶数。</p>
+<p>我们拿两串点试一下这个条件。函数 <span class="tex">\sin(\pi z)</span> 在每个整数处有一阶零点，因为导数在那里是 <span class="tex">\pi(-1)^k</span>。任取一个有界圆盘，里面只有有限多个整数，所以 <span class="tex">\sum_{k\in\mathbb Z}[k]</span> 在 <span class="tex">\mathbb C</span> 上是一个除子。若把它的系数全部相加，却得不到有限的次数。</p>
+<p>再看 <span class="tex">\sum_{k\ge1}[1/k]</span>。每个支集点都可以单独圈出来，为什么还不够？请把圆心放在支集以外的 <span class="tex">0</span>。无论半径多小，以原点为圆心的开圆盘都含有无穷多个支集点，所以这个和在 <span class="tex">\mathbb C</span> 上不满足局部有限性。把底空间换成 <span class="tex">\mathbb C^\times</span>，每个点 <span class="tex">a</span> 有一个半径为 <span class="tex">|a|/2</span> 的圆盘邻域，从某一项起，数列中的点都在这个邻域之外。因此，这个形式和在新的底空间上定义了一个除子。判断支集是否局部有限时，底空间中的每一点都要考虑。</p>
 <a class="target" id="sec-30-1-2"></a>
 <h2>30.1.2 有效除子、次数与线性等价</h2>
 <p>若 <span class="tex">D=\sum_p n_p[p]</span> 满足所有 <span class="tex">n_p\ge0</span>，记作 <span class="tex">D\ge0</span>，称为有效除子。</p>
 <p>若 <span class="tex">X</span> 紧，则定义</p>
 <div class="tex">\boxed{\deg D:=\sum_{p\in X} n_p.}</div>
-<p>因为紧情形支集有限，这个和是有限和。</p>
+<p>由于底空间紧，除子的支集有限，因此这个和只有有限个非零项。</p>
 <p>若存在非零亚纯函数 <span class="tex">f</span> 使</p>
 <div class="tex">D_1-D_2=\operatorname{div}(f),</div>
 <p>则称 <span class="tex">D_1,D_2</span> 线性等价，记作 <span class="tex">D_1\sim D_2</span>。</p>
 <h4>怎样在一点附近选取参数？</h4>
-<p>**局部坐标（Local Coordinate）**是指：在一个几何空间中，选取某个点附近的一小块区域，用一组数来描述这块区域中的点。</p>
+<p>**局部坐标（Local Coordinate）**是一组坐标函数，它们用一组数来描述某个邻域内各点的位置。</p>
 <p>局部坐标是微分几何、复分析和代数几何中的基本概念。</p>
-<p>我们从简单的例子讲起，再解释前面除子理论中出现的：</p>
+<p>我们从简单的例子讲起，再回到除子理论中出现的等式</p>
 <div class="tex">f=t^ku(t)</div>
-<p>其中 <span class="tex">t</span> 为什么叫局部坐标。</p>
+<p>解释为什么其中的 <span class="tex">t</span> 叫作局部坐标。</p>
 <h5>最简单的例子：圆上的局部坐标</h5>
 <p>考虑单位圆：</p>
 <div class="tex">S^1=\{(x,y)\in\mathbb R^2:x^2+y^2=1\}</div>
 <p>圆位于二维平面中，但它本身只有一个维度。</p>
-<p>因此，在圆上的一个点附近，我们只需要<strong>一个实数</strong>就可以描述圆上的点。</p>
+<p>因此，在圆上任取一点，只需<strong>一个实数</strong>就能描述它附近的点在圆上的位置。</p>
 <p>例如，考虑圆的上半部分：</p>
 <div class="tex">y=\sqrt{1-x^2}</div>
 <p>这里可以直接使用 <span class="tex">x</span> 作为局部坐标。</p>
@@ -58,26 +60,26 @@ D=\sum_{p\in X}n_p[p],
 <div class="diagram"><img src="figures/dialogue-a777da7ce9747291.svg" alt="" /><pre><code class="language-svg">&lt;svg viewBox=&quot;0 0 340 215&quot; width=&quot;100%&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;line x1=&quot;22&quot; y1=&quot;165&quot; x2=&quot;318&quot; y2=&quot;165&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;.45&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;line x1=&quot;170&quot; y1=&quot;205&quot; x2=&quot;170&quot; y2=&quot;12&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;.45&quot; stroke-width=&quot;1.5&quot; /&gt;&lt;text x=&quot;317&quot; y=&quot;157&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;177&quot; y=&quot;17&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;y&lt;/text&gt;&lt;circle cx=&quot;170&quot; cy=&quot;111&quot; r=&quot;54&quot; fill=&quot;none&quot; stroke=&quot;#97a3b5&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M120.2 90 C130 40 210 40 219.8 90&quot; fill=&quot;none&quot; stroke=&quot;#2563eb&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; /&gt;&lt;circle cx=&quot;199&quot; cy=&quot;65.5&quot; r=&quot;5&quot; fill=&quot;#dc6c42&quot; /&gt;&lt;line x1=&quot;199&quot; y1=&quot;65.5&quot; x2=&quot;199&quot; y2=&quot;165&quot; stroke=&quot;#dc6c42&quot; stroke-width=&quot;1.5&quot; stroke-dasharray=&quot;4 4&quot; /&gt;&lt;circle cx=&quot;199&quot; cy=&quot;165&quot; r=&quot;3&quot; fill=&quot;#dc6c42&quot; /&gt;&lt;text x=&quot;211&quot; y=&quot;62&quot; font-size=&quot;13&quot; fill=&quot;currentColor&quot;&gt;p&lt;/text&gt;&lt;text x=&quot;206&quot; y=&quot;182&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;x(p)&lt;/text&gt;&lt;text x=&quot;235&quot; y=&quot;39&quot; font-size=&quot;12&quot; fill=&quot;#2563eb&quot;&gt;局部区域 U&lt;/text&gt;&lt;path d=&quot;M237 45 L211 63&quot; stroke=&quot;#2563eb&quot; stroke-width=&quot;1&quot; fill=&quot;none&quot; /&gt;&lt;text x=&quot;20&quot; y=&quot;205&quot; font-size=&quot;12&quot; fill=&quot;currentColor&quot;&gt;圆上局部坐标：t = x&lt;/text&gt;&lt;/svg&gt;
 </code></pre></div>
 <p>蓝色圆弧可以仅通过一个实数 x 描述</p>
-<p>但是，整个圆不能都使用 <span class="tex">x</span> 作为坐标。</p>
-<p>因为同一个 <span class="tex">x</span> 可能对应两个点：</p>
+<p>但是，<span class="tex">x</span> 不能作为整个圆的坐标。</p>
+<p>这是因为同一个 <span class="tex">x</span> 可能对应圆上的两个点。</p>
 <div class="tex">(x,\sqrt{1-x^2})</div>
 <p>和</p>
 <div class="tex">(x,-\sqrt{1-x^2})</div>
 <p>所以 <span class="tex">x</span> 只能在圆的某一部分作为坐标。</p>
 <p>这就是“局部”的含义。</p>
 <h5>局部坐标的严格定义</h5>
-<p>对于一个 <span class="tex">n</span> 维光滑流形 <span class="tex">M</span>，设 <span class="tex">p\in M</span>。</p>
+<p>设 <span class="tex">M</span> 是一个 <span class="tex">n</span> 维光滑流形，取 <span class="tex">p\in M</span>。</p>
 <p>选取包含 <span class="tex">p</span> 的开集：</p>
 <div class="tex">U\subseteq M</div>
 <p>以及一个映射：</p>
 <div class="tex">\varphi:U\longrightarrow V\subseteq\mathbb R^n</div>
-<p>如果 <span class="tex">\varphi</span> 是微分同胚，那么称：</p>
+<p>如果 <span class="tex">\varphi</span> 是微分同胚，就称</p>
 <div class="tex">(U,\varphi)</div>
 <p>为一张<strong>局部坐标图（Coordinate Chart）</strong>。</p>
-<p>把映射写成：</p>
+<p>把映射写成</p>
 <div class="tex">\varphi(q)=
 (x^1(q),x^2(q),\ldots,x^n(q))</div>
-<p>那么：</p>
+<p>那么</p>
 <div class="tex">x^1,\ldots,x^n</div>
 <p>就称为局部坐标函数。</p>
 <p>这里有两个关键点：</p>
@@ -91,7 +93,7 @@ D=\sum_{p\in X}n_p[p],
 <h5>代数曲线上的局部坐标</h5>
 <p>现在回到除子理论。</p>
 <p>设 <span class="tex">X</span> 是一条光滑复代数曲线，<span class="tex">p\in X</span>。</p>
-<p>因为复代数曲线的复维数为 1，所以在点 <span class="tex">p</span> 附近，只需要一个复数作为局部坐标：</p>
+<p>因为复代数曲线的复维数为 1，所以在点 <span class="tex">p</span> 附近，只需一个复坐标就能确定一个点的位置。</p>
 <div class="tex">t:U\longrightarrow\mathbb C</div>
 <p>我们通常选择：</p>
 <div class="tex">\boxed{t(p)=0}</div>
@@ -114,7 +116,7 @@ D=\sum_{p\in X}n_p[p],
 <div class="tex">u(t)=t+3,\qquad u(0)=3\neq0</div>
 <p>所以：</p>
 <div class="tex">\boxed{\operatorname{ord}_2(f)=3}</div>
-<p>即函数在 <span class="tex">z=2</span> 具有三阶零点。</p>
+<p>即函数在 <span class="tex">z=2</span> 处有三阶零点。</p>
 <h6>例子 2：射影直线的无穷远点</h6>
 <p>这个例子尤其重要。</p>
 <p>考虑复射影直线：</p>
@@ -141,8 +143,8 @@ D=\sum_{p\in X}n_p[p],
 =3[0]-3[\infty]</div>
 <p>这也是局部坐标在除子理论中的直接用途。</p>
 <h5>局部坐标和函数的零点阶数</h5>
-<p>在光滑复代数曲线上，给定点 <span class="tex">p</span> 和局部坐标 <span class="tex">t</span>，满足 <span class="tex">t(p)=0</span>。</p>
-<p>任何非零亚纯函数 <span class="tex">f</span>，在点 <span class="tex">p</span> 附近都可以唯一写成：</p>
+<p>在光滑复代数曲线上，取一点 <span class="tex">p</span>，并在它附近选取局部坐标 <span class="tex">t</span>，使 <span class="tex">t(p)=0</span>。</p>
+<p>任何非零亚纯函数 <span class="tex">f</span> 在点 <span class="tex">p</span> 附近都可以唯一地写成</p>
 <div class="tex">\boxed{f=t^ku(t)}</div>
 <p>其中：</p>
 <div class="tex">k\in\mathbb Z,\qquad u(0)\neq0</div>
@@ -151,7 +153,7 @@ D=\sum_{p\in X}n_p[p],
 <div class="tex">\operatorname{ord}_p(f)=k</div>
 <p>为什么这个定义是合理的？</p>
 <p>因为它<strong>不依赖于局部坐标的具体选择</strong>。</p>
-<p>假设又选择一个局部坐标 <span class="tex">s</span>，且 <span class="tex">s(p)=0</span>。</p>
+<p>再选一个局部坐标 <span class="tex">s</span>，且 <span class="tex">s(p)=0</span>。</p>
 <p>那么在点 <span class="tex">p</span> 附近：</p>
 <div class="tex">s=t\,v(t)</div>
 <p>其中：</p>
@@ -180,7 +182,7 @@ D=\sum_{p\in X}n_p[p],
 <p>因此：</p>
 <div class="tex">\operatorname{ord}_p(f)=k</div>
 <p>这里体现了除子理论深层的代数结构：</p>
-<p><strong>在光滑代数曲线的闭点处，局部环是离散赋值环（DVR），函数的零点和极点阶数就是这个离散赋值。</strong></p>
+<p><strong>在光滑代数曲线的闭点处，局部环是离散赋值环（DVR），这个离散赋值给出了函数在该点的阶数，零点取正，极点取负。</strong></p>
 <h5>几个容易混淆的概念</h5>
 <div class="table"><table>
 <thead>
@@ -210,11 +212,11 @@ D=\sum_{p\in X}n_p[p],
 <td>函数在点 <span class="tex">p</span> 的零点或极点阶数</td>
 </tr>
 </tbody></table></div>
-<p>特别注意：解析意义上的局部坐标与代数意义上的一致化参数并不完全是同一个定义，但在光滑复代数曲线的局部研究中，它们紧密对应。</p>
-<p><strong>最核心的理解是：局部坐标 <span class="tex">t</span> 把曲线在 <span class="tex">p</span> 附近的几何行为转化为一个变量的函数行为。</strong></p>
-<p>这样我们就能把：</p>
+<p>特别注意：解析意义上的局部坐标与代数意义上的一致化参数的定义有所不同，但在光滑复代数曲线的局部研究中，它们紧密对应。</p>
+<p><strong>借助局部坐标 <span class="tex">t</span>，我们可以通过研究一元函数来理解曲线在 <span class="tex">p</span> 附近的局部几何。</strong></p>
+<p>这样，我们就能从局部表达式</p>
 <div class="tex">f=t^ku(t)</div>
-<p>中的整数 <span class="tex">k</span> 提取出来，作为除子：</p>
+<p>中提取整数 <span class="tex">k</span>，作为除子</p>
 <div class="tex">\operatorname{div}(f)
 =\sum_p\operatorname{ord}_p(f)[p]</div>
 <p>的系数。</p>
@@ -224,7 +226,7 @@ D=\sum_{p\in X}n_p[p],
 <p>设 <span class="tex">X</span> 是 Riemann 曲面，并设 <span class="tex">f</span> 是 <span class="tex">X</span> 上非零亚纯函数。取任意点 <span class="tex">p\in X</span>。</p>
 <p>选择复坐标图</p>
 <div class="tex">\varphi:U\to V\subseteq\mathbb C</div>
-<p>满足 <span class="tex">p\in U</span> 和 <span class="tex">\varphi(p)=0</span>。亚纯函数的局部 Laurent 理论保证存在唯一整数 <span class="tex">m\in\mathbb Z</span> 与在 <span class="tex">0</span> 的某个邻域内全纯且满足 <span class="tex">g(0)\neq0</span> 的函数 <span class="tex">g</span>，使</p>
+<p>满足 <span class="tex">p\in U</span> 和 <span class="tex">\varphi(p)=0</span>。由亚纯函数的局部 Laurent 展开可知，存在唯一的整数 <span class="tex">m\in\mathbb Z</span> 以及一个函数 <span class="tex">g</span>，使得 <span class="tex">g</span> 在 <span class="tex">0</span> 的某个邻域内全纯，<span class="tex">g(0)\neq0</span>，且</p>
 <div class="tex">(f\circ\varphi^{-1})(z)
 =
 z^m g(z).</div>
@@ -232,7 +234,7 @@ z^m g(z).</div>
 <div class="tex">\boxed{
 \operatorname{ord}_p(f):=m.
 }</div>
-<p>这个整数与满足 <span class="tex">\varphi(p)=0</span> 的复坐标选择无关。事实上，若另一坐标 <span class="tex">w</span> 也满足 <span class="tex">w(p)=0</span>，则坐标变换可写成</p>
+<p>这个整数与满足 <span class="tex">\varphi(p)=0</span> 的复坐标的选择无关。事实上，若另一坐标 <span class="tex">w</span> 也满足 <span class="tex">w(p)=0</span>，则坐标变换可写成</p>
 <div class="tex">z=w\,u(w),</div>
 <p>其中 <span class="tex">u</span> 在 <span class="tex">w=0</span> 附近全纯且 <span class="tex">u(0)\neq0</span>。于是</p>
 <div class="tex">z^m g(z)
@@ -254,7 +256,10 @@ u(w)^m g(wu(w))
 \sum_{p\in X}
 \operatorname{ord}_p(f)[p].
 }</div>
-<p>亚纯函数的零点和极点在局部上离散，因此这个形式和的支集局部有限，确实满足第 30.1.1 节的除子定义。</p>
+<p>亚纯函数的零点和极点都是孤立的，且在曲面内没有聚点，因此这个形式和的支集局部有限，确实满足第 30.1.1 节的除子定义。</p>
+<p>实际计算中常会遇到分子、分母同时为零的情形。把 <span class="tex">f=t^m u</span> 和 <span class="tex">g=t^n v</span> 写在同一个参数 <span class="tex">t</span> 下，<span class="tex">u,v</span> 都是单位，即在中心取非零值的全纯函数芽。两个单位的积与商仍是单位，故阶数分别为 <span class="tex">m+n</span> 和 <span class="tex">m-n</span>。相加就要留意首项抵消。例如 <span class="tex">t^{-2}</span> 与 <span class="tex">-t^{-2}+t^3</span> 各有二阶极点，相加后却有三阶零点。一般地，若 <span class="tex">f+g</span> 不恒为零，则</p>
+<div class="tex">\operatorname{ord}_p(f+g)\ge\min(m,n).</div>
+<p>把较小的幂次对应的因子提出来，就能看出这个不等式。当 <span class="tex">m&lt;n</span> 时，括号内的表达式在原点的值就是 <span class="tex">u(0)</span>，必取等号。这个观察稍后会保证，对极点阶数设上界得到的函数集合对加法封闭。</p>
 <a class="target" id="sec-30-3-1"></a>
 <h2>30.3.1 紧 Riemann 曲面上零点数等于极点数</h2>
 <p>若 <span class="tex">X</span> 是紧且连通的 Riemann 曲面，则对任意非零亚纯函数 <span class="tex">f</span>，</p>
@@ -262,9 +267,15 @@ u(w)^m g(wu(w))
 \deg\operatorname{div}(f)=0.
 }</div>
 <p>也就是所有零点阶数之和等于所有极点阶数之和。</p>
-<p>这里不能直接把第 11 讲的平面简单闭曲线辐角原理当作全局证明，因为一般紧 Riemann 曲面没有一个覆盖全曲面的单一平面边界。严格证明可使用<strong>紧 Riemann 曲面上的全局留数定理</strong>：任意亚纯 <span class="tex">1</span>-形式的全部留数之和为零。应用于</p>
+<p>这里不能直接把第 11 讲的关于平面简单闭曲线的辐角原理当作全局证明，因为一般的紧 Riemann 曲面不能用一条平面简单闭曲线及其内部来表示。严格证明可使用<strong>紧 Riemann 曲面上的全局留数定理</strong>：任意亚纯 <span class="tex">1</span>-形式的全部留数之和为零。应用于</p>
 <div class="tex">\frac{df}{f}</div>
-<p>时，零点 <span class="tex">p</span> 的留数为 <span class="tex">\operatorname{ord}_p(f)&gt;0</span>，极点的留数为相应负阶数；留数总和为零正好给出上述等式。全局留数定理是第 13 讲平面留数定理在 Riemann 曲面上的推广，本节明确引用它。</p>
+<p>时，这个微分在函数的零点 <span class="tex">p</span> 处的留数为 <span class="tex">\operatorname{ord}_p(f)&gt;0</span>，在函数的极点处，留数是极点阶数的相反数。所有留数之和为零正好给出上述等式。全局留数定理是第 13 讲平面留数定理在 Riemann 曲面上的推广，本节明确引用它。</p>
+<p>我们把全局留数定理也推一遍。设 <span class="tex">\eta</span> 为亚纯微分，围绕每个极点挖去一个小坐标圆盘的内部，各盘闭包两两不交，剩下的紧曲面记作 <span class="tex">M</span>。这里为什么可以用 Stokes 公式？在 <span class="tex">M</span> 上，局部写 <span class="tex">\eta=a(z)\,dz</span>，则</p>
+<div class="tex">d\eta=a_z\,dz\wedge dz+a_{\bar z}\,d\bar z\wedge dz=0.</div>
+<p>由反对称性可知第一项为零，由全纯性可知第二项为零。沿 <span class="tex">M</span> 的正向边界走，要让剩下的区域在左手边，所以绕每个洞走的是顺时针方向。若 <span class="tex">C_p</span> 表示坐标中逆时针的小圆，就有</p>
+<div class="tex">0=\int_M d\eta=\int_{\partial M}\eta
+=-\sum_p\int_{C_p}\eta=-2\pi i\sum_p\operatorname{Res}_p\eta.</div>
+<p>现在取 <span class="tex">\eta=df/f</span>。在 <span class="tex">f=t^m u(t)</span> 的坐标中直接求导，得到 <span class="tex">df/f=m\,dt/t+du/u</span>。后项全纯，哪怕 <span class="tex">m</span> 是负数，前项的留数仍恰好是带符号的 <span class="tex">m</span>。如果曲面本来就有边界，刚才的积分还得算上原来的边界。比如在闭单位圆盘上取 <span class="tex">f(z)=z</span>，外圈积分 <span class="tex">2\pi i</span> 正好抵消挖去原点后内圈的积分。</p>
 <h4>从零极点推广到代数簇上的除子</h4>
 <h5>代数几何中的除子（Divisor）</h5>
 <p><strong>除子（Divisor）是代数几何中用整数记录几何对象的零点、极点及其重数的一种工具。</strong></p>
@@ -304,7 +315,7 @@ u(w)^m g(wu(w))
 <p>其中：</p>
 <div class="tex">n_p\in\mathbb Z</div>
 <p>并且只有有限多个 <span class="tex">n_p\neq 0</span>。</p>
-<p>这种形式有限和称为 <span class="tex">X</span> 上的一个除子。</p>
+<p>这种有限形式和称为 <span class="tex">X</span> 上的一个除子。</p>
 <p>例如：</p>
 <div class="tex">D=3[p]-2[q]+[r]</div>
 <p>表示：</p>
@@ -316,8 +327,8 @@ u(w)^m g(wu(w))
 <h6>除子是一种形式和</h6>
 <p>这点尤其重要。</p>
 <div class="tex">2[p]</div>
-<p>不是点 <span class="tex">p</span> 的两倍坐标，也不是向量加法，而是点 <span class="tex">p</span> 在除子中出现的<strong>重数为 2</strong>。</p>
-<p>例如，下图展示除子的形式重数。重复的标记表示同一点被计数多次。</p>
+<p>表示点 <span class="tex">p</span> 在除子中的<strong>重数为 2</strong>。这里不涉及坐标加倍或向量相加。</p>
+<p>例如，下图展示了除子中各点的重数。重复的标记表示同一点被计数多次。</p>
 <p>曲线 X 上的除子：在各点赋予整数重数</p>
 <h6>除子构成阿贝尔群</h6>
 <p>定义除子的加法：</p>
@@ -425,7 +436,7 @@ D_2&amp;=\sum m_p[p]
 <p><strong>零点的总重数等于极点的总重数。</strong></p>
 <p>例如：</p>
 <div class="tex">\deg(2[1]-[3]-[\infty])=0</div>
-<p>这也是为什么研究代数曲线时，射影化如此重要。</p>
+<p>这也是射影化在代数曲线研究中如此重要的原因。</p>
 <h6>除子的线性等价</h6>
 <p>现在考虑两个除子：</p>
 <div class="tex">D_1,\quad D_2</div>
@@ -444,11 +455,11 @@ D_2&amp;=\sum m_p[p]
 <p>也就是说，在射影直线上，任意两个点对应的除子都是线性等价的。</p>
 <p>但是需要特别注意：</p>
 <div class="tex">[a]\neq[b]</div>
-<p>它们只是线性等价，并非作为除子相等。</p>
+<p>它们线性等价，但作为除子并不相等。</p>
 <p>一般曲线上，两个不同的点不一定线性等价。</p>
 <h6>除子与 Picard 群的关系</h6>
 <p>现在可以理解为什么除子会与线丛联系起来。</p>
-<p>每一个除子 <span class="tex">D</span> 都可以构造出一个线丛：</p>
+<p>从任意除子 <span class="tex">D</span> 出发，都可以构造一个线丛</p>
 <div class="tex">\mathcal O_X(D)</div>
 <p>在光滑射影曲线上，存在一个重要结论：</p>
 <div class="tex">\boxed{
@@ -489,9 +500,9 @@ D_1\sim D_2
 <div class="tex">\mathcal O_{\mathbb P^1}(2)</div>
 <p>但对于更一般的曲线，线丛的同构类通常不能仅由次数决定。</p>
 <h6>推广到高维代数簇</h6>
-<p>前面讲的是曲线，曲线上的除子本质上是点的形式整数和。</p>
+<p>在前面讨论的代数曲线上，除子是以整数为系数的点的形式和。</p>
 <p>在高维代数簇上，需要稍作推广。</p>
-<p><strong>Weil 除子</strong>定义为不可约余维一闭子簇的形式整数和：</p>
+<p><strong>Weil 除子</strong>定义为余维为一的不可约闭子簇以整数为系数的形式和</p>
 <div class="tex">\boxed{D=\sum_i n_i[V_i]}</div>
 <p>其中：</p>
 <div class="tex">\operatorname{codim}_X V_i=1</div>
@@ -534,7 +545,7 @@ D_1\sim D_2
 <li><strong>除子的线性等价类</strong>：对应于线丛的同构类。</li>
 </ol>
 <p>接下来最值得深入的一个问题是：</p>
-<p><strong>为什么一个形式和 <span class="tex">D=2[p]-[q]</span>，能够定义出一个线丛 <span class="tex">\mathcal O_X(D)</span>？</strong></p>
+<p><strong>为什么一个形式和 <span class="tex">D=2[p]-[q]</span>能够定义一个线丛 <span class="tex">\mathcal O_X(D)</span>？</strong></p>
 <p>这正是从除子理论走向线丛理论的关键。它涉及局部函数、局部平凡化和过渡函数，也能解释为什么除子的加法对应线丛的张量积。</p>
 <a class="target" id="sec-30-4-1"></a>
 <h2>30.4.1 由除子直接构造全纯线丛</h2>
@@ -548,7 +559,7 @@ D_1\sim D_2
 <div class="tex">\operatorname{div}(f_\alpha)=D|_{U_\alpha}.</div>
 <p>若 <span class="tex">U_\alpha</span> 不含支集点，可取 <span class="tex">f_\alpha\equiv1</span>。若 <span class="tex">U_\alpha</span> 含支集点 <span class="tex">p</span>，并且</p>
 <div class="tex">n_p=m\in\mathbb Z,</div>
-<p>可把坐标平移使 <span class="tex">\varphi_\alpha(p)=0</span>，然后取</p>
+<p>可以平移坐标，使 <span class="tex">\varphi_\alpha(p)=0</span>，然后取</p>
 <div class="tex">f_\alpha(q)
 =
 \varphi_\alpha(q)^m.</div>
@@ -557,7 +568,7 @@ D_1\sim D_2
 <div class="tex">g_{\alpha\beta}
 :=
 \frac{f_\alpha}{f_\beta}.</div>
-<p>因为 <span class="tex">f_\alpha</span> 与 <span class="tex">f_\beta</span> 在重叠区域具有相同的零点和极点阶数，所以商 <span class="tex">g_{\alpha\beta}</span> 没有零点也没有极点，从而是映射</p>
+<p>因为 <span class="tex">f_\alpha</span> 与 <span class="tex">f_\beta</span> 在重叠区域的每一点都有相同的阶数，所以商 <span class="tex">g_{\alpha\beta}</span> 没有零点也没有极点，从而是映射</p>
 <div class="tex">g_{\alpha\beta}:
 U_\alpha\cap U_\beta
 \to
@@ -570,7 +581,7 @@ U_\alpha\cap U_\beta
 \frac{f_\beta}{f_\gamma}
 =
 g_{\alpha\gamma}.</div>
-<p>因此 <span class="tex">\{g_{\alpha\beta}\}</span> 是秩 <span class="tex">1</span> 全纯向量丛的过渡函数。由第 29.1.1--29.1.2 节的定义，它们确定一个全纯线丛。定义这个线丛为</p>
+<p>因此 <span class="tex">\{g_{\alpha\beta}\}</span> 是秩为 <span class="tex">1</span> 的全纯向量丛的过渡函数。由第 29.1.1--29.1.2 节的定义，它们确定一个全纯线丛。定义这个线丛为</p>
 <div class="tex">\boxed{
 \mathcal O(D).
 }</div>
@@ -586,12 +597,21 @@ g_{\alpha\gamma}.</div>
 u_\alpha g_{\alpha\beta}u_\beta^{-1}.</div>
 <p>这正是局部纤维坐标变换</p>
 <div class="tex">(p,\xi)\longmapsto(p,u_\alpha(p)\xi)</div>
-<p>所产生的过渡函数变换。因此两组数据定义同构的全纯线丛，故除子 <span class="tex">D</span> 确定 <span class="tex">\mathcal O(D)</span> 的全纯线丛同构类。</p>
+<p>所产生的过渡函数变换。因此两组数据定义同构的全纯线丛，因此，除子 <span class="tex">D</span> 决定了 <span class="tex">\mathcal O(D)</span> 的全纯线丛同构类。</p>
+<p>先回答一个具体的问题。给定 <span class="tex">D=2[O]</span>，为什么在 <span class="tex">O</span> 附近取 <span class="tex">u^{-2}</span> 作基，而离开 <span class="tex">O</span> 又可以取 <span class="tex">1</span>？这两个基到底属于哪个向量空间？</p>
+<p>在 <span class="tex">O</span> 的坐标盘 <span class="tex">U</span> 上取 <span class="tex">u(O)=0</span>，令 <span class="tex">V=X\setminus\{O\}</span>。我们允许函数在 <span class="tex">O</span> 处至多有二阶极点。把 Laurent 展开乘以 <span class="tex">u^2</span>，所有负幂都消失了。因此每个允许的局部截面 <span class="tex">s</span> 都能唯一地写成</p>
+<div class="tex">s=a_U e_U,\qquad a_U=u^2s,\qquad e_U=u^{-2}.</div>
+<p>这里 <span class="tex">a_U</span> 是全纯函数。在 <span class="tex">V</span> 上不允许出现极点，便取 <span class="tex">e_V=1</span> 和 <span class="tex">a_V=s</span>。这两个局部生成元分别是相应开集上截面模的基，系数分别属于 <span class="tex">\mathcal O_X(U)</span> 和 <span class="tex">\mathcal O_X(V)</span>。只有选定交集中的同一点 <span class="tex">p\in U\cap V</span>，考察该点处的纤维，才能在同一个一维复向量空间中比较两个基向量 <span class="tex">e_U(p),e_V(p)</span>。它们满足 <span class="tex">e_U(p)=u(p)^{-2}e_V(p)</span>。</p>
+<p>那么，在 <span class="tex">O</span> 处怎样给 <span class="tex">u^{-2}</span> 取值？在这里把截面的芽组成的模记作 <span class="tex">E_O=u^{-2}\mathcal O_{X,O}</span>，把在 <span class="tex">O</span> 处为零的全纯函数芽组成的极大理想记作 <span class="tex">\mathfrak m_O=(u)</span>。纤维是</p>
+<div class="tex">E_O/\mathfrak m_O E_O
+=\frac{u^{-2}\mathcal O_{X,O}}{u^{-1}\mathcal O_{X,O}}
+\simeq\mathbb C,\qquad [s]\longmapsto (u^2s)(O).</div>
+<p>例如 <span class="tex">s=3u^{-2}+5u^{-1}+7</span> 在这组基下的纤维坐标是 <span class="tex">3</span>。常函数 <span class="tex">1</span> 作为这个线丛的截面，坐标却是 <span class="tex">u^2</span>，在 <span class="tex">O</span> 处有二阶零点。于是既能看清为什么生成元在纤维里非零，又能看清为什么同一个亚纯表达式用来表示不同线丛的截面时，零点的意义也会改变。</p>
 <h4>局部生成元如何决定除子对应的层？</h4>
 <div class="tex">\boxed{\mathcal O_X(D)}</div>
 <p>称为<strong>由除子 <span class="tex">D</span> 定义的可逆层（Invertible Sheaf）</strong>，也可以理解为除子 <span class="tex">D</span> 对应的<strong>线丛（Line Bundle）</strong>。</p>
 <p>它的核心思想是：</p>
-<p><strong>给定一个除子 <span class="tex">D</span>，我们可以规定有理函数在各点允许出现多高阶的极点，或者必须具有多高阶的零点。满足这些条件的局部有理函数构成一个层，这个层就是 <span class="tex">\mathcal O_X(D)</span>。</strong></p>
+<p><strong>给定一个除子 <span class="tex">D</span>，我们可以规定有理函数在各点至多允许有几阶极点，或者至少要有几阶零点。满足这些条件的局部有理函数构成一个层，这个层就是 <span class="tex">\mathcal O_X(D)</span>。</strong></p>
 <p>下面从严格定义开始。</p>
 <h5>先给出定义</h5>
 <p>设 <span class="tex">X</span> 是一条光滑不可约代数曲线，<span class="tex">K(X)</span> 是其有理函数域。</p>
@@ -650,8 +670,8 @@ f\in K(X):
 <p>所以，除子 <span class="tex">D</span> 实际上规定了一组对有理函数的局部约束。</p>
 <p>这也解释了正负系数的作用：</p>
 <ul>
-<li><span class="tex">+n[p]</span>：允许函数在 <span class="tex">p</span> 具有最高 <span class="tex">n</span> 阶极点。</li>
-<li><span class="tex">-n[p]</span>：要求函数在 <span class="tex">p</span> 至少具有 <span class="tex">n</span> 阶零点。</li>
+<li><span class="tex">+n[p]</span>：函数在 <span class="tex">p</span> 处至多可以有 <span class="tex">n</span> 阶极点。</li>
+<li><span class="tex">-n[p]</span>：函数在 <span class="tex">p</span> 处必须至少有 <span class="tex">n</span> 阶零点。</li>
 </ul>
 <h5>为什么 <span class="tex">\mathcal O_X(D)</span> 是一个层？</h5>
 <p>先回顾结构层：</p>
@@ -660,14 +680,9 @@ f\in K(X):
 <div class="tex">\mathcal O_X(U)
 =
 \{\text{在 }U\text{ 上正则的函数}\}</div>
-<p>而：</p>
+<p>正则函数在 <span class="tex">U</span> 内不允许有极点。相比之下，</p>
 <div class="tex">\mathcal O_X(D)(U)</div>
-<p>则由满足除子约束的有理函数组成。</p>
-<p>两者的区别在于：</p>
-<div class="tex">\mathcal O_X(U)</div>
-<p>不允许极点，而：</p>
-<div class="tex">\mathcal O_X(D)(U)</div>
-<p>可能允许某些极点，也可能要求某些零点。</p>
+<p>由满足除子约束的有理函数组成。用上表的 <span class="tex">D=2[p]-[q]</span> 试一试。在光滑曲线上取 <span class="tex">p</span> 的局部参数 <span class="tex">t</span>，缩小邻域使它不含 <span class="tex">q</span>，并且 <span class="tex">t</span> 在其中只在 <span class="tex">p</span> 为零。这里允许的函数都可以写成 <span class="tex">t^{-2}h</span>，因为乘上 <span class="tex">t^2</span> 就消掉了至多二阶的极点，得到正则函数 <span class="tex">h</span>。换到 <span class="tex">q</span> 附近，取局部参数 <span class="tex">s</span>，截面则要写成 <span class="tex">s h</span>，因此至少有一阶零点。现在把这份截面限制到不含 <span class="tex">q</span> 的更小开集，原来在 <span class="tex">q</span> 处的检验就不再需要了。</p>
 <p>并且，如果：</p>
 <div class="tex">V\subseteq U</div>
 <p>那么在 <span class="tex">U</span> 上满足条件的函数，在 <span class="tex">V</span> 上自然也满足条件。</p>
@@ -713,7 +728,7 @@ t^{-n_p}\mathcal O_{X,p}
 <div class="tex">\boxed{
 \mathcal O_X(D)\text{ 是局部自由秩为 }1\text{ 的 }\mathcal O_X\text{-模}
 }</div>
-<p>而局部自由秩为 1 的层，就是可逆层，也对应一个线丛。</p>
+<p>而秩为 1 的局部自由层，就是可逆层，也对应一个线丛。</p>
 <h5>通过过渡函数理解线丛</h5>
 <p>我们还可以直接构造线丛的过渡函数。</p>
 <p>假设存在开覆盖：</p>
@@ -731,6 +746,10 @@ g_i^{-1}\mathcal O_{U_i}</div>
 <div class="tex">e_i=\frac{g_j}{g_i}e_j</div>
 <p>所以得到过渡函数：</p>
 <div class="tex">\boxed{t_{ij}=\frac{g_j}{g_i}}</div>
+<p>对照一下两种下标约定。这里的 <span class="tex">g_i</span> 对应本节开头的局部方程 <span class="tex">f_\alpha</span>。上式说明怎样用基 <span class="tex">e_j</span> 表示基 <span class="tex">e_i</span>。若追踪同一截面的系数，写 <span class="tex">s=a_i e_i=a_j e_j</span>，代入就得到</p>
+<div class="tex">a_j=t_{ij}a_i,\qquad
+a_i=t_{ij}^{-1}a_j=\frac{g_i}{g_j}a_j.</div>
+<p>第 29 讲的过渡矩阵把第 <span class="tex">j</span> 张图的坐标送到第 <span class="tex">i</span> 张图，所以在那里使用的是这里的 <span class="tex">t_{ij}^{-1}</span>。在刚才的例子里，代入 <span class="tex">a_V=1</span> 得 <span class="tex">a_U=u^2</span>，与直接计算一致。</p>
 <p>由于 <span class="tex">g_i</span> 和 <span class="tex">g_j</span> 定义了相同的局部除子，<span class="tex">g_j/g_i</span> 在交集上是一个处处非零的正则函数。</p>
 <p>而且：</p>
 <div class="tex">t_{ij}t_{jk}=t_{ik}</div>
@@ -853,8 +872,8 @@ D_1\sim D_2
 <div class="tex">H^0(X,\mathcal O_X(D))</div>
 <p>才是它的全局截面空间。</p>
 <p>另外，上面的构造是在光滑曲线上进行的。对于一般高维代数簇，Cartier 除子仍然定义可逆层；但奇异簇上的任意 Weil 除子不一定对应线丛。</p>
-<p><strong>最后，一个值得继续思考的问题是：为什么 <span class="tex">\mathcal O_X(D)</span> 的局部截面是有理函数，但它仍然被称为线丛？</strong></p>
-<p>答案是：线丛的局部截面本质上不是普通函数，而是局部自由秩为 1 的模中的元素。选定局部生成元后，才能把它们表示成函数。这里恰好利用了有理函数来实现这一表示。</p>
+<p><strong>最后再想一个问题。既然 <span class="tex">\mathcal O_X(D)</span> 的局部截面是有理函数，为什么还把它称为线丛？</strong></p>
+<p>答案是：线丛的局部截面本质上不是普通函数，而是秩为 1 的局部自由模中的元素。选定局部生成元后，才能把它们表示成函数。这里恰好利用了有理函数来实现这一表示。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-divisor" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-divisor">球面上的极点与截面</option><option value="lab-bundle">过渡函数与绕数</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

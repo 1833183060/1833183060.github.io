@@ -53,6 +53,11 @@
 <div class="tex">\boxed{\iota_{X_t}\omega_t=-\alpha_t.}</div>
 <p>这是 Moser 方程。非退化性保证在每个点上都能从 <span class="tex">-\alpha_t</span> 唯一解出 <span class="tex">X_t</span>。再积分这个向量场，两项变化恰好抵消，故 <span class="tex">\phi_t^*\omega_t</span> 恒等于其初值 <span class="tex">\omega_0</span>。</p>
 <p>在紧致无边界流形上，如果整个路径由辛形式组成且 de Rham 上同调类 <span class="tex">[\omega_t]</span> 恒定，就可以光滑地选取 <span class="tex">\alpha_t</span>，而紧致性保证流可定义在整个时间区间 <span class="tex">[0,1]</span>。</p>
+<p><strong>为什么要另外检查整条路径？</strong> 在二维平面上，<span class="tex">\omega_0=dx\wedge dy</span>、<span class="tex">\omega_1=-dx\wedge dy</span> 都是辛形式，而且它们的差为 <span class="tex">d(-2x\,dy)</span>。但线性插值是 <span class="tex">(1-2t)dx\wedge dy</span>，走到 <span class="tex">t=1/2</span> 就变成零。此时方程左边对每个向量场都是零，右边却可能非零。事实上在固定点上，任意连续的非零面积系数都不能由正变负。端点的上同调信息并不能代替路径非退化性。</p>
+<p><strong>流存在的时间又在哪里用到？</strong> 在整个实平面上令 <span class="tex">\omega_t=dx\wedge dy</span> 恒定。取 <span class="tex">\alpha_t=-x^2\,dx</span>，仍有 <span class="tex">d\alpha_t=0</span>，解得 <span class="tex">X_t=-x^2\partial_y</span>，其流处处存在。若同样令 <span class="tex">\alpha_t=-d(x^2y)</span>，这次得到</p>
+<div class="tex">X_t=x^2\partial_x-2xy\partial_y,\qquad
+x(t)=\frac{x_0}{1-tx_0}.</div>
+<p>取 <span class="tex">x_0=2</span>，到 <span class="tex">t=1/2</span> 前就已趋向无穷。形式恒定时当然也能取 <span class="tex">\alpha_t=0</span> 得到恒等流。这里显示的是原始形式的选择会影响构造出来的流，非紧流形上即使逐点解出了方程，也要另证该选择能走完整段时间。</p>
 <h3>环面上的显式计算</h3>
 <p>在二维环面上取角坐标 <span class="tex">x,y</span>，设 <span class="tex">0&lt;\varepsilon&lt;1</span>，</p>
 <div class="tex">\omega_t=(1+t\varepsilon\cos x)\,dx\wedge dy.</div>
@@ -63,6 +68,8 @@
 <p>固定 <span class="tex">t</span> 再对初始空间坐标取微分，得到 <span class="tex">(1+t\varepsilon\cos x_t)\,dx_t=dx</span>。因此</p>
 <div class="tex">\phi_t^*\omega_t=(1+t\varepsilon\cos x_t)\,dx_t\wedge dy=dx\wedge dy.</div>
 <p>在辛面积密度较大的目标区域，点映射压缩横向间距，恰好补偿密度的增加。</p>
+<p><strong>不用显式解出 <span class="tex">x_t</span>，能确定它是全局坐标变换吗？</strong> 令 <span class="tex">h_t(s)=s+t\varepsilon\sin s</span>。因为 <span class="tex">h_t'(s)\ge1-\varepsilon&gt;0</span>，并且 <span class="tex">h_t(s+2\pi)=h_t(s)+2\pi</span>，实轴上的逆函数存在且满足相同的平移关系。所以 <span class="tex">x_t=h_t^{-1}(x)</span> 确实定义了圆周上的微分同胚。以 <span class="tex">\varepsilon=1/2,t=1</span> 检查，<span class="tex">x=0,\pi</span> 两点都不移动，附近长度却分别乘以 <span class="tex">2/3</span> 和 <span class="tex">2</span>。目标面积密度在这两处分别是 <span class="tex">3/2</span> 和 <span class="tex">1/2</span>，乘积都回到 <span class="tex">1</span>。</p>
+<p>还有一个整体检验。在无边界紧环面上，对任意恰当的二形式用 Stokes 定理积分得到零。本例 <span class="tex">\cos x</span> 的积分为零，正好允许这种调整。若将 <span class="tex">\cos x</span> 改为常数 <span class="tex">1</span>，总面积会随 <span class="tex">t</span> 增加，任何从恒等映射出发的微分同胚都不可能把面积改回去。</p>
 <h3>与 Darboux 定理的关系</h3>
 <p>在一点 <span class="tex">z</span> 选坐标，使给定辛形式 <span class="tex">\omega</span> 与常系数标准形式 <span class="tex">\omega_{\mathrm{std}}</span> 在 <span class="tex">z</span> 相等。在足够小的邻域里，两者的线性插值始终非退化。由 Poincaré 引理，可以写成 <span class="tex">\omega-\omega_{\mathrm{std}}=d\alpha</span>，并选 <span class="tex">\alpha_z=0</span>。此时 Moser 向量场在 <span class="tex">z</span> 为零，局部流固定 <span class="tex">z</span>，并给出 <span class="tex">\phi_1^*\omega=\omega_{\mathrm{std}}</span>。这样就把单个切空间里的线性标准形推广到了整个坐标邻域。</p>
 <h2>4. 拉格朗日子流形</h2>
@@ -96,6 +103,8 @@
 <div class="tex">\frac{d}{dt}H(\phi_t(z))=dH(X_H)\big|_{\phi_t(z)}
 =\omega(X_H,X_H)\big|_{\phi_t(z)}=0.</div>
 <p>流也保持辛形式。Cartan 公式中的第一项是 <span class="tex">d(\iota_{X_H}\omega)=d(dH)=0</span>，第二项是 <span class="tex">\iota_{X_H}(d\omega)=0</span>。因此 <span class="tex">\mathcal L_{X_H}\omega=0</span>，在流的定义域上有 <span class="tex">\phi_t^*\omega=\omega</span>。</p>
+<p><strong>反过来，保持辛形式的流总由一个全局函数生成吗？</strong> 在 <span class="tex">\mathbb R^2/(2\pi\mathbb Z)^2</span> 上看沿 <span class="tex">x</span> 方向的匀速平移。向量场为 <span class="tex">\partial_x</span>，于是 <span class="tex">\iota_{\partial_x}(dx\wedge dy)=dy</span>。这个一形式在每个小图中都是坐标函数的微分，沿纵向圆周却有积分 <span class="tex">2\pi</span>。若它等于全局函数的 <span class="tex">dH</span>，积分必为零。这说明局部可以用 <span class="tex">y</span> 作哈密顿量，整个环面上却没有单值实函数承担这个角色。</p>
+<p>由 Cartan 公式，保持辛形式要求 <span class="tex">d(\iota_X\omega)=0</span>。哈密顿条件进一步要求这个闭一形式恰当。把两种条件分开，便能看出上面 Moser 方程中任意给定的 <span class="tex">-\alpha_t</span> 为什么可以用来解出向量场，并不要求它来自某个哈密顿量。</p>
 <h2>参考资料</h2>
 <ul>
 <li>Ana Cannas da Silva, <a href="https://math.mit.edu/~vwg/lectures%20on%20symplectic%20geometry%20ana%20cannas.pdf">Lectures on Symplectic Geometry</a>，第 7–8 讲。</li>

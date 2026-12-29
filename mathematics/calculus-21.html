@@ -27,6 +27,12 @@
 <li>一致连续；</li>
 <li>Banach 压缩映射原理的一般形式。</li>
 </ul>
+<p><strong>把坐标拿掉，第 10 章的迭代还能走多远？</strong> 度量空间 <span class="tex">(X,d)</span> 只要求距离非负、对称、满足三角不等式，且 <span class="tex">d(x,y)=0</span> 恰好在 <span class="tex">x=y</span> 时成立。若对每个 <span class="tex">\varepsilon&gt;0</span> 都存在 <span class="tex">N</span>，使 <span class="tex">m,n\ge N</span> 时 <span class="tex">d(x_n,x_m)&lt;\varepsilon</span>，就称点列为 Cauchy 列。完备指每一支这样的列都在 <span class="tex">X</span> 中有极限。</p>
+<p>设非空完备空间上的自映射 <span class="tex">T</span> 满足 <span class="tex">d(Tx,Ty)\le qd(x,y)</span>，<span class="tex">0&lt;q&lt;1</span>。令 <span class="tex">x_{n+1}=T(x_n)</span>。由三角不等式和几何级数，</p>
+<div class="tex">d(x_m,x_n)\le\frac{q^n}{1-q}d(x_1,x_0)\qquad(m&gt;n).</div>
+<p>所以迭代有极限 <span class="tex">x_*</span>，压缩估计保证 <span class="tex">T</span> 连续，取极限得 <span class="tex">Tx_*=x_*</span>。两个不动点之间的距离至多为自身的 <span class="tex">q</span> 倍，故唯一。若取 <span class="tex">X=(0,1)</span>、<span class="tex">T(x)=x/2</span>，仍是到自身的压缩映射，唯一可能的极限却被排除在空间外。这正好指出完备性用在何处。</p>
+<p>紧性比完备性多要求了什么？在度量空间里，紧性等价于任意序列都有收敛到空间中某点的子列。Cauchy 列若有收敛子列，整列就趋于同一极限，故紧必完备。反向不成立，实轴中的序列 <span class="tex">n</span> 就没有收敛子列。紧集上的连续函数一定一致连续。否则存在两列点 <span class="tex">x_n,y_n</span>，距离趋零而像的距离始终大于某个正数。选出 <span class="tex">x_n</span> 的收敛子列，对应的 <span class="tex">y_n</span> 子列趋向同一点，连续性就给出矛盾。</p>
+<p>连通性另有作用。若空间不能拆成两个互不相交、非空的相对开集，就称它连通。连续实函数若在连通空间上取到一正一负两个值，就一定取到零。否则正值与负值的原像正好给出被禁止的分拆。区间上的介值定理由此推广到了没有坐标轴的空间。</p>
 <a class="target" id="sec-21-2"></a>
 <h2>21.2 Banach 空间微分学</h2>
 <ul>
@@ -35,6 +41,13 @@
 <li>Banach 空间逆函数定理；</li>
 <li>Banach 空间隐函数定理。</li>
 </ul>
+<p>Banach 空间是由范数给出的距离下完备的向量空间。例取 <span class="tex">E=C([0,1])</span>，<span class="tex">\|u\|_\infty=\max_t|u(t)|</span>。若 <span class="tex">u_n</span> 在这个范数下为 Cauchy 列，固定任意 <span class="tex">t</span> 后实数列 <span class="tex">u_n(t)</span> 都有极限 <span class="tex">u(t)</span>。把 <span class="tex">\|u_n-u_m\|_\infty\le\varepsilon</span> 中的 <span class="tex">m</span> 逐点送到无穷，得到对所有 <span class="tex">t</span> 同时成立的 <span class="tex">|u_n(t)-u(t)|\le\varepsilon</span>。故一致收敛，极限仍连续，证明了完备性。</p>
+<p>现在把整个函数当成一个输入点。定义 <span class="tex">F:E\to E</span>，<span class="tex">F(u)(t)=u(t)^2</span>。在 <span class="tex">u</span> 处沿固定方向 <span class="tex">h</span> 做差商，</p>
+<div class="tex">\frac{F(u+sh)-F(u)}{s}=2uh+sh^2.</div>
+<p>当 <span class="tex">s\to0</span> 时得到方向极限 <span class="tex">2uh</span>。这里乘法逐点进行，<span class="tex">h\mapsto2uh</span> 是有界线性算子，这给出 Gâteaux 导数。要验证 Fréchet 可微，还要允许方向变化。由</p>
+<div class="tex">\|F(u+h)-F(u)-2uh\|_\infty\le\|h\|_\infty^2</div>
+<p>就能完成验证。导数关于 <span class="tex">u</span> 连续，因为两个乘法算子之差的算子范数至多为 <span class="tex">2\|u-v\|_\infty</span>。</p>
+<p>若 <span class="tex">\min_t|u(t)|&gt;0</span>，导数的逆就是 <span class="tex">k\mapsto k/(2u)</span>，仍有界。若 <span class="tex">u(t_0)=0</span>，所有输出在 <span class="tex">t_0</span> 必为零，导数不满射。Banach 空间逆函数定理要求在开集上连续 Fréchet 可微，且该点导数为有界线性同构并有有界逆。于是前一种情形有局部 <span class="tex">C^1</span> 逆。对 <span class="tex">G(u,v)=u^2-v</span>，同一条件使隐函数定理可以把 <span class="tex">u</span> 局部解成 <span class="tex">v</span> 的函数，若 <span class="tex">u</span> 处处为正，选出的就是逐点正平方根。一般定理在此引用，具体例子可直接验证。</p>
 <a class="target" id="sec-21-3"></a>
 <h2>21.3 测度与 Lebesgue 积分</h2>
 <ul>
@@ -47,6 +60,15 @@
 <li>控制收敛定理；</li>
 <li>Tonelli 定理与 Lebesgue 版本的 Fubini 定理。</li>
 </ul>
+<p><strong>为什么把“有限”换成“可数”会改变积分？</strong> <span class="tex">\sigma</span>-代数是包含全集、对取补集与可数并封闭的集合族。测度 <span class="tex">\mu</span> 在其上取非负扩展实数值，空集测度为零，对两两不交的可测集满足可数可加性。以 Lebesgue 测度为例，单点测度为零，所以第 13.5 节的可数稠密点集测度为零。它的示性函数有 Lebesgue 积分且积分为零，尽管 Riemann 上下和不相等。</p>
+<p>若对每个实数 <span class="tex">a</span>，集合 <span class="tex">\{f&gt;a\}</span> 可测，就称实函数 <span class="tex">f</span> 可测。对只取有限个非负值的简单函数 <span class="tex">s=\sum_j c_j\mathbf1_{E_j}</span>，其中 <span class="tex">E_j</span> 两两不交且可测，先定义 <span class="tex">\int s\,d\mu=\sum_j c_j\mu(E_j)</span>，零系数项忽略。非负可测函数的积分取所有 <span class="tex">0\le s\le f</span> 的简单函数积分的上确界。一般实函数拆成正负两部分，若 <span class="tex">\int|f|&lt;\infty</span> 就可以安全相减。</p>
+<p>下面三条定理分别处理不同的极限问题，这里给出条件和用法。</p>
+<ul>
+<li><strong>单调收敛</strong>。若非负可测函数 <span class="tex">f_n\uparrow f</span>，则 <span class="tex">\int f_n\uparrow\int f</span>，允许无穷大。例如在 <span class="tex">(0,1)</span> 上，<span class="tex">f_n(x)=\min(n,x^{-1/2})</span> 随 <span class="tex">n</span> 递增。在 <span class="tex">1/n^2</span> 处分段积分得 <span class="tex">1/n+2(1-1/n)=2-1/n</span>，所以极限积分为 <span class="tex">2</span>。</li>
+<li><strong>Fatou 引理</strong>。对非负可测函数，有 <span class="tex">\int\liminf f_n\le\liminf\int f_n</span>。取 <span class="tex">g_n=\inf_{k\ge n}f_k</span>，它单调增加到下极限，且 <span class="tex">\int g_n\le\inf_{k\ge n}\int f_k</span>，用上一条即可。第 1 章的三角形函数给出严格不等式 <span class="tex">0&lt;1</span>。</li>
+<li><strong>控制收敛</strong>。若可测函数 <span class="tex">f_n</span> 几乎处处趋于可测函数 <span class="tex">f</span>，且有同一个可积函数 <span class="tex">g</span> 使 <span class="tex">|f_n|\le g</span> 几乎处处成立，则 <span class="tex">\int f_n\to\int f</span>。分别对 <span class="tex">g+f_n</span> 和 <span class="tex">g-f_n</span> 用 Fatou 引理，一次控制下极限，一次控制上极限。三角形例子因此不可能有公用的可积控制函数。</li>
+</ul>
+<p>在两个 <span class="tex">\sigma</span> 有限测度空间的乘积上，非负可测函数可用 Tonelli 定理交换积分顺序，结果可以是无穷。若允许正负抵消，Fubini 定理的一组充分条件是函数可测且绝对可积，这时截面几乎处处可积，两种累次积分相等。例如在 <span class="tex">(0,1)^2</span> 上取 <span class="tex">(x+y)^{-1}</span>，先由非负性使用 Tonelli，再算内层得 <span class="tex">\log(1+x)-\log x</span>，外层积分为 <span class="tex">2\log2</span>。这样又验证了绝对可积性。</p>
 <a class="target" id="sec-21-4"></a>
 <h2>21.4 函数空间与弱微分</h2>
 <ul>
@@ -58,6 +80,15 @@
 <li>泛函分析基础。</li>
 </ul>
 <p>这些内容将自然连接到偏微分方程、微分几何、黎曼几何、概率论、变分法与泛函分析。</p>
+<p><span class="tex">C^k</span> 用连续的经典导数衡量光滑性。<span class="tex">L^p(\Omega)</span> 在 <span class="tex">1\le p&lt;\infty</span> 时要求 <span class="tex">\int_\Omega|u|^p&lt;\infty</span>，范数为该积分的 <span class="tex">1/p</span> 次幂，几乎处处相等的函数代表同一个元素。只修改一点不改变这个元素，却可能破坏该点的连续性。于是要找一种不依赖逐点取值的导数。</p>
+<p>对局部可积函数 <span class="tex">u</span>，若存在局部可积函数 <span class="tex">v</span> 使每个测试函数 <span class="tex">\varphi\in C_c^\infty(\Omega)</span> 都满足</p>
+<div class="tex">\int_\Omega u\,\partial_i\varphi=-\int_\Omega v\varphi,</div>
+<p>就称 <span class="tex">v</span> 是第 <span class="tex">i</span> 个弱偏导数。要求 <span class="tex">u</span> 和所有一阶弱偏导都属于 <span class="tex">L^p</span>，得到 Sobolev 空间 <span class="tex">W^{1,p}(\Omega)</span>。它把第 16 章分部积分中的符号和边界条件直接写进了定义。</p>
+<p>在 <span class="tex">(-1,1)</span> 上取 <span class="tex">u(x)=|x|</span>，把积分在零点拆开，</p>
+<div class="tex">\int_{-1}^1 |x|\varphi'(x)\,dx
+=\int_{-1}^0\varphi(x)\,dx-\int_0^1\varphi(x)\,dx.</div>
+<p>端点项由紧支集消失，零点处又有 <span class="tex">|0|=0</span>。所以弱导数是 <span class="tex">\operatorname{sgn}x</span>，它有界，<span class="tex">u\in W^{1,p}(-1,1)</span> 对每个有限的 <span class="tex">p\ge1</span> 成立。再求一次分布导数，跳跃为 <span class="tex">2</span>，故 <span class="tex">u''=2\delta_0</span>。</p>
+<p>为什么这里不能再说二阶弱导数是某个普通局部可积函数？取 <span class="tex">0\le\varphi_n\le1</span>，<span class="tex">\varphi_n(0)=1</span>，支集缩到 <span class="tex">(-1/n,1/n)</span> 的光滑测试函数。若 <span class="tex">2\delta_0</span> 可由局部可积函数 <span class="tex">w</span> 表示，就有 <span class="tex">2=\int w\varphi_n</span>。但右边的绝对值至多为 <span class="tex">\int_{-1/n}^{1/n}|w|</span>，由控制收敛趋零。矛盾。这样就能区分“分布导数存在”和“分布导数能由 <span class="tex">L^p</span> 函数表示”这两个要求。</p>
 </article><section class="experiment" id="experiment" data-studio="function-spaces" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="function-spaces">函数空间包含关系</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

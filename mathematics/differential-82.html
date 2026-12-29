@@ -37,6 +37,10 @@ g(Z,[X,Y]).
 }</div>
 <p>右侧完全由 <span class="tex">g</span>、向量场及 Lie bracket 决定。由于 <span class="tex">g_p</span> 非退化，对每个 <span class="tex">X,Y</span>，上述等式唯一确定 <span class="tex">\nabla_XY</span>。</p>
 <p>反过来，可以用右侧定义 <span class="tex">\nabla</span>，再验证它满足仿射联络的公理、度量相容性和无挠性。因此 Koszul 公式同时证明了第 11.2 节 Levi-Civita 联络的存在性与唯一性。</p>
+<p><strong>怎样从两个要求解出联络？</strong> 将度量相容性分别写给 <span class="tex">(X,Y,Z)</span>、<span class="tex">(Y,Z,X)</span>、<span class="tex">(Z,X,Y)</span>，前两式相加减去第三式。比如第一式是</p>
+<div class="tex">X(g(Y,Z))=g(\nabla_XY,Z)+g(Y,\nabla_XZ).</div>
+<p>六个联络项中，用 <span class="tex">\nabla_YX=\nabla_XY-[X,Y]</span> 把要保留的一项凑成两份，另两对用无挠性相减，便得到上式三个括号项。</p>
+<p>反向构造时，先在右端把 <span class="tex">Z</span> 换成 <span class="tex">fZ</span>，其中 <span class="tex">f</span> 是光滑实函数。前两项新出现 <span class="tex">X(f)g(Y,Z)</span> 和 <span class="tex">Y(f)g(Z,X)</span>，恰被括号产生的两项消去，所以右端对 <span class="tex">Z</span> 是函数线性的。由度量非退化可逐点解出向量，局部坐标下只需乘光滑的逆度量矩阵，所以它随点光滑。将 <span class="tex">X</span> 换成 <span class="tex">fX</span>，导数项仍抵消。将 <span class="tex">Y</span> 换成 <span class="tex">fY</span>，额外留下 <span class="tex">2X(f)g(Y,Z)</span>，正好给出联络的乘积法则。交换 <span class="tex">Y,Z</span> 后相加得到度量相容性，交换 <span class="tex">X,Y</span> 后相减得到无挠性。这样存在性与唯一性各有了依据。</p>
 <hr>
 <a class="target" id="sec-83"></a>
 <h1>83. 四阶 Riemann 曲率张量的完整对称性</h1>
@@ -54,6 +58,7 @@ g\bigl(R(X,Y)Z,W\bigr).
 =
 -\operatorname{RiemannCurvatureTensor}_g(Y,X,Z,W).
 }</div>
+<p>直接把第 15.2 节定义中的 <span class="tex">X,Y</span> 对换。两项二重协变导数互换，<span class="tex">[Y,X]=-[X,Y]</span> 使最后一项也变号。再与 <span class="tex">W</span> 作内积就得到前两槽反对称。这一条甚至不需要联络无挠。</p>
 <a class="target" id="sec-83-2"></a>
 <h2>83.2. 后两槽反对称</h2>
 <div class="tex">\boxed{
@@ -61,6 +66,9 @@ g\bigl(R(X,Y)Z,W\bigr).
 =
 -\operatorname{RiemannCurvatureTensor}_g(X,Y,W,Z).
 }</div>
+<p>把算子 <span class="tex">XY-YX-[X,Y]</span> 作用在实函数 <span class="tex">g(Z,W)</span> 上，结果必为零。用度量相容性把每次求导分别分配到两个位置，两个位置各被求导一次的交叉项全部抵消，剩下</p>
+<div class="tex">g(R(X,Y)Z,W)+g(Z,R(X,Y)W)=0.</div>
+<p>这等价于说，固定前两支输入后曲率算子关于度量是斜自伴的。</p>
 <a class="target" id="sec-83-3"></a>
 <h2>83.3. 成对交换对称</h2>
 <div class="tex">\boxed{
@@ -68,12 +76,21 @@ g\bigl(R(X,Y)Z,W\bigr).
 =
 \operatorname{RiemannCurvatureTensor}_g(Z,W,X,Y).
 }</div>
+<p>可以在点 <span class="tex">p</span> 选第 29 节的正规坐标 <span class="tex">(x^1,\ldots,x^n)</span> 直接验证。令 <span class="tex">1\le i,j,k,l\le n</span>，在本点把坐标基依次送入四个位置。Christoffel 系数在 <span class="tex">p</span> 消失，导数却必须保留。把第 10.3 节的度量公式代入曲率定义，所得分量为</p>
+<div class="tex">\frac12\left(
+\frac{\partial^2 g_{jl}}{\partial x^i\partial x^k}
+-\frac{\partial^2 g_{jk}}{\partial x^i\partial x^l}
+-\frac{\partial^2 g_{il}}{\partial x^j\partial x^k}
++\frac{\partial^2 g_{ik}}{\partial x^j\partial x^l}
+\right)(p).</div>
+<p>交换 <span class="tex">(i,j)</span> 和 <span class="tex">(k,l)</span>，利用度量对称与混合偏导交换，四项只改变排列。因为等式两边都是张量，检验这一组基就够了。</p>
 <a class="target" id="sec-83-4"></a>
 <h2>83.4. 第一 Bianchi 恒等式</h2>
 <div class="tex">\boxed{
 R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0.
 }</div>
 <p>等价地，固定第四个向量场 <span class="tex">W</span> 后，前三个输入按循环顺序代入 <span class="tex">\operatorname{RiemannCurvatureTensor}_g</span> 所得三个值之和为零。</p>
+<p>把 <span class="tex">R(X,Y)Z</span> 对 <span class="tex">X,Y,Z</span> 循环相加。按最外层的求导方向合并，得到三项 <span class="tex">\nabla_X(\nabla_Y Z-\nabla_Z Y)</span> 及其循环项，再减去三项 <span class="tex">\nabla_{[X,Y]}Z</span> 的循环和。先用无挠性把内层差写成 <span class="tex">[Y,Z]</span>，再配对外层两类项，结果为 <span class="tex">[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]</span>，由 Lie 括号的 Jacobi 恒等式为零。</p>
 <hr>
 <a class="target" id="sec-84"></a>
 <h1>84. 第二 Bianchi 恒等式</h1>
@@ -104,6 +121,7 @@ R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0.
 (\nabla_{e_i}T)_p(e_i,v).
 }</div>
 <p>右边与所选正交标准基无关。</p>
+<p>第一 Bianchi 恒等式只涉及曲率的值，第二条还控制曲率怎样变化。取 <span class="tex">p</span> 的正规坐标图，选三支坐标场 <span class="tex">X,Y,Z</span>，两两括号为零。对作用在向量场上的三个算子 <span class="tex">\nabla_X,\nabla_Y,\nabla_Z</span> 使用交换子的 Jacobi 恒等式。内层交换子 <span class="tex">[\nabla_Y,\nabla_Z]</span> 就等于 <span class="tex">R(Y,Z)</span>。再取外层交换子时，曲率最后一个输入的导数被减去，另两个位置涉及的 <span class="tex">\nabla_XY,\nabla_XZ</span> 在 <span class="tex">p</span> 为零。因此在 <span class="tex">p</span> 恰好得到本节三项的循环和。由张量性推广到任意输入。</p>
 <hr>
 <a class="target" id="sec-85"></a>
 <h1>85. Ricci 曲率</h1>
@@ -121,6 +139,7 @@ g_p\bigl(R_p(e_i,u)v,e_i\bigr),
 <div class="tex">\boxed{
 \operatorname{RicciCurvature}_g.
 }</div>
+<p>固定 <span class="tex">p</span> 处两向量 <span class="tex">u,v</span>，考虑线性自映射 <span class="tex">w\mapsto R_p(w,u)v</span>。在正交单位基下取迹就是定义中的求和。若换另一组基，矩阵变为相似矩阵，迹不变。这说明 Ricci 曲率不依赖求和所用的基。它把一个输入与输出收缩，留下 <span class="tex">u,v</span> 两个自由位置。</p>
 <a class="target" id="sec-85-2"></a>
 <h2>85.2. 与截面曲率的关系</h2>
 <p>固定 <span class="tex">p\in M</span>，令 <span class="tex">u\in T_pM</span> 满足 <span class="tex">g_p(u,u)=1</span>。取 <span class="tex">g_p</span>-正交标准基 <span class="tex">(e_i)_{i=1}^{n}</span>，其中 <span class="tex">e_1=u</span>。则</p>
@@ -130,6 +149,7 @@ g_p\bigl(R_p(e_i,u)v,e_i\bigr),
 \sum_{i=2}^{n}
 \operatorname{SectionalCurvature}_{g,p}\bigl(\operatorname{LinearSpan}\{u,e_i\}\bigr).
 }</div>
+<p>若每个截面曲率都是 <span class="tex">c</span>，任一单位方向上求和共有 <span class="tex">n-1</span> 项，故得到 <span class="tex">(n-1)c</span>。任意非零向量先单位化，得到对角取值为 <span class="tex">(n-1)c\,g_p(v,v)</span>。对称双线性形式的混合值可由 <span class="tex">v+w</span> 与 <span class="tex">v-w</span> 两个对角值之差除以四恢复，因而整个 Ricci 张量就是 <span class="tex">(n-1)c\,g</span>。</p>
 <hr>
 <a class="target" id="sec-86"></a>
 <h1>86. 标量曲率</h1>
@@ -145,6 +165,7 @@ g_p\bigl(R_p(e_i,u)v,e_i\bigr),
 <div class="tex">\boxed{
 \operatorname{ScalarCurvature}_g(p)=2\operatorname{SectionalCurvature}_{g,p}(T_pM).
 }</div>
+<p>每个由两支不同正交基向量张成的平面，在两次取迹时被数了两次。因此常截面曲率 <span class="tex">c</span> 的 <span class="tex">n</span> 维空间有标量曲率 <span class="tex">n(n-1)c</span>。例如半径 <span class="tex">2</span> 的三维圆球面有 <span class="tex">c=1/4</span>，单位方向 Ricci 曲率为 <span class="tex">1/2</span>，标量曲率为 <span class="tex">3/2</span>。三个数字分别回答一个平面、一个方向和一点的整体收缩问题。</p>
 <hr>
 <a class="target" id="sec-87"></a>
 <h1>87. Einstein 流形</h1>
@@ -168,6 +189,7 @@ g_p\bigl(R_p(e_i,u)v,e_i\bigr),
 (n-1)c\,g_p(u,v)
 }</div>
 <p>对所有 <span class="tex">p,u,v</span> 成立。</p>
+<p>对上述等式取迹得 <span class="tex">\operatorname{ScalarCurvature}_g=n\lambda</span>。收缩第二 Bianchi 恒等式给出 Ricci 张量的散度等于标量曲率微分的一半。由 <span class="tex">\nabla g=0</span>，左边对 <span class="tex">\lambda g</span> 求散度正好是 <span class="tex">d\lambda</span>，故 <span class="tex">(1-n/2)d\lambda=0</span>。这就解释了为何维数二是例外。本节允许比例系数先是函数，有些教材在 Einstein 度量的定义中直接要求它为常数，阅读二维结论时需核对约定。</p>
 <hr>
 <a class="target" id="sec-88"></a>
 <h1>88. 低维曲率的特殊性</h1>
@@ -183,12 +205,18 @@ g_p(u,w)g_p(v,z)-g_p(u,z)g_p(v,w)
 \right].
 }</div>
 <p>因此二维 Riemann 曲率完全由一个标量函数 <span class="tex">p\mapsto \operatorname{SectionalCurvature}_{g,p}(T_pM)</span> 决定。</p>
+<p>在二维正交单位基中，前两槽相同或后两槽相同都给出零。其余分量由交换两槽引起的符号确定，独立信息只有一个数 <span class="tex">g_p(R_p(e_1,e_2)e_2,e_1)</span>。因此二维只报出 Gauss 曲率就足以重建完整曲率张量。</p>
 <a class="target" id="sec-88-2"></a>
 <h2>88.2. 三维</h2>
 <p>若 <span class="tex">\dim M=3</span>，Weyl 曲率张量恒为零。因此四阶 Riemann 曲率张量可以由 <span class="tex">\operatorname{RicciCurvature}_g</span>、<span class="tex">\operatorname{ScalarCurvature}_g</span> 和 <span class="tex">g</span> 通过代数公式完全恢复。</p>
+<p>在三维点 <span class="tex">p</span> 取使 Ricci 张量对角化的正交单位基，记三个对角值为 <span class="tex">\lambda_1,\lambda_2,\lambda_3</span>。三个方向的 Ricci 值分别是与该方向相邻的两个坐标平面截面曲率之和。把前两式相加减去第三式，得到</p>
+<div class="tex">\operatorname{SectionalCurvature}_{g,p}(\operatorname{LinearSpan}\{e_1,e_2\})
+=\frac{\lambda_1+\lambda_2-\lambda_3}{2}.</div>
+<p>循环置换给出另两个。三维中两个不同坐标平面一定共享一条坐标轴，对应的混合曲率分量由 Ricci 的非对角项确定。在这组基里它们为零。</p>
 <a class="target" id="sec-88-3"></a>
 <h2>88.3. 四维及以上</h2>
 <p>若 <span class="tex">\dim M\ge4</span>，Riemann 曲率的代数分解一般还包含非零的 Weyl 曲率张量。Weyl 曲率张量是 Riemann 曲率中所有 Ricci 型缩并都为零的部分，并承载不由 Ricci 曲率决定的共形曲率信息。</p>
+<p>取两个单位二球面的乘积，赋予乘积度量。乘积联络在两因子上分别求导，于是完全落在同一因子内的切平面截面曲率为 <span class="tex">1</span>，由两因子各取一支方向张成的混合平面截面曲率为零。每个单位方向的 Ricci 曲率却都是 <span class="tex">1</span>，与截面曲率恒为 <span class="tex">1/3</span> 的四维圆球在正交基下给出同一 Ricci 矩阵。仅凭 Ricci 数据无法分辨这两个曲率张量。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="curvature" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="curvature">曲率</option><option value="connection">环境导数与协变导数</option><option value="parallel-transport">平行移动</option></select>

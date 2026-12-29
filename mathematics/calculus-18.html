@@ -31,6 +31,16 @@
 \frac{\partial P}{\partial y}
 \right)\,dx\,dy.
 }</div>
+<p><strong>先在矩形上证明，符号就不会记反。</strong> 令 <span class="tex">\Omega=(a,b)\times(c,d)</span>，沿边界逆时针走，区域始终在左边。下边向右、上边向左，竖边上 <span class="tex">dx=0</span>，因此</p>
+<div class="tex">\oint_{\partial\Omega}P\,dx
+=\int_a^b(P(x,c)-P(x,d))\,dx
+=-\int_a^b\int_c^d P_y(x,y)\,dy\,dx.</div>
+<p>右边向上、左边向下，横边上 <span class="tex">dy=0</span>，所以</p>
+<div class="tex">\oint_{\partial\Omega}Q\,dy
+=\int_c^d(Q(b,y)-Q(a,y))\,dy
+=\int_c^d\int_a^b Q_x(x,y)\,dx\,dy.</div>
+<p>相加并用 Fubini 定理，便得矩形情形。对上下边是函数图像的区域，第一式把 <span class="tex">c,d</span> 换成下、上边界函数即可。对左右边是图像的区域，第二式同样处理。若可有限分片作上述计算，共用边的两次走向相反，积分抵消。更一般的分段光滑简单闭曲线情形在此引用定理。</p>
+<p>取 <span class="tex">P=-y/2,\ Q=x/2</span>，被积函数 <span class="tex">Q_x-P_y=1</span>，得到用边界求面积的公式。沿椭圆 <span class="tex">(a\cos t,b\sin t)</span>，<span class="tex">a,b&gt;0</span>，有 <span class="tex">x\,dy-y\,dx=ab\,dt</span>，故面积为 <span class="tex">\pi ab</span>。若把走向反过来，线积分就给出负的面积。</p>
 <a class="target" id="sec-18-2"></a>
 <h2>18.2 二维散度形式</h2>
 <p>定义二维向量场</p>
@@ -50,6 +60,9 @@ V(x,y)=(P(x,y),Q(x,y)).</div>
 =
 \iint_\Omega(\operatorname{div}V)(x,y)\,dx\,dy.
 }</div>
+<p>沿正向边界的单位切向量为 <span class="tex">(x',y')/\|\gamma'\|</span>，其中撇号表示参数导数。区域在左，外法向在右，故顺时针转九十度得到 <span class="tex">n=(y',-x')/\|\gamma'\|</span>。乘上弧长权重就有</p>
+<div class="tex">V\cdot n\,ds=P\,dy-Q\,dx.</div>
+<p>对一形式 <span class="tex">-Q\,dx+P\,dy</span> 使用上一节的 Green 公式，内部正好出现 <span class="tex">P_x+Q_y</span>。在半径 <span class="tex">R</span> 的圆上取 <span class="tex">V=(x,y)</span>，它同外法向的点积为 <span class="tex">R</span>，总通量 <span class="tex">2\pi R^2</span>。内部散度为 <span class="tex">2</span>，乘圆盘面积也是 <span class="tex">2\pi R^2</span>。同一个场沿圆周的功却为零，因为它处处垂直于切向量。</p>
 <a class="target" id="sec-18-3"></a>
 <h2>18.3 三维散度</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^3</span> 是开集，并设</p>
@@ -68,6 +81,10 @@ V(x,y,z)=(P(x,y,z),Q(x,y,z),R(x,y,z)),</div>
 +
 \frac{\partial R}{\partial z}(x,y,z).
 }</div>
+<p>在小盒子 <span class="tex">[x,x+h]\times[y,y+k]\times[z,z+\ell]</span> 上，只看垂直于第一坐标轴的两张面。右面外法向为 <span class="tex">e_1</span>，左面为 <span class="tex">-e_1</span>，它们的合通量是</p>
+<div class="tex">\int_y^{y+k}\int_z^{z+\ell}
+\bigl(P(x+h,s,t)-P(x,s,t)\bigr)\,dt\,ds.</div>
+<p>把括号内的差写成 <span class="tex">\int_x^{x+h}P_x(r,s,t)\,dr</span>，就得到盒内 <span class="tex">P_x</span> 的体积积分。另两对面分别给出 <span class="tex">Q_y,R_z</span>。加起来再除以盒子体积，就是散度的平均值。由连续性，让三条边长都趋零，极限等于该点的散度。这给出了“单位体积净流出量”的精确定义。</p>
 <a class="target" id="sec-18-4"></a>
 <h2>18.4 Gauss 散度定理</h2>
 <p>设 <span class="tex">\Omega\subseteq\mathbb R^3</span> 为适当区域，边界取外法向，则</p>
@@ -77,6 +94,11 @@ V(x,y,z)=(P(x,y,z),Q(x,y,z),R(x,y,z)),</div>
 \iiint_\Omega(\operatorname{div}V)(x,y,z)\,dx\,dy\,dz.
 }</div>
 <p>左边是总流出通量，右边是内部源汇强度的总体积积分。</p>
+<p>可取 <span class="tex">\Omega</span> 为有界、边界分片光滑的区域，<span class="tex">V</span> 在包含其闭包的开集上为 <span class="tex">C^1</span>。上一节已经证明盒子的情形。相邻盒子公共面上的外法向相反，所以拼接时共面的通量抵消。对一般曲边区域还需处理边界，此处使用定理的完整结论。</p>
+<p>回到抛物面 <span class="tex">z=x^2+y^2</span> 与上盖 <span class="tex">z=1</span> 围成的立体，取 <span class="tex">V=(0,0,z)</span>。其散度为 <span class="tex">1</span>，所以通量应等于体积 <span class="tex">\pi/2</span>。上盖直接给出 <span class="tex">\pi</span>。下方抛物面取向下的面积向量 <span class="tex">(2u,2v,-1)</span>，贡献为</p>
+<div class="tex">-\iint_{u^2+v^2\le1}(u^2+v^2)\,du\,dv
+=-2\pi\int_0^1 r^3\,dr=-\frac\pi2.</div>
+<p>两项相加正好是 <span class="tex">\pi/2</span>。若只想算开口抛物面的通量，就先补盖，算完整闭面的通量后减去盖子的贡献。</p>
 <a class="target" id="sec-18-5"></a>
 <h2>18.5 三维旋度</h2>
 <p>对上一节的 <span class="tex">C^1</span> 向量场</p>
@@ -95,6 +117,8 @@ V=(P,Q,R),</div>
 \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}
 \right)(x,y,z).
 }</div>
+<p>看第三个分量 <span class="tex">Q_x-P_y</span>，它正是固定 <span class="tex">z</span> 时横截面上的 Green 公式被积函数。以 <span class="tex">p</span> 为中心取一块平行于 <span class="tex">xy</span> 平面的小正方形，从正 <span class="tex">z</span> 轴看去沿逆时针走。把环流除以面积，就得到 <span class="tex">Q_x-P_y</span> 在小方形上的平均值。令边长趋零，得到旋度在 <span class="tex">e_3</span> 上的分量。按循环顺序看 <span class="tex">yz,zx</span> 平面，就得到另两项。</p>
+<p>例如刚体绕 <span class="tex">z</span> 轴以角速度 <span class="tex">\lambda</span> 旋转，速度场为 <span class="tex">V=(-\lambda y,\lambda x,0)</span>。它的散度为零，旋度为 <span class="tex">(0,0,2\lambda)</span>。半径 <span class="tex">r</span> 的水平圆周上，沿正切向的速度分量是 <span class="tex">\lambda r</span>，乘周长再除以面积，结果也是 <span class="tex">2\lambda</span>，这解释了系数 <span class="tex">2</span>。</p>
 <a class="target" id="sec-18-6"></a>
 <h2>18.6 Stokes 定理</h2>
 <p>设 <span class="tex">S</span> 是定向曲面，<span class="tex">\partial S</span> 取相容方向，则</p>
@@ -103,6 +127,17 @@ V=(P,Q,R),</div>
 =
 \int_S(\operatorname{curl}V)\cdot N\,dS.
 }</div>
+<p>取分片光滑、紧且有定向的曲面，<span class="tex">V</span> 在曲面的开邻域中为 <span class="tex">C^1</span>。在一张 <span class="tex">C^2</span> 正则参数图 <span class="tex">X(u,v)</span> 上，先把边界功积分拉回参数平面，令 <span class="tex">A=V(X)\cdot X_u</span>，<span class="tex">B=V(X)\cdot X_v</span>。对它们应用 Green 定理时，</p>
+<div class="tex">\begin{aligned}
+B_u-A_v
+&amp;=DV(X)(X_u)\cdot X_v-DV(X)(X_v)\cdot X_u\\
+&amp;\quad+V(X)\cdot(X_{vu}-X_{uv}).
+\end{aligned}</div>
+<p>最后一项因混合偏导相等消失。第一行中含 <span class="tex">Q_x</span> 的系数是 <span class="tex">x_u y_v-x_v y_u</span>，含 <span class="tex">P_y</span> 的系数恰为它的相反数。另两对按坐标循环排列，合起来就是 <span class="tex">(\operatorname{curl}V)(X)\cdot(X_u\times X_v)</span>。这就从平面 Green 定理得到单张图上的 Stokes 公式。多片拼合时内部边取相反方向。</p>
+<p>取向上的单位上半球和同一赤道围住的向上平圆盘。两张曲面诱导的边界走向都是从正 <span class="tex">z</span> 轴看去逆时针。令 <span class="tex">V=(-y/2,x/2,0)</span>，旋度为 <span class="tex">(0,0,1)</span>。沿赤道积分为 <span class="tex">\pi</span>，在圆盘上旋度通量等于面积 <span class="tex">\pi</span>。在半球上用球坐标也可验算，</p>
+<div class="tex">\int_0^{2\pi}\int_0^{\pi/2}
+\cos\varphi\sin\varphi\,d\varphi\,d\theta=\pi.</div>
+<p>换曲面时要同时检查边界方向和场的定义域。若场在圆盘中心有奇点，即使边界上的积分存在，也不能直接在整张圆盘上应用定理。</p>
 <a class="target" id="sec-18-7"></a>
 <h2>18.7 三个定理的共同结构</h2>
 <p>Green、Gauss 与 Stokes 都是在表达：</p>
@@ -112,6 +147,7 @@ V=(P,Q,R),</div>
 \text{内部导数的积分}.
 }</div>
 <p>这一结构将在微分形式中统一为广义 Stokes 定理。</p>
+<p>做题时先辨认被积对象。若沿闭曲线给出切向做功，平面问题可找 <span class="tex">Q_x-P_y</span>，空间问题可选一张有相同定向边界的曲面算旋度通量。若给出闭曲面上的向外通量，则找散度。若给的只是一般标量面积积分，还要先找出能产生这个被积函数的场，不能仅凭积分区域有边界就直接套公式。</p>
 <hr>
 <a class="target" id="sec-19"></a>
 <h1>19. 微分形式与广义 Stokes 定理</h1>
@@ -126,6 +162,11 @@ V=(P,Q,R),</div>
 <div class="tex">v=(v^1,\dots,v^n),</div>
 <p>则</p>
 <div class="tex">\omega_p(v)=\sum_i a_i(p)v^i.</div>
+<p>在 <span class="tex">p=(2,1)</span> 取 <span class="tex">\omega=x\,dy-y\,dx</span>。它在这个点是规则 <span class="tex">(a,b)\mapsto2b-a</span>，对速度 <span class="tex">(3,-2)</span> 的读数是 <span class="tex">-7</span>。换一个点，系数跟着变。给定参数曲线 <span class="tex">\gamma:[a,b]\to\mathbb R^n</span>，在参数区间的 <span class="tex">t</span> 处取一支切向量 <span class="tex">c\,\partial_t</span>，切映射把它送到 <span class="tex">c\gamma'(t)</span>。所以拉回一形式满足</p>
+<div class="tex">(\gamma^*\omega)_t(c\,\partial_t)
+=\omega_{\gamma(t)}(c\gamma'(t))
+=c\,\omega_{\gamma(t)}(\gamma'(t)).</div>
+<p>由于 <span class="tex">dt(c\,\partial_t)=c</span>，这就确定了 <span class="tex">\gamma^*\omega=\omega_{\gamma(t)}(\gamma'(t))\,dt</span>。定义 <span class="tex">\int_\gamma\omega=\int_a^b\gamma^*\omega</span>，即对这个系数作普通定积分。从切向量到积分系数只用到了切映射和线性泛函，完全不必选内积。若再给定欧氏内积，才可以把系数组成向量场，读成第 16 章的功积分。</p>
 <a class="target" id="sec-19-2"></a>
 <h2>19.2 外积</h2>
 <p>基本一形式满足</p>
@@ -133,6 +174,11 @@ V=(P,Q,R),</div>
 <p>特别地，</p>
 <div class="tex">dx^i\wedge dx^i=0.</div>
 <p>一般的 <span class="tex">k</span>-形式是逐点给出的反对称 <span class="tex">k</span> 线性形式。</p>
+<p>给两支一形式 <span class="tex">\alpha,\beta</span>，外积在一对向量上的取值是</p>
+<div class="tex">(\alpha\wedge\beta)(u,v)=
+\begin{vmatrix}\alpha(u)&amp;\alpha(v)\\\beta(u)&amp;\beta(v)\end{vmatrix}.</div>
+<p>取 <span class="tex">\alpha=dx,\beta=dy</span>，<span class="tex">u=(2,1)</span>，<span class="tex">v=(-1,3)</span>，得到 <span class="tex">2\cdot3-(-1)\cdot1=7</span>。交换两支向量，平行四边形仍是同一块，读数变为 <span class="tex">-7</span>。这就是有向面积。一般地，<span class="tex">k</span> 个一形式的外积在 <span class="tex">k</span> 支向量上给出的值就是所有配对组成的 <span class="tex">k</span> 阶行列式。</p>
+<p>若 <span class="tex">X(u,v)</span> 参数化空间中的一片曲面，拉回 <span class="tex">dx\wedge dy</span> 后系数为 <span class="tex">x_u y_v-x_v y_u</span>，正是面积向量的第三个分量。它记录的是向 <span class="tex">xy</span> 平面投影的有向面积，不能直接替代标量曲面积分里的面积权重。</p>
 <a class="target" id="sec-19-3"></a>
 <h2>19.3 外微分</h2>
 <p>对标量函数 <span class="tex">f</span>：</p>
@@ -145,6 +191,10 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 <div class="tex">d\omega=\sum_i da_i\wedge dx^i.</div>
 <p>外微分满足</p>
 <div class="tex">\boxed{d(d\omega)=0.}</div>
+<p>对光滑形式，先把每一项写成 <span class="tex">a_I\,dx^{i_1}\wedge\cdots\wedge dx^{i_k}</span>，对系数求微分后放到最左边，再逐项相加。为什么做两次就为零？对 <span class="tex">C^2</span> 函数，</p>
+<div class="tex">d(df)=\sum_{i,j}\partial_j\partial_i f\,dx^j\wedge dx^i.</div>
+<p>对角项自己为零，交换 <span class="tex">i,j</span> 后系数相同，外积却反号，所以其余项两两抵消。一般形式只需在每一项右边保留原有的坐标外积，同样的消去仍然成立。</p>
+<p>对于向量值函数 <span class="tex">F=(F_1,\ldots,F_m)</span>，<span class="tex">dF</span> 是由 <span class="tex">dF_i</span> 组成的向量值一形式，接收 <span class="tex">v</span> 后返回 <span class="tex">(dF_1(v),\ldots,dF_m(v))</span>。在固定目标基下可以逐分量取外微分，仍有 <span class="tex">d(dF)=0</span>。这也解释了为什么第 5 章的 Jacobian 每一行都能单独读成一个一形式。</p>
 <a class="target" id="sec-19-4"></a>
 <h2>19.4 Green 定理的形式表达</h2>
 <p>二维一形式</p>
@@ -157,6 +207,16 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 =
 \int_\Omega d\omega.
 }</div>
+<p>把乘积法则逐项写出，</p>
+<div class="tex">\begin{aligned}
+d(P\,dx+Q\,dy)
+&amp;=(P_xdx+P_y dy)\wedge dx+(Q_xdx+Q_y dy)\wedge dy\\
+&amp;=-P_y\,dx\wedge dy+Q_x\,dx\wedge dy .
+\end{aligned}</div>
+<p>负号只来自交换了一次外积顺序。再追问，若 <span class="tex">d\omega=0</span>，沿闭路的积分一定为零吗？在穿孔平面取</p>
+<div class="tex">\omega=\frac{-y\,dx+x\,dy}{x^2+y^2}.</div>
+<p>直接求导得到 <span class="tex">Q_x=P_y=(y^2-x^2)/(x^2+y^2)^2</span>，故 <span class="tex">d\omega=0</span>。沿单位圆 <span class="tex">\gamma(t)=(\cos t,\sin t)</span> 拉回却得到 <span class="tex">dt</span>，积分为 <span class="tex">2\pi</span>。圆所围的整张圆盘不在定义域中。若挖去一个小圆盘，内圈要顺时针走，积分 <span class="tex">-2\pi</span> 抵消外圈，这才是 Green 定理对圆环给出的结论。</p>
+<p><strong>不用微小线段，能直接说明这个积分量到什么吗？</strong> 在参数区间定义 <span class="tex">A(t)=\int_a^t\omega_{\gamma(s)}(\gamma'(s))\,ds</span>。连续情形下有 <span class="tex">dA=\gamma^*\omega</span>，于是 <span class="tex">\int_\gamma\omega=A(b)-A(a)</span>。上例中 <span class="tex">A(t)=t</span>（从 <span class="tex">0</span> 起算），即沿曲线连续跟踪的转角。终点在平面上回到起点，参数区间上的累计角度却增加了 <span class="tex">2\pi</span>。若原来就有单值函数 <span class="tex">f</span> 使 <span class="tex">\omega=df</span>，则 <span class="tex">A(t)=f(\gamma(t))-f(\gamma(a))</span>，闭路上就不会出现这种差值。</p>
 <a class="target" id="sec-19-5"></a>
 <h2>19.5 广义 Stokes 定理</h2>
 <p>设 <span class="tex">M</span> 是有定向的光滑 <span class="tex">k</span> 维流形，<span class="tex">\partial M</span> 是其定向边界。若 <span class="tex">\omega</span> 是适当的 <span class="tex">(k-1)</span>-形式，则</p>
@@ -166,6 +226,17 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 \int_M d\omega.
 }</div>
 <p>它统一了微积分基本定理、Green 定理以及经典 Stokes 定理，并可通过恰当的形式语言联系 Gauss 散度定理。</p>
+<p>一个常用的充分条件是 <span class="tex">M</span> 为紧致定向光滑带边流形，<span class="tex">\omega</span> 为直到边界都光滑的 <span class="tex">(k-1)</span>-形式。非紧时可要求形式有紧支集。边界取“外向在先”的约定，即把一支外向横截向量放到边界正向基之前，得到 <span class="tex">M</span> 的正向基。对区间 <span class="tex">[a,b]</span>，这使右端取正号、左端取负号，公式退化成 <span class="tex">f(b)-f(a)=\int_a^b f'(t)\,dt</span>。</p>
+<p><strong>高维形式的积分怎样定义？</strong> 对一张保向参数图 <span class="tex">X:U\subset\mathbb R^k\to M</span>，把 <span class="tex">k</span> 形式 <span class="tex">\eta</span> 拉回，写成 <span class="tex">g(u)\,du^1\wedge\cdots\wedge du^k</span>，其中</p>
+<div class="tex">g(u)=\eta_{X(u)}\bigl(DX(u)e_1,\ldots,DX(u)e_k\bigr).</div>
+<p>在这张图覆盖的部分，积分就是 <span class="tex">\int_U g(u)\,du</span>。若一张图覆盖不了支集，取从属于图册的光滑单位分解 <span class="tex">\{\chi_i\}</span>，即各 <span class="tex">\chi_i\ge0</span>，支集落在相应图内，局部只有有限项非零且和为 <span class="tex">1</span>。把各 <span class="tex">\chi_i\eta</span> 在相应图内积分再相加。交叠处权重相加为 <span class="tex">1</span>，所以没有重复计数。坐标无关性依赖下一节的拉回公式和第 15 章的换元定理。</p>
+<p>在三维中，令 <span class="tex">\eta=P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy</span>。送入 <span class="tex">X_u,X_v</span>，三个小行列式正好给出 <span class="tex">(P,Q,R)\cdot(X_u\times X_v)</span>。又有</p>
+<div class="tex">d\eta=(P_x+Q_y+R_z)\,dx\wedge dy\wedge dz.</div>
+<p>因此对这个二形式使用广义 Stokes 定理就是 Gauss 公式。若改从一形式 <span class="tex">\alpha=P\,dx+Q\,dy+R\,dz</span> 出发，<span class="tex">d\alpha</span> 在上述三支二形式基下的系数正好是旋度的三个分量，所得就是经典 Stokes 公式。</p>
+<p>还可以看清一般证明的局部步骤。在定向坐标里把 <span class="tex">(k-1)</span>-形式写成</p>
+<div class="tex">\omega=\sum_{j=1}^k(-1)^{j-1}a_j\,
+du^1\wedge\cdots\wedge\widehat{du^j}\wedge\cdots\wedge du^k,</div>
+<p>帽号表示删掉该因子。取外微分后只剩 <span class="tex">\sum_j\partial_j a_j</span> 乘标准体积形式。若支集紧含在内部坐标图里，逐坐标积分时两端都为零。在半空间图 <span class="tex">u^k\ge0</span> 上，只有第 <span class="tex">k</span> 项留下 <span class="tex">-a_k(u^1,\ldots,u^{k-1},0)</span>，恰是外向为 <span class="tex">-e_k</span> 时的边界贡献。取单位分解对 <span class="tex">\chi_i\omega</span> 分别做这个计算再相加，因 <span class="tex">\sum_i d\chi_i=0</span>，所有额外的导数项抵消。这给出了从一元基本定理到一般公式的证明，所用单位分解的存在性在此引用。</p>
 <a class="target" id="sec-19-6"></a>
 <h2>19.6 与 Jacobian 的联系</h2>
 <p>若</p>
@@ -176,6 +247,7 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 \det D\Phi\,
  du^1\wedge\cdots\wedge du^n.</div>
 <p>所以 Jacobian 行列式在微分形式语言中自然出现为最高阶形式拉回的系数。</p>
+<p>按拉回的定义，在标准基 <span class="tex">e_1,\ldots,e_n</span> 上代入左端。第 <span class="tex">i</span> 支坐标一形式作用到第 <span class="tex">j</span> 支像向量上，给出 <span class="tex">\partial\Phi^i/\partial u^j</span>，外积把这些数排列成行列式。这就决定了最高次形式的唯一系数。对保向换图，行列式为正，恰好与普通换元的绝对值相同。对交换坐标的映射 <span class="tex">(u,v)\mapsto(v,u)</span>，<span class="tex">dx\wedge dy</span> 拉回为 <span class="tex">-du\wedge dv</span>，而普通面积仍保持。一个是有向积分，一个是面积测量，符号差别正来自这里。</p>
 <hr>
 <a class="target" id="sec-20"></a>
 <h1>20. 多元分析核心关系总图</h1>
@@ -192,6 +264,10 @@ df=\sum_i\frac{\partial f}{\partial x_i}dx^i.
 \text{ 是双线性形式},</div>
 <div class="tex">D^kf(p)
 \text{ 是 }k\text{ 线性形式}.</div>
+<p>用一道题把这张关系图走一遍。设薄板由 <span class="tex">F(x,y)=x^2+4y^2\le4</span> 确定，面密度为 <span class="tex">\sigma(x,y)=1+x^2+4y^2</span>。我们要找边界上温度 <span class="tex">T=x+2y</span> 的最大值，再算板的质量。先观察三个函数各自的作用。<span class="tex">F</span> 决定几何形状，<span class="tex">T</span> 是要比较大小的量，<span class="tex">\sigma</span> 要同面积一起积分。</p>
+<p>给定 <span class="tex">p=(x,y)</span>、<span class="tex">h=(s,t)</span>，直接展开得到</p>
+<div class="tex">F(p+h)-F(p)=2xs+8yt+s^2+4t^2.</div>
+<p>因此 <span class="tex">DF(p)h=2xs+8yt</span>，误差除以 <span class="tex">\|h\|</span> 后至多为 <span class="tex">4\|h\|</span>。二阶形式作用在 <span class="tex">h</span> 和 <span class="tex">k=(u,v)</span> 上得到 <span class="tex">2su+8tv</span>。它在同一输入上取值后除以二，正好给出上面的全部误差。三个函数均为多项式，所以后面需要的连续可微性都成立。</p>
 <a class="target" id="sec-20-2"></a>
 <h2>20.2 局部结构</h2>
 <div class="tex">DF(a)\text{ 可逆}
@@ -204,7 +280,9 @@ F(x,y)=0
 <div class="tex">DF(p):\mathbb R^n\to\mathbb R^m\text{ 满射}
 \Longrightarrow
 \{x\in U:F(x)=F(p)\}
-\text{ 在 }p\text{ 附近为光滑子流形}.</div>
+\text{ 在 }p\text{ 附近为 }C^1\text{ 子流形}.</div>
+<p>这里的箭头沿用第 10～12 章的条件，映射在所讨论点的开邻域内为 <span class="tex">C^1</span>，隐函数一行还要求 <span class="tex">F(a,b)=0</span>。对薄板边界先把方程写成 <span class="tex">F-4=0</span>。它的梯度 <span class="tex">(2x,8y)</span> 只在原点为零，原点不在边界上，所以 <span class="tex">4</span> 是 <span class="tex">F</span> 的正则值。</p>
+<p>在上半边，<span class="tex">F_y\ne0</span>，可把边界写为 <span class="tex">y=\frac12\sqrt{4-x^2}</span>。走到 <span class="tex">(2,0)</span> 时这个图失效，改用 <span class="tex">x=2\sqrt{1-y^2}</span>。若坚持用逆函数定理来做，取 <span class="tex">(x,y)\mapsto(y,F(x,y)-4)</span>，其行列式为 <span class="tex">-2x</span>，在 <span class="tex">(2,0)</span> 等于 <span class="tex">-4</span>，确实可以局部反解。换图只改变自由变量，曲线本身仍正则。</p>
 <a class="target" id="sec-20-3"></a>
 <h2>20.3 切空间与约束</h2>
 <p>设</p>
@@ -219,6 +297,9 @@ T_pM
 <div class="tex">Df(p)|_{T_pM}=0.</div>
 <p>一个标量约束时：</p>
 <div class="tex">Df(p)=\lambda DG(p).</div>
+<p>此处目标为 <span class="tex">T</span>，约束函数为 <span class="tex">F</span>。椭圆上的切向量 <span class="tex">(s,t)</span> 满足 <span class="tex">2xs+8yt=0</span>。取一支处处非零的切向量 <span class="tex">(-4y,x)</span>，极值点应有</p>
+<div class="tex">DT(p)(-4y,x)=-4y+2x=0.</div>
+<p>所以 <span class="tex">x=2y</span>，代回 <span class="tex">x^2+4y^2=4</span> 得两点 <span class="tex">\pm(\sqrt2,1/\sqrt2)</span>，温度分别为 <span class="tex">\pm2\sqrt2</span>。也可以解 <span class="tex">(1,2)=\lambda(2x,8y)</span>，消去 <span class="tex">\lambda</span> 后得到同一条件。逆向检查时令 <span class="tex">x=2\cos t,y=\sin t</span>，就有 <span class="tex">T=2\sqrt2\cos(t-\pi/4)</span>。三种做法给出同一最大值。</p>
 <a class="target" id="sec-20-4"></a>
 <h2>20.4 积分结构</h2>
 <div class="tex">\text{Riemann 和}
@@ -240,6 +321,13 @@ T_pM
 =
 \int_M d\omega.
 }</div>
+<p>令 <span class="tex">x=2r\cos\theta,\ y=r\sin\theta</span>，<span class="tex">0\le r\le1</span>。这是极坐标之后把第一轴拉长一倍，故面积权重为 <span class="tex">2r</span>。原来密度中的两个二次项合成 <span class="tex">4r^2</span>，质量为</p>
+<div class="tex">\int_0^{2\pi}\int_0^1(1+4r^2)2r\,dr\,d\theta=6\pi.</div>
+<p>再从边界核对。要找一个散度为 <span class="tex">\sigma</span> 的场，试取 <span class="tex">V=(x,y)(a+bF)</span>。由于 <span class="tex">xF_x+yF_y=2F</span>，其散度为 <span class="tex">2a+4bF</span>，所以取 <span class="tex">a=1/2,b=1/4</span> 即可。在边界上 <span class="tex">F=4</span>，故 <span class="tex">V=3(x,y)/2</span>。沿上节的逆时针参数化，</p>
+<div class="tex">\oint_{\partial\Omega}V_1\,dy-V_2\,dx
+=\frac32\int_0^{2\pi}(2\cos^2 t+2\sin^2 t)\,dt=6\pi.</div>
+<p>把这一步写成形式语言，令 <span class="tex">\omega=V_1\,dy-V_2\,dx</span>，就有 <span class="tex">d\omega=\sigma\,dx\wedge dy</span>。同一质量既能用内部的密度逐点积分，也能用特意构造出的场沿边界求通量。</p>
+<p>最后回答第 1 章留下的问题。若换回单位圆盘、取均匀面积权重，变换 <span class="tex">(x,y)\mapsto(-x,-y)</span> 保持圆盘和面积，却把 <span class="tex">T</span> 变成 <span class="tex">-T</span>，故温度积分等于自身的负数，平均温度为零。极值和平均值分别需要约束与积分，两者不可混用。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-circulation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-circulation">Green 公式与环流</option><option value="lab-jacobian">雅可比与有向面积</option></select>

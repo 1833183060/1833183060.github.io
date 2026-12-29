@@ -24,6 +24,8 @@
 <div class="tex">h(v,w)=\overline{h(w,v)},</div>
 <div class="tex">h(v,v)&gt;0\qquad(v\ne0).</div>
 <p>后续公式直接按照这个定义计算：第一变量复线性，第二变量共轭线性。</p>
+<p><strong>为什么一定要把一个变量共轭？</strong> 假定内积对两个变量都复线性。若某个非零 <span class="tex">v</span> 有 <span class="tex">h(v,v)=1</span>，则 <span class="tex">h(iv,iv)=i^2=-1</span>，连正定性都保不住。按本讲约定，从第二个变量中提出因子 <span class="tex">i</span> 时，它会变成 <span class="tex">-i</span>，所以 <span class="tex">h(iv,iv)=1</span>。</p>
+<p>在 <span class="tex">\mathbb C^2</span> 上取 <span class="tex">h(v,w)=v^1\overline{w^1}+v^2\overline{w^2}</span>。令 <span class="tex">v=(1,i)</span>、<span class="tex">w=(i,1)</span>，则 <span class="tex">h(v,w)=-i+i=0</span>，而 <span class="tex">h(v,v)=2</span>。如果不取共轭，后一个结果会变成零。后续看到矩阵乘法时，可以用这一对向量检查共轭放在哪边。</p>
 <a class="target" id="sec-25-1-2"></a>
 <h2>25.1.2 <span class="tex">J</span>-相容 Riemannian 度量与 <span class="tex">T^{1,0}M</span> 上的 Hermitian 度量</h2>
 <p>设 <span class="tex">M</span> 是复流形。对每个 <span class="tex">p\in M</span>，其复结构为</p>
@@ -31,7 +33,7 @@
 <p>Riemannian 度量 <span class="tex">g</span> 是一族随 <span class="tex">p</span> 光滑变化的实双线性形式</p>
 <div class="tex">g_p:T_pM\times T_pM\to\mathbb R</div>
 <p>满足对称性与正定性。</p>
-<p>称 <span class="tex">g</span> 与复结构相容，如果对每个 <span class="tex">p\in M</span> 以及所有</p>
+<p>说 <span class="tex">g</span> 与复结构相容，是指对每个 <span class="tex">p\in M</span> 以及所有</p>
 <div class="tex">X,Y\in T_pM</div>
 <p>都有</p>
 <div class="tex">\boxed{
@@ -60,7 +62,7 @@ g_p^{\mathbb C}(V,c_p(W)).
 g_p^{\mathbb C}(c_p(A),c_p(B)).</div>
 <p>因此</p>
 <div class="tex">h_p(V,W)=\overline{h_p(W,V)}.</div>
-<p>若 <span class="tex">V\neq0</span>，则存在唯一实向量 <span class="tex">X\in T_pM</span> 使</p>
+<p>若 <span class="tex">V\neq0</span>，则存在唯一的实向量 <span class="tex">X\in T_pM</span> 使</p>
 <div class="tex">V
 =
 \frac12
@@ -92,7 +94,18 @@ g_p(X,Y)
 2\operatorname{Re}
 h_p(X_p^{1,0},Y_p^{1,0}).
 }</div>
-<p>这样得到的 <span class="tex">g</span> 是唯一与原 <span class="tex">h</span> 对应的 <span class="tex">J</span>-相容 Riemannian 度量。</p>
+<p>这样得到的 <span class="tex">g</span> 是与原来的 <span class="tex">h</span> 对应的唯一一个 <span class="tex">J</span>-相容 Riemannian 度量。</p>
+<p><strong>先找一把合适的尺子。</strong> 对给定几乎复结构 <span class="tex">J</span>，任取光滑实 Riemannian 度量 <span class="tex">g'</span>，逐点令</p>
+<div class="tex">g_p(X,Y)=\tfrac12\bigl(g'_p(X,Y)+g'_p(J_pX,J_pY)\bigr).</div>
+<p>两个正定形式取平均仍正定。把 <span class="tex">X,Y</span> 同时换成 <span class="tex">J_pX,J_pY</span>，第二项里出现两个负号，结果只是前后两项交换了位置。因此相容度量总能这样构造。对上一讲 <span class="tex">Je_1=2e_2</span> 的例子，从欧氏度量出发得到 <span class="tex">g(e_1,e_1)=5/2</span>、<span class="tex">g(e_2,e_2)=5/8</span>。现在 <span class="tex">2e_2</span> 的长度平方确实等于 <span class="tex">5/2</span>。</p>
+<p><strong>还原实度量时为什么乘二？</strong> 暂时固定底点，把 <span class="tex">X,Y</span> 看成经 <span class="tex">\jmath_p</span> 嵌入的实向量。由 <span class="tex">g_p(J_pX,Y)=-g_p(X,J_pY)</span>，展开得到</p>
+<div class="tex">\begin{aligned}
+4h_p(X_p^{1,0},Y_p^{1,0})
+&amp;=g_p(X,Y)+g_p(J_pX,J_pY)\\
+&amp;\quad+i\,g_p(X,J_pY)-i\,g_p(J_pX,Y)\\
+&amp;=2g_p(X,Y)-2i\,g_p(J_pX,Y).
+\end{aligned}</div>
+<p>所以实部只有原来的一半。虚部同时记录了 <span class="tex">J_pX</span> 和 <span class="tex">Y</span> 的配对，下一节要用它构造面积形式。</p>
 <a class="target" id="sec-25-2-1"></a>
 <h2>25.2.1 Hermitian 度量的局部系数</h2>
 <p>取复坐标图</p>
@@ -143,6 +156,10 @@ h_{i\bar j}(p)\,
 h_{i\bar j}\,
 dz^i\otimes\overline{dz^j}.</div>
 <p>这里 <span class="tex">\overline{dz^j}</span> 是定义在 <span class="tex">T^{1,0}M</span> 上的共轭线性余切对象，不是第 22 讲中的 <span class="tex">(0,1)</span>-形式场 <span class="tex">d\bar z^j</span>。</p>
+<p>把 <span class="tex">V,W</span> 在 <span class="tex">(1,0)</span> 坐标基下的系数依次排成列向量 <span class="tex">v,w</span>。把这两个向量代入张量的局部表达式，得到</p>
+<div class="tex">h_p(V,W)=\sum_{i,j}h_{i\bar j}(p)v^i\overline{w^j}
+=v^{\mathsf T}H(p)\,\bar w.</div>
+<p>例如，当复维数为一时，取 <span class="tex">W=i\partial_z|_p</span>，则 <span class="tex">\overline{(dz)_p}(W)=-i</span>，而 <span class="tex">(d\bar z)_p(W)=0</span>。前者先用 <span class="tex">dz</span> 读出系数再共轭，后者是第 22 讲定义的复线性泛函，在所有 <span class="tex">(1,0)</span> 型向量上都取零值。让两者作用于同一个向量就能看出区别。</p>
 <a class="target" id="sec-25-3-1"></a>
 <h2>25.3.1 Hermitian 度量对应的基本实二形式</h2>
 <p>设 <span class="tex">g</span> 是第 25.1.2 节的 <span class="tex">J</span>-相容 Riemannian 度量。</p>
@@ -196,6 +213,10 @@ dz^j\wedge d\bar z^j
 \sum_{j=1}^n
 dx^j\wedge dy^j.
 }</div>
+<p><strong>从基本形式在切向量上的取值反推楔积公式。</strong> 把 <span class="tex">\omega_p</span> 作复双线性延拓，取 <span class="tex">Z_i=\partial_{z^i}|_p</span>、<span class="tex">\bar Z_j=\partial_{\bar z^j}|_p</span>。首先 <span class="tex">g_p^{\mathbb C}(Z_i,Z_j)=0</span>，因为对两个向量同时作用 <span class="tex">J_p^{\mathbb C}</span> 既保持配对值不变，又使配对值乘以 <span class="tex">i^2=-1</span>。两个共轭基向量的配对也为零。混合配对则给出</p>
+<div class="tex">\omega_p^{\mathbb C}(Z_i,\bar Z_j)
+=g_p^{\mathbb C}(iZ_i,\bar Z_j)=i h_{i\bar j}(p).</div>
+<p>由第 22 讲的对偶表，<span class="tex">dz^k\wedge d\bar z^\ell</span> 在这两个向量上的值是 <span class="tex">\delta_i^k\delta_j^\ell</span>。这就逐项确定了前式中的系数。在欧氏复平面里，把向右和向上的两支单位箭头依次放入 <span class="tex">\omega_0</span>，得到 <span class="tex">1</span>。若交换它们，结果变为 <span class="tex">-1</span>。所以基本形式还认得定向。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-structure" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-structure">复结构与相容内积</option><option value="lab-projective">射影坐标与度量</option></select>

@@ -16,7 +16,8 @@
    <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <a class="target" id="sec-17-0-1"></a>
 <h1>17.0.1 第17讲：Riemann 曲面：从多值函数到新的底层空间</h1>
-   <a class="target" id="sec-17-1-1"></a>
+   <a class="target" id="sec-17-0-2"></a>
+<a class="target" id="sec-17-1-1"></a>
 <h2>17.1.1 从多值表达式到新的定义域</h2>
 <p>前面已经出现两个现象：</p>
 <ul>
@@ -24,11 +25,79 @@
 <li>在 <span class="tex">\mathbb C^\times</span> 上不存在全局单值全纯对数。</li>
 </ul>
 <p>这并不表示局部平方根或局部对数不存在，而是表示把定义域固定为 <span class="tex">\mathbb C^\times</span> 时，局部分支沿闭路延拓后可能无法回到原来的分支。</p>
-<p>本讲将构造新的拓扑空间 <span class="tex">X</span>，并在这些空间上定义复坐标图，使原来的多值关系变成普通单值函数。</p>
+<p>拿两张纸，左边画 <span class="tex">z</span> 平面，右边画 <span class="tex">w</span> 平面。在左边从 <span class="tex">1</span> 出发，沿单位圆逆时针走一圈。这里说的“回到原点”很容易引起误会，出发点是 <span class="tex">1</span>，坐标原点 <span class="tex">0</span> 一直在圈内，路径并不经过它。右边也从 <span class="tex">1</span> 出发，要求笔尖连续移动，并且每一刻都满足 <span class="tex">w^2=z</span>。</p>
+<p>左边走到 <span class="tex">z=e^{it}</span> 时，右边该走到哪里？把 <span class="tex">w</span> 写成模与单位复数的乘积。将 <span class="tex">w</span> 平方后，模变成原来的平方，辐角变成原来的两倍。所以符合起始条件的走法是 <span class="tex">w=e^{it/2}</span>。看看每隔四分之一圈发生的事。</p>
+<div class="diagram"><img src="figures/dialogue-6ae4ccb48e2bf0ef.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 280&quot; width=&quot;640&quot; height=&quot;280&quot;&gt;
+&lt;rect width=&quot;640&quot; height=&quot;280&quot; rx=&quot;14&quot; fill=&quot;#f4f8fa&quot;/&gt;
+&lt;g fill=&quot;#193949&quot; font-family=&quot;Microsoft YaHei, sans-serif&quot; font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;path d=&quot;M47 128h226M160 24v208&quot; stroke=&quot;#91a8b3&quot; stroke-width=&quot;1.4&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;text x=&quot;61&quot; y=&quot;150&quot;&gt;−1&lt;/text&gt;
+&lt;text x=&quot;259&quot; y=&quot;150&quot;&gt;1&lt;/text&gt;
+&lt;text x=&quot;173&quot; y=&quot;39&quot;&gt;i&lt;/text&gt;
+&lt;text x=&quot;148&quot; y=&quot;149&quot;&gt;0&lt;/text&gt;
+&lt;path d=&quot;M367 128h226M480 24v208&quot; stroke=&quot;#91a8b3&quot; stroke-width=&quot;1.4&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;text x=&quot;381&quot; y=&quot;150&quot;&gt;−1&lt;/text&gt;
+&lt;text x=&quot;579&quot; y=&quot;150&quot;&gt;1&lt;/text&gt;
+&lt;text x=&quot;493&quot; y=&quot;39&quot;&gt;i&lt;/text&gt;
+&lt;text x=&quot;468&quot; y=&quot;149&quot;&gt;0&lt;/text&gt;
+&lt;circle cx=&quot;160&quot; cy=&quot;128&quot; r=&quot;80&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.5&quot; fill=&quot;none&quot;/&gt;
+&lt;path d=&quot;M560 128a80 80 0 0 0 -160 0&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.6&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;circle cx=&quot;240&quot; cy=&quot;128&quot; r=&quot;4&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.5&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;circle cx=&quot;560&quot; cy=&quot;128&quot; r=&quot;4&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.5&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;circle cx=&quot;400&quot; cy=&quot;128&quot; r=&quot;4&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.5&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;path transform=&quot;translate(160 48) rotate(180)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(160 208) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(480 48) rotate(180)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;text x=&quot;160&quot; y=&quot;259&quot;&gt;z 平面 · 一整圈&lt;/text&gt;
+&lt;text x=&quot;480&quot; y=&quot;259&quot;&gt;w 平面 · 只走上半圈&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">t</span></th>
+<th>左纸上的 <span class="tex">z</span></th>
+<th>右纸上连续选取的 <span class="tex">w</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+<tr>
+<td><span class="tex">\pi/2</span></td>
+<td><span class="tex">i</span></td>
+<td><span class="tex">(1+i)/\sqrt2</span></td>
+</tr>
+<tr>
+<td><span class="tex">\pi</span></td>
+<td><span class="tex">-1</span></td>
+<td><span class="tex">i</span></td>
+</tr>
+<tr>
+<td><span class="tex">3\pi/2</span></td>
+<td><span class="tex">-i</span></td>
+<td><span class="tex">(-1+i)/\sqrt2</span></td>
+</tr>
+<tr>
+<td><span class="tex">2\pi</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">-1</span></td>
+</tr>
+<tr>
+<td><span class="tex">4\pi</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+</tbody></table></div>
+<p>你可能想在下半圈改选另一个根，让右边也及时回到 <span class="tex">1</span>。为什么不能这样做？若 <span class="tex">v(t)</span> 是另一种连续选择，<span class="tex">v(t)/e^{it/2}</span> 的平方恒为 <span class="tex">1</span>。它是从一个连通区间到 <span class="tex">\{1,-1\}</span> 的连续函数，起初又等于 <span class="tex">1</span>，因此只能恒为 <span class="tex">1</span>。想换根必须跳一下。</p>
+<p>本讲将构造新的拓扑空间 <span class="tex">X</span>，并在这个空间上定义复坐标图，使原来的多值关系变成普通单值函数。</p>
 <p>“Riemann 曲面”这一术语将在第 17.3.1 节正式定义。在定义之前，本节只讨论集合、拓扑空间、连续映射和显式坐标，不提前使用尚未定义的复流形概念。</p>
 <a class="target" id="sec-17-2-1"></a>
 <h2>17.2.1 平方根空间及其显式全局坐标</h2>
-<p>定义集合</p>
+<p><strong>把两张图合成一个数学对象。</strong> 每一刻把两支笔的位置合起来记为有序对。所有允许的状态恰好组成下面这个集合。</p>
 <div class="tex">X
 :=
 \left\{
@@ -42,7 +111,7 @@ w^2=z
 \Phi(w):=(w^2,w).</div>
 <p>它确实取值于 <span class="tex">X</span>，因为对每个 <span class="tex">w\in\mathbb C</span>，</p>
 <div class="tex">w^2=w^2.</div>
-<p>定义第二坐标限制映射</p>
+<p>将第二个坐标投影限制在 <span class="tex">X</span> 上，得到映射</p>
 <div class="tex">G:X\to\mathbb C,
 \qquad
 G(z,w):=w.</div>
@@ -61,12 +130,13 @@ w.</div>
 =
 (z,w).</div>
 <p>所以 <span class="tex">\Phi</span> 与 <span class="tex">G</span> 互为逆映射。</p>
-<p><span class="tex">\Phi</span> 是从 <span class="tex">\mathbb C</span> 到 <span class="tex">\mathbb C^2</span> 的多项式映射后再限制值域到 <span class="tex">X</span>，因此连续。<span class="tex">G</span> 是 <span class="tex">\mathbb C^2</span> 的第二坐标投影限制到子空间 <span class="tex">X</span>，因此连续。</p>
+<p>把从 <span class="tex">\mathbb C</span> 到 <span class="tex">\mathbb C^2</span> 的上述多项式映射的值域限制为 <span class="tex">X</span>，就得到连续映射 <span class="tex">\Phi</span>。而 <span class="tex">G</span> 是 <span class="tex">\mathbb C^2</span> 的第二个坐标投影在子空间 <span class="tex">X</span> 上的限制，因此也连续。</p>
 <p>所以</p>
 <div class="tex">\boxed{
 G:X\to\mathbb C
 }</div>
 <p>是同胚，其逆映射为 <span class="tex">\Phi</span>。</p>
+<p><strong>这个曲面究竟有几维？</strong> 用 <span class="tex">w</span> 作坐标，就能把整个 <span class="tex">X</span> 画在右边的复平面上。它的复维数是 <span class="tex">1</span>，实维数是 <span class="tex">2</span>。所谓“两层”，是指在下一节讨论的第一坐标投影下，每个非零底点的上方都有两个点。这与曲面的维数并不矛盾。</p>
 <p>第 17.3.1 节将正式定义 Riemann 曲面。按照那个定义，单张全局坐标图 <span class="tex">(X,G)</span> 将直接赋予 <span class="tex">X</span> 一个 Riemann 曲面结构，不需要调用后面才讲的全纯隐函数定理。</p>
 <a class="target" id="sec-17-2-2"></a>
 <h2>17.2.2 投影、覆盖映射的定义以及平方根的两层结构</h2>
@@ -79,16 +149,18 @@ G:X\to\mathbb C
 <p>因此投影 <span class="tex">\pi</span> 的局部行为完全由普通复函数</p>
 <div class="tex">w\mapsto w^2</div>
 <p>描述。</p>
+<p>读出左边那张纸上位置的映射是 <span class="tex">\pi</span>，读出右边那张纸上位置的是 <span class="tex">G</span>。把点 <span class="tex">(1,-1)</span> 代入 <span class="tex">G</span>，得到的值只有 <span class="tex">-1</span>。但若问底点 <span class="tex">1</span> 上方有哪些点，答案就是 <span class="tex">\pi^{-1}(\{1\})=\{(1,1),(1,-1)\}</span>。</p>
+<p>沿底面路径 <span class="tex">\gamma(t)=e^{it}</span>，曲面上的路径 <span class="tex">\widetilde\gamma(t)=(e^{it},e^{it/2})</span> 满足 <span class="tex">\pi\circ\widetilde\gamma=\gamma</span>，这叫提升。在底面上走完一圈后，提升从 <span class="tex">(1,1)</span> 到了 <span class="tex">(1,-1)</span>。<strong>底面闭合，提升没有闭合。</strong></p>
 <p>先定义本节要用的拓扑概念。</p>
 <p>设 <span class="tex">E</span> 与 <span class="tex">B</span> 是拓扑空间，并设</p>
 <div class="tex">p:E\to B</div>
-<p>连续。称 <span class="tex">p</span> 为<strong>覆盖映射</strong>，如果对每个 <span class="tex">b\in B</span>，存在包含 <span class="tex">b</span> 的开邻域 <span class="tex">U\subseteq B</span>，使</p>
+<p>连续。如果对每个 <span class="tex">b\in B</span>，都存在一个开邻域 <span class="tex">U\subseteq B</span>，使</p>
 <div class="tex">p^{-1}(U)
 =
 \bigsqcup_{\alpha\in A}V_\alpha</div>
-<p>是两两不交开集的并，并且对每个 <span class="tex">\alpha</span>，限制</p>
+<p>是一族两两不交的开集的并，并且对每个 <span class="tex">\alpha</span>，限制</p>
 <div class="tex">p|_{V_\alpha}:V_\alpha\to U</div>
-<p>是同胚。</p>
+<p>都是同胚，就称 <span class="tex">p</span> 为<strong>覆盖映射</strong>。</p>
 <p>这样的 <span class="tex">U</span> 称为被 <span class="tex">p</span> <strong>均匀覆盖</strong>的邻域。</p>
 <p>现在限制投影为</p>
 <div class="tex">\pi^\times:
@@ -149,9 +221,11 @@ V_+\sqcup V_-.</div>
 <div class="tex">\pi^\times|_{V_-}:V_-\to U</div>
 <p>都是同胚，其逆映射分别是</p>
 <div class="tex">z\mapsto(z,s(z))</div>
+<p>这里 <span class="tex">V_+</span> 和 <span class="tex">V_-</span> 在 <span class="tex">(\pi^\times)^{-1}(U)</span> 中都是开集。事实上 <span class="tex">(z,w)\mapsto w/s(z)</span> 连续，只取 <span class="tex">1,-1</span> 两个值，分别对应这两层。由于 <span class="tex">U</span> 开，<span class="tex">(\pi^\times)^{-1}(U)</span> 本身也是开集。</p>
 <p>和</p>
 <div class="tex">z\mapsto(z,-s(z)).</div>
 <p>所以</p>
+<p><strong>也可以用局部对数构造这两层。</strong> 在非零底点 <span class="tex">z_0</span> 附近取不含零的小圆盘，像第 10 讲那样用 <span class="tex">1/z</span> 的局部原函数构造对数 <span class="tex">L</span>，令 <span class="tex">e^{L(z)}=z</span>。两张局部图就是 <span class="tex">w=\pm e^{L(z)/2}</span>，互不相交，各自投影到整个小盘。</p>
 <div class="tex">\boxed{
 \pi^\times:
 X\setminus\{(0,0)\}
@@ -167,20 +241,22 @@ X\setminus\{(0,0)\}
 <div class="tex">\pi^{-1}(0)=\{(0,0)\}</div>
 <p>只有一个点；不存在 <span class="tex">0</span> 的均匀覆盖邻域。</p>
 <p>在全局坐标 <span class="tex">w=G(z,w)</span> 中，<span class="tex">\pi</span> 表示为 <span class="tex">w\mapsto w^2</span>，其导数在 <span class="tex">w=0</span> 处为零。定义 <span class="tex">(0,0)\in X</span> 为这个投影的<strong>分歧点</strong>，定义 <span class="tex">0\in\mathbb C</span> 为对应的<strong>分支值</strong>。</p>
+<p>更直接地看，<span class="tex">w=0</span> 的任意邻域都包含一对非零的 <span class="tex">w,-w</span>，所以投影无法局部一一对应。分歧点和分支值分别落在曲面与底面上，曲面本身用 <span class="tex">w</span> 作坐标仍然是光滑的。</p>
+<p><strong>换一条路自测。</strong> 沿 <span class="tex">z(t)=2+e^{it}</span>，从 <span class="tex">\sqrt3</span> 出发走一圈会不会变号？这个圆及其内部都在右半平面，那里能连续选取介于 <span class="tex">-\pi/2</span> 与 <span class="tex">\pi/2</span> 的辐角。角度回到原值，根也回到 <span class="tex">\sqrt3</span>。决定结果的是绕了哪个点。</p>
 <a class="target" id="sec-17-3-1"></a>
 <h2>17.3.1 Riemann 曲面的正式定义</h2>
 <p>设 <span class="tex">X</span> 是连通、Hausdorff、第二可数的拓扑空间。</p>
 <p>一个复坐标图定义为二元组 <span class="tex">(U,\varphi)</span>，其中 <span class="tex">U\subseteq X</span> 是开集，并且存在开集 <span class="tex">V\subseteq\mathbb C</span> 使</p>
 <div class="tex">\varphi:U\to V</div>
 <p>是同胚。</p>
-<p>两个复坐标图 <span class="tex">(U,\varphi)</span> 与 <span class="tex">(W,\psi)</span> 称为全纯兼容，如果 <span class="tex">U\cap W=\varnothing</span>，或者在 <span class="tex">U\cap W\neq\varnothing</span> 时，坐标变换</p>
+<p>给定两张复坐标图 <span class="tex">(U,\varphi)</span> 与 <span class="tex">(W,\psi)</span>。如果 <span class="tex">U\cap W=\varnothing</span>，或者在 <span class="tex">U\cap W\neq\varnothing</span> 时，坐标变换</p>
 <div class="tex">\psi\circ\varphi^{-1}
 :
 \varphi(U\cap W)
 \to
 \psi(U\cap W)</div>
-<p>是全纯函数。</p>
-<p>复图册是覆盖 <span class="tex">X</span> 的两两全纯兼容坐标图族。</p>
+<p>是全纯函数，就称这两张图全纯兼容。</p>
+<p>复图册是覆盖 <span class="tex">X</span> 的一族复坐标图，其中任意两张坐标图都全纯兼容。</p>
 <p>给定一个复图册 <span class="tex">\mathcal A</span>，把所有与 <span class="tex">\mathcal A</span> 中每张坐标图全纯兼容的坐标图加入，得到唯一的极大全纯图册 <span class="tex">\mathcal A_{\max}</span>。</p>
 <p>定义一个 Riemann 曲面为二元组</p>
 <div class="tex">\boxed{
@@ -189,7 +265,7 @@ X\setminus\{(0,0)\}
 <p>其中 <span class="tex">X</span> 是连通、Hausdorff、第二可数拓扑空间，<span class="tex">\mathcal A_{\max}</span> 是 <span class="tex">X</span> 上的极大全纯图册。</p>
 <p>第 17.2.1 节的空间 <span class="tex">X</span> 已经有一个全局同胚</p>
 <div class="tex">G:X\to\mathbb C.</div>
-<p>因此单张坐标图 <span class="tex">(X,G)</span> 是复图册。它生成的极大全纯图册使该平方根空间成为 Riemann 曲面。</p>
+<p>因此只用一张坐标图 <span class="tex">(X,G)</span> 就能构成复图册。它生成的极大全纯图册使该平方根空间成为 Riemann 曲面。</p>
 <a class="target" id="sec-17-4-1"></a>
 <h2>17.4.1 Riemann 曲面之间的全纯映射</h2>
 <p>设 <span class="tex">X</span> 与 <span class="tex">Y</span> 是 Riemann 曲面，并设</p>
@@ -212,8 +288,8 @@ X\setminus\{(0,0)\}
 \to
 \psi(W)=Z.
 }</div>
-<p>称 <span class="tex">F</span> 在 <span class="tex">p</span> 处全纯，当且仅当上述坐标表示在 <span class="tex">\varphi(p)</span> 的某个开邻域上全纯。</p>
-<p>若更换源、目标复坐标图，则新坐标表示是在原坐标表示两侧复合全纯坐标变换及其全纯逆映射。由于全纯映射在复合下封闭，这个定义与坐标图选择无关。</p>
+<p><span class="tex">F</span> 在 <span class="tex">p</span> 处全纯，是指上述坐标表示在 <span class="tex">\varphi(p)</span> 的某个开邻域上全纯。</p>
+<p>若更换源、目标复坐标图，则只需在原坐标表示的两侧分别复合全纯坐标变换及其全纯逆映射，就能得到新的坐标表示。由于全纯映射在复合下封闭，这个定义与坐标图选择无关。</p>
 <p>称</p>
 <div class="tex">F:X\to Y</div>
 <p>为全纯映射，当且仅当它在每个 <span class="tex">p\in X</span> 处全纯。</p>

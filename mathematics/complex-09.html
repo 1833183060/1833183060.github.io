@@ -28,14 +28,22 @@
 <div class="tex">\boxed{
 f\text{ 是常值函数}.
 }</div>
+<a class="target" id="sec-9-0-2"></a>
 <a class="target" id="sec-9-1-2"></a>
 <h2>9.1.2 证明</h2>
-<p>固定 <span class="tex">a\in\mathbb C</span>。对任意 <span class="tex">R&gt;0</span>，Cauchy 估计给出</p>
-<div class="tex">|f'(a)|\le\frac{M}{R}.</div>
-<p>令 <span class="tex">R\to\infty</span>，得到 <span class="tex">f'(a)=0</span>。由于 <span class="tex">a</span> 任意，<span class="tex">f'\equiv0</span>，所以 <span class="tex">f</span> 常数。</p>
+<p>上一讲证明 Schwarz 引理时，我们先固定一点，再让圆的半径逐渐趋于一。现在圆能画多大？任何有限的半径都行。</p>
+<p>固定 <span class="tex">a\in\mathbb C</span>。Cauchy 导数公式中，半径为 <span class="tex">R</span> 的圆的周长是 <span class="tex">2\pi R</span>，分母的模是 <span class="tex">R^2</span>，所以</p>
+<div class="tex">|f'(a)|\le\frac1{2\pi}(2\pi R)\frac{M}{R^2}=\frac MR.</div>
+<p>这一步最值得停一下。左边是一个已经固定的数。假如它等于 <span class="tex">0.001</span>，只要让 <span class="tex">R</span> 大于 <span class="tex">1000M</span>，就会产生矛盾。一般地，令 <span class="tex">R\to\infty</span>，得到 <span class="tex">f'(a)=0</span>。这个论证适用于每一点。用线段连接任意两点，函数沿这条线段的导数处处为零，因此两个端点处的函数值相等。这是 Liouville 定理。</p>
+<p>实轴上有界够吗？<span class="tex">\sin x</span> 在实轴上有界，可 <span class="tex">\sin(iy)=i(e^y-e^{-y})/2</span> 在虚轴上无界。在每个闭圆盘上分别有界，够吗？<span class="tex">f(z)=z</span> 在半径为 <span class="tex">R</span> 的圆盘上有上界 <span class="tex">R</span>，代回去只会得到 <span class="tex">1\le1</span>。关键是上界怎样随半径变化。</p>
 <a class="target" id="sec-9-2-1"></a>
 <h2>9.2.1 代数学基本定理及有界性证明</h2>
 <p>每个非常数复多项式至少有一个复根。</p>
+<p><strong>把“有没有根”变成“能不能有界”。</strong> 先试 <span class="tex">P(z)=z^3-2z+5</span>。假定它在复平面内没有根，<span class="tex">1/P</span> 就是整函数。若 <span class="tex">|z|=r\ge3</span>，</p>
+<div class="tex">|P(z)|\ge r^3-2r-5
+=r^3(1-2/r^2-5/r^3)\ge r^3/2.</div>
+<p>远处的倒数很小。近处怎么办？闭盘 <span class="tex">|z|\le3</span> 紧致，连续的 <span class="tex">|P|</span> 取得最小值，而无根假设保证这个最小值严格为正。把这个最小值取倒数，就得到近处的统一上界。于是 <span class="tex">1/P</span> 为常数，而它沿正实轴趋于零，所以这个常数只能是零，但 <span class="tex">1/P(0)=1/5</span>。</p>
+<p>下面把这个思路推广到任意次数。</p>
 <p>设</p>
 <div class="tex">P(z)=a_nz^n+a_{n-1}z^{n-1}+\cdots+a_0,
 \qquad n\ge1,
@@ -60,7 +68,7 @@ f\text{ 是常值函数}.
 \le
 \frac{2}{|a_n|R^n}
 \qquad(|z|\ge R).</div>
-<p>在闭圆盘 <span class="tex">|z|\le R</span> 上，连续函数 <span class="tex">|P|</span> 因为没有零点且闭圆盘紧，所以取得正最小值</p>
+<p>由于闭圆盘 <span class="tex">|z|\le R</span> 是紧集，且连续函数 <span class="tex">|P|</span> 在盘上没有零点，因此它在盘上取得一个严格为正的最小值</p>
 <div class="tex">m:=\min_{|z|\le R}|P(z)|&gt;0.</div>
 <p>故</p>
 <div class="tex">\left|\frac1{P(z)}\right|\le\frac1m
@@ -77,7 +85,7 @@ a_n z^n+\cdots+a_0,
 n\ge1,
 \qquad
 a_n\neq0.</div>
-<p>取一个根 <span class="tex">z_1\in\mathbb C</span>。由多项式除法定理，存在次数 <span class="tex">n-1</span> 的多项式 <span class="tex">P_1</span> 使</p>
+<p>取一个根 <span class="tex">z_1\in\mathbb C</span>。用 <span class="tex">z-z_1</span> 作除式，余式是常数 <span class="tex">P(z_1)=0</span>。因此由多项式除法定理，存在次数为 <span class="tex">n-1</span> 的多项式 <span class="tex">P_1</span> 使</p>
 <div class="tex">P(z)=(z-z_1)P_1(z).</div>
 <p>如果 <span class="tex">n-1\ge1</span>，再次对 <span class="tex">P_1</span> 使用代数学基本定理。有限次迭代后得到</p>
 <div class="tex">\boxed{
@@ -86,7 +94,7 @@ P(z)
 a_n
 \prod_{j=1}^{n}(z-z_j)
 }</div>
-<p>其中 <span class="tex">z_1,\dots,z_n\in\mathbb C</span>，重复出现的根表示其代数重数。</p>
+<p>其中 <span class="tex">z_1,\dots,z_n\in\mathbb C</span>，每个根出现的次数就是它的代数重数。</p>
 <p>因此每个非常数复系数多项式都完全分裂成一次因子，即</p>
 <div class="tex">\boxed{
 \mathbb C\text{ 是代数闭域}.
@@ -128,6 +136,9 @@ f(z)
 \frac{f^{(n)}(0)}{n!}z^n.
 }</div>
 <p>所以 <span class="tex">f</span> 是次数不超过 <span class="tex">m</span> 的多项式。</p>
+<p><strong>把题目稍微放宽。</strong> 若某个整函数满足 <span class="tex">|f(z)|\le 7+3|z|^{3/2}</span>，它能有二次项吗？写 <span class="tex">f(z)=\sum_{k\ge0}c_kz^k</span>，Cauchy 估计给出</p>
+<div class="tex">|c_k|\le 7R^{-k}+3R^{3/2-k}.</div>
+<p>对每个 <span class="tex">k\ge2</span>，令 <span class="tex">R\to\infty</span>，右边都趋于零。故这个整函数只能是一次多项式或常数。这里不能把 <span class="tex">3/2</span> 向上取整，二次项的增长已经太快了。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-liouville" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-liouville">扩圆与 Cauchy 估计</option><option value="lab-reciprocal">多项式的倒数与圆周最小模</option></select>

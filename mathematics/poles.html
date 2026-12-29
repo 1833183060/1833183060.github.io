@@ -116,6 +116,11 @@ v=\frac1x=\frac{s}{r}.</div>
 <h3>留数怎样限制极点</h3>
 <p>如果 <span class="tex">f</span> 只在 <span class="tex">O</span> 有一阶极点，写 <span class="tex">f=c/u+\text{全纯项}</span>，其中 <span class="tex">c\ne0</span>。那么 <span class="tex">f\,dx/y</span> 只可能在 <span class="tex">O</span> 有留数，且该留数是 <span class="tex">-2c</span>。紧黎曼曲面上亚纯微分的留数总和为零，所以这样的 <span class="tex">f</span> 无法存在。</p>
 <p>更一般地，对有效除子 <span class="tex">D</span>，各点允许的洛朗主部一共提供 <span class="tex">\deg D</span> 个系数。全局 Mittag–Leffler 判据要求，这些主部乘上任意全纯微分以后，留数总和为零。全纯微分有 <span class="tex">g</span> 维，其中 <span class="tex">\ell(K-D)</span> 维的微分在相应点消失得足够多，对任意允许的主部都给出零留数。因此实际有 <span class="tex">g-\ell(K-D)</span> 个独立约束。具有相同主部的全局函数只差一个常数，再加一维，便得到有效除子情形的黎曼–罗赫公式。</p>
+<p><strong>只给出极点的最高次数，能指定每一项系数吗？</strong> 沿用 <span class="tex">u=y/x^2</span>。由 <span class="tex">u^2=v(1-v)(1-2v)</span> 的局部唯一解可知 <span class="tex">v(-u)=v(u)</span>。比较 <span class="tex">u^4</span> 的系数得 <span class="tex">v=u^2+3u^4+O(u^6)</span>，所以</p>
+<div class="tex">x=u^{-2}-3+O(u^2),\qquad
+y=ux^2=u^{-3}-6u^{-1}+O(u).</div>
+<p>要求 <span class="tex">f</span> 在别处全纯、在 <span class="tex">O</span> 的主部为 <span class="tex">Au^{-3}+Bu^{-2}+Cu^{-1}</span>。由上面的基底表，一定有 <span class="tex">f=ay+bx+c</span>。比较得 <span class="tex">a=A,b=B,C=-6A</span>。给定 <span class="tex">A,B</span> 后，简单极项已经不能任意选，常数 <span class="tex">c</span> 却仍然自由。</p>
+<p>这和留数判据怎样相遇？把 <span class="tex">x,y</span> 的展开代入 <span class="tex">\omega=dx/y</span>，得 <span class="tex">\omega=(-2-12u^2+O(u^4))\,du</span>。于是 <span class="tex">\operatorname{Res}_O(f\omega)=-2C-12A</span>，恰好要求 <span class="tex">C=-6A</span>。特别地，<span class="tex">y</span> 的展开可以有 <span class="tex">u^{-1}</span> 项。留数定理约束的是整个微分 <span class="tex">f\omega</span> 的留数，单独截取 <span class="tex">f</span> 的一项会算错。</p>
 <h2>4. 闭微分、闭路与周期</h2>
 <p>对路径 <span class="tex">\gamma</span>，积分 <span class="tex">\int_\gamma\omega</span> 取决于 <span class="tex">1</span> 形式和路径。固定同一起点和终点时，两条路径的积分之差等于沿第一条路去、再沿第二条路倒着回来所得的闭路积分：</p>
 <div class="tex">\int_{\gamma_1}\omega-\int_{\gamma_2}\omega
@@ -139,6 +144,9 @@ B=\oint_\beta\frac{dx}{y}
 <div class="tex">\Lambda=A\mathbb Z\oplus iA\mathbb Z.</div>
 <p>基本周期 <span class="tex">A,iA</span> 是这个加法群的一组 <span class="tex">\mathbb Z</span>-基。每个周期唯一写成 <span class="tex">mA+niA</span>。<span class="tex">A,A+iA</span> 也是一组基。几何上，同一个 <span class="tex">\Lambda</span> 就是复平面的正方形格子。</p>
 <p>一般的 <span class="tex">1</span> 形式的周期群可以不是离散的。例如在 <span class="tex">\mathbb C\setminus\{0,1\}</span> 上，<span class="tex">\eta=dz/z+\sqrt2\,dz/(z-1)</span> 的周期包括 <span class="tex">2\pi i(m+n\sqrt2)</span>。其中的非零值 <span class="tex">2\pi i(\sqrt2-1)^k</span> 可以任意接近零。</p>
+<p><strong>横交一次为什么能排除漏掉一半周期？</strong> 先任取环面的一组有向整数同调基 <span class="tex">a,b</span>，使 <span class="tex">a\cdot b=1</span>。若 <span class="tex">[\alpha]=ma+nb</span>、<span class="tex">[\beta]=ra+sb</span>，交数的双线性和反对称性给出</p>
+<div class="tex">[\alpha]\cdot[\beta]=ms-nr.</div>
+<p>两条路只有一次横交，所以这个整数为 <span class="tex">\pm1</span>。由二阶矩阵求逆公式，逆矩阵仍是整数矩阵，故 <span class="tex">a,b</span> 也能用 <span class="tex">[\alpha],[\beta]</span> 整数组合出来。这里用到的比实线性无关更强。例如 <span class="tex">2a,b</span> 仍是实基，却只能生成第一坐标为偶数的同调类。只用它们的周期来取商，就可能把本应等价的两条路径误分开。</p>
 <h2>6. 积分值、移动的点与环面坐标</h2>
 <p>固定起点 <span class="tex">P_0</span>。沿一条选定的路径到终点 <span class="tex">P</span>，积出一个复数 <span class="tex">z</span>。换路径会加上一个周期，而每个周期都可以通过先绕一条闭路得到。因此，到同一个 <span class="tex">P</span> 的所有积分值恰好组成</p>
 <div class="tex">z+\Lambda=\{z+mA+niA:m,n\in\mathbb Z\}.</div>

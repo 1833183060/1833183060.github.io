@@ -49,6 +49,8 @@
 <p>若对每个 <span class="tex">(u,v)\in U</span>，这两个向量线性无关，则微分</p>
 <div class="tex">dX_{(u,v)}:T_{(u,v)}U\to T_{X(u,v)}\mathbb R^3</div>
 <p>的秩等于 <span class="tex">2</span>，因此 <span class="tex">X</span> 是 immersion。由常秩定理，对每个 <span class="tex">(u,v)\in U</span> 都存在一个邻域 <span class="tex">U_0\subset U</span>，使 <span class="tex">X|_{U_0}</span> 的像是 <span class="tex">\mathbb R^3</span> 中的二维嵌入子流形，并且 <span class="tex">X|_{U_0}</span> 给出这个局部曲面的参数化。</p>
+<p>先用一张斜平面练习区分参数和空间位置。给定 <span class="tex">a,b\in\mathbb R</span>，取 <span class="tex">U=\mathbb R^2</span>，令 <span class="tex">X(u,v)=(u,v,au+bv)</span>。在纸上从 <span class="tex">(1,2)</span> 走到 <span class="tex">(1+s,2+t)</span>，空间位置的变化恰好是 <span class="tex">(s,t,as+bt)</span>。例如 <span class="tex">a=1,b=2</span> 时，单独把第二个参数增加 <span class="tex">1</span>，高度会增加 <span class="tex">2</span>。</p>
+<p>这里能从空间位置的前两个分量直接读回参数，所以 <span class="tex">X</span> 到其像有连续光滑的逆。对一般曲面，先找出能读回参数的两个分量往往比求出整个曲面的隐式方程更有用。</p>
 <a class="target" id="sec-1-2"></a>
 <h2>1.2. 为什么要求两个参数偏导向量线性无关</h2>
 <p>固定 <span class="tex">(u,v)\in U</span>。微分的定义域和值域是</p>
@@ -87,6 +89,8 @@ dX_{(u,v)}
 <div class="tex">\iota_{X(u,v)}:\mathbb R^3\to T_{X(u,v)}\mathbb R^3</div>
 <p>是第 0.9 节明确定义的标准线性同构。</p>
 <p>因为 <span class="tex">\left.\frac{\partial}{\partial u}\right|_{(u,v)}</span> 与 <span class="tex">\left.\frac{\partial}{\partial v}\right|_{(u,v)}</span> 构成 <span class="tex">T_{(u,v)}U</span> 的一组基，所以 <span class="tex">dX_{(u,v)}</span> 的秩等于 <span class="tex">2</span>，当且仅当 <span class="tex">\frac{\partial X}{\partial u}(u,v)</span> 与 <span class="tex">\frac{\partial X}{\partial v}(u,v)</span> 在 <span class="tex">\mathbb R^3</span> 中线性无关。</p>
+<p>假设两列线性无关。三行两列的导数矩阵中必有两行组成可逆方阵。若恰好是前两行，把空间点投影到前两个坐标的映射记为 <span class="tex">\pi</span>，则 <span class="tex">\pi\circ X</span> 在当前参数点的导数可逆。由逆函数定理缩小参数域后，前两坐标唯一确定参数，再把参数代进第三分量，得到光滑函数图像。这就说明了为什么一个关于导数的条件能控制附近整片曲面的形状。</p>
+<p>若改用 <span class="tex">Y(u,v)=(u,v^3,0)</span>，它仍一一覆盖平面，但在 <span class="tex">v=0</span> 时第二支偏导向量为零。沿第二个坐标的速度在那里被压掉了，反解时要取立方根。这个例子说明需要分开判断曲面本身的光滑性与给定参数是否正则。</p>
 <a class="target" id="sec-1-3"></a>
 <h2>1.3. 一个非平凡例子：圆柱面</h2>
 <p>固定 <span class="tex">R&gt;0</span>，令</p>
@@ -105,6 +109,7 @@ X(u,v)
 =
 (0,0,1).</div>
 <p>因为 <span class="tex">R&gt;0</span>，这两个向量在每个 <span class="tex">(u,v)\in U</span> 都线性无关，所以 <span class="tex">X</span> 是 immersion。它给出半径为 <span class="tex">R</span> 的圆柱面去掉一条母线后的一个正则坐标参数化；圆柱面整体需要使用多个坐标图覆盖。</p>
+<p>在上面的圆柱参数中固定 <span class="tex">v</span>，改变 <span class="tex">u</span> 得到水平圆弧，单位参数速度对应的空间速率是 <span class="tex">R</span>。固定 <span class="tex">u</span> 改变 <span class="tex">v</span> 得到竖直母线，速率为 <span class="tex">1</span>。若把角度范围放宽到全实轴，导数的秩处处不变，但 <span class="tex">(u,v)</span> 与 <span class="tex">(u+2\pi,v)</span> 会标记同一点。选取两段不同的长度为 <span class="tex">2\pi</span> 的开角区间，让它们漏掉不同母线，便能覆盖整个圆柱面。</p>
 <hr>
 <a class="target" id="sec-2"></a>
 <h1>2. 切向量与切空间</h1>
@@ -141,6 +146,10 @@ d\iota_p(T_pS)
 \right\}.
 }</div>
 <p>右边是 <span class="tex">T_{\iota(p)}\mathbb R^3</span> 的二维线性子空间。</p>
+<p>在单位球面 <span class="tex">S^2\subset\mathbb R^3</span> 的北极 <span class="tex">p=(0,0,1)</span> 看一支速度。对经过 <span class="tex">p</span> 的曲线，把 <span class="tex">\iota\circ\gamma</span> 的三个分量记为 <span class="tex">x(t),y(t),z(t)</span>。恒等式 <span class="tex">x(t)^2+y(t)^2+z(t)^2=1</span> 在 <span class="tex">t=0</span> 求导给出 <span class="tex">\frac{dz}{dt}(0)=0</span>。于是每个速度的环境代表都形如 <span class="tex">(a,b,0)</span>。</p>
+<p>反过来，给定任意实数 <span class="tex">a,b</span>，在零点附近取</p>
+<div class="tex">\gamma(t)=\left(at,bt,\sqrt{1-(a^2+b^2)t^2}\right).</div>
+<p>它始终在球面上，在零点的速度恰有这个环境代表。把这些代表画在原点得到平面 <span class="tex">z=0</span>，把它们的起点平移到北极得到仿射切平面 <span class="tex">z=1</span>。后一个平面上的点和前一个平面里的速度承担不同的角色。</p>
 <a class="target" id="sec-2-2"></a>
 <h2>2.2. 参数曲面中的切空间</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是二维光滑嵌入子流形，并设</p>
@@ -178,6 +187,7 @@ dX_{(u_0,v_0)}\left(\left.\frac{\partial}{\partial u}\right|_{(u_0,v_0)}\right),
 dX_{(u_0,v_0)}\left(\left.\frac{\partial}{\partial v}\right|_{(u_0,v_0)}\right)
 \right\}.
 }</div>
+<p>把上例的上半球写成图像 <span class="tex">X(u,v)=(u,v,\sqrt{1-u^2-v^2})</span>，参数域为开单位圆盘。经过 <span class="tex">(u_0,v_0)</span> 的参数曲线有两个速度分量 <span class="tex">a,b</span>，复合 <span class="tex">X</span> 后按链式法则得到上式中的两支像向量的线性组合。反过来，给定系数 <span class="tex">a,b</span>，取参数直线 <span class="tex">(u_0+at,v_0+bt)</span>，在足够短的时间内它仍在参数域中，像曲线实现了所需的组合。这样证明了等号的两个方向。</p>
 <a class="target" id="sec-2-3"></a>
 <h2>2.3. 参数域坐标基与曲面切向量的区别</h2>
 <p>设 <span class="tex">X:U\to S</span> 是第 2.2 节的局部参数化。对 <span class="tex">(u,v)\in U</span>，参数域中的向量</p>
@@ -200,6 +210,9 @@ dX_{(u_0,v_0)}\left(\left.\frac{\partial}{\partial v}\right|_{(u_0,v_0)}\right)
 \right)
 \in T_{X(u,v)}S.</div>
 <p>全文不再为这两个曲面切向量另设 <span class="tex">X_u</span> 或 <span class="tex">X_v</span> 之类的符号。</p>
+<p>以第 1.1 节的斜平面 <span class="tex">X(u,v)=(u,v,u+2v)</span> 为例，固定参数点 <span class="tex">(1,2)</span>，像点为 <span class="tex">p=(1,2,5)</span>。参数域里沿第一坐标走的基向量作用在函数 <span class="tex">(u,v)\mapsto u</span> 上得到 <span class="tex">1</span>。经 <span class="tex">dX_{(1,2)}</span> 送到曲面后，所得向量作用在曲面高度函数 <span class="tex">f(x,y,z)=z</span> 上，实际计算的是</p>
+<div class="tex">\left.\frac{d}{dt}\right|_{t=0}f(X(1+t,2))=1.</div>
+<p>若改沿第二坐标走，读数为 <span class="tex">2</span>。要把曲面上的函数交给参数域的向量，必须先与 <span class="tex">X</span> 复合。</p>
 <a class="target" id="sec-2-4"></a>
 <h2>2.4. 一般切向量</h2>
 <p>沿用第 2.2 节的局部参数化，并令 <span class="tex">p=X(u_0,v_0)</span>。任意 <span class="tex">v\in T_pS</span> 都唯一存在实数 <span class="tex">a,b\in\mathbb R</span> 使</p>
@@ -222,6 +235,7 @@ dX_{(u_0,v_0)}
 \end{aligned}
 }</div>
 <p>实数 <span class="tex">a,b</span> 是相对于这一组明确写出的基向量的分量。改变局部参数化以后，基向量和分量都会改变，但切向量 <span class="tex">v</span> 本身不改变。</p>
+<p>仍在这张斜平面上，换参数 <span class="tex">Y(s,t)=X(2s,t-s)</span>。原参数点 <span class="tex">(1,2)</span> 对应 <span class="tex">(1/2,5/2)</span>。新参数中的速度 <span class="tex">(1,1)</span> 变成原参数中的 <span class="tex">(2,0)</span>，两者在空间里都给出 <span class="tex">(2,0,2)</span>。换基时分量相应改变，恰好使同一个切向量作用在任意函数上的读数保持不变。</p>
 <a class="target" id="sec-3"></a>
 <h1>3. 切空间的抽象定义</h1>
 <a class="target" id="sec-3-1"></a>
@@ -248,6 +262,8 @@ f\longmapsto
 \left.\frac d{dt}\right|_{t=0}f(\gamma(t))
 \right).</div>
 <p>可以证明这是线性同构；第 57 节会系统展开其良定义性和坐标无关性。</p>
+<p>给导子 <span class="tex">v</span> 输入常函数 <span class="tex">1</span>。由 <span class="tex">1=1\cdot1</span> 得 <span class="tex">v(1)=2v(1)</span>，故所有常函数都被送到零。进一步，若 <span class="tex">f(p)=g(p)=0</span>，则 <span class="tex">v(fg)=0</span>。这两件事表明导子看不到常数项，也看不到两个消失因子的乘积。</p>
+<p>例如在标准平面原点，给定 <span class="tex">f(x,y)=5+3x-2y+xy+y^2</span>，任意导子都满足 <span class="tex">v(f)=3v(x)-2v(y)</span>。反过来，给定 <span class="tex">v(x)=a,v(y)=b</span>，沿直线 <span class="tex">(ta,tb)</span> 对复合函数求一元导数，正好给出这个数。第 57 节将把这个多项式计算推广到任意光滑函数。</p>
 <a class="target" id="sec-3-2"></a>
 <h2>3.2. 坐标基</h2>
 <p>取含 <span class="tex">p</span> 的坐标图</p>
@@ -273,6 +289,7 @@ v
 v^i
 \left.\frac{\partial}{\partial x^i}\right|_p.
 }</div>
+<p>为什么坐标方向线性无关？若上式的线性组合为零导子，依次把坐标函数 <span class="tex">x^j</span> 送进去，<span class="tex">1\le j\le n</span>。按定义第 <span class="tex">i</span> 支坐标基向量在 <span class="tex">x^j</span> 上的值是 <span class="tex">\delta_i^j</span>，所以读到的是第 <span class="tex">j</span> 个系数，必须为零。对任意切向量也由此得到 <span class="tex">v^j=v(x^j)</span>。这里用的是局部函数，导子只看函数在底点附近的取值，理由见第 57.2 节。</p>
 <hr>
 <a class="target" id="sec-4"></a>
 <h1>4. 余切空间与微分</h1>
@@ -283,6 +300,7 @@ v^i
 =
 \operatorname{LinearMaps}(T_pM,\mathbb R)</div>
 <p>称为余切空间。</p>
+<p>切向量能对很多函数求方向变化。现在固定一支测量规则，让速度变化。例如北极处取速度的第一环境分量，这个规则把 <span class="tex">(a,b,0)</span> 送到 <span class="tex">a</span>，它保持加法和数乘，因而定义一个余切向量。只取速度的长度却不行，因为速度反向后长度不会变号。</p>
 <a class="target" id="sec-4-2"></a>
 <h2>4.2. 坐标余基</h2>
 <p>设 <span class="tex">M</span> 是 <span class="tex">n</span> 维光滑流形，固定 <span class="tex">p\in M</span>，并取含 <span class="tex">p</span> 的坐标图</p>
@@ -314,6 +332,9 @@ dx^i(q):=(dx^i)_q,
 q\in U.
 }</div>
 <p>这里 <span class="tex">dx^i</span> 是正式定义的局部 1-形式场。</p>
+<p>在标准平面取第二套坐标 <span class="tex">s=2x,\ t=y-x</span>，两套图的定义域都是 <span class="tex">\mathbb R^2</span>。在任意 <span class="tex">p</span> 处有 <span class="tex">(ds)_p=2(dx)_p</span>、<span class="tex">(dt)_p=(dy)_p-(dx)_p</span>。原坐标分量为 <span class="tex">(3,1)</span> 的向量在新坐标下就读成 <span class="tex">(6,-2)</span>。同一个协向量</p>
+<div class="tex">3(dx)_p+2(dy)_p=\tfrac52(ds)_p+2(dt)_p</div>
+<p>在这两套分量上分别算出 <span class="tex">9+2=11</span> 和 <span class="tex">15-4=11</span>。新基与新分量的变化正好匹配。</p>
 <a class="target" id="sec-4-3"></a>
 <h2>4.3. 实值光滑函数的微分</h2>
 <p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">f:M\to\mathbb R</span> 是光滑映射，固定 <span class="tex">p\in M</span>。微分是线性映射</p>
@@ -342,6 +363,9 @@ df_p:T_pM\to T_{f(p)}\mathbb R.
 \,(dx^i)_q,
 }</div>
 <p>其中 <span class="tex">\xi^1,\ldots,\xi^n</span> 是 <span class="tex">\mathbb R^n</span> 的标准坐标变量。这里所有求和和评价点都已经写出。</p>
+<p><strong><span class="tex">df_p</span> 中谁是底点，谁是输入？</strong> 在 <span class="tex">V=\mathbb R^2</span> 取 <span class="tex">f(x,y)=x^2y</span> 和 <span class="tex">p=(2,3)</span>。固定 <span class="tex">p</span> 后，沿 <span class="tex">p+t(a,b)</span> 求导得到 <span class="tex">12a+4b</span>。把平移同构写为 <span class="tex">\iota_p:V\to T_pV</span>，它把 <span class="tex">w\in V</span> 送到这条直线的初速度。取对偶得到</p>
+<div class="tex">\iota_p^*:T_p^*V\to V^*,\qquad \alpha\longmapsto\alpha\circ\iota_p.</div>
+<p>所以直接接收有序数对 <span class="tex">(a,b)</span> 的泛函是 <span class="tex">\iota_p^*(df_p)</span>。符号 <span class="tex">p</span> 确定在哪一点测量，输入 <span class="tex">(a,b)</span> 确定怎样离开这一点。到了抽象流形上，通常连 <span class="tex">p+tw</span> 都没有定义，此时用一条实现所给切向量的曲线来求导。</p>
 <a class="target" id="sec-5"></a>
 <h1>5. 第一基本形式与黎曼度量</h1>
 <a class="target" id="sec-5-1"></a>
@@ -362,6 +386,9 @@ v,w\in T_pS.
 \left\langle d\iota_p(v),d\iota_p(w)\right\rangle_{\mathbb R^3}.</div>
 <p>这个 <span class="tex">g</span> 称为 <span class="tex">S</span> 的诱导黎曼度量；在经典曲面论中也称第一基本形式。</p>
 <p>更一般地，黎曼流形 <span class="tex">(M,g)</span> 的度量 <span class="tex">g</span> 不要求来自某个欧氏空间嵌入。</p>
+<p>把第 1.1 节的斜平面参数化看作到曲面的映射，取参数点 <span class="tex">q=(u,v)</span> 和两支参数速度，分量为 <span class="tex">(s,t)</span> 与 <span class="tex">(h,k)</span>。经微分送到曲面、再取环境代表，分别为 <span class="tex">(s,t,as+bt)</span> 与 <span class="tex">(h,k,ah+bk)</span>。在 <span class="tex">\mathbb R^3</span> 做内积，就得到拉回度量的取值</p>
+<div class="tex">sh+tk+(as+bt)(ah+bk).</div>
+<p>这个双线性形式正定，因为对同一个非零输入，前两项已经给出严格正的 <span class="tex">s^2+t^2</span>，末项再加一个平方。一般正则曲面也由微分单射得到正定性。</p>
 <a class="target" id="sec-5-2"></a>
 <h2>5.2. 坐标表达</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是光滑嵌入曲面，<span class="tex">\iota:S\hookrightarrow\mathbb R^3</span> 是包含映射。设</p>
@@ -407,6 +434,12 @@ g_{21}\,dv\otimes du
 g_{22}\,dv\otimes dv.
 }</div>
 <p>因为黎曼度量对称，<span class="tex">g_{12}=g_{21}</span>，但这里仍保留两个张量积项，不把它们合并成对称积记号。</p>
+<p>在上述斜平面图 <span class="tex">X^{-1}:S\to\mathbb R^2</span> 中，两个坐标方向的内积是 <span class="tex">ab</span>。取 <span class="tex">a=b=1</span>，度量矩阵为</p>
+<div class="tex">\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}.</div>
+<p>两支坐标向量长度都为 <span class="tex">\sqrt2</span>，夹角余弦为 <span class="tex">1/2</span>，所以纸面上的直角映上去只剩 <span class="tex">60^\circ</span>。速度分量 <span class="tex">(s,t)</span> 的长度平方为 <span class="tex">2s^2+2st+2t^2</span>，两份交叉项各贡献 <span class="tex">st</span>。取 <span class="tex">(1,-1)</span> 得 <span class="tex">2</span>，直接看空间速度 <span class="tex">(1,-1,0)</span> 也得 <span class="tex">2</span>。把速度加倍，长度加倍，长度平方则乘四。</p>
+<div class="diagram"><img src="figures/dialogue-f07f85b71b972499.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 375 172&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;375&quot; height=&quot;172&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;path d=&quot;M32 134H102V64H32Z M32 124H42V134&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2&quot; /&gt;&lt;text x=&quot;67&quot; y=&quot;154&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;104&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;66&quot; y=&quot;30&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;参数平面&lt;/text&gt;&lt;path d=&quot;M126 99H165M156 92L165 99L156 106&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;2&quot; /&gt;&lt;text x=&quot;146&quot; y=&quot;87&quot; text-anchor=&quot;middle&quot; fill=&quot;#b45309&quot;&gt;X&lt;/text&gt;&lt;path d=&quot;M197 134H296L345.5 48.26H246.5Z&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M219 134A22 22 0 0 0 208 114.95&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;2&quot; /&gt;&lt;text x=&quot;236&quot; y=&quot;116&quot; text-anchor=&quot;middle&quot; fill=&quot;#b45309&quot;&gt;60°&lt;/text&gt;&lt;text x=&quot;246&quot; y=&quot;154&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;√2&lt;/text&gt;&lt;text x=&quot;207&quot; y=&quot;89&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;√2&lt;/text&gt;&lt;text x=&quot;270&quot; y=&quot;27&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;斜平面内的像&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 1　同一比例尺下，参数单位正方形变为菱形。菱形的面积是 <span class="tex">2\sin(\pi/3)=\sqrt3</span>，也就是度量矩阵行列式的平方根。</p>
 <a class="target" id="sec-5-3"></a>
 <h2>5.3. 长度</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:[a,b]\to M</span> 是分段 <span class="tex">C^1</span> 曲线。其长度定义为</p>
@@ -422,6 +455,10 @@ g_{\gamma(t)}
 <p>其中</p>
 <div class="tex">\frac{d\gamma}{dt}(t)\in T_{\gamma(t)}M.</div>
 <p>该定义与保持方向的 <span class="tex">C^1</span> 重参数化无关。</p>
+<p>给一条分段 <span class="tex">C^1</span> 曲线 <span class="tex">\gamma:[a,b]\to M</span>，取严格递增的 <span class="tex">C^1</span> 参数变换 <span class="tex">\phi:[c,d]\to[a,b]</span>，两端对应。链式法则给出</p>
+<div class="tex">\frac{d(\gamma\circ\phi)}{ds}(s)
+=\frac{d\phi}{ds}(s)\frac{d\gamma}{dt}(\phi(s)).</div>
+<p>两边都在 <span class="tex">T_{\gamma(\phi(s))}M</span> 中。取该点黎曼范数，标量以绝对值提出，作一元换元就恢复原长度。递减时负号由交换积分限抵消。若沿同一圆周走两遍，参数已不再一一对应，长度就会加倍。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-pullback" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-pullback">沿着抛物面上升</option><option value="pullback">拉回度量</option><option value="first-form">第一基本形式</option></select>

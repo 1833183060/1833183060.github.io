@@ -16,10 +16,65 @@
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>3　沿闭路继续一个函数会发生什么？</h2>
 <p><strong>12 月 2 日起 · 平方根、对数、解析延拓与覆盖。</strong> 让底面路径为 <span class="tex">z(s)=e^{2\pi i s}</span>，从 <span class="tex">s=0</span> 走到 1。平方根从 1 出发的提升是 <span class="tex">e^{\pi i s}</span>，终点为 <span class="tex">-1</span>。对数从 0 出发的提升是 <span class="tex">2\pi i s</span>，终点为 <span class="tex">2\pi i</span>。走 <span class="tex">n</span> 圈，前者仅记住奇偶性，后者记住整个整数。绕圈对各分支的这种作用称为单值化作用（monodromy）。</p>
+<p><strong>每一步都能选分支，为何走完一圈不能接回去？</strong> 在路径上取一串不含零点的小圆盘，每个圆盘上都能选一个全纯平方根。相邻两张图在包含交接点的重叠分支上，两个平方根的比值只能是 <span class="tex">\pm1</span>。把后一个的符号选到在交接点相同，整个重叠分支上就相同。对对数分支做相同的事，调整量是 <span class="tex">2\pi i</span> 的整数倍。这样沿路逐步接续，初始选择就决定了终点。最后一张图虽然又盖住起点，它与最初一张图之间仍可能相差一个符号或一份对数周期。</p>
+<p>若底面路径不走标准圆，写成 <span class="tex">z(s)=r(s)e^{i\theta(s)}</span>，其中 <span class="tex">r(s)&gt;0</span>，<span class="tex">\theta</span> 沿路径连续取值。闭路给出 <span class="tex">\theta(1)-\theta(0)=2\pi n</span>。从选定的平方根 <span class="tex">a</span> 和对数值 <span class="tex">b</span> 出发，提升分别为</p>
+<div class="tex">a\sqrt{\frac{r(s)}{r(0)}}e^{i(\theta(s)-\theta(0))/2},
+\qquad b+\ln\frac{r(s)}{r(0)}+i(\theta(s)-\theta(0)).</div>
+<p>平方或取指数都能检验它们确实投回 <span class="tex">z(s)</span>。走两圈时平方根回到原值，对数还多出 <span class="tex">4\pi i</span>。因此仅凭一张终点图无法知道完整的绕行次数。</p>
+<h3>六张覆盖层从哪里来？</h3>
+<p>先看三次映射 <span class="tex">w=z^3-3z</span>。令 <span class="tex">z=t+t^{-1}</span>，则</p>
+<div class="tex">(t+t^{-1})^3-3(t+t^{-1})=t^3+t^{-3}.</div>
+<p>取 <span class="tex">\zeta=e^{2\pi i/3}</span>，以 <span class="tex">\zeta^jt</span> 代替 <span class="tex">t</span> 不改变右边。于是对一般的 <span class="tex">w</span>，三个不同的根可以同时写为</p>
+<div class="tex">z_j=\zeta^jt+\zeta^{-j}t^{-1},\qquad j=0,1,2.</div>
+<p>旋转 <span class="tex">r(t)=\zeta t</span> 使三个下标循环移动，取倒数 <span class="tex">s(t)=1/t</span> 固定 <span class="tex">z_0</span> 并交换 <span class="tex">z_1,z_2</span>。直接复合可得 <span class="tex">r^3=s^2=1</span>、<span class="tex">srs=r^{-1}</span>。把所有 <span class="tex">s</span> 移到右边，任一复合都写成 <span class="tex">r^j</span> 或 <span class="tex">r^js</span>。这六个变换彼此不同，产生三个根的全部排列。</p>
+<p>为什么参数 <span class="tex">t</span> 没有额外保存与根无关的信息？消去 <span class="tex">t^{-1}</span> 得</p>
+<div class="tex">z_1-\zeta^{-1}z_0=(\zeta-\zeta^{-1})t.</div>
+<p>所以 <span class="tex">\mathbb C(w)(z_0,z_1,z_2)=\mathbb C(t)</span>。原来的三次扩张只加入一个根，加入所有根得到它的伽罗瓦闭包。这里的函数域等式是关于亚纯函数的恒等式，在特殊纤维上要另外计算有多少个不同的点。</p>
 <p><strong>12 月 7 日 · 六重覆盖的分歧点。</strong> 在黎曼球面上取 <span class="tex">w=t^3+t^{-3}</span>。置 <span class="tex">q=t^3</span>，则 <span class="tex">q^2-wq+1=0</span>。一般的有限值给出两个不同的非零根，每个根再给出三个 <span class="tex">t</span>。当 <span class="tex">w=\pm2</span> 时，</p>
 <span class="tex">w-2=\frac{(t^3-1)^2}{t^3},\qquad w+2=\frac{(t^3+1)^2}{t^3}.</span>
 <p>所以 <span class="tex">t^3=1</span> 和 <span class="tex">t^3=-1</span> 各有三个分歧点，指数都是 2。无穷远值的原像是 <span class="tex">0,\infty</span>，在这两点分别取 <span class="tex">s=t</span> 和 <span class="tex">s=1/t</span>，均有 <span class="tex">1/w=s^3/(1+s^6)</span>，故指数都是 3。总分歧量为 <span class="tex">6(2-1)+2(3-1)=10</span>，与球面到球面的六次映射所需的 <span class="tex">2\cdot6-2</span> 一致。</p>
+<h3>把六次映射拆成两步</h3>
+<p>先认同 <span class="tex">t</span> 和 <span class="tex">1/t</span>，同一个 <span class="tex">z</span> 对应的方程为 <span class="tex">t^2-zt+1=0</span>，两个根互为倒数，得到 <span class="tex">t\mapsto z\mapsto z^3-3z</span>，次数是 <span class="tex">2\cdot3</span>。若先认同 <span class="tex">t,\zeta t,\zeta^2t</span>，中间坐标就是 <span class="tex">q=t^3</span>，后一步为 <span class="tex">q\mapsto q+q^{-1}</span>，次数是 <span class="tex">3\cdot2</span>。</p>
+<p>两种商有一个重要差别。取倒数把一个旋转轨道送到另一个旋转轨道，在 <span class="tex">q</span> 球面上留下 <span class="tex">q\mapsto1/q</span>。反过来，把一对互为倒数的数同时乘 <span class="tex">\zeta</span>，所得两数的乘积是 <span class="tex">\zeta^2\ne1</span>，一般也不相等。旋转不能在 <span class="tex">z</span> 球面上定义一个与代表元无关的变换。这就是为什么完整的六种对称在中间的三重覆盖上看不到。</p>
+<p><strong>还可以直接数稳定子。</strong> 非恒等旋转只固定 <span class="tex">0,\infty</span>，这两点的稳定子各有三个元素。其余三个变换 <span class="tex">r^js</span> 的不动点满足 <span class="tex">t^2=\zeta^j</span>，共六点，恰好满足 <span class="tex">t^6=1</span>。每个这样的点只被一个非恒等变换固定。其余点稳定子平凡。对这个商映射，局部次数分别为 <span class="tex">3,2,1</span>，与上面用零点阶数的计算相符。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目标值</th>
+<th align="right">不同原像数</th>
+<th align="right">每点局部次数</th>
+<th align="right">计重总数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">w\notin\{2,-2,\infty\}</span></td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><span class="tex">2</span></td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><span class="tex">-2</span></td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><span class="tex">\infty</span></td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">6</td>
+</tr>
+</tbody></table></div>
+<p>以 <span class="tex">w=2</span> 为例，三个原像各自附近都像平方映射，所以绕它一圈同时产生三个不相交的换位。绕无穷远一圈则是两个三循环。删去三个特殊值和它们的原像后，剩下的才是处处有六张局部覆盖层的通常覆盖。</p>
+<h3>同一个环面上的两种度量</h3>
 <p><strong>复环面和甜甜圈的区别。</strong> 商空间 <span class="tex">\mathbb C/\Lambda</span> 上的欧氏度量由平移不变性下降，高斯曲率处处为零。三维空间里的旋转环面取诱导度量，主半径 <span class="tex">R&gt;r</span>，截面角 <span class="tex">\theta</span> 自外侧起算，则 <span class="tex">K=\cos\theta/[r(R+r\cos\theta)]</span>，外侧正、内侧负。二者微分同胚，这两套度量却不等距。还可以把同一环面上的度量乘正的光滑函数来改变曲率而保持共形结构。</p>
+<p>这个曲率公式可以在参数图上直接检查。令 <span class="tex">\rho=R+r\cos\theta</span>，用参数化 <span class="tex">X=(\rho\cos\phi,\rho\sin\phi,r\sin\theta)</span>。两条坐标切向量正交，平方长度为 <span class="tex">r^2,\rho^2</span>。取外法向 <span class="tex">N=(\cos\theta\cos\phi,\cos\theta\sin\phi,\sin\theta)</span>，用二阶导数与 <span class="tex">N</span> 点乘，得到第二基本形式的对角系数 <span class="tex">-r,-\rho\cos\theta</span>，混合项为零。两行列式相除正是上述 <span class="tex">K</span>。乘面积元 <span class="tex">r\rho\,d\theta\,d\phi</span> 后只剩 <span class="tex">\cos\theta\,d\theta\,d\phi</span>，全环面积分为零。总曲率相同却不能推出逐点曲率相同。</p>
 <p><strong>符号约定。</strong> 说 <span class="tex">z</span> 是变量时应先明确它取值的空间。若 <span class="tex">z:U\to\mathbb C</span> 是坐标，<span class="tex">dz</span> 是该函数的微分。平面上的标准坐标微分能下降到复环面，因为格平移保持它。坐标函数本身在平移后多出一个周期，不能按同一方式下降。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-sixfold" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-sixfold">六重映射的原像</option><option value="lab-lift">平方根的两层</option><option value="lab-logarithm">对数如何累积圈数</option></select>

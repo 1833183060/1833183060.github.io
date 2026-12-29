@@ -48,6 +48,12 @@ H(0,s)=H(1,s)=x_0.</div>
 </tr>
 </tbody></table></div>
 <p>取<strong>同伦类</strong>很重要。比如，<span class="tex">(\alpha*\beta)*\gamma</span> 和 <span class="tex">\alpha*(\beta*\gamma)</span> 都按同样的顺序走完三段路，只是分配给各段的时间不同。连续调整走路的时间，就能把一条变成另一条。所以到了同伦类上，乘法满足结合律。</p>
+<p><strong>为什么必须先取同伦类，才能谈群？</strong> 写 <span class="tex">\alpha*\beta</span> 时约定先走 <span class="tex">\alpha</span>。若三条路径依次首尾相接，<span class="tex">(\alpha*\beta)*\gamma</span> 给它们的时间是 <span class="tex">1/4,1/4,1/2</span>，而 <span class="tex">\alpha*(\beta*\gamma)</span> 给的是 <span class="tex">1/2,1/4,1/4</span>。它们通常在 <span class="tex">t=1/3</span> 时都不在同一个点。取一条各用三分之一时间的路径 <span class="tex">c</span>，把这两种时刻表分别写成 <span class="tex">c\circ r_0,c\circ r_1</span>，其中 <span class="tex">r_i</span> 在各段上线性，把分段点送到 <span class="tex">1/3,2/3</span>。于是</p>
+<div class="tex">H(t,s)=c\big((1-s)r_0(t)+sr_1(t)\big)</div>
+<p>保持端点不动。插入一段停留也只需允许时刻表有常值段。这解释了结合律和单位元。</p>
+<p>逆元还要多做一步。令 <span class="tex">\bar\alpha(t)=\alpha(1-t)</span>。对先去再回的路径，直接写</p>
+<div class="tex">K(t,s)=\alpha\big((1-s)(1-|2t-1|)\big).</div>
+<p>当 <span class="tex">s=0</span> 时走完全程再折返，当 <span class="tex">s=1</span> 时始终留在起点。中间每次只走到 <span class="tex">\alpha(1-s)</span> 就回头。整个同伦只经过原路径上的点，所以即使空间里有洞也成立。闭路能这样消去，靠的是回程恰好在原路上反向走。</p>
 <h2>3. 为什么圆的基本群是 <span class="tex">\mathbb Z</span></h2>
 <p>取单位圆 <span class="tex">S^1</span>，以 <span class="tex">1=(1,0)</span> 为基点。跟着一条闭路走，可以从角度 <span class="tex">\theta(0)=0</span> 开始，<strong>连续记录角度</strong>。逆时针走过一整圈时，角度继续增长到 <span class="tex">2\pi</span>。回到基点时必有</p>
 <div class="tex">\theta(1)=2\pi n,\qquad n\in\mathbb Z.</div>
@@ -105,6 +111,10 @@ H(0,s)=H(1,s)=x_0.</div>
 <li><span class="tex">(\operatorname{id}_X)_*=\operatorname{id}_{\pi_1(X,P)}</span>。这两条规则合起来说明基本群是从带基点空间到群的协变函子。</li>
 <li>若 <span class="tex">f</span> 与 <span class="tex">g</span> 通过保持基点的同伦 <span class="tex">H</span> 相连，则 <span class="tex">f_*=g_*</span>。对任意闭路 <span class="tex">\gamma</span>，取 <span class="tex">K(s,t)=H(\gamma(s),t)</span> 就给出了两条像闭路之间的基点同伦。</li>
 </ul>
+<p><strong>换了基点，原来的闭路放在哪里？</strong> 取 <span class="tex">\sigma:x_0\to x_1</span>。手里有一条以 <span class="tex">x_0</span> 为基点的闭路 <span class="tex">\gamma</span>，要让它从 <span class="tex">x_1</span> 出发，得先沿 <span class="tex">\bar\sigma</span> 回到 <span class="tex">x_0</span>，最后再沿 <span class="tex">\sigma</span> 返回。得到</p>
+<div class="tex">C_\sigma:\pi_1(X,x_0)\longrightarrow\pi_1(X,x_1),
+\qquad [\gamma]\longmapsto[\bar\sigma*\gamma*\sigma].</div>
+<p>把两条改过基点的闭路拼起来，中间的 <span class="tex">\sigma*\bar\sigma</span> 能按上面的公式缩去，所以 <span class="tex">C_\sigma</span> 保持乘法。反向路径给出逆映射。若另取 <span class="tex">\tau:x_0\to x_1</span>，令 <span class="tex">h=[\bar\tau*\sigma]</span>，则 <span class="tex">C_\tau([\gamma])=hC_\sigma([\gamma])h^{-1}</span>。把右边的路径逐段展开，两处往返恰好消掉。这说明同一条道路连通分支上的基本群彼此同构，具体同构还可能依赖所选道路。在圆周上群可交换，共轭恰好没有影响。</p>
 <h2>6. 为什么带两条短分支的圆仍有基本群 <span class="tex">\mathbb Z</span></h2>
 <p>把两个圆各选一点，识别成公共点 <span class="tex">P</span>，得到<strong>楔和</strong> <span class="tex">X=S_a^1\vee S_b^1</span>。记左圆为 <span class="tex">A=S_a^1</span>。从右圆上删掉一个远离 <span class="tex">P</span> 的闭弧，剩下的开集 <span class="tex">U</span> 包含整个左圆和右圆在 <span class="tex">P</span> 两侧的两条短分支。</p>
 <h3><span class="tex">U\simeq A</span> 是什么意思</h3>
@@ -376,6 +386,8 @@ P_k=2^{-1/4}e^{ik\pi/4},\quad k=0,\ldots,7.</div>
 </tr>
 </tbody></table></div>
 <p>后两行给出同一个群的两种描述。比如 <span class="tex">[a,b]</span> 和 <span class="tex">[c,d]^{-1}</span> 在骨架里是不同的约化字，贴上面后却代表同一个陪集。几何上，它们都能变形成沿 <span class="tex">\ell</span> 正向走一圈。</p>
+<p><strong>怎样验证八边形的关系没有迫使所有生成元交换？</strong> 把两对把手的生成元依次暂记为 <span class="tex">a,b,c,d</span>，关系写成 <span class="tex">[a,b][c,d]=1</span>。尝试送到两个字母 <span class="tex">u,v</span> 的自由群，令 <span class="tex">a\mapsto u,c\mapsto v</span>，其余两个送到单位元。每一个交换子都被送到单位元，因而这个赋值能通过商群，得到满同态。若原群里 <span class="tex">a,c</span> 可交换，像里的约化字 <span class="tex">uv,vu</span> 就相等了，这是不可能的。</p>
+<p>再把所有交换子都消去。沿边界走一圈时，每个字母正、反各出现一次，所以边界关系没有留下任何新的整数线性约束。得到的交换化是 <span class="tex">\mathbb Z^4</span>。这解释了为什么记录四个净绕数足以计算闭形式的周期，却无法复原走路的先后次序。例如 <span class="tex">aca^{-1}c^{-1}</span> 的四个计数全为零，上述自由群中的像却是非空约化字。</p>
 <h2>10. 推广到亏格为 <span class="tex">g</span> 的闭可定向曲面</h2>
 <p>对 <span class="tex">g\ge 1</span>，标准 <span class="tex">4g</span> 边形的顶点粘成一点，边两两配对后留下 <span class="tex">2g</span> 条环边，内部给出一个二维胞腔。沿边界依次读取每组四条边，得到</p>
 <div class="tex">\boxed{\pi_1(\Sigma_g)\cong

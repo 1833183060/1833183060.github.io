@@ -43,15 +43,18 @@
 <p>一般地，取新的周期基 <span class="tex">c\tau+d,\ a\tau+b</span>，其中 <span class="tex">a,b,c,d</span> 是整数，且 <span class="tex">ad-bc=1</span>。把第一个周期归一化为 <span class="tex">1</span>，就得到</p>
 <div class="tex">\boxed{\tau'=\frac{a\tau+b}{c\tau+d}.}</div>
 <p><strong>两个参数表示双全纯同构的复环面，当且仅当它们能通过这种变换互相得到。</strong> 这些变换都可以由表里的两种操作组合出来。</p>
+<p>核对变换方向时，可把新基的两个向量写成 <span class="tex">c\tau+d</span> 和 <span class="tex">a\tau+b</span>。除以前者把第一根基向量归一化，第二根就变成上面的分式。参见 <a href="https://math.mit.edu/classes/18.783/2019/LectureNotes16.pdf#page=6">Sutherland 引理 16.9</a>。</p>
 <h4>2. 怎样为每个复环面找一个标准代表？</h4>
 <p>可以把参数移到上半平面的这块区域：</p>
 <div class="tex">\mathcal F=\left\{\tau:\operatorname{Im}\tau&gt;0,\quad
 -\tfrac12\le\operatorname{Re}\tau\le\tfrac12,\quad |\tau|\ge1\right\}.</div>
 <p>在图形上，它就是<strong>夹在两条竖线 <span class="tex">\operatorname{Re}\tau=\pm\tfrac12</span> 之间、位于单位半圆上方</strong>的区域。每个复环面在这里至少有一个代表，内部的代表唯一。边界上还要把左右竖边用 <span class="tex">\tau\mapsto\tau+1</span> 配对，把圆弧的左右两半用 <span class="tex">\tau\mapsto-1/\tau</span> 配对。这个区域叫作<strong>基本域</strong>。</p>
+<p><a href="https://math.mit.edu/classes/18.783/2019/LectureNotes16.pdf#page=6">Sutherland 引理 16.10</a> 在边界上只选取一侧的代表。这里把两侧都画出来再配对，两种画法得到相同的商。</p>
 <p>例如，取 <span class="tex">\tau=1+\tfrac i2</span>。先减 <span class="tex">1</span>，把它移进竖条；再取负倒数，把它移到单位圆外：</p>
 <div class="tex">1+\frac i2\ \longmapsto\ \frac i2\ \longmapsto\ -\frac{1}{i/2}=2i.</div>
 <p>所以 <span class="tex">1+\tfrac i2</span> 表示的，正是上一课那个高是宽两倍的长方形复环面。</p>
 <p>把上半平面中所有等价的参数认成同一点，就得到<strong>复环面的模空间</strong> <span class="tex">\mathbb H/\mathrm{SL}_2(\mathbb Z)</span>。这个空间的一个点，代表的是<strong>整张复环面的一种复结构</strong>。</p>
+<p>用 <a href="https://math.mit.edu/classes/18.783/2019/LectureNotes19.pdf">模曲线 <span class="tex">Y(1)</span> 的定义</a> 来读这个商，改变环面上的点不会改变它在模空间里的位置。改变格子的形状才可能把它送到另一个模点。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-lattice" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-lattice">一个点的所有代表元</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

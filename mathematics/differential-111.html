@@ -37,6 +37,7 @@
 <p>在去掉第一分量后是线性同构。</p>
 <p>这样的 <span class="tex">\Phi_U</span> 称为 local trivialization。</p>
 <p>后文每一次使用向量丛时都说明它是有限秩光滑实向量丛还是光滑复向量丛，不设置默认纤维域。</p>
+<p><strong>局部平凡化究竟要保留什么？</strong> 先取带坐标 <span class="tex">(x,y)</span> 的平面，在开集 <span class="tex">x&gt;0</span> 上用 <span class="tex">(\partial/\partial x,\partial/\partial y)</span> 给切向量编号。平凡化把 <span class="tex">a\partial/\partial x+b\partial/\partial y</span> 连同它的基点 <span class="tex">p</span> 送到 <span class="tex">(p,(a,b))</span>。同一点的两个向量可以把第二栏相加，不同点的第二栏即便碰巧相等，也没有因此变成同一个切向量。换成 <span class="tex">(x\partial/\partial x,\partial/\partial y)</span> 后，同一个向量的第二栏变成 <span class="tex">(a/x,b)</span>。要求逐纤维线性，正是为了使这些不同的读数仍遵守同一套加法和数乘。</p>
 <a class="target" id="sec-111-2"></a>
 <h2>111.2. 基本例子</h2>
 <p>典型例子包括：</p>
@@ -47,6 +48,7 @@ T^r_sM
 normal bundle NM
 </code></pre>
 <p>其中切丛 <span class="tex">TM</span> 和余切丛 <span class="tex">T^*M</span> 已在前文定义。</p>
+<p>在单位球面上比较两个光滑实向量丛。法丛的纤维是环境空间中沿半径的直线，映射 <span class="tex">(p,a)\mapsto(p,ap)</span> 给出从 <span class="tex">S^2\times\mathbb R</span> 到法丛的全局平凡化，逆映射把 <span class="tex">(p,w)</span> 送到 <span class="tex">(p,\langle w,p\rangle)</span>。切丛的纤维则由 <span class="tex">\langle w,p\rangle=0</span> 给出，秩为二。经线与纬线的单位切向量在两极失效。这只说明这一组选法失败。要排除所有全局标架，需要全局论证，第 123 节的曲率积分会给出一个。</p>
 <a class="target" id="sec-111-3"></a>
 <h2>111.3. 截面</h2>
 <p>向量丛 <span class="tex">\pi:E\to M</span> 的光滑截面是光滑映射</p>
@@ -61,6 +63,9 @@ normal bundle NM
 <div class="tex">\boxed{\Gamma(E)}.</div>
 <p>它还是 <span class="tex">C^\infty(M,\mathbb R)</span>-模，因为对 <span class="tex">f\in C^\infty(M,\mathbb R)</span>、<span class="tex">s\in\Gamma(E)</span>，可以逐点定义</p>
 <div class="tex">(fs)(p):=f(p)s(p).</div>
+<p>固定环境向量 <span class="tex">a=(0,0,1)</span>，在单位球面取</p>
+<div class="tex">s(p)=a-\langle a,p\rangle p .</div>
+<p>这里用嵌入微分把切向量表示成环境向量。和 <span class="tex">p</span> 作内积得零，故它确实给出切丛的光滑截面。赤道上它等于 <span class="tex">a</span>，两极则为零。截面可以有零点，要用它作标架的一员才必须处处非零。现在把另一个截面取成 <span class="tex">p\mapsto p\times a</span>，在去掉两极的开集上两者正交而且都非零。任意光滑切向量场在这里能唯一分解，系数由逐点作内积再除以相应长度平方得到，因此系数自然是光滑函数。</p>
 <hr>
 <a class="target" id="sec-112"></a>
 <h1>112. Transition functions</h1>
@@ -100,6 +105,8 @@ g_{\alpha\gamma}(p).
 \qquad
 g_{\beta\alpha}=g_{\alpha\beta}^{-1}.</div>
 <p>向量丛的全局非平凡性可以编码在这些 transition functions 中；局部平凡并不意味着全局同构于 <span class="tex">M\times\mathbb R^r</span>。</p>
+<p>把 <span class="tex">[0,2\pi]\times\mathbb R</span> 的两端用 <span class="tex">(2\pi,a)\sim(0,-a)</span> 粘起来，投影到角度模 <span class="tex">2\pi</span> 的圆周，就得到 Möbius 实线丛。取一张避开接缝的图和一张跨过接缝的图。交集有两个连通分支，选好标架后，一个分支的过渡函数为 <span class="tex">1</span>，另一个为 <span class="tex">-1</span>。两个函数都光滑且处处可逆。</p>
+<p>能否换标架消掉负号？若有全局平凡化，常数 <span class="tex">1</span> 会给出无零点截面。沿闭区间写出它的连续系数 <span class="tex">f(t)</span>，粘接要求 <span class="tex">f(2\pi)=-f(0)</span>。介值定理迫使它在某处为零，矛盾。这个证明把一条关于过渡函数的全局结论化成了实变量问题。</p>
 <hr>
 <a class="target" id="sec-113"></a>
 <h1>113. 向量丛上的联络</h1>
@@ -132,6 +139,9 @@ s\in\Gamma(E),</div>
 =
 df\otimes s+f\nabla s.
 }</div>
+<p>若 <span class="tex">s</span> 是光滑实向量丛的截面，沿曲线取 <span class="tex">s(\gamma(t+h))-s(\gamma(t))</span> 时，两项一般落在不同纤维，减号还没有定义。局部选好标架，可以先对系数求导，但还必须记录标架怎样变。Leibniz 法则正好把这两件事分开。特别地，若 <span class="tex">\nabla</span> 和 <span class="tex">\widehat\nabla</span> 是同一丛上的两个联络，则</p>
+<div class="tex">(\widehat\nabla-\nabla)(fs)=f(\widehat\nabla-\nabla)s.</div>
+<p>两个 <span class="tex">df\otimes s</span> 抵消了。把截面按局部标架展开就看出，差在一点只用到截面在这一点的值，因此是取值于纤维自同态的 <span class="tex">1</span>-形式。这也说明为什么可以给一个联络加上这样的形式得到新联络。</p>
 <a class="target" id="sec-113-2"></a>
 <h2>113.2. 沿向量场的协变导数</h2>
 <p>给定向量场 <span class="tex">X\in\Gamma(TM)</span>，定义</p>
@@ -155,6 +165,9 @@ a\nabla_Xs+b\nabla_Xt,
 =
 X(f)s+f\nabla_Xs.
 }</div>
+<p>在实直线上的平凡实线丛取常标架 <span class="tex">e</span>，用坐标 <span class="tex">x</span>，指定 <span class="tex">\nabla e=x\,dx\otimes e</span>。若 <span class="tex">s=f e</span>，则</p>
+<div class="tex">\nabla_{\partial/\partial x}s=\left(\frac{df}{dx}+xf\right)e.</div>
+<p>换成方向场 <span class="tex">h\,\partial/\partial x</span>，整个右边乘 <span class="tex">h</span>，没有 <span class="tex">dh</span> 项。换成截面 <span class="tex">hs</span> 却多出 <span class="tex">\frac{dh}{dx}s</span>。两处看上去都是把函数提出去，规则完全不同。要求平行时解一阶方程得 <span class="tex">f(x)=f(0)\exp(-x^2/2)</span>。这也是一个有用的自检，平行截面的分量在所选标架下未必恒定。</p>
 <a class="target" id="sec-113-3"></a>
 <h2>113.3. 与 Levi-Civita 联络的关系</h2>
 <p>当 <span class="tex">E=TM</span> 时，上述定义给出切丛上的一般 affine connection。若 <span class="tex">M</span> 还带黎曼度量 <span class="tex">g</span>，并要求该 connection 同时满足：</p>
@@ -163,6 +176,7 @@ X(f)s+f\nabla_Xs.
 <li>torsion free；</li>
 </ol>
 <p>则由第 11.2 节的唯一性定理得到 Levi-Civita connection。</p>
+<p>无挠条件里有 <span class="tex">[X,Y]</span>，所以它能直接写在切丛上。若把一般实向量丛的两个截面放进去，通常连这个括号都没有定义。即使回到切丛，单独要求度量相容也还不够。在欧氏平面取将向量逆时针旋转直角的线性算子 <span class="tex">J</span>，给标准平直联络加上 <span class="tex">dx(X)JY</span>。由于 <span class="tex">J</span> 反对称，检查内积求导时两个新增项抵消。但在有序坐标场 <span class="tex">(\partial/\partial x,\partial/\partial y)</span> 上，挠率多出 <span class="tex">J(\partial/\partial y)=-\partial/\partial x</span>。这说明第 11.2 节两个条件各自排除了什么。</p>
 <hr>
 <a class="target" id="sec-114"></a>
 <h1>114. 局部标架中的联络系数 1-形式</h1>
@@ -194,6 +208,11 @@ X(f)s+f\nabla_Xs.
 \right)
 \otimes e_i.
 }</div>
+<p>在带标准平直联络的欧氏平面上取光滑角度函数 <span class="tex">u</span>。把常正交标架 <span class="tex">(e_1,e_2)</span> 转成</p>
+<div class="tex">e'_1=\cos u\,e_1+\sin u\,e_2,\qquad
+e'_2=-\sin u\,e_1+\cos u\,e_2 .</div>
+<p>逐项求导给出 <span class="tex">\nabla e'_1=du\otimes e'_2</span> 和 <span class="tex">\nabla e'_2=-du\otimes e'_1</span>。所以新标架中 <span class="tex">\omega^2{}_1=du</span>、<span class="tex">\omega^1{}_2=-du</span>，两个对角项都为零。为什么下标 <span class="tex">1</span> 对应第一条等式？它标记被求导的标架向量，上标才标记结果沿哪一个向量分解。</p>
+<p>拿原来的常向量 <span class="tex">e_1=\cos u\,e'_1-\sin u\,e'_2</span> 试算。第一个系数的微分是 <span class="tex">-\sin u\,du</span>，来自第二个系数的联络项为 <span class="tex">(-du)(-\sin u)</span>，正好抵消。第二分量同样抵消。因此把标架转得再快，原来的常向量仍然平行。</p>
 <hr>
 <a class="target" id="sec-115"></a>
 <h1>115. 向量丛联络的曲率</h1>
@@ -210,6 +229,9 @@ X(f)s+f\nabla_Xs.
 \nabla_{[X,Y]}s.
 }</div>
 <p>这个对象对 <span class="tex">X,Y,s</span> 在适当意义下都是 <span class="tex">C^\infty(M,\mathbb R)</span>-线性的，因此定义一个 <span class="tex">\operatorname{Endomorphism}(E)</span>-值 2-形式。</p>
+<p>可以直接检查最值得怀疑的那一栏。把 <span class="tex">s</span> 换成 <span class="tex">fs</span>，展开 <span class="tex">\nabla_X\nabla_Y(fs)</span> 得</p>
+<div class="tex">X(Y(f))s+Y(f)\nabla_Xs+X(f)\nabla_Ys+f\nabla_X\nabla_Ys .</div>
+<p>减去交换 <span class="tex">X,Y</span> 后的式子，中间两项全消。剩下的函数二阶项恰是 <span class="tex">[X,Y](f)s</span>，又被定义中最后一项抵消。于是曲率作用在 <span class="tex">fs</span> 上只多一个因子 <span class="tex">f</span>。若把 <span class="tex">X</span> 换成 <span class="tex">fX</span>，用 <span class="tex">[fX,Y]=f[X,Y]-Y(f)X</span> 可见两处 <span class="tex">Y(f)</span> 也抵消。反对称性随即处理第二栏。这就解释了为什么需要扣除括号项，即使在坐标场上它总是零。</p>
 <a class="target" id="sec-115-2"></a>
 <h2>115.2. Covariant exterior derivative</h2>
 <p>联络唯一延拓为一族线性映射</p>
@@ -231,6 +253,10 @@ d\alpha\otimes s
 \operatorname{ConnectionCurvature}_\nabla(X,Y)s.
 }</div>
 <p>这里直接写出复合，不使用“<span class="tex">\nabla^2</span>”作为缩写。</p>
+<p>在坐标为 <span class="tex">(x,y)</span> 的平面上取平凡实线丛和固定标架 <span class="tex">e</span>，令 <span class="tex">\nabla e=x\,dy\otimes e</span>。对截面 <span class="tex">e</span> 连续作用两次协变外微分，第二次用带符号的乘积法则，得到</p>
+<div class="tex">d(x\,dy)\otimes e-(x\,dy)\wedge(x\,dy)\otimes e
+=dx\wedge dy\otimes e.</div>
+<p>最后一项因同一个 <span class="tex">1</span>-形式与自身楔积而消失。也可沿两个坐标场直接交换求导。先沿 <span class="tex">y</span> 求导得 <span class="tex">xe</span>，再沿 <span class="tex">x</span> 求导得 <span class="tex">e</span>，反过来先沿 <span class="tex">x</span> 求导就得零。这与右侧在有序坐标基上取值为 <span class="tex">e</span> 一致，普通外微分连续两次为零的性质在此恰好被曲率阻挡。</p>
 <a class="target" id="sec-115-3"></a>
 <h2>115.3. 局部曲率系数 2-形式</h2>
 <p>继续使用第 114 节的局部标架和联络系数 1-形式。对每个 <span class="tex">i,j\in\{1,\ldots,r\}</span>，定义 2-形式</p>
@@ -243,6 +269,7 @@ d\omega^i{}_j
 \omega^i{}_k\wedge\omega^k{}_j.
 }</div>
 <p>这 <span class="tex">r^2</span> 个 2-形式完整记录当前局部标架中的曲率。本文件不再使用 <span class="tex">d\omega+\omega\wedge\omega</span> 这样的矩阵压缩写法。</p>
+<p>第 114 节的旋转标架里，两项非零联络系数都是恰当形式，外微分为零。对角曲率里可能留下的乘积是 <span class="tex">(-du)\wedge du</span> 或 <span class="tex">du\wedge(-du)</span>，也都为零。对照上一节实线丛的计算，一个非零联络系数可能只来自标架变化，也可能带来真正的曲率。要分辨这两件事，必须计算曲率。高秩时还要留心中间指标 <span class="tex">k</span>，它表示先由第 <span class="tex">j</span> 个方向转到第 <span class="tex">k</span> 个方向，再由那里转到第 <span class="tex">i</span> 个方向。</p>
 <hr>
 <a class="target" id="sec-116"></a>
 <h1>116. Cartan 第一结构方程</h1>
@@ -270,6 +297,13 @@ d\theta^i
 =0.
 }</div>
 <p>这就是 Cartan 第一结构方程。</p>
+<p><strong>在半径为 <span class="tex">R&gt;0</span> 的圆球上解一次第一结构方程。</strong> 取余纬 <span class="tex">0&lt;u&lt;\pi</span> 和局部经度 <span class="tex">v</span>，定向使 <span class="tex">du\wedge dv</span> 为正。把坐标场各自除以长度，得到</p>
+<div class="tex">e_1=\frac1R\frac{\partial}{\partial u},\qquad
+e_2=\frac1{R\sin u}\frac{\partial}{\partial v},
+\qquad \theta^1=R\,du,\quad\theta^2=R\sin u\,dv .</div>
+<p>由度量相容性，对角系数为零，<span class="tex">\omega^1{}_2=-\omega^2{}_1</span>。设 <span class="tex">\omega^2{}_1=A\,du+B\,dv</span>。第一条方程中 <span class="tex">d\theta^1=0</span>，于是 <span class="tex">-AR\sin u\,du\wedge dv=0</span>，故 <span class="tex">A=0</span>。第二条给出</p>
+<div class="tex">R\cos u\,du\wedge dv+B\,dv\wedge R\,du=0,</div>
+<p>所以 <span class="tex">B=\cos u</span>。现在沿赤道令 <span class="tex">u=\pi/2</span>，联络系数在赤道速度上为零。离开赤道，同样是沿经度方向走，单位标架却要转动。这与前面经纬坐标中的协变导数计算相互印证。</p>
 <hr>
 <a class="target" id="sec-117"></a>
 <h1>117. Cartan 第二结构方程</h1>
@@ -296,6 +330,10 @@ d\omega^i{}_j
 \sum_{l=1}^{n}
 R^i{}_{jkl}\,\theta^k\wedge\theta^l.
 }</div>
+<p>接着算球面上的 <span class="tex">\Omega^1{}_2</span>。求和中 <span class="tex">k=1,2</span> 的每一项都含一个对角联络系数，因而</p>
+<div class="tex">\Omega^1{}_2=d(-\cos u\,dv)=\sin u\,du\wedge dv
+=\frac1{R^2}\theta^1\wedge\theta^2 .</div>
+<p>在 <span class="tex">(e_1,e_2)</span> 上取值得 <span class="tex">1/R^2</span>。上面展开式的 <span class="tex">1/2</span> 去哪里了？有序对 <span class="tex">(1,2)</span> 和 <span class="tex">(2,1)</span> 各贡献一次，后者的曲率分量与楔积同时变号，两个相同项恰好消去分母二。按本文约定，读出的是 <span class="tex">g_p(R_p(e_1(p),e_2(p))e_2(p),e_1(p))</span>，其中 <span class="tex">R_p</span> 指曲率算子，分母中的 <span class="tex">R</span> 是半径。结果与用形算子的两个主曲率相乘一致。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-bundle" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-bundle">过渡函数与绕数</option><option value="parallel-transport">平行移动</option></select>

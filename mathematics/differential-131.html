@@ -35,6 +35,8 @@ v\mapsto\iota_v\omega_p
 <div class="tex">\boxed{d\omega=0}</div>
 <p>和非退化性，则称 <span class="tex">\omega</span> 为 symplectic form，<span class="tex">(M,\omega)</span> 为 symplectic manifold。</p>
 <p>非退化的反对称双线性形式只能存在于偶数维向量空间上，因此 symplectic manifold 必为偶数维。</p>
+<p>在平面坐标 <span class="tex">(q,p)</span> 上取 <span class="tex">\omega=dq\wedge dp</span>。把向量 <span class="tex">a\,\partial/\partial q+b\,\partial/\partial p</span> 塞进第一栏，得到 <span class="tex">a\,dp-b\,dq</span>。这个协向量为零迫使 <span class="tex">a=b=0</span>，所以非退化。换成三维坐标 <span class="tex">(q,p,z)</span>，同一个式子就完全看不见 <span class="tex">\partial/\partial z</span>。一般地，奇数阶反对称矩阵的行列式等于其转置的行列式，又因转置等于负矩阵而变号，故只能为零。</p>
+<p>非退化是逐点检验，闭性还要看相邻点。在四维坐标 <span class="tex">(q^1,p_1,q^2,p_2)</span> 中取 <span class="tex">dq^1\wedge dp_1+e^{q^1}dq^2\wedge dp_2</span>，两个平面块都非退化，但外微分为 <span class="tex">e^{q^1}dq^1\wedge dq^2\wedge dp_2</span>，所以它不满足辛形式的全部要求。</p>
 <a class="target" id="sec-131-2"></a>
 <h2>131.2. Hamiltonian vector field</h2>
 <p>对函数</p>
@@ -70,6 +72,11 @@ v\mapsto\iota_v\omega_p
 \qquad
 i\in\{1,\ldots,n\}.
 }</div>
+<p><strong>弹簧经过平衡位置时，下一步往哪边走？</strong> 只知道位移 <span class="tex">q=0</span> 还缺动量 <span class="tex">p</span>。设质量 <span class="tex">m&gt;0</span>、劲度系数 <span class="tex">k&gt;0</span>，在相平面取 <span class="tex">H(q,p)=p^2/(2m)+kq^2/2</span>。把上节算出的内乘与 <span class="tex">dH=kq\,dq+(p/m)\,dp</span> 比较，逐项得到</p>
+<div class="tex">a=\frac{p}{m},\qquad b=-kq,\qquad
+X_H=\frac{p}{m}\frac{\partial}{\partial q}-kq\frac{\partial}{\partial p}.</div>
+<p>所以经过原点以外的 <span class="tex">q=0</span> 位置，动量符号决定运动方向。若从 <span class="tex">(A,0)</span> 出发且 <span class="tex">A&gt;0</span>，初速度在相图中竖直向下。消去动量得 <span class="tex">\frac{d^2q}{dt^2}=-(k/m)q</span>。取 <span class="tex">\nu=\sqrt{k/m}</span>，解为 <span class="tex">q(t)=A\cos(\nu t)</span>、<span class="tex">p(t)=-m\nu A\sin(\nu t)</span>，相轨道是一条顺时针的椭圆。</p>
+<p>还没解方程时就能预见两条守恒性质。沿解有 <span class="tex">dH(X_H)=\omega(X_H,X_H)=0</span>，所以能量不变。再用 Cartan 公式，<span class="tex">\mathcal L_{X_H}\omega=d(dH)+\iota_{X_H}d\omega=0</span>，所以流还保持辛形式。在这个二维例子里，后一条说的是一片初值随时间运动时有向面积不变。</p>
 <a class="target" id="sec-131-3"></a>
 <h2>131.3. Darboux 定理</h2>
 <p>若 <span class="tex">(M^{2n},\omega)</span> 是 symplectic manifold，则对每个 <span class="tex">p\in M</span>，存在以 <span class="tex">p</span> 为中心的局部坐标</p>
@@ -81,6 +88,9 @@ i\in\{1,\ldots,n\}.
 \sum_{i=1}^n dq^i\wedge dp_i.
 }</div>
 <p>因此任意 symplectic form 在每一点附近都具有相同的标准局部形式；symplectic geometry 的主要不变量因而是全局性质，而不是类似 Riemannian sectional curvature 那样的局部曲率函数。</p>
+<p>在平面开矩形上取 <span class="tex">\omega=f(x,y)\,dx\wedge dy</span>，其中 <span class="tex">f</span> 光滑且处处非零。固定矩形内的 <span class="tex">(x_0,y_0)</span>，试着保留第一个方向，把面积密度吸收到第二坐标里。令</p>
+<div class="tex">q=x-x_0,\qquad p=\int_{y_0}^y f(x,s)\,ds.</div>
+<p>由微积分基本定理，<span class="tex">\partial p/\partial y=f</span>，故坐标变换的 Jacobian 行列式非零。求 <span class="tex">dq\wedge dp</span> 时，<span class="tex">dp</span> 里含 <span class="tex">dx</span> 的部分被楔积消掉，只剩 <span class="tex">f\,dx\wedge dy</span>。这就在二维直接造出了 Darboux 坐标。一般维数还有交叉项，不能把各对变量独立地照此积分。更不能由局部标准形断言整张球面有一套全局坐标，球面紧，而欧氏空间的非空开集不紧。</p>
 <hr>
 <a class="target" id="sec-132"></a>
 <h1>132. Contact geometry</h1>
@@ -101,6 +111,8 @@ i\in\{1,\ldots,n\}.
 \qquad f\in C^\infty(M,\mathbb R),\ f&gt;0,</div>
 <p>则 <span class="tex">\ker(f\alpha)=\ker\alpha</span>，因此 contact structure 本身是超平面分布 <span class="tex">\xi</span>，contact form 不是唯一的。</p>
 <p>Contact condition 等价于 <span class="tex">d\alpha|_\xi</span> 在每个 fiber <span class="tex">\xi_p</span> 上非退化。</p>
+<p>在 <span class="tex">\mathbb R^3</span> 的坐标 <span class="tex">(x,y,z)</span> 中令 <span class="tex">\alpha=dz-x\,dy</span>。则 <span class="tex">d\alpha=-dx\wedge dy</span>，<span class="tex">\alpha\wedge d\alpha=-dz\wedge dx\wedge dy</span> 处处非零。回看第 76.1 节的两个生成场 <span class="tex">X=\partial/\partial x</span>、<span class="tex">Y=\partial/\partial y+x\,\partial/\partial z</span>。由于 <span class="tex">\alpha(X)=\alpha(Y)=0</span>，外微分公式给出 <span class="tex">d\alpha(X,Y)=-\alpha([X,Y])=-1</span>。同一个数的非零性，一方面说明核内的二形式非退化，另一方面说明括号离开核，平面分布不可积。</p>
+<p>直接走一次也看得出来。从原点沿 <span class="tex">X</span> 走 <span class="tex">h</span>，沿 <span class="tex">Y</span> 走 <span class="tex">k</span>，再依次沿反方向退回。在 <span class="tex">xy</span> 投影中路径闭合了，空间中的终点却是 <span class="tex">(0,0,hk)</span>。横向绕一圈留下的高度恰是有向矩形面积。若把 <span class="tex">\alpha</span> 乘以处处非零的函数 <span class="tex">f</span>，核不变，三维接触体积形式乘上 <span class="tex">f^2</span>，仍不消失。</p>
 <hr>
 <a class="target" id="sec-133"></a>
 <h1>133. Complex differential geometry</h1>
@@ -126,6 +138,8 @@ J\text{ 可积}
 \Longleftrightarrow
 N_J=0.
 }</div>
+<p>在平面坐标 <span class="tex">(x,y)</span> 中规定 <span class="tex">J(\partial/\partial x)=\partial/\partial y</span>、<span class="tex">J(\partial/\partial y)=-\partial/\partial x</span>。复坐标 <span class="tex">z=x+iy</span> 满足 <span class="tex">dz(Jv)=i\,dz(v)</span>，所以几何上给切向量转直角和在坐标里乘 <span class="tex">i</span> 完全一致。一般的 <span class="tex">J</span> 也能在每个切空间选出形如 <span class="tex">(v_1,Jv_1,\ldots,v_n,Jv_n)</span> 的实基，难处在于这些基能否来自一组坐标。</p>
+<p>若已有复坐标，在它的实坐标基上，<span class="tex">J</span> 只交换方向和改变符号，各坐标场彼此交换，代入 Nijenhuis 张量逐项为零。由张量性，它对任意输入都为零。反过来从括号条件构造复坐标，才是上述定理中困难的方向。</p>
 <hr>
 <a class="target" id="sec-134"></a>
 <h1>134. Hermitian geometry</h1>
@@ -148,6 +162,8 @@ g(JX,JY)=g(X,Y).
 <p>从而 <span class="tex">X=0</span>。</p>
 <p>但一般 Hermitian manifold 上未必有</p>
 <div class="tex">d\omega=0.</div>
+<p>取标准复平面，仍用上一节的 <span class="tex">J</span>，令 <span class="tex">g=dx\otimes dx+dy\otimes dy</span>。在有序坐标基上 <span class="tex">\omega(\partial/\partial x,\partial/\partial y)=g(\partial/\partial y,\partial/\partial y)=1</span>，所以 <span class="tex">\omega=dx\wedge dy</span>。交换输入后为负，这个小计算能查出把 <span class="tex">J</span> 放错位置造成的符号差异。</p>
+<p>再取复二维空间的实坐标 <span class="tex">(x_1,y_1,x_2,y_2)</span>，将标准欧氏度量乘以 <span class="tex">e^{x_1}</span>，两边的内积同时缩放，因此仍是 Hermitian 度量。但相应基本形式的外微分为 <span class="tex">e^{x_1}dx_1\wedge dx_2\wedge dy_2</span>，在三根对应坐标向量上取值非零。故即使复坐标现成可用，闭性仍要另作检验。</p>
 <hr>
 <a class="target" id="sec-135"></a>
 <h1>135. Kähler geometry</h1>
@@ -171,6 +187,8 @@ symplectic form ω
 <div class="tex">\omega(X,Y)=g(JX,Y)</div>
 <p>相容。</p>
 <p>需要注意：若只从一个 almost Hermitian manifold 开始而未预先假设 <span class="tex">J</span> 可积，则仅有 <span class="tex">d\omega=0</span> 一般不能推出 Kähler；这时通常称为 almost Kähler。</p>
+<p>复维一时情况特别简单。基本形式的外微分是实三形式，在实二维空间里恒为零，故每个复曲线上的 Hermitian 度量都给出 Kähler 结构。以圆球为例，用立体投影给出的相容复坐标，在每个正向正交标架中令 <span class="tex">Je_1=e_2</span>、<span class="tex">Je_2=-e_1</span>。正向旋转与 <span class="tex">J</span> 交换，所以定义可以拼接，基本形式就是球面面积形式。它闭，但由面积积分非零知它不恰当。</p>
+<p>还可以对照第 116 节检验平行性。对任意方向场 <span class="tex">X</span>，<span class="tex">\nabla_X(Je_1)=\nabla_X e_2=-\omega^2{}_1(X)e_1</span>，而 <span class="tex">J(\nabla_Xe_1)</span> 给出完全一样的结果。对 <span class="tex">e_2</span> 同理。这里同一个标架计算同时说明度量、复结构和面积形式怎样彼此相容。</p>
 <hr>
 <a class="target" id="sec-136"></a>
 <h1>136. Finsler geometry</h1>
@@ -194,6 +212,13 @@ symplectic form ω
 <p>黎曼度量给出特殊情形</p>
 <div class="tex">F(v)=\sqrt{g(v,v)}.</div>
 <p>一般 Finsler metric 不必满足 <span class="tex">F(-v)=F(v)</span>；若满足则称 reversible。</p>
+<p>在欧氏平面把速度用全局坐标写成 <span class="tex">(u,v)</span>。固定 <span class="tex">0&lt;c&lt;1</span>，令</p>
+<div class="tex">F(u,v)=\sqrt{u^2+v^2}+cu .</div>
+<p>第一项至少是 <span class="tex">|u|</span>，因此非零速度的读数为正，正齐次性也直接成立。为检查强凸性，记非零速度为 <span class="tex">w</span>，取任意非零增量 <span class="tex">h</span>，用环境欧氏内积求速度方向的二阶导数，</p>
+<div class="tex">\left.\frac{d^2}{ds^2}\frac{F(w+sh)^2}{2}\right|_{s=0}
+=\left(\left.\frac{d}{ds}F(w+sh)\right|_{s=0}\right)^2
++F(w)\frac{\|w\|^2\|h\|^2-\langle w,h\rangle^2}{\|w\|^3}.</div>
+<p>不平行时第二项严格为正。若 <span class="tex">h=\lambda w</span>，第一项为 <span class="tex">\lambda^2F(w)^2&gt;0</span>。现在沿横轴从零走到一，长度为 <span class="tex">1+c</span>，反向只有 <span class="tex">1-c</span>。任意两端固定的曲线中，新增项积分总是 <span class="tex">c</span> 乘横坐标增量，故直线段依然最短。这就把最短路的形状与正反两向的长度分开了。</p>
 <hr>
 <a class="target" id="sec-137"></a>
 <h1>137. Pseudo-Riemannian geometry</h1>
@@ -207,6 +232,7 @@ v=0.</div>
 (-,+,\dots,+).
 }</div>
 <p>即恰有一个负方向，其余方向为正。</p>
+<p>在平面坐标 <span class="tex">(t,x)</span> 下取 <span class="tex">g=-dt\otimes dt+dx\otimes dx</span>。坐标分量为 <span class="tex">(1,1)</span> 的非零向量 <span class="tex">v</span> 满足 <span class="tex">g(v,v)=0</span>，但与 <span class="tex">\partial/\partial t</span> 配对得到 <span class="tex">-1</span>。若有任意向量 <span class="tex">w</span> 与两根坐标向量配对都为零，它的两个分量才必定同时为零。度量矩阵行列式为 <span class="tex">-1</span>，确实可逆。因此仍可利用度量把向量和协向量相互转换，Koszul 公式也仍唯一确定 Levi-Civita 联络。失效的是把自内积开方当作每个非零方向的正长度。</p>
 <hr>
 <a class="target" id="sec-138"></a>
 <h1>138. Lorentzian causal structure</h1>
@@ -224,6 +250,7 @@ chronological/causal future
 global hyperbolicity
 </code></pre>
 <p>这些结构依赖 Lorentzian metric 的非正定性，在正定黎曼几何中不存在。</p>
+<p>沿用上一节的度量，选 <span class="tex">t</span> 增大为未来方向。以 <span class="tex">t</span> 为参数的光滑曲线 <span class="tex">(t,x(t))</span> 的速度自内积为 <span class="tex">-1+(dx/dt)^2</span>，因果条件因此是 <span class="tex">|dx/dt|\le1</span>。从 <span class="tex">(0,0)</span> 出发走到时刻 <span class="tex">T&gt;0</span>，积分得 <span class="tex">|x(T)|\le T</span>。反过来，任意满足这个不等式的点 <span class="tex">(T,X)</span> 都可由 <span class="tex">x(t)=Xt/T</span> 到达，严格不等号给类时直线，等号给零直线。因此未来光锥的内部、边界和外部分别对应类时可达、只能沿光向到达和因果不可达。全段即使处处在同一时间方向上走，也不能靠改变中间速度突破这个界。</p>
 <hr>
 <a class="target" id="sec-139"></a>
 <h1>139. Einstein field equation 的几何形式</h1>
@@ -257,6 +284,9 @@ global hyperbolicity
 <div class="tex">\boxed{
 \operatorname{DivergenceOfCovariantTwoTensor}_g(T)=0.
 }</div>
+<p><strong>用取迹检查系数。</strong> 在四维中将方程两边用逆度量缩并，记 <span class="tex">\operatorname{tr}_gT</span> 为应力能量张量的度量迹。度量自身的迹等于四，因为逆矩阵与原矩阵相乘得到单位矩阵，负方向也贡献一。因此</p>
+<div class="tex">\operatorname{ScalarCurvature}_g-2\operatorname{ScalarCurvature}_g+4\Lambda=8\pi\operatorname{tr}_g T.</div>
+<p>取真空 <span class="tex">T=0</span>，先得 <span class="tex">\operatorname{ScalarCurvature}_g=4\Lambda</span>，代回原式得 <span class="tex">\operatorname{RicciCurvature}_g=\Lambda g</span>。特别地，<span class="tex">\Lambda=0</span> 时 Ricci 曲率为零。这一步只确定了完整曲率的一种缩并，四维里仍有无迹的 Weyl 曲率部分，不能由这几行代数推出整个曲率张量为零。</p>
 <hr>
 <a class="target" id="sec-140"></a>
 <h1>140. 微分几何各分支的统一关系</h1>
@@ -295,6 +325,7 @@ complex + Hermitian + dω=0
 norm-like F on TM
     → Finsler geometry
 </code></pre>
+<p>给定同一个平面，先只保留光滑结构，再加 <span class="tex">\omega=dx\wedge dy</span>，最后加欧氏度量。考虑映射 <span class="tex">(x,y)\mapsto(2x,y/2)</span>。它有光滑逆，且拉回面积形式得 <span class="tex">(2\,dx)\wedge(dy/2)=\omega</span>，因而前两层结构都保持。可是横向单位线段变成长度二，纵向变成二分之一，拉回度量为 <span class="tex">4\,dx\otimes dx+\tfrac14dy\otimes dy</span>。它也不与标准复结构交换，先转直角再伸缩与先伸缩再转直角对横向单位向量给出不同结果。以后遇到“这两个空间是否一样”，先指出要求映射保持哪一层结构，才知道应该计算哪个拉回。</p>
 <hr>
 <a class="target" id="sec-141"></a>
 <h1>141. 本课程的完整知识结构</h1>
@@ -415,6 +446,9 @@ M. 其他主要分支
    ├─ Finsler geometry
    └─ pseudo-Riemannian geometry
 </code></pre>
+<p><strong>把知识表反过来用一次。</strong> 假设从一点发出一圈单位速度测地线，只量很短时间 <span class="tex">t</span> 后波前的周长。平面给 <span class="tex">2\pi t</span>，无限圆柱在尚未到割迹时也给 <span class="tex">2\pi t</span>，半径 <span class="tex">R</span> 的圆球给</p>
+<div class="tex">2\pi R\sin(t/R)=2\pi t-\frac{\pi}{3R^2}t^3+O(t^5)\qquad(t\to0,\ R\text{ 固定}).</div>
+<p>一次项只看到切平面。三次项能读出球面的曲率，仍分不出平面和圆柱。若继续观察两条不同初始方向的最短线何时第一次相遇，圆柱在对面母线出现并列最短路，平面上永远不会。若再问把一根向量绕小三角形平行移动回来转了多少角，球面上又能用第 14.4 节和第 117 节互相核对。局部度量、曲率与全局最短性各回答了这个实验的一部分。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-symplectic" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-symplectic">相平面的面积保持</option><option value="lab-phase">谐振子的相轨道</option></select>

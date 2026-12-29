@@ -18,53 +18,58 @@
 <h1>4.0.1 第4讲：复曲线积分与原函数</h1>
    <a class="target" id="sec-4-1-1"></a>
 <h2>4.1.1 分段 <span class="tex">C^1</span> 复曲线</h2>
-<p>设 <span class="tex">a&lt;b</span> 为实数。一条分段 <span class="tex">C^1</span> 复曲线定义为连续映射</p>
+<p>设 <span class="tex">a&lt;b</span> 为实数，并设</p>
 <div class="tex">\gamma:[a,b]\to\mathbb C</div>
-<p>使存在有限分割</p>
+<p>是连续映射。若存在有限分割</p>
 <div class="tex">a=t_0&lt;t_1&lt;\cdots&lt;t_N=b</div>
-<p>并且 <span class="tex">\gamma</span> 在每个闭子区间 <span class="tex">[t_{j-1},t_j]</span> 上是 <span class="tex">C^1</span>。</p>
+<p>使得 <span class="tex">\gamma</span> 在每个闭子区间 <span class="tex">[t_{j-1},t_j]</span> 上都是 <span class="tex">C^1</span> 的，则称 <span class="tex">\gamma</span> 为分段 <span class="tex">C^1</span> 复曲线。</p>
 <p>定义实值分量函数</p>
 <div class="tex">x:=\operatorname{Re}\circ\gamma:[a,b]\to\mathbb R,</div>
 <div class="tex">y:=\operatorname{Im}\circ\gamma:[a,b]\to\mathbb R.</div>
 <p>于是</p>
 <div class="tex">\gamma(t)=x(t)+iy(t).</div>
-<p>在每个 <span class="tex">C^1</span> 子区间内部，速度为</p>
+<p>在每个子区间的内部，曲线 <span class="tex">\gamma</span> 的速度为</p>
 <div class="tex">\gamma'(t)=x'(t)+iy'(t).</div>
+<a class="target" id="sec-4-0-2"></a>
 <a class="target" id="sec-4-1-2"></a>
 <h2>4.1.2 曲线积分定义与 <span class="tex">dz</span> 的含义</h2>
-<p>若 <span class="tex">f</span> 在曲线 <span class="tex">\gamma([a,b])</span> 上连续，定义</p>
+<p>若 <span class="tex">f</span> 在曲线的像 <span class="tex">\gamma([a,b])</span> 上连续，就把 <span class="tex">f</span> 沿 <span class="tex">\gamma</span> 的积分定义为</p>
 <div class="tex">\boxed{
 \int_\gamma f(z)\,dz
 =
 \int_a^b f(\gamma(t))\gamma'(t)\,dt.
 }</div>
-<p>这里 <span class="tex">dz</span> 严格地说是复值 <span class="tex">1</span>-形式。若 <span class="tex">z=x+iy</span> 是复平面的标准坐标函数，则</p>
+<p><strong>从小段位移看参数公式。</strong> 在参数区间 <span class="tex">[a,b]</span> 上取一个分割 <span class="tex">a=t_0&lt;\cdots&lt;t_n=b</span>。在第 <span class="tex">j</span> 段上，用起点处的函数值 <span class="tex">f(\gamma(t_{j-1}))</span> 乘以这一段的位移，再把各段的乘积加起来。由于每一段的位移都等于速度在相应参数区间上的积分，这个和可以精确地写成</p>
+<div class="tex">\sum_{j=1}^n f(\gamma(t_{j-1}))
+\int_{t_{j-1}}^{t_j}\gamma'(t)\,dt.</div>
+<p>在每一段的积分中，把常数 <span class="tex">f(\gamma(t_{j-1}))</span> 换成 <span class="tex">f(\gamma(t))</span>。考察 <span class="tex">f\circ\gamma</span> 在各个子区间上的振幅，取其中的最大值。总误差的模不超过这个最大值与路径总长的乘积。由于 <span class="tex">f\circ\gamma</span> 在闭区间 <span class="tex">[a,b]</span> 上一致连续，当分割的最大步长趋于零时，这个最大振幅也趋于零。这样就得到了熟悉的参数积分 <span class="tex">\int_a^b f(\gamma(t))\gamma'(t)\,dt</span>。</p>
+<p>严格地说，这里的 <span class="tex">dz</span> 是一个复值 <span class="tex">1</span>-形式。若 <span class="tex">z=x+iy</span> 是复平面的标准坐标函数，则</p>
 <div class="tex">dz=dx+i\,dy.</div>
-<p>其中 <span class="tex">dx,dy</span> 是实坐标函数 <span class="tex">x,y</span> 的微分，即余切向量场；它们作用在切向量上，而不是“无穷小数值”。</p>
+<p>其中，<span class="tex">dx</span> 和 <span class="tex">dy</span> 分别是实坐标函数 <span class="tex">x</span> 和 <span class="tex">y</span> 的微分。它们是作用在切向量上的余切向量场，不能把它们理解为“无穷小数值”。</p>
 <p>若 <span class="tex">f=u+iv</span>，则复值 <span class="tex">1</span>-形式 <span class="tex">f\,dz</span> 展开为</p>
 <div class="tex">f\,dz
 =(u\,dx-v\,dy)+i(v\,dx+u\,dy).</div>
-<p>沿曲线的积分由拉回定义：</p>
+<p>把 <span class="tex">f\,dz</span> 拉回到参数区间 <span class="tex">[a,b]</span> 上，就可以将它沿曲线 <span class="tex">\gamma</span> 的积分定义为</p>
 <div class="tex">\int_\gamma f\,dz
 :=
 \int_a^b \gamma^*(f\,dz),</div>
 <p>而</p>
 <div class="tex">\gamma^*(f\,dz)
 =f(\gamma(t))\gamma'(t)\,dt,</div>
-<p>所以与开头的参数公式完全一致。</p>
+<p>所以，按拉回定义的积分与本节开头的参数公式完全一致。</p>
 <a class="target" id="sec-4-2-1"></a>
 <h2>4.2.1 保持方向的重参数化与反向曲线</h2>
 <p>设</p>
 <div class="tex">\gamma:[a,b]\to\mathbb C</div>
-<p>是分段 <span class="tex">C^1</span> 曲线，设</p>
+<p>是分段 <span class="tex">C^1</span> 曲线。再设</p>
 <div class="tex">\phi:[c,d]\to[a,b]</div>
-<p>是分段 <span class="tex">C^1</span>、严格递增、双射，并满足</p>
+<p>是分段 <span class="tex">C^1</span> 的严格递增双射，并满足</p>
 <div class="tex">\phi(c)=a,
 \qquad
 \phi(d)=b.</div>
-<p>则重参数化曲线</p>
+<p>则重参数化后的曲线</p>
 <div class="tex">\widetilde\gamma:=\gamma\circ\phi:[c,d]\to\mathbb C</div>
-<p>与 <span class="tex">\gamma</span> 具有相同方向。对所有在曲线像上连续的函数 <span class="tex">f</span>，变量代换定理给出</p>
+<p>与 <span class="tex">\gamma</span> 的方向相同。若 <span class="tex">f</span> 在曲线的像上连续，由换元公式可得</p>
 <div class="tex">\int_{\widetilde\gamma}f(z)\,dz
 =
 \int_\gamma f(z)\,dz.</div>
@@ -79,9 +84,20 @@
 -
 \int_\gamma f(z)\,dz.
 }</div>
+<p><strong>沿两条路走到同一点，积分差在哪里？</strong></p>
+<p>从 <span class="tex">0</span> 走到 <span class="tex">1+i</span>，可以沿对角线走，也可以先向右再向上。先猜一猜，沿这两条路计算 <span class="tex">\int\bar z\,dz</span>，结果会一样吗？这里的 <span class="tex">dz</span> 记录了每一小步的方向。换成弧长元 <span class="tex">|dz|</span>，这条信息就丢失了。</p>
+<p><strong>第一条路。</strong> 令 <span class="tex">\gamma(t)=(1+i)t</span>，<span class="tex">0\le t\le1</span>。代入积分公式时，只对位置 <span class="tex">\gamma(t)</span> 取共轭，速度 <span class="tex">\gamma'(t)</span> 原样保留，得到</p>
+<div class="tex">\int_\gamma\bar z\,dz
+=\int_0^1(1-i)t(1+i)\,dt=1.</div>
+<p><strong>第二条路。</strong> 水平段取 <span class="tex">z=t</span>，竖直段取 <span class="tex">z=1+it</span>，两段中的参数 <span class="tex">t</span> 都从 <span class="tex">0</span> 变到 <span class="tex">1</span>。竖直段的速度是 <span class="tex">i</span>，于是</p>
+<div class="tex">\int_0^1 t\,dt+\int_0^1(1-it)i\,dt
+=\frac12+i+\frac12=1+i.</div>
+<p>两次积分为什么相差一个 <span class="tex">i</span>？沿折线从 <span class="tex">0</span> 走到 <span class="tex">1+i</span>，再沿对角线返回，正好沿着一个三角形的边界逆时针走了一圈。这个三角形的面积为 <span class="tex">1/2</span>。把 <span class="tex">\bar z\,dz</span> 展开，得到</p>
+<div class="tex">\bar z\,dz=(x\,dx+y\,dy)+i(x\,dy-y\,dx).</div>
+<p>实部是 <span class="tex">(x^2+y^2)/2</span> 的全微分，所以它沿三角形边界的积分为零。虚部的积分可以用实变量的 Green 公式来算。由于 <span class="tex">\partial_x x-\partial_y(-y)=2</span>，这个积分恰好是三角形有向面积的两倍。即使没学过 Green 公式，也可以用前面两次直接计算的结果核对这一点。</p>
 <a class="target" id="sec-4-3-1"></a>
 <h2>4.3.1 单位圆上的两个基本积分</h2>
-<p>定义逆时针单位圆参数化</p>
+<p>取单位圆的逆时针参数化</p>
 <div class="tex">\gamma:[0,2\pi]\to\mathbb C,
 \qquad
 \gamma(t)=e^{it}.</div>
@@ -126,13 +142,13 @@ i\int_0^{2\pi}dt\\
 <p>则称 <span class="tex">F</span> 是 <span class="tex">f</span> 在 <span class="tex">U</span> 上的原函数。</p>
 <p>设</p>
 <div class="tex">\gamma:[a,b]\to U</div>
-<p>是分段 <span class="tex">C^1</span> 曲线。由链式法则，</p>
+<p>是分段 <span class="tex">C^1</span> 曲线。由链式法则可知，等式</p>
 <div class="tex">\frac{d}{dt}F(\gamma(t))
 =
 F'(\gamma(t))\gamma'(t)
 =
 f(\gamma(t))\gamma'(t)</div>
-<p>在每个 <span class="tex">C^1</span> 子区间成立。逐段应用实变量微积分基本定理并相加，得到</p>
+<p>在 <span class="tex">\gamma</span> 为 <span class="tex">C^1</span> 的每个子区间上都成立。对各段分别应用实变量微积分基本定理，再把结果相加，得到</p>
 <div class="tex">\boxed{
 \int_\gamma f(z)\,dz
 =
@@ -140,9 +156,11 @@ F(\gamma(b))-F(\gamma(a)).
 }</div>
 <p>特别地，如果 <span class="tex">\gamma(a)=\gamma(b)</span>，则</p>
 <div class="tex">\int_\gamma f(z)\,dz=0.</div>
+<p><strong>回到第 4.2.1 节从 <span class="tex">0</span> 到 <span class="tex">1+i</span> 的两条路。</strong> 这次去掉共轭符号，取 <span class="tex">f(z)=z</span>。在每一段上都有 <span class="tex">\gamma(t)\gamma'(t)=(\gamma(t)^2/2)'</span>。把各段的积分相加时，原函数在每个中间端点处的值都出现两次，一正一负，恰好抵消。沿两条路算出的积分都是 <span class="tex">(1+i)^2/2=i</span>。这就是原函数在做的事。</p>
 <a class="target" id="sec-4-4-2"></a>
 <h2>4.4.2 <span class="tex">1/z</span> 没有全局原函数</h2>
-<p>若 <span class="tex">1/z</span> 在 <span class="tex">\mathbb C^\times</span> 上有全局原函数，则单位圆积分应为零，但实际为 <span class="tex">2\pi i</span>，矛盾。</p>
+<p>若 <span class="tex">1/z</span> 在 <span class="tex">\mathbb C^\times</span> 上有全局原函数，那么沿单位圆逆时针绕一圈的积分应为零。这与第 4.3.1 节算出的 <span class="tex">2\pi i</span> 矛盾。</p>
+<p>我们在第 4.3.1 节沿单位圆积分时，<span class="tex">dz</span> 中的指数因子正好与 <span class="tex">1/z</span> 抵消，只剩下 <span class="tex">i\,dt</span>。函数 <span class="tex">1/z</span> 在单位圆的一个邻域内全纯，问题出在单位圆所围住的原点。再看 <span class="tex">1/z^2</span>，它在原点也没有定义，却在 <span class="tex">\mathbb C^\times</span> 上有原函数 <span class="tex">-1/z</span>。定义域里有洞，只是提醒我们要检查闭路积分，不能据此断定它非零。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-residue" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-residue">极点穿过积分路径</option></select>

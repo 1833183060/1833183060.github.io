@@ -62,6 +62,10 @@
 <p>若 <span class="tex">v=re^{i\theta}\ne0</span> 足够小，它在这个坐标邻域中的原像为</p>
 <div class="tex">t_k=r^{1/e}e^{i(\theta+2\pi k)/e},\qquad k=0,\ldots,e-1.</div>
 <p>当 <span class="tex">r\to0</span> 时，这些原像都趋向 <span class="tex">t=0</span>。当目标点绕 <span class="tex">0</span> 逆时针一圈时，连续跟踪的原像从 <span class="tex">t_k</span> 走到 <span class="tex">t_{k+1}</span>，下标按 <span class="tex">e</span> 取模。这就把分歧指数和路径提升联系起来。</p>
+<p><strong>换一张源坐标图，指数会不会改变？</strong> 设旧表达式 <span class="tex">v=c u^e+O(u^{e+1})</span>，其中 <span class="tex">c\ne0</span>。换成 <span class="tex">\tilde u=au+O(u^2)</span>、<span class="tex">\tilde v=bv+O(v^2)</span>，坐标变换可逆保证 <span class="tex">ab\ne0</span>。把 <span class="tex">u=a^{-1}\tilde u+O(\tilde u^2)</span> 代回去，就有</p>
+<div class="tex">\tilde v=bc\,a^{-e}\tilde u^e+O(\tilde u^{e+1}).</div>
+<p>首项的系数变了，但仍然非零。这就说明能在任何一对合法坐标里读出相同的 <span class="tex">e</span>。若把 <span class="tex">u^2</span> 当成新坐标，就会把 <span class="tex">v=u^2</span> 错看成一次映射。它在零点附近无法区分 <span class="tex">u</span> 和 <span class="tex">-u</span>，恰好违反了坐标的要求。</p>
+<p>另一个容易混淆的数是导数的消失阶。对上式求导，首项是 <span class="tex">ecu^{e-1}</span>。所以在复数域上，导数有二阶零点时分歧指数为 <span class="tex">3</span>，在黎曼–赫尔维茨公式里贡献的是 <span class="tex">2</span>。</p>
 <h2>3. 隐式曲线上的偏导数判据</h2>
 <p>在 <span class="tex">F(x,y)=0</span> 上取有限点 <span class="tex">P</span>，要求 <span class="tex">(F_x(P),F_y(P))\ne(0,0)</span>，且所研究的投影在该分支上非常值。切向量 <span class="tex">(\xi,\eta)</span> 满足</p>
 <div class="tex">F_x(P)\xi+F_y(P)\eta=0,\qquad d(\pi_x)_P(\xi,\eta)=\xi.</div>
@@ -76,6 +80,8 @@
 <p>令 <span class="tex">F=y^2-p(x)</span>。由 <span class="tex">F_y=2y=0</span> 得 <span class="tex">y=0</span>，再由 <span class="tex">p(x)=0</span> 得 <span class="tex">x=0,1,2</span>。在每个 <span class="tex">P=(a,0)</span> 处，<span class="tex">p'(a)\ne0</span>，故可用 <span class="tex">y</span> 作源坐标。写 <span class="tex">p(x)=(x-a)q_a(x)</span>，其中 <span class="tex">q_a(a)=p'(a)</span>，便有</p>
 <div class="tex">x-a=\frac{y^2}{q_a(x)}=\frac{1}{p'(a)}y^2+O(y^4).</div>
 <p>分母在中心非零，所以三个点的指数都为 <span class="tex">2</span>。</p>
+<p><strong>把两个投影放到同一处算。</strong> 取 <span class="tex">P=(1,0)</span>。令 <span class="tex">h=x-1</span>，则 <span class="tex">y^2=h^3-h</span>，所以 <span class="tex">h=-y^2+O(y^6)</span>。在源坐标 <span class="tex">y</span> 中，<span class="tex">\pi_x</span> 的中心化表达式以 <span class="tex">-y^2</span> 开始，<span class="tex">\pi_y</span> 却正好是 <span class="tex">y</span>。在 <span class="tex">x</span> 平面沿 <span class="tex">1</span> 附近的小圆绕一周，两个 <span class="tex">y</span> 值会换位。在 <span class="tex">y</span> 平面沿零点附近的小圆绕一周，靠近 <span class="tex">1</span> 的那个 <span class="tex">x</span> 值能连续回到原值。后一结论只指这一小块，在整条曲线上 <span class="tex">y=0</span> 还对应 <span class="tex">x=0,2</span>。</p>
+<p>若把方程换成 <span class="tex">y^2=x^2(x+1)</span>，原点的两个偏导都为零，不能照抄上述判别。此时局部有 <span class="tex">y=\pm x\sqrt{1+x}</span> 两个光滑分支。在正规化上分别看这两支，每一支都能用 <span class="tex">x</span> 作坐标，投影到 <span class="tex">x</span> 在这两个点都不分歧。先检查曲线光滑，正是为了避免把两支相交误认成一支上的分歧。</p>
 <h3>无穷远点</h3>
 <p>在目标球面选 <span class="tex">v=1/x</span>，在源曲面取 <span class="tex">u=y/x^2</span>。代回原方程得</p>
 <div class="tex">u^2=v(1-v)(1-2v)=v-3v^2+2v^3.</div>
@@ -125,6 +131,8 @@
 <div class="tex">w-2=(z+1)^2(z-2).</div>
 <p>在 <span class="tex">z=-1</span> 附近，<span class="tex">w-2</span> 的零点是二阶，所以这里的分歧指数是 <span class="tex">2</span>。在 <span class="tex">z=2</span> 附近，零点是一阶，所以这里是普通点。两个原像的指数之和 <span class="tex">2+1=3</span>，与映射次数一致。</p>
 <p><strong>同一个分歧值上方，可以同时有分歧点和普通点。</strong> 判断某个原像是否分歧，要看投影在该原像附近的局部表达式。</p>
+<p><strong>用闭路检验这个三次例子。</strong> 在 <span class="tex">w=0</span> 标出三张局部逆的初值 <span class="tex">-\sqrt3,0,\sqrt3</span>。沿实轴往 <span class="tex">2</span> 走，左边两个根在 <span class="tex">-1</span> 汇合。沿这条路走到 <span class="tex">2</span> 附近，绕一个避开其余分歧值的小圆再原路回来，就会交换这两个根。对 <span class="tex">-2</span> 做同样的事，交换的是右边两个根。这里指定接近小圆的路径，是为了把换位落实到最初标好的三个根上。</p>
+<p>这两种换位生成六个排列。它们能否都由源球面上的全纯自同构实现？若 <span class="tex">T</span> 保持 <span class="tex">z^3-3z</span>，它必须固定唯一极点 <span class="tex">\infty</span>，所以 <span class="tex">T(z)=az+b</span>。代入 <span class="tex">(az+b)^3-3(az+b)=z^3-3z</span>，比较二次项得 <span class="tex">3a^2b=0</span>，再比较一次项得 <span class="tex">a=1</span>。只有恒等变换满足要求。沿路跟踪根能得到的排列，和能在整个源曲面上同时实现的对称，必须分别计算。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-power" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-power">局部重数与分歧</option><option value="algebraic-curve">复代数曲线</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

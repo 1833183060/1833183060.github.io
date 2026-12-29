@@ -52,6 +52,7 @@
 (\pi(p),hg).
 }</div>
 <p>因此每个 fiber 与 <span class="tex">G</span> 非典范微分同胚；它不是向量空间，除非额外结构使其如此。</p>
+<p>把纤维想成“所有可选的标架”就能看清自由和传递各管什么。在同一纤维中取两点 <span class="tex">p,q</span>。传递性给出 <span class="tex">g\in G</span> 使 <span class="tex">p\cdot g=q</span>，自由性保证这样的 <span class="tex">g</span> 唯一。固定 <span class="tex">p</span> 后可以把每个 <span class="tex">q</span> 用这个 <span class="tex">g</span> 编号。若改用 <span class="tex">p\cdot h</span> 作基准，同一个 <span class="tex">q</span> 的编号就成了 <span class="tex">h^{-1}g</span>。没有选定基准，纤维中就没有一个天然的单位元。局部截面所做的事正是在一片开集上光滑地选出这些基准。</p>
 <a class="target" id="sec-118-2"></a>
 <h2>118.2. Frame bundle</h2>
 <p>一个 <span class="tex">n</span> 维流形的 frame bundle：</p>
@@ -71,6 +72,7 @@
 :=
 \{A\in \operatorname{OrthogonalGroup}(n):\det A=1\}.
 }</div>
+<p>把 <span class="tex">x</span> 点的有序标架写成线性同构 <span class="tex">p:\mathbb R^n\to T_xM</span>，标准基的像就是各根标架向量。矩阵 <span class="tex">A</span> 的右作用为 <span class="tex">p\cdot A=p\circ A</span>。若 <span class="tex">p</span> 已正交标准，新标架的第 <span class="tex">i,j</span> 根向量内积等于 <span class="tex">\sum_{k=1}^n A_{ki}A_{kj}</span>，所以保持全部内积恰好要求 <span class="tex">A^TA</span> 为单位矩阵。再要求定向不变，就排除行列式为负的那一半。在二维定向曲面上，剩下的自由度只是一个旋转角。</p>
 <hr>
 <a class="target" id="sec-119"></a>
 <h1>119. Principal connection</h1>
@@ -173,6 +175,10 @@ T_pP
 \operatorname{VerticalSubspace}_p(P).
 }</div>
 <p>给定 base manifold <span class="tex">M</span> 中的光滑曲线，可以要求其 lift 的速度始终属于相应的水平子空间；这样的 lift 称为 horizontal lift。由 horizontal lift 得到的 fiber 间比较就是 principal connection 所定义的平行移动。</p>
+<p>设 <span class="tex">w\in T_pP</span>，令 <span class="tex">\xi=\omega_p(w)</span>。先用这个数值生成基本竖直向量 <span class="tex">w_{\rm v}=\operatorname{FundamentalVerticalVectorField}_{\xi}(p)</span>，再令 <span class="tex">w_{\rm h}=w-w_{\rm v}</span>。由于 <span class="tex">\omega_p(w_{\rm v})=\xi</span>，后一个向量确实水平。若一个向量既竖直又水平，它所对应的 Lie 代数元素只能为零，所以分解唯一。</p>
+<p>在定向曲面的正交标架丛上，把一根单位向量在局部标架里的角记作 <span class="tex">\phi(t)</span>。沿底曲线 <span class="tex">\gamma</span> 对 <span class="tex">\cos\phi\,e_1+\sin\phi\,e_2</span> 求协变导数，垂直于它的分量为</p>
+<div class="tex">\frac{d\phi}{dt}(t)+\omega^2{}_1\left(\frac{d\gamma}{dt}(t)\right).</div>
+<p>令这个量为零，就得水平提升的方程。初始角决定整条提升，标架丛里“水平”正好表示底曲面上的向量平行。</p>
 <hr>
 <a class="target" id="sec-120"></a>
 <h1>120. Gauge transformation</h1>
@@ -295,6 +301,7 @@ g^*\operatorname{LeftMaurerCartanForm}.
 \right).
 }</div>
 <p>所以局部 connection form 的表达依赖局部 section，而曲率在改变局部 section 时按 adjoint action 变换。</p>
+<p>沿用二维正向正交标架，把第二行第一列的联络系数写为 <span class="tex">\omega^2{}_1</span>。若按第 114 节把旧标架旋转光滑角度 <span class="tex">u</span>，同一向量在新标架里的角变为 <span class="tex">\phi-u</span>。代入上一节的水平条件可见，新系数必须为旧系数加 <span class="tex">du</span>。这就是一般变换式中含 <span class="tex">dg</span> 的项，符号也由此确定。对新系数求外微分，<span class="tex">d(du)=0</span>，曲率没有改变。这里旋转群可交换，所以伴随作用平凡。一般结构群中需要保留伴随作用，不能把“表示同一几何对象”直接写成“各个矩阵元逐项相等”。</p>
 <hr>
 <a class="target" id="sec-121"></a>
 <h1>121. Associated bundle</h1>
@@ -326,6 +333,7 @@ frame bundle connection
 gauge field
 </code></pre>
 <p>之间的关系。</p>
+<p>令 <span class="tex">P</span> 为实标架丛，<span class="tex">V=\mathbb R^n</span>，表示为一般线性群的标准作用。定义 <span class="tex">[p,v]\mapsto p(v)</span>，其中 <span class="tex">p:\mathbb R^n\to T_xM</span>。若代表换成 <span class="tex">(p\circ A,A^{-1}v)</span>，得到 <span class="tex">(p\circ A)(A^{-1}v)=p(v)</span>。这同时说明等价关系中的逆元从哪里来。反向给定 <span class="tex">w\in T_xM</span>，任选标架 <span class="tex">p</span>，送到 <span class="tex">[p,p^{-1}(w)]</span>，刚才的计算保证换标架不影响它。两映射在局部平凡化中都光滑且逐纤维线性，故这个伴随向量丛就是切丛的一个具体实现。</p>
 <hr>
 <a class="target" id="sec-122"></a>
 <h1>122. Chern--Weil 理论</h1>
@@ -342,6 +350,7 @@ P_k\bigl(
 =
 P_k(A_1,\ldots,A_k).
 }</div>
+<p>先在实一般线性群上考察 <span class="tex">P_1(A)=\operatorname{tr}(A)</span>。基变换后 <span class="tex">\operatorname{tr}(gAg^{-1})=\operatorname{tr}(Ag^{-1}g)=\operatorname{tr}(A)</span>，用的是迹对乘积的循环性。同样 <span class="tex">P_2(A,B)=\operatorname{tr}(AB)</span> 满足对称性和同时共轭不变性。若只选矩阵左上角，交换前两个基向量就可能改变读数。于是这项要求直接决定在两张图重叠处，局部算出的标量形式能否相等。还要注意，反对称矩阵的迹为零，合格的多项式也可能只能给出零类。</p>
 <a class="target" id="sec-122-2"></a>
 <h2>122.2. 由曲率构造的 <span class="tex">2k</span>-形式</h2>
 <p>在一个局部区域内，取 <span class="tex">\mathfrak g</span> 的一组基 <span class="tex">(E_a)_{a=1}^{r}</span>，把曲率唯一写成</p>
@@ -372,9 +381,12 @@ d\bigl(\operatorname{ChernWeilForm}_{P_k,\Omega}\bigr)=0,
 \in H^{2k}_{\mathrm{dR}}(M)
 }</div>
 <p>与所选择的 principal connection 无关。</p>
+<p>先分清总空间与底空间。总空间的曲率形式要用局部截面拉回后才能在底空间的坐标向量上代入。换截面时每个输入同时受伴随作用，第 122.1 节的条件正好消去这种变化。曲率在竖直输入上为零，又保证了它只测底空间的方向。</p>
+<p>在定向正交实二平面丛上可以直接证明一次“类与联络无关”。对两个度量联络，在相同的正向标架中取各自第一行第二列的联络系数，作差得 <span class="tex">\beta</span>。由第 120 节，换标架所加的项相同，故差拼成底空间上的全局 <span class="tex">1</span>-形式。相应曲率分量之差就是 <span class="tex">d\beta</span>。各曲率分量局部为外微分，因而闭，它们的差在全局也恰当，所以代表同一个上同调类。这里不需要单个联络系数在全局有定义。</p>
 <a class="target" id="sec-122-3"></a>
 <h2>122.3. 特征类</h2>
 <p>对适当结构群以及经过明确归一化的 invariant polynomial，上述闭形式给出 Chern classes、Pontryagin classes 或 Euler class 在实 de Rham 上同调中的代表。整数系数特征类本身属于整数上同调，不能把一个未经归一化的曲率多项式直接等同于整数特征类。</p>
+<p>在上述定向二平面丛中，选择与第 117 节相同的指标次序，Euler 形式是 <span class="tex">\Omega^1{}_2/(2\pi)</span>。分母可以从转角理解。沿一条闭路把旋转的角连续展开，回到相同旋转时角度的增量是整圈 <span class="tex">2\pi</span> 的整数倍。若把球面分成两块定向圆盘，在两块上分别用 Stokes 定理，公共边界方向相反，留下的正是两套标架的转角差的积分。除以 <span class="tex">2\pi</span> 后读到有符号的圈数。下一节将算出球面的值为二。实微分形式只能看到整数类在实系数中的像，因为被非零整数消去的类在实向量空间中只能映到零。</p>
 <hr>
 <a class="target" id="sec-123"></a>
 <h1>123. Euler class 与二维 Gauss--Bonnet 定理</h1>
@@ -387,6 +399,11 @@ d\bigl(\operatorname{ChernWeilForm}_{P_k,\Omega}\bigr)=0,
 =
 2\pi\chi(M).
 }</div>
+<p>将第 117 节的结果在半径 <span class="tex">R</span> 的球面上积分。极点和选定的经度接缝面积为零，可以先在避开它们的矩形上积分再取极限。</p>
+<div class="tex">\int_0^{2\pi}\int_0^\pi \frac1{R^2}R^2\sin u\,du\,dv
+=2\pi[-\cos u]_0^\pi=4\pi .</div>
+<p>半径放大一倍，曲率减到四分之一，面积扩大四倍，乘积不变。由四面体边界给球面作三角剖分也得到 <span class="tex">\chi(S^2)=4-6+4=2</span>。</p>
+<p>这里还能兑现第 111.2 节留下的问题。如果球面有全局光滑标架，正交化并选正向后，<span class="tex">\omega^1{}_2</span> 就是全局 <span class="tex">1</span>-形式。第 117 节给出 <span class="tex">\Omega^1{}_2=d\omega^1{}_2</span>，在无边界球面上积分由 Stokes 定理必须为零，与 <span class="tex">4\pi</span> 矛盾。局部公式处处成立，却不能随便把局部原始形式拿去做全局积分。</p>
 <a class="target" id="sec-124"></a>
 <h1>124. 高维 Gauss--Bonnet--Chern 定理</h1>
 <p>设 <span class="tex">(M^{2m},g)</span> 是紧、无边界、定向的偶数维黎曼流形，<span class="tex">\nabla</span> 是 Levi-Civita 联络。由第 117 节的曲率 2-形式和 Pfaffian 构造得到一个全局 <span class="tex">2m</span>-形式，称为 Euler form，完整写作</p>
@@ -407,6 +424,11 @@ d\bigl(\operatorname{ChernWeilForm}_{P_k,\Omega}\bigr)=0,
 \operatorname{RiemannianVolumeForm}_g,
 }</div>
 <p>于是第 124 节退化为第 123 节的二维 Gauss--Bonnet 公式。</p>
+<p>在两个单位球面的乘积 <span class="tex">S^2\times S^2</span> 上取乘积度量和乘积定向。分别从两个因子提升正向正交标架，按第一因子在前编号。因为两个方向的联络互不混合，四维 Pfaffian 中的三项</p>
+<div class="tex">\Omega^1{}_2\wedge\Omega^3{}_4
+-\Omega^1{}_3\wedge\Omega^2{}_4
++\Omega^1{}_4\wedge\Omega^2{}_3</div>
+<p>只剩第一项。它的两个因子分别是两球面积形式经投影的拉回。除以 <span class="tex">(2\pi)^2</span> 后在乘积上逐次积分，得 <span class="tex">(4\pi)(4\pi)/(2\pi)^2=4</span>。从拓扑上，每个球面都有一个零维胞腔和一个二维胞腔，乘积有一个零维、两个二维、一个四维胞腔，交替计数也得四。这个例子说明高维公式怎样把不同二维方向的曲率组合成能在整个流形上积分的顶维形式。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="parallel-transport" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="parallel-transport">平行移动</option></select>

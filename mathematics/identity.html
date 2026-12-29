@@ -27,6 +27,7 @@
 <h4>一个实际案例</h4>
 <p>在 Erdős 第 34 号问题的公开形式化证明中，形式化作者包括 Harmonic 的 AI 系统 Aristotle 和 Boris Alexeev。</p>
 <p>查看其 <a href="https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos34.lean">Lean 证明源代码</a>，可以看到大量使用 <code>omega</code>、<code>linarith</code> 等自动证明策略。</p>
+<p>读这份<a href="https://github.com/plby/lean-proofs/blob/main/src/latest/ErdosProblems/Erdos34.lean">证明文件</a>时，可以从 <code>Nat.mod_add_div</code> 附近入手。先把整数写成余数加上除数与商的积，再看哪一步只需组合已有等式和不等式，哪一步用到了整数的离散性。这样能看出 <code>linarith</code> 与 <code>omega</code> 各自接手了哪类目标。</p>
 <p>这说明 AI 确实借助了 Lean 的自动推理能力。</p>
 <h4>Lean 自己有哪些自动证明能力？</h4>
 <p>Lean 和它的数学库 Mathlib 提供了大量自动证明策略（Tactic）。</p>
@@ -83,6 +84,7 @@
 </tr>
 </tbody></table></div>
 <p>其中 <code>grind</code> 已经具有相当强的综合自动推理能力。</p>
+<p>例如已有 <span class="tex">a=b</span>、<span class="tex">f(a)=c</span>，目标为 <span class="tex">f(b)=c</span>。等式的合同性先给出 <span class="tex">f(a)=f(b)</span>，再传递就得到目标。把这一步交给 <a href="https://lean-lang.org/doc/reference/latest/The--grind--tactic/"><code>grind</code></a> 时，自动化负责找出这些联系，内核仍然检查生成的证明。</p>
 <h4>AI 和 Lean 如何分工？</h4>
 <p>举一个简单的例子。</p>
 <p>要求证明</p>
@@ -182,6 +184,8 @@ theorem example1 (a b : ℝ) :
 </tbody></table></div>
 <p>前述交换律、结合律、分配律以及表达式树重写规则，就属于第二层的基础设施。</p>
 <p><strong>现在 AI 数学证明中一个非常值得研究的方向，就是让大语言模型负责指导自动证明搜索。</strong> AI 决定往哪个方向探索，传统符号推理算法负责完成严格的数学推导，最终由一个相对小而可信的逻辑内核统一验证。</p>
+<p><strong>把一次自动证明拆开看。</strong> 假设已有命题 <span class="tex">P,Q,R</span> 和三份证据 <span class="tex">h:P</span>、<span class="tex">f:P\to Q</span>、<span class="tex">g:Q\to R</span>，目标为 <span class="tex">R</span>。从目标往回找时，先发现 <span class="tex">g</span> 能产生 <span class="tex">R</span>，于是任务变成找 <span class="tex">Q</span>。再用 <span class="tex">f</span>，只剩 <span class="tex">P</span>，手里正有 <span class="tex">h</span>。把这条搜索路线反向装配，得到证明项 <span class="tex">g(f(h))</span>。</p>
+<p>检查时顺序正好相反。由 <span class="tex">h:P</span> 确认 <span class="tex">f(h):Q</span>，再确认外面的 <span class="tex">g</span> 接受 <span class="tex">Q</span>，最后得到 <span class="tex">R</span>。即使搜索器还试过十个无关引理，检查这个项也不需要重放那些尝试。若把 <span class="tex">f</span> 换成 <span class="tex">Q\to P</span>，原来的项在最里层就不再有依据。只记录“用了两个蕴含”会把这个方向错误藏起来。若希望保存可复查的证明，至少要能恢复具体的引理、参数、局部假设以及每一步的输入类型。</p>
 <h3>只保留形式验证，证明项从哪里来？</h3>
 <p>从理论上讲，<strong>如果证明生成器能找到证明，能够直接构造完整的证明项，那么只需要 Lean 的形式化验证功能。</strong></p>
 <p>甚至可以完全绕过 Lean 的 Tactic 系统。</p>
@@ -1217,12 +1221,9 @@ R(a,b)\implies S(f(a),f(b))
 <p>例如：</p>
 <div class="tex">a:=b+c</div>
 <p>这个方案中它也可以是一个普通的命题。</p>
-<p>我们可以尝试构造关系：</p>
+<p>我们可以尝试构造关系</p>
 <div class="tex">\operatorname{DefinedAs}(a,b+c)</div>
-<p>它和数值相等显然具有不同的性质。</p>
-<p>例如：</p>
-<div class="tex">\operatorname{DefinedAs}(a,b+c)</div>
-<p>一般不能推出：</p>
+<p>它和数值相等有一个重要区别。由上面的定义关系一般不能推出</p>
 <div class="tex">\operatorname{DefinedAs}(b+c,a)</div>
 <p>它具有方向性。</p>
 <p>不过，还需要区分两个动作：</p>
@@ -1398,6 +1399,10 @@ R(a,b)\implies S(f(a),f(b))
 <p>而接下来，真正需要研究的可能是比相等更加基础的东西：</p>
 <div class="tex">\boxed{\text{什么是命题（Proposition）？}}</div>
 <p>因为相等、隶属、包含、大小、同构、连续、可微等，都可以通过命题来表达。</p>
+<p><strong>可以比较，能否在任意表达式里替换？</strong> 在整数上规定 <span class="tex">a\sim b</span> 当且仅当 <span class="tex">a-b</span> 是 <span class="tex">5</span> 的倍数。<span class="tex">2\sim7</span>，而 <span class="tex">2+3\sim7+3</span>，因为同加一个数不改变差。推广到两个参数，若 <span class="tex">a-a'=5m,b-b'=5n</span>，则</p>
+<div class="tex">ab-a'b'=(a-a')b+a'(b-b')=5(mb+a'n).</div>
+<p>所以加法和乘法都能在剩余类上计算。换成谓词 <span class="tex">P(x)=(x&lt;5)</span>，<span class="tex">P(2)</span> 成立而 <span class="tex">P(7)</span> 不成立。若直接把整数比较搬到剩余类上，同一类会给出两个相反的判断。</p>
+<p>这给表达式改写提出了一个具体要求。把 <span class="tex">x</span> 改成 <span class="tex">y</span> 时，除了记录 <span class="tex">x\sim y</span>，还需要外层运算 <span class="tex">F</span> 满足 <span class="tex">x\sim y\Rightarrow F(x)\approx F(y)</span>，其中输出关系由目标对象决定。若 <span class="tex">F</span> 输出命题，通常要求两个命题等价。若只知道两个对象同构，还要给出如何沿同构搬运元素和结构，才能解释替换后出现的变量。</p>
 <h3>谓词、命题和布尔函数</h3>
 <p>把命题看成取值为真假的映射时，我们需要仔细区分**谓词（Predicate）、命题（Proposition）和真值（Truth Value）**之间的关系。</p>
 <h4>谓词可以看作一种特殊的映射</h4>
@@ -1918,6 +1923,8 @@ R(a,b)\land R(a,c)
 <p>这两种出发点可能产生截然不同的数学语言设计。</p>
 <p><strong>关系、映射、命题，谁放在最底层？</strong> 取关系为起点时，<span class="tex">R\subseteq A\times B</span> 定义全映射的条件是 <span class="tex">\forall a\in A,\exists!b\in B,\ R(a,b)</span>。这里的唯一性已依赖对 <span class="tex">B</span> 中元素的比较。若用自定义等价关系，就要决定输出究竟是代表元还是等价类。取谓词为起点时，<span class="tex">P:A\to\mathrm{Prop}</span> 代入 <span class="tex">a</span> 得到命题 <span class="tex">P(a)</span>。计算布尔值还需要判定程序。</p>
 <p>仍待决定的是关系能否独立成为对象、如何表达变量绑定，以及验证内核接受哪些原始推理规则。可先用同一例子检验两种方案能否描述声明、应用、断言和证明。Lean 中策略生成证明项，内核检查证明项，检查的结论依赖声明的前提。</p>
+<p><strong>先用一次变量代入检验绑定规则。</strong> 想把公式 <span class="tex">\forall y\,R(x,y)</span> 中自由出现的 <span class="tex">x</span> 换成 <span class="tex">y</span>。若逐字替换就得到 <span class="tex">\forall y\,R(y,y)</span>，新放进去的 <span class="tex">y</span> 落进了量词的管辖范围。先把原来的哑变量改名为 <span class="tex">z</span>，再代入，才得到 <span class="tex">\forall z\,R(y,z)</span>。取论域 <span class="tex">\{0,1\}</span>、<span class="tex">R(a,b)</span> 表示 <span class="tex">a=b</span>。前一种写法恒真，后一种写法不论给自由变量 <span class="tex">y</span> 指派哪个值都为假。</p>
+<p>因此，一个可以检验设计的最小例子应能指出哪个位置引入了变量、每次出现引用哪个绑定，以及怎样选择不冲突的新名字。可以保留名字并在代入前改名，也可以按它离绑定位置有几层来记录引用。两种表示都要能复现这个真假检验。选用何种内部表示仍是设计问题。</p>
 <h3>多项式和群表示</h3>
 <h4>系数和不定元</h4>
 <p><strong>多项式，就是把有限个“系数 × 不定元的非负整数次幂”相加得到的式子。</strong></p>
@@ -2278,6 +2285,8 @@ Console.WriteLine(newExpr); // ((x*y) + (x*z))
 <li>减法或除法的特例</li>
 <li>结合/分配组合</li>
 </ul>
+<p><strong>怎样把分配律直接写成一条规则？</strong> 把 <code>a*(b+c) =&gt; a*b + a*c</code> 的两端都读成树，约定这里的字母是模式变量。匹配 <span class="tex">(x+1)(y+z)</span> 时，先核对根是乘法、右孩子是加法，再记下 <span class="tex">a\mapsto x+1,\ b\mapsto y,\ c\mapsto z</span>。在右式两处填入同一棵 <span class="tex">x+1</span> 子树，得到 <span class="tex">(x+1)y+(x+1)z</span>。若节点可变，还要复制子树，避免改动一处意外影响另一处。</p>
+<p>反向提取公因式时，模式 <span class="tex">ab+ac</span> 的两个 <span class="tex">a</span> 必须绑定到结构相同的子树。<span class="tex">xy+uz</span> 第一次把 <span class="tex">a</span> 绑定到 <span class="tex">x</span>，第二次却遇到 <span class="tex">u</span>，匹配应失败并撤销这次试探的绑定。这样一份匹配器才能安全地供不同规则复用。</p>
 <h4>返回表达式还是传入引用？</h4>
 <h5>通过引用改写表达式</h5>
 <pre><code class="language-csharp">public interface IRewriteRule
@@ -2870,10 +2879,18 @@ public class SemiGroup&lt;T&gt;
 <li><code>Monoid&lt;T&gt;</code> 和 <code>Group&lt;T&gt;</code> 可以在构造时验证单位元和逆元</li>
 </ul>
 <p>这样就形成一个<strong>完整的代数结构层次</strong>。</p>
+<p><strong>先检验单位元。</strong> 取集合 <span class="tex">\{0,1\}</span>，定义 <span class="tex">x*y=x</span>。两边加括号都得到最左边的元素，结合律成立。试把 <span class="tex">0</span> 当单位元，所有 <span class="tex">x*0=x</span> 都通过，然而 <span class="tex">0*1=0\ne1</span>。可见检查右单位元之后还要逐项检查左单位元。</p>
+<p><strong>再检验逆元。</strong> 改用模 <span class="tex">4</span> 乘法，单位元为 <span class="tex">1</span>。若某个候选函数声称给出了 <span class="tex">2</span> 的逆元，就要找 <span class="tex">y</span> 使 <span class="tex">2y\equiv1\pmod 4</span>，但左端永远是偶数。构造时应报告失败的元素 <span class="tex">2</span>。把底集限制为 <span class="tex">\{1,3\}</span> 后，乘法仍然封闭，且 <span class="tex">1^2\equiv3^2\equiv1\pmod4</span>，二者都以自身为逆。一般运算还要确认候选逆元属于底集，并检验左右两个乘积。</p>
 <hr>
 <p>构造 SemiGroup 时先保存运算再创建 AssociativeProp，避免属性初始化时捕获空值。有限集合可以遍历三元组验证结合律。无限集合上抽样只能发现反例。数学可数性只要求存在相应的枚举或单射，IEnumerable&lt;T&gt; 接口本身不保证遍历完备、无重复或每一步终止。</p>
+<p><strong>交换律直接双向改写为什么可能永远不结束？</strong> 从 <span class="tex">b+(a+b)</span> 开始，只交换最外层就会在它与 <span class="tex">(a+b)+b</span> 之间来回走。若目标是比较交换半群中的表达式，可以先沿结合律展平同一个加法节点，再按固定次序对得到的列表排序，最后约定统一向右结合。本例依次得到 <span class="tex">(b,a,b)</span>、<span class="tex">(a,b,b)</span>、<span class="tex">a+(b+b)</span>。排序中的每次邻项交换都能由结合律把两项移到同一子树，交换后再复原括号。这样既有终止的算法，也有逐步给出等式证据的方法。</p>
+<p>这里重复出现的 <span class="tex">b</span> 必须保留。若把列表改成集合，<span class="tex">b+b</span> 就会变成 <span class="tex">b</span>，偷偷加入了幂等律。取整数加法且 <span class="tex">b=2</span>，结果从 <span class="tex">4</span> 变成 <span class="tex">2</span>。同样，若只有结合律，可以统一括号，却不能排序。对具体结构开放哪些规则，正是检查公理的地方。</p>
 <h3>群怎样作用在向量空间上？</h3>
 <p>群表示是同态 <span class="tex">\rho:G\to GL(V)</span>。例如循环群 <span class="tex">\mathbb Z/4</span> 的生成元可以作用为平面旋转 <span class="tex">90^\circ</span>，四次复合回到恒等。表示允许不同群元素作用相同，单射表示称为忠实表示。</p>
+<p>把上面的旋转写成矩阵 <span class="tex">J</span>，再计算它的幂，</p>
+<div class="tex">J=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},
+\qquad J^2=-I,\quad J^3=-J,\quad J^4=I.</div>
+<p>定义 <span class="tex">\rho([k])=J^k</span>。若 <span class="tex">k'=k+4m</span>，则 <span class="tex">J^{k'}=J^k(J^4)^m=J^k</span>，所以选择代表元不影响结果。又有 <span class="tex">J^{k+\ell}=J^kJ^\ell</span>，故这是群同态。四个矩阵两两不同，核只有 <span class="tex">[0]</span>。如果改成 <span class="tex">\rho'([k])=(-I)^k</span>，同样满足四次方关系，但 <span class="tex">[0]</span> 和 <span class="tex">[2]</span> 都作用为恒等。这个例子把“关系是否满足”和“能否由作用认回群元素”分成了两道可分别检查的问题。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-expression" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-expression">相等的表达式能否替换</option><option value="lab-polynomial">有限域上两种相等</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

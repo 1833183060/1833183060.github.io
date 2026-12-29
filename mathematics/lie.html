@@ -551,7 +551,7 @@
 <li><strong>不以新记号隐藏已经存在的映射。</strong><br>例如若群作用已经写成</li>
 </ol>
 <div class="tex">\Phi:G\times M\to M,</div>
-<pre><code>后文优先继续写 <span class="tex">\Phi(g,p)</span>，而不是改写成 <span class="tex">\Phi(g,p)</span> 后把作用映射 <span class="tex">\Phi</span> 隐去。
+<pre><code>后文优先继续写 <span class="tex">\Phi(g,p)</span>，避免改写成 <span class="tex">g\cdot p</span> 后把作用映射 <span class="tex">\Phi</span> 隐去。
 </code></pre>
 <a class="target" id="sec-0-4"></a>
 <h2>0.4 修订原则</h2>
@@ -590,11 +590,13 @@
 <li>李群指数映射保留群下标，写为 <span class="tex">\exp_G</span> 或 <span class="tex">\exp_H</span>，不再把 <span class="tex">\exp_G</span> 省略成 <span class="tex">\exp</span>；</li>
 <li>李群同态、表示、轨道映射等在单位元处的微分保留底点，例如 <span class="tex">d\Phi_{e_G}</span>、<span class="tex">d\rho_{e_G}</span>；</li>
 <li>删除跨章节自动生效的简写、默认条件和永久识别规则；</li>
-<li>群作用继续保留原作用映射 <span class="tex">\Phi(g,p)</span>，不再把它改写成 <span class="tex">\Phi(g,p)</span>；</li>
+<li>群作用继续保留原作用映射 <span class="tex">\Phi(g,p)</span>，不再把它改写成 <span class="tex">g\cdot p</span>；</li>
 <li>矩阵切空间与环境矩阵空间之间的识别改为在第 5.1 节给出具体线性同构；</li>
 <li>Maurer--Cartan 方程补写 <span class="tex">T_{e_G}G</span> 值形式括号的具体定义；</li>
 <li>“Baker--Campbell--Hausdorff”“Poincaré--Birkhoff--Witt”等名称在标题与正文中使用完整名称。</li>
 </ul>
+<p><strong>讲义与原答的对应。</strong> 原有的左不变向量场问答现按推导顺序编入第 2～5 章和第 14 章，保留用曲线求微分、切丛上的两条路线、互逆映射以及加法群、矩阵群和圆群的计算。其余内容沿用显式记号定稿，未找到逐章覆盖全课的对话。新增的课堂推导与图例按知识点编写。</p>
+<p>可对照 Pavel Etingof 的 <a href="https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf">Lie Groups and Lie Algebras</a>。第 2～10 章讨论李群、作用、指数与李理论基本定理，第 12～18 章讨论包络代数、局部乘法和结构理论，第 19～25 章讨论根系与半单表示，第 35～37 章讨论紧群表示及 Peter–Weyl 定理。阅读 Cartan 矩阵时请先核对本课程第 61.3 节中分母的指标。</p>
 <a class="target" id="sec-1"></a>
 <h1>1. 李群的基本概念</h1>
 <a class="target" id="sec-1-1"></a>
@@ -617,6 +619,10 @@ m_G(g,h)=gh.</div>
 </ol>
 <div class="tex">gg^{-1}=g^{-1}g=e_G,</div>
 <p>则称 <span class="tex">G</span> 连同乘法映射 <span class="tex">m_G</span> 为一个群，称 <span class="tex">e_G</span> 为群 <span class="tex">G</span> 的单位元。</p>
+<p><strong>先想一想，为什么允许调括号，却不能随意调换次序？</strong> 令 <span class="tex">G</span> 为直线上所有保向仿射变换组成的集合，元素写作 <span class="tex">x\mapsto ax+b</span>，其中 <span class="tex">a&gt;0</span>，<span class="tex">b\in\mathbb R</span>。把变换用有序对 <span class="tex">(a,b)</span> 记录，乘法约定为右边先做。先把 <span class="tex">x</span> 送到 <span class="tex">cx+d</span>，再送到 <span class="tex">a(cx+d)+b</span>，于是</p>
+<div class="tex">(a,b)(c,d)=(ac,ad+b),\qquad e_G=(1,0),\qquad (a,b)^{-1}=(1/a,-b/a).</div>
+<p>结合律来自映射复合。取放大两倍的 <span class="tex">g=(2,0)</span> 和向右平移一格的 <span class="tex">h=(1,1)</span>，<span class="tex">gh</span> 把零送到二，<span class="tex">hg</span> 却把零送到一。这是后面反复要算的非交换例子。</p>
+<p>定义中出现的唯一性还可以推出来。若 <span class="tex">e_1,e_2</span> 都是单位元，乘积 <span class="tex">e_1e_2</span> 既等于 <span class="tex">e_1</span> 又等于 <span class="tex">e_2</span>。同样，若 <span class="tex">b,c</span> 都是 <span class="tex">a</span> 的逆，则 <span class="tex">b=b(ac)=(ba)c=c</span>。因此解方程 <span class="tex">ag=h</span> 时，在等式两边左乘 <span class="tex">a^{-1}</span> 就能得到唯一解。</p>
 <a class="target" id="sec-1-2"></a>
 <h2>1.2 李群</h2>
 <p>一个有限维实李群是一个有限维光滑流形 <span class="tex">G</span>，同时具有群结构，并且下列映射光滑：</p>
@@ -635,6 +641,8 @@ i(g)=g^{-1}.</div>
 +
 \text{群运算与光滑结构相容}
 }</div>
+<p>对刚才的群，坐标图就是 <span class="tex">(a,b)</span> 取值于半平面 <span class="tex">(0,\infty)\times\mathbb R</span>。乘法的两个坐标函数是多项式，逆映射的分母 <span class="tex">a</span> 在定义域内不消失，故这是二维实李群。要求 <span class="tex">a&gt;0</span> 让我们只看保向部分。若同时允许负的非零 <span class="tex">a</span>，乘法和取逆仍光滑，只是群分成两个连通分支。若再放入 <span class="tex">a=0</span>，常值映射就没有逆了。</p>
+<p>为什么还要专门核对光滑性？在实数加法群上只用全局图 <span class="tex">u=x^3</span> 定义一套光滑结构。在这套图中加法写成 <span class="tex">(u,v)\mapsto(\sqrt[3]u+\sqrt[3]v)^3</span>。固定 <span class="tex">v=1</span>，在 <span class="tex">u=0</span> 连一阶导数都不存在。底层的群公理一条也没破坏，但这套光滑结构和加法不相容。</p>
 <a class="target" id="sec-1-3"></a>
 <h2>1.3 第一批例子</h2>
 <a class="target" id="sec-1-3-1"></a>
@@ -642,11 +650,13 @@ i(g)=g^{-1}.</div>
 <div class="tex">(\mathbb R^n,+)</div>
 <p>是李群。</p>
 <p>单位元是 <span class="tex">0</span>，逆元映射是 <span class="tex">x\mapsto -x</span>。</p>
+<p>在标准坐标里，加法映射的每一个分量都是两组坐标对应分量之和，取逆的每个分量是原分量的相反数，所以二者光滑。固定 <span class="tex">a\in\mathbb R^n</span>，将一条曲线 <span class="tex">x(t)</span> 换成 <span class="tex">a+x(t)</span>，逐分量求导时常数 <span class="tex">a</span> 全部消失。这解释了为什么在加法群上，平移点而保持速度分量很自然。</p>
 <a class="target" id="sec-1-3-2"></a>
 <h3>1.3.2 正实数乘法群</h3>
 <div class="tex">\mathbb R_{&gt;0}=(0,\infty)</div>
 <p>配上普通乘法构成一维李群。</p>
 <p>单位元是 <span class="tex">1</span>。</p>
+<p>把一根长度先放大 <span class="tex">a</span> 倍，再放大 <span class="tex">b</span> 倍，总倍率是 <span class="tex">ab</span>。若改用实数 <span class="tex">u=\log a</span> 记倍率，乘法就变成加法，因为 <span class="tex">\log(ab)=\log a+\log b</span>。这个坐标覆盖整个正半轴，逆映射 <span class="tex">u\mapsto e^u</span> 也光滑。单位元 <span class="tex">1</span> 对应零，取倒数对应变号。正半轴看起来只有半条线，却能用一个保留运算的光滑双射和整条实线对应起来。</p>
 <a class="target" id="sec-1-3-3"></a>
 <h3>1.3.3 一般线性群</h3>
 <p>设</p>
@@ -658,6 +668,7 @@ i(g)=g^{-1}.</div>
 \{A\in M_n(\mathbb R):\det A\neq 0\}.</div>
 <p>因为行列式是连续函数，<span class="tex">\det A\neq0</span> 是开条件，所以 <span class="tex">GL(n,\mathbb R)</span> 是 <span class="tex">M_n(\mathbb R)</span> 的开子集。</p>
 <p>矩阵乘法和求逆在该开集上光滑，因此 <span class="tex">GL(n,\mathbb R)</span> 是李群。</p>
+<p>设 <span class="tex">n\ge1</span>，记单位矩阵为 <span class="tex">I</span>。把 <span class="tex">n^2</span> 个矩阵元依次排成坐标，乘积的第 <span class="tex">i,j</span> 项是 <span class="tex">\sum_{k=1}^n A_{ik}B_{kj}</span>，而逆矩阵的各项是代数余子式除以行列式。分母在这个开集上处处非零。再看路径问题，从单位矩阵连续走到 <span class="tex">\operatorname{diag}(-1,1,\ldots,1)</span>，行列式必须从正变负，中途必经过零。因此这个开集虽然在每一点附近都有 <span class="tex">n^2</span> 个自由方向，整体却不连通。后面由单位元处的微分恢复群同态时会用到这个区别。</p>
 <hr>
 <a class="target" id="sec-2"></a>
 <h1>2. 左平移、右平移与切空间</h1>
@@ -676,6 +687,13 @@ L_g(h)=gh.</div>
 <div class="tex">L_g^{-1}=L_{g^{-1}}.</div>
 <p>特别地，</p>
 <div class="tex">L_g(e_G)=g.</div>
+<p>之所以叫“左平移”，是因为 <span class="tex">g</span> 乘在 <span class="tex">h</span> 的左边。</p>
+<p>例如，在矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 中，</p>
+<div class="tex">L_A(B)=AB.</div>
+<p>在加法李群 <span class="tex">(\mathbb R^n,+)</span> 中，</p>
+<div class="tex">L_a(x)=a+x.</div>
+<p>所以普通欧氏空间里的平移，也是李群左平移的一个特例。</p>
+<p>在第 1.1 节仿射群的全局坐标中，固定 <span class="tex">g=(2,3)</span>，则 <span class="tex">L_g(c,d)=(2c,2d+3)</span>。代入单位元确实得到 <span class="tex">(2,3)</span>。再依次减三、除二就恢复原坐标，这个逆运算恰是左乘 <span class="tex">(1/2,-3/2)</span>。</p>
 <a class="target" id="sec-2-2"></a>
 <h2>2.2 右平移</h2>
 <p>固定 <span class="tex">g\in G</span>。</p>
@@ -684,6 +702,11 @@ L_g(h)=gh.</div>
 \qquad
 R_g(h)=hg.</div>
 <p>其逆映射是 <span class="tex">R_{g^{-1}}</span>。</p>
+<p>仍取 <span class="tex">g=(2,3)</span>。右乘时 <span class="tex">R_g(c,d)=(2c,3c+d)</span>，和左乘相比，第二坐标多了一项与 <span class="tex">c</span> 有关的变化。特别注意复合次序。对任意 <span class="tex">a,b,h\in G</span>，</p>
+<div class="tex">(L_a\circ L_b)(h)=(ab)h,\qquad
+(R_a\circ R_b)(h)=h(ba),\qquad
+(L_a\circ R_b)(h)=a(hb)=(ah)b.</div>
+<p>最后一式只用结合律，非交换群也成立。以后判断两个运动能否交换时，要先辨认它们分别从哪边作用。</p>
 <a class="target" id="sec-2-3"></a>
 <h2>2.3 左平移的微分</h2>
 <p>设 <span class="tex">G</span> 是李群，固定 <span class="tex">g,h\in G</span>。</p>
@@ -696,6 +719,32 @@ R_g(h)=hg.</div>
 <p>因为 <span class="tex">L_g</span> 是微分同胚，所以 <span class="tex">d(L_g)_{e_G}</span> 是线性同构，其逆线性映射为</p>
 <div class="tex">d(L_{g^{-1}})_g:T_gG\to T_{e_G}G.</div>
 <p>因此群结构给出了一个明确的线性同构，把单位元处的切向量搬运到点 <span class="tex">g</span> 处。</p>
+<p>为什么目标空间是 <span class="tex">T_{gh}G</span>？</p>
+<p>因为</p>
+<div class="tex">L_g(h)=gh.</div>
+<p>一般来说，如果</p>
+<div class="tex">F:M\to N,</div>
+<p>那么它在 <span class="tex">p</span> 处的微分是</p>
+<div class="tex">dF_p:T_pM\to T_{F(p)}N.</div>
+<p>取 <span class="tex">F=L_g</span>，便得到</p>
+<div class="tex">d(L_g)_h:T_hG\to T_{L_g(h)}G=T_{gh}G.</div>
+<h3>用曲线严格理解</h3>
+<p>设</p>
+<div class="tex">v\in T_hG.</div>
+<p>选择一条满足</p>
+<div class="tex">\gamma(0)=h,\qquad \dot\gamma(0)=v</div>
+<p>的光滑曲线。</p>
+<p>把整条曲线左乘 <span class="tex">g</span>，得到新曲线</p>
+<div class="tex">L_g\circ\gamma:t\longmapsto g\gamma(t).</div>
+<p>它在 <span class="tex">t=0</span> 时经过</p>
+<div class="tex">g\gamma(0)=gh.</div>
+<p>因此它的速度属于 <span class="tex">T_{gh}G</span>。定义</p>
+<div class="tex">d(L_g)_h(v)
+=
+\left.\frac{d}{dt}\right|_{t=0}g\gamma(t).</div>
+<p>所以，<span class="tex">d(L_g)_h(v)</span> 就是把表示 <span class="tex">v</span> 的曲线整体左乘 <span class="tex">g</span> 后得到的速度。</p>
+<p>这不是近似说法，而是微分的严格定义。</p>
+<p>不妨算一个真正改变分量的例子。在仿射群的全局图中，以 <span class="tex">h=(c,d)</span> 为起点，曲线 <span class="tex">(c+tu,d+tv)</span> 在零时刻的速度坐标为 <span class="tex">(u,v)</span>。左乘 <span class="tex">g=(a,b)</span> 后得到 <span class="tex">(ac+atu,ad+atv+b)</span>，新速度坐标为 <span class="tex">(au,av)</span>，新底点为 <span class="tex">(ac,ad+b)</span>。如果只写出后两个分量而丢掉底点，就看不出微分的值到底落在哪个切空间。</p>
 <a class="target" id="sec-2-4"></a>
 <h2>2.4 为什么单位元处特别重要</h2>
 <p>一般光滑流形 <span class="tex">M</span> 中，对两个不同点 <span class="tex">p,q\in M</span>，切空间</p>
@@ -709,6 +758,14 @@ T_qM</div>
 <div class="tex">d(L_{g^{-1}})_g:T_gG\to T_{e_G}G</div>
 <p>搬回单位元处的切空间。</p>
 <p>这就是李群的李代数从 <span class="tex">T_{e_G}G</span> 构造，而不是任意选择某个没有特殊群论意义的点的原因。</p>
+<p>在群中还可以直接从任意 <span class="tex">h</span> 去任意 <span class="tex">k</span>。固定 <span class="tex">h,k\in G</span>，取左乘因子 <span class="tex">kh^{-1}</span>，就得到线性同构</p>
+<div class="tex">d(L_{kh^{-1}})_h:T_hG\longrightarrow T_kG,</div>
+<p>因为</p>
+<div class="tex">L_{kh^{-1}}(h)=kh^{-1}h=k.</div>
+<p>因此，李群的群结构把所有切空间统一地联系起来。</p>
+<p>先从 <span class="tex">h</span> 回到 <span class="tex">e_G</span>，再去 <span class="tex">k</span>，链式法则给出</p>
+<div class="tex">d(L_k)_{e_G}\circ d(L_{h^{-1}})_h=d(L_{kh^{-1}})_h.</div>
+<p>第三个点 <span class="tex">q</span> 也加入时，先去 <span class="tex">k</span> 再从 <span class="tex">k</span> 去 <span class="tex">q</span> 等价于直接去 <span class="tex">q</span>，因为 <span class="tex">(qk^{-1})(kh^{-1})=qh^{-1}</span>。这种比较方法只依赖端点和选定的左平移规则，还没有给李群指定任何长度或角度。</p>
 <a class="target" id="sec-3"></a>
 <h1>3. 左不变向量场</h1>
 <a class="target" id="sec-3-1"></a>
@@ -719,6 +776,15 @@ T_qM</div>
 <p>满足</p>
 <div class="tex">X(p)\in T_pM</div>
 <p>对所有 <span class="tex">p\in M</span> 成立。</p>
+<p>特别在李群 <span class="tex">G</span> 上，一个向量场 <span class="tex">X:G\to TG</span> 满足 <span class="tex">X(h)=X_h\in T_hG</span>。</p>
+<p>这里 <span class="tex">X(h)</span> 和 <span class="tex">X_h</span> 是同一个意思：<strong>向量场 <span class="tex">X</span> 在点 <span class="tex">h</span> 处的取值</strong>。</p>
+<p>关键问题是：</p>
+<div class="tex">X_h\in T_hG,\qquad X_k\in T_kG</div>
+<p>属于不同的向量空间，一般不能直接说</p>
+<div class="tex">X_h=X_k.</div>
+<p>因此，“一个向量场在各点保持不变”不能简单理解成所有 <span class="tex">X_h</span> 都相等。必须先给出一种把不同切空间进行比较的方法。</p>
+<p>李群自身的乘法正好提供了这种方法。</p>
+<p>例如在开半平面坐标 <span class="tex">(a,b)</span> 中，给每点附上速度分量 <span class="tex">(0,a)</span>，切丛坐标下完整的映射为 <span class="tex">(a,b)\mapsto(a,b,0,a)</span>。投影到前两项就回到底点 <span class="tex">(a,b)</span>，后两项随点光滑变化，这正是光滑截面的两个条件。</p>
 <a class="target" id="sec-3-2"></a>
 <h2>3.2 左不变向量场的定义</h2>
 <p>设 <span class="tex">G</span> 是李群。</p>
@@ -727,6 +793,49 @@ T_qM</div>
 <p>注意两边都属于</p>
 <div class="tex">T_{ag}G.</div>
 <p>因此这个等式在对象类型上是有意义的。</p>
+<p>把定义中的 <span class="tex">a,g</span> 分别写成 <span class="tex">g,h</span>，再把场值记为 <span class="tex">X_h</span>。逐步读一遍 <span class="tex">d(L_g)_h(X_h)=X_{gh}</span>。</p>
+<p>左边的意思是：</p>
+<ol>
+<li>在 <span class="tex">h</span> 点取出向量 <span class="tex">X_h</span>；</li>
+<li>用左平移 <span class="tex">L_g</span> 把它从 <span class="tex">T_hG</span> 搬到 <span class="tex">T_{gh}G</span>；</li>
+<li>搬过去之后，恰好等于向量场本身在 <span class="tex">gh</span> 点的取值 <span class="tex">X_{gh}</span>。</li>
+</ol>
+<p>可以用图表示：</p>
+<div class="tex">\begin{array}{ccc}
+h &amp; \xrightarrow{\quad L_g\quad} &amp; gh\\[4pt]
+X_h\in T_hG
+&amp;
+\xrightarrow{\quad d(L_g)_h\quad}
+&amp;
+X_{gh}\in T_{gh}G.
+\end{array}</div>
+<p>所以“左不变”不是说</p>
+<div class="tex">X_h=X_{gh},</div>
+<p>因为二者属于不同切空间。</p>
+<p>它真正表示的是</p>
+<div class="tex">\boxed{
+X_{gh}\text{ 是 }X_h\text{ 经左平移自然搬运后的结果。}
+}</div>
+<p>可以把它理解为两个操作顺序得到同样结果：</p>
+<p>第一条路线：</p>
+<div class="tex">h
+\xrightarrow{X}
+X_h
+\xrightarrow{d(L_g)_h}
+d(L_g)_h(X_h).</div>
+<p>第二条路线：</p>
+<div class="tex">h
+\xrightarrow{L_g}
+gh
+\xrightarrow{X}
+X_{gh}.</div>
+<p>也可以写成映射关系</p>
+<div class="tex">X\circ L_g
+=
+dL_g\circ X,</div>
+<p>不过这里右边的 <span class="tex">dL_g</span> 是左平移在整个切丛上的诱导映射。</p>
+<p>具体地，<span class="tex">dL_g:TG\to TG</span> 在每个纤维 <span class="tex">T_hG</span> 上的限制就是 <span class="tex">d(L_g)_h</span>。</p>
+<p>回到仿射群，取 <span class="tex">g=(a,b)</span>，考察分量 <span class="tex">(0,a)</span> 的场。在点 <span class="tex">h=(c,d)</span> 它给出 <span class="tex">(0,c)</span>，经 <span class="tex">d(L_g)_h</span> 后变为 <span class="tex">(0,ac)</span>，正是 <span class="tex">gh</span> 处的读数。反过来，分量恒为 <span class="tex">(0,1)</span> 的场经同一微分后变为 <span class="tex">(0,a)</span>，只有 <span class="tex">a=1</span> 时才和目标点的读数相等。这样就有了一个分量变化却左不变的场，和一个分量恒定却不左不变的场。</p>
 <a class="target" id="sec-3-3"></a>
 <h2>3.3 单位元处切向量生成左不变向量场</h2>
 <p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。取</p>
@@ -751,6 +860,66 @@ d(L_{ag})_{e_G}(v)\\
 X_v(ag).
 \end{aligned}</div>
 <p>因此 <span class="tex">X_v</span> 是左不变向量场。</p>
+<p>注意左平移满足</p>
+<div class="tex">L_g\circ L_h=L_{gh},</div>
+<p>因为对任意 <span class="tex">k\in G</span>，</p>
+<div class="tex">(L_g\circ L_h)(k)
+=
+L_g(hk)
+=
+g(hk)
+=
+(gh)k
+=
+L_{gh}(k).</div>
+<p>对 <span class="tex">L_a\circ L_g</span> 使用链式法则时，两个微分为什么能接上？右边那个微分先把 <span class="tex">v</span> 送到 <span class="tex">T_gG</span>，左边那个恰好从 <span class="tex">T_gG</span> 出发。还要补查 <span class="tex">X_v</span> 的光滑性。取一条光滑曲线 <span class="tex">c</span> 满足 <span class="tex">c(0)=e_G</span>、<span class="tex">c'(0)=v</span>。两变量映射 <span class="tex">(g,t)\mapsto gc(t)</span> 光滑，在 <span class="tex">t=0</span> 对第二个变量求导，得到的速度随第一个变量光滑变化，恰为 <span class="tex">X_v(g)</span>。</p>
+<h3>最简单的例子：加法李群 <span class="tex">\mathbb R^n</span></h3>
+<p>把 <span class="tex">\mathbb R^n</span> 看成加法群：</p>
+<div class="tex">x\cdot y=x+y.</div>
+<p>左平移为</p>
+<div class="tex">L_a(x)=a+x.</div>
+<p>在每个点 <span class="tex">p</span> 处，把分量 <span class="tex">v</span> 对应到曲线 <span class="tex">p+tv</span> 在 <span class="tex">t=0</span> 的速度。平移后的曲线为 <span class="tex">a+p+tv</span>，所以微分的分量矩阵是单位矩阵。以下等式都在对应底点的这些分量中读。</p>
+<div class="tex">d(L_a)_x(v)=v.</div>
+<p>因此左不变条件变成</p>
+<div class="tex">X_{a+x}=X_x.</div>
+<p>由于 <span class="tex">a,x</span> 任意，这意味着 <span class="tex">X</span> 在所有点的分量都相同。</p>
+<p>例如固定</p>
+<div class="tex">v=(2,-1)\in T_0\mathbb R^2,</div>
+<p>对应的左不变向量场是</p>
+<div class="tex">X_{(x,y)}=(2,-1).</div>
+<p>这就是普通意义下的常向量场。</p>
+<p>因此，左不变向量场是李群中“常向量场”的推广。</p>
+<p>但是一般李群不是向量空间，不同点处的切向量不能直接比较，所以“常”必须通过左平移来定义。</p>
+<h3>圆群 <span class="tex">S^1</span> 的例子</h3>
+<p>把圆群写成</p>
+<div class="tex">S^1=\{z\in\mathbb C:|z|=1\},</div>
+<p>群运算是复数乘法。</p>
+<p>单位元是</p>
+<div class="tex">e_{S^1}=1.</div>
+<p>将圆嵌入复平面，在每一点以曲线的复数导数表示切向量。对 <span class="tex">|z(t)|^2=1</span> 在 <span class="tex">z(0)=1</span> 处求导得 <span class="tex">2\operatorname{Re}z'(0)=0</span>，反过来 <span class="tex">t\mapsto e^{it\alpha}</span> 给出任意纯虚初速度 <span class="tex">i\alpha</span>，其中 <span class="tex">\alpha\in\mathbb R</span>。所以在这个表示下单位元处的切空间是</p>
+<div class="tex">T_1S^1=i\mathbb R.</div>
+<p>选择</p>
+<div class="tex">v=i\alpha</div>
+<p>作为单位元处的切向量。</p>
+<p>对任意 <span class="tex">z\in S^1</span>，左平移为</p>
+<div class="tex">L_z(w)=zw.</div>
+<p>其微分也是乘以 <span class="tex">z</span>，所以</p>
+<div class="tex">X_z=d(L_z)_1(i\alpha)=zi\alpha.</div>
+<p>因此对应的左不变向量场是</p>
+<div class="tex">\boxed{X_z=i\alpha z.}</div>
+<p>若</p>
+<div class="tex">z=e^{i\theta},</div>
+<p>则</p>
+<div class="tex">X_z=i\alpha e^{i\theta}.</div>
+<p>这个向量正好与圆在 <span class="tex">z</span> 点处相切。</p>
+<p>当点 <span class="tex">z</span> 沿圆移动时，向量在平面坐标中不断转动，但相对于圆群自身的乘法结构，它始终是“同一个方向”。</p>
+<p>这正体现了左不变的真正含义：</p>
+<blockquote>
+<p>在外部坐标中看，向量可能不断变化；但经过李群内部的左平移识别后，它是不变的。</p>
+</blockquote>
+<div class="diagram"><img src="figures/dialogue-7dc653b649e0df10.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 380 216&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;380&quot; height=&quot;216&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;circle cx=&quot;115&quot; cy=&quot;111&quot; r=&quot;74&quot; stroke=&quot;#69859d&quot; fill=&quot;#eef4fa&quot; stroke-width=&quot;1.7&quot;/&gt;&lt;path d=&quot;M24 111H206 M115 22V199&quot; fill=&quot;none&quot; stroke=&quot;#cbd5e1&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;path d=&quot;M189.00 111.00L189.00 77.00M185.00 85.00L189.00 77.00L193.00 85.00&quot; fill=&quot;none&quot; stroke=&quot;#ae460b&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;189.0&quot; cy=&quot;111.0&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;path d=&quot;M167.33 58.67L143.28 34.63M146.11 43.12L143.28 34.63L151.77 37.46&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;167.3259018078045&quot; cy=&quot;58.67409819219548&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M115.00 37.00L81.00 37.00M89.00 41.00L81.00 37.00L89.00 33.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;115.0&quot; cy=&quot;37.0&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M62.67 58.67L38.63 82.72M47.12 79.89L38.63 82.72L41.46 74.23&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;62.67409819219549&quot; cy=&quot;58.67409819219548&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M41.00 111.00L41.00 145.00M45.00 137.00L41.00 145.00L37.00 137.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;41.0&quot; cy=&quot;110.99999999999999&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M62.67 163.33L86.72 187.37M83.89 178.88L86.72 187.37L78.23 184.54&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;62.67409819219547&quot; cy=&quot;163.3259018078045&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M115.00 185.00L149.00 185.00M141.00 181.00L149.00 185.00L141.00 189.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;114.99999999999999&quot; cy=&quot;185.0&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M167.33 163.33L191.37 139.28M182.88 142.11L191.37 139.28L188.54 147.77&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;167.3259018078045&quot; cy=&quot;163.32590180780454&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;202&quot; y=&quot;129&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;126&quot; y=&quot;27&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;i&lt;/text&gt;&lt;text x=&quot;115&quot; y=&quot;117&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;289&quot; y=&quot;53&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;单位圆上的切向量&lt;/text&gt;&lt;text x=&quot;289&quot; y=&quot;90&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;1  →  i&lt;/text&gt;&lt;text x=&quot;289&quot; y=&quot;117&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;i  →  −1&lt;/text&gt;&lt;text x=&quot;289&quot; y=&quot;144&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;−1  →  −i&lt;/text&gt;&lt;text x=&quot;289&quot; y=&quot;171&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;−i  →  1&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 1　取 <span class="tex">\alpha=1</span>，从点 <span class="tex">1</span> 处的橙色向量出发。将底点和向量同时乘以 <span class="tex">i</span>，就得到点 <span class="tex">i</span> 处朝左的向量。箭头按相同比例缩短，右栏列出底点和切向量的复数代表。</p>
 <a class="target" id="sec-3-4"></a>
 <h2>3.4 左不变向量场由单位元处的值唯一决定</h2>
 <p>设 <span class="tex">G</span> 是李群，<span class="tex">X:G\to TG</span> 是左不变光滑向量场。</p>
@@ -775,250 +944,176 @@ X_v(ag).
 <div class="tex">\mathcal L^{-1}(X)=X(e_G).</div>
 <p>因此 <span class="tex">\mathcal L</span> 是线性同构。</p>
 <p>这里 <span class="tex">v</span> 与 <span class="tex">X_v</span> 是不同类型的对象：<span class="tex">v</span> 是单个切向量，<span class="tex">X_v</span> 是定义在整个 <span class="tex">G</span> 上的向量场。</p>
-<h2>从一个切向量逐点算出左不变场</h2>
-<h4>先从“向量场”说起</h4>
-<p>设 <span class="tex">G</span> 是一个李群。</p>
-<p>在每个点 <span class="tex">h\in G</span> 处，都有一个切空间</p>
-<div class="tex">T_hG.</div>
-<p>一个向量场 <span class="tex">X</span> 就是在每个点 <span class="tex">h</span> 处选择一个切向量：</p>
-<div class="tex">X_h\in T_hG.</div>
-<p>所以可以把向量场写成映射</p>
-<div class="tex">X:G\longrightarrow TG,</div>
-<p>满足</p>
-<div class="tex">X(h)=X_h\in T_hG.</div>
-<p>这里 <span class="tex">X(h)</span> 和 <span class="tex">X_h</span> 是同一个意思：<strong>向量场 <span class="tex">X</span> 在点 <span class="tex">h</span> 处的取值</strong>。</p>
-<p>关键问题是：</p>
-<div class="tex">X_h\in T_hG,\qquad X_k\in T_kG</div>
-<p>属于不同的向量空间，一般不能直接说</p>
-<div class="tex">X_h=X_k.</div>
-<p>因此，“一个向量场在各点保持不变”不能简单理解成所有 <span class="tex">X_h</span> 都相等。必须先给出一种把不同切空间进行比较的方法。</p>
-<p>李群自身的乘法正好提供了这种方法。</p>
-<h3>左平移是什么</h3>
-<p>固定一个群元素 <span class="tex">g\in G</span>，定义映射</p>
-<div class="tex">L_g:G\longrightarrow G</div>
-<p>为</p>
-<div class="tex">L_g(h)=gh.</div>
-<p>这叫作由 <span class="tex">g</span> 确定的<strong>左平移</strong>。</p>
-<p>之所以叫“左平移”，是因为 <span class="tex">g</span> 乘在 <span class="tex">h</span> 的左边。</p>
-<p>例如，在矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 中，</p>
-<div class="tex">L_A(B)=AB.</div>
-<p>在加法李群 <span class="tex">(\mathbb R^n,+)</span> 中，</p>
-<div class="tex">L_a(x)=a+x.</div>
-<p>所以普通欧氏空间里的平移，也是李群左平移的一个特例。</p>
-<h3>左平移如何作用在切向量上</h3>
-<p>左平移 <span class="tex">L_g</span> 是光滑映射，因此在每个点 <span class="tex">h\in G</span> 处都有微分</p>
-<div class="tex">d(L_g)_h:T_hG\longrightarrow T_{gh}G.</div>
-<p>它把点 <span class="tex">h</span> 处的切向量，搬运到点 <span class="tex">gh</span> 处。</p>
-<p>为什么目标空间是 <span class="tex">T_{gh}G</span>？</p>
-<p>因为</p>
-<div class="tex">L_g(h)=gh.</div>
-<p>一般来说，如果</p>
-<div class="tex">F:M\to N,</div>
-<p>那么它在 <span class="tex">p</span> 处的微分是</p>
-<div class="tex">dF_p:T_pM\to T_{F(p)}N.</div>
-<p>取 <span class="tex">F=L_g</span>，便得到</p>
-<div class="tex">d(L_g)_h:T_hG\to T_{L_g(h)}G=T_{gh}G.</div>
-<h4>用曲线严格理解</h4>
-<p>设</p>
-<div class="tex">v\in T_hG.</div>
-<p>选择一条满足</p>
-<div class="tex">\gamma(0)=h,\qquad \dot\gamma(0)=v</div>
-<p>的光滑曲线。</p>
-<p>把整条曲线左乘 <span class="tex">g</span>，得到新曲线</p>
-<div class="tex">L_g\circ\gamma:t\longmapsto g\gamma(t).</div>
-<p>它在 <span class="tex">t=0</span> 时经过</p>
-<div class="tex">g\gamma(0)=gh.</div>
-<p>因此它的速度属于 <span class="tex">T_{gh}G</span>。定义</p>
-<div class="tex">d(L_g)_h(v)
-=
-\left.\frac{d}{dt}\right|_{t=0}g\gamma(t).</div>
-<p>所以，<span class="tex">d(L_g)_h(v)</span> 就是把表示 <span class="tex">v</span> 的曲线整体左乘 <span class="tex">g</span> 后得到的速度。</p>
-<p>这不是近似说法，而是微分的严格定义。</p>
-<h3>左不变向量场的定义</h3>
-<p>一个向量场 <span class="tex">X</span> 称为<strong>左不变向量场</strong>，如果对所有</p>
-<div class="tex">g,h\in G</div>
-<p>都有</p>
-<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
-<p>这就是左不变的完整定义。</p>
-<p>左边的意思是：</p>
-<ol>
-<li>在 <span class="tex">h</span> 点取出向量 <span class="tex">X_h</span>；</li>
-<li>用左平移 <span class="tex">L_g</span> 把它从 <span class="tex">T_hG</span> 搬到 <span class="tex">T_{gh}G</span>；</li>
-<li>搬过去之后，恰好等于向量场本身在 <span class="tex">gh</span> 点的取值 <span class="tex">X_{gh}</span>。</li>
-</ol>
-<p>可以用图表示：</p>
-<div class="tex">\begin{array}{ccc}
-h &amp; \xrightarrow{\quad L_g\quad} &amp; gh\\[4pt]
-X_h\in T_hG
-&amp;
-\xrightarrow{\quad d(L_g)_h\quad}
-&amp;
-X_{gh}\in T_{gh}G.
-\end{array}</div>
-<p>所以“左不变”不是说</p>
-<div class="tex">X_h=X_{gh},</div>
-<p>因为二者属于不同切空间。</p>
-<p>它真正表示的是</p>
-<div class="tex">\boxed{
-X_{gh}\text{ 是 }X_h\text{ 经左平移自然搬运后的结果。}
-}</div>
-<h3>为什么只要知道单位元处的向量就够了</h3>
-<p>设李群单位元为 <span class="tex">e</span>。</p>
-<p>左不变条件是</p>
-<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
-<p>现在令</p>
-<div class="tex">h=e.</div>
-<p>由于</p>
-<div class="tex">ge=g,</div>
-<p>得到</p>
-<div class="tex">d(L_g)_e(X_e)=X_g.</div>
-<p>因此，对任意 <span class="tex">g\in G</span>，</p>
-<div class="tex">\boxed{
-X_g=d(L_g)_e(X_e).
-}</div>
-<p>这说明整个左不变向量场完全由单位元处的一个向量</p>
-<div class="tex">X_e\in T_eG</div>
-<p>决定。</p>
-<p>假如记</p>
-<div class="tex">v=X_e,</div>
-<p>那么</p>
-<div class="tex">\boxed{
-X_g=d(L_g)_e(v).
-}</div>
-<p>这就是从单位元处的切向量构造左不变向量场的公式。</p>
-<p>注意对象之间的层次：</p>
-<div class="tex">v\in T_eG</div>
-<p>是一个切向量，而</p>
-<div class="tex">X:G\to TG</div>
-<p>是一个向量场。</p>
-<p>它们不是同一个对象，但 <span class="tex">v</span> 唯一决定 <span class="tex">X</span>。</p>
-<p>更准确地说：</p>
-<div class="tex">v
-\longmapsto
-X^v,</div>
-<p>其中</p>
-<div class="tex">X^v_g=d(L_g)_e(v).</div>
-<p>所以此前的说法</p>
-<div class="tex">T_eG\cong
-\{\text{左不变向量场}\}</div>
-<p>表示两个向量空间之间存在自然的一一对应，不是说它们的元素在集合意义下完全相同。</p>
-<h3>为什么由这个公式构造出的向量场一定左不变</h3>
-<p>给定</p>
-<div class="tex">v\in T_eG,</div>
-<p>定义</p>
-<div class="tex">X^v_h=d(L_h)_e(v).</div>
-<p>我们证明它左不变。</p>
-<p>需要证明：对任意 <span class="tex">g,h\in G</span>，</p>
-<div class="tex">d(L_g)_h(X^v_h)=X^v_{gh}.</div>
-<p>根据定义，</p>
-<div class="tex">X^v_h=d(L_h)_e(v).</div>
-<p>所以</p>
-<div class="tex">d(L_g)_h(X^v_h)
-=
-d(L_g)_h\bigl(d(L_h)_e(v)\bigr).</div>
-<p>注意左平移满足</p>
-<div class="tex">L_g\circ L_h=L_{gh},</div>
-<p>因为对任意 <span class="tex">k\in G</span>，</p>
-<div class="tex">(L_g\circ L_h)(k)
-=
-L_g(hk)
-=
-g(hk)
-=
-(gh)k
-=
-L_{gh}(k).</div>
-<p>由链式法则，</p>
-<div class="tex">d(L_g)_h\circ d(L_h)_e
-=
-d(L_g\circ L_h)_e
-=
-d(L_{gh})_e.</div>
-<p>于是</p>
-<div class="tex">d(L_g)_h(X^v_h)
-=
-d(L_{gh})_e(v)
-=
-X^v_{gh}.</div>
-<p>所以 <span class="tex">X^v</span> 确实是左不变向量场。</p>
-<h3>一一对应的完整证明</h3>
-<p>定义映射</p>
-<div class="tex">\Phi:T_eG
-\longrightarrow
-\{\text{左不变向量场}\}</div>
-<p>为</p>
-<div class="tex">\Phi(v)=X^v,
-\qquad
-X^v_g=d(L_g)_e(v).</div>
-<p>反方向定义</p>
-<div class="tex">\Psi:
-\{\text{左不变向量场}\}
-\longrightarrow T_eG</div>
-<p>为</p>
-<div class="tex">\Psi(X)=X_e.</div>
+<p><strong>怎样验证两个方向确实互逆？</strong> 有时也把 <span class="tex">\mathcal L(v)</span> 写作 <span class="tex">X^v</span>，把 <span class="tex">\mathcal L,\mathcal L^{-1}</span> 分别记作 <span class="tex">\Phi,\Psi</span>。这里沿用本节记号逐点计算。</p>
 <p>先计算</p>
-<div class="tex">\Psi(\Phi(v))
+<div class="tex">\mathcal L^{-1}(\mathcal L(v))
 =
-X^v_e.</div>
+X_v(e_G).</div>
 <p>根据定义，</p>
-<div class="tex">X^v_e=d(L_e)_e(v).</div>
+<div class="tex">X_v(e_G)=d(L_{e_G})_{e_G}(v).</div>
 <p>但</p>
-<div class="tex">L_e=\operatorname{id}_G,</div>
+<div class="tex">L_{e_G}=\operatorname{id}_G,</div>
 <p>所以</p>
-<div class="tex">d(L_e)_e=\operatorname{id}_{T_eG}.</div>
+<div class="tex">d(L_{e_G})_{e_G}=\operatorname{id}_{T_{e_G}G}.</div>
 <p>因此</p>
-<div class="tex">X^v_e=v.</div>
+<div class="tex">X_v(e_G)=v.</div>
 <p>即</p>
-<div class="tex">\Psi\circ\Phi=\operatorname{id}_{T_eG}.</div>
+<div class="tex">\mathcal L^{-1}\circ\mathcal L=\operatorname{id}_{T_{e_G}G}.</div>
 <p>反过来，设 <span class="tex">X</span> 是左不变向量场，则</p>
-<div class="tex">\Phi(\Psi(X))_g
+<div class="tex">\mathcal L(\mathcal L^{-1}(X))(g)
 =
-d(L_g)_e(X_e).</div>
+d(L_g)_{e_G}(X(e_G)).</div>
 <p>由于 <span class="tex">X</span> 左不变，</p>
-<div class="tex">d(L_g)_e(X_e)=X_g.</div>
+<div class="tex">d(L_g)_{e_G}(X(e_G))=X(g).</div>
 <p>因此</p>
-<div class="tex">\Phi(\Psi(X))=X.</div>
+<div class="tex">\mathcal L(\mathcal L^{-1}(X))=X.</div>
 <p>所以</p>
-<div class="tex">\Phi\circ\Psi
+<div class="tex">\mathcal L\circ\mathcal L^{-1}
 =
 \operatorname{id}.</div>
 <p>最终得到自然的一一对应：</p>
 <div class="tex">\boxed{
-T_eG
+T_{e_G}G
 \cong
 \mathfrak X_L(G)
 }</div>
 <p>其中 <span class="tex">\mathfrak X_L(G)</span> 表示 <span class="tex">G</span> 上所有左不变向量场组成的向量空间。</p>
-<h3>最简单的例子：加法李群 <span class="tex">\mathbb R^n</span></h3>
-<p>把 <span class="tex">\mathbb R^n</span> 看成加法群：</p>
-<div class="tex">x\cdot y=x+y.</div>
-<p>左平移为</p>
-<div class="tex">L_a(x)=a+x.</div>
-<p>它的微分是恒等线性映射：</p>
-<div class="tex">d(L_a)_x(v)=v.</div>
-<p>因此左不变条件变成</p>
-<div class="tex">X_{a+x}=X_x.</div>
-<p>由于 <span class="tex">a,x</span> 任意，这意味着 <span class="tex">X</span> 在所有点取值都相同。</p>
-<p>例如固定</p>
-<div class="tex">v=(2,-1)\in T_0\mathbb R^2,</div>
-<p>对应的左不变向量场是</p>
-<div class="tex">X_{(x,y)}=(2,-1).</div>
-<p>这就是普通意义下的常向量场。</p>
-<p>因此，左不变向量场是李群中“常向量场”的推广。</p>
-<p>但是一般李群不是向量空间，不同点处的切向量不能直接比较，所以“常”必须通过左平移来定义。</p>
+<p>线性来自每个 <span class="tex">d(L_g)_{e_G}</span> 的线性。这个自然同构说明两边的数据能相互恢复，两个集合里的元素仍有不同的类型。</p>
+<p>用这个同构来构造向量场，做法是</p>
+<div class="tex">\boxed{
+\text{先在单位元处选一个方向，再利用左乘把这个方向一致地复制到整个李群。}
+}</div>
+<p>若 <span class="tex">v_1,\ldots,v_n</span> 是 <span class="tex">T_{e_G}G</span> 的一组基，在每点 <span class="tex">g</span> 处同一个线性同构 <span class="tex">d(L_g)_{e_G}</span> 把它们送成一组基。于是 <span class="tex">X_{v_1},\ldots,X_{v_n}</span> 构成整个群的光滑标架。任意光滑场在这个标架下都有光滑系数。若它还左不变，则所有系数就是它在单位元处的系数，都是常数。这给出了另一种检查左不变性的方法。</p>
+<a class="target" id="sec-4"></a>
+<h1>4. 李代数的定义</h1>
+<a class="target" id="sec-4-1"></a>
+<h2>4.1 向量场的李括号</h2>
+<p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">X,Y</span> 是光滑向量场。</p>
+<p>对任意</p>
+<div class="tex">f\in C^\infty(M),</div>
+<p>定义</p>
+<div class="tex">[X,Y](f)
+=
+X(Y(f))-Y(X(f)).</div>
+<p>可以证明 <span class="tex">[X,Y]</span> 仍是光滑向量场。</p>
+<p>为什么两次求导的差还能是一支向量场？用光滑实函数 <span class="tex">f,h</span> 检验。展开 <span class="tex">X(Y(fh))</span> 时，交叉项是 <span class="tex">Y(f)X(h)+X(f)Y(h)</span>。交换 <span class="tex">X,Y</span> 后这两项原样出现，相减得</p>
+<div class="tex">[X,Y](fh)=[X,Y](f)h+f[X,Y](h).</div>
+<p>因而在每一点得到一个导子。在局部坐标 <span class="tex">(x^1,\ldots,x^n)</span> 中，其第 <span class="tex">i</span> 个分量就是 <span class="tex">X(Y(x^i))-Y(X(x^i))</span>，逐项光滑，故确实给出光滑场。</p>
+<p>在仿射群全局图中取 <span class="tex">X=a\,\partial/\partial a</span>、<span class="tex">Y=a\,\partial/\partial b</span>。先算 <span class="tex">X(Y(f))</span>，求导既打在前面的 <span class="tex">a</span> 上，又打在偏导数上。反序时只有后者。混合偏导抵消，留下 <span class="tex">a\,\partial f/\partial b</span>，所以 <span class="tex">[X,Y]=Y</span>。</p>
+<a class="target" id="sec-4-2"></a>
+<h2>4.2 左不变向量场对李括号封闭</h2>
+<p>若 <span class="tex">X,Y</span> 都是 <span class="tex">G</span> 上的左不变向量场，则 <span class="tex">[X,Y]</span> 也是左不变向量场。</p>
+<p>因此左不变向量场构成一个对李括号封闭的向量空间。</p>
+<p>固定 <span class="tex">g\in G</span>，取 <span class="tex">f:G\to\mathbb R</span> 光滑。左不变性和链式法则给出 <span class="tex">X(f\circ L_g)=(Xf)\circ L_g</span>。具体在 <span class="tex">h</span> 处，等式左边是 <span class="tex">df_{gh}(d(L_g)_h(X(h)))</span>，右边是 <span class="tex">df_{gh}(X(gh))</span>。对 <span class="tex">Y</span> 同样成立。将等式连用两次再相减，得到</p>
+<div class="tex">[X,Y](f\circ L_g)=([X,Y]f)\circ L_g .</div>
+<p>这对每个测试函数都成立。特别取目标点附近的坐标函数就能逐一读出速度分量，故 <span class="tex">d(L_g)_h([X,Y](h))=[X,Y](gh)</span>，封闭性得证。</p>
+<a class="target" id="sec-4-3"></a>
+<h2>4.3 李群的李代数</h2>
+<p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。</p>
+<p>定义李群 <span class="tex">G</span> 的李代数的底层向量空间为</p>
+<div class="tex">\operatorname{Lie}(G):=T_{e_G}G.</div>
+<p>取</p>
+<div class="tex">u,v\in \operatorname{Lie}(G).</div>
+<p>令</p>
+<div class="tex">X_u(g)=d(L_g)_{e_G}(u),
+\qquad
+X_v(g)=d(L_g)_{e_G}(v)</div>
+<p>分别为由 <span class="tex">u</span> 与 <span class="tex">v</span> 生成的左不变向量场。</p>
+<p>定义 <span class="tex">\operatorname{Lie}(G)</span> 上的李括号</p>
+<div class="tex">[\cdot,\cdot]_{\operatorname{Lie}(G)}:
+\operatorname{Lie}(G)\times\operatorname{Lie}(G)
+\to
+\operatorname{Lie}(G)</div>
+<p>为</p>
+<div class="tex">[u,v]_{\operatorname{Lie}(G)}
+:=
+[X_u,X_v](e_G).</div>
+<p>因此李群 <span class="tex">G</span> 的李代数是</p>
+<div class="tex">\left(
+\operatorname{Lie}(G),
+[\cdot,\cdot]_{\operatorname{Lie}(G)}
+\right).</div>
+<p>当某一章只讨论一个已经明确给出的李代数时，可以在该章开头直接定义一个局部符号，例如</p>
+<div class="tex">\mathfrak g:=\operatorname{Lie}(G).</div>
+<p>这个符号只在已经明确写出该等式的范围内使用；若同时出现两个李群 <span class="tex">G,H</span>，则直接写 <span class="tex">\operatorname{Lie}(G)</span> 与 <span class="tex">\operatorname{Lie}(H)</span>，避免仅用两个没有所属群信息的单字母符号。</p>
+<p>在第 4.1 节的仿射群中，取 <span class="tex">u,v</span> 为单位元 <span class="tex">(1,0)</span> 处沿两根坐标轴的单位坐标向量。由第 2.3 节的计算，它们分别生成 <span class="tex">a\,\partial/\partial a</span> 与 <span class="tex">a\,\partial/\partial b</span>。于是 <span class="tex">[u,v]_{\operatorname{Lie}(G)}=v</span>。若直接把单位元处的两个数对延拓成常分量场，括号却为零。这指出定义里最要紧的一步，必须先规定怎样把单点数据延拓到邻域，再谈两个求导方向的相互影响。</p>
+<a class="target" id="sec-4-4"></a>
+<h2>4.4 抽象李代数</h2>
+<p>更一般地，一个实李代数是一个实向量空间 <span class="tex">\mathfrak g</span>，配有双线性映射</p>
+<div class="tex">[\cdot,\cdot]:
+\mathfrak g\times\mathfrak g\to\mathfrak g</div>
+<p>满足：</p>
+<a class="target" id="sec-4-4-1"></a>
+<h3>4.4.1 反对称性</h3>
+<div class="tex">[X,Y]=-[Y,X].</div>
+<p>特别地，</p>
+<div class="tex">[X,X]=0.</div>
+<p>在实数域，取 <span class="tex">Y=X</span> 得 <span class="tex">2[X,X]=0</span>，所以 <span class="tex">[X,X]=0</span>。反过来，若每个向量与自己括起来都是零，展开 <span class="tex">[X+Y,X+Y]</span> 就得到反对称性。于是给一组基写括号表时，只需要填对角线上方的部分。例如二维空间以 <span class="tex">u,v</span> 为基，规定 <span class="tex">[u,v]=v</span> 后，由双线性立即算出 <span class="tex">[au+bv,cu+dv]=(ad-bc)v</span>。</p>
+<a class="target" id="sec-4-4-2"></a>
+<h3>4.4.2 Jacobi 恒等式</h3>
+<div class="tex">[X,[Y,Z]]
++
+[Y,[Z,X]]
++
+[Z,[X,Y]]
+=
+0.</div>
+<p>对作用于函数的算子先验证一次。第一项展开为 <span class="tex">XYZ-XZY-YZX+ZYX</span>，这里 <span class="tex">XYZ</span> 表示依次作用于函数，最右边先作用。再将字母循环替换两次，每一种次序都恰好出现两次且符号相反。故三项之和为零。左不变场又对括号封闭，取单位元处的值便给出李群的李代数满足的恒等式。</p>
+<p>反对称性本身还不够。取三维实基 <span class="tex">u,v,w</span>，规定 <span class="tex">[u,v]=u</span>、<span class="tex">[v,w]=v</span>、<span class="tex">[w,u]=w</span>，其余由反对称性和双线性确定。代入 Jacobi 恒等式，三项相加为 <span class="tex">u+v+w</span>，因此这张表不能来自任何李群。</p>
+<a class="target" id="sec-5"></a>
+<h1>5. 矩阵李群与矩阵李代数</h1>
+<a class="target" id="sec-5-1"></a>
+<h2>5.1 环境矩阵空间与切空间之间的具体线性同构</h2>
+<p><span class="tex">M_n(\mathbb R)</span> 是有限维实向量空间。</p>
+<p>固定</p>
+<div class="tex">A\in M_n(\mathbb R).</div>
+<p>定义线性映射</p>
+<div class="tex">\iota_A:
+M_n(\mathbb R)\to T_A M_n(\mathbb R)</div>
+<p>为</p>
+<div class="tex">\iota_A(H)
+=
+\left.\frac{d}{dt}\right|_{t=0}(A+tH).</div>
+<p>这个映射是线性同构。</p>
+<p>因此，当 <span class="tex">G\subseteq M_n(\mathbb R)</span> 是嵌入矩阵李群时，包含映射</p>
+<div class="tex">j:G\hookrightarrow M_n(\mathbb R)</div>
+<p>在 <span class="tex">A\in G</span> 处的微分为</p>
+<div class="tex">dj_A:T_AG\to T_A M_n(\mathbb R).</div>
+<p>若把 <span class="tex">T_AG</span> 中的切向量写成矩阵 <span class="tex">H\in M_n(\mathbb R)</span>，其严格含义是：先使用 <span class="tex">dj_A</span> 把该切向量送入 <span class="tex">T_A M_n(\mathbb R)</span>，再使用 <span class="tex">\iota_A^{-1}</span> 得到矩阵 <span class="tex">H</span>。</p>
+<p>后文每当需要由矩阵表示切向量时，都应由当前公式附近的包含映射和 <span class="tex">\iota_A</span> 说明这一表示，而不是依赖一个永久生效的省略规则。</p>
+<p>若两条矩阵曲线经过同一个 <span class="tex">A</span>，在矩阵元坐标里逐项求导得到相同的数表，它们作为环境曲线就代表同一切向量。由于嵌入的微分 <span class="tex">dj_A</span> 单射，它们在群中也代表同一切向量。这里有个容易混淆的地方。给出环境代表 <span class="tex">H</span>，直线 <span class="tex">A+tH</span> 只用来定义 <span class="tex">\iota_A(H)</span>，它未必留在群中。例如旋转矩阵曲线在单位矩阵处的速度代表可取 <span class="tex">\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span>，相应直线的行列式为 <span class="tex">1+t^2</span>，非零时刻全都离开了旋转群。</p>
+<a class="target" id="sec-5-2"></a>
+<h2>5.2 <span class="tex">GL(n,\mathbb R)</span> 的李代数</h2>
+<p>因为 <span class="tex">GL(n,\mathbb R)</span> 是 <span class="tex">M_n(\mathbb R)</span> 的开子集，</p>
+<div class="tex">T_I GL(n,\mathbb R)\cong M_n(\mathbb R).</div>
+<p>因此</p>
+<div class="tex">\boxed{
+\mathfrak{gl}(n,\mathbb R)
+=
+M_n(\mathbb R)
+}</div>
+<p>在上述标准识别下成立。</p>
+<p>任取 <span class="tex">H\in M_n(\mathbb R)</span>，由于 <span class="tex">t\mapsto\det(I+tH)</span> 连续且在零处等于一，充分小的 <span class="tex">|t|</span> 下曲线留在一般线性群。其初速度经包含映射 <span class="tex">j</span> 的微分再经 <span class="tex">\iota_I^{-1}</span> 恰好读成 <span class="tex">H</span>。这就证明任意矩阵都能出现，包括不可逆的零矩阵。单位矩阵是群里的单位元，零矩阵表示那里的静止速度，两者没有冲突。</p>
+<a class="target" id="sec-5-3"></a>
+<h2>5.3 矩阵群的左不变向量场</h2>
+<p>设 <span class="tex">G</span> 是嵌入矩阵李群，<span class="tex">j</span> 为包含映射。固定单位元处速度 <span class="tex">v</span>，在每个 <span class="tex">A</span> 处用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 读取矩阵代表。令</p>
+<div class="tex">X=\iota_I^{-1}(dj_I(v))\in M_n(\mathbb R).</div>
+<p>对矩阵李群 <span class="tex">G</span>，</p>
+<div class="tex">L_A(B)=AB.</div>
+<p>于是</p>
+<div class="tex">\iota_A^{-1}\bigl(dj_A(d(L_A)_I(v))\bigr)=AX.</div>
+<p>所以对应的左不变向量场 <span class="tex">v^L</span> 用矩阵表示时，记其在 <span class="tex">A</span> 处的代表为 <span class="tex">X^L(A)</span>，便有</p>
+<div class="tex">X^L(A)=AX.</div>
 <h3>矩阵李群 <span class="tex">GL(n,\mathbb R)</span> 的例子</h3>
 <p>取</p>
 <div class="tex">G=GL(n,\mathbb R).</div>
-<p>左平移是</p>
-<div class="tex">L_A(B)=AB.</div>
+<p>对每个 <span class="tex">B\in G</span>，令 <span class="tex">j</span> 是到矩阵空间的包含映射，以 <span class="tex">\iota_B^{-1}\circ dj_B</span> 读取速度的矩阵代表。在目标点 <span class="tex">AB</span> 则使用 <span class="tex">\iota_{AB}^{-1}\circ dj_{AB}</span>。</p>
 <p>因为矩阵乘法对 <span class="tex">B</span> 是线性的，所以</p>
 <div class="tex">d(L_A)_B(H)=AH.</div>
-<p>固定单位元 <span class="tex">I</span> 处的一个切向量，即固定一个矩阵</p>
-<div class="tex">V\in T_IGL(n,\mathbb R)\cong M_n(\mathbb R).</div>
+<p>固定单位元 <span class="tex">I</span> 处的一个切向量，在这个表示中固定矩阵</p>
+<div class="tex">V\in M_n(\mathbb R),\qquad t\mapsto I+tV.</div>
 <p>相应的左不变向量场是</p>
 <div class="tex">X_A=d(L_A)_I(V)=AV.</div>
-<p>所以</p>
-<div class="tex">\boxed{X_A=AV.}</div>
 <p>验证左不变性。对任意 <span class="tex">A,B\in GL(n,\mathbb R)</span>，</p>
 <div class="tex">d(L_A)_B(X_B)
 =
@@ -1058,219 +1153,9 @@ A=
 <p>这不是说每个点的向量都等于 <span class="tex">V</span>，而是说点 <span class="tex">A</span> 处的向量是</p>
 <div class="tex">AV,</div>
 <p>即把单位元处的 <span class="tex">V</span> 通过左乘 <span class="tex">A</span> 搬过去。</p>
-<h3>圆群 <span class="tex">S^1</span> 的例子</h3>
-<p>把圆群写成</p>
-<div class="tex">S^1=\{z\in\mathbb C:|z|=1\},</div>
-<p>群运算是复数乘法。</p>
-<p>单位元是</p>
-<div class="tex">e=1.</div>
-<p>单位元处的切空间是</p>
-<div class="tex">T_1S^1=i\mathbb R.</div>
-<p>选择</p>
-<div class="tex">v=i\alpha</div>
-<p>作为单位元处的切向量。</p>
-<p>对任意 <span class="tex">z\in S^1</span>，左平移为</p>
-<div class="tex">L_z(w)=zw.</div>
-<p>其微分也是乘以 <span class="tex">z</span>，所以</p>
-<div class="tex">X_z=d(L_z)_1(i\alpha)=zi\alpha.</div>
-<p>因此对应的左不变向量场是</p>
-<div class="tex">\boxed{X_z=i\alpha z.}</div>
-<p>若</p>
-<div class="tex">z=e^{i\theta},</div>
-<p>则</p>
-<div class="tex">X_z=i\alpha e^{i\theta}.</div>
-<p>这个向量正好与圆在 <span class="tex">z</span> 点处相切。</p>
-<p>当点 <span class="tex">z</span> 沿圆移动时，向量在平面坐标中不断转动，但相对于圆群自身的乘法结构，它始终是“同一个方向”。</p>
-<p>这正体现了左不变的真正含义：</p>
-<blockquote>
-<p>在外部坐标中看，向量可能不断变化；但经过李群内部的左平移识别后，它是不变的。</p>
-</blockquote>
-<h3>“左不变”究竟不变的是什么</h3>
-<p>严格地说，不变的不是每个点处向量的坐标，而是下面这种关系：</p>
-<div class="tex">X_{gh}=d(L_g)_h(X_h).</div>
-<p>即向量场与所有左平移相容。</p>
-<p>可以把它理解为两个操作顺序得到同样结果：</p>
-<p>第一条路线：</p>
-<div class="tex">h
-\xrightarrow{X}
-X_h
-\xrightarrow{d(L_g)_h}
-d(L_g)_h(X_h).</div>
-<p>第二条路线：</p>
-<div class="tex">h
-\xrightarrow{L_g}
-gh
-\xrightarrow{X}
-X_{gh}.</div>
-<p>左不变要求两条路线结果相同：</p>
-<div class="tex">d(L_g)_h(X_h)=X_{gh}.</div>
-<p>也可以写成映射关系</p>
-<div class="tex">X\circ L_g
-=
-dL_g\circ X,</div>
-<p>不过这里右边的 <span class="tex">dL_g</span> 是左平移在整个切丛上的诱导映射。</p>
-<h3>为什么叫“左”不变，而不是简单叫不变</h3>
-<p>因为这里使用的是左平移</p>
-<div class="tex">L_g(h)=gh.</div>
-<p>也可以定义右平移</p>
-<div class="tex">R_g(h)=hg.</div>
-<p>右不变向量场满足</p>
-<div class="tex">d(R_g)_h(X_h)=X_{hg}.</div>
-<p>一般非交换李群中，左不变和右不变是不同的概念。</p>
-<p>例如在矩阵李群中：</p>
-<p>左不变向量场的形式是</p>
-<div class="tex">X_A=AV,</div>
-<p>右不变向量场的形式是</p>
-<div class="tex">Y_A=VA.</div>
-<p>由于一般</p>
-<div class="tex">AV\neq VA,</div>
-<p>所以左不变向量场与右不变向量场一般不同。</p>
-<p>在交换李群中，例如 <span class="tex">\mathbb R^n</span> 或 <span class="tex">S^1</span>，左乘和右乘相同，因此左不变与右不变也相同。</p>
-<h3>左不变向量场为什么重要</h3>
-<p>一般流形上，每个点的切空间相互独立，没有天然方法把 <span class="tex">T_hG</span> 与 <span class="tex">T_kG</span> 直接识别。</p>
-<p>但在李群上，左平移给出了自然的线性同构</p>
-<div class="tex">d(L_{kh^{-1}})_h:T_hG\longrightarrow T_kG,</div>
-<p>因为</p>
-<div class="tex">L_{kh^{-1}}(h)=kh^{-1}h=k.</div>
-<p>因此，李群的群结构把所有切空间统一地联系起来。</p>
-<p>特别地，对每个 <span class="tex">g\in G</span>，</p>
-<div class="tex">d(L_{g^{-1}})_g:T_gG\longrightarrow T_eG</div>
-<p>把 <span class="tex">g</span> 点的切向量拉回单位元处。</p>
-<p>所以可以把整个李群上的几何信息，搬回固定的向量空间 <span class="tex">T_eG</span> 中研究。</p>
-<p>这正是李代数出现的根本原因：</p>
-<div class="tex">\mathfrak g:=T_eG.</div>
-<p>单位元处的一个向量 <span class="tex">v\in\mathfrak g</span>，通过</p>
-<div class="tex">X^v_g=d(L_g)_e(v)</div>
-<p>扩张成整个李群上的左不变向量场。</p>
-<p>然后可以对左不变向量场取向量场括号：</p>
-<div class="tex">[X^u,X^v],</div>
-<p>它仍然是左不变向量场，因此又由单位元处的某个向量决定。于是定义李代数括号</p>
-<div class="tex">[u,v]
-:=
-[X^u,X^v]_e.</div>
-<h4>最核心的理解</h4>
-<p>左不变向量场可以浓缩为一句话：</p>
-<div class="tex">\boxed{
-\text{先在单位元处选一个方向，再利用左乘把这个方向一致地复制到整个李群。}
-}</div>
-<p>这里的“复制”不是把同一个向量原封不动放到所有点，因为不同点处的切空间不同；而是通过</p>
-<div class="tex">d(L_g)_e:T_eG\to T_gG</div>
-<p>把单位元处的向量自然地搬到 <span class="tex">g</span> 点。</p>
-<p>因此：</p>
-<div class="tex">\boxed{
-X_g=d(L_g)_e(v)
-}</div>
-<p>是理解左不变向量场最核心的公式。</p>
-<a class="target" id="sec-4"></a>
-<h1>4. 李代数的定义</h1>
-<a class="target" id="sec-4-1"></a>
-<h2>4.1 向量场的李括号</h2>
-<p>设 <span class="tex">M</span> 是光滑流形，<span class="tex">X,Y</span> 是光滑向量场。</p>
-<p>对任意</p>
-<div class="tex">f\in C^\infty(M),</div>
-<p>定义</p>
-<div class="tex">[X,Y](f)
-=
-X(Y(f))-Y(X(f)).</div>
-<p>可以证明 <span class="tex">[X,Y]</span> 仍是光滑向量场。</p>
-<a class="target" id="sec-4-2"></a>
-<h2>4.2 左不变向量场对李括号封闭</h2>
-<p>若 <span class="tex">X,Y</span> 都是 <span class="tex">G</span> 上的左不变向量场，则 <span class="tex">[X,Y]</span> 也是左不变向量场。</p>
-<p>因此左不变向量场构成一个对李括号封闭的向量空间。</p>
-<a class="target" id="sec-4-3"></a>
-<h2>4.3 李群的李代数</h2>
-<p>设 <span class="tex">G</span> 是李群，<span class="tex">e_G\in G</span> 是单位元。</p>
-<p>定义李群 <span class="tex">G</span> 的李代数的底层向量空间为</p>
-<div class="tex">\operatorname{Lie}(G):=T_{e_G}G.</div>
-<p>取</p>
-<div class="tex">u,v\in \operatorname{Lie}(G).</div>
-<p>令</p>
-<div class="tex">X_u(g)=d(L_g)_{e_G}(u),
-\qquad
-X_v(g)=d(L_g)_{e_G}(v)</div>
-<p>分别为由 <span class="tex">u</span> 与 <span class="tex">v</span> 生成的左不变向量场。</p>
-<p>定义 <span class="tex">\operatorname{Lie}(G)</span> 上的李括号</p>
-<div class="tex">[\cdot,\cdot]_{\operatorname{Lie}(G)}:
-\operatorname{Lie}(G)\times\operatorname{Lie}(G)
-\to
-\operatorname{Lie}(G)</div>
-<p>为</p>
-<div class="tex">[u,v]_{\operatorname{Lie}(G)}
-:=
-[X_u,X_v](e_G).</div>
-<p>因此李群 <span class="tex">G</span> 的李代数是</p>
-<div class="tex">\left(
-\operatorname{Lie}(G),
-[\cdot,\cdot]_{\operatorname{Lie}(G)}
-\right).</div>
-<p>当某一章只讨论一个已经明确给出的李代数时，可以在该章开头直接定义一个局部符号，例如</p>
-<div class="tex">\mathfrak g:=\operatorname{Lie}(G).</div>
-<p>这个符号只在已经明确写出该等式的范围内使用；若同时出现两个李群 <span class="tex">G,H</span>，则直接写 <span class="tex">\operatorname{Lie}(G)</span> 与 <span class="tex">\operatorname{Lie}(H)</span>，避免仅用两个没有所属群信息的单字母符号。</p>
-<a class="target" id="sec-4-4"></a>
-<h2>4.4 抽象李代数</h2>
-<p>更一般地，一个实李代数是一个实向量空间 <span class="tex">\mathfrak g</span>，配有双线性映射</p>
-<div class="tex">[\cdot,\cdot]:
-\mathfrak g\times\mathfrak g\to\mathfrak g</div>
-<p>满足：</p>
-<a class="target" id="sec-4-4-1"></a>
-<h3>4.4.1 反对称性</h3>
-<div class="tex">[X,Y]=-[Y,X].</div>
-<p>特别地，</p>
-<div class="tex">[X,X]=0.</div>
-<a class="target" id="sec-4-4-2"></a>
-<h3>4.4.2 Jacobi 恒等式</h3>
-<div class="tex">[X,[Y,Z]]
-+
-[Y,[Z,X]]
-+
-[Z,[X,Y]]
-=
-0.</div>
-<a class="target" id="sec-5"></a>
-<h1>5. 矩阵李群与矩阵李代数</h1>
-<a class="target" id="sec-5-1"></a>
-<h2>5.1 环境矩阵空间与切空间之间的具体线性同构</h2>
-<p><span class="tex">M_n(\mathbb R)</span> 是有限维实向量空间。</p>
-<p>固定</p>
-<div class="tex">A\in M_n(\mathbb R).</div>
-<p>定义线性映射</p>
-<div class="tex">\iota_A:
-M_n(\mathbb R)\to T_A M_n(\mathbb R)</div>
-<p>为</p>
-<div class="tex">\iota_A(H)
-=
-\left.\frac{d}{dt}\right|_{t=0}(A+tH).</div>
-<p>这个映射是线性同构。</p>
-<p>因此，当 <span class="tex">G\subseteq M_n(\mathbb R)</span> 是嵌入矩阵李群时，包含映射</p>
-<div class="tex">j:G\hookrightarrow M_n(\mathbb R)</div>
-<p>在 <span class="tex">A\in G</span> 处的微分为</p>
-<div class="tex">dj_A:T_AG\to T_A M_n(\mathbb R).</div>
-<p>若把 <span class="tex">T_AG</span> 中的切向量写成矩阵 <span class="tex">H\in M_n(\mathbb R)</span>，其严格含义是：先使用 <span class="tex">dj_A</span> 把该切向量送入 <span class="tex">T_A M_n(\mathbb R)</span>，再使用 <span class="tex">\iota_A^{-1}</span> 得到矩阵 <span class="tex">H</span>。</p>
-<p>后文每当需要由矩阵表示切向量时，都应由当前公式附近的包含映射和 <span class="tex">\iota_A</span> 说明这一表示，而不是依赖一个永久生效的省略规则。</p>
-<a class="target" id="sec-5-2"></a>
-<h2>5.2 <span class="tex">GL(n,\mathbb R)</span> 的李代数</h2>
-<p>因为 <span class="tex">GL(n,\mathbb R)</span> 是 <span class="tex">M_n(\mathbb R)</span> 的开子集，</p>
-<div class="tex">T_I GL(n,\mathbb R)\cong M_n(\mathbb R).</div>
-<p>因此</p>
-<div class="tex">\boxed{
-\mathfrak{gl}(n,\mathbb R)
-=
-M_n(\mathbb R)
-}</div>
-<p>在上述标准识别下成立。</p>
-<a class="target" id="sec-5-3"></a>
-<h2>5.3 矩阵群的左不变向量场</h2>
-<p>固定</p>
-<div class="tex">X\in T_I G\subseteq M_n(\mathbb R).</div>
-<p>对矩阵李群 <span class="tex">G</span>，</p>
-<div class="tex">L_A(B)=AB.</div>
-<p>于是</p>
-<div class="tex">d(L_A)_I(X)=AX.</div>
-<p>所以对应的左不变向量场为</p>
-<div class="tex">X^L(A)=AX.</div>
 <a class="target" id="sec-5-4"></a>
 <h2>5.4 矩阵李括号</h2>
-<p>对</p>
+<p>设 <span class="tex">G</span> 是嵌入矩阵李群，<span class="tex">j</span> 是包含映射。这里 <span class="tex">\mathfrak g</span> 表示 <span class="tex">\operatorname{Lie}(G)</span> 经 <span class="tex">\iota_I^{-1}\circ dj_I</span> 得到的矩阵空间，各场在 <span class="tex">A</span> 处用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 表示。对</p>
 <div class="tex">X,Y\in\mathfrak g\subseteq M_n(\mathbb R),</div>
 <p>相应左不变向量场满足</p>
 <div class="tex">X^L(A)=AX,
@@ -1297,6 +1182,8 @@ A(XY-YX).
 [X,Y]=XY-YX
 }</div>
 <p>是矩阵李代数的李括号。</p>
+<p>在矩阵元坐标里，<span class="tex">Y^L</span> 的代表是 <span class="tex">A\mapsto AY</span>，所以沿 <span class="tex">X^L</span> 求它的变化得到 <span class="tex">(AX)Y</span>。反序得到 <span class="tex">(AY)X</span>。在每个 <span class="tex">A</span> 处均用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 读取速度，<span class="tex">j</span> 是群到矩阵空间的包含映射。相减后能提出左因子 <span class="tex">A</span>，这再次验证了括号是左不变场。</p>
+<p>记 <span class="tex">E_{ij}</span> 是仅第 <span class="tex">i</span> 行第 <span class="tex">j</span> 列为一、其余为零的矩阵。乘积 <span class="tex">E_{ij}E_{kl}</span> 在 <span class="tex">j=k</span> 时等于 <span class="tex">E_{il}</span>，否则为零。于是二阶矩阵中 <span class="tex">[E_{12},E_{21}]=E_{11}-E_{22}</span>。两支只含非对角元的速度，括号竟能得到纯对角方向。</p>
 <hr>
 <a class="target" id="sec-6"></a>
 <h1>6. 典型矩阵李群的李代数</h1>
@@ -1324,6 +1211,9 @@ A(XY-YX).
 =
 \{X\in M_n(\mathbb R):\operatorname{tr}X=0\}.
 }</div>
+<p>上面只证明了每条允许曲线的速度迹为零。先看行列式的导数。按列展开 <span class="tex">\det(I+tX)</span>，一次项恰从某一列取 <span class="tex">tX</span>、其余列取标准基。第 <span class="tex">j</span> 列的贡献为 <span class="tex">tX_{jj}</span>，相加给出迹。若 <span class="tex">\operatorname{tr}X=0</span>，在零附近行列式为正，令</p>
+<div class="tex">\gamma(t)=(\det(I+tX))^{-1/n}(I+tX).</div>
+<p>标量乘在全部 <span class="tex">n</span> 列上，故行列式恰为一。前面标量在零处的导数为 <span class="tex">-\operatorname{tr}X/n=0</span>，因而 <span class="tex">\gamma'(0)</span> 经 <span class="tex">\iota_I^{-1}\circ dj_I</span> 读成 <span class="tex">X</span>，其中 <span class="tex">j</span> 是特殊线性群的包含映射。充分性也证明了。举例说，<span class="tex">X=\operatorname{diag}(1,-1)</span> 的直线行列式是 <span class="tex">1-t^2</span>，需要上述校正才始终留在群内。</p>
 <a class="target" id="sec-6-2"></a>
 <h2>6.2 正交群与特殊正交群</h2>
 <p>定义</p>
@@ -1348,6 +1238,7 @@ A(XY-YX).
 =
 \{X\in M_n(\mathbb R):X^T=-X\}.
 }</div>
+<p>反过来给定 <span class="tex">X^T=-X</span>，令 <span class="tex">B(t)=I-tX/2</span>、<span class="tex">C(t)=I+tX/2</span>。两者在零附近可逆，互为转置且可交换。于是 <span class="tex">\gamma(t)=C(t)B(t)^{-1}</span> 的转置等于自身的逆，行列式由连续性和初值一保持为一。对 <span class="tex">\gamma(t)B(t)=C(t)</span> 在零点求导，得到速度的矩阵代表 <span class="tex">X/2+X/2=X</span>。这里用 <span class="tex">j:SO(n)\hookrightarrow M_n(\mathbb R)</span> 和 <span class="tex">\iota_I^{-1}\circ dj_I</span> 读取速度。这些曲线也在 <span class="tex">O(n)</span> 内，所以两个群的李代数相同。反射所在的另一支不会在单位元附近出现。</p>
 <a class="target" id="sec-6-3"></a>
 <h2>6.3 <span class="tex">SO(2)</span></h2>
 <p>所有 <span class="tex">2\times2</span> 反对称矩阵都形如</p>
@@ -1377,6 +1268,7 @@ A(XY-YX).
 \qquad
 R'(0)=J.</div>
 <p>因此 <span class="tex">J</span> 是单位旋转处的一个切向量。</p>
+<p>将 <span class="tex">t</span> 换成 <span class="tex">\omega t</span>，则 <span class="tex">R(\omega t)</span> 在零处的速度经包含映射的微分与 <span class="tex">\iota_I^{-1}</span> 读成 <span class="tex">\omega J</span>。对平面点 <span class="tex">(x,y)</span>，转动造成的初速度为 <span class="tex">(-\omega y,\omega x)</span>，和半径向量的点积为零。点 <span class="tex">(2,0)</span> 的速率是点 <span class="tex">(1,0)</span> 的两倍，角速度却相同。由此可见用一个实参数表示整张平面的转动时，参数记录的是角速度。</p>
 <hr>
 <a class="target" id="sec-7"></a>
 <h1>7. 一参数子群</h1>
@@ -1392,6 +1284,7 @@ R'(0)=J.</div>
 <p>这个结论也可以直接由</p>
 <div class="tex">\gamma(0)=\gamma(0+0)=\gamma(0)^2</div>
 <p>以及群中的消去律得到。</p>
+<p>想象把时间轴平移 <span class="tex">s</span>。等式要求此后每一段运动都可以由从零开始的同一段运动左乘 <span class="tex">\gamma(s)</span> 得到。它还给出 <span class="tex">\gamma(-t)=\gamma(t)^{-1}</span>。更重要的是 <span class="tex">\gamma(s)\gamma(t)=\gamma(s+t)=\gamma(t+s)=\gamma(t)\gamma(s)</span>，所以即使环境群不交换，一条一参数子群内的元素也彼此交换。若将二维旋转曲线改成 <span class="tex">R(t^2)</span>，虽然它仍经过单位元，却不满足时间相加律。例如 <span class="tex">s=t=1</span> 时两边旋转角分别是四和二弧度。</p>
 <a class="target" id="sec-7-2"></a>
 <h2>7.2 一参数子群由初速度决定</h2>
 <p>设</p>
@@ -1415,6 +1308,15 @@ d(L_{\gamma(t)})_{e_G}(X).</div>
 <p>由常微分方程解的唯一性，一参数子群由其初速度</p>
 <div class="tex">\gamma'(0)\in T_{e_G}G</div>
 <p>唯一确定。</p>
+<p>在第 1.1 节的仿射群坐标中写 <span class="tex">\gamma(t)=(a(t),b(t))</span>，初速度分量为 <span class="tex">(u,v)</span>。由左平移的微分，</p>
+<div class="tex">a'(t)=u a(t),\qquad b'(t)=v a(t),\qquad a(0)=1,\quad b(0)=0.</div>
+<p>先解第一式，再将它代入第二式积分，得到</p>
+<div class="tex">\gamma(t)=
+\begin{cases}
+(e^{ut},v(e^{ut}-1)/u),&amp;u\ne0,\\
+(1,vt),&amp;u=0 .
+\end{cases}</div>
+<p>容易误写成 <span class="tex">(e^{ut},vt)</span>。把这个猜想代回乘法，第二分量应有 <span class="tex">v(s+t)=vs+e^{us}vt</span>，通常不成立。放大运动会改变后续平移的尺度，这正是第二式中出现 <span class="tex">a(t)</span> 的原因。</p>
 <a class="target" id="sec-8"></a>
 <h1>8. 指数映射</h1>
 <a class="target" id="sec-8-1"></a>
@@ -1432,6 +1334,7 @@ d(L_{\gamma(t)})_{e_G}(X).</div>
 <div class="tex">\exp_G(X):=\gamma_X(1).</div>
 <p>本文件在涉及李群指数映射时保留群下标 <span class="tex">G</span>；若同时出现另一个李群 <span class="tex">H</span>，它的指数映射写作</p>
 <div class="tex">\exp_H:T_{e_H}H\to H.</div>
+<p>先补上存在性的思路。给定 <span class="tex">X\in T_{e_G}G</span>，从 <span class="tex">e_G</span> 出发求左不变场 <span class="tex">X^L</span> 的局部积分曲线 <span class="tex">c</span>。对固定 <span class="tex">s</span>，<span class="tex">t\mapsto c(s)c(t)</span> 由左不变性仍是积分曲线，且在零时经过 <span class="tex">c(s)</span>，所以和 <span class="tex">t\mapsto c(s+t)</span> 在共同的零附近相同。若从单位元能解到 <span class="tex">|t|&lt;\delta</span>，左乘任意初始点就能从该点解同样长的时间。每次往前走 <span class="tex">\delta/2</span>，从新点重复，靠唯一性粘接。负方向同理。于是得到全时间解，时间相加律也由唯一性在全实轴成立。选时刻一取值，就是让初速度同时记录方向和运动的快慢。</p>
 <a class="target" id="sec-8-2"></a>
 <h2>8.2 一参数子群与指数映射</h2>
 <p>设</p>
@@ -1455,6 +1358,8 @@ d(L_{\gamma(t)})_{e_G}(X).</div>
 <div class="tex">\exp_G(X+Y)
 =
 \exp_G(X)\exp_G(Y).</div>
+<p>将时间改成 <span class="tex">s\mapsto ts</span>，曲线 <span class="tex">s\mapsto\gamma_X(ts)</span> 仍满足相加律，初速度变成 <span class="tex">tX</span>。由唯一性它就是 <span class="tex">\gamma_{tX}</span>，在 <span class="tex">s=1</span> 取值便得到正文公式。注意 <span class="tex">t=0</span> 给常值曲线，<span class="tex">t&lt;0</span> 给反向运动。</p>
+<p>在仿射群中取单位元处坐标分量分别为 <span class="tex">(1,0),(0,1)</span> 的 <span class="tex">X,Y</span>。第 7.2 节给出 <span class="tex">\exp_G(X+Y)=(e,e-1)</span>，而 <span class="tex">\exp_G(X)\exp_G(Y)=(e,e)</span>，反序则为 <span class="tex">(e,1)</span>。这里 <span class="tex">e</span> 为自然对数的底。把两种初速度合在一起持续作用一秒，与让它们分先后各作用一秒，得到三个不同结果。</p>
 <a class="target" id="sec-8-3"></a>
 <h2>8.3 指数映射在原点处的微分</h2>
 <p>指数映射</p>
@@ -1485,6 +1390,7 @@ T_0(T_{e_G}G),
 <div class="tex">\left.\exp_G\right|_U:U\to V</div>
 <p>是微分同胚。</p>
 <p>这个结论是局部结论，不推出 <span class="tex">\exp_G</span> 在整个 <span class="tex">T_{e_G}G</span> 上是单射或满射。</p>
+<p>对固定 <span class="tex">X\in T_{e_G}G</span>，曲线 <span class="tex">s\mapsto sX</span> 在零点的速度属于 <span class="tex">T_0(T_{e_G}G)</span>。将它送入指数映射后得到 <span class="tex">\gamma_X(s)</span>，零时速度就是 <span class="tex">X</span>。每个输入都可用这种直线的速度表示，因此微分可逆。逆函数定理给出的反解只在小邻域里唯一。圆群上 <span class="tex">t\mapsto e^{it}</span> 在 <span class="tex">(-\pi,\pi)</span> 中可以用辐角反解，若把区间扩大到同时含有零和 <span class="tex">2\pi</span>，两者都送到一，再也不能唯一反解。</p>
 <a class="target" id="sec-9"></a>
 <h1>9. 矩阵指数</h1>
 <a class="target" id="sec-9-1"></a>
@@ -1496,6 +1402,9 @@ T_0(T_{e_G}G),
 =
 \sum_{k=0}^{\infty}\frac{X^k}{k!}.</div>
 <p>该级数在任意矩阵范数下绝对收敛。</p>
+<p>取一个次乘性矩阵范数（即 <span class="tex">\|AB\|\le\|A\|\|B\|</span>），正次数项满足 <span class="tex">\|X^k\|\le\|X\|^k</span>，与实数指数级数比较就得绝对收敛。有限维空间的范数等价，所以结论与所选范数无关。对 <span class="tex">|t|\le T</span>，截断 <span class="tex">e^{tX}</span> 到 <span class="tex">m</span> 次，余项范数至多为</p>
+<div class="tex">e^{T\|X\|}\frac{(T\|X\|)^{m+1}}{(m+1)!}.</div>
+<p>这是从尾和提出第一项，再用 <span class="tex">(m+1+j)!\ge(m+1)!j!</span> 得到的。若 <span class="tex">X=E_{12}</span> 是二阶矩阵单位，<span class="tex">X^2=0</span>，此时 <span class="tex">e^{tX}=I+tX</span> 精确成立。</p>
 <a class="target" id="sec-9-2"></a>
 <h2>9.2 矩阵指数产生一参数子群</h2>
 <p>固定 <span class="tex">X</span>。</p>
@@ -1511,6 +1420,7 @@ T_0(T_{e_G}G),
 \exp_G(X)=e^X
 }</div>
 <p>只要 <span class="tex">X\in\mathfrak g</span>。</p>
+<p>在有界时间区间中，逐项求导后的级数同样被收敛的数项级数一致控制，所以 <span class="tex">\frac{d}{dt}e^{tX}=e^{tX}X=Xe^{tX}</span>。将 <span class="tex">s=-t</span> 代入乘法等式可见它始终可逆。对嵌入矩阵李群 <span class="tex">G</span>，取 <span class="tex">v\in T_IG</span>，用包含映射 <span class="tex">j</span> 和 <span class="tex">\iota_I^{-1}\circ dj_I</span> 取得矩阵 <span class="tex">X</span>。将群内的一参数子群 <span class="tex">\gamma_v</span> 看成矩阵曲线后，它也解 <span class="tex">A'(t)=A(t)X,\ A(0)=I</span>。矩阵方程解唯一，故 <span class="tex">j(\gamma_v(t))=e^{tX}</span>。这就证明级数算出的曲线全程留在指定群中。</p>
 <a class="target" id="sec-9-3"></a>
 <h2>9.3 <span class="tex">SO(2)</span> 的指数</h2>
 <p>取</p>
@@ -1546,6 +1456,7 @@ e^{tJ}
 \sin t&amp;\cos t
 \end{pmatrix}.
 }</div>
+<p>计算 <span class="tex">e^{t\omega J}</span> 只需在公式中把 <span class="tex">t</span> 换成 <span class="tex">\omega t</span>。当 <span class="tex">\omega\ne0</span>，回到单位矩阵的充要条件是 <span class="tex">\omega t\in2\pi\mathbb Z</span>，最小正周期为 <span class="tex">2\pi/|\omega|</span>。给定一个转角为 <span class="tex">\theta</span> 的旋转，全部反对称对数恰为 <span class="tex">(\theta+2k\pi)J</span>，<span class="tex">k\in\mathbb Z</span>，因为第 6.3 节已穷尽所有二阶反对称矩阵。</p>
 <hr>
 <a class="target" id="sec-10"></a>
 <h1>10. “无穷小方向”和“生成元”的严格含义</h1>
@@ -1555,6 +1466,7 @@ e^{tJ}
 <div class="tex">v\in T_pM</div>
 <p>都可以称为点 <span class="tex">p</span> 处的无穷小方向，因为它由经过 <span class="tex">p</span> 的曲线的一阶速度定义。</p>
 <p>因此“无穷小方向”并不是李代数专有的概念。</p>
+<p>在平面中取两条曲线 <span class="tex">c(t)=(t,0)</span> 和 <span class="tex">d(t)=(t,t^2)</span>。它们经过同一个原点，初速度都由 <span class="tex">(1,0)</span> 表示，二阶变化却不同。因此指定初速度并未指定未来轨迹。若把平面看成加法群，<span class="tex">c</span> 满足时间相加律，<span class="tex">d</span> 的第二分量多出 <span class="tex">2st</span>，只有前者符合一参数子群的要求。</p>
 <a class="target" id="sec-10-2"></a>
 <h2>10.2 李代数元素为什么更特殊</h2>
 <p>李代数元素</p>
@@ -1569,6 +1481,7 @@ e^{tJ}
 <li>一条全局定义的一参数群运动。</li>
 </ol>
 <p>所以称其为“无穷小生成元”。</p>
+<p>为什么还要区分场和曲线？固定 <span class="tex">X\in T_{e_G}G</span>，从任意 <span class="tex">g\in G</span> 出发，令 <span class="tex">c_g(t)=g\exp_G(tX)</span>。对 <span class="tex">c_g(t+s)=c_g(t)\exp_G(sX)</span> 关于 <span class="tex">s</span> 在零处求导，得到 <span class="tex">c'_g(t)=d(L_{c_g(t)})_{e_G}(X)</span>。所以同一个初始生成元决定了一整族从不同点出发的曲线。观察固定时间 <span class="tex">t</span> 对所有起点的作用，它把 <span class="tex">g</span> 送到 <span class="tex">g\exp_G(tX)</span>，这是右平移。左不变场的流从右边乘，后面第 14 节的符号正和这个次序有关。</p>
 <hr>
 <a class="target" id="sec-11"></a>
 <h1>11. 李群同态与诱导李代数同态</h1>
@@ -1581,6 +1494,7 @@ e^{tJ}
 <div class="tex">\Phi(gh)=\Phi(g)\Phi(h).</div>
 <p>自动有</p>
 <div class="tex">\Phi(e_G)=e_H.</div>
+<p>同态要求先运算再映射与先映射再运算结果相同。取 <span class="tex">G=GL(n,\mathbb R)</span>、<span class="tex">H=\mathbb R^\times</span>，后者为非零实数乘法群。行列式光滑，且 <span class="tex">\det(AB)=\det A\det B</span>，所以是李群同态。迹也光滑，却不能把矩阵乘法送成实数加法，因为 <span class="tex">\operatorname{tr}I=n</span>，没有送到加法单位元零。即使改成 <span class="tex">\operatorname{tr}A-n</span>，在 <span class="tex">A=B=2I</span> 处也不满足相加律。单位元的检查只能排除，不能代替对所有乘积的验证。</p>
 <a class="target" id="sec-11-2"></a>
 <h2>11.2 单位元处的微分</h2>
 <p>因为</p>
@@ -1589,6 +1503,7 @@ e^{tJ}
 <div class="tex">d\Phi_{e_G}:T_{e_G}G\to T_{e_H}H.</div>
 <p>即</p>
 <div class="tex">d\Phi_{e_G}:\mathfrak g\to\mathfrak h.</div>
+<p>沿用行列式同态 <span class="tex">\Phi</span>。在源空间把 <span class="tex">X</span> 送到曲线 <span class="tex">I+tX</span> 的初速度，在目标空间把实数 <span class="tex">u</span> 送到曲线 <span class="tex">1+tu</span> 的初速度。按这两条明确的对应，第 6.1 节的列展开说明 <span class="tex">d\Phi_I</span> 的矩阵坐标表达就是 <span class="tex">X\mapsto\operatorname{tr}X</span>。迹在上一节未能直接给出群同态，却精确描述了行列式在单位元处的变化。行列式为一的曲线的初速度必落到它的核中。</p>
 <a class="target" id="sec-11-3"></a>
 <h2>11.3 单位元处微分是李代数同态</h2>
 <p>设</p>
@@ -1617,6 +1532,9 @@ d\Phi_{e_G}(Y)
 <p>若需要把“对李群同态取单位元处微分”视为一个函子层面的操作，可以定义</p>
 <div class="tex">\operatorname{Lie}(\Phi):=d\Phi_{e_G}.</div>
 <p>这里等号本身就是定义，不再把 <span class="tex">\operatorname{Lie}(\Phi)</span> 描述成对 <span class="tex">d\Phi_{e_G}</span> 的省略写法。</p>
+<p><strong>即使同态不可逆，括号为什么仍保持？</strong> 恒等式 <span class="tex">\Phi\circ L_g=L_{\Phi(g)}\circ\Phi</span> 在 <span class="tex">e_G</span> 处求微分给出</p>
+<div class="tex">d\Phi_g\circ d(L_g)_{e_G}=d(L_{\Phi(g)})_{e_H}\circ d\Phi_{e_G}.</div>
+<p>故由 <span class="tex">X\in T_{e_G}G</span> 生成的左不变场 <span class="tex">X^L</span> 和由 <span class="tex">d\Phi_{e_G}(X)</span> 生成的场 <span class="tex">\widetilde X^L</span> 满足 <span class="tex">X^L(f\circ\Phi)=(\widetilde X^L f)\circ\Phi</span>，其中 <span class="tex">f</span> 为 <span class="tex">H</span> 上的光滑实函数。对另一个输入 <span class="tex">Y</span> 也写一遍，依次作用再交换相减，便得到两边括号也有这个关系。最后在 <span class="tex">e_G</span> 处取值即得所求。这里一直在拉回测试函数，整个过程没有求 <span class="tex">\Phi</span> 的逆。</p>
 <a class="target" id="sec-11-4"></a>
 <h2>11.4 指数映射的自然性</h2>
 <p>设</p>
@@ -1634,6 +1552,9 @@ d\Phi_{e_G}(Y)
 <div class="tex">\Phi(\exp_G(tX))
 =
 \exp_H\bigl(t\,d\Phi_{e_G}(X)\bigr).</div>
+<p>考察曲线 <span class="tex">c(t)=\Phi(\exp_G(tX))</span>。由同态性，它满足时间相加律，初速度为 <span class="tex">d\Phi_{e_G}(X)</span>。目标群中满足这两条要求的曲线唯一，所以得到上式。对行列式同态，在单位矩阵处把 <span class="tex">X</span> 读成直线 <span class="tex">I+tX</span> 的速度，目标群在一处把 <span class="tex">u</span> 读成 <span class="tex">1+tu</span> 的速度。实数乘法群中初速度为 <span class="tex">u</span> 的一参数子群是 <span class="tex">t\mapsto e^{tu}</span>，因此</p>
+<div class="tex">\det(e^{tX})=e^{t\operatorname{tr}X}.</div>
+<p>现在还可用这条等式反查第 6.1 节，无迹矩阵的整条指数曲线确实留在特殊线性群里。</p>
 <a class="target" id="sec-12"></a>
 <h1>12. 伴随表示 <span class="tex">\operatorname{Ad}</span></h1>
 <a class="target" id="sec-12-1"></a>
@@ -1650,6 +1571,9 @@ d\Phi_{e_G}(Y)
 T_{e_G}G
 \to
 T_{e_G}G.</div>
+<p>回到第 1.1 节的保向仿射群。固定 <span class="tex">g=(a,b)</span>，用乘法公式把 <span class="tex">g(c,d)g^{-1}</span> 逐项算出，得到</p>
+<div class="tex">C_g(c,d)=(c,ad+(1-c)b).</div>
+<p>若 <span class="tex">(c,d)=(1,t)</span> 是平移，就变成 <span class="tex">(1,at)</span>。若 <span class="tex">(c,d)=(c,0)</span> 是绕零点的伸缩，就变成把 <span class="tex">x</span> 送到 <span class="tex">b+c(x-b)</span> 的变换。它现在固定 <span class="tex">b</span>。共轭的几何意义可以从操作次序看出，先用 <span class="tex">g^{-1}</span> 把点带回原坐标，做完原变换，再用 <span class="tex">g</span> 送回来。</p>
 <a class="target" id="sec-12-2"></a>
 <h2>12.2 伴随表示的定义</h2>
 <p>设 <span class="tex">G</span> 是李群。</p>
@@ -1676,6 +1600,9 @@ g\mapsto \operatorname{Ad}_g.</div>
 =
 \operatorname{Ad}_g\circ\operatorname{Ad}_h.</div>
 <p>因此 <span class="tex">\operatorname{Ad}</span> 是李群 <span class="tex">G</span> 在线性空间 <span class="tex">T_{e_G}G</span> 上的一个表示，称为<strong>伴随表示</strong>。</p>
+<p>沿曲线 <span class="tex">(1+tu,tv)</span> 求导，用仿射群坐标读取单位元处的速度。上一节给出</p>
+<div class="tex">\operatorname{Ad}_{(a,b)}(u,v)=(u,av-bu).</div>
+<p>例如单位平移方向 <span class="tex">(0,1)</span> 被放大为 <span class="tex">(0,a)</span>，纯伸缩方向 <span class="tex">(1,0)</span> 却变成 <span class="tex">(1,-b)</span>。后一个平移分量来自伸缩中心的移动。若再取 <span class="tex">h=(c,d)</span>，先作用 <span class="tex">\operatorname{Ad}_h</span> 再作用 <span class="tex">\operatorname{Ad}_g</span> 得 <span class="tex">(u,acv-(ad+b)u)</span>，恰与 <span class="tex">gh=(ac,ad+b)</span> 的公式一致。</p>
 <a class="target" id="sec-12-3"></a>
 <h2>12.3 矩阵群中的 <span class="tex">\operatorname{Ad}</span></h2>
 <p>若 <span class="tex">G</span> 是矩阵李群，则</p>
@@ -1686,6 +1613,7 @@ g\mapsto \operatorname{Ad}_g.</div>
 <div class="tex">\boxed{
 \operatorname{Ad}_g(X)=gXg^{-1}.
 }</div>
+<p>这里应选群内曲线 <span class="tex">h(t)</span>，其初速度经包含映射 <span class="tex">j</span> 的微分和 <span class="tex">\iota_I^{-1}</span> 读成 <span class="tex">X</span>。矩阵元坐标中 <span class="tex">h(t)=I+tX+o(t)</span> 只说明余项除以 <span class="tex">t</span> 后趋零。固定 <span class="tex">g</span> 后，左右乘矩阵是连续线性运算，余项仍为 <span class="tex">o(t)</span>。具体取 <span class="tex">g=\operatorname{diag}(2,1)</span>，则 <span class="tex">gE_{12}g^{-1}=2E_{12}</span>、<span class="tex">gE_{21}g^{-1}=E_{21}/2</span>。相同的共轭作用在两个方向上有相反的伸缩效果。</p>
 <hr>
 <a class="target" id="sec-13"></a>
 <h1>13. 无穷小伴随表示 <span class="tex">\operatorname{ad}</span></h1>
@@ -1714,6 +1642,9 @@ d(\operatorname{Ad})_{e_G}.</div>
 T_{e_G}G
 \to
 T_{e_G}G.</div>
+<p>要分清两次求导的变量。第一次固定 <span class="tex">g</span>，让被共轭的点动，得到 <span class="tex">\operatorname{Ad}_g</span>。第二次固定输入向量 <span class="tex">Y</span>，让共轭者沿 <span class="tex">g(t)</span> 运动，其中 <span class="tex">g(0)=e_G</span>、<span class="tex">g'(0)=X</span>。在向量空间 <span class="tex">T_{e_G}G</span> 中便可计算</p>
+<div class="tex">\operatorname{ad}_X(Y)=\left.\frac d{dt}\right|_{0}\operatorname{Ad}_{g(t)}(Y).</div>
+<p>例如仿射群中令 <span class="tex">g(t)=(1+tu,tv)</span>，在单位元处用该图的速度分量写 <span class="tex">Y=(r,s)</span>，得到 <span class="tex">\operatorname{ad}_X(Y)=(0,us-vr)</span>。和第 4.4.1 节计算的二维括号逐项一致。</p>
 <a class="target" id="sec-13-2"></a>
 <h2>13.2 与李括号的关系</h2>
 <p>核心公式是</p>
@@ -1721,6 +1652,8 @@ T_{e_G}G.</div>
 \operatorname{ad}_X(Y)=[X,Y].
 }</div>
 <p>也就是说，抽象的李括号本身可以解释成伴随表示的无穷小版本。</p>
+<p>在矩阵群中用 <span class="tex">\iota_I^{-1}\circ dj_I</span> 读取单位元处的速度，其中 <span class="tex">j</span> 为包含映射。对 <span class="tex">g(t)g(t)^{-1}=I</span> 求导，知逆曲线在零时的速度代表是 <span class="tex">-X</span>。所以 <span class="tex">g(t)Yg(t)^{-1}</span> 在零时的导数为 <span class="tex">XY-YX</span>。</p>
+<p>一般李群上，取 <span class="tex">X^L</span> 的流 <span class="tex">F_t(h)=h\exp_G(tX)</span>。把 <span class="tex">Y^L(F_t(e_G))</span> 用 <span class="tex">d(F_{-t})_{F_t(e_G)}</span> 搬回 <span class="tex">T_{e_G}G</span>，由右乘与左乘的复合，恰得到 <span class="tex">\operatorname{Ad}_{\exp_G(tX)}Y</span>。在局部坐标中，场值求导贡献 <span class="tex">D(Y^L)X^L</span>，逆流的微分求导贡献 <span class="tex">-D(X^L)Y^L</span>，二者在 <span class="tex">e_G</span> 处的差正是 <span class="tex">[X^L,Y^L](e_G)</span>。这就把抽象证明和矩阵计算联系起来。</p>
 <a class="target" id="sec-13-3"></a>
 <h2>13.3 Jacobi 恒等式的另一种写法</h2>
 <p>Jacobi 恒等式等价于</p>
@@ -1730,6 +1663,9 @@ T_{e_G}G.</div>
 <p>其中左边是在</p>
 <div class="tex">\operatorname{End}(\mathfrak g)</div>
 <p>中的交换子。</p>
+<p>两个算子是否相同，可以让它们都作用在任意 <span class="tex">Z</span> 上。左边是 <span class="tex">[X,[Y,Z]]-[Y,[X,Z]]</span>，右边是 <span class="tex">[[X,Y],Z]</span>。把右边移到左边，使用两次反对称性，恰得 Jacobi 恒等式。换一种排列又得到</p>
+<div class="tex">[X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]].</div>
+<p>这和乘积求导法则十分相似。以后证明导出代数是理想、两个根空间的括号落在哪里，都要用到这个排列。</p>
 <hr>
 <a class="target" id="sec-14"></a>
 <h1>14. 左不变与右不变向量场</h1>
@@ -1741,6 +1677,16 @@ T_{e_G}G.</div>
 <div class="tex">X_v^R(g)=d(R_g)_{e_G}(v).</div>
 <p>它满足</p>
 <div class="tex">d(R_a)_g(X_v^R(g))=X_v^R(ga).</div>
+<p>用 <span class="tex">X_h</span> 记录场值时，上式也写成 <span class="tex">d(R_g)_h(X_h)=X_{hg}</span>。若 <span class="tex">G</span> 是矩阵群，<span class="tex">j</span> 为包含映射，每个 <span class="tex">A</span> 处的速度都用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 读成矩阵。取单位元处的同一个速度代表 <span class="tex">V</span>。</p>
+<p>左不变向量场的形式是</p>
+<div class="tex">X_A=AV,</div>
+<p>右不变向量场的形式是</p>
+<div class="tex">Y_A=VA.</div>
+<p>由于一般</p>
+<div class="tex">AV\neq VA,</div>
+<p>所以左不变向量场与右不变向量场一般不同。</p>
+<p>在交换李群中，例如 <span class="tex">\mathbb R^n</span> 或 <span class="tex">S^1</span>，左乘和右乘相同，因此左不变与右不变也相同。</p>
+<p>用第 5.3 节的数值 <span class="tex">A=\begin{pmatrix}2&amp;1\\0&amp;1\end{pmatrix}</span>、<span class="tex">V=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span>，在 <span class="tex">A</span> 处用包含映射的微分和 <span class="tex">\iota_A^{-1}</span> 读取速度。左不变场给出 <span class="tex">AV=\begin{pmatrix}1&amp;-2\\1&amp;0\end{pmatrix}</span>，右不变场给出 <span class="tex">VA=\begin{pmatrix}0&amp;-1\\2&amp;1\end{pmatrix}</span>。它们在单位矩阵处取同一个值，却从不同一侧搬运，到了 <span class="tex">A</span> 就能区分。</p>
 <a class="target" id="sec-14-2"></a>
 <h2>14.2 左不变构造与右不变构造产生的符号差异</h2>
 <p>设 <span class="tex">G</span> 是矩阵李群。</p>
@@ -1756,6 +1702,7 @@ XY-YX.</div>
 <div class="tex">X^R(g)=d(R_g)_{e_G}(X)</div>
 <p>把 <span class="tex">T_{e_G}G</span> 与右不变向量场空间联系起来，则由右不变向量场括号拉回得到的是相反号。</p>
 <p>因此第 4.3 节对李群李代数的定义本身已经明确采用左不变向量场；这里不再设置一个“以后默认采用左边”的附加规则。</p>
+<p>把两支右不变场在矩阵 <span class="tex">A</span> 处的速度经 <span class="tex">\iota_A^{-1}\circ dj_A</span> 写成 <span class="tex">XA,YA</span>，其中 <span class="tex">j</span> 为群的包含映射。沿第一支场对第二支场求导得到 <span class="tex">Y(XA)</span>，反过来得到 <span class="tex">X(YA)</span>。相减为 <span class="tex">(YX-XY)A</span>，与 <span class="tex">[X,Y]A</span> 差一个负号。若希望用右不变场实现同一个李代数，可以把对应改成 <span class="tex">X\mapsto-X^R</span>。括号两栏各一个负号相消，输出端恰好还有定义所需的负号。</p>
 <a class="target" id="sec-14-3"></a>
 <h2>14.3 左不变场和右不变场彼此可交换</h2>
 <p>对于任意</p>
@@ -1764,6 +1711,7 @@ XY-YX.</div>
 <div class="tex">[X^L,Y^R]=0.</div>
 <p>原因是左平移与右平移满足</p>
 <div class="tex">L_g\circ R_h=R_h\circ L_g.</div>
+<p>固定 <span class="tex">g\in G</span>，先沿 <span class="tex">X^L</span> 流动时间 <span class="tex">s</span>，再沿 <span class="tex">Y^R</span> 流动时间 <span class="tex">t</span>，终点是 <span class="tex">\exp_G(tY)g\exp_G(sX)</span>。反过来终点完全相同。对任意光滑实函数在这一两参数曲面上求两次混合偏导，在原点交换次序，得到 <span class="tex">X^L(Y^R f)(g)=Y^R(X^L f)(g)</span>。这里根本没有交换两个指数因子的次序，因此无须 <span class="tex">[X,Y]=0</span>。</p>
 <hr>
 <a class="target" id="sec-15"></a>
 <h1>15. 李子群与 李子代数</h1>
@@ -1780,6 +1728,7 @@ XY-YX.</div>
 <p>则称 <span class="tex">H</span> 为 <span class="tex">G</span> 的<strong>嵌入李子群</strong>。</p>
 <p>若只要求包含映射 <span class="tex">\iota:H\to G</span> 是光滑浸入，而不要求它是拓扑嵌入，则称 <span class="tex">H</span> 为<strong>浸入李子群</strong>。</p>
 <p>后续每个定理会直接写明需要“嵌入李子群”“闭嵌入李子群”还是“浸入李子群”，不设一个统一的省略含义。</p>
+<p>先把三层条件分开。作为子群，只检查乘法、单位元和逆。给子群一套自己的流形结构后，要检验包含映射 <span class="tex">j:H\to G</span> 的微分是否处处单射。要再成为嵌入，还必须检查 <span class="tex">j</span> 的逆从带子空间拓扑的像回到 <span class="tex">H</span> 是否连续。检验最后一条的办法是找一列在环境群中回到单位元附近的点，看它们在子群自己的参数里是否也回来。第 17.2 节会出现参数越走越远而像越来越近的具体序列。</p>
 <a class="target" id="sec-15-2"></a>
 <h2>15.2 李子代数</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是李代数。</p>
@@ -1788,13 +1737,18 @@ XY-YX.</div>
 <p>若满足</p>
 <div class="tex">[X,Y]\in\mathfrak h</div>
 <p>对所有 <span class="tex">X,Y\in\mathfrak h</span> 成立，则称 <span class="tex">\mathfrak h</span> 为 李子代数。</p>
+<p>在实二阶矩阵李代数中，取所有上三角矩阵构成的空间。两个上三角矩阵的乘积仍上三角，所以对交换子封闭。反过来，所有对称矩阵虽然构成线性子空间，却含有 <span class="tex">E_{11}</span> 和 <span class="tex">E_{12}+E_{21}</span>，两者括号为 <span class="tex">E_{12}-E_{21}</span>，不再对称。检验时只需算一组基的全部配对，双线性保证其余输入不会产生新方向。</p>
 <a class="target" id="sec-15-3"></a>
 <h2>15.3 子群诱导子代数</h2>
-<p>若 <span class="tex">H</span> 是 <span class="tex">G</span> 的 李子群，则</p>
+<p>设 <span class="tex">H</span> 是 <span class="tex">G</span> 的浸入李子群，<span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>。经包含映射在 <span class="tex">e_H</span> 处的微分识别后，</p>
 <div class="tex">T_{e_H}H\subseteq T_{e_G}G</div>
 <p>并且</p>
 <div class="tex">\mathfrak h:=T_{e_H}H</div>
 <p>是 <span class="tex">\mathfrak g</span> 的 李子代数。</p>
+<p>准确地说，取浸入李子群的包含映射 <span class="tex">j:H\to G</span>，则 <span class="tex">dj_{e_H}:T_{e_H}H\to T_{e_G}G</span> 是单射。正文的包含号表示把定义域用这个映射送到其像。由第 11.3 节，</p>
+<div class="tex">[dj_{e_H}(u),dj_{e_H}(v)]_{\operatorname{Lie}(G)}
+=dj_{e_H}([u,v]_{\operatorname{Lie}(H)}).</div>
+<p>右边仍属于像，所以封闭性成立。这一步只用浸入和群同态，尚未使用子空间拓扑。</p>
 <hr>
 <a class="target" id="sec-16"></a>
 <h1>16. 闭子群定理</h1>
@@ -1803,6 +1757,7 @@ XY-YX.</div>
 <p>设 <span class="tex">G</span> 是有限维李群，<span class="tex">H\subseteq G</span> 是一个在 <span class="tex">G</span> 中闭的子群。</p>
 <p>则存在唯一的光滑流形结构，使 <span class="tex">H</span> 成为 <span class="tex">G</span> 的嵌入 李子群。</p>
 <p>这就是闭子群定理。</p>
+<p>例如 <span class="tex">O(n)</span> 是连续映射 <span class="tex">A\mapsto A^TA</span> 在单位矩阵上的原像，因而在 <span class="tex">GL(n,\mathbb R)</span> 中闭，且乘法、逆运算均保持正交性。闭子群定理立即保证它是嵌入子流形。若再问有多少维，需继续计算。上述映射取值于对称矩阵空间，在 <span class="tex">I</span> 处沿 <span class="tex">I+tX</span> 求导得 <span class="tex">X^T+X</span>。任意对称矩阵 <span class="tex">S</span> 都可由 <span class="tex">X=S/2</span> 产生，故秩为 <span class="tex">n(n+1)/2</span>。核维数为 <span class="tex">n(n-1)/2</span>，左平移把这个维数带到每一点。</p>
 <a class="target" id="sec-16-2"></a>
 <h2>16.2 意义</h2>
 <p>它说明在有限维李群中：</p>
@@ -1812,18 +1767,21 @@ XY-YX.</div>
 \text{自动具有 李子群结构}.
 }</div>
 <p>这是一条非常强的结果。</p>
+<p>在加法群 <span class="tex">\mathbb R</span> 中，整数子群 <span class="tex">\mathbb Z</span> 是闭集，每个整数附近取半径小于 <span class="tex">1/2</span> 的区间即可隔开，故它是零维嵌入李子群。相反，有理数子群 <span class="tex">\mathbb Q</span> 在实轴中稠密。带子空间拓扑时单点不开，不能是零维流形，又因为每个非空开区间都不可数，不能是正维流形。若改给它离散拓扑，包含映射是单射浸入，却不再是嵌入。这解释了为什么定理必须说清楚拓扑。</p>
 <hr>
 <a class="target" id="sec-17"></a>
 <h1>17. 从 李子代数积分出 李子群</h1>
 <a class="target" id="sec-17-1"></a>
 <h2>17.1 存在性</h2>
-<p>设 <span class="tex">G</span> 是李群，</p>
+<p>设 <span class="tex">G</span> 是李群，<span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，</p>
 <div class="tex">\mathfrak h\subseteq\mathfrak g</div>
 <p>是 李子代数。</p>
 <p>则存在唯一的<strong>连通浸入 李子群</strong></p>
 <div class="tex">H\subseteq G</div>
 <p>使</p>
 <div class="tex">\operatorname{Lie}(H)=\mathfrak h.</div>
+<p>把给定的子代数 <span class="tex">\mathfrak h\subseteq T_{e_G}G</span> 搬到每点，令 <span class="tex">D_g=d(L_g)_{e_G}(\mathfrak h)</span>。选 <span class="tex">\mathfrak h</span> 的一组基，左移后给出这个分布的光滑标架。基场的括号仍在分布中，对带函数系数的场再用乘积法则，附加项仍是这些基场的倍数。由 Frobenius 定理，它有经过 <span class="tex">e_G</span> 的极大连通积分叶 <span class="tex">H</span>。</p>
+<p>每个左平移都保持分布。若 <span class="tex">h\in H</span>，<span class="tex">L_h</span> 把 <span class="tex">H</span> 送到经过 <span class="tex">h</span> 的极大叶，仍是 <span class="tex">H</span>。于是 <span class="tex">hH=H</span>，从中同时得到乘法封闭和 <span class="tex">h^{-1}\in H</span>。利用积分叶上的适配坐标，群运算限制为光滑映射。任何具有该李代数的连通浸入子群都在这张叶中，维数相同使它成为开子群，连通性再迫使二者相等。</p>
 <a class="target" id="sec-17-2"></a>
 <h2>17.2 为什么只保证浸入而不一定闭嵌入</h2>
 <p>一个 李子代数对应的连通子群可能在 <span class="tex">G</span> 中不是闭集。</p>
@@ -1834,6 +1792,12 @@ XY-YX.</div>
 \not\Rightarrow
 \text{闭嵌入子群}.
 }</div>
+<p>取 <span class="tex">G=\mathbb R^2/\mathbb Z^2</span>，即把平面坐标分别模一，在单位正方形中粘合两对对边。固定无理数 <span class="tex">\alpha</span>，令 <span class="tex">\gamma(t)=[(t,\alpha t)]</span>。若 <span class="tex">\gamma(t)</span> 为单位元，<span class="tex">t</span> 和 <span class="tex">\alpha t</span> 必须都是整数，故 <span class="tex">t=0</span>。商映射局部为微分同胚，速度在局部提升中为 <span class="tex">(1,\alpha)</span>，故这是单射浸入。</p>
+<p>为什么像稠密？把 <span class="tex">0,\alpha,\ldots,N\alpha</span> 的小数部分放入 <span class="tex">N</span> 个等长小格，有两个落入同一格。相减并适当取反，得到整数 <span class="tex">q\ne0</span> 使 <span class="tex">q\alpha</span> 模一的代表 <span class="tex">\delta</span> 满足 <span class="tex">0&lt;\delta&lt;1/N</span>。整数倍 <span class="tex">0,\delta,\ldots,\lfloor1/\delta\rfloor\delta</span> 已能以小于 <span class="tex">1/N</span> 的误差靠近每个纵坐标。给定横坐标 <span class="tex">x</span>，取 <span class="tex">t=x+kq</span>，横坐标不变，纵坐标按 <span class="tex">\delta</span> 逐次推进。因此像稠密。横坐标为零时纵坐标只有可数多种，所以像不等于整个环面。</p>
+<p>当 <span class="tex">N</span> 趋于无穷，这样选出的 <span class="tex">|q|</span> 必须趋于无穷，否则有限多个非零余数会有正下界。于是 <span class="tex">\gamma(q)</span> 趋于单位元，而参数不趋于零。逆映射不连续，这条子群不能嵌入。</p>
+<div class="diagram"><img src="figures/dialogue-f21e1c6719740820.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 380 222&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;380&quot; height=&quot;222&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;95&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;参数从 0 到 2&lt;/text&gt;&lt;path d=&quot;M20 196h150v-150h-150Z&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;text x=&quot;13&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;170&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;10&quot; y=&quot;51&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M20.00 196.00L126.07 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M126.07 196.00L170.00 133.87&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M20.00 133.87L82.13 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M82.13 196.00L170.00 71.74&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;circle cx=&quot;20&quot; cy=&quot;196&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;circle cx=&quot;170&quot; cy=&quot;71.73593128807146&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;285&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;参数从 0 到 9&lt;/text&gt;&lt;path d=&quot;M210 196h150v-150h-150Z&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;text x=&quot;203&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;360&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;51&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M210.00 196.00L316.07 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M316.07 196.00L360.00 133.87&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M210.00 133.87L272.13 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M272.13 196.00L360.00 71.74&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M210.00 71.74L228.20 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M228.20 196.00L334.26 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M334.26 196.00L360.00 159.60&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 159.60L290.33 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M290.33 196.00L360.00 97.47&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 97.47L246.40 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M246.40 196.00L352.46 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M352.46 196.00L360.00 185.34&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 185.34L308.53 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M308.53 196.00L360.00 123.21&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 123.21L264.59 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M264.59 196.00L360.00 61.08&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 61.08L220.66 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M220.66 196.00L326.73 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M326.73 196.00L360.00 148.94&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 148.94L282.79 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M282.79 196.00L360.00 86.81&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;circle cx=&quot;210&quot; cy=&quot;196&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;circle cx=&quot;360&quot; cy=&quot;86.81169079632146&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 2　把 <span class="tex">\alpha=\sqrt2</span> 的直线画在单位正方形中。右边出界后从左边继续，上边出界后从下边继续。右图把左图的绿色轨迹延长到参数九。图只显示有限段，稠密性由上面的论证保证。</p>
 <hr>
 <a class="target" id="sec-18"></a>
 <h1>18. 正规子群与理想</h1>
@@ -1842,6 +1806,7 @@ XY-YX.</div>
 <p>李子群 <span class="tex">N\subseteq G</span> 称为正规，如果</p>
 <div class="tex">gNg^{-1}=N</div>
 <p>对所有 <span class="tex">g\in G</span> 成立。</p>
+<p>在保向仿射群 <span class="tex">G</span> 中，平移子群 <span class="tex">N=\{(1,t):t\in\mathbb R\}</span> 经 <span class="tex">(a,b)</span> 共轭后成为 <span class="tex">(1,at)</span> 的全体，仍等于 <span class="tex">N</span>。而纯伸缩子群中的 <span class="tex">(2,0)</span> 被 <span class="tex">(1,1)</span> 共轭后变成 <span class="tex">(2,-1)</span>，离开纯伸缩子群。用几何语言说，所有平移换了原点仍是平移，固定某个特定中心的伸缩换了中心便可能离开原来的集合。</p>
 <a class="target" id="sec-18-2"></a>
 <h2>18.2 李代数中的理想</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是李代数，<span class="tex">\mathfrak n\subseteq\mathfrak g</span> 是李子代数。</p>
@@ -1855,12 +1820,15 @@ XY-YX.</div>
 <p>符号</p>
 <div class="tex">\mathfrak n\triangleleft\mathfrak g</div>
 <p>表示“<span class="tex">\mathfrak n</span> 是 <span class="tex">\mathfrak g</span> 的理想”；这里该符号是对这一完整关系的名称，而不是省略某个未写出的条件。</p>
+<p>在有基 <span class="tex">U,V</span> 且 <span class="tex">[U,V]=V</span> 的二维实李代数中，<span class="tex">\mathbb RU</span> 和 <span class="tex">\mathbb RV</span> 都是一维子代数，因为同一方向的两个向量括号为零。检验理想时另一栏允许取整个代数中的元素。<span class="tex">[V,U]=-V</span> 不在 <span class="tex">\mathbb RU</span> 中，而 <span class="tex">[aU+bV,cV]=acV</span> 总在 <span class="tex">\mathbb RV</span> 中。这与上一节两种子群的表现对应。</p>
 <a class="target" id="sec-18-3"></a>
 <h2>18.3 正规子群诱导理想</h2>
-<p>若 <span class="tex">N</span> 是 <span class="tex">G</span> 的正规 李子群，则</p>
-<div class="tex">\mathfrak n=T_eN</div>
+<p>若 <span class="tex">N</span> 是 <span class="tex">G</span> 的正规李子群，<span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，则</p>
+<div class="tex">\mathfrak n=dj_{e_N}(T_{e_N}N),\qquad j:N\hookrightarrow G</div>
 <p>是 <span class="tex">\mathfrak g</span> 的理想。</p>
-<p>这是“正规子群 <span class="tex">\leftrightarrow</span> 理想”对应关系的无穷小版本。</p>
+<p>这是“正规子群 <span class="tex">\leftrightarrow</span> 理想”对应关系中从群到代数的方向。</p>
+<p>先对闭正规子群说明证明。用包含映射 <span class="tex">j:N\hookrightarrow G</span> 的微分 <span class="tex">dj_{e_N}</span> 把 <span class="tex">\operatorname{Lie}(N)</span> 表示为 <span class="tex">T_{e_G}G</span> 中的子空间。因共轭保持 <span class="tex">N</span>，对 <span class="tex">N</span> 内经过单位元的曲线求导得 <span class="tex">\operatorname{Ad}_g</span> 保持这个子空间。取 <span class="tex">g=\exp_G(tX)</span>，再对 <span class="tex">t</span> 在零处求导，得到 <span class="tex">[X,Y]\in\operatorname{Lie}(N)</span>。对浸入正规子群也可用同样的论证，需用浸入李子群的初始子流形性质保证共轭限制为光滑映射。</p>
+<p>反向推断要留意连通性。离散子群的李代数全为零，零当然是理想，但离散子群未必正规。例如在仿射群里只取整数平移，倍率 <span class="tex">1/2</span> 的共轭就会把平移一格送到平移半格。</p>
 <hr>
 <a class="target" id="sec-19"></a>
 <h1>19. 商李群与商 李代数</h1>
@@ -1874,9 +1842,12 @@ XY-YX.</div>
 <div class="tex">\pi:G\to G/N,
 \qquad
 \pi(g)=gN.</div>
+<p>若代表改成 <span class="tex">gn_1,hn_2</span>，其中 <span class="tex">n_1,n_2\in N</span>，则</p>
+<div class="tex">(gn_1)(hn_2)=gh(h^{-1}n_1h)n_2\in ghN.</div>
+<p>正规性保证乘法不依赖代表。闭性另有作用。若商空间是 Hausdorff 空间，单位元单点必闭，它在连续投影下的原像正是 <span class="tex">N</span>。第 17.2 节的稠密真子群虽然在交换群中自动正规，商却不能成为通常意义的李群。</p>
 <a class="target" id="sec-19-2"></a>
 <h2>19.2 商 李代数</h2>
-<p>令</p>
+<p>沿用闭正规子群 <span class="tex">N\subseteq G</span>，取 <span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，经包含映射在 <span class="tex">e_N</span> 处的微分把 <span class="tex">\operatorname{Lie}(N)</span> 视为其中的子空间。令</p>
 <div class="tex">\mathfrak n=\operatorname{Lie}(N).</div>
 <p>则</p>
 <div class="tex">\boxed{
@@ -1889,6 +1860,7 @@ XY-YX.</div>
 =
 [X,Y]+\mathfrak n.</div>
 <p>理想条件保证该定义与代表元选择无关。</p>
+<p>将 <span class="tex">X,Y</span> 换成 <span class="tex">X+U,Y+V</span>，其中 <span class="tex">U,V\in\mathfrak n</span>。括号之差为 <span class="tex">[X,V]+[U,Y]+[U,V]</span>，三项全在理想中。商映射 <span class="tex">\pi</span> 是浸没，<span class="tex">d\pi_{e_G}</span> 满射，核为单位元纤维 <span class="tex">N</span> 的切空间，按包含微分视作 <span class="tex">\mathfrak n</span>。因此具体同构为 <span class="tex">X+\mathfrak n\mapsto d\pi_{e_G}(X)</span>。在仿射群除去全部平移的例子里，群映射为 <span class="tex">(a,b)\mapsto a</span>，微分在相应坐标中为 <span class="tex">(u,v)\mapsto u</span>，确实只遗忘了平移方向。</p>
 <hr>
 <a class="target" id="sec-20"></a>
 <h1>20. Baker--Campbell--Hausdorff 公式</h1>
@@ -1916,11 +1888,12 @@ XY-YX.</div>
 =
 \exp_G(X)\exp_G(Y).</div>
 <p>这里没有把群元素与切向量放在同一个向量空间中相加；乘法发生在 <span class="tex">G</span> 中，而 <span class="tex">\operatorname{BCH}_G(X,Y)</span> 属于 <span class="tex">T_{e_G}G</span>。</p>
+<p>圆群上用 <span class="tex">s\mapsto e^{is}</span> 的初速度给单位元切空间选实坐标，局部对数取 <span class="tex">(-\pi,\pi)</span> 内的角度。若两角各为 <span class="tex">3\pi/4</span>，乘积仍有主辐角，但读出来是 <span class="tex">-\pi/2</span>，并非 <span class="tex">3\pi/2</span>。可见局部对数能取值，与它能用以零为中心的同一支级数计算是两个问题。以下作级数展开时，要把两个输入共同限制在足够小的零邻域内。</p>
 <a class="target" id="sec-20-2"></a>
 <h2>20.2 Baker--Campbell--Hausdorff 展开</h2>
 <p>设 <span class="tex">G</span> 是有限维李群，并令</p>
 <div class="tex">\mathfrak g:=\operatorname{Lie}(G)=T_{e_G}G.</div>
-<p>在第 20.1 节给出的局部邻域中，<span class="tex">\operatorname{BCH}_G(X,Y)</span> 可以按 <span class="tex">X,Y\in\mathfrak g</span> 展开为</p>
+<p>在第 20.1 节给出的局部邻域中，将两个输入共同限制得充分小时，<span class="tex">\operatorname{BCH}_G(X,Y)</span> 可以按 <span class="tex">X,Y\in\mathfrak g</span> 展开为</p>
 <div class="tex">\boxed{
 \begin{aligned}
 \operatorname{BCH}_G(X,Y)
@@ -1936,6 +1909,11 @@ XY-YX.</div>
 <p>若 <span class="tex">G</span> 是矩阵李群，第 9 章的矩阵指数给出</p>
 <div class="tex">\exp_G(X)=e^X,</div>
 <p>这时第 20.1 节的抽象公式才可以具体写成矩阵指数和矩阵对数的公式。</p>
+<p><strong>先亲手算出系数 <span class="tex">1/2</span>。</strong> 在一般线性群中把矩阵 <span class="tex">X,Y</span> 分别解释为 <span class="tex">I+tX,I+tY</span> 的初速度代表。引入实参数 <span class="tex">s</span>，设 <span class="tex">W=e^{sX}e^{sY}-I</span>。在固定次乘性范数下，<span class="tex">s\to0</span> 时</p>
+<div class="tex">W=s(X+Y)+s^2(X^2/2+XY+Y^2/2)+O(s^3).</div>
+<p>当 <span class="tex">\|W\|&lt;1</span>，可用 <span class="tex">\log(I+W)=W-W^2/2+O(\|W\|^3)</span>。在平方项中只保留一次部分的乘积，二次系数就成为</p>
+<div class="tex">X^2/2+XY+Y^2/2-(X^2+XY+YX+Y^2)/2=(XY-YX)/2.</div>
+<p>这里绝不能把 <span class="tex">(X+Y)^2</span> 的中间两项写成 <span class="tex">2XY</span>。若继续算三次，令 <span class="tex">A=X+Y</span>、<span class="tex">B=X^2/2+XY+Y^2/2</span>、<span class="tex">C=X^3/6+X^2Y/2+XY^2/2+Y^3/6</span>，对数的三次系数为 <span class="tex">C-(AB+BA)/2+A^3/3</span>。按单词次序合并，得到 <span class="tex">(X^2Y-2XYX+YX^2+Y^2X-2YXY+XY^2)/12</span>，正是正文两项嵌套括号。</p>
 <a class="target" id="sec-20-3"></a>
 <h2>20.3 李括号在局部群乘法中的位置</h2>
 <p>在第 20.2 节的展开中，一次项为</p>
@@ -1946,6 +1924,10 @@ XY-YX.</div>
 <div class="tex">[X,Y]_{\mathfrak g}=0,</div>
 <p>则这一最低阶非交换修正消失。</p>
 <p>因此李括号不是额外添加到切空间上的任意运算；它出现在李群乘法通过局部指数坐标搬回 <span class="tex">T_{e_G}G</span> 后的最低阶非交换项中。</p>
+<p>取三阶矩阵单位 <span class="tex">X=E_{12},Y=E_{23},Z=E_{13}</span>。由于 <span class="tex">XY=Z</span> 而 <span class="tex">YX=0</span>，并且 <span class="tex">Z</span> 与这两矩阵的乘积都为零，</p>
+<div class="tex">e^{sX}e^{tY}=I+sX+tY+stZ,\qquad
+e^{sX+tY}=I+sX+tY+\tfrac12stZ.</div>
+<p>要让右式补齐缺少的半份，只需把指数换成 <span class="tex">sX+tY+stZ/2</span>。所有超过二次的乘积都为零，所以在这个例子里是精确等式。第 32 节会说明为什么这三个方向构成一个重要模型。</p>
 <a class="target" id="sec-21"></a>
 <h1>21. 交换子与李括号的几何来源</h1>
 <a class="target" id="sec-21-1"></a>
@@ -1967,6 +1949,7 @@ XY-YX.</div>
 <div class="tex">c(0,0)=e_G.</div>
 <p>若 <span class="tex">G</span> 是交换李群，则对所有足够小的 <span class="tex">s,t</span> 都有</p>
 <div class="tex">c(s,t)=e_G.</div>
+<p>把四个因子按原顺序相乘。若 <span class="tex">s=0</span> 或 <span class="tex">t=0</span>，另两个因子互逆，整条坐标轴都映到 <span class="tex">e_G</span>。所以只沿一条坐标轴求导肯定看不出差异。用第 20.3 节的矩阵单位，先乘前两个因子，再右乘 <span class="tex">I-sX</span>，一次的 <span class="tex">sX</span> 消去，留下 <span class="tex">I+tY+stZ</span>。最后右乘 <span class="tex">I-tY</span> 得 <span class="tex">I+stZ</span>。现在把 <span class="tex">s,t</span> 同时减半，剩下的偏移只有原来的四分之一。</p>
 <a class="target" id="sec-21-2"></a>
 <h2>21.2 李括号作为群交换子的混合二阶变化</h2>
 <p>沿用第 21.1 节的有限维李群 <span class="tex">G</span>、李代数</p>
@@ -1991,6 +1974,10 @@ XY-YX.</div>
 <p>注意不能在抽象李群中直接写</p>
 <div class="tex">e_G+st[X,Y]_{\mathfrak g},</div>
 <p>因为 <span class="tex">e_G\in G</span> 是流形上的点，而 <span class="tex">[X,Y]_{\mathfrak g}\in T_{e_G}G</span> 是切向量；二者不属于同一个预先给定的向量空间。只有先选定局部坐标或使用 <span class="tex">\log_G</span> 把群元素送回 <span class="tex">T_{e_G}G</span> 后，才可以进行向量加法。</p>
+<p>固定 <span class="tex">s</span>，把前三个因子看成对 <span class="tex">\exp_G(tY)</span> 作共轭。在 <span class="tex">t=0</span>，这个共轭和最后一因子都取单位元。乘法在 <span class="tex">(e_G,e_G)</span> 的微分把 <span class="tex">(u,v)</span> 送到 <span class="tex">u+v</span>，因为分别固定一栏为单位元时另一栏是恒等映射。由第 8.3 节，局部对数的微分把单位元处速度还原成向量空间中的分量。因此</p>
+<div class="tex">\left.\frac{\partial}{\partial t}\right|_{t=0}\log_G(c(s,t))
+=\operatorname{Ad}_{\exp_G(sX)}Y-Y.</div>
+<p>再对 <span class="tex">s</span> 在零点求导，正好得到 <span class="tex">\operatorname{ad}_X(Y)=[X,Y]</span>。这里没有 <span class="tex">1/2</span>，因为交换子比较的是两种次序，交换次序会让二次项变号，两份半量相减得到整份。</p>
 <a class="target" id="sec-22"></a>
 <h1>22. 李群作用</h1>
 <a class="target" id="sec-22-1"></a>
@@ -2005,6 +1992,7 @@ XY-YX.</div>
 =
 \Phi(gh,p).</div>
 <p>后续讨论这个作用时继续写 <span class="tex">\Phi(g,p)</span>，不把它替换成点号表达式。这样公式中始终可以直接看出正在使用的是哪一个作用映射。</p>
+<p>取 <span class="tex">G=SO(2)</span>、<span class="tex">M=\mathbb R^2</span>，定义 <span class="tex">\Phi(A,p)=Ap</span>，把点写成列向量。单位矩阵不移动点，且 <span class="tex">\Phi(A,\Phi(B,p))=A(Bp)=(AB)p</span>，所以这是左作用。若改成 <span class="tex">\Psi(A,p)=A^{-1}p</span>，连续作用两次给出 <span class="tex">(BA)^{-1}p</span>。平面旋转彼此交换，这个例子会掩盖次序错误。换到三维，绕不同坐标轴的旋转一般不交换，便不能继续把后一条规则当成左作用。</p>
 <a class="target" id="sec-22-2"></a>
 <h2>22.2 轨道</h2>
 <p>设</p>
@@ -2015,6 +2003,7 @@ XY-YX.</div>
 :=
 \{\Phi(g,p):g\in G\}
 \subseteq M.</div>
+<p>对平面旋转作用 <span class="tex">\Phi(A,p)=Ap</span>，长度保持，所以轨道只能在半径为 <span class="tex">\|p\|</span> 的圆上。若 <span class="tex">p\ne0</span>，任一等长点 <span class="tex">q</span> 与 <span class="tex">p</span> 的辐角之差给出将 <span class="tex">p</span> 送到 <span class="tex">q</span> 的转角，故整圈都在轨道上。若 <span class="tex">p=0</span>，轨道缩为单点。同一个群的同一个作用，轨道维数可以随起点而变。</p>
 <a class="target" id="sec-22-3"></a>
 <h2>22.3 稳定子</h2>
 <p>设</p>
@@ -2031,6 +2020,7 @@ XY-YX.</div>
 \qquad
 g\mapsto\Phi(g,p)</div>
 <p>连续，而单点集合 <span class="tex">\{p\}\subseteq M</span> 在 Hausdorff 流形中闭，所以 <span class="tex">\operatorname{Stab}_{\Phi}(p)</span> 是 <span class="tex">G</span> 的闭子群。由闭子群定理，它具有唯一的嵌入李子群结构。</p>
+<p>先检查子群性。若 <span class="tex">g,h</span> 都固定 <span class="tex">p</span>，则 <span class="tex">h^{-1}</span> 也固定 <span class="tex">p</span>，从而 <span class="tex">\Phi(gh^{-1},p)=p</span>。再看闭性，稳定子就是连续映射 <span class="tex">g\mapsto\Phi(g,p)</span> 对闭集 <span class="tex">\{p\}</span> 的原像。在平面旋转例子中，非零点的稳定子只含单位矩阵，原点的稳定子却是整个 <span class="tex">SO(2)</span>。固定一个点与固定所有点是两种要求。</p>
 <a class="target" id="sec-22-4"></a>
 <h2>22.4 轨道映射</h2>
 <p>设</p>
@@ -2048,6 +2038,7 @@ T_{e_G}G
 \to
 T_pM.</div>
 <p>这个线性映射描述李群作用在点 <span class="tex">p</span> 处能够产生的无穷小运动方向。</p>
+<p>取 <span class="tex">p=(r,0)</span>、<span class="tex">r\ge0</span>，让 <span class="tex">R(t)</span> 表示第 6.3 节的旋转矩阵。轨道映射将 <span class="tex">R(t)</span> 送到 <span class="tex">(r\cos t,r\sin t)</span>。在单位元处，输入曲线 <span class="tex">R(\omega t)</span> 的初速度，输出的速度在平面坐标中为 <span class="tex">(0,r\omega)</span>。当 <span class="tex">r&gt;0</span>，像是一条竖直切线方向。当 <span class="tex">r=0</span>，整个微分消失。这里的秩恰好反映有多少独立运动真的改变了这个点。</p>
 <a class="target" id="sec-23"></a>
 <h1>23. 基本向量场</h1>
 <a class="target" id="sec-23-1"></a>
@@ -2066,6 +2057,7 @@ T_pM.</div>
 <div class="tex">t\mapsto\Phi(\exp_G(tX),p)</div>
 <p>在 <span class="tex">t=0</span> 时经过 <span class="tex">p</span>，所以</p>
 <div class="tex">X_M(p)\in T_pM.</div>
+<p>对 <span class="tex">\Phi(A,p)=Ap</span>，取 <span class="tex">X\in T_I SO(2)</span> 为曲线 <span class="tex">R(t)</span> 的初速度。将 <span class="tex">p=(x,y)</span> 代入定义，得到 <span class="tex">X_M(p)</span> 的坐标分量为 <span class="tex">(-y,x)</span>。这是整个平面上的场，包含原点处的零向量。若把作用换成群对自身的左乘 <span class="tex">\Phi(g,h)=gh</span>，时间曲线成为 <span class="tex">\exp_G(tX)h</span>，所以所生成的场却是右不变的。这也解释了为什么按这里的正号约定，左作用的基本向量场对应会反转括号符号。</p>
 <a class="target" id="sec-23-2"></a>
 <h2>23.2 基本向量场与轨道切空间的关系</h2>
 <p>设</p>
@@ -2087,6 +2079,9 @@ T_pM.</div>
 \left(
 d(\Phi_p)_{e_G}
 \right).</div>
+<p>若 <span class="tex">X</span> 在 <span class="tex">d(\Phi_p)_{e_G}</span> 的核中，则 <span class="tex">X_M(p)=0</span>。曲线 <span class="tex">t\mapsto\Phi(\exp_G(tX),p)</span> 是基本向量场的积分曲线，而常值曲线也是从 <span class="tex">p</span> 出发的解。唯一性说明整条曲线固定 <span class="tex">p</span>，故一参数子群留在稳定子中。反过来沿稳定子里的曲线求导，显然给出零。用包含微分把稳定子李代数送入 <span class="tex">T_{e_G}G</span>，它便是核。由秩与零度公式，</p>
+<div class="tex">\dim\operatorname{Orb}_{\Phi}(p)=\dim G-\dim\operatorname{Stab}_{\Phi}(p).</div>
+<p>轨道在这里取其浸入流形结构。第 17.2 节的一条稠密轨道仍只是一维。</p>
 <a class="target" id="sec-24"></a>
 <h1>24. 齐性空间</h1>
 <a class="target" id="sec-24-1"></a>
@@ -2098,6 +2093,7 @@ d(\Phi_p)_{e_G}
 <div class="tex">\Phi(g,p)=q,</div>
 <p>则称 <span class="tex">\Phi</span> 是传递作用。</p>
 <p>如果存在这样的传递光滑作用，则称 <span class="tex">M</span> 是关于该作用 <span class="tex">\Phi</span> 的齐性空间。</p>
+<p>旋转群在整个平面上不传递，因为它不能将半径一的点送到半径二的点。限制到任意固定的正半径圆周上，作用就传递了。一般地，每条轨道上作用都传递。若 <span class="tex">q_1=\Phi(g_1,p)</span>、<span class="tex">q_2=\Phi(g_2,p)</span>，取 <span class="tex">g=g_2g_1^{-1}</span>，便有 <span class="tex">\Phi(g,q_1)=q_2</span>。</p>
 <a class="target" id="sec-24-2"></a>
 <h2>24.2 <span class="tex">G/H</span> 模型</h2>
 <p>固定 <span class="tex">p\in M</span>，令</p>
@@ -2105,9 +2101,10 @@ d(\Phi_p)_{e_G}
 <p>在适当标准条件下，</p>
 <div class="tex">M\cong G/H.</div>
 <p>因此大量几何空间都可以写成李群对其子群的商。</p>
+<p>对有限维李群的光滑传递作用，令 <span class="tex">H=G_p=\operatorname{Stab}_\Phi(p)</span>。若 <span class="tex">\Phi(g_1,p)=\Phi(g_2,p)</span>，两边同时作用 <span class="tex">g_2^{-1}</span>，便得到 <span class="tex">g_2^{-1}g_1\in H</span>，即 <span class="tex">g_1H=g_2H</span>。反推也成立。因此 <span class="tex">gH\mapsto\Phi(g,p)</span> 良定义且双射。它的微分经商投影去掉的恰是上一节算出的核，轨道定理给出局部微分同胚，故为微分同胚。这里仅需 <span class="tex">H</span> 闭，若希望陪集还按代表元相乘成为商群，才需要正规性。</p>
 <a class="target" id="sec-24-3"></a>
 <h2>24.3 例子：球面</h2>
-<p><span class="tex">SO(n)</span> 自然作用在</p>
+<p>设 <span class="tex">n\ge2</span>。<span class="tex">SO(n)</span> 通过 <span class="tex">\Phi(A,p)=Ap</span> 自然作用在</p>
 <div class="tex">S^{n-1}\subseteq\mathbb R^n</div>
 <p>上。</p>
 <p>固定北极</p>
@@ -2118,6 +2115,7 @@ d(\Phi_p)_{e_G}
 <div class="tex">\boxed{
 S^{n-1}\cong SO(n)/SO(n-1).
 }</div>
+<p>设 <span class="tex">n\ge2</span>。把任意单位向量补成正向正交基并放在最后一列，得到一个把 <span class="tex">e_n</span> 送到该点的特殊正交矩阵。若某矩阵固定 <span class="tex">e_n</span>，最后一列为 <span class="tex">e_n</span>，正交性迫使最后一行也是相应的行向量，左上块只能是 <span class="tex">SO(n-1)</span> 的元素。反过来每个这样的分块对角矩阵都固定北极。对 <span class="tex">n=3</span>，把旋转矩阵送到最后一列，便得到 <span class="tex">SO(3)/SO(2)\to S^2</span> 的具体映射。维数验算为 <span class="tex">3-1=2</span>。若 <span class="tex">n=1</span>，平凡群不能在两个点上作传递旋转，故要排除。</p>
 <hr>
 <a class="target" id="sec-25"></a>
 <h1>25. 李群表示</h1>
@@ -2126,6 +2124,9 @@ S^{n-1}\cong SO(n)/SO(n-1).
 <p>设 <span class="tex">V</span> 是有限维实向量空间。</p>
 <p>一个李群表示是光滑群同态</p>
 <div class="tex">\rho:G\to GL(V).</div>
+<p>把群作用在线性空间上还要逐个检查线性。平移 <span class="tex">x\mapsto x+b</span> 在 <span class="tex">b\ne0</span> 时把零送走，不能直接作为一维线性表示。可是在二维实向量空间中，保向仿射群有表示</p>
+<div class="tex">\rho(a,b)=\begin{pmatrix}a&amp;b\\0&amp;1\end{pmatrix}.</div>
+<p>将两矩阵相乘，第一行变成 <span class="tex">(ac,ad+b)</span>，正是第 1.1 节的复合。作用在列向量 <span class="tex">(x,1)^{\mathsf T}</span> 上得到 <span class="tex">(ax+b,1)^{\mathsf T}</span>。原来的一维直线对应第二坐标恒为一的仿射直线。它不经过原点，所以保留原来的平移与整个二维作用保持线性完全相容。</p>
 <a class="target" id="sec-25-2"></a>
 <h2>25.2 李代数表示</h2>
 <p>对单位元求微分：</p>
@@ -2136,6 +2137,10 @@ S^{n-1}\cong SO(n)/SO(n-1).
 =
 [d\rho_{e_G}(X),d\rho_{e_G}(Y)].</div>
 <p>其中右边是在 <span class="tex">\operatorname{End}(V)</span> 中的交换子。</p>
+<p>取上一节表示，在仿射群的全局坐标中沿 <span class="tex">(1+tu,tv)</span> 求导，以 <span class="tex">I+tA</span> 的初速度对应矩阵 <span class="tex">A</span>，得</p>
+<div class="tex">d\rho_{(1,0)}(u,v)\ \longleftrightarrow\
+\begin{pmatrix}u&amp;v\\0&amp;0\end{pmatrix}.</div>
+<p>两个这样的矩阵按两种次序相乘再相减，只有右上角可能非零，值为 <span class="tex">us-rv</span>，其中第二个输入为 <span class="tex">(r,s)</span>。第 13.1 节在群内算出的括号正是 <span class="tex">(0,us-rv)</span>。因此可以先算抽象括号再取表示，也可直接算矩阵交换子。</p>
 <a class="target" id="sec-25-3"></a>
 <h2>25.3 伴随表示是一个特殊表示</h2>
 <p>取</p>
@@ -2145,6 +2150,7 @@ S^{n-1}\cong SO(n)/SO(n-1).
 <p>就是李群自身最重要的自然表示之一。</p>
 <p>其微分是</p>
 <div class="tex">\operatorname{ad}:\mathfrak g\to\mathfrak{gl}(\mathfrak g).</div>
+<p>表示是否把不同元素区分开来？对伴随表示，若 <span class="tex">g</span> 与所有元素交换，则 <span class="tex">C_g</span> 是恒等映射，故 <span class="tex">\operatorname{Ad}_g</span> 也是恒等。反过来若 <span class="tex">\operatorname{Ad}_g</span> 恒等，第 11.4 节用于共轭同态表明 <span class="tex">g</span> 与每个 <span class="tex">\exp_G X</span> 交换。若 <span class="tex">G</span> 连通，单位元开邻域生成全群，所以 <span class="tex">g</span> 属于中心。理由是该邻域生成的子群为开子群，它的其他陪集也开，于是它同时闭。连通性排除了真开子群。</p>
 <hr>
 <a class="target" id="sec-26"></a>
 <h1>26. 核、像与第一同构现象</h1>
@@ -2158,12 +2164,16 @@ S^{n-1}\cong SO(n)/SO(n-1).
 =
 \{g\in G:\Phi(g)=e_H\}.</div>
 <p>它是 <span class="tex">G</span> 的闭正规子群，因此是 李子群。</p>
+<p>核是闭集，因为它是闭单点 <span class="tex">\{e_H\}</span> 的原像。若 <span class="tex">x</span> 在核中，则 <span class="tex">\Phi(gxg^{-1})=\Phi(g)e_H\Phi(g)^{-1}=e_H</span>，故它正规。更具体地，<span class="tex">\Phi(g_1)=\Phi(g_2)</span> 等价于 <span class="tex">g_2^{-1}g_1\in\ker\Phi</span>，所以 <span class="tex">g\ker\Phi\mapsto\Phi(g)</span> 在集合与群运算层面给出到像的同构。若把像看成环境空间的子集，必须另查拓扑，第 17.2 节的单射就没有连续的像上逆。</p>
 <a class="target" id="sec-26-2"></a>
 <h2>26.2 微分的核</h2>
 <p>有</p>
 <div class="tex">\operatorname{Lie}(\ker\Phi)
 =
 \ker(d\Phi_{e_G}).</div>
+<p>一边由对核内曲线求导立刻得到。另一边，假设 <span class="tex">d\Phi_{e_G}(X)=0</span>。则每个实数 <span class="tex">t</span> 都满足</p>
+<div class="tex">\Phi(\exp_G(tX))=\exp_H(0)=e_H .</div>
+<p>所以整条曲线都在核中，初速度 <span class="tex">X</span> 属于核的切空间。这里经核的包含微分识别了这个切空间。取正整数 <span class="tex">m</span>，令 <span class="tex">\Phi:S^1\to S^1</span> 为 <span class="tex">z\mapsto z^m</span>。在 <span class="tex">e^{it}</span> 给出的角坐标里微分为乘 <span class="tex">m</span>，核为零，但群同态的核有 <span class="tex">m</span> 个元素。单靠微分检测不到这些离散点。</p>
 <a class="target" id="sec-26-3"></a>
 <h2>26.3 连通群上的局部信息</h2>
 <p>若 <span class="tex">G</span> 连通，且</p>
@@ -2172,6 +2182,7 @@ S^{n-1}\cong SO(n)/SO(n-1).
 <p>由于群同态必须把单位元映到单位元，所以此时</p>
 <div class="tex">\Phi(g)=e_H</div>
 <p>对所有 <span class="tex">g\in G</span> 成立。</p>
+<p>若微分为零，上一节已证明所有指数都落在核中。指数映射在零附近覆盖单位元的开邻域，因此核是开子群。由第 25.3 节的陪集论证，连通时只能是全群。若去掉连通条件，<span class="tex">\Phi:O(2)\to\{1,-1\}</span>、<span class="tex">\Phi(A)=\det A</span> 在每个分支上常值，微分处处为零，整体却取两个不同值。一般情况下，单位元处的微分只能这样确定单位连通分支上的同态。</p>
 <hr>
 <a class="target" id="sec-27"></a>
 <h1>27. 覆盖李群与单连通李群</h1>
@@ -2180,6 +2191,7 @@ S^{n-1}\cong SO(n)/SO(n-1).
 <p>若</p>
 <div class="tex">\pi:\widetilde G\to G</div>
 <p>既是李群同态又是光滑覆盖映射，则称 <span class="tex">\widetilde G</span> 为 <span class="tex">G</span> 的覆盖李群。</p>
+<p>在 <span class="tex">S^1</span> 上取一段角宽小于 <span class="tex">2\pi</span> 的小开弧，写成 <span class="tex">e^{it}</span>，其中 <span class="tex">a&lt;t&lt;b</span>。它在实轴上的完整原像是互不相交的区间 <span class="tex">(a+2k\pi,b+2k\pi)</span>，<span class="tex">k\in\mathbb Z</span>。指数角映射在每个区间上都恰好覆盖小弧一次，逆由该区间内的连续角度给出。要求原像的每一片都这样覆盖，强于只知道某个原像点附近可逆。</p>
 <a class="target" id="sec-27-2"></a>
 <h2>27.2 覆盖映射在李代数层面</h2>
 <p>设</p>
@@ -2198,6 +2210,7 @@ T_{e_G}G</div>
 \cong
 \operatorname{Lie}(G).</div>
 <p>所以两个全局拓扑不同的李群可以具有同构的李代数。</p>
+<p>覆盖的每个局部逆都光滑，故在单位元处将两边复合求微分，得到 <span class="tex">d\pi_{e_{\widetilde G}}</span> 的线性逆。它保持括号由第 11.3 节保证。另一方面，核是单位元上方的离散纤维。若 <span class="tex">\widetilde G</span> 连通，固定核中元素 <span class="tex">k</span>，连续映射 <span class="tex">g\mapsto gkg^{-1}</span> 的像在这个离散核内，又包含 <span class="tex">k</span>，只能恒为 <span class="tex">k</span>。所以核还在中心里。这就解释了为什么从单连通群构造其他连通群时会出现离散中心子群。</p>
 <a class="target" id="sec-27-3"></a>
 <h2>27.3 例子</h2>
 <div class="tex">\mathbb R\to S^1,
@@ -2207,6 +2220,7 @@ t\mapsto e^{it}</div>
 <p>它们的李代数都同构于一维交换李代数</p>
 <div class="tex">\mathbb R.</div>
 <p>这说明李代数只记录李群的局部无穷小结构，不能单独恢复全部全局拓扑。</p>
+<p>取闭路 <span class="tex">c(t)=e^{2\pi it}</span>，<span class="tex">0\le t\le1</span>。从实轴上的零出发，提升曲线为 <span class="tex">2\pi t</span>，终点是 <span class="tex">2\pi</span>。换成绕两圈，终点为 <span class="tex">4\pi</span>。圆上的起点与终点完全相同，实轴上的差值却记录了绕行次数。微分在每一点都可逆，整条闭路提升后是否还闭合，仍要从这个差值判断。</p>
 <hr>
 <a class="target" id="sec-28"></a>
 <h1>28. 李第三定理与单连通积分</h1>
@@ -2217,20 +2231,25 @@ t\mapsto e^{it}</div>
 <div class="tex">\boxed{
 \text{每个有限维实李代数都可以被某个李群实现}.
 }</div>
+<p>先做一个可以亲自积分的例子。给二维实向量空间指定基 <span class="tex">U,V</span> 和括号 <span class="tex">[U,V]=V</span>。试让第一参数控制第二参数的放大倍数。取底流形 <span class="tex">\mathbb R^2</span>，乘法</p>
+<div class="tex">(s,x)(t,y)=(s+t,x+e^s y).</div>
+<p>结合律要求连续两次放大的倍率相乘，恰由 <span class="tex">e^{s+t}=e^se^t</span> 保证。单位元为 <span class="tex">(0,0)</span>，逆为 <span class="tex">(-s,-e^{-s}x)</span>。左平移微分把单位元坐标基变成 <span class="tex">\partial/\partial s</span>、<span class="tex">e^s\partial/\partial x</span>，括号正好是第二支场。因而这个群实现了所给李代数。一般存在性定理免去了为每张括号表猜乘法的困难。</p>
 <a class="target" id="sec-28-2"></a>
 <h2>28.2 单连通积分的唯一性</h2>
 <p>给定有限维实李代数 <span class="tex">\mathfrak g</span>，存在一个连通单连通李群 <span class="tex">G</span>，使</p>
 <div class="tex">\operatorname{Lie}(G)\cong\mathfrak g.</div>
 <p>这样的连通单连通李群在李群同构意义下唯一。</p>
+<p>若两个连通单连通李群 <span class="tex">G,H</span> 的李代数之间给了同构 <span class="tex">\varphi</span>，下一节的积分定理可分别用于 <span class="tex">\varphi</span> 和 <span class="tex">\varphi^{-1}</span>，得到 <span class="tex">\Phi:G\to H</span> 和 <span class="tex">\Psi:H\to G</span>。复合同态 <span class="tex">\Psi\circ\Phi</span> 在 <span class="tex">e_G</span> 的微分是恒等，与群恒等映射有同一个微分。由唯一性它们相等，反序同理。这个论证说明，唯一性指可以构造出互逆的光滑群同态，并没有要求两个底层集合相同。</p>
 <a class="target" id="sec-28-3"></a>
 <h2>28.3 李代数同态的积分</h2>
-<p>若 <span class="tex">G</span> 是连通单连通李群，<span class="tex">H</span> 是李群，并给定李代数同态</p>
+<p>若 <span class="tex">G</span> 是连通单连通李群，<span class="tex">H</span> 是李群，令 <span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>、<span class="tex">\mathfrak h=\operatorname{Lie}(H)</span>，并给定李代数同态</p>
 <div class="tex">\varphi:\mathfrak g\to\mathfrak h,</div>
 <p>则存在唯一李群同态</p>
 <div class="tex">\Phi:G\to H</div>
 <p>使</p>
 <div class="tex">d\Phi_{e_G}=\varphi.</div>
 <p>单连通条件在这里非常重要。</p>
+<p>把两个圆群的单位元切向量都用 <span class="tex">t\mapsto e^{itu}</span> 的初速度表示。由于括号为零，任意 <span class="tex">u\mapsto cu</span> 都是实李代数同态。若它来自圆群同态，自然性迫使 <span class="tex">\Phi(e^{it})=e^{ict}</span>。取 <span class="tex">t</span> 和 <span class="tex">t+2\pi</span>，必须有 <span class="tex">e^{2\pi ic}=1</span>，即 <span class="tex">c\in\mathbb Z</span>。反过来整数 <span class="tex">c</span> 给出 <span class="tex">z\mapsto z^c</span>。取 <span class="tex">c=1/2</span>，从实轴出发的同态毫无问题，在圆上却会把同一点同时送到 <span class="tex">1</span> 和 <span class="tex">-1</span>。障碍在源群的周期。</p>
 <hr>
 <a class="target" id="sec-29"></a>
 <h1>29. 阿贝尔李群与阿贝尔李代数</h1>
@@ -2239,10 +2258,12 @@ t\mapsto e^{it}</div>
 <p>若</p>
 <div class="tex">[X,Y]=0</div>
 <p>对所有 <span class="tex">X,Y\in\mathfrak g</span> 成立，则称 <span class="tex">\mathfrak g</span> 为阿贝尔李代数。</p>
+<p>若所有括号为零，任一线性子空间既是子代数也是理想，任何到另一个阿贝尔李代数的线性映射都保持括号。要判断一个具体矩阵李代数是否阿贝尔，只需检查基矩阵两两交换。所有实对角矩阵当然满足，而由一个非对角矩阵张成的一维空间也满足，所以“矩阵已经是对角形”远强于所需条件。</p>
 <a class="target" id="sec-29-2"></a>
 <h2>29.2 连通阿贝尔李群</h2>
 <p>若 <span class="tex">G</span> 是连通阿贝尔李群，则其李代数是阿贝尔的。</p>
 <p>反过来，如果 <span class="tex">G</span> 连通且其李代数是阿贝尔的，则 <span class="tex">G</span> 本身是阿贝尔李群。</p>
+<p>若群交换，共轭恒等，对 <span class="tex">\operatorname{Ad}</span> 再求微分便得 <span class="tex">\operatorname{ad}_X=0</span>。反之，若括号恒零，局部乘法展开中一切含括号的项都消失，取充分小的对称单位元邻域，其中任意两个元素交换。它们的有限乘积也彼此交换，连通性保证这些乘积穷尽群。缺少连通性时，<span class="tex">O(2)</span> 的李代数只有一维，但将水平轴反射同旋转复合，交换次序会把转角变号。</p>
 <a class="target" id="sec-29-3"></a>
 <h2>29.3 典型结构</h2>
 <p>有限维连通阿贝尔李群在全局上同构于</p>
@@ -2250,6 +2271,8 @@ t\mapsto e^{it}</div>
 <p>其中</p>
 <div class="tex">\mathbb T^b=(S^1)^b.</div>
 <p>这再次显示：相同维数的阿贝尔李代数不能区分欧氏方向和圆周方向的全局拓扑。</p>
+<p>连通阿贝尔群上，<span class="tex">t\mapsto\exp_G(tX)\exp_G(tY)</span> 满足时间相加律且初速度为 <span class="tex">X+Y</span>，故 <span class="tex">\exp_G</span> 是从加法群到 <span class="tex">G</span> 的同态。它的像开，所以满射，核因局部可逆而离散。由欧氏向量空间离散子群的结构定理，选适当实基可把核写成 <span class="tex">\{0\}^a\times\mathbb Z^b</span>，逐坐标取商便得到正文的分解。</p>
+<p>例如实二维加法群除去零子群仍是平面，除去一条方向的整数平移得到圆柱，除去两条独立方向的整数平移得到环面。对复环面 <span class="tex">\mathbb C/\Lambda</span>，选格基 <span class="tex">\omega_1,\omega_2</span> 后，<span class="tex">[s\omega_1+t\omega_2]\mapsto(e^{2\pi is},e^{2\pi it})</span> 给出实李群同构。若还要保留复结构，仅知道两个圆的乘积就不够了。</p>
 <hr>
 <a class="target" id="sec-30"></a>
 <h1>30. 导出代数与可解李代数</h1>
@@ -2262,6 +2285,9 @@ t\mapsto e^{it}</div>
 <div class="tex">[X,Y]</div>
 <p>张成的线性子空间。</p>
 <p>它是 <span class="tex">\mathfrak g</span> 的理想。</p>
+<p>先取一个生成元 <span class="tex">[X,Y]</span>，再与任意 <span class="tex">Z</span> 括起来。由第 13.3 节，</p>
+<div class="tex">[Z,[X,Y]]=[[Z,X],Y]+[X,[Z,Y]].</div>
+<p>右侧两项都是括号，故在导出代数中。任意有限线性组合也成立，所以得到理想。把它商掉后所有括号都变为零。反过来，任何到阿贝尔李代数的同态都必须把每个括号映为零，因而都经过这个商。这里取的是线性张成，不能预先假定括号的值域本身就是子空间。</p>
 <a class="target" id="sec-30-2"></a>
 <h2>30.2 导出列</h2>
 <p>定义</p>
@@ -2270,6 +2296,7 @@ t\mapsto e^{it}</div>
 <div class="tex">\mathfrak g^{(k+1)}
 =
 [\mathfrak g^{(k)},\mathfrak g^{(k)}].</div>
+<p>取实二阶上三角矩阵李代数。设两矩阵对角元分别为 <span class="tex">a,d</span> 和 <span class="tex">p,r</span>，右上角为 <span class="tex">b,q</span>，则交换子的对角元全为零，右上角为 <span class="tex">(a-d)q-(p-r)b</span>。令第一矩阵取 <span class="tex">E_{11}</span>，第二矩阵取 <span class="tex">E_{12}</span>，恰能得到 <span class="tex">E_{12}</span>。故第一步导出代数是 <span class="tex">\mathbb RE_{12}</span>，第二步要在这条直线内部两两取括号，只能得到零。</p>
 <a class="target" id="sec-30-3"></a>
 <h2>30.3 可解李代数</h2>
 <p>若存在 <span class="tex">m</span> 使</p>
@@ -2277,6 +2304,7 @@ t\mapsto e^{it}</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为可解李代数。</p>
 <p>阿贝尔李代数显然可解，因为第一步就有</p>
 <div class="tex">[\mathfrak g,\mathfrak g]=0.</div>
+<p>若 <span class="tex">\mathfrak n</span> 为理想，<span class="tex">\mathfrak n</span> 和 <span class="tex">\mathfrak g/\mathfrak n</span> 都可解，为什么 <span class="tex">\mathfrak g</span> 也可解？商映射把每一步导出列满射到商的同一步，因为每个括号都能用代表元计算。若商在第 <span class="tex">r</span> 步变零，就有 <span class="tex">\mathfrak g^{(r)}\subseteq\mathfrak n</span>。此后再走 <span class="tex">s</span> 步便落在 <span class="tex">\mathfrak n^{(s)}</span> 中。选 <span class="tex">s</span> 使后者为零即得结论。第 33.2 节要用这一论证把几个可解理想合起来。</p>
 <hr>
 <a class="target" id="sec-31"></a>
 <h1>31. 下中心列与幂零李代数</h1>
@@ -2288,14 +2316,20 @@ t\mapsto e^{it}</div>
 <div class="tex">\mathfrak g_{k+1}
 =
 [\mathfrak g,\mathfrak g_k].</div>
+<p>请把这一步和导出列的第二步并排写。导出列用两个已经缩小的空间互相取括号，下中心列则始终保留整个 <span class="tex">\mathfrak g</span> 作为第一栏。若 <span class="tex">[U,V]=V</span> 且 <span class="tex">U,V</span> 是二维基，第一次都得到 <span class="tex">\mathbb RV</span>。此后导出列只能算 <span class="tex">[V,V]</span>，下中心列却仍能算 <span class="tex">[U,V]</span>，因而一直留下 <span class="tex">V</span>。</p>
 <a class="target" id="sec-31-2"></a>
 <h2>31.2 幂零李代数</h2>
 <p>若存在 <span class="tex">m</span> 使</p>
 <div class="tex">\mathfrak g_m=0,</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为幂零李代数。</p>
+<p>若 <span class="tex">\mathfrak g_c\ne0</span> 而 <span class="tex">\mathfrak g_{c+1}=0</span>，则称幂零步数为 <span class="tex">c</span>。最后一个非零空间里的元素与整个代数的括号都为零，因此非零幂零李代数一定有非零中心。也可以把条件读成，任取 <span class="tex">c+1</span> 个元素逐层从右往左括起来都得零。要求同一个步数对所有选择成立，这比单独找一条很快归零的括号链强。</p>
 <a class="target" id="sec-31-3"></a>
 <h2>31.3 幂零与可解的关系</h2>
 <p>每个幂零李代数都是可解李代数，但反过来不成立。</p>
+<p>用归纳法比较两个编号。起步有 <span class="tex">\mathfrak g^{(0)}=\mathfrak g_1</span>。假设 <span class="tex">\mathfrak g^{(k)}\subseteq\mathfrak g_{k+1}</span>，则</p>
+<div class="tex">\mathfrak g^{(k+1)}=[\mathfrak g^{(k)},\mathfrak g^{(k)}]
+\subseteq[\mathfrak g,\mathfrak g_{k+1}]=\mathfrak g_{k+2}.</div>
+<p>故下中心列终止必使导出列终止。第 31.1 节的二维代数导出列第二步为零，而下中心列从第二项起稳定在非零直线上，给出反向不成立的完整反例。</p>
 <hr>
 <a class="target" id="sec-32"></a>
 <h1>32. Heisenberg 李代数</h1>
@@ -2308,6 +2342,9 @@ t\mapsto e^{it}</div>
 <div class="tex">[X,Y]=Z,</div>
 <div class="tex">[X,Z]=[Y,Z]=0.</div>
 <p>其余括号由双线性和反对称性决定。</p>
+<p>用三阶矩阵单位取 <span class="tex">X=E_{12},Y=E_{23},Z=E_{13}</span>，恰好实现这张括号表。相应上三角矩阵群的元素写作 <span class="tex">I+xX+yY+zZ</span>。把两个这样的矩阵相乘，按三个非对角元记录为</p>
+<div class="tex">(x,y,z)(x',y',z')=(x+x',y+y',z+z'+xy').</div>
+<p>前两坐标只相加，第三坐标额外记住“先有多少 <span class="tex">x</span>，后有多少 <span class="tex">y'</span>”。先沿 <span class="tex">x</span> 走 <span class="tex">s</span> 再沿 <span class="tex">y</span> 走 <span class="tex">t</span>，与反过来走恰相差 <span class="tex">st</span> 的竖直位移。</p>
 <a class="target" id="sec-32-2"></a>
 <h2>32.2 中心</h2>
 <p>定义李代数的中心</p>
@@ -2316,6 +2353,7 @@ t\mapsto e^{it}</div>
 \{X\in\mathfrak g:[X,Y]=0\text{ 对所有 }Y\in\mathfrak g\}.</div>
 <p>Heisenberg 李代数中，</p>
 <div class="tex">Z(\mathfrak g)=\mathbb R Z.</div>
+<p>令 <span class="tex">A=aX+bY+cZ</span>。依次算得 <span class="tex">[A,X]=-bZ</span>、<span class="tex">[A,Y]=aZ</span>、<span class="tex">[A,Z]=0</span>。要使它们都消失，只有 <span class="tex">a=b=0</span>，而 <span class="tex">c</span> 没有限制。这里中心与导出代数碰巧相同。若再直和一条独立的交换方向，中心会多一维，导出代数却没有变化，故这种相等不能当成一般定理。</p>
 <a class="target" id="sec-32-3"></a>
 <h2>32.3 幂零性</h2>
 <p>有</p>
@@ -2323,6 +2361,9 @@ t\mapsto e^{it}</div>
 <p>并且</p>
 <div class="tex">[\mathfrak g,\mathbb R Z]=0.</div>
 <p>因此它是二步幂零李代数。</p>
+<p>由于任何一次括号都落在中心，计算局部乘法时，含三层输入的嵌套括号全为零。还可以看清第 32.1 节的 <span class="tex">xy'</span> 为什么没有系数 <span class="tex">1/2</span>。由矩阵幂级数，</p>
+<div class="tex">e^{xX+yY+wZ}=I+xX+yY+(w+xy/2)Z .</div>
+<p>所以矩阵元坐标与指数坐标满足 <span class="tex">z=w+xy/2</span>。将矩阵乘积的第三坐标减去 <span class="tex">(x+x')(y+y')/2</span>，得到 <span class="tex">w+w'+(xy'-x'y)/2</span>。系数看似不同，实际用的是两套坐标。</p>
 <hr>
 <a class="target" id="sec-33"></a>
 <h1>33. 单李代数与半单李代数</h1>
@@ -2331,25 +2372,26 @@ t\mapsto e^{it}</div>
 <p>一个非阿贝尔李代数 <span class="tex">\mathfrak g</span> 称为单的，如果它没有除</p>
 <div class="tex">0,\qquad \mathfrak g</div>
 <p>以外的理想。</p>
+<p>为什么要加上非阿贝尔？一维阿贝尔代数也没有非平凡真理想，但通常把它放在可解一侧。对非阿贝尔单李代数，导出代数是非零理想，故等于全代数，导出列永远不降为零。中心也是理想，又不能等于全代数，所以中心必为零。后面可用这两个必要条件迅速排除许多候选者。</p>
 <a class="target" id="sec-33-2"></a>
 <h2>33.2 可解根基</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
 <p>在 <span class="tex">\mathfrak g</span> 的所有可解理想中存在唯一最大的可解理想。定义</p>
 <div class="tex">\operatorname{rad}(\mathfrak g)</div>
 <p>为这个最大可解理想，并称其为 <span class="tex">\mathfrak g</span> 的<strong>可解根基</strong>。</p>
-<p>后续涉及可解根基时直接写</p>
-<div class="tex">\operatorname{rad}(\mathfrak g),</div>
-<p>不再引入另一个单字母符号替代它。</p>
+<p>后文沿用这个完整记号，不另设单字母缩写。</p>
+<p>“最大”意味着包含所有可解理想。设 <span class="tex">I,J</span> 为两个可解理想，<span class="tex">(I+J)/I</span> 是 <span class="tex">J</span> 的同态像，仍然可解。第 30.3 节的扩张论证说明 <span class="tex">I+J</span> 可解，它也显然是理想。有限维性保证可取维数最大的可解理想 <span class="tex">I</span>，再加任何可解理想 <span class="tex">J</span> 都不能增加维数，故 <span class="tex">J\subseteq I</span>。这同时证明存在性和唯一性。</p>
 <a class="target" id="sec-33-3"></a>
 <h2>33.3 半单李代数</h2>
 <p>若</p>
 <div class="tex">\operatorname{rad}(\mathfrak g)=0,</div>
 <p>则称 <span class="tex">\mathfrak g</span> 为半单李代数。</p>
 <p>有限维特征零情形中，半单李代数可以分解成单理想的直和。</p>
+<p>取两个非阿贝尔单李代数的直和，按分量取括号。每个直和因子都是非零真理想，因此整个代数不单。若有可解理想，将它投到两个因子上，各像都是可解理想。单因子本身不可解，只能两边都投成零，原理想也就为零。这给出了半单且不单的例子。相反，直和一个非零阿贝尔因子就会产生可解理想，破坏半单性。</p>
 <hr>
 <a class="target" id="sec-34"></a>
 <h1>34. Killing 型</h1>
-<p>本章设 <span class="tex">\mathfrak g</span> 为有限维李代数，因为 Killing 型的定义使用有限维线性算子的迹。</p>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维李代数，因为 Killing 型的定义使用有限维线性算子的迹。第 34.1 节先写实数域的公式，复数域的值域相应换成 <span class="tex">\mathbb C</span>。</p>
 <a class="target" id="sec-34-1"></a>
 <h2>34.1 定义</h2>
 <p>对有限维李代数 <span class="tex">\mathfrak g</span>，定义双线性型</p>
@@ -2364,18 +2406,27 @@ B(X,Y)
 \bigr).
 }</div>
 <p>称为 Killing 型。</p>
+<p>若底域为实数，取有基 <span class="tex">U,V</span> 且 <span class="tex">[U,V]=V</span> 的二维代数。在这组有序基中按列写像，</p>
+<div class="tex">\operatorname{ad}_U=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix},\qquad
+\operatorname{ad}_V=\begin{pmatrix}0&amp;0\\-1&amp;0\end{pmatrix}.</div>
+<p>分别将两矩阵平方和交叉相乘再取迹，得到 <span class="tex">B(U,U)=1</span>、<span class="tex">B(U,V)=B(V,V)=0</span>。所以 <span class="tex">V</span> 与全部向量配对都为零，虽然 <span class="tex">\operatorname{ad}_V</span> 本身非零。若在复李代数上计算，则取复线性算子的复迹，得到复双线性型，第二个输入不作复共轭。</p>
 <a class="target" id="sec-34-2"></a>
 <h2>34.2 对称性</h2>
 <p>因为有限维线性算子满足</p>
 <div class="tex">\operatorname{tr}(AB)=\operatorname{tr}(BA),</div>
 <p>所以</p>
 <div class="tex">B(X,Y)=B(Y,X).</div>
+<p>把有限维空间上的两个算子写成同一组基下的矩阵 <span class="tex">A,C</span>，则 <span class="tex">\operatorname{tr}(AC)=\sum_{i=1}^n\sum_{j=1}^n A_{ij}C_{ji}</span>。交换两个求和指标就得到 <span class="tex">\operatorname{tr}(CA)</span>。这并不要求矩阵可交换。比如 <span class="tex">E_{12}E_{21}</span> 和 <span class="tex">E_{21}E_{12}</span> 分别只有第一和第二个对角元为一，矩阵不同，迹相同。</p>
 <a class="target" id="sec-34-3"></a>
 <h2>34.3 不变性</h2>
 <p>Killing 型满足</p>
 <div class="tex">B([X,Y],Z)
 =
 B(X,[Y,Z]).</div>
+<p>令 <span class="tex">A=\operatorname{ad}_X</span>、<span class="tex">C=\operatorname{ad}_Y</span>、<span class="tex">D=\operatorname{ad}_Z</span>。由第 13.3 节，<span class="tex">\operatorname{ad}_{[X,Y]}=AC-CA</span>。于是</p>
+<div class="tex">B([X,Y],Z)=\operatorname{tr}(ACD-CAD)
+=\operatorname{tr}(ACD-ADC)=B(X,[Y,Z]).</div>
+<p>中间只把第二项的首因子循环移到末尾。若 <span class="tex">X</span> 与全代数配对为零，那么 <span class="tex">[X,Y]</span> 与任意 <span class="tex">Z</span> 的配对也为零。因此 Killing 型的零空间自动是理想。</p>
 <a class="target" id="sec-34-4"></a>
 <h2>34.4 Cartan 判据的一部分</h2>
 <p>在有限维实或复特征零情形中，</p>
@@ -2385,6 +2436,10 @@ B(X,[Y,Z]).</div>
 B\text{ 非退化}.
 }</div>
 <p>这是研究半单李代数的核心工具之一。</p>
+<p>先证明容易直接看见的一向。若有限维李代数有非零可解理想，取它导出列最后一个非零项 <span class="tex">\mathfrak a</span>。由 Jacobi 恒等式逐步可知它仍是全代数的理想，并且阿贝尔。对 <span class="tex">X\in\mathfrak a</span> 和任意 <span class="tex">Y</span>，<span class="tex">\operatorname{ad}_X\operatorname{ad}_Y</span> 的像在 <span class="tex">\mathfrak a</span> 中，且在 <span class="tex">\mathfrak a</span> 上为零，所以它的平方为零，迹也为零。故 <span class="tex">\mathfrak a</span> 包含在 Killing 型的零空间中。取逆否即得非退化推出半单。反方向还要证明 Killing 型的零空间可解，需用 Cartan 的可解性判据，不能单由对称性推出。</p>
+<p>具体地，令 <span class="tex">\mathfrak r_B=\{X:B(X,Y)=0\text{ 对所有 }Y\in\mathfrak g\}</span>。上一节已证这是理想。对 <span class="tex">X,Y\in\mathfrak r_B</span>，在全代数上 <span class="tex">\operatorname{ad}_X</span> 的像落在 <span class="tex">\mathfrak r_B</span> 内，所以它在商空间上的诱导算子为零。将理想的基补成全空间的基，按分块矩阵取迹便得到</p>
+<div class="tex">B_{\mathfrak r_B}(X,Y)=B_{\mathfrak g}(X,Y)=0.</div>
+<p>这里下标指明在哪个空间上取伴随算子的迹。有限维特征零的 Cartan 可解性判据说，若一个李代数的 Killing 型在其导出代数与全代数之间恒为零，该代数就可解。用于 <span class="tex">\mathfrak r_B</span>，可知它是可解理想。若 <span class="tex">\mathfrak g</span> 半单，只能有 <span class="tex">\mathfrak r_B=0</span>。这就借助可解性判据证明了另一向。</p>
 <hr>
 <a class="target" id="sec-35"></a>
 <h1>35. <span class="tex">\mathfrak{so}(3)</span> 与三维叉积</h1>
@@ -2415,6 +2470,7 @@ B\text{ 非退化}.
 <p>是</p>
 <div class="tex">\mathbb R^3\to\mathfrak{so}(3)</div>
 <p>的线性同构。</p>
+<p>三阶反对称矩阵只需给出三个独立的非对角元。若矩阵为 <span class="tex">A</span>，按上面的符号，逆映射就是 <span class="tex">A\mapsto(A_{32},A_{13},A_{21})^{\mathsf T}</span>。先用 <span class="tex">\omega=(0,0,1)^{\mathsf T}</span> 试一次，所得矩阵把 <span class="tex">(x,y,z)^{\mathsf T}</span> 送到 <span class="tex">(-y,x,0)^{\mathsf T}</span>，在水平面内正是第 23.1 节的旋转速度。若误把第一个分量取成 <span class="tex">A_{23}</span>，就会把绕第一轴的转动方向反过来。</p>
 <a class="target" id="sec-35-2"></a>
 <h2>35.2 李括号</h2>
 <p>可以验证</p>
@@ -2428,6 +2484,14 @@ B\text{ 非退化}.
 (\mathbb R^3,\times).
 }</div>
 <p>注意右边不是把叉积当成普通乘法，而是把叉积作为李括号。</p>
+<p>将两个算子的交换子作用在任意 <span class="tex">v\in\mathbb R^3</span> 上，应用向量三重积公式，</p>
+<div class="tex">\begin{aligned}
+[\widehat\omega,\widehat\eta]v
+&amp;=\omega\times(\eta\times v)-\eta\times(\omega\times v)\\
+&amp;=\eta(\omega\cdot v)-\omega(\eta\cdot v)
+=(\omega\times\eta)\times v .
+\end{aligned}</div>
+<p>还有一个结构结论。若叉积代数的理想含有非零向量 <span class="tex">u</span>，则含有所有 <span class="tex">u\times v</span>，它们填满 <span class="tex">u^\perp</span>。具体地，对 <span class="tex">w\perp u</span>，取 <span class="tex">v=(w\times u)/\|u\|^2</span> 就有 <span class="tex">u\times v=w</span>。连同 <span class="tex">u</span> 本身得到全空间，因此这个实李代数是单的。再由 <span class="tex">\widehat\omega\widehat\eta=\eta\omega^{\mathsf T}-(\omega\cdot\eta)I</span> 取迹，得到 Killing 型 <span class="tex">-2\,\omega\cdot\eta</span>，确实非退化。</p>
 <hr>
 <a class="target" id="sec-36"></a>
 <h1>36. <span class="tex">SO(3)</span> 中的指数映射与 Rodrigues 公式</h1>
@@ -2443,6 +2507,7 @@ B\text{ 非退化}.
 u=\frac{\omega}{\|\omega\|}.</div>
 <p>则</p>
 <div class="tex">X=\theta\widehat u.</div>
+<p>在 <span class="tex">SO(3)</span> 中用包含映射 <span class="tex">j</span> 和 <span class="tex">\iota_I^{-1}\circ dj_I</span> 将初速度写成 <span class="tex">X=\widehat\omega</span>。若 <span class="tex">v</span> 在转轴上，<span class="tex">Xv=0</span>。若 <span class="tex">v</span> 与轴正交，<span class="tex">\|Xv\|=\|\omega\|\|v\|</span>。一般点只需保留垂直于轴的分量，因此线速度大小是角速率乘到轴的距离。零角速度时不需要除以 <span class="tex">\|\omega\|</span>，指数就是单位矩阵，不能从静止状态选出唯一转轴。</p>
 <a class="target" id="sec-36-2"></a>
 <h2>36.2 Rodrigues 公式</h2>
 <p>有</p>
@@ -2457,6 +2522,11 @@ I
 }</div>
 <p>这给出了绕单位轴 <span class="tex">u</span> 旋转角度 <span class="tex">\theta</span> 的旋转矩阵。</p>
 <p>因此 <span class="tex">\mathfrak{so}(3)</span> 中的向量可以具体解释为瞬时角速度。</p>
+<p>单位向量 <span class="tex">u</span> 满足</p>
+<div class="tex">\widehat u^2v=u(u\cdot v)-v,\qquad \widehat u^3=-\widehat u.</div>
+<p>所以正奇次幂在 <span class="tex">\widehat u,-\widehat u</span> 间交替，正偶次幂在 <span class="tex">\widehat u^2,-\widehat u^2</span> 间交替。把指数级数的常数项单独留下，奇次项给正弦，剩余偶次项给 <span class="tex">1-\cos\theta</span>。若 <span class="tex">v=v_\parallel+v_\perp</span> 为沿轴和垂直于轴的分解，结果正是</p>
+<div class="tex">v_\parallel+\cos\theta\,v_\perp+\sin\theta\,(u\times v_\perp).</div>
+<p>取 <span class="tex">u=(0,0,1)^{\mathsf T}</span>、<span class="tex">\theta=\pi/2</span>，第一坐标向量转到第二坐标向量。取 <span class="tex">\theta=\pi</span>，整张垂直平面变号而轴不动，得到 <span class="tex">2uu^{\mathsf T}-I</span>。此时换成 <span class="tex">-u</span> 所得矩阵完全一样。</p>
 <hr>
 <a class="target" id="sec-37"></a>
 <h1>37. 积分曲线、流与李群结构</h1>
@@ -2469,6 +2539,7 @@ I
 <div class="tex">\frac{d}{dt}\Phi_t(p)
 =
 X(\Phi_t(p)).</div>
+<p>流还应满足初值 <span class="tex">\Phi_0(p)=p</span> 与在定义范围内的复合律 <span class="tex">\Phi_s(\Phi_t(p))=\Phi_{s+t}(p)</span>，后者来自解的唯一性。以实轴标准坐标中的场 <span class="tex">X=x^2\partial/\partial x</span> 为例，分离变量给出 <span class="tex">\Phi_t(p)=p/(1-tp)</span>，取包含零的最大时间区间。若 <span class="tex">p&gt;0</span>，解在 <span class="tex">t=1/p</span> 前趋于无穷，不能延拓过这个时刻。场在整个实轴上光滑，仍不保证积分曲线能走任意久。</p>
 <a class="target" id="sec-37-2"></a>
 <h2>37.2 左不变向量场是完备的</h2>
 <p>李群上的任意左不变向量场 <span class="tex">X^L</span> 都是完备向量场，其积分曲线可以对所有</p>
@@ -2478,6 +2549,7 @@ X(\Phi_t(p)).</div>
 <div class="tex">t\mapsto\exp_G(tX).</div>
 <p>经过一般点 <span class="tex">g</span> 的积分曲线是</p>
 <div class="tex">t\mapsto g\exp_G(tX).</div>
+<p>对左不变场，先解经过 <span class="tex">e_G</span> 的曲线，再用 <span class="tex">L_g</span> 把解移到任意起点。关键是这样移过去仍然解同一个方程，所以每个起点至少共享同一个正的局部存在时间。第 37.1 节的实轴例子中起点越大，解能向前走的时间越短，恰好缺少这个性质。在非紧群 <span class="tex">\mathbb R_{&gt;0}</span> 上，左不变场 <span class="tex">x\partial/\partial x</span> 的解为 <span class="tex">x_0e^t</span>，虽然无界，却只在时间趋于无穷时才发散。</p>
 <hr>
 <a class="target" id="sec-38"></a>
 <h1>38. 指数映射的常见误区</h1>
@@ -2485,9 +2557,10 @@ X(\Phi_t(p)).</div>
 <h2>38.1 误区：<span class="tex">\exp</span> 总是全局双射</h2>
 <p>错误。</p>
 <p>正确结论是：</p>
-<div class="tex">d(\exp_G)_0=\operatorname{id},</div>
-<p>所以 <span class="tex">\exp</span> 在 <span class="tex">0</span> 附近是局部微分同胚。</p>
+<div class="tex">d(\exp_G)_0\circ\iota_0=\operatorname{id}_{T_{e_G}G},</div>
+<p>这里 <span class="tex">\iota_0</span> 将 <span class="tex">X\in T_{e_G}G</span> 送到直线 <span class="tex">t\mapsto tX</span> 在零处的速度。所以 <span class="tex">\exp_G</span> 在 <span class="tex">0</span> 附近是局部微分同胚。</p>
 <p>全局是否单射、满射取决于具体群。</p>
+<p>甚至连通也不能保证满射。取 <span class="tex">G=SL(2,\mathbb R)</span> 中的 <span class="tex">A=\operatorname{diag}(-2,-1/2)</span>。路径 <span class="tex">t\mapsto R(\pi t)\operatorname{diag}(2^t,2^{-t})</span> 在 <span class="tex">0\le t\le1</span> 从单位矩阵走到 <span class="tex">A</span>。假设存在实矩阵 <span class="tex">X</span> 使 <span class="tex">e^X=A</span>，则 <span class="tex">X</span> 必与自己的指数交换。由于 <span class="tex">A</span> 的两个实特征值不同，<span class="tex">X</span> 必保持两根坐标轴，只能是实对角矩阵。但实对角矩阵的指数对角元全正，矛盾。这个反例甚至不需额外利用 <span class="tex">X</span> 无迹。该群的连通性也可由将第一列旋至正横轴、再连续缩去上三角矩阵的剪切与正伸缩看出。</p>
 <a class="target" id="sec-38-2"></a>
 <h2>38.2 误区：<span class="tex">\exp_G(X+Y)=\exp_G(X)\exp_G(Y)</span> 总成立</h2>
 <p>错误。</p>
@@ -2495,18 +2568,21 @@ X(\Phi_t(p)).</div>
 <div class="tex">[X,Y]=0,</div>
 <p>则成立。</p>
 <p>一般情况由 Baker--Campbell--Hausdorff 公式控制。</p>
+<p>用二阶矩阵取 <span class="tex">X=\operatorname{diag}(1,0)</span>、<span class="tex">Y=E_{12}</span>。则 <span class="tex">e^Xe^Y</span> 的右上角是 <span class="tex">e</span>，而 <span class="tex">X+Y</span> 是幂等矩阵，故 <span class="tex">e^{X+Y}=I+(e-1)(X+Y)</span> 的右上角只有 <span class="tex">e-1</span>。若两个输入交换，二项式定理才允许我们按总次数收集指数级数的乘积，得到相等。一般群中也可用 <span class="tex">\operatorname{Ad}_{\exp_G(tX)}Y=Y</span> 证明交换方向的两支一参数子群彼此交换。</p>
 <a class="target" id="sec-38-3"></a>
 <h2>38.3 误区：每个群元素都唯一写成 <span class="tex">e^X</span></h2>
 <p>错误。</p>
 <p>例如 <span class="tex">S^1</span> 中，</p>
 <div class="tex">e^{i(\theta+2\pi k)}=e^{i\theta}</div>
 <p>对所有 <span class="tex">k\in\mathbb Z</span> 成立，所以指数映射不是单射。</p>
+<p>三维旋转中还有另一种不唯一。固定任意单位轴 <span class="tex">u</span>，矩阵 <span class="tex">2\pi\widehat u</span> 的指数都是 <span class="tex">I</span>，轴本身也可以连续变化。这里便有无穷多个不同方向的原像。更具体地，在单位元切空间里用包含微分再经 <span class="tex">\iota_I^{-1}</span> 读取矩阵，<span class="tex">2\pi\widehat e_1</span> 与 <span class="tex">2\pi\widehat e_2</span> 的指数均为 <span class="tex">I</span>，和的转角却是 <span class="tex">2\pi\sqrt2</span>，指数不为 <span class="tex">I</span>。所以一般指数映射的单位元原像甚至未必是加法子群。</p>
 <a class="target" id="sec-38-4"></a>
 <h2>38.4 误区：李代数就是“群元素很小时的集合”</h2>
 <p>错误。</p>
 <p>李代数严格地是</p>
 <div class="tex">T_{e_G}G</div>
 <p>加上李括号结构，不是 <span class="tex">G</span> 中某个所谓“很小”的子集。</p>
+<p>在 <span class="tex">SO(2)</span> 上，<span class="tex">1000J</span> 和 <span class="tex">J/1000</span> 都表示单位元处的切向量，分别来自 <span class="tex">R(1000t)</span> 和 <span class="tex">R(t/1000)</span> 的初速度。反过来，离 <span class="tex">I</span> 很近的旋转矩阵 <span class="tex">R(t)</span> 通常也不反对称。要把小旋转送回切空间，用的是第 20.1 节的局部对数。零附近的开球一般对数乘不封闭，不能拿它代替整个向量空间。</p>
 <hr>
 <a class="target" id="sec-39"></a>
 <h1>39. Maurer--Cartan 形式</h1>
@@ -2521,6 +2597,7 @@ d(L_{g^{-1}})_g.</div>
 <p>于是得到一个 <span class="tex">\mathfrak g</span> 值 <span class="tex">1</span>-形式</p>
 <div class="tex">\omega\in\Omega^1(G;\mathfrak g).</div>
 <p>它把 <span class="tex">g</span> 点的切向量左平移回单位元。</p>
+<p>对矩阵李群 <span class="tex">G</span> 的一条曲线 <span class="tex">A(t)</span>，用 <span class="tex">\iota_{A(t)}^{-1}\circ dj_{A(t)}</span> 读出速度代表 <span class="tex">A'(t)</span>，其中 <span class="tex">j</span> 是包含映射。固定时刻 <span class="tex">t</span>，把附近的曲线左乘固定矩阵 <span class="tex">A(t)^{-1}</span>，再对曲线参数求导。所得单位元处的速度代表为 <span class="tex">A(t)^{-1}A'(t)</span>。若误把两个因子一起随时间求导，乘积恒等于 <span class="tex">I</span>，就会错得零。对正实数乘法群，这个计算给出 <span class="tex">dx/x</span>，解释了为什么对数微分会自然出现。</p>
 <a class="target" id="sec-39-2"></a>
 <h2>39.2 对左不变向量场的作用</h2>
 <p>若 <span class="tex">X^L</span> 是由 <span class="tex">X\in\mathfrak g</span> 生成的左不变向量场，则</p>
@@ -2528,6 +2605,9 @@ d(L_{g^{-1}})_g.</div>
 =
 X.</div>
 <p>所以 Maurer--Cartan 形式正好把“全群上的左不变向量场”还原为“单位元处的固定向量”。</p>
+<p>在保向仿射群的 <span class="tex">(a,b)</span> 坐标中，逆元左乘将速度分量 <span class="tex">(u,v)</span> 送成 <span class="tex">(u/a,v/a)</span>。取单位元处两根坐标向量为 <span class="tex">U,V</span>，则这个向量值一形式可逐点写成</p>
+<div class="tex">\omega=\frac{da}{a}\otimes U+\frac{db}{a}\otimes V .</div>
+<p>代入 <span class="tex">a\,\partial/\partial a</span> 和 <span class="tex">a\,\partial/\partial b</span> 分别得到常向量 <span class="tex">U,V</span>。若一条曲线上读数恒为 <span class="tex">uU+vV</span>，分量方程就是第 7.2 节的两条方程。因此知道这个形式和初始点，可以反求运动。</p>
 <a class="target" id="sec-39-3"></a>
 <h2>39.3 Maurer--Cartan 方程</h2>
 <p>设 <span class="tex">G</span> 是李群，</p>
@@ -2554,6 +2634,10 @@ d\omega+\frac12[\omega,\omega]=0.
 =
 0.</div>
 <p>这样公式中的形式括号已经在本节直接定义，不依赖文件外的符号约定。</p>
+<p>在 <span class="tex">X^L,Y^L</span> 上用外微分公式。前两项要对常值 <span class="tex">Y,X</span> 求导，所以都为零，只剩</p>
+<div class="tex">d\omega(X^L,Y^L)=-\omega([X^L,Y^L])=-[X,Y]_{\operatorname{Lie}(G)} .</div>
+<p>形式括号在这两支场上的值为 <span class="tex">[X,Y]-[Y,X]=2[X,Y]</span>，因此系数必须是 <span class="tex">1/2</span>。两边都是二形式，且左不变场在每一点能给出任意输入，故证明已经覆盖所有场。</p>
+<p>再拿仿射群核对。第一分量 <span class="tex">d(da/a)=0</span>，第二分量 <span class="tex">d(db/a)=-da\wedge db/a^2</span>。因为 <span class="tex">[U,V]=V</span>，括号项给出 <span class="tex">da\wedge db/a^2</span> 乘 <span class="tex">V</span>，正好抵消。这项非零也说明不能找到局部函数 <span class="tex">f</span> 使 <span class="tex">df=db/a</span>。</p>
 <a class="target" id="sec-40"></a>
 <h1>40. 李代数上同调方向的入口</h1>
 <p>本章设 <span class="tex">\mathfrak g</span> 为李代数，<span class="tex">V</span> 为向量空间，并在出现表示时直接写出表示映射及其定义域和值域。</p>
@@ -2574,6 +2658,10 @@ d\omega+\frac12[\omega,\omega]=0.
 <li>几何与物理中的规范结构。</li>
 </ul>
 <p>本节只作为后续路线入口，不在当前第一阶段展开证明。</p>
+<p>先算平凡实系数的前两步。令 <span class="tex">\rho:\mathfrak g\to\mathfrak{gl}(\mathbb R)</span> 恒为零。对线性泛函 <span class="tex">\lambda</span>，定义 <span class="tex">(d\lambda)(X,Y)=-\lambda([X,Y])</span>。对交替双线性型 <span class="tex">\beta</span>，相应公式为</p>
+<div class="tex">(d\beta)(X,Y,Z)=-\beta([X,Y],Z)+\beta([X,Z],Y)-\beta([Y,Z],X).</div>
+<p>代入 <span class="tex">\beta=d\lambda</span>，三个嵌套括号由 Jacobi 恒等式相消。于是闭的一次余链恰是消掉导出代数的泛函，零次余链的微分全为零，第一上同调就是 <span class="tex">(\mathfrak g/[\mathfrak g,\mathfrak g])^*</span>。对于第 32 节的代数，<span class="tex">\lambda</span> 只需满足 <span class="tex">\lambda(Z)=0</span>，所以第一上同调为二维。</p>
+<p>中心扩张也可以看见。取二维阿贝尔代数，令 <span class="tex">\beta((a,b),(c,d))=ad-bc</span>，添一根新基向量 <span class="tex">Z</span>，规定两旧向量的括号为 <span class="tex">\beta((a,b),(c,d))Z</span>，且 <span class="tex">Z</span> 与所有向量括号为零。这样正好重建了 Heisenberg 李代数。</p>
 <hr>
 <a class="target" id="sec-41"></a>
 <h1>41. 紧李群的初步结构</h1>
@@ -2582,11 +2670,13 @@ d\omega+\frac12[\omega,\omega]=0.
 <p>若李群 <span class="tex">G</span> 作为拓扑空间是紧的，则称 <span class="tex">G</span> 为紧李群。</p>
 <p>典型例子包括</p>
 <div class="tex">SO(n),\qquad U(n),\qquad SU(n).</div>
+<p>这里 <span class="tex">U(n)</span> 与 <span class="tex">SU(n)</span> 分别指保持标准复内积的矩阵群及其中行列式为一的子群，详见第 42 节。把 <span class="tex">SO(n)</span> 看成实坐标空间 <span class="tex">\mathbb R^{n^2}</span> 的子集，方程 <span class="tex">A^{\mathsf T}A=I</span> 和 <span class="tex">\det A=1</span> 给出闭性。每列长度为一，每个矩阵元绝对值都不超过一，故有界，有限维 Heine–Borel 定理给出紧性。相反，<span class="tex">SL(2,\mathbb R)</span> 也由闭条件定义，却含 <span class="tex">\operatorname{diag}(t,1/t)</span>，<span class="tex">t\to\infty</span> 时无界。只看方程是闭条件仍不够。</p>
 <a class="target" id="sec-41-2"></a>
 <h2>41.2 Haar 测度的存在</h2>
 <p>每个局部紧群存在左 Haar 测度。</p>
 <p>对紧李群，可以归一化为总质量 <span class="tex">1</span> 的概率测度。</p>
 <p>这允许对群上的函数进行群平均。</p>
+<p>左不变指平移一个可测集合不改变其测度。圆群上对连续函数 <span class="tex">f</span> 的归一化积分就是 <span class="tex">\frac1{2\pi}\int_0^{2\pi}f(e^{it})\,dt</span>。左乘 <span class="tex">e^{is}</span> 等价于挪动长度为 <span class="tex">2\pi</span> 的积分区间，周期性使结果不变。紧群的归一化左 Haar 测度也右不变，因为右平移后的测度仍左不变且总质量一，由唯一性就和原测度相同。下一节换元正需要这条性质。</p>
 <a class="target" id="sec-41-3"></a>
 <h2>41.3 平均构造不变内积</h2>
 <p>设</p>
@@ -2600,6 +2690,8 @@ d\omega+\frac12[\omega,\omega]=0.
 \,dg.</div>
 <p>得到 <span class="tex">G</span>-不变内积。</p>
 <p>因此紧群的有限维表示可以选择为正交或酉表示。</p>
+<p>固定 <span class="tex">h\in G</span>，把两个输入同时换成 <span class="tex">\rho(h)v,\rho(h)w</span>，被积函数的两个表示矩阵就都从 <span class="tex">\rho(g)</span> 变成 <span class="tex">\rho(gh)</span>。用右不变性换元即得原内积。若 <span class="tex">v\ne0</span>，每个 <span class="tex">\rho(g)</span> 可逆，被积的长度平方处处正，平均仍正。复情形从 Hermitian 内积开始，结论为酉性。</p>
+<p>更进一步，若 <span class="tex">W\subseteq V</span> 在群作用下不变，<span class="tex">v\perp W</span>、<span class="tex">w\in W</span>，则 <span class="tex">\langle\rho(g)v,w\rangle=\langle v,\rho(g^{-1})w\rangle=0</span>。所以 <span class="tex">W^\perp</span> 也不变。按维数归纳，就把有限维表示分解成没有非零真不变子空间的不可约表示的直和。</p>
 <hr>
 <a class="target" id="sec-42"></a>
 <h1>42. 复矩阵李群</h1>
@@ -2609,6 +2701,7 @@ d\omega+\frac12[\omega,\omega]=0.
 <p>既可以看成复李群，也可以忘掉复结构而看成实维数 <span class="tex">2n^2</span> 的实李群。</p>
 <p>其复李代数为</p>
 <div class="tex">\mathfrak{gl}(n,\mathbb C)=M_n(\mathbb C).</div>
+<p>用实部、虚部作坐标，每个复矩阵元有两个实参数。一般线性复群是复矩阵空间中的开集，曲线 <span class="tex">A+tX</span> 在实参数零处的速度可以逐项读成复矩阵 <span class="tex">X</span>。若忘掉复数乘法，只保留实线性结构，括号仍是矩阵交换子。实维数等于复维数的两倍，这个关系来自同一个复基方向 <span class="tex">v</span> 给出两根实方向 <span class="tex">v,iv</span>。</p>
 <a class="target" id="sec-42-2"></a>
 <h2>42.2 酉群</h2>
 <p>定义</p>
@@ -2624,6 +2717,7 @@ d\omega+\frac12[\omega,\omega]=0.
 =
 \{X\in M_n(\mathbb C):X^*=-X\}.
 }</div>
+<p>反过来，若 <span class="tex">X^*=-X</span>，对实数 <span class="tex">t</span> 有 <span class="tex">(e^{tX})^*=e^{-tX}</span>，所以曲线 <span class="tex">e^{tX}</span> 始终酉，初速度的复矩阵代表为 <span class="tex">X</span>。对角元必须是纯虚数，给 <span class="tex">n</span> 个实参数。上三角严格部分的每个复数决定下方一个数，另给 <span class="tex">n(n-1)</span> 个实参数。因此 <span class="tex">\dim_{\mathbb R}\mathfrak u(n)=n^2</span>。取 <span class="tex">X=iI</span>，则 <span class="tex">iX=-I</span> 已不是反 Hermitian 矩阵，故这个空间不能直接作为复线性子空间。</p>
 <a class="target" id="sec-42-3"></a>
 <h2>42.3 特殊酉群</h2>
 <p>定义</p>
@@ -2640,14 +2734,22 @@ X^*=-X,\&#32;
 \}.
 }</div>
 <p>这里 <span class="tex">\mathfrak{su}(n)</span> 通常视为实李代数。</p>
+<p>反 Hermitian 矩阵的迹本来就是纯虚数，故令它为零只再去掉一个实自由度。充分性由 <span class="tex">\det e^{tX}=e^{t\operatorname{tr}X}</span> 得到，这个恒等式可在复数域对上三角化后的对角元逐个验证。因此 <span class="tex">\dim_{\mathbb R}\mathfrak{su}(n)=n^2-1</span>。当 <span class="tex">n=2</span> 时，全部元素为</p>
+<div class="tex">\begin{pmatrix}ir&amp;z\\-\overline z&amp;-ir\end{pmatrix},\qquad r\in\mathbb R,\quad z\in\mathbb C .</div>
+<p>这三个实参数正好允许我们和三维旋转作比较，但维数相同还不够，下一步要验证括号。</p>
 <hr>
 <a class="target" id="sec-43"></a>
 <h1>43. <span class="tex">SU(2)</span>、<span class="tex">SO(3)</span> 与双覆盖</h1>
 <a class="target" id="sec-43-1"></a>
 <h2>43.1 局部李代数关系</h2>
-<p>有李代数同构</p>
+<p>将两个群的单位元切向量用包含映射的微分送入矩阵空间的切空间，再以曲线在零处逐项求导所得矩阵表示。此时有李代数同构</p>
 <div class="tex">\mathfrak{su}(2)\cong\mathfrak{so}(3).</div>
 <p>所以 <span class="tex">SU(2)</span> 与 <span class="tex">SO(3)</span> 在单位元附近具有相同的无穷小李代数结构。</p>
+<p>取 <span class="tex">\mathfrak{su}(2)</span> 的三根实基</p>
+<div class="tex">B_1=\tfrac12\begin{pmatrix}0&amp;-i\\-i&amp;0\end{pmatrix},\quad
+B_2=\tfrac12\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\quad
+B_3=\tfrac12\begin{pmatrix}-i&amp;0\\0&amp;i\end{pmatrix}.</div>
+<p>直接乘得 <span class="tex">B_1B_2=B_3/2</span>、<span class="tex">B_2B_1=-B_3/2</span>。循环计算还得 <span class="tex">[B_2,B_3]=B_1</span>、<span class="tex">[B_3,B_1]=B_2</span>。这与三根标准基的叉积表逐项相同。因此 <span class="tex">B_j\mapsto\widehat e_j</span> 对 <span class="tex">j=1,2,3</span> 线性延拓后就是所需同构。前面的 <span class="tex">1/2</span> 调整了括号的尺度，若把三根基都加倍，新表中的结构常数也会加倍。</p>
 <a class="target" id="sec-43-2"></a>
 <h2>43.2 全局群却不同</h2>
 <p><span class="tex">SU(2)</span> 是单连通的，并且作为流形同胚于</p>
@@ -2660,6 +2762,12 @@ X^*=-X,\&#32;
 <p>因此</p>
 <div class="tex">SO(3)\cong SU(2)/\{\pm I\}.</div>
 <p>这是“同一个李代数可以对应不同全局李群”的经典例子。</p>
+<p>把第一列写成 <span class="tex">(a,b)^{\mathsf T}</span>，酉性和行列式一迫使第二列为 <span class="tex">(-\overline b,\overline a)^{\mathsf T}</span>，其中 <span class="tex">|a|^2+|b|^2=1</span>。第一列和由它恢复矩阵的映射都光滑，故 <span class="tex">SU(2)</span> 与三维球面微分同胚，从而连通且单连通。</p>
+<p>令 <span class="tex">A\in SU(2)</span> 对 <span class="tex">\mathfrak{su}(2)</span> 作 <span class="tex">X\mapsto AXA^{-1}</span>。实内积 <span class="tex">-2\operatorname{tr}(XY)</span> 使上一节三根基正交标准，共轭保持这个内积。连通性使对应实矩阵行列式为一，因而得到群同态 <span class="tex">\pi:SU(2)\to SO(3)</span>。其微分在这组基上就是叉积算子，由第 35 节可逆，故像是开子群。每个三维旋转都可沿固定轴把转角缩到零，所以 <span class="tex">SO(3)</span> 连通，像便是全群。若 <span class="tex">A</span> 在核中，与 <span class="tex">B_3</span> 交换迫使它为对角阵，再与 <span class="tex">B_1</span> 交换迫使两对角元相同，行列式一只允许 <span class="tex">\pm I</span>。由逆函数定理，取 <span class="tex">I</span> 的开邻域 <span class="tex">U</span>，使 <span class="tex">\pi|_U</span> 是到像的微分同胚，且 <span class="tex">U\cap(-U)=\varnothing</span>。因为每个纤维就是 <span class="tex">\{A,-A\}</span>，<span class="tex">\pi(U)</span> 的完整原像恰是 <span class="tex">U</span> 与 <span class="tex">-U</span>。通过群平移，每个点附近都有两张这样的覆盖片。</p>
+<p>沿第三轴看得最清楚。<span class="tex">e^{tB_3}=\operatorname{diag}(e^{-it/2},e^{it/2})</span> 的共轭在 <span class="tex">B_1,B_2</span> 平面上旋转 <span class="tex">t</span>。当 <span class="tex">t=2\pi</span>，下面的旋转已经回到单位元，上面却到达 <span class="tex">-I</span>。直到 <span class="tex">4\pi</span> 才回到 <span class="tex">I</span>。一圈闭路的提升没有闭合，故下面的群不单连通。</p>
+<div class="diagram"><img src="figures/dialogue-290fd2108034d5b3.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 380 218&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;380&quot; height=&quot;218&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;191&quot; y=&quot;24&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;同一条运动的两种记录&lt;/text&gt;&lt;text x=&quot;41&quot; y=&quot;79&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;SU(2)&lt;/text&gt;&lt;path d=&quot;M102 74q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;path d=&quot;M217 74q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;circle cx=&quot;102&quot; cy=&quot;74&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;102&quot; y=&quot;93&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;I&lt;/text&gt;&lt;path d=&quot;M102 103V142 M98 136L102 142L106 136&quot; fill=&quot;none&quot; stroke=&quot;#77889c&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 2&quot;/&gt;&lt;circle cx=&quot;217&quot; cy=&quot;74&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;217&quot; y=&quot;93&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−I&lt;/text&gt;&lt;path d=&quot;M217 103V142 M213 136L217 142L221 136&quot; fill=&quot;none&quot; stroke=&quot;#77889c&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 2&quot;/&gt;&lt;circle cx=&quot;332&quot; cy=&quot;74&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;332&quot; y=&quot;93&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;I&lt;/text&gt;&lt;path d=&quot;M332 103V142 M328 136L332 142L336 136&quot; fill=&quot;none&quot; stroke=&quot;#77889c&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 2&quot;/&gt;&lt;text x=&quot;41&quot; y=&quot;161&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;SO(3)&lt;/text&gt;&lt;path d=&quot;M102 156q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;path d=&quot;M217 156q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;circle cx=&quot;102&quot; cy=&quot;156&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;102&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;I&lt;/text&gt;&lt;text x=&quot;102&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;circle cx=&quot;217&quot; cy=&quot;156&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;217&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;I&lt;/text&gt;&lt;text x=&quot;217&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;2π&lt;/text&gt;&lt;circle cx=&quot;332&quot; cy=&quot;156&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;332&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;I&lt;/text&gt;&lt;text x=&quot;332&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;4π&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;转角&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 3　横向按转角标出起点、一圈和两圈，虚线表示覆盖映射。每个上方的 <span class="tex">I</span> 是二阶单位矩阵，下方的 <span class="tex">I</span> 是三阶单位矩阵。弧线只表示运动的先后。</p>
 <hr>
 <a class="target" id="sec-44"></a>
 <h1>44. 李代数与局部李群结构</h1>
@@ -2674,6 +2782,7 @@ X^*=-X,\&#32;
 <li>局部群乘法的 Baker--Campbell--Hausdorff 展开；</li>
 <li>连通单连通覆盖群的局部结构。</li>
 </ul>
+<p>给定李代数同构 <span class="tex">\varphi:\operatorname{Lie}(G)\to\operatorname{Lie}(H)</span>，在足够小的单位元邻域里试定义 <span class="tex">F(g)=\exp_H(\varphi(\log_G g))</span>。它有由 <span class="tex">\varphi^{-1}</span> 构造的局部逆。因为 <span class="tex">\varphi</span> 保持每一项嵌套括号，局部乘法的收敛展开逐项对应，所以在 <span class="tex">g,h,gh</span> 都充分接近单位元时 <span class="tex">F(gh)=F(g)F(h)</span>。这个构造给出了“局部相同”的具体含义。</p>
 <a class="target" id="sec-44-2"></a>
 <h2>44.2 李代数不直接保留什么</h2>
 <p>仅凭李代数通常不能直接恢复：</p>
@@ -2690,6 +2799,7 @@ X^*=-X,\&#32;
 \quad
 \text{李群还包含全局拓扑信息。}
 }</div>
+<p>把 <span class="tex">\mathbb R</span> 和 <span class="tex">S^1</span> 作一对比较，已经能看到紧性、基本群与周期都未由一维零括号决定。再把 <span class="tex">SO(2)</span> 与 <span class="tex">O(2)</span> 比较，单位元附近完全相同，后者却多出反射分支。最后 <span class="tex">SU(2)</span> 与 <span class="tex">SO(3)</span> 都紧且连通，仍有二重覆盖的差异。这里所谓指数的“核”是指 <span class="tex">\exp_G^{-1}(\{e_G\})</span>，第 38.3 节说明一般不能按线性映射的核来处理。</p>
 <hr>
 <a class="target" id="sec-45"></a>
 <h1>45. 课程主线总结</h1>
@@ -2716,6 +2826,7 @@ T_{e_G}G
 <li>向量场的李括号诱导 <span class="tex">T_{e_G}G</span> 上的李括号；</li>
 <li>得到李代数 <span class="tex">\mathfrak g</span>。</li>
 </ol>
+<p>换一个群检验全套步骤。令 <span class="tex">G</span> 为所有形如 <span class="tex">\begin{pmatrix}1&amp;x\\0&amp;1\end{pmatrix}</span> 的实矩阵。矩阵元 <span class="tex">x</span> 给出全局坐标，群乘法在此图中为加法。左平移的微分保持速度分量，所以每个左不变场都是 <span class="tex">c\,\partial/\partial x</span>，<span class="tex">c</span> 为常数。任意两支这样的场交换，得到一维阿贝尔李代数。</p>
 <a class="target" id="sec-45-2"></a>
 <h2>45.2 从李代数返回李群运动</h2>
 <p>另一条核心链是</p>
@@ -2735,6 +2846,7 @@ X^L
 <li>一参数子群的初速度；</li>
 <li>一参数群运动的生成元。</li>
 </ul>
+<p>在上一节的群里给单位元处速度指定坐标分量三，积分方程就是 <span class="tex">x'(t)=3</span>、<span class="tex">x(0)=0</span>。故一参数子群的右上角为 <span class="tex">3t</span>，时间一得到 <span class="tex">I+3E_{12}</span>。反过来若从右上角为五的点出发，则 <span class="tex">x(t)=5+3t</span>。后一条也是积分曲线，却不把时间零送到单位元，所以不能叫一参数子群。</p>
 <a class="target" id="sec-45-3"></a>
 <h2>45.3 非交换性的层层表现</h2>
 <p>群层面：</p>
@@ -2748,6 +2860,7 @@ X^L
 =
 X+Y+\frac12[X,Y]+\cdots.</div>
 <p>因此李括号不是额外人为添加的运算，而是群乘法非交换性在线性化层面的精确遗迹。</p>
+<p>把刚才的一维群嵌入仿射矩阵群，再允许左上角正数变化。原来的平移方向 <span class="tex">E_{12}</span> 和新出现的伸缩方向 <span class="tex">E_{11}</span> 满足 <span class="tex">[E_{11},E_{12}]=E_{12}</span>。把伸缩 <span class="tex">e^s</span> 与平移 <span class="tex">t</span> 做群交换子，结果的平移量为 <span class="tex">(e^s-1)t</span>。先对 <span class="tex">t</span> 求导再对 <span class="tex">s</span> 在零处求导得到一，正是括号沿平移方向的系数。</p>
 <a class="target" id="sec-45-4"></a>
 <h2>45.4 子结构对应</h2>
 <p>主要对应关系为</p>
@@ -2763,6 +2876,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \text{一参数子群} &amp; X\in\mathfrak g
 \end{array}
 }</div>
+<p>仍在仿射矩阵群中，投影到左上角给出到正实数乘法群的满同态。核是第 45.1 节的平移群。对这条投影求微分，核是 <span class="tex">\mathbb RE_{12}</span>，商代数由 <span class="tex">E_{11}</span> 的剩余类生成。算完后回看表格，子群、正规性、同态和商的四行在这个例子里其实是同一条投影的不同信息。</p>
 <a class="target" id="sec-45-5"></a>
 <h2>45.5 局部与全局的最终区分</h2>
 <p>李代数决定连通单连通李群到同构为止。</p>
@@ -2775,6 +2889,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <div class="tex">\boxed{
 \text{全局层：李群拓扑与群结构}.
 }</div>
+<p>如何知道哪些离散方向可以商掉？先在连通单连通群中求中心。仿射群中若 <span class="tex">(a,b)</span> 与所有平移交换，则 <span class="tex">a=1</span>，再与所有伸缩交换得 <span class="tex">b=0</span>。它的底流形由 <span class="tex">(a,b)\mapsto(\log a,b)</span> 与平面微分同胚，故单连通。它没有非平凡离散中心子群，所以实现该李代数的连通李群只有这一种，同一维数的阿贝尔情形却有平面、圆柱和环面。</p>
 <hr>
 <a class="target" id="sec-46"></a>
 <h1>46. 后续深入学习路线</h1>
@@ -2791,6 +2906,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>Cartan 矩阵；</li>
 <li>最高根与权格。</li>
 </ul>
+<p>可以带着一个计算进入第 54～58 节。取无迹对角矩阵 <span class="tex">D=\operatorname{diag}(1,-1)</span>，算 <span class="tex">[D,E_{12}]=2E_{12}</span>、<span class="tex">[D,E_{21}]=-2E_{21}</span>。把 <span class="tex">D</span> 换成 <span class="tex">tD</span>，两个数变为 <span class="tex">2t,-2t</span>。接下来要研究的正是随对角输入线性变化的这两个特征值，以及它们标出的方向。</p>
 <a class="target" id="sec-46-2"></a>
 <h2>46.2 表示论</h2>
 <ul>
@@ -2802,6 +2918,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>紧李群 Peter--Weyl 理论；</li>
 <li>半单李代数最高权分类。</li>
 </ul>
+<p>对同一矩阵 <span class="tex">D</span>，让它直接乘列向量，特征值却是 <span class="tex">1,-1</span>。因此要问“特征值是多少”，必须先说明它作用在哪个空间上。第 63～65 节会比较原来的二维空间和矩阵自身组成的三维空间，并找出更高维的例子。</p>
 <a class="target" id="sec-46-3"></a>
 <h2>46.3 微分几何方向</h2>
 <ul>
@@ -2814,6 +2931,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>Cartan 几何；</li>
 <li>规范理论。</li>
 </ul>
+<p>把 <span class="tex">SO(3)</span> 的一个元素看成三根正向正交单位向量组成的标架。固定最后一列，就只剩让前两列绕它旋转的自由度。沿球面曲线选择一族这样的标架时，位置的变化和绕法线的转动同时发生。给定一个平行移动规则，才能从所有选择里选出由初始标架决定的一条提升。这是从齐性空间走向标架丛与联络的具体问题。</p>
 <a class="target" id="sec-46-4"></a>
 <h2>46.4 数学物理方向</h2>
 <ul>
@@ -2824,6 +2942,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>李代数表示与量子态；</li>
 <li>规范群与规范场。</li>
 </ul>
+<p>第 43.2 节中转一圈的提升终点是 <span class="tex">-I</span>。在 <span class="tex">SU(2)</span> 对 <span class="tex">\mathbb C^2</span> 的通常矩阵作用下，它把每个向量送到其负向量。在共轭作用下，它却固定全部输入。哪一种作用可以只用下方的三维旋转来定义？判断标准是同一旋转的两个原像是否始终给出同一个算子。第 68.3 节会对所有次数统一回答。</p>
 <hr>
 <a class="target" id="sec-47"></a>
 <h1>47. 最终概念表</h1>
@@ -2903,6 +3022,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <td>有限维李代数的 Killing 型</td>
 </tr>
 </tbody></table></div>
+<p>读表时可用底点检验等式。对矩阵群 <span class="tex">G</span> 和 <span class="tex">g\in G</span>，若 <span class="tex">v\in T_gG</span>，能直接代入的是 <span class="tex">\omega_g</span>。先得 <span class="tex">X=\omega_g(v)\in T_{e_G}G</span>，才可以写 <span class="tex">\exp_G(tX)</span>。要回到以 <span class="tex">g</span> 为起点的运动，还须左乘 <span class="tex">g</span>。对结果在零处求导得到 <span class="tex">d(L_g)_{e_G}(X)=v</span>。这样沿表走了一圈，最后确实回到原来的切向量。</p>
 <a class="target" id="sec-48"></a>
 <h1>48. 当前版本的严谨性检查结果</h1>
 <p>本版本已按第 <code>0.5</code> 节的规则检查以下事项：</p>
@@ -2932,6 +3052,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <p>是线性映射。</p>
 <p>称 <span class="tex">\operatorname{ad}_X</span> 为幂零线性算子，如果存在正整数 <span class="tex">m</span> 使</p>
 <div class="tex">(\operatorname{ad}_X)^m=0.</div>
+<p>要检查的是 <span class="tex">\operatorname{ad}_X</span> 在整个李代数上的幂。以一维实矩阵李代数 <span class="tex">\mathbb RI</span> 为例，矩阵 <span class="tex">I</span> 的任何正次幂都不是零，但 <span class="tex">\operatorname{ad}_I</span> 恒为零。再看仿射李代数 <span class="tex">[U,V]=V</span>。这里 <span class="tex">(\operatorname{ad}_V)^2=0</span>，而 <span class="tex">(\operatorname{ad}_U)^m(V)=V</span> 对一切正整数 <span class="tex">m</span> 成立。只找到某个元素的伴随算子幂零，远不足以判断整个代数。</p>
 <a class="target" id="sec-49-2"></a>
 <h2>49.2 Engel 定理</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
@@ -2943,6 +3064,12 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \iff
 \operatorname{ad}_X\text{ 对所有 }X\in\mathfrak g\text{ 都幂零}.
 }</div>
+<p>若下中心列在第 <span class="tex">c+1</span> 项为零，<span class="tex">(\operatorname{ad}_X)^c(Y)</span> 必在这一项中，故正向立即成立。困难在反向，条件只说同一算子反复作用归零，结论还要允许每次换一个算子。</p>
+<p>先证明一个线性引理。设 <span class="tex">L\subseteq\operatorname{End}(V)</span> 是由幂零算子组成的有限维李子代数，<span class="tex">V</span> 有限维且非零，则存在一个非零向量被 <span class="tex">L</span> 全部消掉。对 <span class="tex">\dim L</span> 归纳，零维显然。取极大真子代数 <span class="tex">K</span>。若 <span class="tex">A\in K</span> 且 <span class="tex">A^r=0</span>，则在算子空间上</p>
+<div class="tex">(\operatorname{ad}_A)^m(B)=\sum_{j=0}^m(-1)^j\binom mj A^{m-j}BA^j.</div>
+<p>这是因为左乘和右乘算子可交换。取 <span class="tex">m=2r-1</span>，每项至少一端为零。于是 <span class="tex">K</span> 在非零空间 <span class="tex">L/K</span> 上的作用 <span class="tex">B+K\mapsto[A,B]+K</span> 也由幂零算子组成。这里仅把 <span class="tex">L/K</span> 当向量空间用。由归纳假设可取 <span class="tex">B\notin K</span> 满足 <span class="tex">[K,B]\subseteq K</span>。因此 <span class="tex">K</span> 加上 <span class="tex">B</span> 的张成空间是更大的子代数，只能等于 <span class="tex">L</span>。</p>
+<p>对 <span class="tex">K</span> 在 <span class="tex">V</span> 上的作用再用归纳，公共零空间 <span class="tex">W</span> 非零。对 <span class="tex">w\in W</span>，<span class="tex">A(Bw)=B(Aw)+[A,B]w=0</span>，故 <span class="tex">B</span> 保持 <span class="tex">W</span>。它在 <span class="tex">W</span> 上仍幂零，于是能在 <span class="tex">W</span> 中找到被 <span class="tex">B</span> 消掉的非零向量，引理得证。</p>
+<p>应用于 <span class="tex">L=\operatorname{ad}(\mathfrak g)</span>、<span class="tex">V=\mathfrak g</span>，非零代数便有非零中心。将中心商掉，伴随算子的幂零性仍成立，按代数维数归纳可知商幂零。原下中心列于是有一项落到中心，再括一次就为零。这才把单个算子的条件转成了任意混合括号的结论。</p>
 <a class="target" id="sec-49-3"></a>
 <h2>49.3 意义</h2>
 <p>Engel 定理把一个由反复李括号定义的抽象条件，转化成了线性代数中的幂零算子条件。</p>
@@ -2954,6 +3081,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \longrightarrow
 \text{线性算子}.
 }</div>
+<p>在三维 Heisenberg 代数中，任取 <span class="tex">A=aX+bY+cZ</span>，则 <span class="tex">\operatorname{ad}_A</span> 将 <span class="tex">X,Y,Z</span> 分别送到 <span class="tex">-bZ,aZ,0</span>。所以对所有系数同时有 <span class="tex">(\operatorname{ad}_A)^2=0</span>。这里直接处理一般线性组合很重要。两个矩阵 <span class="tex">E_{12},E_{21}</span> 各自平方为零，和的平方却为单位矩阵，一般不能只检查一组基再凭线性推出幂零性。</p>
 <hr>
 <a class="target" id="sec-50"></a>
 <h1>50. 李定理与可解李代数的三角化</h1>
@@ -2966,6 +3094,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <li>给定表示</li>
 </ul>
 <div class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V).</div>
+<p>为什么要求复数域？实一维阿贝尔李代数的生成元可作用为平面上的直角旋转矩阵 <span class="tex">J</span>。它的特征多项式是 <span class="tex">t^2+1</span>，没有实根，因此连一根实特征向量都找不到。复化以后 <span class="tex">(1,-i)^{\mathsf T}</span> 就是特征值 <span class="tex">i</span> 的向量。可解性也不能随意拿掉，二阶无迹复矩阵中的 <span class="tex">E_{12}</span> 与 <span class="tex">E_{21}</span> 只有特征值零，核分别为两根不同坐标轴，不存在公共非零特征向量。</p>
 <a class="target" id="sec-50-2"></a>
 <h2>50.2 李定理</h2>
 <p>在上述条件下，存在非零向量</p>
@@ -2976,23 +3105,29 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <div class="tex">\lambda:\mathfrak g\to\mathbb C</div>
 <p>是某个线性泛函。</p>
 <p>也就是说，所有 <span class="tex">\rho(X)</span> 有一个公共特征向量。</p>
+<p>下面说明公共特征向量怎样得到。按 <span class="tex">\dim\mathfrak g</span> 归纳，零维时任取非零向量即可。非零可解代数的导出代数是真子空间，故可选包含它的余维一子空间 <span class="tex">\mathfrak a</span>。因所有括号都落入其中，它自动是理想。写 <span class="tex">\mathfrak g=\mathfrak a\oplus\mathbb CX</span>。由归纳，<span class="tex">\mathfrak a</span> 有公共特征向量 <span class="tex">v</span>，相应线性泛函记为 <span class="tex">\mu</span>。</p>
+<p>记 <span class="tex">A=\rho(X)</span>，依次取 <span class="tex">v,Av,A^2v,\ldots</span>，遇到第一次相关就停，前面独立的 <span class="tex">m</span> 个向量张成 <span class="tex">A</span> 不变子空间 <span class="tex">W</span>。对 <span class="tex">Y\in\mathfrak a</span> 使用</p>
+<div class="tex">\rho(Y)A=A\rho(Y)+\rho([Y,X]).</div>
+<p>因 <span class="tex">[Y,X]\in\mathfrak a</span>，归纳可知 <span class="tex">\rho(Y)A^jv</span> 等于 <span class="tex">\mu(Y)A^jv</span> 加上更低次的向量。于是各 <span class="tex">\rho(Y)</span> 保持 <span class="tex">W</span>，在上述基中上三角且对角元全为 <span class="tex">\mu(Y)</span>。尤其 <span class="tex">\rho([Y,X])</span> 在 <span class="tex">W</span> 上的迹等于 <span class="tex">m\mu([Y,X])</span>，另一方面它是两个限制算子的交换子，迹为零，故 <span class="tex">\mu([Y,X])=0</span>。</p>
+<p>现在取 <span class="tex">\mathfrak a</span> 对应 <span class="tex">\mu</span> 的整个公共特征空间。上面的交换公式说明 <span class="tex">A</span> 保持这个空间。它非零，在复数域可从中选出 <span class="tex">A</span> 的特征向量，于是同时解决了最后一个方向。特征值对输入线性，直接由表示的线性和向量非零得到。</p>
 <a class="target" id="sec-50-3"></a>
 <h2>50.3 上三角化</h2>
 <p>进一步选择适当基后，可以使所有</p>
 <div class="tex">\rho(X)</div>
 <p>同时表示为上三角矩阵。</p>
 <p>因此复可解李代数的有限维表示具有强烈的三角结构。</p>
+<p>公共特征向量 <span class="tex">v_1</span> 张成一条不变直线 <span class="tex">V_1</span>。表示于是能作用在 <span class="tex">V/V_1</span> 上，再取一条公共特征直线，拉回原空间得到二维不变子空间 <span class="tex">V_2</span>。逐次得到</p>
+<div class="tex">0\subset V_1\subset V_2\subset\cdots\subset V_n=V,\qquad \dim V_j=j .</div>
+<p>选 <span class="tex">v_j\in V_j\setminus V_{j-1}</span>，每个 <span class="tex">\rho(X)v_j</span> 只能用前 <span class="tex">j</span> 根基表示，所以矩阵第 <span class="tex">j</span> 列在对角线下全为零。不能保证同时对角化，单个非零二阶严格上三角矩阵已只有一条特征直线。</p>
 <hr>
 <a class="target" id="sec-51"></a>
 <h1>51. Levi 分解</h1>
 <a class="target" id="sec-51-1"></a>
 <h2>51.1 可解根基回顾</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是有限维李代数。</p>
-<p>第 33.2 节定义了它的最大可解理想</p>
+<p>本章沿用第 33.2 节的完整符号，把 <span class="tex">\mathfrak g</span> 的最大可解理想记为</p>
 <div class="tex">\operatorname{rad}(\mathfrak g).</div>
-<p>本章继续直接使用完整符号</p>
-<div class="tex">\operatorname{rad}(\mathfrak g)</div>
-<p>表示这个理想。</p>
+<p>取 <span class="tex">\mathfrak{gl}_2(\mathbb C)</span>。任一矩阵唯一写成 <span class="tex">A=(A-\tfrac12\operatorname{tr}(A)I)+\tfrac12\operatorname{tr}(A)I</span>。第一项无迹，第二项在中心。商去中心后得到 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span>，它是单李代数，第 57.2 节将用三个括号直接证明。因此任意可解理想在商中只能投到零，必包含在标量矩阵中。反过来标量矩阵组成阿贝尔理想，所以可解根基恰为 <span class="tex">\mathbb CI</span>。</p>
 <a class="target" id="sec-51-2"></a>
 <h2>51.2 Levi 子代数</h2>
 <p>在特征零的有限维情形中，存在半单 李子代数</p>
@@ -3009,6 +3144,9 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \mathfrak s\ltimes\operatorname{rad}(\mathfrak g).
 }</div>
 <p>这称为 Levi 分解。</p>
+<p>在上例中无迹矩阵给出一支 Levi 子代数，两部分之间的括号恰为零。再看实三维空间的刚体运动，用分块矩阵</p>
+<div class="tex">\begin{pmatrix}A&amp;u\\0&amp;0\end{pmatrix},\qquad A^T=-A,\quad u\in\mathbb R^3</div>
+<p>表示无穷小旋转和平移。两矩阵的交换子按两栏记录为 <span class="tex">([A,B],Av-Bu)</span>。纯平移组成阿贝尔理想，商去它得到第 35.2 节证明为单的旋转代数，所以这次根基恰为全部平移。纯旋转给出一个半单补空间，但 <span class="tex">[(A,0),(0,v)]=(0,Av)</span> 可以非零。向量空间分解不会自动消掉这项。</p>
 <a class="target" id="sec-51-3"></a>
 <h2>51.3 结构意义</h2>
 <p>因此一般有限维特征零李代数可以理解为：</p>
@@ -3018,6 +3156,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \text{可解部分}.
 }</div>
 <p>半单理论和可解理论由此成为整个有限维李代数结构论的两条主线。</p>
+<p>若把上例的旋转中心从原点换到固定点 <span class="tex">p</span>，速度场从 <span class="tex">x\mapsto Ax</span> 变为 <span class="tex">x\mapsto A(x-p)</span>。新的补空间是所有 <span class="tex">(A,-Ap)</span>。代入括号，平移部分为 <span class="tex">-ABp+BAp=-[A,B]p</span>，故它仍为子代数。任意 <span class="tex">(A,u)</span> 唯一分成 <span class="tex">(A,-Ap)+(0,u+Ap)</span>，所以仍是补空间。由此可见根基由全代数唯一确定，选取半单补空间却可能有自由度。</p>
 <hr>
 <a class="target" id="sec-52"></a>
 <h1>52. 半直积</h1>
@@ -3025,7 +3164,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <h2>52.1 李代数半直积</h2>
 <p>设 <span class="tex">\mathfrak h,\mathfrak n</span> 是李代数，并给定李代数同态</p>
 <div class="tex">\varphi:\mathfrak h\to\operatorname{Der}(\mathfrak n),</div>
-<p>其中 <span class="tex">\operatorname{Der}(\mathfrak n)</span> 表示 <span class="tex">\mathfrak n</span> 的导子李代数。</p>
+<p>其中 <span class="tex">\operatorname{Der}(\mathfrak n)</span> 表示 <span class="tex">\mathfrak n</span> 的导子李代数，即满足 <span class="tex">D([u,v])=[D(u),v]+[u,D(v)]</span> 的线性算子 <span class="tex">D:\mathfrak n\to\mathfrak n</span> 全体，括号取算子交换子。</p>
 <p>在向量空间</p>
 <div class="tex">\mathfrak h\oplus\mathfrak n</div>
 <p>上定义</p>
@@ -3039,6 +3178,9 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \right).</div>
 <p>所得李代数记为</p>
 <div class="tex">\mathfrak h\ltimes_\varphi\mathfrak n.</div>
+<p>把 <span class="tex">(X,u)</span> 先写成 <span class="tex">(X,0)+(0,u)</span>，双线性展开产生四项。同一因子内的两项给出各自原来的括号，混合项由 <span class="tex">[(X,0),(0,v)]=(0,\varphi(X)v)</span> 和反对称性给出。为什么 <span class="tex">\varphi(X)</span> 要是导子？把一个第一因子元素和两个第二因子元素放进 Jacobi 恒等式，得到</p>
+<div class="tex">\varphi(X)[u,v]=[\varphi(X)u,v]+[u,\varphi(X)v].</div>
+<p>若换成两个第一因子元素和一个第二因子元素，恰要求 <span class="tex">\varphi([X,Y])=\varphi(X)\varphi(Y)-\varphi(Y)\varphi(X)</span>。这两组条件正好处理全部混合情形。</p>
 <a class="target" id="sec-52-2"></a>
 <h2>52.2 群层面的半直积</h2>
 <p>若李群 <span class="tex">H</span> 通过自同构作用在李群 <span class="tex">N</span> 上，则可构造群</p>
@@ -3047,6 +3189,9 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <p>Euclidean 群</p>
 <div class="tex">E(n)=O(n)\ltimes\mathbb R^n</div>
 <p>是重要例子。</p>
+<p>设光滑作用 <span class="tex">\Phi:H\times N\to N</span> 对每个 <span class="tex">h</span> 给出群自同构 <span class="tex">n\mapsto\Phi(h,n)</span>。按第一栏放作用群的顺序，乘法为</p>
+<div class="tex">(h,n)(k,m)=(hk,n\,\Phi(h,m)).</div>
+<p>在欧氏群中把 <span class="tex">(A,u)</span> 理解成 <span class="tex">x\mapsto Ax+u</span>，连续复合两次即得 <span class="tex">(A,u)(B,v)=(AB,u+Av)</span>，逆为 <span class="tex">(A^{-1},-A^{-1}u)</span>。若把平移部分误写成 <span class="tex">u+v</span>，先把物体平移到右侧，再绕原点转直角，就无法解释它为什么到了上方。</p>
 <hr>
 <a class="target" id="sec-53"></a>
 <h1>53. 导子与内导子</h1>
@@ -3063,6 +3208,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <p>所有导子组成李代数</p>
 <div class="tex">\operatorname{Der}(\mathfrak g)</div>
 <p>其括号为线性算子交换子。</p>
+<p>若 <span class="tex">D_1,D_2</span> 都满足乘积法则，展开 <span class="tex">D_1D_2([X,Y])</span> 和反序表达式，两项含不同导子分别作用在两栏的交叉项相消，只留下 <span class="tex">[D_1,D_2]</span> 分别作用在两栏，故交换子仍是导子。在 Heisenberg 代数中令 <span class="tex">D(X)=X,D(Y)=Y</span>，由 <span class="tex">Z=[X,Y]</span> 强制得到 <span class="tex">D(Z)=2Z</span>。对其余两对基验证两边都为零，故确实得到导子。括号把两个方向的伸缩速率相加了。</p>
 <a class="target" id="sec-53-2"></a>
 <h2>53.2 内导子</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是李代数。</p>
@@ -3095,12 +3241,18 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \subseteq
 \operatorname{Der}(\mathfrak g).</div>
 <p><span class="tex">\operatorname{InnDer}(\mathfrak g)</span> 称为内导子组成的李子代数。这里直接给出该集合的完整定义，不再只写一个可能与映射 <span class="tex">\operatorname{ad}</span> 混淆的符号。</p>
+<p>内导子满足导子法则正是 Jacobi 恒等式。任取导子 <span class="tex">D</span>，在 <span class="tex">Y</span> 上求值，</p>
+<div class="tex">[D,\operatorname{ad}_X](Y)=D([X,Y])-[X,D(Y)]=[D(X),Y].</div>
+<p>因此内导子甚至构成导子代数的理想。上一节的 <span class="tex">D</span> 不是内导子，因为所有内导子都把中心元素 <span class="tex">Z</span> 送到零，而 <span class="tex">D(Z)=2Z</span>。还有一个极端例子，非零阿贝尔代数上的任意线性算子都是导子，内导子却只有零。</p>
 <a class="target" id="sec-54"></a>
 <h1>54. Cartan 子代数：概念入口</h1>
 <a class="target" id="sec-54-1"></a>
 <h2>54.1 为什么需要 Cartan 子代数</h2>
 <p>对于半单李代数，希望找到一个尽可能大的、可以同时“对角化”伴随作用的交换方向。</p>
 <p>在复半单李代数中，这会导向 Cartan 子代数。</p>
+<p>先在复无迹三阶矩阵中同时观察所有对角方向。取 <span class="tex">H=\operatorname{diag}(h_1,h_2,h_3)</span>，<span class="tex">h_1+h_2+h_3=0</span>。左乘 <span class="tex">H</span> 把 <span class="tex">E_{ij}</span> 的第 <span class="tex">i</span> 行乘 <span class="tex">h_i</span>，右乘则把第 <span class="tex">j</span> 列乘 <span class="tex">h_j</span>。相减得到</p>
+<div class="tex">[H,E_{ij}]=(h_i-h_j)E_{ij}.</div>
+<p>让三个对角元任意改变，矩阵单位的方向始终没变，只有前面的系数变化。选择 Cartan 子代数的用意，就是寻找一批能用同一组方向读出它们全部作用的输入。</p>
 <a class="target" id="sec-54-2"></a>
 <h2>54.2 复半单情形中的 Cartan 子代数</h2>
 <p>本节只讨论如下明确条件：</p>
@@ -3110,6 +3262,8 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 </ul>
 <p>在有限维复半单李代数中，Cartan 子代数可以等价地刻画为极大环面型子代数；也可以取为极大交换子代数，使其中各元素的伴随线性算子在伴随表示中可同时对角化。</p>
 <p>对于一般有限维李代数，Cartan 子代数的定义需要使用幂零性和自正规化条件。后续每个使用根空间分解的章节都会重新写明“有限维复半单李代数”这一假设，而不把本节条件当作自动延续到后文的全局条件。</p>
+<p>在 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 中，若矩阵 <span class="tex">A</span> 与上节每个 <span class="tex">H</span> 交换，就有 <span class="tex">(h_i-h_j)A_{ij}=0</span>。每对不同的指标都能选到 <span class="tex">h_i\ne h_j</span>，故 <span class="tex">A</span> 只能是无迹对角矩阵。于是对角子代数已不能再加新的交换方向，且上一节的计算给出同时对角化。</p>
+<p>只要极大交换够不够？在二阶复无迹矩阵中，直接解 <span class="tex">[A,E_{12}]=0</span> 得 <span class="tex">A\in\mathbb CE_{12}</span>。这条线已经极大交换，但 <span class="tex">\operatorname{ad}_{E_{12}}</span> 把 <span class="tex">E_{21}</span> 送到 <span class="tex">E_{11}-E_{22}</span>，再送到 <span class="tex">-2E_{12}</span>，再送到零。它是非零幂零算子，不能对角化，所以这条线不是此处的 Cartan 子代数。</p>
 <a class="target" id="sec-54-3"></a>
 <h2>54.3 秩</h2>
 <p>定义</p>
@@ -3117,13 +3271,14 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 =
 \dim_{\mathbb C}\mathfrak h.</div>
 <p>复半单李代数的所有 Cartan 子代数维数相同。</p>
+<p>在 <span class="tex">\mathfrak{sl}_n(\mathbb C)</span> 中，取无迹对角矩阵，前 <span class="tex">n-1</span> 个对角元可任取，最后一个必须等于它们之和的相反数。由同样的矩阵单位计算，它们构成 Cartan 子代数。因此秩为 <span class="tex">n-1</span>，而整个代数的维数是 <span class="tex">n^2-1</span>。例如三阶情形，秩是二，代数维数是八，一般元素作为矩阵的秩还可能等于三。这里“秩”由哪一个对象决定必须分清。</p>
 <hr>
 <a class="target" id="sec-55"></a>
 <h1>55. 根与根空间分解</h1>
-<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并固定 Cartan 子代数 <span class="tex">\mathfrak h\subseteq\mathfrak g</span>。</p>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并在以下各节中使用同一个 Cartan 子代数。</p>
 <a class="target" id="sec-55-1"></a>
 <h2>55.1 伴随作用的同时对角化</h2>
-<p>固定 Cartan 子代数</p>
+<p>把选定的 Cartan 子代数记为</p>
 <div class="tex">\mathfrak h\subseteq\mathfrak g.</div>
 <p>对每个</p>
 <div class="tex">H\in\mathfrak h,</div>
@@ -3137,7 +3292,8 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \operatorname{ad}_{[H_1,H_2]}
 =
 0.</div>
-<p>因此这些算子可以同时进行谱分解。</p>
+<p>又由第 54.2 节的 Cartan 子代数条件，每个伴随算子在这里都可对角化。因此这些算子可以同时进行谱分解。</p>
+<p>具体做法是取 <span class="tex">\mathfrak h</span> 的一组基，先按第一个伴随算子的特征值分块。若 <span class="tex">Av=cv</span> 且 <span class="tex">AB=BA</span>，则 <span class="tex">A(Bv)=cBv</span>，所以第二个算子保持每个已有的特征空间。可对角化算子限制在不变子空间上仍可对角化，因为其最小多项式整除原来的无重根多项式。于是在每块内再分解，有限次后得到公共特征向量基。最后用线性性覆盖 <span class="tex">\mathfrak h</span> 中的每个元素。第 54.2 节的幂零例子表明，若只知道交换，第一步就可能失败。</p>
 <a class="target" id="sec-55-2"></a>
 <h2>55.2 根</h2>
 <p>非零线性泛函</p>
@@ -3146,6 +3302,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 <div class="tex">X\in\mathfrak g</div>
 <p>满足对所有 <span class="tex">H\in\mathfrak h</span>，</p>
 <div class="tex">[H,X]=\alpha(H)X.</div>
+<p>在 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 的无迹对角子代数上，定义 <span class="tex">\varepsilon_i(H)=h_i</span>。那么 <span class="tex">E_{12}</span> 对应根 <span class="tex">\alpha_{12}=\varepsilon_1-\varepsilon_2</span>。取 <span class="tex">H_1=\operatorname{diag}(1,-1,0)</span>，得到 <span class="tex">\alpha_{12}(H_1)=2</span>。取 <span class="tex">H_2=\operatorname{diag}(1,1,-2)</span>，同一个根却取值零。非零泛函只要求它不恒为零，允许在某些非零输入上消失。只观察一个 <span class="tex">H_2</span>，还会把 <span class="tex">E_{12}</span> 错放进与整个 Cartan 子代数交换的部分。</p>
 <a class="target" id="sec-55-3"></a>
 <h2>55.3 根空间</h2>
 <p>定义</p>
@@ -3156,6 +3313,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \text{ 对所有 }H\in\mathfrak h\}.</div>
 <p>根集合记为</p>
 <div class="tex">\Phi\subseteq\mathfrak h^*.</div>
+<p>若 <span class="tex">A</span> 属于 <span class="tex">\alpha_{12}</span> 的公共特征空间，比较 <span class="tex">[H,A]</span> 的各矩阵元。任何非零的 <span class="tex">A_{ij}</span> 都要求 <span class="tex">h_i-h_j=h_1-h_2</span> 对所有无迹对角 <span class="tex">H</span> 成立。只有 <span class="tex">(i,j)=(1,2)</span> 符合，所以 <span class="tex">\mathfrak g_{\alpha_{12}}=\mathbb CE_{12}</span>。根是给每个 <span class="tex">H</span> 一个数的规则，根空间是一条由矩阵组成的直线，而 <span class="tex">E_{12}</span> 是这条线上挑出的一支向量。</p>
 <a class="target" id="sec-55-4"></a>
 <h2>55.4 根空间分解</h2>
 <p>对复半单李代数，</p>
@@ -3167,6 +3325,7 @@ G/N &amp; \mathfrak g/\mathfrak n\\
 \bigoplus_{\alpha\in\Phi}\mathfrak g_\alpha.
 }</div>
 <p>这是半单李代数结构论的核心分解。</p>
+<p>三阶无迹矩阵的对角部分有两个自由度，非对角部分有六个矩阵单位，对应六个不同的根。因而维数核对是 <span class="tex">8=2+6</span>。为何直和中还要单写 <span class="tex">\mathfrak h</span>？公共零特征空间由与所有 <span class="tex">H</span> 交换的元素组成。在复半单情形，Cartan 子代数的中心化子就是自身，而根的定义已经排除了零泛函。省掉这一块，连对角矩阵都表示不了。</p>
 <hr>
 <a class="target" id="sec-56"></a>
 <h1>56. 根空间括号规律</h1>
@@ -3180,6 +3339,11 @@ Y\in\mathfrak g_\beta,</div>
 <p>则</p>
 <div class="tex">[X,Y]\in\mathfrak g_{\alpha+\beta}</div>
 <p>当 <span class="tex">\alpha+\beta</span> 是根时成立；若 <span class="tex">\alpha+\beta</span> 既不是根也不是 <span class="tex">0</span>，则相应括号为 <span class="tex">0</span>。</p>
+<p>要补上 <span class="tex">\beta=-\alpha</span> 的情形。此时下面的计算给出 <span class="tex">[H,[X,Y]]=0</span> 对所有 <span class="tex">H\in\mathfrak h</span> 成立，所以 <span class="tex">[X,Y]\in\mathfrak h</span>。在三阶无迹矩阵中三种情形都能看见。</p>
+<div class="tex">[E_{12},E_{23}]=E_{13},\qquad
+[E_{12},E_{21}]=E_{11}-E_{22},\qquad
+[E_{12},E_{13}]=0.</div>
+<p>第一对的根相加时中间的 <span class="tex">\varepsilon_2</span> 消掉，第二对的根互为相反数，第三对的和 <span class="tex">2\varepsilon_1-\varepsilon_2-\varepsilon_3</span> 既非根也非零。</p>
 <a class="target" id="sec-56-2"></a>
 <h2>56.2 推导</h2>
 <p>对任意 <span class="tex">H\in\mathfrak h</span>，Jacobi 恒等式给出</p>
@@ -3195,6 +3359,7 @@ Y\in\mathfrak g_\beta,</div>
 (\alpha+\beta)(H)[X,Y].
 \end{aligned}</div>
 <p>所以若 <span class="tex">[X,Y]\neq0</span>，它属于权 <span class="tex">\alpha+\beta</span> 的公共特征空间。</p>
+<p>推导最后一步使用了括号的双线性。固定 <span class="tex">H</span> 后，<span class="tex">\alpha(H)</span> 和 <span class="tex">\beta(H)</span> 是两个可以提出的标量。因为这个等式对每个 <span class="tex">H</span> 同时成立，我们才读出整支泛函 <span class="tex">\alpha+\beta</span>。若对应的公共特征空间不存在，等式仍允许零向量作为解。由此得到的是括号的落点限制，不能仅凭这一行就声称给定两向量的括号一定非零。</p>
 <hr>
 <a class="target" id="sec-57"></a>
 <h1>57. <span class="tex">\mathfrak{sl}_2(\mathbb C)</span>：半单理论的基本模型</h1>
@@ -3227,6 +3392,7 @@ a,b,c\in\mathbb C
 0&amp;0\\
 1&amp;0
 \end{pmatrix}.</div>
+<p>任意无迹矩阵唯一写成 <span class="tex">aH+bE+cF</span>，所以 <span class="tex">H,E,F</span> 是复基。在标准列向量 <span class="tex">e_1,e_2</span> 上，<span class="tex">H</span> 分别乘一和负一，<span class="tex">E</span> 把 <span class="tex">e_2</span> 送到 <span class="tex">e_1</span> 并消掉 <span class="tex">e_1</span>，<span class="tex">F</span> 的作用正好反过来。用这张作用表就能在不展开整张矩阵的情况下检验所有括号。</p>
 <a class="target" id="sec-57-2"></a>
 <h2>57.2 括号关系</h2>
 <p>直接计算得到</p>
@@ -3234,6 +3400,8 @@ a,b,c\in\mathbb C
 <div class="tex">[H,F]=-2F,</div>
 <div class="tex">[E,F]=H.</div>
 <p>这三个关系极其重要。</p>
+<p>左乘 <span class="tex">H</span> 使 <span class="tex">E</span> 保持不变，右乘 <span class="tex">H</span> 却给 <span class="tex">-E</span>，相减得到 <span class="tex">2E</span>。对 <span class="tex">F</span> 刚好反过来。另外 <span class="tex">EF=E_{11}</span>、<span class="tex">FE=E_{22}</span>，所以差为 <span class="tex">H</span>。</p>
+<p>现在证明这个代数是单的。非零理想对 <span class="tex">A=\operatorname{ad}_H</span> 不变，因而也对 <span class="tex">A</span> 的任意多项式不变。<span class="tex">A</span> 在 <span class="tex">H,E,F</span> 上的特征值分别为 <span class="tex">0,2,-2</span>。算子 <span class="tex">1-A^2/4</span>、<span class="tex">A(A+2)/8</span>、<span class="tex">A(A-2)/8</span> 分别投到这三条直线上，其中常数项按恒等算子理解。从理想内任取非零向量，至少一次投影非零，故理想含有某根基向量。再用上面三条括号关系，就得到另外两根。故理想只能是全代数。</p>
 <a class="target" id="sec-57-3"></a>
 <h2>57.3 Cartan 子代数</h2>
 <p>取</p>
@@ -3251,6 +3419,7 @@ a,b,c\in\mathbb C
 \mathbb CH
 \oplus
 \mathbb CE.</div>
+<p>这里的 <span class="tex">\alpha</span> 由 <span class="tex">\alpha(tH)=2t</span> 完全确定，负根由 <span class="tex">-2t</span> 给出。在有序基 <span class="tex">(F,H,E)</span> 下，<span class="tex">\operatorname{ad}_{tH}</span> 的矩阵就是 <span class="tex">\operatorname{diag}(-2t,0,2t)</span>。直接在这个矩阵上求平方的迹得到 <span class="tex">B(H,H)=8</span>。结合不变性，<span class="tex">2B(E,F)=B([H,E],F)=B(H,[E,F])=8</span>，故 <span class="tex">B(E,F)=4</span>。这说明为什么正、负两个根空间之间会出现配对。</p>
 <hr>
 <a class="target" id="sec-58"></a>
 <h1>58. <span class="tex">\mathfrak{sl}_2</span> 三元组</h1>
@@ -3264,10 +3433,12 @@ a,b,c\in\mathbb C
 <div class="tex">[h,f]=-2f,</div>
 <div class="tex">[e,f]=h,</div>
 <p>则称它们构成一个 <span class="tex">\mathfrak{sl}_2</span> 三元组。</p>
+<p>在复李代数中，若三元组非零，三条关系给出从 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 到该代数的同态，分别把 <span class="tex">H,E,F</span> 送到 <span class="tex">h,e,f</span>。核是理想，因第 57.2 节的单性和映射非零，核只能为零。因此得到的确实是一份三维子代数。若只照抄三个等式，<span class="tex">(0,0,0)</span> 也形式上满足，却没有这个结论。谈论嵌入时要排除该情形。</p>
 <a class="target" id="sec-58-2"></a>
 <h2>58.2 为什么重要</h2>
 <p>复半单李代数的每个根方向都可以嵌入一个 <span class="tex">\mathfrak{sl}_2</span> 型局部结构。</p>
 <p>因此大量根系性质最终都归结为 <span class="tex">\mathfrak{sl}_2</span> 的表示论。</p>
+<p>以 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 的根 <span class="tex">\varepsilon_1-\varepsilon_2</span> 为例，取 <span class="tex">e=E_{12},f=E_{21},h=E_{11}-E_{22}</span>。三元组只占左上二阶块，却能作用在块外。对 <span class="tex">E_{23}</span> 作括号，<span class="tex">[h,E_{23}]=-E_{23}</span>、<span class="tex">[e,E_{23}]=E_{13}</span>、<span class="tex">[h,E_{13}]=E_{13}</span>，再用 <span class="tex">f</span> 又能把 <span class="tex">E_{13}</span> 送回 <span class="tex">E_{23}</span>。所以这一对方向在小代数作用下自己组成二维表示。把一个大代数按不同的这种小代数逐次观察，就是根串计算的起点。</p>
 <hr>
 <a class="target" id="sec-59"></a>
 <h1>59. 根的几何与反射</h1>
@@ -3280,6 +3451,13 @@ a,b,c\in\mathbb C
 <p>和</p>
 <div class="tex">\mathfrak h^*</div>
 <p>联系起来。</p>
+<p>非退化给出的映射为 <span class="tex">\mathfrak h\to\mathfrak h^*</span>，<span class="tex">H\mapsto B(H,\cdot)|_{\mathfrak h}</span>。它单射且两侧有限维数相同，故对任意 <span class="tex">\lambda\in\mathfrak h^*</span>，存在唯一 <span class="tex">H_\lambda</span> 满足 <span class="tex">B(H_\lambda,H)=\lambda(H)</span> 对每个 <span class="tex">H\in\mathfrak h</span> 成立。定义 <span class="tex">(\lambda,\mu)=B(H_\lambda,H_\mu)</span>。在根的实线性张成空间上它正定，不能把整个复空间上的双线性型当作正定 Hermitian 内积。</p>
+<p>以第 57.3 节为例，<span class="tex">B(H,H)=8</span>、<span class="tex">\alpha(H)=2</span>，故 <span class="tex">H_\alpha=H/4</span>，<span class="tex">(\alpha,\alpha)=1/2</span>。把它归一化成 <span class="tex">\alpha^\vee=2H_\alpha/(\alpha,\alpha)</span>，就得到 <span class="tex">H</span> 本身，满足 <span class="tex">\alpha(\alpha^\vee)=2</span>。这根位于 <span class="tex">\mathfrak h</span> 内的向量称为余根。</p>
+<p><strong>一般根如何配出第 58 节的三元组？</strong> 固定非零根向量 <span class="tex">X\in\mathfrak g_\alpha</span>。对 <span class="tex">Y\in\mathfrak g_\beta</span> 和 <span class="tex">H\in\mathfrak h</span>，不变性给出</p>
+<div class="tex">(\alpha(H)+\beta(H))B(X,Y)=B([H,X],Y)+B(X,[H,Y])=0 .</div>
+<p>因此 <span class="tex">X</span> 只能与相反根空间有非零配对，同理它与 <span class="tex">\mathfrak h</span> 正交。由全代数上的非退化性，可取 <span class="tex">Y\in\mathfrak g_{-\alpha}</span> 使 <span class="tex">B(X,Y)\ne0</span>。第 56 节说明 <span class="tex">[X,Y]\in\mathfrak h</span>，而</p>
+<div class="tex">B([X,Y],H)=B(X,[Y,H])=\alpha(H)B(X,Y).</div>
+<p>故 <span class="tex">[X,Y]=B(X,Y)H_\alpha</span>。把 <span class="tex">Y</span> 乘上 <span class="tex">2/((\alpha,\alpha)B(X,Y))</span> 得 <span class="tex">f</span>，令 <span class="tex">e=X</span>、<span class="tex">h=\alpha^\vee</span>，则 <span class="tex">[e,f]=h</span>，又因 <span class="tex">\alpha(h)=2</span> 得 <span class="tex">[h,e]=2e</span> 和 <span class="tex">[h,f]=-2f</span>。所有归一化因子都由这两条要求决定。</p>
 <a class="target" id="sec-59-2"></a>
 <h2>59.2 根反射</h2>
 <p>对根 <span class="tex">\alpha</span>，定义对应反射</p>
@@ -3292,6 +3470,10 @@ a,b,c\in\mathbb C
 -
 2\frac{(\lambda,\alpha)}{(\alpha,\alpha)}\alpha.</div>
 <p>它把 <span class="tex">\alpha</span> 送到 <span class="tex">-\alpha</span>。</p>
+<p>把 <span class="tex">\lambda</span> 分解为沿 <span class="tex">\alpha</span> 的投影和正交分量。公式减去投影的两倍，因此正交分量保留，平行分量反号，做两次就回到原来的向量。也可写作 <span class="tex">s_\alpha(\lambda)=\lambda-\lambda(\alpha^\vee)\alpha</span>。在三阶无迹矩阵的根系中，把根表示为实平面 <span class="tex">x_1+x_2+x_3=0</span> 内的向量 <span class="tex">\varepsilon_i-\varepsilon_j</span>，内积与通常点积只差公共正因子。沿 <span class="tex">\varepsilon_1-\varepsilon_2</span> 的反射将 <span class="tex">(x_1,x_2,x_3)</span> 变成 <span class="tex">(x_2,x_1,x_3)</span>。于是 <span class="tex">\varepsilon_2-\varepsilon_3</span> 被送到 <span class="tex">\varepsilon_1-\varepsilon_3</span>。</p>
+<div class="diagram"><img src="figures/dialogue-9266d6dc5c4c7c1a.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 367 254&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;367&quot; height=&quot;254&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;path d=&quot;M38 129H304 M171 19V239&quot; fill=&quot;none&quot; stroke=&quot;#a1acb8&quot; stroke-width=&quot;1.3&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;path d=&quot;M171.00 129.00L273.00 129.00M265.00 125.00L273.00 129.00L265.00 133.00&quot; fill=&quot;none&quot; stroke=&quot;#ae460b&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;293&quot; y=&quot;133&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;α₁&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L222.00 40.67M214.54 45.59L222.00 40.67L221.46 49.59&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;227&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;α₁ + α₂&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L120.00 40.67M120.54 49.59L120.00 40.67L127.46 45.59&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;116&quot; y=&quot;38&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;α₂&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L69.00 129.00M77.00 133.00L69.00 129.00L77.00 125.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;44&quot; y=&quot;133&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−α₁&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L120.00 217.33M127.46 212.41L120.00 217.33L120.54 208.41&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;103&quot; y=&quot;235&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−α₁ − α₂&lt;/text&gt;&lt;path d=&quot;M171.00 129.00L222.00 217.33M221.46 208.41L222.00 217.33L214.54 212.41&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;text x=&quot;232&quot; y=&quot;235&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−α₂&lt;/text&gt;&lt;circle cx=&quot;171&quot; cy=&quot;129&quot; r=&quot;3.2&quot; fill=&quot;#22354b&quot;/&gt;&lt;text x=&quot;180&quot; y=&quot;17&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;反射轴&lt;/text&gt;&lt;text x=&quot;319&quot; y=&quot;70&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;正根&lt;/text&gt;&lt;text x=&quot;319&quot; y=&quot;96&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;负根&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 4　取 <span class="tex">\alpha_1=\varepsilon_1-\varepsilon_2</span>、<span class="tex">\alpha_2=\varepsilon_2-\varepsilon_3</span>。沿竖直虚线作镜面反射，橙色根 <span class="tex">\alpha_1</span> 变号，上方两根互换。上方两根与橙色根组成第 61 节要用的一组正根。</p>
 <hr>
 <a class="target" id="sec-60"></a>
 <h1>60. Weyl 群</h1>
@@ -3301,10 +3483,12 @@ a,b,c\in\mathbb C
 <div class="tex">s_\alpha</div>
 <p>生成的有限群称为 Weyl 群，记为</p>
 <div class="tex">W.</div>
+<p>在上一节的三阶例子中，前两个坐标交换与后两个坐标交换已经能生成全部六种置换。因此这个 Weyl 群同构于 <span class="tex">S_3</span>。用图形检验时要小心，正六边形的全部对称有十二个，根反射生成的群只取其中六个。两条相邻简单根对应的反射复合为三阶旋转，连续做三次回到原处。</p>
 <a class="target" id="sec-60-2"></a>
 <h2>60.2 作用对象</h2>
 <p>Weyl 群自然作用在由根张成的实向量空间上，并置换根集合：</p>
 <div class="tex">w(\Phi)=\Phi.</div>
+<p>为什么有限个根能限制整个线性变换群？每个根反射将根集送到自身，这是根系的反射封闭性质。若某个群元素逐个固定所有根，因根张成所讨论的实向量空间，它就在整个空间上恒等。故 <span class="tex">W</span> 忠实地作用在有限集合 <span class="tex">\Phi</span> 上，是有限置换群的一个子群。仅知道有限个生成元不能推出有限性，这里还用了作用的忠实性。</p>
 <a class="target" id="sec-60-3"></a>
 <h2>60.3 李群层面的来源</h2>
 <p>设 <span class="tex">G</span> 是连通半单李群，<span class="tex">T\subseteq G</span> 是与所讨论根系对应的最大环面。</p>
@@ -3316,12 +3500,14 @@ a,b,c\in\mathbb C
 <div class="tex">Z_G(T)
 =
 \{g\in G:gt=tg\text{ 对所有 }t\in T\}.</div>
-<p>在相应条件下，Weyl 群可表示为</p>
+<p>当 <span class="tex">G</span> 是紧连通半单李群，根系取自其复化李代数和 <span class="tex">T</span> 的复化李代数时，Weyl 群可表示为</p>
 <div class="tex">W\cong N_G(T)/Z_G(T).</div>
 <p>若进一步假设 <span class="tex">G</span> 是紧连通李群，且 <span class="tex">T</span> 是最大环面，则有</p>
 <div class="tex">Z_G(T)=T.</div>
 <p>因此在这一额外假设下，上式具体成为</p>
 <div class="tex">W\cong N_G(T)/T.</div>
+<p>商掉中心化子是因为正规化子对 <span class="tex">T</span> 的共轭作用有核，恰好由逐点固定 <span class="tex">T</span> 的元素组成。在 <span class="tex">SU(2)</span> 中取 <span class="tex">T=\{\operatorname{diag}(z,\bar z):|z|=1\}</span>。与所有对角矩阵交换的群元素只能是对角矩阵。正规化 <span class="tex">T</span> 的元素还可以交换两根公共特征直线，例如 <span class="tex">\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span>。它把 <span class="tex">z</span> 换成 <span class="tex">z^{-1}</span>，平方为 <span class="tex">-I\in T</span>，所以商中恰有两个元素，与一对相反根的反射一致。</p>
+<p>不能把紧群结论直接套在任意实半单群上。例取 <span class="tex">SL(2,\mathbb R)</span> 的旋转环面 <span class="tex">SO(2)</span>。实现反演的实矩阵必须与 <span class="tex">J=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span> 反交换，解得形如 <span class="tex">\begin{pmatrix}a&amp;b\\b&amp;-a\end{pmatrix}</span>，行列式非正，不可能属于该群。圆的光滑群自同构只有恒等和反演，故这里正规化子与中心化子之商平凡，复化得到的 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 根系却有二阶 Weyl 群。</p>
 <a class="target" id="sec-61"></a>
 <h1>61. 正根、简单根与 Dynkin 图</h1>
 <p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并固定一个正根系统。</p>
@@ -3331,6 +3517,7 @@ a,b,c\in\mathbb C
 <div class="tex">\Phi=\Phi^+\sqcup\Phi^-,</div>
 <p>其中</p>
 <div class="tex">\Phi^-=-\Phi^+.</div>
+<p>取根的实张成空间上的实线性泛函 <span class="tex">\ell</span>，要求它在每个根上都非零。因为只有有限多个根，可以避开所有使某个根取零的超平面。令 <span class="tex">\ell(\alpha)&gt;0</span> 的根为正，便在每对相反根中选出一个。若两正根之和仍为根，它的 <span class="tex">\ell</span> 值也正。在三阶例子取 <span class="tex">\ell(x)=x_1-x_3</span>，正根为 <span class="tex">\varepsilon_1-\varepsilon_2,\varepsilon_2-\varepsilon_3,\varepsilon_1-\varepsilon_3</span>。</p>
 <a class="target" id="sec-61-2"></a>
 <h2>61.2 简单根</h2>
 <p>正根中不能写成两个正根之和的根称为简单根。</p>
@@ -3339,6 +3526,7 @@ a,b,c\in\mathbb C
 <p>其中</p>
 <div class="tex">r=\operatorname{rank}\mathfrak g.</div>
 <p>每个根都可以唯一写成简单根的整数线性组合，并且其系数要么全非负，要么全非正。</p>
+<p>记上一节前两根为 <span class="tex">\alpha_1,\alpha_2</span>。第三根是 <span class="tex">\alpha_1+\alpha_2</span>，所以不简单。前两根的 <span class="tex">\ell</span> 值均为一，所有正根的 <span class="tex">\ell</span> 值至少为一，故它们不可能再拆。这也说明一般情形中拆分为什么会停，每次拆分后的两根具有严格更小的正值，而可用的根只有有限多个。展开的唯一性还要使用简单根的线性无关性。</p>
 <a class="target" id="sec-61-3"></a>
 <h2>61.3 Cartan 整数</h2>
 <p>定义</p>
@@ -3346,10 +3534,13 @@ a,b,c\in\mathbb C
 =
 2\frac{(\alpha_i,\alpha_j)}{(\alpha_j,\alpha_j)}.</div>
 <p>这些整数构成 Cartan 矩阵。</p>
+<p>按本节约定，分母是第 <span class="tex">j</span> 根的长度平方，所以 <span class="tex">a_{ij}=\alpha_i(\alpha_j^\vee)</span>。在三阶例子中用通常点积算，两个长度平方都是二，互相点积为负一。公共比例因子消去，得到 <span class="tex">\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}</span>。若两根长度不同，次序就很重要。例如 <span class="tex">\alpha_1=(1,-1)</span>、<span class="tex">\alpha_2=(0,1)</span> 给 <span class="tex">a_{12}=-2</span>、<span class="tex">a_{21}=-1</span>。有的教材将余根放在第一栏，矩阵会转置。</p>
+<p>整数性也可回到三元组来理解。用第 59.1 节对 <span class="tex">\alpha_j</span> 构造的小代数作用在整个 <span class="tex">\mathfrak g</span> 上，作用取伴随表示。对 <span class="tex">\alpha_i</span> 的非零根向量，<span class="tex">h=\alpha_j^\vee</span> 的特征值正是 <span class="tex">\alpha_i(\alpha_j^\vee)</span>。第 65 节证明有限维不可约 <span class="tex">\mathfrak{sl}_2</span> 表示中 <span class="tex">h</span> 的特征值都是整数。一般有限维表示可逐次取不变子空间和商，直到各因子不可约，在适配基下算子为分块上三角，全部特征值来自这些对角块。因此这个读数也必为整数。</p>
 <a class="target" id="sec-61-4"></a>
 <h2>61.4 Dynkin 图</h2>
 <p>Dynkin 图以简单根为顶点，并根据 Cartan 整数或根之间的夹角与长度比连接边。</p>
 <p>它压缩记录了整个不可约根系的组合结构。</p>
+<p>对不同简单根，把两个 Cartan 整数相乘，得到 <span class="tex">4\cos^2\theta</span>，其中 <span class="tex">\theta</span> 是两根的夹角。因它们线性独立，这个非负整数严格小于四，只能为 <span class="tex">0,1,2,3</span>，分别对应无边、单边、双边、三重边。有多重边时箭头指向较短根。上节的等长例子给单边，第二个例子给双边并指向 <span class="tex">\alpha_2</span>。只记边数而忘了长短，就可能混淆下一节的两个系列。</p>
 <hr>
 <a class="target" id="sec-62"></a>
 <h1>62. 复单李代数的分类</h1>
@@ -3370,14 +3561,18 @@ D_n.</div>
 \mathfrak{sp}_{2n}(\mathbb C),</div>
 <div class="tex">D_n:
 \mathfrak{so}_{2n}(\mathbb C).</div>
+<p>采用不重复的编号时可取 <span class="tex">A_n</span> 从 <span class="tex">n=1</span> 起，<span class="tex">B_n</span> 从 <span class="tex">n=2</span> 起，<span class="tex">C_n</span> 从 <span class="tex">n=3</span> 起，<span class="tex">D_n</span> 从 <span class="tex">n=4</span> 起。低秩有 <span class="tex">B_1=C_1=A_1</span>、<span class="tex">B_2=C_2</span>、<span class="tex">D_3=A_3</span> 的同构现象，<span class="tex">D_2</span> 分裂成两个 <span class="tex">A_1</span>。这里的等号表示同构类型相同。</p>
+<p>维数也可直接查。无迹条件从 <span class="tex">(n+1)^2</span> 扣去一维，反对称矩阵只数严格上三角元。辛代数取标准交替矩阵 <span class="tex">\begin{pmatrix}0&amp;I\\-I&amp;0\end{pmatrix}</span> 时，分块为 <span class="tex">\begin{pmatrix}P&amp;Q\\R&amp;-P^{\mathsf T}\end{pmatrix}</span>，其中 <span class="tex">Q,R</span> 对称。故四个系列依次有维数 <span class="tex">n(n+2),n(2n+1),n(2n+1),n(2n-1)</span>。从 <span class="tex">n=3</span> 起，<span class="tex">B_n,C_n</span> 同维同秩而长短根分布不同，维数不能完成分类。</p>
 <a class="target" id="sec-62-2"></a>
 <h2>62.2 例外型</h2>
 <p>另有五个例外型：</p>
 <div class="tex">G_2,\quad F_4,\quad E_6,\quad E_7,\quad E_8.</div>
+<p>看最小的例外型 <span class="tex">G_2</span>。选短根在前，长根长度平方是短根的三倍，夹角 <span class="tex">150^\circ</span>。按第 61.3 节约定得 <span class="tex">a_{12}=-1</span>、<span class="tex">a_{21}=-3</span>，图上是三重边。六个正根以简单根为坐标分别是 <span class="tex">(1,0),(0,1),(1,1),(2,1),(3,1),(3,2)</span>。连同六个负根和二维 Cartan 子代数，利用复半单代数根空间均为一维，得到维数十四。这是对已知根表的核算，完整的分类还要证明不再有其他连通图。</p>
 <a class="target" id="sec-62-3"></a>
 <h2>62.3 分类结论</h2>
 <p>有限维复半单李代数是有限多个复单李代数的直和。</p>
 <p>因此 Dynkin 图给出了有限维复半单李代数的分类编码。</p>
+<p>若 <span class="tex">\mathfrak g=\mathfrak g_1\oplus\mathfrak g_2</span> 为两个单理想的直和，来自不同因子的元素彼此括号为零。分别选 Cartan 子代数再取直和，每个因子的根延拓到另一因子时取零。Killing 型在两因子之间也为零，因而跨因子的简单根之间没有边。读图时先分连通分支，再识别各分支的类型。例如两个互不相连的单顶点给出 <span class="tex">\mathfrak{sl}_2(\mathbb C)\oplus\mathfrak{sl}_2(\mathbb C)</span>，而用一条单边连起来就变成 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span>，维数由六变为八。</p>
 <hr>
 <a class="target" id="sec-63"></a>
 <h1>63. 权与权空间</h1>
@@ -3394,6 +3589,7 @@ D_n.</div>
 <p>其中</p>
 <div class="tex">\lambda\in\mathfrak h^*,</div>
 <p>则称 <span class="tex">\lambda</span> 为该表示的一个权。</p>
+<p>取 <span class="tex">\mathfrak g=\mathfrak{sl}_2(\mathbb C)</span>，<span class="tex">\mathfrak h=\mathbb CH</span>，其中 <span class="tex">H=\operatorname{diag}(1,-1)</span>。先看它在 <span class="tex">V=\mathbb C^2</span> 上的自然表示 <span class="tex">\rho(A)v=Av</span>。第一根标准基向量在 <span class="tex">\rho(tH)</span> 下乘 <span class="tex">t</span>，第二根乘 <span class="tex">-t</span>，两权为 <span class="tex">\lambda_+(tH)=t</span> 和 <span class="tex">\lambda_-(tH)=-t</span>。若改看伴随表示，<span class="tex">E,H,F</span> 对应的权在 <span class="tex">tH</span> 上的值为 <span class="tex">2t,0,-2t</span>。非零伴随权才称为根。这里自然表示的两个权都不是根，但它们之差恰好是一根。</p>
 <a class="target" id="sec-63-2"></a>
 <h2>63.2 权空间</h2>
 <p>定义</p>
@@ -3406,6 +3602,8 @@ D_n.</div>
 <div class="tex">V
 =
 \bigoplus_\lambda V_\lambda.</div>
+<p>权相同的向量之和仍满足相同的特征方程，故权空间是线性子空间，包含零向量。若 <span class="tex">\lambda\ne\mu</span>，可取 <span class="tex">H_0\in\mathfrak h</span> 使两泛函取值不同，同一个非零向量不能同时属于这两个权空间。更一般地，对有限多个不同权可避开所有使两权相等的超平面，选到一个同时把它们分开的 <span class="tex">H_0</span>，由不同特征值的特征空间线性无关得到直和性。能张成整个 <span class="tex">V</span> 还用到了复半单代数有限维表示中 Cartan 子代数的同时可对角化定理。</p>
+<p>例如两个自然表示的直和 <span class="tex">\mathbb C^2\oplus\mathbb C^2</span> 中，权 <span class="tex">\lambda_+</span> 的空间由 <span class="tex">(e_1,0)</span> 与 <span class="tex">(0,e_1)</span> 张成，维数为二。这个维数称为权的重数，因此一般不能把不同权的个数当成表示维数。</p>
 <hr>
 <a class="target" id="sec-64"></a>
 <h1>64. 最高权表示</h1>
@@ -3419,6 +3617,10 @@ D_n.</div>
 \qquad
 \alpha\in\Phi^+</div>
 <p>称为正根方向。</p>
+<p>取根向量 <span class="tex">X\in\mathfrak g_\alpha</span>、权向量 <span class="tex">v\in V_\lambda</span> 和表示 <span class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V)</span>。对每个 <span class="tex">H\in\mathfrak h</span>，</p>
+<div class="tex">\rho(H)\rho(X)v=\rho(X)\rho(H)v+\rho([H,X])v
+=(\lambda(H)+\alpha(H))\rho(X)v .</div>
+<p>因此结果若非零，权就从 <span class="tex">\lambda</span> 移到 <span class="tex">\lambda+\alpha</span>。这就是“正方向”的含义。若目标权根本没有出现，结果只能为零。在自然二维表示中，<span class="tex">E</span> 把第二根基向量送到第一根，权在 <span class="tex">H</span> 上的读数从 <span class="tex">-1</span> 到 <span class="tex">1</span>，增加了二。</p>
 <a class="target" id="sec-64-2"></a>
 <h2>64.2 最高权向量</h2>
 <p>若非零向量</p>
@@ -3426,6 +3628,8 @@ D_n.</div>
 <p>满足对所有正根 <span class="tex">\alpha</span>，</p>
 <div class="tex">\mathfrak g_\alpha\cdot v_\lambda=0,</div>
 <p>则称 <span class="tex">v_\lambda</span> 为最高权向量，<span class="tex">\lambda</span> 为最高权。</p>
+<p>这里 <span class="tex">\mathfrak g_\alpha\cdot v_\lambda=0</span> 是说对每个 <span class="tex">X\in\mathfrak g_\alpha</span> 都有 <span class="tex">\rho(X)v_\lambda=0</span>。在根的实张成空间上取一个对全部正根取正值的实线性泛函。有限维表示只有有限多个权，选出该泛函取最大值的一支权，再作任何正根方向的移动就会超出最大值。由上一节，整个这个权空间都被所有正根方向消掉。这里使用了有限维复半单表示的权落在根的实张成空间中。</p>
+<p>若把 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 的正根选择反过来，原来的 <span class="tex">F</span> 就变为正根方向，二维自然表示的最高权向量也从 <span class="tex">e_1</span> 换成 <span class="tex">e_2</span>。谈论最高权前必须固定正根系统。</p>
 <a class="target" id="sec-64-3"></a>
 <h2>64.3 分类思想</h2>
 <p>对有限维复半单李代数：</p>
@@ -3435,6 +3639,9 @@ D_n.</div>
 <li>不同最高权对应不同不可约表示。</li>
 </ul>
 <p>因此有限维不可约表示的分类被转化为权格中的离散组合问题。</p>
+<p>对每根简单根 <span class="tex">\alpha_i</span>，按第 59.1 节取余根 <span class="tex">\alpha_i^\vee\in\mathfrak h</span>。支配整权的具体检验为</p>
+<div class="tex">\lambda(\alpha_i^\vee)\in\mathbb Z_{\ge0}\qquad (1\le i\le r).</div>
+<p>例如在 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 中取标准正根，两根简单余根为 <span class="tex">E_{11}-E_{22}</span>、<span class="tex">E_{22}-E_{33}</span>。自然表示的 <span class="tex">e_1</span> 被每个严格上三角矩阵消掉，其权为 <span class="tex">\varepsilon_1</span>，在这两根余根上的读数为 <span class="tex">(1,0)</span>。伴随表示中的 <span class="tex">E_{13}</span> 也被正根方向消掉，对应读数却为 <span class="tex">(1,1)</span>。这两组整数标记了两个不同的不可约表示。下一章先在只有一对根的情形证明整数条件从哪里来。</p>
 <hr>
 <a class="target" id="sec-65"></a>
 <h1>65. <span class="tex">\mathfrak{sl}_2</span> 的有限维不可约表示</h1>
@@ -3443,11 +3650,57 @@ D_n.</div>
 <p>对每个非负整数</p>
 <div class="tex">n\in\mathbb Z_{\ge0},</div>
 <p>存在唯一到同构为止的 <span class="tex">(n+1)</span> 维不可约 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 表示。</p>
+<p><strong>先亲手造出每一个维数。</strong> 取复系数 <span class="tex">n</span> 次齐次多项式空间 <span class="tex">V_n</span>，它的基是 <span class="tex">v_k=x^{n-k}y^k</span>，<span class="tex">0\le k\le n</span>。在这个空间上定义</p>
+<div class="tex">\rho_n(H)=x\frac{\partial}{\partial x}-y\frac{\partial}{\partial y},\qquad
+\rho_n(E)=x\frac{\partial}{\partial y},\qquad
+\rho_n(F)=y\frac{\partial}{\partial x}.</div>
+<p>一次求导降低一次次数，乘一个变量再补回来，故三个算子都保持 <span class="tex">V_n</span>。逐项得到</p>
+<div class="tex">\rho_n(H)v_k=(n-2k)v_k,\qquad
+\rho_n(E)v_k=k v_{k-1},\qquad
+\rho_n(F)v_k=(n-k)v_{k+1},</div>
+<p>两端遇到系数零就取零。把后两个算子按两种次序作用，系数之差是 <span class="tex">(n-k)(k+1)-k(n-k+1)=n-2k</span>，恰得第一个算子。另两条括号关系来自权差为二，故线性延拓给出李代数表示。</p>
+<p>若非零子空间对三个算子不变，取其中一个非零多项式。由于 <span class="tex">\rho_n(H)</span> 的特征值互异，可用一个在指定特征值取一、其余取零的插值多项式作用到它上面，单独取出一个非零单项式。反复作用 <span class="tex">\rho_n(E)</span> 到 <span class="tex">x^n</span>，再用 <span class="tex">\rho_n(F)</span> 依次得到全部基，证明表示不可约。当 <span class="tex">n=0</span> 时只有常数，得到一维平凡表示。</p>
 <a class="target" id="sec-65-2"></a>
 <h2>65.2 权</h2>
 <p>其权为</p>
 <div class="tex">n,\ n-2,\ n-4,\ \dots,\ -n.</div>
 <p>每个权空间都是一维的。</p>
+<p>这里把权 <span class="tex">\lambda</span> 记为一个数，是通过 <span class="tex">\mathfrak h=\mathbb CH</span> 上的取值映射 <span class="tex">\lambda\mapsto\lambda(H)</span>，可由 <span class="tex">\lambda(tH)=t\lambda(H)</span> 恢复整个泛函。以 <span class="tex">n=3</span> 为例，每一列都能直接对单项式求导核对。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>基向量</th>
+<th>权在 <span class="tex">H</span> 上的值</th>
+<th><span class="tex">\rho_3(E)</span> 的像</th>
+<th><span class="tex">\rho_3(F)</span> 的像</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x^3</span></td>
+<td><span class="tex">3</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">3x^2y</span></td>
+</tr>
+<tr>
+<td><span class="tex">x^2y</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">x^3</span></td>
+<td><span class="tex">2xy^2</span></td>
+</tr>
+<tr>
+<td><span class="tex">xy^2</span></td>
+<td><span class="tex">-1</span></td>
+<td><span class="tex">2x^2y</span></td>
+<td><span class="tex">y^3</span></td>
+</tr>
+<tr>
+<td><span class="tex">y^3</span></td>
+<td><span class="tex">-3</span></td>
+<td><span class="tex">3xy^2</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+</tbody></table></div>
+<p>权的个数为四，最大读数却为三。逐个读下去，相邻权差为二。最高权为偶数时序列经过零，奇数时直接从一跳到负一。</p>
 <a class="target" id="sec-65-3"></a>
 <h2>65.3 升降算子</h2>
 <p>在标准记号中，</p>
@@ -3456,6 +3709,12 @@ D_n.</div>
 <div class="tex">F</div>
 <p>把权降低 <span class="tex">2</span>。</p>
 <p>这就是“升降算子”结构的代数来源。</p>
+<p><strong>反过来，为什么没有漏掉别的有限维不可约表示？</strong> 设 <span class="tex">\rho</span> 为非零的有限维不可约复表示，取最高权向量 <span class="tex">w_0</span>，使 <span class="tex">\rho(E)w_0=0</span>、<span class="tex">\rho(H)w_0=\lambda w_0</span>。令 <span class="tex">w_k=\rho(F)^k w_0</span>。由 <span class="tex">[H,F]=-2F</span> 及 <span class="tex">[E,F]=H</span>，归纳得到</p>
+<div class="tex">\rho(H)w_k=(\lambda-2k)w_k,\qquad
+\rho(E)w_k=k(\lambda-k+1)w_{k-1}\quad(k\ge1).</div>
+<p>第二式的归纳步是 <span class="tex">\rho(E)w_{k+1}=\rho(F)\rho(E)w_k+\rho(H)w_k</span>，把系数相加就得 <span class="tex">(k+1)(\lambda-k)</span>。只要这些向量非零就有不同特征值，必线性无关。有限维性迫使某一步第一次出现 <span class="tex">w_{n+1}=0</span>。对这个零向量作用 <span class="tex">\rho(E)</span>，得到</p>
+<div class="tex">0=(n+1)(\lambda-n)w_n .</div>
+<p>因 <span class="tex">w_n\ne0</span>，只可能 <span class="tex">\lambda=n</span>。前 <span class="tex">n+1</span> 个向量张成的空间对三个算子都不变，由不可约性就是全部空间。将 <span class="tex">w_k</span> 送到第 65.1 节的 <span class="tex">\rho_n(F)^k x^n=\frac{n!}{(n-k)!}v_k</span>，三个算子的作用逐项吻合，所以这是表示同构，也证明了唯一性。</p>
 <hr>
 <a class="target" id="sec-66"></a>
 <h1>66. 普遍包络代数</h1>
@@ -3465,6 +3724,7 @@ D_n.</div>
 <div class="tex">[X,Y],</div>
 <p>而没有一般的结合乘法。</p>
 <p>为了把李代数表示转化成结合代数模理论，引入普遍包络代数。</p>
+<p>上节反复写 <span class="tex">\rho(F)^k</span>，这里乘的是线性算子。若在李代数内部想用 <span class="tex">[F,F]</span> 代替平方，只能得到零，可是在 <span class="tex">V_2</span> 上 <span class="tex">\rho_2(F)^2x^2=2y^2</span>。我们希望在没有选具体表示前也能写一段连续操作的乘积，并让所有表示都能解释这段乘积。这就需要先允许有顺序的乘法，再把由括号强制的关系加进去。</p>
 <a class="target" id="sec-66-2"></a>
 <h2>66.2 张量代数</h2>
 <p>设 <span class="tex">\mathfrak g</span> 为向量空间。</p>
@@ -3473,6 +3733,7 @@ D_n.</div>
 =
 \bigoplus_{k=0}^\infty
 \mathfrak g^{\otimes k}.</div>
+<p>设底域为 <span class="tex">\mathbb K</span>。零次张量幂取 <span class="tex">\mathbb K</span>，其中的一充当空乘积。一次部分就是 <span class="tex">\mathfrak g</span>，二次部分容纳 <span class="tex">X\otimes Y</span>。两个纯张量相乘时把两列因子依次接起来，按双线性延拓。直和意味着每个元素只有有限多个非零次数。若 <span class="tex">X,Y</span> 为两根不同的基向量，<span class="tex">X\otimes Y</span> 与 <span class="tex">Y\otimes X</span> 在这里仍线性无关，尚未加入任何交换规则。</p>
 <a class="target" id="sec-66-3"></a>
 <h2>66.3 定义</h2>
 <p>令 <span class="tex">I</span> 为由所有元素</p>
@@ -3489,11 +3750,15 @@ U(\mathfrak g)
 T(\mathfrak g)/I.
 }</div>
 <p>称为 <span class="tex">\mathfrak g</span> 的普遍包络代数。</p>
+<p>在关系式里，前两项属于二次部分，最后的 <span class="tex">[X,Y]</span> 属于一次部分。它们能相减是因为已经放进同一个直和空间。取双边理想，是为了让这条关系左右再接任意多因子都依然成立。给定表示 <span class="tex">\rho:\mathfrak g\to\mathfrak{gl}(V)</span>，令</p>
+<div class="tex">X_1\otimes\cdots\otimes X_k\longmapsto \rho(X_1)\cdots\rho(X_k),\qquad 1\longmapsto\operatorname{id}_V .</div>
+<p>这定义从张量代数到 <span class="tex">\operatorname{End}(V)</span> 的含幺代数同态。每条生成关系都映成零，故唯一地经过商代数。反过来将商代数的含幺表示限制到一次生成元，便得到保持括号的表示。这说明“普遍”一词对应的具体延拓性质。</p>
 <a class="target" id="sec-66-4"></a>
 <h2>66.4 核心关系</h2>
 <p>在 <span class="tex">U(\mathfrak g)</span> 中，</p>
 <div class="tex">XY-YX=[X,Y].</div>
 <p>因此李括号被实现为一个结合代数中的交换子。</p>
+<p>严格说，令 <span class="tex">j:\mathfrak g\to U(\mathfrak g)</span> 为一次部分的包含映射再复合商映射。等式为 <span class="tex">j(X)j(Y)-j(Y)j(X)=j([X,Y])</span>。此时可以使用关系重排单词，但还不能仅凭定义断言 <span class="tex">j</span> 单射。比如取 <span class="tex">\mathfrak{sl}_2</span> 的三个生成元，在商代数中按上述像写字母，就有 <span class="tex">EF=FE+H</span>，再右乘 <span class="tex">F</span> 得 <span class="tex">EF^2=F^2E+FH+HF=F^2E+2FH-2F</span>。这正是升降算子计算的代数形式。</p>
 <hr>
 <a class="target" id="sec-67"></a>
 <h1>67. Poincaré--Birkhoff--Witt 定理</h1>
@@ -3508,14 +3773,21 @@ T(\mathfrak g)/I.
 \qquad
 k_i\in\mathbb Z_{\ge0},</div>
 <p>构成 <span class="tex">U(\mathfrak g)</span> 的向量空间基。</p>
+<p>先看为什么能张成。若相邻两字母逆序 <span class="tex">j&gt;i</span>，使用 <span class="tex">X_jX_i=X_iX_j+[X_j,X_i]</span>。第一项长度不变而逆序数少一，括号展开成基向量的线性组合后，第二项长度少一。先按长度、再按逆序数归纳，必能排成有序单项式的线性组合。所有次数为零的一项是单位元。</p>
+<p>线性无关的关键是同一单词的不同排序路线不会导出新的关系。相隔的两个逆序对可以独立交换，真正需核对的是三个相邻字母 <span class="tex">C&gt;B&gt;A</span>。先交换左对再把三字母项排好，得到</p>
+<div class="tex">ABC+[B,A]C+B[C,A]+[C,B]A.</div>
+<p>先交换右对则得到</p>
+<div class="tex">ABC+A[C,B]+[C,A]B+C[B,A].</div>
+<p>两式之差再按交换关系化简，剩下 <span class="tex">[[B,A],C]+[B,[C,A]]+[[C,B],A]</span>，由 Jacobi 恒等式为零。由于每次化简都严格下降，上述局部歧义的消解可用归纳推广到任意单词。于是有序化给出唯一的线性标准形。每条关系左右乘任意单词后有序化都为零，故整个定义理想都被它消掉，而有序单项式保持自己，便不可能有非零的有序线性组合属于这个理想。</p>
 <a class="target" id="sec-67-2"></a>
 <h2>67.2 意义</h2>
 <p>Poincaré--Birkhoff--Witt 定理保证把 <span class="tex">\mathfrak g</span> 嵌入 <span class="tex">U(\mathfrak g)</span> 时不会因为加入结合乘法而意外产生新的线性关系。</p>
 <p>它是李代数表示论的基础定理之一。</p>
+<p>按单词长度至多为 <span class="tex">m</span> 的元素构成递增的子空间 <span class="tex">F_mU</span>。在 <span class="tex">F_mU/F_{m-1}U</span> 中交换一次字母多出的括号项消失，最高次部分的乘法于是可交换。有序基定理保证没有其他最高次关系，所以各次商拼成的分次代数正是对称代数。特别在一次，原基向量仍线性无关，第 66.4 节的 <span class="tex">j</span> 的确单射。若 <span class="tex">\mathfrak g</span> 本来阿贝尔，连低次修正都没有，选基后 <span class="tex">U(\mathfrak g)</span> 本身就是交换多项式代数。</p>
 <hr>
 <a class="target" id="sec-68"></a>
 <h1>68. 群表示与李代数表示之间的关系</h1>
-<p>本章同时讨论李群 <span class="tex">G</span>、其李代数 <span class="tex">\operatorname{Lie}(G)=T_{e_G}G</span> 以及表示空间 <span class="tex">V</span>；每个表示映射都保留其定义域和值域。</p>
+<p>本章取 <span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，同时讨论李群 <span class="tex">G</span>、其李代数 <span class="tex">\operatorname{Lie}(G)=T_{e_G}G</span> 以及表示空间 <span class="tex">V</span>；每个表示映射都保留其定义域和值域。</p>
 <a class="target" id="sec-68-1"></a>
 <h2>68.1 从群表示到代数表示</h2>
 <p>若</p>
@@ -3523,6 +3795,10 @@ k_i\in\mathbb Z_{\ge0},</div>
 <p>是李群表示，则</p>
 <div class="tex">d\rho_{e_G}:\mathfrak g\to\mathfrak{gl}(V)</div>
 <p>是李代数表示。</p>
+<p>对 <span class="tex">X\in T_{e_G}G</span> 和 <span class="tex">v\in V</span>，令 <span class="tex">A_X</span> 是 <span class="tex">d\rho_{e_G}(X)</span> 的算子代表，即将 <span class="tex">A</span> 对应到 <span class="tex">t\mapsto\operatorname{id}_V+tA</span> 的初速度。直接在向量空间 <span class="tex">V</span> 里计算</p>
+<div class="tex">A_Xv=\left.\frac d{dt}\right|_{0}\rho(\exp_G(tX))v,\qquad
+\rho(\exp_G(tX))v=e^{tA_X}v .</div>
+<p>第二式是指数映射的自然性。若 <span class="tex">V</span> 为复空间，<span class="tex">G</span> 是实李群，微分先给出从实李代数到复线性算子空间的实线性映射。要讨论复化的李代数，还需按复线性延拓。</p>
 <a class="target" id="sec-68-2"></a>
 <h2>68.2 从李代数表示积分到群表示</h2>
 <p>若 <span class="tex">G</span> 连通且单连通，则每个有限维李代数表示</p>
@@ -3531,10 +3807,14 @@ k_i\in\mathbb Z_{\ge0},</div>
 <div class="tex">\rho:G\to GL(V)</div>
 <p>满足</p>
 <div class="tex">d\rho_{e_G}=\varphi.</div>
+<p>取目标群为 <span class="tex">GL(V)</span>，将算子 <span class="tex">A</span> 读成 <span class="tex">\operatorname{id}_V+tA</span> 的初速度，第 28.3 节于是给出积分。可用实轴加法群直接检验。设其单位坐标方向作用为矩阵 <span class="tex">A</span>，则表示必须为 <span class="tex">\rho(t)=e^{tA}</span>，因实轴上每个点都能按这个参数达到。对一般连通群，每个元素是有限个小指数的乘积，所以一旦存在，取值也被确定。真正需要证明的是不同乘积分解给出同一结果，积分定理中的单连通性保证了这一步。</p>
 <a class="target" id="sec-68-3"></a>
 <h2>68.3 非单连通情形的障碍</h2>
-<p>若 <span class="tex">G</span> 非单连通，并非每个 <span class="tex">\mathfrak g</span> 表示都能下降为 <span class="tex">G</span> 的表示。</p>
+<p>若 <span class="tex">G</span> 连通但非单连通，一般并非每个 <span class="tex">\mathfrak g</span> 表示都能下降为 <span class="tex">G</span> 的表示。</p>
 <p>它首先积分到 <span class="tex">G</span> 的单连通覆盖群，再需要检查覆盖核是否作用为恒等。</p>
+<p>设 <span class="tex">G</span> 连通，<span class="tex">\pi:\widetilde G\to G</span> 为单连通覆盖群同态。若 <span class="tex">\widetilde\rho=\rho\circ\pi</span>，覆盖核当然作用为恒等。反过来，若核作用平凡，给 <span class="tex">g</span> 任挑一个提升 <span class="tex">\widetilde g</span>，定义 <span class="tex">\rho(g)=\widetilde\rho(\widetilde g)</span>。两个提升相差核元素，故结果与选择无关。局部取覆盖逆片便知所得映射光滑。</p>
+<p>回到 <span class="tex">SU(2)\to SO(3)</span>。将 <span class="tex">x,y</span> 看作 <span class="tex">\mathbb C^2</span> 的两根基向量，对它们先作通常矩阵作用，再将作用按乘法延拓到 <span class="tex">n</span> 次对称幂，就得到第 65 节的齐次多项式模型。对角矩阵 <span class="tex">\operatorname{diag}(z,z^{-1})</span> 在 <span class="tex">x^{n-k}y^k</span> 上乘 <span class="tex">z^{n-2k}</span>。取 <span class="tex">z=-1</span>，得到 <span class="tex">(-1)^n</span>，与 <span class="tex">k</span> 无关。因此恰好偶数最高权的这些表示能下降到 <span class="tex">SO(3)</span>。二维自然表示不行，三维的二次模型可以。</p>
+<p>还可以直接核对为什么这一群表示的微分就是第 65 节的算子。群元素 <span class="tex">\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> 把两根基 <span class="tex">x,y</span> 分别送到 <span class="tex">ax+cy,bx+dy</span>。同一规则定义在 <span class="tex">SL(2,\mathbb C)</span> 上，限制到 <span class="tex">SU(2)</span> 后微分可复线性延拓。沿 <span class="tex">I+tE</span>，<span class="tex">x</span> 不变而 <span class="tex">y</span> 变成 <span class="tex">y+tx</span>，在零处求导给 <span class="tex">x\,\partial/\partial y</span>。沿 <span class="tex">I+tF</span> 则是 <span class="tex">x</span> 变成 <span class="tex">x+ty</span>，给 <span class="tex">y\,\partial/\partial x</span>。沿 <span class="tex">\operatorname{diag}(e^t,e^{-t})</span> 求导即得 <span class="tex">x\,\partial/\partial x-y\,\partial/\partial y</span>。这里求导的三条曲线都取在复特殊线性群内，不能误认为它们全在酉群内。</p>
 <hr>
 <a class="target" id="sec-69"></a>
 <h1>69. 最大环面</h1>
@@ -3543,16 +3823,19 @@ k_i\in\mathbb Z_{\ge0},</div>
 <p>紧连通阿贝尔李群同构于</p>
 <div class="tex">\mathbb T^r=(S^1)^r.</div>
 <p>这样的群称为环面。</p>
+<p>由第 29.3 节，紧性排除了非紧的欧氏直线因子，只剩圆周因子。具体的覆盖同态 <span class="tex">\mathbb R^r\to\mathbb T^r</span> 将 <span class="tex">(t_1,\ldots,t_r)</span> 送到 <span class="tex">(e^{it_1},\ldots,e^{it_r})</span>，核为 <span class="tex">2\pi\mathbb Z^r</span>。因此方向向量 <span class="tex">u</span> 给出的运动在正时间 <span class="tex">T</span> 返回起点，当且仅当 <span class="tex">Tu</span> 的每个分量都在 <span class="tex">2\pi\mathbb Z</span> 中。尽管环面紧，方向 <span class="tex">(1,\sqrt2)</span> 仍不会精确返回。</p>
 <a class="target" id="sec-69-2"></a>
 <h2>69.2 最大环面</h2>
 <p>设 <span class="tex">G</span> 是紧连通李群。</p>
 <p>最大环面是 <span class="tex">G</span> 中按包含关系极大的连通阿贝尔紧子群</p>
 <div class="tex">T\subseteq G.</div>
+<p>在 <span class="tex">U(n)</span> 中，对角酉矩阵组成 <span class="tex">\mathbb T^n</span>。若某矩阵 <span class="tex">A</span> 与所有 <span class="tex">\operatorname{diag}(z_1,\ldots,z_n)</span> 交换，则 <span class="tex">(z_i-z_j)A_{ij}=0</span>。任取不同的 <span class="tex">i,j</span> 都能令 <span class="tex">z_i\ne z_j</span>，所以 <span class="tex">A</span> 也只能对角。于是没有更大的交换子群能包含它。转到 <span class="tex">SU(n)</span> 时再加 <span class="tex">\prod_{j=1}^n z_j=1</span>，最后一项由前面各项确定，所得最大环面维数为 <span class="tex">n-1</span>。</p>
 <a class="target" id="sec-69-3"></a>
 <h2>69.3 共轭性</h2>
 <p>紧连通李群中的所有最大环面彼此共轭。</p>
 <p>并且每个群元素都属于某个最大环面。</p>
 <p>这使最大环面成为研究紧李群的核心局部—全局桥梁。</p>
+<p>在酉群中可以直接证明上述结论。每个酉矩阵都正规，可用酉基对角化，故它属于对角环面的某个共轭。对整族彼此交换的酉矩阵，先用一个非标量成员把空间分成正交特征空间，其他成员保持各块，再在每块中归纳，便得到公共酉基。于是任一环面都可同时搬入对角环面，极大性迫使两者相等。对特殊酉群，把换基矩阵乘上合适的单位复标量即可使行列式为一，又不改变共轭结果。一般紧连通群的结论需用最大环面定理。</p>
 <hr>
 <a class="target" id="sec-70"></a>
 <h1>70. Peter--Weyl 理论入口</h1>
@@ -3562,12 +3845,23 @@ k_i\in\mathbb Z_{\ge0},</div>
 <p>对 <span class="tex">v,w\in V</span>，函数</p>
 <div class="tex">g\mapsto\langle \rho(g)v,w\rangle</div>
 <p>称为矩阵系数。</p>
+<p>在本节取复内积对第一栏线性。固定酉表示 <span class="tex">\rho:G\to U(V)</span> 和正交标准基 <span class="tex">e_1,\ldots,e_d</span>，令 <span class="tex">c_{ij}(g)=\langle\rho(g)e_j,e_i\rangle</span>。这正是表示矩阵的第 <span class="tex">i</span> 行第 <span class="tex">j</span> 列。对一般 <span class="tex">v,w</span> 展开，只会得到这些函数的线性组合。矩阵乘法给</p>
+<div class="tex">c_{ij}(gh)=\sum_{k=1}^d c_{ik}(g)c_{kj}(h).</div>
+<p>因此平移一个系数函数，仍留在同一有限维函数空间中。以平面旋转的复化表示为例，系数中就出现了 <span class="tex">\cos t,\sin t</span>。</p>
 <a class="target" id="sec-70-2"></a>
 <h2>70.2 Peter--Weyl 定理的核心信息</h2>
 <p>有限维不可约酉表示的矩阵系数在</p>
 <div class="tex">L^2(G)</div>
 <p>中构成正交分解的基本块，并在适当意义下张成稠密子空间。</p>
 <p>这把紧李群上的 Fourier 分析推广到非交换群。</p>
+<p>取总质量一的 Haar 测度。每个不可约酉表示的等价类只选一个代表，固定各自的正交标准基。若 <span class="tex">d_\rho=\dim V_\rho</span>，精确的正交关系是</p>
+<div class="tex">\int_G c^\rho_{ij}(g)\overline{c^\sigma_{kl}(g)}\,dg
+=\begin{cases}
+\delta_{ik}\delta_{jl}/d_\rho,&amp;\rho=\sigma,\\
+0,&amp;\rho\ne\sigma .
+\end{cases}</div>
+<p>这里 <span class="tex">\delta_{ab}</span> 在 <span class="tex">a=b</span> 时为一，其他时候为零。因而要把系数乘以 <span class="tex">\sqrt{d_\rho}</span> 才得到单位范数。</p>
+<p>为什么有维数因子？对线性映射 <span class="tex">A:V_\sigma\to V_\rho</span>，平均 <span class="tex">\rho(g)A\sigma(g)^{-1}</span>。由换元知平均结果与两边作用相容，核与像都是不变子空间。不等价不可约表示之间这种映射只能为零。同一表示时，平均结果取一个复特征值，减去该标量倍恒等映射后有非零核，由不可约性只能为零。因此平均结果是标量矩阵。再取迹知标量为 <span class="tex">\operatorname{tr}(A)/d_\rho</span>。选 <span class="tex">A</span> 为单个矩阵单位就得到上式。正交性只说明不同项互不干扰，所有这些函数的有限线性组合在 <span class="tex">L^2(G)</span> 中稠密才是完备性结论。</p>
 <a class="target" id="sec-70-3"></a>
 <h2>70.3 与圆周 Fourier 级数的关系</h2>
 <p>当</p>
@@ -3577,6 +3871,10 @@ k_i\in\mathbb Z_{\ge0},</div>
 \qquad
 n\in\mathbb Z.</div>
 <p>Peter--Weyl 理论在这一情形退化为普通 Fourier 级数理论。</p>
+<p>圆群交换，有限维酉表示可以同时对角化，所以不可约时维数必为一。提升到实轴后是 <span class="tex">t\mapsto e^{ict}</span>，要能回到圆周就必须 <span class="tex">c\in\mathbb Z</span>。对 <span class="tex">n,m\in\mathbb Z</span>，</p>
+<div class="tex">\frac1{2\pi}\int_0^{2\pi}e^{i(n-m)t}\,dt
+=\begin{cases}1,&amp;n=m,\\0,&amp;n\ne m.\end{cases}</div>
+<p>所以第 <span class="tex">n</span> 个系数通过乘 <span class="tex">e^{-int}</span> 再取平均提取。若 <span class="tex">f(e^{it})=\cos^2t</span>，展开为 <span class="tex">\tfrac12+\tfrac14e^{2it}+\tfrac14e^{-2it}</span>，只出现三个频率。系数模平方和为 <span class="tex">3/8</span>，直接积分 <span class="tex">\cos^4t</span> 的平均也等于 <span class="tex">3/8</span>。一般 <span class="tex">L^2</span> 展开说的是均方收敛，不能凭这条定理承诺处处逐点收敛。</p>
 <hr>
 <a class="target" id="sec-71"></a>
 <h1>71. 从本课程继续到根系与表示论时的对象层级</h1>
@@ -3603,6 +3901,36 @@ n\in\mathbb Z.</div>
 <li>权来自一般表示 <span class="tex">V</span>。</li>
 </ul>
 <p>不得因为二者都属于 <span class="tex">\mathfrak h^*</span> 就把它们视为同一种对象。</p>
+<p>把第 57 节和第 65 节放在同一张表里。固定 <span class="tex">\mathfrak h=\mathbb CH</span>，将泛函用在 <span class="tex">H</span> 上的值标记。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>作用所在空间</th>
+<th>运算</th>
+<th>权的读数</th>
+<th>读数为 <span class="tex">2</span> 的空间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\mathfrak{sl}_2(\mathbb C)</span></td>
+<td><span class="tex">A\mapsto[H,A]</span></td>
+<td><span class="tex">2,0,-2</span></td>
+<td><span class="tex">\mathbb CE</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb C^2</span></td>
+<td><span class="tex">v\mapsto Hv</span></td>
+<td><span class="tex">1,-1</span></td>
+<td>零空间</td>
+</tr>
+<tr>
+<td>二次齐次多项式 <span class="tex">V_2</span></td>
+<td><span class="tex">p\mapsto\rho_2(H)p</span></td>
+<td><span class="tex">2,0,-2</span></td>
+<td><span class="tex">\mathbb Cx^2</span></td>
+</tr>
+</tbody></table></div>
+<p>第一行和第三行的权相同，但 <span class="tex">E</span> 是矩阵，<span class="tex">x^2</span> 是多项式。若真要把这两种表示联系起来，可指定 <span class="tex">E\mapsto x^2</span>、<span class="tex">H\mapsto-2xy</span>、<span class="tex">F\mapsto-y^2</span>。例如 <span class="tex">[F,E]=-H</span> 被送到 <span class="tex">2xy</span>，恰是 <span class="tex">\rho_2(F)x^2</span>。再对另两根基作同样检验，就得到一个具体的表示同构。</p>
 <hr>
 <a class="target" id="sec-72"></a>
 <h1>72. 完整课程逻辑图</h1>
@@ -3650,6 +3978,8 @@ T_{e_G}G=\mathfrak g\\
 <div class="tex">\boxed{
 \text{半单李代数和它的有限维表示如何分类？}
 }</div>
+<p><strong>用一条曲线从头走到最后。</strong> 取第 43 节的 <span class="tex">B_3</span>，沿 <span class="tex">A(t)=e^{tB_3}</span> 运动。第一步看初速度，按复矩阵元逐项求导得到 <span class="tex">B_3</span>。第二步看伴随作用，它使 <span class="tex">B_1,B_2</span> 所张平面旋转 <span class="tex">t</span>，因此下方 <span class="tex">SO(3)</span> 的运动在 <span class="tex">2\pi</span> 返回。第三步让同一条曲线作用在 <span class="tex">V_n</span> 上。令 <span class="tex">z=e^{-it/2}</span>，第 68.3 节的计算给每个单项式的因子 <span class="tex">e^{-i(n-2k)t/2}</span>。</p>
+<p>取 <span class="tex">n=2</span>，三个因子为 <span class="tex">e^{-it},1,e^{it}</span>，在 <span class="tex">2\pi</span> 时都回到一。取 <span class="tex">n=3</span>，四个因子在 <span class="tex">2\pi</span> 时却都等于负一，必须等到 <span class="tex">4\pi</span> 才全部回到一。若最初只给出微分方程，我们可以算出每个时刻沿提升的运动。要判断这个运动能否由下方的旋转唯一决定，还必须知道上方哪两个点投到同一个旋转。至此，生成元、权和覆盖核在一次计算中各自承担了明确的一步。</p>
 <hr>
 <a class="target" id="sec-73"></a>
 <h1>73. 当前主文件覆盖范围说明</h1>

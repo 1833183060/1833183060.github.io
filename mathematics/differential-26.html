@@ -36,6 +36,7 @@
 \exp_p(v)=\gamma_v(1).
 }</div>
 <p>只有当 <span class="tex">M</span> 测地完备时，才有 <span class="tex">\mathcal D_p=T_pM</span> 对所有 <span class="tex">p</span> 成立。</p>
+<p>取带欧氏度量的开区间 <span class="tex">M=(0,1)</span>，<span class="tex">p=1/3</span>。用标准平移同构把初速度写成实数 <span class="tex">v</span>，测地线在允许的时间内为 <span class="tex">1/3+tv</span>。要走到 <span class="tex">t=1</span>，恰好要求 <span class="tex">-1/3&lt;v&lt;2/3</span>。取 <span class="tex">v=2/3</span> 时，虽然每个 <span class="tex">0\le t&lt;1</span> 都能走，终点却已不在流形内。这解释了指数映射为什么要先给出定义域。</p>
 <a class="target" id="sec-26-2"></a>
 <h2>26.2. 缩放性质</h2>
 <p>设 <span class="tex">v\in T_pM</span>，并假设下列各式涉及的参数都落在相应最大测地线的定义区间内。由测地线初值问题唯一性可得</p>
@@ -51,12 +52,14 @@
 \gamma_v(t)=\exp_p(tv).
 }</div>
 <p>这些等式都带有定义域条件，不能在测地线尚未定义到相应时间时无条件使用。</p>
+<p>设 <span class="tex">\beta(t)=\gamma_v(at)</span>。因为参数变换的二阶导数为零，<span class="tex">\beta</span> 仍满足测地线方程，且 <span class="tex">\beta(0)=p</span>、<span class="tex">\frac{d\beta}{dt}(0)=av</span>。初值唯一性给出上述公式，<span class="tex">a=0</span> 对应常曲线。特别地，若 <span class="tex">v\in\mathcal D_p</span>，则 <span class="tex">0\le s\le1</span> 时均有 <span class="tex">sv\in\mathcal D_p</span>，因为原曲线已经走过时刻 <span class="tex">s</span>。这就是定义域关于原点星形的原因。</p>
 <a class="target" id="sec-26-3"></a>
 <h2>26.3. 欧氏空间</h2>
 <div class="tex">\boxed{
 \exp_p(v)=p+v.
 }</div>
 <p>因此指数映射是欧氏加法在一般流形上的推广。</p>
+<p>欧氏公式里的加法使用了标准平移同构。精确地说，若 <span class="tex">v=\iota_p^{\mathbb R^n}(w)</span>，<span class="tex">w\in\mathbb R^n</span>，就有 <span class="tex">\exp_p(v)=p+w</span>。在一般流形上输入也必须带有底点，不能拿 <span class="tex">T_qM</span> 中的向量直接交给 <span class="tex">\exp_p</span>。</p>
 <hr>
 <a class="target" id="sec-27"></a>
 <h1>27. 球面的指数映射</h1>
@@ -130,6 +133,9 @@ d\iota_p(v)
 <p>则 <span class="tex">\exp_p(v)</span> 是 <span class="tex">p</span> 关于球心 <span class="tex">c</span> 的对踵点</p>
 <div class="tex">2c-p.</div>
 <p>因此所有满足 <span class="tex">\|v\|_{g,p}=\pi R</span> 的不同方向向量都被 <span class="tex">\exp_p</span> 送到同一个点 <span class="tex">2c-p</span>，所以 <span class="tex">\exp_p</span> 不可能在整个 <span class="tex">T_pS_R^2(c)</span> 上单射。</p>
+<p>把 <span class="tex">p</span> 选在以原点为球心的北极，取指向第一坐标轴的单位初方向，令 <span class="tex">v</span> 为沿这个方向、长度为 <span class="tex">s&gt;0</span> 的切向量。上式变成</p>
+<div class="tex">\exp_p(v)=(R\sin(s/R),0,R\cos(s/R)).</div>
+<p>当 <span class="tex">s</span> 依次取 <span class="tex">\pi R/2,\pi R,2\pi R</span>，到达赤道、南极、北极。球面上没有走不到的时刻，反求初速度却会遇到多解。若只让 <span class="tex">s\downarrow0</span>，由 <span class="tex">\sin(s/R)/(s/R)\to1</span> 可看出，一阶变化沿原切向量，向下的高度变化却从二阶开始。</p>
 <a class="target" id="sec-28"></a>
 <h1>28. 指数映射在零向量处的微分</h1>
 <a class="target" id="sec-28-1"></a>
@@ -150,6 +156,7 @@ d(\exp_p)_0\circ\iota_0^{T_pM}
 =
 \operatorname{IdentityMap}_{T_pM}.
 }</div>
+<p>输入有两层。先在流形上选 <span class="tex">p</span>，得到向量空间 <span class="tex">T_pM</span>。再把它当作一个流形，在它的点 <span class="tex">0_p</span> 处看曲线的速度。曲线 <span class="tex">s\mapsto sw</span> 的值属于 <span class="tex">T_pM</span>，它在零点的速度才属于 <span class="tex">T_{0_p}(T_pM)</span>。所以 <span class="tex">w</span> 进入指数映射的微分之前，必须经过本节写出的 <span class="tex">\iota_0^{T_pM}</span>。</p>
 <a class="target" id="sec-28-2"></a>
 <h2>28.2. 证明</h2>
 <p>取 <span class="tex">w\in T_pM</span>。定义曲线</p>
@@ -172,6 +179,7 @@ d(\exp_p)_0\bigl(\iota_0^{T_pM}(w)\bigr)
 &amp;=w.
 \end{aligned}</div>
 <p>这对每个 <span class="tex">w\in T_pM</span> 成立，因此得到第 28.1 节的复合映射等式。</p>
+<p>一旦得到上面的复合恒等式，由于 <span class="tex">\iota_0^{T_pM}</span> 是同构，<span class="tex">d(\exp_p)_0</span> 也可逆。测地线方程的解光滑依赖初值，故指数映射在零向量附近光滑。应用逆函数定理并在源中缩到足够小的开球，就得到了下一节所需的坐标邻域。这里用到的是有限时间内的局部结论，无须流形完备。</p>
 <hr>
 <a class="target" id="sec-29"></a>
 <h1>29. 正规坐标</h1>
@@ -210,6 +218,9 @@ g_p(e_i,e_j)
 \qquad i,j,k\in\{1,\ldots,n\}.
 }</div>
 <p>相应地，度量分量的一阶偏导在 <span class="tex">p</span> 处全部为零。曲率一般仍不为零，因为曲率包含度量的二阶信息。</p>
+<p>选 <span class="tex">T_pM</span> 的正交单位基 <span class="tex">e_1,\ldots,e_n</span>，在指数映射可逆的一个小球上，若 <span class="tex">q=\exp_p(\sum_{i=1}^n x^i e_i)</span>，就用 <span class="tex">(x^1,\ldots,x^n)</span> 作 <span class="tex">q</span> 的正规坐标。任取实数 <span class="tex">a^1,\ldots,a^n</span>，过中心的对应测地线在这张图中为 <span class="tex">x^i(t)=ta^i</span>。代入测地线方程并在 <span class="tex">t=0</span> 取值，得到</p>
+<div class="tex">\sum_{i=1}^n\sum_{j=1}^n\Gamma^k_{ij}(p)a^ia^j=0,\qquad 1\le k\le n.</div>
+<p>先让只有一个分量为 <span class="tex">1</span>，得到对角项为零。再让第 <span class="tex">i,j</span> 两个不同分量为 <span class="tex">1</span>，得到两混合项之和为零。无挠性又说两者相等，所以它们分别为零。由度量相容性，对坐标基内积求一次偏导时出现的联络项也全为零。以上每次代入都在中心 <span class="tex">p</span>，没有得到整张图中系数都为零的结论。</p>
 <hr>
 <a class="target" id="sec-30"></a>
 <h1>30. Gauss 引理</h1>
@@ -234,6 +245,7 @@ d(\exp_p)_v\bigl(\iota_v^{T_pM}(w)\bigr)
 g_p(v,w).
 }</div>
 <p>特别地，如果 <span class="tex">g_p(v,w)=0</span>，则上述两个像向量在 <span class="tex">T_{\exp_p(v)}M</span> 中正交。</p>
+<p>先令 <span class="tex">w=v</span>。公式给出径向像向量与原向量等长。再取 <span class="tex">w</span> 与 <span class="tex">v</span> 正交，得到角向像与径向像正交。两种代入都把第一支向量固定为径向向量。若把它误读为指数映射保持任意两支向量的内积，就会推出每个正规邻域都和平面等距，下一节的球面圆周长就能否定这一点。</p>
 <a class="target" id="sec-30-2"></a>
 <h2>30.2. 证明使用的测地线变分</h2>
 <p>定义</p>
@@ -243,9 +255,20 @@ g_p(v,w).
 \qquad
 S(s,t):=\frac{\partial F}{\partial s}(s,t).</div>
 <p>利用 <span class="tex">\nabla_TT=0</span>、Levi-Civita 联络无挠以及度量相容性，可以计算 <span class="tex">t\mapsto g(S,T)</span> 的导数，并结合 <span class="tex">F(s,0)=p</span> 得到第 30.1 节的公式。</p>
+<p>沿参数曲面，把对 <span class="tex">t</span> 和 <span class="tex">s</span> 的协变导数分别写为 <span class="tex">\frac D{dt}</span>、<span class="tex">\frac D{ds}</span>。参数方向可交换，无挠性给出 <span class="tex">\frac{DS}{dt}=\frac{DT}{ds}</span>。在每个 <span class="tex">(s,t)</span> 处，内积都用 <span class="tex">F(s,t)</span> 处的度量。于是</p>
+<div class="tex">\begin{aligned}
+\frac{\partial}{\partial t}g_{F(s,t)}(S,T)
+&amp;=g_{F(s,t)}\left(\frac{DS}{dt},T\right)
++g_{F(s,t)}\left(S,\frac{DT}{dt}\right)\\
+&amp;=\frac12\frac{\partial}{\partial s}g_{F(s,t)}(T,T)\\
+&amp;=\frac12\frac{\partial}{\partial s}g_p(v+sw,v+sw)
+=g_p(v+sw,w).
+\end{aligned}</div>
+<p>第二行用到每条 <span class="tex">t</span> 曲线是测地线，第三行用到沿每条测地线速率恒定。因为 <span class="tex">F(s,0)=p</span>，有 <span class="tex">S(s,0)=0_p</span>。从 <span class="tex">t=0</span> 积到 <span class="tex">1</span> 再令 <span class="tex">s=0</span>，得到终点内积为 <span class="tex">g_p(v,w)</span>。在 <span class="tex">(0,1)</span> 处，<span class="tex">T</span> 来自源空间曲线 <span class="tex">t\mapsto tv</span>，<span class="tex">S</span> 来自 <span class="tex">s\mapsto v+sw</span>，对应的速度正是 <span class="tex">\iota_v^{T_pM}(v)</span> 和 <span class="tex">\iota_v^{T_pM}(w)</span>，经微分送出后即为第 30.1 节的两个输入。</p>
 <a class="target" id="sec-30-3"></a>
 <h2>30.3. 测地极坐标中的正交分解</h2>
 <p>若 <span class="tex">u\in T_pM</span> 满足 <span class="tex">g_p(u,u)=1</span>，并令 <span class="tex">v=ru</span>，则径向曲线 <span class="tex">r\mapsto\exp_p(ru)</span> 的速度与由改变单位方向 <span class="tex">u</span> 产生的角向变分正交。这就是测地极坐标中径向项与角向项没有交叉项的原因。</p>
+<p>在 <span class="tex">T_pM</span> 的单位球面上取一条光滑曲线，即 <span class="tex">u(s)\in T_pM</span> 且 <span class="tex">g_p(u(s),u(s))=1</span>。在向量空间中求导得 <span class="tex">g_p(u(0),\frac{du}{ds}(0))=0</span>，这里导数已用平移同构读成 <span class="tex">T_pM</span> 中的向量。固定 <span class="tex">r&gt;0</span>，角变化给出的位移是 <span class="tex">r\frac{du}{ds}(0)</span>，径向变化给出的位移是 <span class="tex">u(0)</span>。代入上式并利用双线性除去径向的因子 <span class="tex">r</span>，正交性就传到了流形上。</p>
 <hr>
 <a class="target" id="sec-31"></a>
 <h1>31. 测地极坐标</h1>
@@ -316,6 +339,11 @@ dr\otimes dr
 G(r,\theta)\,d\theta\otimes d\theta.
 }</div>
 <p>这里没有 <span class="tex">dr\otimes d\theta</span> 或 <span class="tex">d\theta\otimes dr</span> 项，正是因为 Gauss 引理给出的径向—角向正交性。</p>
+<p>在半径 <span class="tex">R</span> 的球面上以北极为中心，取 <span class="tex">0&lt;r&lt;\pi R</span> 和不跨接缝的经度 <span class="tex">\theta</span> 作图。第 10.3 节的余纬为 <span class="tex">r/R</span>，于是</p>
+<div class="tex">g=dr\otimes dr+R^2\sin^2(r/R)\,d\theta\otimes d\theta .</div>
+<p>固定 <span class="tex">r</span> 积一周，长度为 <span class="tex">2\pi R\sin(r/R)</span>。同半径的欧氏圆周长是 <span class="tex">2\pi r</span>。两者之比为</p>
+<div class="tex">\frac{\sin(r/R)}{r/R}=1-\frac{r^2}{6R^2}+O(r^4)\qquad(r\to0,\ R\text{ 固定}).</div>
+<p>在中心附近一阶测量相同，进一步测圆周长就能分辨曲率。接近南极时周长再次趋零，所有方向重新汇合。</p>
 <a class="target" id="sec-32"></a>
 <h1>32. 径向测地线在正规邻域中的最短性</h1>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，固定 <span class="tex">p\in M</span>，并设</p>
@@ -473,7 +501,9 @@ r_0
 &amp;=
 \operatorname{CurveLength}_g(\gamma).
 \end{aligned}</div>
-<p>因此 <span class="tex">\gamma</span> 是从 <span class="tex">p</span> 到 <span class="tex">q</span> 的最短曲线。若进一步把 <span class="tex">U</span> 取得足够小而成为强凸正规邻域，则任意两点之间的这条最短测地线还是唯一的。</p>
+<p>因此在完全位于 <span class="tex">U</span> 内的曲线中，<span class="tex">\gamma</span> 是从 <span class="tex">p</span> 到 <span class="tex">q</span> 的最短曲线。若进一步把 <span class="tex">U</span> 取得足够小而成为强凸正规邻域，则任意两点之间的这条最短测地线还是唯一的。</p>
+<p><strong>这个证明允许竞争曲线走出 <span class="tex">U</span> 吗？</strong> 上面的极坐标估计直接比较的是留在 <span class="tex">U</span> 中的曲线。若曲线反复经过中心，可在最后一次经过 <span class="tex">p</span> 之后，先从稍晚的参数开始积分，再让这个参数降到最后离开中心的时刻，利用径向函数连续即可。这样无需在 <span class="tex">p</span> 处定义角坐标。</p>
+<p>要同所有道路比较，可取 <span class="tex">\rho&gt;r_0</span>，使以 <span class="tex">0_p</span> 为中心、半径 <span class="tex">\rho</span> 的闭球包含在 <span class="tex">\Omega</span> 里。将相应开球的像记为 <span class="tex">U_\rho</span>。若竞争曲线离开 <span class="tex">U_\rho</span>，它第一次碰到边界时，径向坐标已经达到 <span class="tex">\rho</span>。因为闭球紧且指数映射在其邻域内是微分同胚，边界正是半径 <span class="tex">\rho</span> 的球面的像。只看走到边界的这一段，长度就至少为 <span class="tex">\rho&gt;r_0</span>。若它始终留在里面，原估计已给出下界 <span class="tex">r_0</span>。这才排除了走出坐标图抄近路的可能。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-jacobi">球面测地线与共轭点</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -45,6 +45,9 @@ d_g\!\left(p,\gamma_v(t)\right)=t
 }</div>
 <p>称为从 <span class="tex">p</span> 沿单位方向 <span class="tex">v</span> 的割点。</p>
 <p>割点描述的是：沿当前方向继续延长时，这条测地线第一次不能继续作为从 <span class="tex">p</span> 出发的全局最短路径的临界位置。这个概念本身不等同于指数映射微分退化。</p>
+<p>为何用上确界定义的时刻本身仍然最短？若到 <span class="tex">t_2</span> 的路最短，到 <span class="tex">0&lt;t_1&lt;t_2</span> 的前段也一定最短，否则把更短前段接到原后段就会缩短全程。满足等式的时刻因此连成初始区间。又由三角不等式，</p>
+<div class="tex">|d_g(p,\gamma_v(t))-d_g(p,\gamma_v(s))|\le |t-s|.</div>
+<p>若割时间有限，沿保持等式的时刻趋向上确界，连续性使等式在上确界处仍成立。失效发生在继续走过这一时刻之后。</p>
 <a class="target" id="sec-47"></a>
 <h1>47. 割迹</h1>
 <p>设 <span class="tex">(M,g)</span> 是连通、完备黎曼流形，固定 <span class="tex">p\in M</span>。定义 <span class="tex">p</span> 的割迹为</p>
@@ -59,6 +62,10 @@ v\in T_pM,\;
 \right\}.
 }</div>
 <p>因此 <span class="tex">\operatorname{CutLocus}_p</span> 是 <span class="tex">M</span> 的一个子集。它记录从 <span class="tex">p</span> 出发的各个单位速度测地线沿不同方向第一次失去全局最短性的终点。</p>
+<p>在半径 <span class="tex">R</span> 的无限圆柱上，从固定点把圆柱展开成平面。取横轴为圆周弧长、纵轴为高度，并把起点放在原点。起点的其余副本位于 <span class="tex">(2\pi Rk,0)</span>，<span class="tex">k\in\mathbb Z</span>。离原点不比离任何副本远的闭区域正是 <span class="tex">-\pi R\le s\le\pi R</span>。两条边界在卷回去时合成对面的一条母线，它就是割迹。沿竖直方向走永远不到边界，所以有的方向割时间为无穷。</p>
+<div class="diagram"><img src="figures/dialogue-9af765e6bd039c71.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 390 210&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;390&quot; height=&quot;210&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;rect x=&quot;93&quot; y=&quot;28&quot; width=&quot;200&quot; height=&quot;145&quot; fill=&quot;#d9eeed&quot;/&gt;&lt;path d=&quot;M14 149H374 M193 176V12 M188 20L193 12L198 20 M366 144L374 149L366 154&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;215&quot; y=&quot;20&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;高度&lt;/text&gt;&lt;text x=&quot;373&quot; y=&quot;169&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;s&lt;/text&gt;&lt;path d=&quot;M93 21V176&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;4 4&quot;/&gt;&lt;path d=&quot;M193 149L93 57&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;93&quot; cy=&quot;57&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;93&quot; y=&quot;195&quot; text-anchor=&quot;middle&quot; fill=&quot;#b45309&quot;&gt;−πR&lt;/text&gt;&lt;path d=&quot;M293 21V176&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;4 4&quot;/&gt;&lt;path d=&quot;M193 149L293 57&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;293&quot; cy=&quot;57&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;293&quot; y=&quot;195&quot; text-anchor=&quot;middle&quot; fill=&quot;#b45309&quot;&gt;πR&lt;/text&gt;&lt;circle cx=&quot;193&quot; cy=&quot;149&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;193&quot; y=&quot;168&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;起点&lt;/text&gt;&lt;text x=&quot;65&quot; y=&quot;50&quot; text-anchor=&quot;middle&quot; fill=&quot;#b45309&quot;&gt;同一点&lt;/text&gt;&lt;text x=&quot;320&quot; y=&quot;50&quot; text-anchor=&quot;middle&quot; fill=&quot;#b45309&quot;&gt;同一点&lt;/text&gt;&lt;text x=&quot;194&quot; y=&quot;72&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;两条路等长&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 3　沿圆柱的对面母线剪开。橙色虚线卷回去重合，两条蓝线在圆柱上通往同一点，长度都为 <span class="tex">\sqrt{(\pi R)^2+h^2}</span>，其中 <span class="tex">h</span> 为终点相对起点的高度。</p>
 <a class="target" id="sec-48"></a>
 <h1>48. 标准球面的割迹</h1>
 <p>设 <span class="tex">S_R^2(c)\subset\mathbb R^3</span> 是第 27 节定义的半径 <span class="tex">R&gt;0</span>、球心 <span class="tex">c</span> 的标准球面，并使用诱导黎曼度量。固定</p>
@@ -73,6 +80,7 @@ v\in T_pM,\;
 \{2c-p\}.
 }</div>
 <p>在标准球面上，这个对踵点同时也是 <span class="tex">p</span> 的第一个共轭点。但是在一般黎曼流形上，割点和共轭点是两个不同概念。</p>
+<p>用北极到球面上一点的余纬 <span class="tex">u</span> 测距离。由球面度量，任何处在经纬图内的曲线长度至少为余纬总变化量乘 <span class="tex">R</span>。跨经度接缝可分段换图，经过极点则先对避开极点的部分估计再取极限。经线段正好达到 <span class="tex">Ru</span>。到南极后继续走 <span class="tex">\varepsilon</span> 弧长，从另一侧只需走 <span class="tex">\pi R-\varepsilon</span>。故每个方向割时间都是 <span class="tex">\pi R</span>，所有割点却只有同一个南极。</p>
 <a class="target" id="sec-49"></a>
 <h1>49. 割点与共轭点的区别</h1>
 <a class="target" id="sec-49-1"></a>
@@ -84,12 +92,14 @@ v\in T_pM,\;
 T_v(T_pM)\to T_qM</div>
 <p>不是线性同构。</p>
 <p>所以共轭点描述的是指数映射的<strong>局部微分退化</strong>。</p>
+<p>回到圆柱，覆盖平面的直线经局部等距投影给出全部测地线。指数映射在展开坐标中先作平移再卷回圆柱，两步的微分都可逆。哪怕到了对面母线，局部反解依然存在。两支不同的原像可以各自拥有局部逆。</p>
 <a class="target" id="sec-49-2"></a>
 <h2>49.2. 割点是全局最短性的失效</h2>
 <p>按照第 46 节，割点通过等式</p>
 <div class="tex">d_g\!\left(p,\gamma_v(t)\right)=t</div>
 <p>能够保持到多远来定义。</p>
 <p>所以割点描述的是测地线的<strong>全局最短性</strong>何时失效。</p>
+<p>具体取同高度的对面点，两条半圆的长度都是 <span class="tex">\pi R</span>。再沿原方向走一小段 <span class="tex">\varepsilon</span>，两条候选路的长度变成 <span class="tex">\pi R+\varepsilon</span> 和 <span class="tex">\pi R-\varepsilon</span>。改变最优选择只需要比较这两个数，并不要求某个导数退化。</p>
 <a class="target" id="sec-49-3"></a>
 <h2>49.3. 两种机制</h2>
 <p>一条从 <span class="tex">p</span> 出发的测地线到达割点时，典型机制包括：</p>
@@ -100,6 +110,32 @@ T_v(T_pM)\to T_qM</div>
 <p>因此一般不能把</p>
 <div class="tex">\operatorname{CutLocus}_p</div>
 <p>与共轭点集合写成同一个对象。</p>
+<p>将三个模型并排看，表中共轭均指沿指定测地线与起点共轭。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>空间与方向</th>
+<th>第一次割时间</th>
+<th>第一次正共轭时刻</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>欧氏平面任意单位方向</td>
+<td>无穷</td>
+<td>无</td>
+</tr>
+<tr>
+<td>半径 <span class="tex">R</span> 的圆柱沿水平圆</td>
+<td><span class="tex">\pi R</span></td>
+<td>无</td>
+</tr>
+<tr>
+<td>半径 <span class="tex">R</span> 的圆球沿大圆</td>
+<td><span class="tex">\pi R</span></td>
+<td><span class="tex">\pi R</span></td>
+</tr>
+</tbody></table></div>
+<p>圆球上两种机制同时出现。若在同一条大圆上继续到 <span class="tex">2\pi R</span>，又会有共轭时刻，但那时早已越过第一次割时间。</p>
 <a class="target" id="sec-50"></a>
 <h1>50. 单射半径</h1>
 <p>固定黎曼流形 <span class="tex">(M,g)</span> 中的点 <span class="tex">p\in M</span>。对 <span class="tex">r&gt;0</span>，定义 <span class="tex">T_pM</span> 中以零向量 <span class="tex">0_p</span> 为中心、半径为 <span class="tex">r</span> 的开球</p>
@@ -136,6 +172,7 @@ r&gt;0:
 \operatorname{InjectivityRadius}(p).
 }</div>
 <p>它衡量指数映射在多大统一尺度内仍然能够提供唯一的正规坐标描述。</p>
+<p>平坦圆柱上，半径不超过 <span class="tex">\pi R</span> 的切空间开球不会同时含有横向相差 <span class="tex">2\pi R</span> 的两个向量。半径只要大于 <span class="tex">\pi R</span>，就会同时含有 <span class="tex">(\pi R,0)</span> 和 <span class="tex">(-\pi R,0)</span>，它们的像相同。因此单射半径为 <span class="tex">\pi R</span>。这里开球边界不包含在内，故临界半径取到也不产生冲突。圆球的单射半径数值相同，边界上却是整圈向量映到同一个点。</p>
 <a class="target" id="sec-51"></a>
 <h1>51. 曲率、Jacobi 场、共轭点与割迹的统一图景</h1>
 <p>可以把后半段主线总结成：</p>
@@ -163,6 +200,7 @@ multiple-geodesic mechanism
         ↓
 cut locus
 </code></pre>
+<p>若只测得某点周围小圆的周长恰为 <span class="tex">2\pi r</span>，能断言走多远都没有割点吗？平面与平坦圆柱的小圆数据一样，但圆柱绕一周的识别使它出现有限割时间。局部测量可以给出曲率信息，要判断全局最短性还得考虑不同道路是否通向同一终点。</p>
 <hr>
 <a class="target" id="sec-52"></a>
 <h1>52. 一个完整的测地几何主线</h1>
@@ -212,6 +250,7 @@ R
 \to
 \text{global geometry}.
 }</div>
+<p>做一次逆向练习。半径 <span class="tex">2</span> 的圆柱上，目标在对面母线上，比起点高 <span class="tex">3</span>。展开后两个最近的目标副本为 <span class="tex">(2\pi,3)</span> 和 <span class="tex">(-2\pi,3)</span>，距离都是 <span class="tex">\sqrt{4\pi^2+9}</span>。把这两支位移各除以该长度就得到两条最短测地线的单位初速度。沿任一方向恰在这个长度到达割点，然而点的单射半径只有 <span class="tex">2\pi</span>，因为水平方向更早遇到割迹。区别在于一个量固定方向，另一个量要同时顾及所有方向。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-jacobi">球面测地线与共轭点</option></select>

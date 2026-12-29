@@ -44,6 +44,7 @@
 <p>剩下的 <span class="tex">X_0=0</span> 的点组成<strong>无穷远超平面</strong>。例如在实仿射平面里，水平直线 <span class="tex">y=b</span> 上的点写成 <span class="tex">[1:x:b]</span>。把这条直线延拓成射影直线，方程就是</p>
 <div class="tex">X_2=bX_0.</div>
 <p>令 <span class="tex">X_0=0</span>，便有 <span class="tex">X_2=0</span>，因此这条直线的无穷远点是 <span class="tex">[0:1:0]</span>。<strong>无论 <span class="tex">b</span> 取什么值，所有水平直线都经过这个点</strong>。这个无穷远点对应的正是水平方向。</p>
+<p>为什么每条过原点的直线恰好给出一个射影点？一个非零向量张成一条一维子空间，换成另一个生成向量只能差一个非零倍数。取 <span class="tex">[2:6:10]</span> 为例，在实数域的第零张图读到 <span class="tex">(3,5)</span>，在第一张图读到 <span class="tex">(1/3,5/3)</span>。两组数代表同一点，变换规则是 <span class="tex">(x,y)\mapsto(1/x,y/x)</span>，要求 <span class="tex">x\ne0</span>。若 <span class="tex">x=0</span>，失效的是这次换图，该点在第零张图中依旧有坐标。</p>
 <h2>如何算出水平直线的无穷远点？</h2>
 <p><span class="tex">[0:1:0]</span> 是水平直线 <span class="tex">y=b</span> 延伸到射影平面后，与<strong>无穷远直线</strong>的交点。我们一步步算。</p>
 <p>普通平面上的点 <span class="tex">(x,y)</span> 用齐次坐标写成 <span class="tex">[1:x:y]</span>。反过来，只要 <span class="tex">X_0\ne 0</span>，就能把射影点 <span class="tex">[X_0:X_1:X_2]</span> 的三个坐标同时除以 <span class="tex">X_0</span>，得到</p>
@@ -59,6 +60,7 @@
 <p>在实数上还可以直观地看这个过程。沿着 <span class="tex">y=b</span> 向右走，让 <span class="tex">x\to+\infty</span>，同一个点可以改写成</p>
 <div class="tex">[1:x:b]=[1/x:1:b/x]\longrightarrow[0:1:0].</div>
 <p>无论水平线的高度 <span class="tex">b</span> 是多少，<span class="tex">b/x</span> 都趋于 <span class="tex">0</span>。所以所有水平线都有同一个无穷远点，它代表<strong>水平方向</strong>。</p>
+<p>把水平线转一下。若 <span class="tex">ax+by=c</span>，其中 <span class="tex">(a,b)\ne(0,0)</span>，齐次化得到 <span class="tex">aX_1+bX_2=cX_0</span>。令 <span class="tex">X_0=0</span>，剩下的一维解空间由 <span class="tex">(b,-a)</span> 张成，故无穷远点为 <span class="tex">[0:b:-a]</span>。令 <span class="tex">a=0</span> 就得到前面的水平线答案，令 <span class="tex">b=0</span> 则得到竖直方向 <span class="tex">[0:0:1]</span>。常数 <span class="tex">c</span> 消失，解释了为什么平移直线不会改变它的无穷远点。这个推导只用了代数等式，在没有通常极限概念的底域上仍然适用。</p>
 <h2>坐标可以整体缩放，方程为什么要齐次？</h2>
 <p><strong>齐次多项式</strong>要求一个多项式的每一项都有相同的总次数。<strong>齐次理想</strong>则要求，理想中的每个多项式按次数拆开后，每一部分仍然属于这个理想。</p>
 <p>这两个概念正好接上前面的齐次坐标。射影点可以用不同的坐标代表，因此，定义射影图形的方程需要在坐标整体缩放后保持同样的零点。</p>
@@ -100,6 +102,7 @@ X_0X_2-X_1^2=0.</div>
 <p>如果 <span class="tex">I</span> 由齐次多项式 <span class="tex">g_i</span> 生成，那么 <span class="tex">I</span> 中任意元素都能写成有限和 <span class="tex">f=\sum_i a_i g_i</span>。把每个系数 <span class="tex">a_i</span> 按次数拆开，得到的每一项 <span class="tex">(a_i)_e g_i</span> 都是齐次的，并且仍在 <span class="tex">I</span> 里。把同次数的项相加，就得到 <span class="tex">f</span> 的齐次分量，所以每个分量也都在 <span class="tex">I</span> 里。</p>
 <p>反过来，如果 <span class="tex">I</span> 对取齐次分量封闭，那么 <span class="tex">I</span> 的每个元素都是 <strong><span class="tex">I</span> 自己的齐次元素</strong>之和。于是取 <span class="tex">I</span> 中所有的齐次元素，就得到一组齐次生成元。</p>
 <p>因此，在射影几何里，一组齐次方程 <span class="tex">F_1=0,\ldots,F_r=0</span> 所生成的理想 <span class="tex">(F_1,\ldots,F_r)</span> 自然就是齐次理想。一个射影点满足这组方程，当且仅当这个理想中的每个多项式在该点的坐标代表上都取零值。</p>
+<p>用一个非例检查定义。在 <span class="tex">k[X_0,X_1]</span> 取 <span class="tex">J=(X_1-X_0^2)</span>。生成元的一次部分 <span class="tex">X_1</span> 并不属于 <span class="tex">J</span>，因为令 <span class="tex">X_1=X_0^2</span> 后，<span class="tex">J</span> 中的元素全变成零，<span class="tex">X_1</span> 却变成 <span class="tex">X_0^2</span>。因此这个理想不齐次。相反，<span class="tex">(X_0,X_1^2)</span> 包含非齐次元素 <span class="tex">X_0+X_1^2</span>，却是齐次理想。要求的是每个齐次分量都留在理想里，同一个理想中完全可以出现混合次数的和。</p>
 <h2>齐次方程的公共零点</h2>
 <p><strong>射影代数簇是射影空间中由齐次多项式方程定义的、不可约的几何对象。</strong> 例如，仿射平面中的抛物线 <span class="tex">y=x^2</span>，在射影平面里对应</p>
 <div class="tex">C=\{[X_0:X_1:X_2]\in\mathbb P^2\mid X_0X_2-X_1^2=0\}.</div>
@@ -132,6 +135,7 @@ X_0X_2-X_1^2=0.</div>
 <div class="tex">u=\frac{X_0}{X_2},\qquad v=\frac{X_1}{X_2}.</div>
 <p>把同一个齐次方程除以 <span class="tex">X_2^2</span>，得到 <span class="tex">u=v^2</span>。于是，<strong>在这套坐标里，无穷远点就是普通的原点 <span class="tex">(u,v)=(0,0)</span></strong>。在两套坐标都有效的地方，<span class="tex">v=x/y=1/x</span>。因此，当你沿第一张图上的抛物线走向远处时，在第二张图里就是 <span class="tex">v</span> 走向 <span class="tex">0</span>。</p>
 <p>一般地，在任意坐标片 <span class="tex">X_i\ne0</span> 中，都可以把 <span class="tex">X_i</span> 归一化为 <span class="tex">1</span>，把齐次方程化成普通的多项式方程。于是，<strong>射影代数簇可以用仿射坐标片逐块研究，坐标片在重叠处通过坐标比值衔接起来</strong>。所谓“无穷远”，是相对于你选定的那张仿射坐标片而言的。</p>
+<p>两张图的计算还给出一个整体同构。令 <span class="tex">[s:t]\mapsto[s^2:st:t^2]</span>。三个输出不会同时为零，且满足 <span class="tex">X_0X_2=X_1^2</span>。反向在 <span class="tex">X_0\ne0</span> 时取 <span class="tex">[X_0:X_1]</span>，在 <span class="tex">X_2\ne0</span> 时取 <span class="tex">[X_1:X_2]</span>。两处公式在交叠上相等，恰好因为其二阶行列式为 <span class="tex">X_0X_2-X_1^2=0</span>。两片覆盖曲线，因为若 <span class="tex">X_0=X_2=0</span>，方程迫使 <span class="tex">X_1</span> 也为零。这样就用两份局部逆映射拼出 <span class="tex">C\cong\mathbb P^1</span>，无穷远点也包含在证明中。</p>
 <h2>从仿射图到射影闭包</h2>
 <p><strong>仿射图</strong>是从射影空间里选一块，用普通的仿射坐标来描述。<strong>射影闭包</strong>是把一个仿射代数集放进射影空间后，取包含它的最小射影闭集。用前面的抛物线 <span class="tex">y=x^2</span>，可以把两个概念连起来。</p>
 <h3>仿射图是怎么来的？</h3>
@@ -168,6 +172,9 @@ X_0X_2-X_1^2=0.</div>
 <p>这组方程还允许无穷远点 <span class="tex">[0:0:1]</span>。但原理想也包含</p>
 <div class="tex">y=(x+1)y-yx.</div>
 <p>把 <span class="tex">y</span> 齐次化后得到 <span class="tex">X_2=0</span>，它就排除了那个多出来的点。真正的射影闭包只有 <span class="tex">[1:0:0]</span>。这也说明了“<strong>最小</strong>闭集”在定义中的作用。</p>
+<p>若希望知道计算机代数中为什么会出现饱和运算，可沿着这个例子看。记刚才逐个齐次化得到的理想为 <span class="tex">J</span>。减掉 <span class="tex">X_1X_2</span>，就知道 <span class="tex">X_0X_2\in J</span>。在 <span class="tex">X_0\ne0</span> 的图上，<span class="tex">X_0</span> 有逆，可以约去，故 <span class="tex">X_2=0</span>。把在这一张图里成立的代数关系收回齐次环，相应运算是</p>
+<div class="tex">J:X_0^\infty=\{F:\text{存在 }m\ge0,\ X_0^m F\in J\}.</div>
+<p>本例右端含 <span class="tex">(X_1,X_2)</span>。反过来 <span class="tex">J</span> 包含于该素理想，且 <span class="tex">X_0</span> 不在其中，所以约去 <span class="tex">X_0^m</span> 后仍落在其中。由此算出饱和理想恰好是 <span class="tex">(X_1,X_2)</span>。</p>
 <h2>取闭包前先指定环境空间</h2>
 <p><strong>在原来的仿射空间 <span class="tex">\mathbb A^n</span> 中取 Zariski 闭包，仿射代数集的闭包就是它自己。</strong> 因为仿射代数集是多项式方程的公共零点集，而这些集合正是仿射空间的 Zariski 闭集。闭集取闭包，结果仍是自身。</p>
 <p>这里的<strong>射影闭包</strong>，是在另一个空间里取闭包。以抛物线 <span class="tex">V=\{(x,y)\mid y=x^2\}</span> 为例：</p>
@@ -196,11 +203,14 @@ X_0X_2-X_1^2=0.</div>
 <p>这对数据 <span class="tex">(U,f)</span> 就代表 <span class="tex">X</span> 上的一个有理函数。</p>
 <p>如果另一个代表 <span class="tex">(V,g)</span> 在公共定义域 <span class="tex">U\cap V</span> 上满足 <span class="tex">f=g</span>，两者就代表同一个有理函数。因此，把 <span class="tex">f</span> 限制到更小的非空开集，只会改变代表，得到的有理函数仍然是同一个。</p>
 <p>所有有理函数构成一个域，称为 <strong><span class="tex">X</span> 的函数域</strong>，记作 <span class="tex">k(X)</span>。例如，若 <span class="tex">f</span> 是非零有理函数，就能在它有定义且 <span class="tex">f\neq 0</span> 的非空开集上取 <span class="tex">1/f</span>。这给出了它在函数域里的逆元。</p>
+<p>为什么要求不可约？若两个非空开集不相交，它们的闭补集就把空间写成两个真闭集的并。因而在不可约空间中，有限多个非空开集总有公共点。这保证了等价关系的传递性。若第一份与第二份在 <span class="tex">U</span> 上相等，第二份与第三份在 <span class="tex">V</span> 上相等，那么第一份与第三份就在非空的 <span class="tex">U\cap V</span> 上相等。若换成两条相交坐标轴，去掉交点后的两支各自是非空开集，却可以完全不相交，“非空”便不再能代替“稠密”。</p>
 <h3>用一张仿射图计算函数域</h3>
 <p>若 <span class="tex">U\subseteq X</span> 是非空仿射开集，记它的坐标环为 <span class="tex">k[U]</span>，则</p>
 <div class="tex">\boxed{k(X)=k(U)\cong \operatorname{Frac}(k[U]).}</div>
 <p>这和 <span class="tex">\mathcal O_U(U)=k[U]</span> 可以连起来理解。<strong>在整张仿射图 <span class="tex">U</span> 上正则</strong>，得到的是坐标环。<strong>允许在更小的非空开集上正则</strong>，就可以引入分母，得到分式域。</p>
-<p>例如，对 <span class="tex">\mathbb P^1</span> 取仿射图 <span class="tex">Z\neq 0</span>，它的坐标环是 <span class="tex">k[x]</span>，于是</p>
+<p>例如取射影直线 <span class="tex">\mathbb P^1</span> 上的仿射图 <span class="tex">Z\ne0</span>。在复数上可把它想成全部有限点。这里每个点都能唯一写为</p>
+<div class="tex">[X:Z]=[x:1],\qquad x=\frac XZ.</div>
+<p>这个 <span class="tex">x</span> 既是图上的坐标，也是整条射影直线上的有理函数。仿射图的坐标环是 <span class="tex">k[x]</span>，于是</p>
 <div class="tex">k(\mathbb P^1)=k(x),\qquad x=\frac XZ.</div>
 <p>换到另一张图 <span class="tex">X\neq 0</span>，坐标是 <span class="tex">u=Z/X</span>。在两图的交集上，<span class="tex">u=1/x</span>，所以也可以把同一个函数域写成 <span class="tex">k(u)</span>。</p>
 <h3>为什么射影坐标中的分子、分母要同次？</h3>
@@ -217,11 +227,26 @@ X_0X_2-X_1^2=0.</div>
 <p>在 <span class="tex">[0:1]</span> 处，左边的公式给出 <span class="tex">0/0</span>，右边却能正则地给出 <span class="tex">0</span>。</p>
 <p>再看无穷远点 <span class="tex">[1:0]</span>。在包含该点的仿射图上，用坐标 <span class="tex">u=Z/X</span>，函数 <span class="tex">X/Z</span> 写成 <span class="tex">1/u</span>。若它能在 <span class="tex">u=0</span> 附近正则延拓为 <span class="tex">g</span>，就会有 <span class="tex">ug=1</span>。代入 <span class="tex">u=0</span> 得 <span class="tex">0=1</span>，所以这里确实有极点。</p>
 <p>在射影几何里，这三个概念都用到同一个做法：<strong>先在一个稠密开集上写出公式，再把在公共开集上一致的公式看作同一个对象。</strong></p>
-<ul>
-<li><strong>有理函数</strong>在点上给出一个数。</li>
-<li><strong>有理映射</strong>在点上给出另一个代数簇中的点。</li>
-<li><strong>双有理等价</strong>表示两个代数簇各自有一个稠密开集，这两块在代数意义下同构。</li>
-</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>要问的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有理函数 <span class="tex">f\in k(X)</span></td>
+<td>在 <span class="tex">X</span> 的某个稠密开集上，怎样正则地给每个点赋一个数？</td>
+</tr>
+<tr>
+<td>有理映射 <span class="tex">X\dashrightarrow Y</span></td>
+<td>在 <span class="tex">X</span> 的某个稠密开集上，怎样正则地把点映到 <span class="tex">Y</span>？</td>
+</tr>
+<tr>
+<td>双有理等价 <span class="tex">X\sim_{\mathrm{bir}}Y</span></td>
+<td>能否各取一个稠密开集，使这两个开集正则同构？</td>
+</tr>
+</tbody></table></div>
 <p>下面沿用前面的约定，设 <span class="tex">k</span> 是代数闭域，所讨论的代数簇不可约。这样，任意两个非空 Zariski 开集都有非空交集，每个非空开集也都稠密。</p>
 <h3>有理函数：同次数的齐次式相除</h3>
 <p>在仿射直线上，<span class="tex">1/x</span> 是一个有理函数。它在 <span class="tex">x\ne0</span> 的地方有定义。在射影空间里，还要考虑齐次坐标可以整体缩放。比如在 <span class="tex">\mathbb P^2</span> 上，</p>
@@ -271,16 +296,9 @@ X_0X_2-X_1^2=0.</div>
 <p>在中心 <span class="tex">O=[0:0:1]</span> 处，右边出现 <span class="tex">[0:0]</span>。能换一个公式把它补上吗？</p>
 <p>沿直线 <span class="tex">Y=0</span>，除去 <span class="tex">O</span> 后，映射恒取 <span class="tex">[1:0]</span>。沿直线 <span class="tex">X=0</span>，除去 <span class="tex">O</span> 后，映射恒取 <span class="tex">[0:1]</span>。若 <span class="tex">\pi</span> 在 <span class="tex">O</span> 附近有正则延拓，把它分别限制到这两条直线上，延拓在 <span class="tex">O</span> 的取值就必须同时等于这两个不同的点。因此 <span class="tex">O</span> 是真正的不定点。</p>
 <h3>有理映射：在稠密开集上给出目标点</h3>
-<p>有理映射</p>
-<div class="tex">\varphi\colon X\dashrightarrow Y</div>
-<p>由某个非空开集 <span class="tex">U\subseteq X</span> 上的正则映射 <span class="tex">U\to Y</span> 给出。若两个这样的映射在某个公共的非空开集上一致，它们就代表同一个有理映射。这里用虚线箭头 <span class="tex">\dashrightarrow</span> 表示公式可能只能在 <span class="tex">X</span> 的一部分上定义。</p>
-<p>若目标是射影空间，典型写法是</p>
-<div class="tex">[X_0:\cdots:X_n]\longmapsto[F_0(X):\cdots:F_m(X)],</div>
-<p>其中各个 <span class="tex">F_i</span> 是同次数的齐次多项式。输入坐标缩放后，输出坐标整体乘上同一个因子，所以输出仍代表同一个射影点。只要 <span class="tex">F_i</span> 的值不全为零，这个公式就给出了一个点。</p>
-<p>例如，从射影平面投影到射影直线，</p>
-<div class="tex">\pi\colon\mathbb P^2\dashrightarrow\mathbb P^1,\qquad
-[X_0:X_1:X_2]\longmapsto[X_0:X_1].</div>
-<p>投影中心 <span class="tex">[0:0:1]</span> 处，两个输出坐标都为零。这里确实无法延拓，因为沿 <span class="tex">X_1=0</span> 的直线，投影恒为 <span class="tex">[1:0]</span>，而沿 <span class="tex">X_0=0</span> 的直线，投影恒为 <span class="tex">[0:1]</span>。两条线在投影中心相交，任何正则延拓都得同时满足这两个值。</p>
+<p>换回下标记号，同一投影写成 <span class="tex">[X_0:X_1:X_2]\mapsto[X_0:X_1]</span>，中心仍是 <span class="tex">[0:0:1]</span>。这些同次齐次式不全为零的点构成这组公式的定义域。虚线箭头 <span class="tex">\varphi:X\dashrightarrow Y</span> 允许先在这个非空开集上给映射。若另一组公式在某个公共非空开集上一致，就代表同一个有理映射。为区分公式本身的零点与映射真正的不定点，下面再用局部代数检验刚才的中心。</p>
+<p>还可以从局部环验证这次延拓为什么失败。沿用 <span class="tex">[X:Y:Z]</span>，在 <span class="tex">Z=1</span> 图写 <span class="tex">x=X/Z,y=Y/Z</span>。若中心能映到目标中第一坐标非零的图，则 <span class="tex">y/x</span> 必须属于 <span class="tex">k[x,y]_{(x,y)}</span>。若写成 <span class="tex">a/b</span> 且 <span class="tex">b(0,0)\ne0</span>，交叉相乘得 <span class="tex">yb=xa</span>。令 <span class="tex">x=0</span> 得 <span class="tex">yb(0,y)=0</span>，迫使 <span class="tex">b(0,0)=0</span>，矛盾。若像落在第二坐标非零的图，同理检查 <span class="tex">x/y</span> 也失败。两图已经覆盖目标，因而没有第三种选择。</p>
+<p>若只改动源空间，把方向也记录下来，情况会改变。在 <span class="tex">\mathbb A^2\times\mathbb P^1</span> 中考虑 <span class="tex">xv=yu</span>，其中 <span class="tex">[u:v]</span> 记录方向。原点外方向被唯一确定为 <span class="tex">[x:y]</span>。原点上方则保留一整条 <span class="tex">\mathbb P^1</span>。投影到方向坐标处处有定义。在 <span class="tex">u\ne0</span> 的图内令 <span class="tex">s=v/u</span>，方程变成 <span class="tex">y=xs</span>，原来聚在一点的不同斜率由 <span class="tex">s</span> 区分。这就是平面在原点爆破的一个局部模型。</p>
 <h2>双有理等价：在稠密开集上互为逆映射</h2>
 <p>若 <span class="tex">X</span> 和 <span class="tex">Y</span> 分别有非空开集 <span class="tex">U\subseteq X</span> 和 <span class="tex">V\subseteq Y</span>，使得</p>
 <div class="tex">U\cong V,</div>
@@ -299,15 +317,11 @@ C &amp;\dashrightarrow \mathbb P^1,
 <p>在 <span class="tex">s,t\ne0</span> 对应的开集上，这两个公式互为逆，因为 <span class="tex">[st^2:t^3]=[s:t]</span>。所以 <span class="tex">C</span> 与 <span class="tex">\mathbb P^1</span> 双有理等价。它们的整体几何仍有区别：<span class="tex">C</span> 在 <span class="tex">[1:0:0]</span> 有一个尖点，<span class="tex">\mathbb P^1</span> 则处处光滑。</p>
 <p>从代数上看，<strong>双有理等价恰好对应函数域作为 <span class="tex">k</span>-代数同构</strong>。在这个例子里，曲线上的 <span class="tex">x,y</span> 都能用 <span class="tex">t</span> 表示，而 <span class="tex">t=y/x</span> 又能从曲线上的有理函数恢复出来，所以</p>
 <div class="tex">k(C)=k(t^2,t^3)=k(t)=k(\mathbb P^1).</div>
+<p>尖点的参数式在零点只给一个原像，能不能也像前面的光滑二次曲线那样补出正则逆映射？如果可以，参数 <span class="tex">t</span> 就应当属于尖点的局部环 <span class="tex">k[t^2,t^3]_{(t^2,t^3)}</span>。写成 <span class="tex">t=A/B</span>，其中 <span class="tex">A,B\in k[t^2,t^3]</span> 且 <span class="tex">B(0)\ne0</span>。但 <span class="tex">tB</span> 的一次项系数是 <span class="tex">B(0)</span>，而 <span class="tex">A</span> 不会出现一次项。故 <span class="tex">tB=A</span> 不可能。逐点有唯一原像尚不足以给出同构。</p>
 <h2>对照尖点与结点的参数化</h2>
 <h3>双有理等价</h3>
-<p>若存在有理映射</p>
-<div class="tex">\phi\colon X\dashrightarrow Y,\qquad
-\psi\colon Y\dashrightarrow X</div>
-<p>使两个复合分别等于恒等有理映射，就称 <span class="tex">X</span> 与 <span class="tex">Y</span> <strong>双有理等价</strong>。这里的等式可以在合适的稠密开集上验证。</p>
-<p>等价地，存在稠密开集 <span class="tex">U\subseteq X</span>、<span class="tex">V\subseteq Y</span>，使得</p>
-<div class="tex">\boxed{U\cong V}</div>
-<p>是正则同构。这个条件给了我们一个计算办法。找出正向公式和反向公式，然后写清它们在哪些开集上互逆。</p>
+<p>沿用上面的判据，写出 <span class="tex">\phi:X\dashrightarrow Y</span> 和 <span class="tex">\psi:Y\dashrightarrow X</span>，检查两个复合是否为恒等有理映射。计算时要明确列出使正反公式都能使用的稠密开集 <span class="tex">U,V</span>，在那里验证正则同构 <span class="tex">U\cong V</span>。</p>
+<p>下面的节点例子取 <span class="tex">\operatorname{char} k\ne2</span>，画图时用实数点。若在特征二把 <span class="tex">1</span> 与 <span class="tex">-1</span> 当成两个参数，就会把一条重切线误认作两条不同切线。这里把齐次坐标改记为 <span class="tex">[X:Y:Z]</span>，最后一个坐标用于选仿射图。</p>
 <h4>例子：一条有节点的射影三次曲线</h4>
 <p>考虑射影曲线</p>
 <div class="tex">C\colon Y^2Z=X^2(X+Z).</div>
@@ -321,8 +335,11 @@ C &amp;\dashrightarrow \mathbb P^1,
 <div class="tex">t^2x^2=x^2(x+1).</div>
 <p>在 <span class="tex">x\neq0</span> 的地方约去 <span class="tex">x^2</span>，得到</p>
 <div class="tex">\boxed{x=t^2-1,\qquad y=t(t^2-1).}</div>
-<p>图里画的是这条曲线在仿射图中的实点。把斜率调到 <span class="tex">t=-1</span> 和 <span class="tex">t=1</span>，可以看到两条不同的切线，对应的参数点都落在节点 <span class="tex">N</span>。</p>
-<p>:</p>
+<p>图中画的是仿射图里的实点。分别代入 <span class="tex">t=-1</span> 和 <span class="tex">t=1</span>，可看到两条不同切线的斜率对应同一个节点 <span class="tex">N</span>。</p>
+<div class="diagram"><img src="figures/dialogue-50d5631435b4d20c.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 333&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;400&quot; height=&quot;333&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;path d=&quot;M19 157H380M165 20V293&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;text x=&quot;386&quot; y=&quot;152&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;151&quot; y=&quot;23&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;y&lt;/text&gt;&lt;path d=&quot;M60 262L270 52&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;1.8&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;text x=&quot;288&quot; y=&quot;57&quot; text-anchor=&quot;start&quot; fill=&quot;#08776f&quot;&gt;t = 1&lt;/text&gt;&lt;path d=&quot;M60 52L270 262&quot; fill=&quot;none&quot; stroke=&quot;#ae460b&quot; stroke-width=&quot;1.8&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;text x=&quot;288&quot; y=&quot;257&quot; text-anchor=&quot;start&quot; fill=&quot;#ae460b&quot;&gt;t = −1&lt;/text&gt;&lt;path d=&quot;M261.41 290.53L259.18 286.72L256.96 282.95L254.76 279.24L252.56 275.58L250.38 271.97L248.21 268.40L246.05 264.89L243.91 261.43L241.78 258.02L239.66 254.65L237.55 251.34L235.45 248.07L233.37 244.86L231.30 241.68L229.24 238.56L227.20 235.49L225.17 232.46L223.15 229.48L221.14 226.54L219.14 223.65L217.16 220.81L215.19 218.01L213.23 215.26L211.28 212.56L209.35 209.89L207.43 207.28L205.52 204.70L203.63 202.17L201.74 199.69L199.87 197.25L198.01 194.85L196.17 192.49L194.33 190.18L192.51 187.90L190.70 185.67L188.90 183.49L187.12 181.34L185.35 179.23L183.59 177.17L181.84 175.14L180.11 173.16L178.39 171.21L176.68 169.31L174.98 167.44L173.30 165.62L171.62 163.83L169.96 162.08L168.32 160.37L166.68 158.69L165.06 157.06L163.45 155.46L161.85 153.90L160.27 152.37L158.69 150.89L157.13 149.43L155.58 148.02L154.05 146.64L152.53 145.29L151.02 143.98L149.52 142.70L148.03 141.46L146.56 140.26L145.10 139.08L143.65 137.94L142.21 136.84L140.79 135.76L139.38 134.72L137.98 133.71L136.59 132.74L135.22 131.79L133.86 130.88L132.51 130.00L131.17 129.15L129.85 128.33L128.54 127.54L127.24 126.78L125.95 126.05L124.68 125.35L123.41 124.68L122.16 124.04L120.93 123.43L119.70 122.84L118.49 122.29L117.29 121.76L116.10 121.26L114.93 120.78L113.77 120.34L112.62 119.92L111.48 119.52L110.35 119.16L109.24 118.82L108.14 118.50L107.05 118.21L105.98 117.94L104.91 117.70L103.86 117.49L102.83 117.29L101.80 117.12L100.79 116.98L99.79 116.86L98.80 116.76L97.82 116.68L96.86 116.63L95.91 116.60L94.97 116.59L94.04 116.60L93.13 116.63L92.23 116.68L91.34 116.76L90.46 116.85L89.60 116.97L88.74 117.10L87.91 117.26L87.08 117.43L86.26 117.62L85.46 117.83L84.67 118.06L83.90 118.31L83.13 118.57L82.38 118.86L81.64 119.16L80.91 119.47L80.20 119.81L79.49 120.16L78.80 120.52L78.13 120.90L77.46 121.30L76.81 121.71L76.17 122.14L75.54 122.58L74.93 123.04L74.32 123.51L73.73 123.99L73.15 124.49L72.59 125.00L72.04 125.53L71.49 126.06L70.97 126.61L70.45 127.17L69.95 127.74L69.46 128.33L68.98 128.92L68.51 129.53L68.06 130.15L67.62 130.77L67.19 131.41L66.77 132.06L66.37 132.71L65.97 133.38L65.59 134.05L65.23 134.74L64.87 135.43L64.53 136.13L64.20 136.83L63.89 137.55L63.58 138.27L63.29 139.00L63.01 139.74L62.74 140.48L62.49 141.22L62.24 141.98L62.01 142.74L61.80 143.50L61.59 144.27L61.40 145.04L61.22 145.82L61.05 146.60L60.90 147.39L60.75 148.18L60.62 148.97L60.50 149.76L60.40 150.56L60.30 151.36L60.22 152.16L60.16 152.97L60.10 153.77L60.06 154.58L60.02 155.38L60.01 156.19L60.00 157.00L60.01 157.81L60.02 158.62L60.06 159.42L60.10 160.23L60.16 161.03L60.22 161.84L60.30 162.64L60.40 163.44L60.50 164.24L60.62 165.03L60.75 165.82L60.90 166.61L61.05 167.40L61.22 168.18L61.40 168.96L61.59 169.73L61.80 170.50L62.01 171.26L62.24 172.02L62.49 172.78L62.74 173.52L63.01 174.26L63.29 175.00L63.58 175.73L63.89 176.45L64.20 177.17L64.53 177.87L64.87 178.57L65.23 179.26L65.59 179.95L65.97 180.62L66.37 181.29L66.77 181.94L67.19 182.59L67.62 183.23L68.06 183.85L68.51 184.47L68.98 185.08L69.46 185.67L69.95 186.26L70.45 186.83L70.97 187.39L71.49 187.94L72.04 188.47L72.59 189.00L73.15 189.51L73.73 190.01L74.32 190.49L74.93 190.96L75.54 191.42L76.17 191.86L76.81 192.29L77.46 192.70L78.13 193.10L78.80 193.48L79.49 193.84L80.20 194.19L80.91 194.53L81.64 194.84L82.38 195.14L83.13 195.43L83.90 195.69L84.67 195.94L85.46 196.17L86.26 196.38L87.08 196.57L87.91 196.74L88.74 196.90L89.60 197.03L90.46 197.15L91.34 197.24L92.23 197.32L93.13 197.37L94.04 197.40L94.97 197.41L95.91 197.40L96.86 197.37L97.82 197.32L98.80 197.24L99.79 197.14L100.79 197.02L101.80 196.88L102.83 196.71L103.86 196.51L104.91 196.30L105.98 196.06L107.05 195.79L108.14 195.50L109.24 195.18L110.35 194.84L111.48 194.48L112.62 194.08L113.77 193.66L114.93 193.22L116.10 192.74L117.29 192.24L118.49 191.71L119.70 191.16L120.93 190.57L122.16 189.96L123.41 189.32L124.68 188.65L125.95 187.95L127.24 187.22L128.54 186.46L129.85 185.67L131.17 184.85L132.51 184.00L133.86 183.12L135.22 182.21L136.59 181.26L137.98 180.29L139.38 179.28L140.79 178.24L142.21 177.16L143.65 176.06L145.10 174.92L146.56 173.74L148.03 172.54L149.52 171.30L151.02 170.02L152.53 168.71L154.05 167.36L155.58 165.98L157.13 164.57L158.69 163.11L160.27 161.63L161.85 160.10L163.45 158.54L165.06 156.94L166.68 155.31L168.32 153.63L169.96 151.92L171.62 150.17L173.30 148.38L174.98 146.56L176.68 144.69L178.39 142.79L180.11 140.84L181.84 138.86L183.59 136.83L185.35 134.77L187.12 132.66L188.90 130.51L190.70 128.33L192.51 126.10L194.33 123.82L196.17 121.51L198.01 119.15L199.87 116.75L201.74 114.31L203.63 111.83L205.52 109.30L207.43 106.72L209.35 104.11L211.28 101.44L213.23 98.74L215.19 95.99L217.16 93.19L219.14 90.35L221.14 87.46L223.15 84.52L225.17 81.54L227.20 78.51L229.24 75.44L231.30 72.32L233.37 69.14L235.45 65.93L237.55 62.66L239.66 59.35L241.78 55.98L243.91 52.57L246.05 49.11L248.21 45.60L250.38 42.03L252.56 38.42L254.76 34.76L256.96 31.05L259.18 27.28L261.41 23.47&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.7&quot; /&gt;&lt;circle cx=&quot;165&quot; cy=&quot;157&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;circle cx=&quot;60&quot; cy=&quot;157&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;30&quot; y=&quot;139&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;(−1,0)&lt;/text&gt;&lt;text x=&quot;187&quot; y=&quot;177&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;&lt;/text&gt;&lt;text x=&quot;155&quot; y=&quot;136&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;N&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;316&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;y² = x²(x + 1)&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>蓝线按 <span class="tex">x=t^2-1,\ y=t(t^2-1)</span> 计算，虚线给出两条切线。<span class="tex">t=0</span> 对应最左端，<span class="tex">t=-1</span> 和 <span class="tex">t=1</span> 对应同一个节点。</p>
+<p>为什么同一点会有两个切向？设 <span class="tex">P(t)=(t^2-1,t^3-t)</span>，则 <span class="tex">P^\prime(t)=(2t,3t^2-1)</span>。在 <span class="tex">t=-1</span> 时得到 <span class="tex">(-2,2)</span>，在 <span class="tex">t=1</span> 时得到 <span class="tex">(2,2)</span>。两条切线的斜率分别是 <span class="tex">-1</span> 和 <span class="tex">1</span>。对照 <a href="https://math.stanford.edu/~eliash/Public/m244/donaldson-RSPREF.PDF#page=48">Donaldson 第 4 章的交叉点例子</a>，用 <span class="tex">z=-x,\ w=-y</span> 换元，参数 <span class="tex">w/z</span> 仍等于 <span class="tex">y/x</span>。</p>
 <p><strong>第三步，写清楚在哪些地方互逆。</strong> 在参数直线 <span class="tex">\mathbb P^1</span> 上，去掉 <span class="tex">t=\infty,1,-1</span>。在曲线 <span class="tex">C</span> 上，取仿射图 <span class="tex">Z\neq0</span> 内满足 <span class="tex">x\neq0</span> 的开集。上面两个公式在这两个开集上互逆，因此</p>
 <div class="tex">C\cap\{XZ\neq0\}
 \;\cong\;
@@ -331,6 +348,9 @@ C &amp;\dashrightarrow \mathbb P^1,
 <p>这个例子也说明双有理等价允许两边具有不同的局部结构。参数公式在 <span class="tex">t=1</span> 和 <span class="tex">t=-1</span> 都有值，两者给出同一个节点。曲线在节点处的最低次项为</p>
 <div class="tex">y^2-x^2=(y-x)(y+x),</div>
 <p>对应两条切线，节点是奇点。整个 <span class="tex">\mathbb P^1</span> 则处处光滑。正则同构保持光滑性，所以 <span class="tex">C</span> 和 <span class="tex">\mathbb P^1</span> <strong>双有理等价，但不同构</strong>。</p>
+<p>还可把参数无穷远处的行为一起算出。写 <span class="tex">t=T/S</span>，把各分量乘到相同次数得到</p>
+<div class="tex">[S:T]\longmapsto [S(T^2-S^2):T(T^2-S^2):S^3].</div>
+<p>若 <span class="tex">S\ne0</span>，第三项非零。若 <span class="tex">S=0</span>，第二项为 <span class="tex">T^3\ne0</span>，得到曲线上唯一的无穷远点 <span class="tex">[0:1:0]</span>。于是这是一条处处定义的参数映射。它把 <span class="tex">[1:1]</span> 与 <span class="tex">[1:-1]</span> 都送到节点，说明逆映射在这里连选哪一支都会遇到问题。刚才尖点例子中逆映射失败的原因却要靠局部环才能看见。</p>
 <h3>从函数域看这三个概念</h3>
 <p>上面的例子里，曲线上的参数 <span class="tex">t=y/x</span> 生成整个函数域。因为 <span class="tex">t</span> 可以由 <span class="tex">x,y</span> 表示，而 <span class="tex">x,y</span> 又都能由 <span class="tex">t</span> 表示，所以</p>
 <div class="tex">k(C)=k(x,y)=k(t)\cong k(\mathbb P^1).</div>
@@ -343,6 +363,7 @@ k(X)\cong k(Y)\ \text{作为 }k\text{-域}.}</div>
 \qquad g\longmapsto g\circ\phi.</div>
 <p>几何映射从 <span class="tex">X</span> 到 <span class="tex">Y</span>，函数域映射从 <span class="tex">k(Y)</span> 到 <span class="tex">k(X)</span>。当几何映射有有理逆映射时，两个拉回也互为逆映射。对节点三次曲线来说，<span class="tex">t=y/x</span> 和 <span class="tex">(x,y)=(t^2-1,t(t^2-1))</span> 正是这种互逆关系的具体公式。</p>
 <p>在稠密开集上比较两个代表，和在某个固定点附近比较两个代表，要求并不相同。后者引出茎。下面用一段 Lean 定义说明需要对哪些邻域取余极限。</p>
+<p>函数域判据里为何要求映射的像稠密？若把整个源空间映到直线上一点 <span class="tex">t=0</span>，目标函数域中有 <span class="tex">1/t</span>，拉回来却要除以恒为零的函数。稠密的像会遇到每个非空开集，因此可以把有理函数拉回到源的非空开集。两个方向若互逆，拉回便给出互逆的域同构。反过来，由域同构把一张仿射图上的有限组坐标送到另一侧的有理函数，删去分母为零的地方，代数关系仍成立，故得到有理映射。对逆同构同样操作，两个复合在坐标上都是恒等，缩小到公共稠密开集即互逆。可对照 <a href="https://stacks.math.columbia.edu/tag/0BXP">Stacks Project 引理 33.4.2</a>。</p>
 <h2>局部对照：取茎为什么是函子？</h2>
 <p>考察下面这段取茎函子的定义。</p>
 <pre><code class="language-lean">variable (C) in
@@ -351,10 +372,6 @@ def stalkFunctor (x : X) : X.Presheaf C ⥤ C :=
   (whiskeringLeft _ _ C).obj (OpenNhds.inclusion x).op ⋙ colim
 </code></pre>
 <p>这段代码定义的是一个<strong>取茎函子</strong>。固定拓扑空间 <code>X</code> 和点 <code>x</code> 后，它把每个预层 <code>F</code> 送到茎 <span class="tex">F_x</span>，把每个预层态射 <code>η : F ⟶ G</code> 送到茎之间的态射 <span class="tex">F_x\to G_x</span>。</p>
-<pre><code class="language-lean">variable (C) in
-def stalkFunctor (x : X) : X.Presheaf C ⥤ C :=
-  (whiskeringLeft _ _ C).obj (OpenNhds.inclusion x).op ⋙ colim
-</code></pre>
 <p>右边的 <code>⋙</code> 表示函子复合，<strong>先做左边，再做右边</strong>。这里就是先把预层限制到 <span class="tex">x</span> 的开邻域，再对得到的图表取余极限。</p>
 <h3><code>whiskeringLeft</code> 把预层限制到开邻域</h3>
 <p>预层 <code>F : X.Presheaf C</code> 本身就是一个函子</p>
@@ -386,6 +403,9 @@ C.</div>
 \colon F_x\longrightarrow G_x.</div>
 <p>如果 <code>C</code> 是集合范畴，这个操作就是把截面 <span class="tex">s\in F(U)</span> 在 <span class="tex">x</span> 处的芽 <span class="tex">[U,s]</span>，送到 <span class="tex">[U,\eta_U(s)]</span>。即使你先把 <span class="tex">s</span> 限制到更小的邻域，得到的仍是同一个芽。</p>
 <p>最后，<code>variable (C) in</code> 是 Lean 的参数写法。它只对紧接着的这个定义把已有的变量 <code>C</code> 设为<strong>显式参数</strong>，因此调用时写 <code>stalkFunctor C x</code>。定义所在的上下文还要求 <code>[Category C]</code> 和 <code>[HasColimits C]</code>，这样才能在 <code>C</code> 中取所需的余极限。</p>
+<p>实际追踪一个元素。设 <span class="tex">\eta:\mathcal F\to\mathcal G</span> 为同一空间上集合值预层的自然变换，取 <span class="tex">x\in U</span> 与 <span class="tex">s\in\mathcal F(U)</span>。茎上的映射应当把 <span class="tex">[U,s]</span> 送到 <span class="tex">[U,\eta_U(s)]</span>。若改用代表 <span class="tex">(V,t)</span>，则有更小的邻域 <span class="tex">W\subseteq U\cap V</span> 使 <span class="tex">s|_W=t|_W</span>。由自然性，</p>
+<div class="tex">\eta_U(s)|_W=\eta_W(s|_W)=\eta_W(t|_W)=\eta_V(t)|_W .</div>
+<p>于是输出的芽相同。恒等变换让每个代表保持原样，两个变换先后作用给出的代表也正是复合变换的结果。这同时验证了良定义、恒等和复合三件事。一般范畴里若存在所需的余极限，代码中的函子复合把同样的相容性写成不依赖元素的形式。</p>
 </article>
    <nav class="turn"><a href="nullstellensatz.html"><small>← 上一篇</small>希尔伯特零点定理</a><a href="schemes.html"><small>下一篇 →</small>概形的性质</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

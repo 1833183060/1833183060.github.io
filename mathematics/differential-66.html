@@ -324,6 +324,34 @@ A\,dy\wedge dz+B\,dz\wedge dx+C\,dx\wedge dy</div>
 <p><span class="tex">k</span>-形式天然适合在 <span class="tex">k</span>-维对象上积分。</p>
 </blockquote>
 <p>这是微分形式存在的核心原因之一。</p>
+<p>在 <span class="tex">n</span> 维流形的一点给一支交替 <span class="tex">k</span> 线性形式输入线性相关的 <span class="tex">k</span> 支向量，取其中一支写成其余向量的线性组合。按多线性逐项展开，每项都有两个输入相同，交换这两个位置既不改变结果又应变号，所以每项都为零。特别地，<span class="tex">k&gt;n</span> 时所有输入都线性相关，任何这样的形式只能为零。这也解释了为什么曲面上没有非零三形式，即使曲面嵌在三维空间中。</p>
+<h4>和张量的关系</h4>
+<p>微分形式是一种特殊张量。</p>
+<p>一般 <span class="tex">(0,k)</span>-张量是：</p>
+<div class="tex">T_pM\times\cdots\times T_pM\to \mathbb R</div>
+<p>它吃 <span class="tex">k</span> 个切向量，吐出一个数。</p>
+<p>但是一般张量不要求反对称。</p>
+<p>微分形式要求反对称。</p>
+<p>所以：</p>
+<div class="tex">k\text{-形式}
+\subset
+(0,k)\text{-张量}</div>
+<p>更准确地说：</p>
+<div class="tex">\Lambda^k(T_p^*M)\subset (T_p^*M)^{\otimes k}</div>
+<p>因此微分形式可以看成：</p>
+<blockquote>
+<p>反对称协变张量场。</p>
+</blockquote>
+<h4>总结一句话</h4>
+<p>微分形式就是：</p>
+<blockquote>
+<p>在每个点上，给出一个反对称的多线性函数，用来测量有向长度、有向面积、有向体积，并且可以自然地在曲线、曲面、高维区域上积分。</p>
+</blockquote>
+<p>从低到高：</p>
+<div class="tex">0\text{-形式}=函数</div>
+<div class="tex">1\text{-形式}=协向量场</div>
+<div class="tex">2\text{-形式}=面积测量器</div>
+<div class="tex">3\text{-形式}=体积测量器</div>
 <hr>
 <a class="target" id="sec-66-2"></a>
 <h2>66.2. 楔积</h2>
@@ -361,6 +389,25 @@ A\,dy\wedge dz+B\,dz\wedge dx+C\,dx\wedge dy</div>
 }</div>
 <p>特别地，对任意 1-形式 <span class="tex">\alpha</span>：</p>
 <div class="tex">\alpha\wedge\alpha=0.</div>
+<h4>为什么反对称很重要？</h4>
+<p>因为积分天然关心方向。</p>
+<p>例如面积：</p>
+<p>两个向量 <span class="tex">u,v</span> 张成的有向面积是：</p>
+<div class="tex">\det(u,v)</div>
+<p>如果交换顺序：</p>
+<div class="tex">\det(v,u)=-\det(u,v)</div>
+<p>这说明有向面积必须反对称。</p>
+<p>而 <span class="tex">dx\wedge dy</span> 正好满足这个性质。</p>
+<p>所以：</p>
+<div class="tex">dx\wedge dy</div>
+<p>不是普通乘法，而是“有向面积测量器”。</p>
+<p>同理：</p>
+<div class="tex">dx\wedge dy\wedge dz</div>
+<p>是“有向体积测量器”。</p>
+<p>分母里的两个阶乘可以从 <span class="tex">k=2,\ell=1</span> 看清。六种排列中，把前两支向量交换，置换符号和二形式的值同时变号，乘积相同。因此每个不同的分组被算了两次。除以 <span class="tex">2!1!</span>，对同一点的输入 <span class="tex">u,v,w</span> 就得到</p>
+<div class="tex">(\alpha\wedge\beta)_p(u,v,w)
+=\alpha_p(u,v)\beta_p(w)-\alpha_p(u,w)\beta_p(v)+\alpha_p(v,w)\beta_p(u).</div>
+<p>一般情形，两个分组内部各有 <span class="tex">k!</span> 和 <span class="tex">\ell!</span> 种排列，每一组内部的符号变化都恰好抵消。这正是归一化因子的来源。</p>
 <a class="target" id="sec-66-3"></a>
 <h2>66.3. 坐标表达</h2>
 <p>在坐标邻域中，任意 <span class="tex">k</span>-形式唯一写成</p>
@@ -372,6 +419,9 @@ A\,dy\wedge dz+B\,dz\wedge dx+C\,dx\wedge dy</div>
 \,dx^{i_1}\wedge\cdots\wedge dx^{i_k}.
 }</div>
 <p>这里求和范围已经明确限制为所有满足 <span class="tex">1\le i_1&lt;\cdots&lt;i_k\le n</span> 的整数指标组，因此没有省略任何求和，也不需要额外的 <span class="tex">1/k!</span> 因子。</p>
+<p><strong>每个形式都能写成一个楔积吗？</strong> 在 <span class="tex">\mathbb R^4</span> 标准坐标 <span class="tex">(x^1,x^2,x^3,x^4)</span> 下，取 <span class="tex">\omega=dx^1\wedge dx^2+dx^3\wedge dx^4</span>。两项各自与自己外乘都得零，交叉项交换两个二形式时符号为正，因此</p>
+<div class="tex">\omega\wedge\omega=2\,dx^1\wedge dx^2\wedge dx^3\wedge dx^4\ne0.</div>
+<p>若它能写成 <span class="tex">\alpha\wedge\beta</span>，其中两者均为一形式，那么再与自己外乘必因重复因子而为零，矛盾。坐标公式保证能写成若干楔积的和，单个楔积则是更强的要求。对 <span class="tex">n</span> 维空间，从 <span class="tex">n</span> 个坐标余基中按递增次序取 <span class="tex">k</span> 个，共有 <span class="tex">\binom nk</span> 个基元素。</p>
 <hr>
 <a class="target" id="sec-67"></a>
 <h1>67. 外微分</h1>
@@ -401,6 +451,7 @@ d\alpha\wedge\beta
 d\circ d=0.
 }</div>
 <p>这个算子称为 exterior derivative（外微分）。</p>
+<p>为什么给出函数上的行为、乘积法则和 <span class="tex">d^2=0</span> 就够了？在图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span> 中，每个坐标一形式都由函数 <span class="tex">x^i</span> 取外微分得到，所以 <span class="tex">d(dx^i)=0</span>，<span class="tex">1\le i\le n</span>。对系数函数乘坐标楔积用分次乘积法则，唯一留下的项就是系数的外微分放在最左边。坐标变换时微分遵守链式法则，因而这些局部计算相容。</p>
 <a class="target" id="sec-67-2"></a>
 <h2>67.2. 坐标公式</h2>
 <p>设 <span class="tex">M</span> 是 <span class="tex">n</span> 维光滑流形，<span class="tex">\varphi:U\to V\subset\mathbb R^n</span> 是坐标图，坐标函数为 <span class="tex">x^1,\ldots,x^n</span>。设 <span class="tex">\omega\in\Omega^k(U)</span>。</p>
@@ -614,6 +665,9 @@ Q_ydy\wedge dy</div>
 =
 (Q_x-P_y)\,dx\wedge dy</div>
 <p>这就是二维向量分析中的旋度形式。</p>
+<p>在标准三维坐标 <span class="tex">(x,y,z)</span> 中取 <span class="tex">\omega=xy\,dz</span>。第一次求导得到 <span class="tex">y\,dx\wedge dz+x\,dy\wedge dz</span>，第二次求导得到</p>
+<div class="tex">dy\wedge dx\wedge dz+dx\wedge dy\wedge dz=0.</div>
+<p>两个非零项的抵消一方面用了混合偏导相同，另一方面用了外积变号。若误把楔积换成对称乘法，最后这个结论就无法得到。</p>
 <hr>
 <a class="target" id="sec-67-3"></a>
 <h2>67.3. Closed 与 exact</h2>
@@ -626,39 +680,74 @@ Q_ydy\wedge dy</div>
 \text{exact}\Longrightarrow\text{closed}.
 }</div>
 <p>逆命题一般只局部成立，而不必全局成立。</p>
+<p>在标准平面里，<span class="tex">x\,dy</span> 的外微分为 <span class="tex">dx\wedge dy</span>，故它在任何开圆盘内都不恰当。另一种失败只在全局出现。在 <span class="tex">\mathbb R^2\setminus\{0\}</span> 上考虑</p>
+<div class="tex">\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}.</div>
+<p>两项系数满足 <span class="tex">\partial_x(x/(x^2+y^2))=\partial_y(-y/(x^2+y^2))</span>，所以 <span class="tex">d\alpha=0</span>。在任意可选连续角度的极坐标图内，代入 <span class="tex">x=r\cos\theta,y=r\sin\theta</span> 得 <span class="tex">\alpha=d\theta</span>。但沿单位圆正向一周积分为 <span class="tex">2\pi</span>。若存在单值函数 <span class="tex">f</span> 使 <span class="tex">\alpha=df</span>，按链式法则积分只能得到零。局部原函数之间的常数差未必能被同时消掉。</p>
 <hr>
 <a class="target" id="sec-68"></a>
 <h1>68. Pullback、内乘与 Cartan 公式</h1>
-<h3>向量分析的三种运算</h3>
-<h4>微分形式统一了向量分析</h4>
-<p>在 <span class="tex">\mathbb R^3</span> 中：</p>
-<h5>梯度</h5>
-<p>函数 <span class="tex">f</span> 的外微分：</p>
-<div class="tex">df=f_xdx+f_ydy+f_zdz</div>
-<p>对应向量分析中的梯度：</p>
-<div class="tex">\nabla f</div>
-<h5>旋度</h5>
-<p>1-形式</p>
-<div class="tex">\omega=Pdx+Qdy+Rdz</div>
-<p>的外微分 <span class="tex">d\omega</span> 对应：</p>
-<div class="tex">\nabla\times(P,Q,R)</div>
-<h5>散度</h5>
-<p>2-形式</p>
-<div class="tex">\eta=P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy</div>
-<p>的外微分对应：</p>
-<div class="tex">\nabla\cdot(P,Q,R)</div>
-<p>所以经典向量分析中的三个算子：</p>
-<div class="tex">\nabla f,\quad \nabla\times F,\quad \nabla\cdot F</div>
-<p>在微分形式语言里统一成一个算子：</p>
-<div class="tex">d</div>
-<p>并且最重要的恒等式是：</p>
-<div class="tex">d^2=0</div>
-<p>这同时包含了：</p>
-<div class="tex">\nabla\times(\nabla f)=0</div>
-<p>和</p>
-<div class="tex">\nabla\cdot(\nabla\times F)=0</div>
+<a class="target" id="sec-68-1"></a>
+<h2>68.1. 微分形式的 pullback</h2>
+<p>设</p>
+<div class="tex">F:M\to N</div>
+<p>是光滑映射，<span class="tex">\omega\in\Omega^k(N)</span>。定义 pullback <span class="tex">F^*\omega\in\Omega^k(M)</span>：对 <span class="tex">p\in M</span> 和 <span class="tex">v_1,\dots,v_k\in T_pM</span>，</p>
+<div class="tex">\boxed{
+(F^*\omega)_p(v_1,\dots,v_k)
+:=
+\omega_{F(p)}
+\bigl(
+dF_p(v_1),\dots,dF_p(v_k)
+\bigr).
+}</div>
+<p>注意方向：</p>
+<div class="tex">F:M\to N</div>
+<p>会诱导</p>
+<div class="tex">\boxed{
+F^*:\Omega^k(N)\to\Omega^k(M),
+}</div>
+<p>即微分形式沿映射反方向拉回。</p>
+<p>取 <span class="tex">F:\mathbb R^2\to\mathbb R^2</span>，源用标准坐标 <span class="tex">(u,v)</span>，目标用 <span class="tex">(x,y)</span>，令 <span class="tex">F(u,v)=(u,uv)</span>。对目标的一形式 <span class="tex">\omega=x\,dy</span>，先把系数与 <span class="tex">F</span> 复合，再把 <span class="tex">dy</span> 拉回，</p>
+<div class="tex">F^*\omega=u\,d(uv)=uv\,du+u^2\,dv.</div>
+<p>在 <span class="tex">p=(2,3)</span> 处给一支分量为 <span class="tex">(1,-1)</span> 的输入，读数为 <span class="tex">6-4=2</span>。换个次序，先用 <span class="tex">dF_p</span> 送到目标，输出分量是 <span class="tex">(1,1)</span>，再在 <span class="tex">F(p)=(2,6)</span> 用 <span class="tex">\omega</span> 读出 <span class="tex">2</span>。这两条计算路径的相等就是拉回的定义。</p>
+<a class="target" id="sec-68-2"></a>
+<h2>68.2. Pullback 与外微分交换</h2>
+<p>对任意 <span class="tex">\omega\in\Omega^k(N)</span>：</p>
+<div class="tex">\boxed{
+d(F^*\omega)
+=
+F^*(d\omega).
+}</div>
+<p>同时 pullback 与 wedge product 相容：</p>
+<div class="tex">\boxed{
+F^*(\alpha\wedge\beta)
+=
+F^*\alpha\wedge F^*\beta.
+}</div>
+<p>沿用上一节，直接求导得到</p>
+<div class="tex">d(F^*\omega)=-u\,du\wedge dv+2u\,du\wedge dv=u\,du\wedge dv.</div>
+<p>若先求导再拉回，<span class="tex">F^*(dx\wedge dy)=du\wedge d(uv)</span>，结果相同。即使 <span class="tex">u=0</span> 处微分不满秩，等式仍成立。一般证明先对函数用链式法则，再用拉回保持外积与 <span class="tex">d^2=0</span> 逐项处理局部表达，不需要 <span class="tex">F</span> 可逆。</p>
+<a class="target" id="sec-68-3"></a>
+<h2>68.3. 内乘</h2>
+<p>设 <span class="tex">X\in\Gamma(TM)</span>。对 <span class="tex">k\ge1</span>，定义 interior product</p>
+<div class="tex">\boxed{
+\iota_X:\Omega^k(M)\to\Omega^{k-1}(M)
+}</div>
+<p>为</p>
+<div class="tex">\boxed{
+(\iota_X\omega)_p(v_2,\dots,v_k)
+:=
+\omega_p(X_p,v_2,\dots,v_k).
+}</div>
+<p>对 <span class="tex">k=0</span>，直接定义 <span class="tex">\Omega^0(M):=C^\infty(M,\mathbb R)</span>，并对 <span class="tex">f\in C^\infty(M,\mathbb R)</span> 定义</p>
+<div class="tex">\boxed{
+\iota_Xf:=0.
+}</div>
+<p>在三维欧氏空间的标准定向坐标 <span class="tex">(x,y,z)</span> 中，把 <span class="tex">X</span> 的分量记作 <span class="tex">(P,Q,R)</span>。将它放进体积形式的第一个位置，按行列式第一列展开，</p>
+<div class="tex">\iota_X(dx\wedge dy\wedge dz)
+=P\,dy\wedge dz-Q\,dx\wedge dz+R\,dx\wedge dy.</div>
+<p>中间项写成 <span class="tex">Q\,dz\wedge dx</span> 就带正号。在另外两个位置放入面片的两支参数速度，结果正是场与有向面积向量的点积。因此要表示通量，可先把向量场插入体积形式，再将得到的二形式拉回参数域。</p>
 <h3>度量和定向在向量微积分中起什么作用？</h3>
-<p>适用，而且可以说：</p>
+<p><strong>微分形式适用于向量微积分吗？</strong> 先在带标准度量和定向的三维欧氏空间里看。</p>
 <p><strong>微分形式就是向量微积分背后更统一的语言。</strong></p>
 <p>你在向量微积分里学的：</p>
 <div class="tex">\nabla f,\quad \nabla\times F,\quad \nabla\cdot F</div>
@@ -797,46 +886,6 @@ d(P\,dy\wedge dz+Q\,dz\wedge dx+R\,dx\wedge dy)</div>
 <td><span class="tex">d(Pdy\wedge dz+Qdz\wedge dx+Rdx\wedge dy)</span></td>
 </tr>
 </tbody></table></div>
-<h4>向量微积分里的几个大定理也被统一了</h4>
-<h5>线积分基本定理</h5>
-<p>向量微积分里：</p>
-<div class="tex">\int_\gamma \nabla f\cdot d\mathbf r=f(\gamma(b))-f(\gamma(a))</div>
-<p>微分形式里：</p>
-<div class="tex">\int_\gamma df=f(\gamma(b))-f(\gamma(a))</div>
-<h5>Green 公式</h5>
-<p>向量微积分里：</p>
-<div class="tex">\int_{\partial D}Pdx+Qdy
-=
-\int_D(Q_x-P_y)\,dxdy</div>
-<p>微分形式里：</p>
-<div class="tex">\int_{\partial D}\omega=\int_D d\omega</div>
-<p>其中：</p>
-<div class="tex">\omega=Pdx+Qdy</div>
-<h5>Stokes 公式</h5>
-<p>向量微积分里：</p>
-<div class="tex">\int_{\partial S}F\cdot d\mathbf r
-=
-\int_S(\nabla\times F)\cdot \mathbf n\,dS</div>
-<p>微分形式里：</p>
-<div class="tex">\int_{\partial S}\omega=\int_S d\omega</div>
-<h5>Gauss 散度定理</h5>
-<p>向量微积分里：</p>
-<div class="tex">\int_{\partial V}F\cdot \mathbf n\,dS
-=
-\int_V\nabla\cdot F\,dV</div>
-<p>微分形式里：</p>
-<div class="tex">\int_{\partial V}\eta=\int_V d\eta</div>
-<h4>核心统一公式</h4>
-<p>所有这些定理都可以写成一个公式：</p>
-<div class="tex">\int_{\partial M}\omega=\int_M d\omega</div>
-<p>这就是广义 Stokes 定理。</p>
-<p>所以向量微积分中很多看起来不同的公式：</p>
-<div class="tex">\int_a^b f'(x)dx=f(b)-f(a)</div>
-<div class="tex">\int_{\partial D}Pdx+Qdy=\int_D(Q_x-P_y)dxdy</div>
-<div class="tex">\int_{\partial S}F\cdot d\mathbf r=\int_S(\nabla\times F)\cdot n\,dS</div>
-<div class="tex">\int_{\partial V}F\cdot n\,dS=\int_V\nabla\cdot F\,dV</div>
-<p>本质上都是同一个公式：</p>
-<div class="tex">\int_{\partial M}\omega=\int_M d\omega</div>
 <h4>为什么向量微积分看起来更熟悉？</h4>
 <p>因为在 <span class="tex">\mathbb R^3</span> 里，有几个特殊结构：</p>
 <ol>
@@ -890,69 +939,10 @@ d(df)=0</div>
 <blockquote>
 <p>微分形式不是向量微积分之外的东西，而是向量微积分的更本质版本。</p>
 </blockquote>
-<p>在普通 <span class="tex">\mathbb R^3</span> 中：</p>
-<div class="tex">df</div>
-<p>对应梯度；</p>
-<div class="tex">d(Pdx+Qdy+Rdz)</div>
-<p>对应旋度；</p>
-<div class="tex">d(Pdy\wedge dz+Qdz\wedge dx+Rdx\wedge dy)</div>
-<p>对应散度；</p>
-<p>而所有积分公式统一为：</p>
-<div class="tex">\int_{\partial M}\omega=\int_M d\omega</div>
 <p>所以如果你已经学过向量微积分，微分形式可以理解成：</p>
 <blockquote>
 <p>把梯度、旋度、散度、线积分、面积分、体积分和边界公式全部统一起来的语言。</p>
 </blockquote>
-<a class="target" id="sec-68-1"></a>
-<h2>68.1. 微分形式的 pullback</h2>
-<p>设</p>
-<div class="tex">F:M\to N</div>
-<p>是光滑映射，<span class="tex">\omega\in\Omega^k(N)</span>。定义 pullback <span class="tex">F^*\omega\in\Omega^k(M)</span>：对 <span class="tex">p\in M</span> 和 <span class="tex">v_1,\dots,v_k\in T_pM</span>，</p>
-<div class="tex">\boxed{
-(F^*\omega)_p(v_1,\dots,v_k)
-:=
-\omega_{F(p)}
-\bigl(
-dF_p(v_1),\dots,dF_p(v_k)
-\bigr).
-}</div>
-<p>注意方向：</p>
-<div class="tex">F:M\to N</div>
-<p>会诱导</p>
-<div class="tex">\boxed{
-F^*:\Omega^k(N)\to\Omega^k(M),
-}</div>
-<p>即微分形式沿映射反方向拉回。</p>
-<a class="target" id="sec-68-2"></a>
-<h2>68.2. Pullback 与外微分交换</h2>
-<p>对任意 <span class="tex">\omega\in\Omega^k(N)</span>：</p>
-<div class="tex">\boxed{
-d(F^*\omega)
-=
-F^*(d\omega).
-}</div>
-<p>同时 pullback 与 wedge product 相容：</p>
-<div class="tex">\boxed{
-F^*(\alpha\wedge\beta)
-=
-F^*\alpha\wedge F^*\beta.
-}</div>
-<a class="target" id="sec-68-3"></a>
-<h2>68.3. 内乘</h2>
-<p>设 <span class="tex">X\in\Gamma(TM)</span>。对 <span class="tex">k\ge1</span>，定义 interior product</p>
-<div class="tex">\boxed{
-\iota_X:\Omega^k(M)\to\Omega^{k-1}(M)
-}</div>
-<p>为</p>
-<div class="tex">\boxed{
-(\iota_X\omega)_p(v_2,\dots,v_k)
-:=
-\omega_p(X_p,v_2,\dots,v_k).
-}</div>
-<p>对 <span class="tex">k=0</span>，直接定义 <span class="tex">\Omega^0(M):=C^\infty(M,\mathbb R)</span>，并对 <span class="tex">f\in C^\infty(M,\mathbb R)</span> 定义</p>
-<div class="tex">\boxed{
-\iota_Xf:=0.
-}</div>
 <a class="target" id="sec-68-4"></a>
 <h2>68.4. Cartan 魔术公式</h2>
 <p>对任意微分形式 <span class="tex">\omega\in\Omega^k(M)</span>，Lie 导数满足</p>
@@ -964,6 +954,8 @@ d(\iota_X\omega)
 \iota_X(d\omega).
 }</div>
 <p>这里 <span class="tex">\operatorname{LieDerivative}_X\omega</span> 是第 64.3 节通过 <span class="tex">X</span> 的局部流定义的 Lie derivative。这个恒等式称为 Cartan formula。</p>
+<p>用平面伸缩流检验。取标准坐标 <span class="tex">(x,y)</span>，<span class="tex">X=x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}</span>，<span class="tex">\omega=dx\wedge dy</span>。先内乘得到 <span class="tex">x\,dy-y\,dx</span>，再求外微分得到 <span class="tex">2\omega</span>，而 <span class="tex">d\omega=0</span>。从流的定义也能算出同一个数。时间 <span class="tex">t</span> 的流把每个方向伸长 <span class="tex">e^t</span> 倍，面积形式拉回后为 <span class="tex">e^{2t}\omega</span>，零时刻的导数就是 <span class="tex">2\omega</span>。</p>
+<p>更一般地，若 <span class="tex">\omega</span> 闭，Cartan 公式给出 <span class="tex">\operatorname{LieDerivative}_X\omega=d(\iota_X\omega)</span>。这说明沿流的一阶变化是恰当形式，后面取上同调时它代表零类。</p>
 <hr>
 <a class="target" id="sec-69"></a>
 <h1>69. Orientation</h1>
@@ -973,6 +965,7 @@ d(\iota_X\omega)
 <div class="tex">\psi\circ\varphi^{-1}</div>
 <p>在 <span class="tex">\varphi(U\cap V)</span> 上的 Jacobian determinant 处处为正。</p>
 <p>如果 <span class="tex">M</span> 存在一个覆盖 <span class="tex">M</span> 的图册，其中所有重叠坐标图都同向，则称 <span class="tex">M</span> orientable（可定向）。这样一类相容的定向图册的等价类称为一个 orientation（定向）。</p>
+<p>在标准平面交换坐标 <span class="tex">(x,y)\mapsto(y,x)</span>，微分行列式为 <span class="tex">-1</span>。这是一张合法的光滑图，但不能和原图同时作为正定向图。若把新图改成 <span class="tex">(y,-x)</span>，行列式为 <span class="tex">1</span>，就恢复了同样的定向。这里长度、夹角都保持，唯有顺序改变了方向。</p>
 <a class="target" id="sec-69-2"></a>
 <h2>69.2. 非零顶维形式判据</h2>
 <p><span class="tex">M</span> 可定向，当且仅当存在全局光滑 <span class="tex">n</span>-形式</p>
@@ -981,20 +974,63 @@ d(\iota_X\omega)
 <div class="tex">\omega_p\neq0
 \quad\text{对所有 }p\in M.</div>
 <p>在连通流形上，这样的 <span class="tex">\omega</span> 选择了两个可能定向中的一个。</p>
+<p>若有处处非零的顶维形式，把使它取正值的有序基定为正向。换基时它乘以行列式，故正向基之间行列式必为正。反过来，在每张正向图中取标准坐标体积形式，用第 70.3 节的非负单位分解加权相加。在任一点，所有非零贡献对正向基都取正值，且至少有一项权重为正，所以不会相互抵消。</p>
 <a class="target" id="sec-69-3"></a>
 <h2>69.3. 边界定向</h2>
 <p>设 <span class="tex">M</span> 是已定向的有边界 <span class="tex">n</span> 维光滑流形。定义边界 <span class="tex">\partial M</span> 的定向如下：若 <span class="tex">\nu</span> 是在 <span class="tex">p\in\partial M</span> 处指向流形外侧的横截向量，则 <span class="tex">(v_1,\ldots,v_{n-1})</span> 被定义为 <span class="tex">T_p\partial M</span> 的正向基，当且仅当</p>
 <div class="tex">(\nu,v_1,\dots,v_{n-1})</div>
 <p>是 <span class="tex">T_pM</span> 的正向基。</p>
+<p>在平面圆环上站到最右边。外圈的外向为 <span class="tex">(1,0)</span>，要让外向和正向切向依次排成正基，切向应朝上。内圈的外向是指向圆心的 <span class="tex">(-1,0)</span>，切向就得朝下。因此外圈逆时针、内圈顺时针。对第 67.3 节的角度形式，两圈积分恰为 <span class="tex">2\pi</span> 和 <span class="tex">-2\pi</span>，总和为零。</p>
 <hr>
 <a class="target" id="sec-70"></a>
 <h1>70. 流形上的积分与 Partition of Unity</h1>
 <a class="target" id="sec-70-1"></a>
 <h2>70.1. 顶维形式积分</h2>
 <p>设 <span class="tex">M</span> 是定向 <span class="tex">n</span> 维流形，<span class="tex">\omega\in\Omega_c^n(M)</span> 是紧支集顶维形式。利用与定向相容的局部坐标图，可把 <span class="tex">\omega</span> 拉回为欧氏空间上的函数乘标准体积形式，并用通常的多重积分定义局部积分。</p>
+<p>以一形式 <span class="tex">\omega</span> 沿光滑曲线 <span class="tex">\gamma:[a,b]\to M</span> 的积分为例。固定 <span class="tex">t</span> 和参数速度 <span class="tex">c\frac{\partial}{\partial t}|_t</span>，拉回在该向量上的值为</p>
+<div class="tex">\omega_{\gamma(t)}\left(c\frac{d\gamma}{dt}(t)\right)
+=c\,\omega_{\gamma(t)}\left(\frac{d\gamma}{dt}(t)\right).</div>
+<p>这是切空间中的线性等式，因此 <span class="tex">\gamma^*\omega</span> 的 <span class="tex">dt</span> 系数已经完全确定。把该系数从 <span class="tex">a</span> 积到 <span class="tex">s</span> 得函数 <span class="tex">A(s)</span>，则 <span class="tex">dA=\gamma^*\omega</span> 且 <span class="tex">\int_\gamma\omega=A(b)-A(a)</span>。即使 <span class="tex">\omega</span> 在流形上没有全局原函数，拉回到参数区间后仍有这支累计函数。沿闭路走完，流形上的位置回到原点，累计值可以不同。整个解释没有把弦当作切向量。</p>
+<p>把第 67.3 节的角度形式 <span class="tex">\alpha</span> 拉回到单位圆的参数区间。取 <span class="tex">\gamma(t)=(\cos t,\sin t)</span>，分母为一，分子给出 <span class="tex">(\sin^2t+\cos^2t)\,dt</span>，所以 <span class="tex">\gamma^*\alpha=dt</span>。选定 <span class="tex">A(0)=0</span> 后可以精确写出 <span class="tex">A(t)=t</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>参数 <span class="tex">t</span></th>
+<th>圆上的位置 <span class="tex">\gamma(t)</span></th>
+<th>实轴上的累计值 <span class="tex">A(t)</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span></td>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">\pi/2</span></td>
+<td><span class="tex">(0,1)</span></td>
+<td><span class="tex">\pi/2</span></td>
+</tr>
+<tr>
+<td><span class="tex">\pi</span></td>
+<td><span class="tex">(-1,0)</span></td>
+<td><span class="tex">\pi</span></td>
+</tr>
+<tr>
+<td><span class="tex">3\pi/2</span></td>
+<td><span class="tex">(0,-1)</span></td>
+<td><span class="tex">3\pi/2</span></td>
+</tr>
+<tr>
+<td><span class="tex">2\pi</span></td>
+<td><span class="tex">(1,0)</span></td>
+<td><span class="tex">2\pi</span></td>
+</tr>
+</tbody></table></div>
+<p>第一行和最后一行的中间一栏相同，右栏相差一整圈。若假定 <span class="tex">A</span> 来自圆上的单值函数，就必须把这两个值认成同一个数，矛盾。这里的 <span class="tex">A</span> 恰好是圆周路径通过覆盖 <span class="tex">s\mapsto(\cos s,\sin s)</span> 提升到实轴后得到的路径。</p>
 <a class="target" id="sec-70-2"></a>
 <h2>70.2. 坐标无关性</h2>
 <p>若改用另一个同向坐标图，顶维形式的变换因子与换元公式中的 Jacobian determinant 精确配合，因此积分值不依赖所选正向坐标图。</p>
+<p>在重叠的两张保向参数图中，设参数变换为 <span class="tex">\phi:V\to U</span>，两域都是 <span class="tex">\mathbb R^n</span> 的开集。若原图中顶维形式的系数为 <span class="tex">a</span>，新图中的系数为 <span class="tex">(a\circ\phi)\det D\phi</span>。保向使行列式为正，所以普通换元积分里取绝对值的行列式与此相同。反向时会多出负号，这就是定向数据不能省去的原因。</p>
 <a class="target" id="sec-70-3"></a>
 <h2>70.3. Partition of Unity</h2>
 <p>由于第 0.2 节的流形假设蕴含 paracompactness，对任意开覆盖</p>
@@ -1019,6 +1055,8 @@ d(\iota_X\omega)
 \sum_\alpha
 \int_M\rho_\alpha\omega,</div>
 <p>右侧由于局部有限性在相关紧集上只有有限贡献，并且最终值与 partition of unity 的选择无关。</p>
+<p>若一块区域被两张图同时覆盖，两次直接积分会把重叠处算两遍。取非负光滑函数 <span class="tex">\rho_1,\rho_2</span>，各自的支集落在对应图内，且在要积分的紧集附近二者不同时为零。令 <span class="tex">\chi_i=\rho_i/(\rho_1+\rho_2)</span>，<span class="tex">i=1,2</span>。在这个邻域内 <span class="tex">\chi_1+\chi_2=1</span>。例如同一点的原权重为 <span class="tex">2,3</span>，归一化后分到两张图的份额是 <span class="tex">2/5,3/5</span>。</p>
+<p>若改用另一套单位分解 <span class="tex">\{\eta_j\}</span>，可在共同细分上使用 <span class="tex">\chi_i\eta_j</span>。对 <span class="tex">j</span> 求和恢复 <span class="tex">\chi_i</span>，对 <span class="tex">i</span> 求和恢复 <span class="tex">\eta_j</span>。各项都支撑在两张图的交内，前一节保证可以任选其一计算，局部有限性和紧支集让求和合法。这就证明总和与单位分解的选择无关。</p>
 <hr>
 <a class="target" id="sec-71"></a>
 <h1>71. Stokes 定理</h1>
@@ -1036,6 +1074,10 @@ d(\iota_X\omega)
 <div class="tex">i:\partial M\hookrightarrow M</div>
 <p>是包含映射。全文始终保留 pullback <span class="tex">i^*\omega</span>；不把它写成限制符号，也不从边界积分中省略 <span class="tex">i^*</span>。</p>
 <p>若 <span class="tex">M</span> 本身紧，则对 <span class="tex">\omega</span> 不需要额外要求紧支集。</p>
+<p>证明的局部机制可以在半空间中看清。取定向图坐标 <span class="tex">(x^1,\ldots,x^n)</span>，区域在 <span class="tex">x^n\ge0</span> 一侧。设 <span class="tex">a</span> 光滑且支集紧含于这张边界图，允许碰到真正的边界。考虑</p>
+<div class="tex">\omega=(-1)^{n-1}a\,dx^1\wedge\cdots\wedge dx^{n-1}.</div>
+<p>求外微分时只有对 <span class="tex">x^n</span> 的偏导保留下来，移到最后一个位置产生的符号与原符号抵消。对 <span class="tex">x^n</span> 从零积到无穷，就剩 <span class="tex">-a(x^1,\ldots,x^{n-1},0)</span>。这正是外向为负的第 <span class="tex">n</span> 坐标方向时边界定向给出的符号。其余缺少某个切向坐标因子的项在该方向积分，两端都因紧支集为零。内部图中所有项都这样消失。</p>
+<p>最后把单位分解乘到 <span class="tex">\omega</span> 上，逐图相加。由于 <span class="tex">\sum_i d\chi_i=d1=0</span>，分部展开时额外的 <span class="tex">d\chi_i\wedge\omega</span> 全部抵消。全局边界公式由各张图里的一元基本定理拼成。</p>
 <a class="target" id="sec-71-2"></a>
 <h2>71.2. 统一的经典定理</h2>
 <p>Stokes 定理的特殊情形包括：</p>
@@ -1044,6 +1086,72 @@ Green 定理
 R^3 中经典 Stokes 定理
 Gauss 散度定理
 </code></pre>
+<h3>用 Stokes 定理串起不同维数的积分</h3>
+<h4>核心统一公式</h4>
+<p>所有这些定理都可以写成一个公式：</p>
+<div class="tex">\int_{\partial M}\omega=\int_M d\omega</div>
+<p>这就是广义 Stokes 定理。</p>
+<h5>微积分基本定理</h5>
+<div class="tex">\int_a^b f'(x)\,dx=f(b)-f(a)</div>
+<p>在欧氏空间取通常的度量和定向，并给边界取诱导定向。下面逐一对照被积形式和积分区域的维数。</p>
+<h5>线积分基本定理</h5>
+<p>向量微积分里：</p>
+<div class="tex">\int_\gamma \nabla f\cdot d\mathbf r=f(\gamma(b))-f(\gamma(a))</div>
+<p>微分形式里：</p>
+<div class="tex">\int_\gamma df=f(\gamma(b))-f(\gamma(a))</div>
+<h5>Green 公式</h5>
+<p>向量微积分里：</p>
+<div class="tex">\int_{\partial D}Pdx+Qdy
+=
+\int_D(Q_x-P_y)\,dxdy</div>
+<p>微分形式里：</p>
+<div class="tex">\int_{\partial D}\omega=\int_D d\omega</div>
+<p>其中：</p>
+<div class="tex">\omega=Pdx+Qdy</div>
+<p>在平面标准坐标中，<span class="tex">dx\,dy</span> 所表示的正向面积元对应有向形式 <span class="tex">dx\wedge dy</span>。因此 Green 公式也写成</p>
+<div class="tex">\int_{\partial D}P\,dx+Q\,dy
+=
+\int_D(Q_x-P_y)\,dx\wedge dy</div>
+<h5>Stokes 公式</h5>
+<p>向量微积分里：</p>
+<div class="tex">\int_{\partial S}F\cdot d\mathbf r
+=
+\int_S(\nabla\times F)\cdot \mathbf n\,dS</div>
+<p>微分形式里：</p>
+<div class="tex">\int_{\partial S}\omega=\int_S d\omega</div>
+<h5>Gauss 散度定理</h5>
+<p>向量微积分里：</p>
+<div class="tex">\int_{\partial V}F\cdot \mathbf n\,dS
+=
+\int_V\nabla\cdot F\,dV</div>
+<p>微分形式里：</p>
+<div class="tex">\int_{\partial V}\eta=\int_V d\eta</div>
+<h4>一个具体例子</h4>
+<p>设</p>
+<div class="tex">\omega=x\,dy</div>
+<p>这是 <span class="tex">\mathbb R^2</span> 上的 1-形式。</p>
+<p>它的外微分是：</p>
+<div class="tex">d\omega=d(x\,dy)</div>
+<p>根据规则：</p>
+<div class="tex">d(x\,dy)=dx\wedge dy+x\,d(dy)</div>
+<p>但：</p>
+<div class="tex">d(dy)=0</div>
+<p>所以：</p>
+<div class="tex">d\omega=dx\wedge dy</div>
+<p>于是 Green 公式说：</p>
+<div class="tex">\int_{\partial D}x\,dy=\int_D dx\wedge dy</div>
+<p>右边就是区域 <span class="tex">D</span> 的面积。</p>
+<p>因此：</p>
+<div class="tex">\int_{\partial D}x\,dy</div>
+<p>可以计算面积。</p>
+<p>这说明微分形式不是抽象玩具，而是非常具体的积分工具。</p>
+<p>取 <span class="tex">D</span> 为正向单位圆盘。用逆时针参数 <span class="tex">(x,y)=(\cos t,\sin t)</span>，<span class="tex">0\le t\le2\pi</span>，边界上 <span class="tex">x\,dy</span> 的拉回为 <span class="tex">\cos^2t\,dt</span>。积分得到 <span class="tex">\pi</span>，和圆盘面积相符。若只把边界方向反过来，左边会变为 <span class="tex">-\pi</span>。所以定理要求的诱导定向参与了等式的符号。</p>
+<blockquote>
+<p>微分形式是为了把“积分”和“边界”统一起来。</p>
+</blockquote>
+<blockquote>
+<p>它把“方向测量、反对称面积、积分、边界”放进了一个统一结构。</p>
+</blockquote>
 <a class="target" id="sec-71-3"></a>
 <h2>71.3. 一维情形</h2>
 <p>取带标准定向的区间</p>
@@ -1057,6 +1165,7 @@ h(b)-h(a).</div>
 \int_a^b df=f(b)-f(a),
 }</div>
 <p>即微积分基本定理。</p>
+<p>以 <span class="tex">[a,b]</span> 的标准递增定向为例，边界零维点 <span class="tex">b</span> 带正号，<span class="tex">a</span> 带负号。若把区间在 <span class="tex">c</span> 处分成两段，第一段贡献 <span class="tex">f(c)-f(a)</span>，第二段贡献 <span class="tex">f(b)-f(c)</span>，中间点抵消。高维分片时，一张公共面的两种边界定向恰好相反，起到同样作用。</p>
 <hr>
 <a class="target" id="sec-72"></a>
 <h1>72. de Rham 上同调</h1>
@@ -1082,12 +1191,26 @@ H^k_{\mathrm{dR}}(M)
 /
 \operatorname{ExactForms}^k(M).
 }</div>
+<p>分母能放到分子里，依据是 <span class="tex">d^2=0</span>。两个闭 <span class="tex">k</span> 形式 <span class="tex">\omega_1,\omega_2</span> 代表同一类，意思是存在一支全局 <span class="tex">(k-1)</span> 形式 <span class="tex">\eta</span> 使 <span class="tex">\omega_1-\omega_2=d\eta</span>。当 <span class="tex">k=0</span> 时分母取零，闭函数满足 <span class="tex">df=0</span>，在每个连通分支上恒定。因此若流形有两个连通分支，零次上同调为 <span class="tex">\mathbb R^2</span>。</p>
 <a class="target" id="sec-72-2"></a>
 <h2>72.2. 几何意义</h2>
 <p>de Rham 上同调测量闭形式不能全局写成某个低一阶形式的外微分的障碍。</p>
+<p>若把两个同类闭形式沿同一个紧致、定向、无边界的 <span class="tex">k</span> 维子流形积分，差值由 Stokes 定理化成空边界上的积分，等于零。因此找到一次非零周期就能排除恰当性。反过来，检验某一条闭路积分为零通常不够，例如平面去掉两个点后，只绕其中一个点不能检测另一个洞。</p>
+<p>在黎曼曲面上把累计值改为复数就能看见周期。取椭圆曲线 <span class="tex">y^2=x(x-1)(x-2)</span> 的光滑紧化 <span class="tex">E</span>，全纯一形式 <span class="tex">\omega=dx/y</span> 在 <span class="tex">y\ne0</span> 的仿射图中按这个商来读。分支点处若记右侧多项式为 <span class="tex">P(x)</span>，由 <span class="tex">2y\,dy=P'(x)\,dx</span> 得 <span class="tex">\omega=2\,dy/P'(x)</span>。三个根都是单根，所以看似除以零的地方其实光滑。在无穷远点附近可选参数 <span class="tex">s</span> 使 <span class="tex">x=s^{-2}</span>、<span class="tex">y=s^{-3}\sqrt{(1-s^2)(1-2s^2)}</span>，平方根取零点附近值为一的分支。于是 <span class="tex">\omega=-2\,ds/\sqrt{(1-s^2)(1-2s^2)}</span>，也延拓过去。</p>
+<p>固定起点 <span class="tex">P_0</span>，沿路径 <span class="tex">\gamma:[a,b]\to E</span> 解 <span class="tex">dF=\gamma^*\omega</span>，取 <span class="tex">F(a)=0</span>，积分就是复平面里的终值 <span class="tex">F(b)</span>。若两条路径都到 <span class="tex">P</span>，第一条的积分减去第二条的积分，等于沿第一条走去、再沿第二条反向走回的闭路积分。将所有闭路积分组成的周期群记为 <span class="tex">\Lambda</span>，就得到不依赖所选道路的映射</p>
+<div class="tex">E\longrightarrow\mathbb C/\Lambda,\qquad
+P\longmapsto\left[\int_{P_0}^P\omega\right].</div>
+<p>这一步证明了模去周期后映射良定义。要进一步证明周期群是秩二格子及此映射为双全纯，还要用椭圆曲线的理论。</p>
 <a class="target" id="sec-72-3"></a>
 <h2>72.3. Poincaré 引理</h2>
 <p>若 <span class="tex">U\subset\mathbb R^n</span> 是星形开集，<span class="tex">k\ge1</span>，并且 <span class="tex">\omega\in\Omega^k(U)</span> 满足 <span class="tex">d\omega=0</span>，则存在 <span class="tex">\eta\in\Omega^{k-1}(U)</span> 满足 <span class="tex">d\eta=\omega</span>。</p>
+<p>在标准坐标的星形开集 <span class="tex">U\subset\mathbb R^n</span> 中先证明一形式情形，平移星心到原点。若 <span class="tex">\omega=\sum_{i=1}^n a_i\,dx^i</span> 闭，沿径向线段定义</p>
+<div class="tex">f(x)=\int_0^1\sum_{i=1}^n a_i(tx)x^i\,dt .</div>
+<p>对 <span class="tex">1\le j\le n</span>，在积分号内求导，用闭性 <span class="tex">\partial a_i/\partial x^j=\partial a_j/\partial x^i</span>，</p>
+<div class="tex">\frac{\partial f}{\partial x^j}(x)=
+\int_0^1\left(a_j(tx)+t\sum_{i=1}^n x^i\frac{\partial a_j}{\partial x^i}(tx)\right)dt
+=\int_0^1\frac d{dt}\bigl(t a_j(tx)\bigr)\,dt=a_j(x).</div>
+<p>因此 <span class="tex">df=\omega</span>。星形保证每条用到的线段都留在定义域里。若中心被挖掉，构造本身就可能失效。</p>
 <a class="target" id="sec-72-4"></a>
 <h2>72.4. 圆周的第一 de Rham 上同调</h2>
 <p>给 <span class="tex">S^1</span> 选择一个定向。定义线性映射</p>
@@ -1114,6 +1237,9 @@ H^1_{\mathrm{dR}}(S^1)\to\mathbb R
 H^1_{\mathrm{dR}}(S^1)\to\mathbb R
 }</div>
 <p>本身就是一个明确的线性同构。</p>
+<p>取正向参数覆盖 <span class="tex">q:\mathbb R\to S^1</span>，写 <span class="tex">q^*\omega=a(t)\,dt</span>，其中 <span class="tex">a</span> 是 <span class="tex">2\pi</span> 周期函数。若积分为零，令 <span class="tex">A(t)=\int_0^t a(s)\,ds</span>。则</p>
+<div class="tex">A(t+2\pi)-A(t)=\int_t^{t+2\pi}a(s)\,ds=0.</div>
+<p>因此 <span class="tex">A</span> 下降成圆上的光滑函数 <span class="tex">f</span>。在每一张局部逆图内都可验证 <span class="tex">df=\omega</span>，从而积分映射单射。取与所选定向一致的单位圆参数 <span class="tex">(\cos t,\sin t)</span>，将平面形式 <span class="tex">(x\,dy-y\,dx)/(2\pi)</span> 限制在圆周上，拉回为 <span class="tex">dt/(2\pi)</span>，积分恰为 <span class="tex">1</span>。乘任意实数就得到满射。若固定相反定向，代表形式同时取负。</p>
 <a class="target" id="sec-73"></a>
 <h1>73. de Rham 定理</h1>
 <p>设 <span class="tex">M</span> 是光滑流形。对每个 <span class="tex">k</span>，一个光滑奇异 <span class="tex">k</span>-单形是光滑映射 <span class="tex">c:\Delta^k\to M</span>。给定闭 <span class="tex">k</span>-形式 <span class="tex">\omega</span>，定义实值奇异上链</p>
@@ -1128,6 +1254,7 @@ H^k_{\mathrm{dR}}(M)
 H^k_{\mathrm{sing}}(M;\mathbb R).
 }</div>
 <p>de Rham 定理断言：对每个非负整数 <span class="tex">k</span>，<span class="tex">\operatorname{deRhamIntegrationMap}_k</span> 是线性同构。这里直接给出实现该同构的具体自然映射，而不只写一个抽象同构符号。</p>
+<p>从一支闭形式得到一个作用在链上的线性泛函，做法就是在每个光滑单形上拉回积分，再按链的系数相加。若两个循环之差是某条链的边界，Stokes 定理把积分之差变成 <span class="tex">d\omega</span> 的积分，故为零。若形式本身改变一个恰当项，沿循环的积分也不变。这两次验证说明配对确实只依赖同调类和上同调类。由此再到所有实系数上同调类都能这样得到，正是 de Rham 定理的实质部分，完整证明在此引用。</p>
 <hr>
 <a class="target" id="sec-74"></a>
 <h1>74. Sard 定理与横截性</h1>
@@ -1139,10 +1266,12 @@ H^k_{\mathrm{sing}}(M;\mathbb R).
 <div class="tex">dF_p:T_pM\to T_{F(p)}N</div>
 <p>满射；否则称为 critical point。特别地，当 <span class="tex">m&lt;n</span> 时不存在 regular point。</p>
 <p>若 <span class="tex">q\in N</span> 满足 <span class="tex">F^{-1}(q)</span> 中没有临界点，则 <span class="tex">q</span> 称为 regular value；否则称为 critical value。</p>
+<p>取 <span class="tex">F:\mathbb R^2\to\mathbb R</span>，<span class="tex">F(x,y)=x^2</span>。每个 <span class="tex">(0,y)</span> 都是临界点，临界值却只有 <span class="tex">0</span> 一个。任意正值有两条竖直的原像直线，负值没有原像，按定义也都是正则值。数临界点与数临界值在这里有很大区别。</p>
 <a class="target" id="sec-74-2"></a>
 <h2>74.2. Sard 定理</h2>
 <p>Sard 定理断言：光滑映射 <span class="tex">F:M^m\to N^n</span> 的 critical values 集合在 <span class="tex">N</span> 的任意坐标图中都是 Lebesgue measure zero 集合。因此在测度意义下，几乎每个 <span class="tex">q\in N</span> 都是 regular value。</p>
 <p>这里“测度为零”是通过坐标图定义的性质，并且与光滑坐标选择无关。</p>
+<p>上一例的临界点有无穷多个，临界值集仍是零测集。Sard 定理控制的是目标中的测度。由于非空坐标开球有正测度，临界值集合不能包含任何开球，因此在任意目标点附近都能选到正则值。若还要求原像非空，就必须另外确认所选值落在映射的像内。</p>
 <a class="target" id="sec-74-3"></a>
 <h2>74.3. 子流形的横截</h2>
 <p>设 <span class="tex">A,B\subset M</span> 是嵌入子流形。若对每个 <span class="tex">p\in A\cap B</span>：</p>
@@ -1157,98 +1286,8 @@ T_pA+T_pB=T_pM,
 =
 \dim A+\dim B-\dim M.
 }</div>
-<h3>用 Stokes 定理串起不同维数的积分</h3>
-<h4>微分形式和 Stokes 定理</h4>
-<p>微分形式最强大的地方是统一了所有积分定理。</p>
-<p>一般形式是：</p>
-<div class="tex">\int_{\partial M}\omega=\int_M d\omega</div>
-<p>这叫广义 Stokes 定理。</p>
-<p>它包含：</p>
-<h5>微积分基本定理</h5>
-<div class="tex">\int_a^b f'(x)\,dx=f(b)-f(a)</div>
-<h5>Green 公式</h5>
-<div class="tex">\int_{\partial D}P\,dx+Q\,dy
-=
-\int_D(Q_x-P_y)\,dx\wedge dy</div>
-<h5>Stokes 公式</h5>
-<div class="tex">\int_{\partial S}\omega=\int_S d\omega</div>
-<h5>Gauss 散度定理</h5>
-<div class="tex">\int_{\partial V}\eta=\int_V d\eta</div>
-<p>所以一句话：</p>
-<blockquote>
-<p>微分形式是为了把“积分”和“边界”统一起来。</p>
-</blockquote>
-<h4>为什么反对称很重要？</h4>
-<p>因为积分天然关心方向。</p>
-<p>例如面积：</p>
-<p>两个向量 <span class="tex">u,v</span> 张成的有向面积是：</p>
-<div class="tex">\det(u,v)</div>
-<p>如果交换顺序：</p>
-<div class="tex">\det(v,u)=-\det(u,v)</div>
-<p>这说明有向面积必须反对称。</p>
-<p>而 <span class="tex">dx\wedge dy</span> 正好满足这个性质。</p>
-<p>所以：</p>
-<div class="tex">dx\wedge dy</div>
-<p>不是普通乘法，而是“有向面积测量器”。</p>
-<p>同理：</p>
-<div class="tex">dx\wedge dy\wedge dz</div>
-<p>是“有向体积测量器”。</p>
-<h4>一个具体例子</h4>
-<p>设</p>
-<div class="tex">\omega=x\,dy</div>
-<p>这是 <span class="tex">\mathbb R^2</span> 上的 1-形式。</p>
-<p>它的外微分是：</p>
-<div class="tex">d\omega=d(x\,dy)</div>
-<p>根据规则：</p>
-<div class="tex">d(x\,dy)=dx\wedge dy+x\,d(dy)</div>
-<p>但：</p>
-<div class="tex">d(dy)=0</div>
-<p>所以：</p>
-<div class="tex">d\omega=dx\wedge dy</div>
-<p>于是 Green 公式说：</p>
-<div class="tex">\int_{\partial D}x\,dy=\int_D dx\wedge dy</div>
-<p>右边就是区域 <span class="tex">D</span> 的面积。</p>
-<p>因此：</p>
-<div class="tex">\int_{\partial D}x\,dy</div>
-<p>可以计算面积。</p>
-<p>这说明微分形式不是抽象玩具，而是非常具体的积分工具。</p>
-<h4>和张量的关系</h4>
-<p>微分形式是一种特殊张量。</p>
-<p>一般 <span class="tex">(0,k)</span>-张量是：</p>
-<div class="tex">T_pM\times\cdots\times T_pM\to \mathbb R</div>
-<p>它吃 <span class="tex">k</span> 个切向量，吐出一个数。</p>
-<p>但是一般张量不要求反对称。</p>
-<p>微分形式要求反对称。</p>
-<p>所以：</p>
-<div class="tex">k\text{-形式}
-\subset
-(0,k)\text{-张量}</div>
-<p>更准确地说：</p>
-<div class="tex">\Lambda^k(T_p^*M)\subset (T_p^*M)^{\otimes k}</div>
-<p>因此微分形式可以看成：</p>
-<blockquote>
-<p>反对称协变张量场。</p>
-</blockquote>
-<h4>总结一句话</h4>
-<p>微分形式就是：</p>
-<blockquote>
-<p>在每个点上，给出一个反对称的多线性函数，用来测量有向长度、有向面积、有向体积，并且可以自然地在曲线、曲面、高维区域上积分。</p>
-</blockquote>
-<p>从低到高：</p>
-<div class="tex">0\text{-形式}=函数</div>
-<div class="tex">1\text{-形式}=协向量场</div>
-<div class="tex">2\text{-形式}=面积测量器</div>
-<div class="tex">3\text{-形式}=体积测量器</div>
-<p>外微分：</p>
-<div class="tex">d:\Omega^k(M)\to \Omega^{k+1}(M)</div>
-<p>统一了梯度、旋度、散度。</p>
-<p>Stokes 定理：</p>
-<div class="tex">\int_{\partial M}\omega=\int_M d\omega</div>
-<p>统一了微积分基本定理、Green 公式、Stokes 公式和 Gauss 公式。</p>
-<p>所以微分形式的核心不是符号 <span class="tex">dx,dy,dz</span> 本身，而是：</p>
-<blockquote>
-<p>它把“方向测量、反对称面积、积分、边界”放进了一个统一结构。</p>
-</blockquote>
+<p>在平面中取 <span class="tex">A=\{y=0\}</span> 和 <span class="tex">B=\{y=x^2\}</span>。两者在原点相交，切线却都是横轴，和空间只有一维，故不横截。把第二条曲线改成 <span class="tex">y=x^2-\varepsilon</span>。当 <span class="tex">\varepsilon&gt;0</span> 时有两个交点，斜率为 <span class="tex">\pm2\sqrt\varepsilon</span>，与横轴的切线一起张成平面，所以交集在每点附近是零维的。当 <span class="tex">\varepsilon&lt;0</span> 时交集为空。原来的相切构型对小扰动很敏感。</p>
+<p>一般地，若 <span class="tex">B</span> 在点 <span class="tex">p</span> 附近由满秩方程 <span class="tex">G=0</span> 给出，则 <span class="tex">T_pB=\ker dG_p</span>。横截等式意味着任一环境切向量都可写成一支 <span class="tex">A</span> 的切向量加一支核向量，所以 <span class="tex">dG_p</span> 限制在 <span class="tex">T_pA</span> 上仍满射。对 <span class="tex">G|_A</span> 使用正则值定理，交集维数就是 <span class="tex">\dim A</span> 减去 <span class="tex">B</span> 的余维。这里按非空交点逐点陈述，不给空集硬指定一个负维数。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-circulation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-circulation">Green 公式与环流</option><option value="lab-jacobian">雅可比与有向面积</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

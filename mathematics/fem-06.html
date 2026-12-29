@@ -14,7 +14,9 @@
    <aside><details open><summary>有限元方法 · 7 篇</summary><div><a class="item " href="fem-00.html"><span>有限元方法：从弱形式到数值实现</span></a><a class="item " href="fem-01.html"><span>1. 有限元方法要解决什么问题</span><i>实验</i></a><a class="item " href="fem-03.html"><span>3. 从强形式推导弱形式</span><i>实验</i></a><a class="item here" href="fem-06.html"><span>6. 一维分片线性有限元空间</span><i>实验</i></a><a class="item " href="fem-08.html"><span>8. 一个完整的三单元例子</span><i>实验</i></a><a class="item " href="fem-11.html"><span>11. 后续章节目录</span><i>实验</i></a><a class="item " href="fem-12.html"><span>12. 第一阶段总结</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　<a href="fem.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h2>6. 一维分片线性有限元空间</h2>
+   <a class="target" id="sec-6"></a>
+<h2>6. 一维分片线性有限元空间</h2>
+<a class="target" id="sec-6-1"></a>
 <h3>6.1 网格</h3>
 <p>取整数 <span class="tex">n\geq2</span>，选择节点</p>
 <div class="tex">0=x_0&lt;x_1&lt;\cdots&lt;x_{n-1}&lt;x_n=L.</div>
@@ -26,6 +28,9 @@
 <div class="tex">h_e=x_e-x_{e-1}&gt;0.</div>
 <p>定义全局网格尺度</p>
 <div class="tex">h=\max_{1\leq e\leq n}h_e.</div>
+<p>例如把 <span class="tex">[0,3]</span> 分在 <span class="tex">0,1/2,2,3</span> 四个节点上。三个单元的长度分别是 <span class="tex">1/2,3/2,1</span>，加起来必须等于三。平均长度是一，但 <span class="tex">h=3/2</span>。如果只把第一个单元对半分，节点数增加了，<span class="tex">h</span> 仍然不动。以后读到“当 <span class="tex">h\to0</span> 时”就要检查最长的区间有没有随之缩小。</p>
+<p>下标容易错一位。用手指沿数轴走到内部节点 <span class="tex">x_i</span>，刚走完的那段是 <span class="tex">T_i</span>，接下来的一段是 <span class="tex">T_{i+1}</span>。左边分母写 <span class="tex">h_i</span>，右边分母写 <span class="tex">h_{i+1}</span>。均匀网格会让两者的差别消失，检查公式时最好保留一张不等距网格。</p>
+<a class="target" id="sec-6-2"></a>
 <h3>6.2 有限元空间</h3>
 <p>记 <span class="tex">\mathbb P_1(T_e)</span> 为单元 <span class="tex">T_e</span> 上次数不超过一的实多项式所成的空间。</p>
 <p>定义</p>
@@ -41,6 +46,13 @@ v_h|_{T_e}\in\mathbb P_1(T_e)
 <div class="tex">v_h|_{T_e}:T_e\longrightarrow\mathbb R</div>
 <p>表示 <span class="tex">v_h</span> 在单元 <span class="tex">T_e</span> 上的限制。</p>
 <p>空间 <span class="tex">V_h</span> 中的函数在整个区间上连续，在每个单元内部是一次多项式，但其一阶导数可以在内部节点处跳跃。</p>
+<p><strong>为什么这些折线确实属于 <span class="tex">H_0^1</span>？</strong> 令 <span class="tex">s_e</span> 为第 <span class="tex">e</span> 段的斜率，把分片常数函数 <span class="tex">s</span> 定义为在各开单元取 <span class="tex">s_e</span>。节点上的取值不影响积分。对任意光滑且紧支于 <span class="tex">(0,L)</span> 的 <span class="tex">\eta</span>，</p>
+<div class="tex">\int_0^L v_h\eta'\,dx
+=\sum_{e=1}^n [v_h\eta]_{x_{e-1}}^{x_e}
+-\sum_{e=1}^n\int_{T_e}s_e\eta\,dx .</div>
+<p>在 <span class="tex">x_i</span>，前一段送来 <span class="tex">v_h(x_i^-)\eta(x_i)</span>，后一段送来 <span class="tex">-v_h(x_i^+)\eta(x_i)</span>。连续性让二者抵消。两端又因 <span class="tex">\eta</span> 的支集条件消失。剩下的等式恰好说明弱导数是 <span class="tex">s</span>，且 <span class="tex">\int |s|^2=\sum_e h_e s_e^2&lt;\infty</span>。最后加上折线的零端值，才得到下标零。</p>
+<p>若把两个单元之间的函数值错开一个单位，上面这一行便多出一个点值项。减小网格间距也不会使这个单位跳跃自动消失。第 11.1 节会证明为什么这个点值项不能由平方可积函数的积分给出。</p>
+<a class="target" id="sec-6-3"></a>
 <h3>6.3 帽函数</h3>
 <p>对每个内部节点指标</p>
 <div class="tex">i\in\{1,\ldots,n-1\},</div>
@@ -64,6 +76,12 @@ j\in\{0,\ldots,n\},</div>
 \end{cases}</div>
 <p>这些函数称为节点基函数或帽函数。它们构成 <span class="tex">V_h</span> 的一组基，因此</p>
 <div class="tex">\dim V_h=n-1.</div>
+<p>取 <span class="tex">x_0=0,x_1=1,x_2=2,x_3=3</span>。画第一顶帽子，只把节点一提到高度一，其余点留在零处。再画第二顶。两顶帽子在中间单元上相交，一顶正在下降，另一顶正在上升，所以它们的导数乘积为负。相隔两个编号的帽子至多在一个点相接，该点不会贡献积分。</p>
+<div class="diagram"><img src="figures/dialogue-a0362a5054e498d3.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 192&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;400&quot; height=&quot;192&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;path d=&quot;M26 152H374&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;path d=&quot;M144 152V44M256 152V44&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;path d=&quot;M32 152L144 44L256 152H368&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M32 152H144L256 44L368 152&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;text x=&quot;144&quot; y=&quot;29&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;φ₁&lt;/text&gt;&lt;text x=&quot;256&quot; y=&quot;29&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;φ₂&lt;/text&gt;&lt;circle cx=&quot;200&quot; cy=&quot;98&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;200&quot; y=&quot;136&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;½ + ½&lt;/text&gt;&lt;text x=&quot;32&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;circle cx=&quot;32&quot; cy=&quot;152&quot; r=&quot;3.2&quot; fill=&quot;#364454&quot;/&gt;&lt;text x=&quot;144&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;circle cx=&quot;144&quot; cy=&quot;152&quot; r=&quot;3.2&quot; fill=&quot;#364454&quot;/&gt;&lt;text x=&quot;256&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;2&lt;/text&gt;&lt;circle cx=&quot;256&quot; cy=&quot;152&quot; r=&quot;3.2&quot; fill=&quot;#364454&quot;/&gt;&lt;text x=&quot;368&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;3&lt;/text&gt;&lt;circle cx=&quot;368&quot; cy=&quot;152&quot; r=&quot;3.2&quot; fill=&quot;#364454&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 2　蓝色和绿色分别表示第一、第二个内部节点的帽函数。只有在中间这一段，两者的斜率乘积才非零。</p>
+<p>要证明它们是基，先假设 <span class="tex">\sum_i c_i\varphi_i=0</span>。把 <span class="tex">x_j</span> 代进去，立刻读出 <span class="tex">c_j=0</span>，所以线性无关。再任取 <span class="tex">v_h\in V_h</span>，构造 <span class="tex">w_h=\sum_i v_h(x_i)\varphi_i</span>。二者在所有节点相等，包括已经固定的两端。在每个单元上，差是一个有两个不同零点的一次或零次多项式，只能恒为零。由此得到张成性。</p>
+<a class="target" id="sec-6-4"></a>
 <h3>6.4 系数为什么就是节点值</h3>
 <p>设</p>
 <div class="tex">u_h=\sum_{j=1}^{n-1}U_j\varphi_j.</div>
@@ -76,8 +94,15 @@ j\in\{0,\ldots,n\},</div>
 =U_i.</div>
 <p>因此，对节点基而言，坐标 <span class="tex">U_i</span> 恰好等于有限元函数在第 <span class="tex">i</span> 个内部节点处的值。</p>
 <p>这不是任意基都具有的性质，而是节点基条件造成的。</p>
+<p>给定内部值 <span class="tex">U_1=2,U_2=-1</span>，仍用刚才的均匀网格。到 <span class="tex">x=1.4</span> 处，第一顶帽子剩 <span class="tex">0.6</span>，第二顶升到 <span class="tex">0.4</span>，于是 <span class="tex">u_h(1.4)=2\cdot0.6-1\cdot0.4=0.8</span>。这一段的斜率为 <span class="tex">(-1-2)/1=-3</span>，也可从 <span class="tex">2-3(1.4-1)</span> 复核同一个值。</p>
+<p>一般地，补上已知端值后，若 <span class="tex">x=x_{e-1}+th_e</span> 且 <span class="tex">0\le t\le1</span>，</p>
+<div class="tex">u_h(x)=(1-t)U_{e-1}+tU_e,\qquad
+u_h'|_{T_e^\circ}=\frac{U_e-U_{e-1}}{h_e}.</div>
+<p>两个非负权重相加为一，故每段上的值介于两端值之间。这里用到了完整的两端形函数。只把内部帽函数相加，在第一段得到 <span class="tex">x/h_1</span>，一般小于一。要在整个闭区间上再现常数，需把两个边界帽函数也算进去。</p>
 <hr>
+<a class="target" id="sec-7"></a>
 <h2>7. 单元矩阵与全局装配</h2>
+<a class="target" id="sec-7-1"></a>
 <h3>7.1 单元上的局部基函数</h3>
 <p>在单元</p>
 <div class="tex">T_e=[x_{e-1},x_e]</div>
@@ -97,6 +122,10 @@ N_2^{(e)}(x_e)=1.</div>
 <div class="tex">\frac{dN_1^{(e)}}{dx}=-\frac1{h_e},
 \qquad
 \frac{dN_2^{(e)}}{dx}=\frac1{h_e}.</div>
+<p>在纸上只做一次积分，怎样把结果搬到每个长度不同的单元？设参考区间为 <span class="tex">[0,1]</span>，参考坐标为 <span class="tex">\xi</span>，映射为 <span class="tex">x=x_{e-1}+h_e\xi</span>。把物理单元上的两条直线拉回参考区间，就得到 <span class="tex">\widehat N_1=1-\xi</span> 和 <span class="tex">\widehat N_2=\xi</span>。由链式法则和换元公式，</p>
+<div class="tex">\frac{d}{dx}=\frac1{h_e}\frac{d}{d\xi},\qquad dx=h_e\,d\xi .</div>
+<p>刚度积分有两个导数和一个积分元，最终留下 <span class="tex">1/h_e</span>。载荷积分没有导数，留下 <span class="tex">h_e</span>。例如把单元缩短一半，要在更短的距离内完成同样的高度变化，斜率加倍，斜率平方积分加倍，常载荷产生的总力却减半。</p>
+<a class="target" id="sec-7-2"></a>
 <h3>7.2 局部刚度矩阵</h3>
 <p>定义局部刚度矩阵</p>
 <div class="tex">K^{(e)}\in\mathbb R^{2\times2}</div>
@@ -117,6 +146,13 @@ K^{(e)}
 -1&amp;1
 \end{pmatrix}.
 }</div>
+<p>先只算第一行。第一列是 <span class="tex">(-1/h_e)^2h_e=1/h_e</span>，第二列是 <span class="tex">(1/h_e)(-1/h_e)h_e=-1/h_e</span>。第二行的检验函数斜率换号，所以正好是第一行的相反数。</p>
+<p>暂记左、右端值为 <span class="tex">A,B</span>，把矩阵作用在它们上面，</p>
+<div class="tex">K^{(e)}\binom{A}{B}=\frac1{h_e}\binom{A-B}{B-A},\qquad
+\begin{pmatrix}A&amp;B\end{pmatrix}K^{(e)}\binom{A}{B}
+=\frac{(B-A)^2}{h_e}.</div>
+<p>两端的作用相反，局部能量只感受端值差。把 <span class="tex">A,B</span> 同加十，结果不变。若程序给出的两个行和不为零，先查交叉项的符号，再查是否已经在局部矩阵里混入了反应项或边界项。</p>
+<a class="target" id="sec-7-3"></a>
 <h3>7.3 局部载荷向量</h3>
 <p>定义局部载荷向量</p>
 <div class="tex">F^{(e)}\in\mathbb R^2</div>
@@ -134,6 +170,14 @@ K^{(e)}
 1
 \end{pmatrix}.</div>
 <p>若 <span class="tex">f</span> 不是低次多项式，可以精确积分或使用数值求积公式。使用数值求积后，实际求解的是载荷泛函经过数值近似的离散问题。</p>
+<p><strong>为什么不能一律平分？</strong> 在 <span class="tex">[0,1]</span> 取 <span class="tex">f=x</span>。右边载荷更大，计算得到</p>
+<div class="tex">F_1=\int_0^1x(1-x)\,dx=\frac16,\qquad
+F_2=\int_0^1x^2\,dx=\frac13.</div>
+<p>两项之和等于总载荷 <span class="tex">1/2</span>。两端坐标分别乘各自载荷再相加，得到 <span class="tex">1/3</span>，也等于一阶矩 <span class="tex">\int_0^1 xf(x)\,dx</span>。若只取中点值，两边会各得 <span class="tex">1/4</span>。它通过了总量检验，却没有通过力矩检验。</p>
+<p>把单元两端的载荷密度记作 <span class="tex">f_l,f_r</span>，若 <span class="tex">f=f_lN_1+f_rN_2</span>，在参考区间上分别积分 <span class="tex">(1-\xi)^2,\xi(1-\xi),\xi^2</span> 得 <span class="tex">1/3,1/6,1/3</span>，从而</p>
+<div class="tex">F^{(e)}=\frac{h_e}{6}\binom{2f_l+f_r}{f_l+2f_r}.</div>
+<p>对一般连续 <span class="tex">f</span> 这样做，等于先对载荷线性插值。也可直接在 <span class="tex">\xi_\pm=(1\pm1/\sqrt3)/2</span> 两点计算 <span class="tex">f(x(\xi_\pm))\widehat N_a(\xi_\pm)</span>，相加再乘 <span class="tex">h_e/2</span>。这条两点 Gauss 公式在 <span class="tex">[0,1]</span> 上对 <span class="tex">1,\xi,\xi^2,\xi^3</span> 分别给出 <span class="tex">1,1/2,1/3,1/4</span>，因此对至多三次的被积多项式精确。判断次数时别忘了乘上的形函数。若 <span class="tex">f</span> 只作为 <span class="tex">L^2</span> 元素给出，点值未必有唯一含义，需要用可用的积分数据或指定代表。</p>
+<a class="target" id="sec-7-4"></a>
 <h3>7.4 局部到全局映射</h3>
 <p>单元 <span class="tex">T_e</span> 的两个局部节点分别对应全局节点</p>
 <div class="tex">e-1
@@ -149,6 +193,15 @@ I_e(2)=e.</div>
 <div class="tex">\bigl(I_e(a),I_e(b)\bigr)</div>
 <p>所对应的位置；把 <span class="tex">F_a^{(e)}</span> 加到全局节点 <span class="tex">I_e(a)</span> 对应的位置。</p>
 <p>边界节点 <span class="tex">0</span> 和 <span class="tex">n</span> 的值已经由 Dirichlet 条件给定。对于齐次条件，它们的系数等于零，最终未知向量只保留内部节点自由度。</p>
+<p>拿 <span class="tex">T_2=[x_1,x_2]</span> 做一次逐项登记。局部行一、列二送到全局 <span class="tex">(1,2)</span>，局部行二、列二送到全局 <span class="tex">(2,2)</span>。轮到下一段 <span class="tex">T_3</span>，局部行一、列一又要送到 <span class="tex">(2,2)</span>。写程序时后一次若使用赋值，就会擦掉前一次。</p>
+<div class="diagram"><img src="figures/dialogue-95b4cb4ee3c0f413.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 211&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;400&quot; height=&quot;211&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;200&quot; y=&quot;23&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;局部编号随单元重新开始&lt;/text&gt;&lt;path d=&quot;M50 58H150&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M250 58H350&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;circle cx=&quot;50&quot; cy=&quot;58&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;50&quot; y=&quot;47&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;1&lt;/text&gt;&lt;circle cx=&quot;150&quot; cy=&quot;58&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;150&quot; y=&quot;47&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;2&lt;/text&gt;&lt;circle cx=&quot;250&quot; cy=&quot;58&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;250&quot; y=&quot;47&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;1&lt;/text&gt;&lt;circle cx=&quot;350&quot; cy=&quot;58&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;350&quot; y=&quot;47&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;2&lt;/text&gt;&lt;text x=&quot;100&quot; y=&quot;78&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;T₂&lt;/text&gt;&lt;text x=&quot;300&quot; y=&quot;78&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;T₃&lt;/text&gt;&lt;path d=&quot;M50 147H350&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M50.00 68.00L50.00 139.00M54.00 131.00L50.00 139.00L46.00 131.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M150.00 68.00L196.00 139.00M195.01 130.11L196.00 139.00L188.29 134.46&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M250.00 68.00L204.00 139.00M211.71 134.46L204.00 139.00L204.99 130.11&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;path d=&quot;M350.00 68.00L350.00 139.00M354.00 131.00L350.00 139.00L346.00 131.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.5&quot; /&gt;&lt;circle cx=&quot;50&quot; cy=&quot;147&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;50&quot; y=&quot;168&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;1&lt;/text&gt;&lt;circle cx=&quot;200&quot; cy=&quot;147&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;200&quot; y=&quot;168&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;2&lt;/text&gt;&lt;circle cx=&quot;350&quot; cy=&quot;147&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;350&quot; y=&quot;168&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;3&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;195&quot; text-anchor=&quot;middle&quot; fill=&quot;#ae460b&quot;&gt;全局节点 2 收到两份贡献&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 3　上排分别标出两个单元的局部编号，下排是全局编号。<span class="tex">I_2(2)=I_3(1)=2</span>，两份对角项要累加。</p>
+<p>把完整节点列向量记作 <span class="tex">\widetilde U</span>，令 <span class="tex">P_e</span> 是从其中取出第 <span class="tex">e-1,e</span> 两项的两行矩阵。于是 <span class="tex">P_e\widetilde U</span> 给出局部端值，<span class="tex">P_e^{\mathsf T}</span> 则把两个局部数放回全局相应位置，其余位置为零。装配公式可写成</p>
+<div class="tex">\widetilde K=\sum_e P_e^{\mathsf T}K^{(e)}P_e,\qquad
+\widetilde F=\sum_e P_e^{\mathsf T}F^{(e)}.</div>
+<p>这给出逐项装配与矩阵运算之间的对应。实现时存两个全局编号就能完成取出和累加，无需真的储存一大串零。</p>
+<a class="target" id="sec-7-5"></a>
 <h3>7.5 装配为什么是求和</h3>
 <p>全局积分可以按单元分解：</p>
 <div class="tex">\int_0^L u_h'(x)v_h'(x)\,dx
@@ -156,6 +209,13 @@ I_e(2)=e.</div>
 \sum_{e=1}^n
 \int_{T_e}u_h'(x)v_h'(x)\,dx.</div>
 <p>一个内部节点的全局基函数通常支撑在相邻两个单元上。因此，与该基函数有关的全局矩阵元素等于这些相邻单元贡献的和。装配不是额外规定，而是积分对区域分割的可加性在矩阵层面的表现。</p>
+<p>固定内部节点 <span class="tex">i</span>。左单元贡献右端这一行，右单元贡献左端这一行，故</p>
+<div class="tex">\frac{U_i-U_{i-1}}{h_i}-\frac{U_{i+1}-U_i}{h_{i+1}}
+=F_2^{(i)}+F_1^{(i+1)} .</div>
+<p>左边就是第 3.2 节出现的左斜率减右斜率。若 <span class="tex">f=1</span>，右边为 <span class="tex">(h_i+h_{i+1})/2</span>。回到第 6.1 节的不等距网格，两端取零，所得方程为</p>
+<div class="tex">\begin{pmatrix}8/3&amp;-2/3\\-2/3&amp;5/3\end{pmatrix}
+\binom{U_1}{U_2}=\binom{1}{5/4}.</div>
+<p>例如第一行对角元由 <span class="tex">2+2/3</span> 得到，第二行右端由 <span class="tex">3/4+1/2</span> 得到。把 <span class="tex">U_1=5/8,U_2=1</span> 代回，第一行给 <span class="tex">5/3-2/3=1</span>，第二行给 <span class="tex">-5/12+5/3=5/4</span>。这两个数又落在第 2 章的抛物线上。第 8.5 节将解释为什么不等距也能做到这一点。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-hats" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-hats">帽函数与全局装配</option><option value="lab-weak">弱形式与试探函数</option></select>

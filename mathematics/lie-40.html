@@ -34,6 +34,10 @@
 <li>几何与物理中的规范结构。</li>
 </ul>
 <p>本节只作为后续路线入口，不在当前第一阶段展开证明。</p>
+<p>先算平凡实系数的前两步。令 <span class="tex">\rho:\mathfrak g\to\mathfrak{gl}(\mathbb R)</span> 恒为零。对线性泛函 <span class="tex">\lambda</span>，定义 <span class="tex">(d\lambda)(X,Y)=-\lambda([X,Y])</span>。对交替双线性型 <span class="tex">\beta</span>，相应公式为</p>
+<div class="tex">(d\beta)(X,Y,Z)=-\beta([X,Y],Z)+\beta([X,Z],Y)-\beta([Y,Z],X).</div>
+<p>代入 <span class="tex">\beta=d\lambda</span>，三个嵌套括号由 Jacobi 恒等式相消。于是闭的一次余链恰是消掉导出代数的泛函，零次余链的微分全为零，第一上同调就是 <span class="tex">(\mathfrak g/[\mathfrak g,\mathfrak g])^*</span>。对于第 32 节的代数，<span class="tex">\lambda</span> 只需满足 <span class="tex">\lambda(Z)=0</span>，所以第一上同调为二维。</p>
+<p>中心扩张也可以看见。取二维阿贝尔代数，令 <span class="tex">\beta((a,b),(c,d))=ad-bc</span>，添一根新基向量 <span class="tex">Z</span>，规定两旧向量的括号为 <span class="tex">\beta((a,b),(c,d))Z</span>，且 <span class="tex">Z</span> 与所有向量括号为零。这样正好重建了 Heisenberg 李代数。</p>
 <hr>
 <a class="target" id="sec-41"></a>
 <h1>41. 紧李群的初步结构</h1>
@@ -42,11 +46,13 @@
 <p>若李群 <span class="tex">G</span> 作为拓扑空间是紧的，则称 <span class="tex">G</span> 为紧李群。</p>
 <p>典型例子包括</p>
 <div class="tex">SO(n),\qquad U(n),\qquad SU(n).</div>
+<p>这里 <span class="tex">U(n)</span> 与 <span class="tex">SU(n)</span> 分别指保持标准复内积的矩阵群及其中行列式为一的子群，详见第 42 节。把 <span class="tex">SO(n)</span> 看成实坐标空间 <span class="tex">\mathbb R^{n^2}</span> 的子集，方程 <span class="tex">A^{\mathsf T}A=I</span> 和 <span class="tex">\det A=1</span> 给出闭性。每列长度为一，每个矩阵元绝对值都不超过一，故有界，有限维 Heine–Borel 定理给出紧性。相反，<span class="tex">SL(2,\mathbb R)</span> 也由闭条件定义，却含 <span class="tex">\operatorname{diag}(t,1/t)</span>，<span class="tex">t\to\infty</span> 时无界。只看方程是闭条件仍不够。</p>
 <a class="target" id="sec-41-2"></a>
 <h2>41.2 Haar 测度的存在</h2>
 <p>每个局部紧群存在左 Haar 测度。</p>
 <p>对紧李群，可以归一化为总质量 <span class="tex">1</span> 的概率测度。</p>
 <p>这允许对群上的函数进行群平均。</p>
+<p>左不变指平移一个可测集合不改变其测度。圆群上对连续函数 <span class="tex">f</span> 的归一化积分就是 <span class="tex">\frac1{2\pi}\int_0^{2\pi}f(e^{it})\,dt</span>。左乘 <span class="tex">e^{is}</span> 等价于挪动长度为 <span class="tex">2\pi</span> 的积分区间，周期性使结果不变。紧群的归一化左 Haar 测度也右不变，因为右平移后的测度仍左不变且总质量一，由唯一性就和原测度相同。下一节换元正需要这条性质。</p>
 <a class="target" id="sec-41-3"></a>
 <h2>41.3 平均构造不变内积</h2>
 <p>设</p>
@@ -60,6 +66,8 @@
 \,dg.</div>
 <p>得到 <span class="tex">G</span>-不变内积。</p>
 <p>因此紧群的有限维表示可以选择为正交或酉表示。</p>
+<p>固定 <span class="tex">h\in G</span>，把两个输入同时换成 <span class="tex">\rho(h)v,\rho(h)w</span>，被积函数的两个表示矩阵就都从 <span class="tex">\rho(g)</span> 变成 <span class="tex">\rho(gh)</span>。用右不变性换元即得原内积。若 <span class="tex">v\ne0</span>，每个 <span class="tex">\rho(g)</span> 可逆，被积的长度平方处处正，平均仍正。复情形从 Hermitian 内积开始，结论为酉性。</p>
+<p>更进一步，若 <span class="tex">W\subseteq V</span> 在群作用下不变，<span class="tex">v\perp W</span>、<span class="tex">w\in W</span>，则 <span class="tex">\langle\rho(g)v,w\rangle=\langle v,\rho(g^{-1})w\rangle=0</span>。所以 <span class="tex">W^\perp</span> 也不变。按维数归纳，就把有限维表示分解成没有非零真不变子空间的不可约表示的直和。</p>
 <hr>
 <a class="target" id="sec-42"></a>
 <h1>42. 复矩阵李群</h1>
@@ -69,6 +77,7 @@
 <p>既可以看成复李群，也可以忘掉复结构而看成实维数 <span class="tex">2n^2</span> 的实李群。</p>
 <p>其复李代数为</p>
 <div class="tex">\mathfrak{gl}(n,\mathbb C)=M_n(\mathbb C).</div>
+<p>用实部、虚部作坐标，每个复矩阵元有两个实参数。一般线性复群是复矩阵空间中的开集，曲线 <span class="tex">A+tX</span> 在实参数零处的速度可以逐项读成复矩阵 <span class="tex">X</span>。若忘掉复数乘法，只保留实线性结构，括号仍是矩阵交换子。实维数等于复维数的两倍，这个关系来自同一个复基方向 <span class="tex">v</span> 给出两根实方向 <span class="tex">v,iv</span>。</p>
 <a class="target" id="sec-42-2"></a>
 <h2>42.2 酉群</h2>
 <p>定义</p>
@@ -84,6 +93,7 @@
 =
 \{X\in M_n(\mathbb C):X^*=-X\}.
 }</div>
+<p>反过来，若 <span class="tex">X^*=-X</span>，对实数 <span class="tex">t</span> 有 <span class="tex">(e^{tX})^*=e^{-tX}</span>，所以曲线 <span class="tex">e^{tX}</span> 始终酉，初速度的复矩阵代表为 <span class="tex">X</span>。对角元必须是纯虚数，给 <span class="tex">n</span> 个实参数。上三角严格部分的每个复数决定下方一个数，另给 <span class="tex">n(n-1)</span> 个实参数。因此 <span class="tex">\dim_{\mathbb R}\mathfrak u(n)=n^2</span>。取 <span class="tex">X=iI</span>，则 <span class="tex">iX=-I</span> 已不是反 Hermitian 矩阵，故这个空间不能直接作为复线性子空间。</p>
 <a class="target" id="sec-42-3"></a>
 <h2>42.3 特殊酉群</h2>
 <p>定义</p>
@@ -100,14 +110,22 @@ X^*=-X,\&#32;
 \}.
 }</div>
 <p>这里 <span class="tex">\mathfrak{su}(n)</span> 通常视为实李代数。</p>
+<p>反 Hermitian 矩阵的迹本来就是纯虚数，故令它为零只再去掉一个实自由度。充分性由 <span class="tex">\det e^{tX}=e^{t\operatorname{tr}X}</span> 得到，这个恒等式可在复数域对上三角化后的对角元逐个验证。因此 <span class="tex">\dim_{\mathbb R}\mathfrak{su}(n)=n^2-1</span>。当 <span class="tex">n=2</span> 时，全部元素为</p>
+<div class="tex">\begin{pmatrix}ir&amp;z\\-\overline z&amp;-ir\end{pmatrix},\qquad r\in\mathbb R,\quad z\in\mathbb C .</div>
+<p>这三个实参数正好允许我们和三维旋转作比较，但维数相同还不够，下一步要验证括号。</p>
 <hr>
 <a class="target" id="sec-43"></a>
 <h1>43. <span class="tex">SU(2)</span>、<span class="tex">SO(3)</span> 与双覆盖</h1>
 <a class="target" id="sec-43-1"></a>
 <h2>43.1 局部李代数关系</h2>
-<p>有李代数同构</p>
+<p>将两个群的单位元切向量用包含映射的微分送入矩阵空间的切空间，再以曲线在零处逐项求导所得矩阵表示。此时有李代数同构</p>
 <div class="tex">\mathfrak{su}(2)\cong\mathfrak{so}(3).</div>
 <p>所以 <span class="tex">SU(2)</span> 与 <span class="tex">SO(3)</span> 在单位元附近具有相同的无穷小李代数结构。</p>
+<p>取 <span class="tex">\mathfrak{su}(2)</span> 的三根实基</p>
+<div class="tex">B_1=\tfrac12\begin{pmatrix}0&amp;-i\\-i&amp;0\end{pmatrix},\quad
+B_2=\tfrac12\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\quad
+B_3=\tfrac12\begin{pmatrix}-i&amp;0\\0&amp;i\end{pmatrix}.</div>
+<p>直接乘得 <span class="tex">B_1B_2=B_3/2</span>、<span class="tex">B_2B_1=-B_3/2</span>。循环计算还得 <span class="tex">[B_2,B_3]=B_1</span>、<span class="tex">[B_3,B_1]=B_2</span>。这与三根标准基的叉积表逐项相同。因此 <span class="tex">B_j\mapsto\widehat e_j</span> 对 <span class="tex">j=1,2,3</span> 线性延拓后就是所需同构。前面的 <span class="tex">1/2</span> 调整了括号的尺度，若把三根基都加倍，新表中的结构常数也会加倍。</p>
 <a class="target" id="sec-43-2"></a>
 <h2>43.2 全局群却不同</h2>
 <p><span class="tex">SU(2)</span> 是单连通的，并且作为流形同胚于</p>
@@ -120,6 +138,12 @@ X^*=-X,\&#32;
 <p>因此</p>
 <div class="tex">SO(3)\cong SU(2)/\{\pm I\}.</div>
 <p>这是“同一个李代数可以对应不同全局李群”的经典例子。</p>
+<p>把第一列写成 <span class="tex">(a,b)^{\mathsf T}</span>，酉性和行列式一迫使第二列为 <span class="tex">(-\overline b,\overline a)^{\mathsf T}</span>，其中 <span class="tex">|a|^2+|b|^2=1</span>。第一列和由它恢复矩阵的映射都光滑，故 <span class="tex">SU(2)</span> 与三维球面微分同胚，从而连通且单连通。</p>
+<p>令 <span class="tex">A\in SU(2)</span> 对 <span class="tex">\mathfrak{su}(2)</span> 作 <span class="tex">X\mapsto AXA^{-1}</span>。实内积 <span class="tex">-2\operatorname{tr}(XY)</span> 使上一节三根基正交标准，共轭保持这个内积。连通性使对应实矩阵行列式为一，因而得到群同态 <span class="tex">\pi:SU(2)\to SO(3)</span>。其微分在这组基上就是叉积算子，由第 35 节可逆，故像是开子群。每个三维旋转都可沿固定轴把转角缩到零，所以 <span class="tex">SO(3)</span> 连通，像便是全群。若 <span class="tex">A</span> 在核中，与 <span class="tex">B_3</span> 交换迫使它为对角阵，再与 <span class="tex">B_1</span> 交换迫使两对角元相同，行列式一只允许 <span class="tex">\pm I</span>。由逆函数定理，取 <span class="tex">I</span> 的开邻域 <span class="tex">U</span>，使 <span class="tex">\pi|_U</span> 是到像的微分同胚，且 <span class="tex">U\cap(-U)=\varnothing</span>。因为每个纤维就是 <span class="tex">\{A,-A\}</span>，<span class="tex">\pi(U)</span> 的完整原像恰是 <span class="tex">U</span> 与 <span class="tex">-U</span>。通过群平移，每个点附近都有两张这样的覆盖片。</p>
+<p>沿第三轴看得最清楚。<span class="tex">e^{tB_3}=\operatorname{diag}(e^{-it/2},e^{it/2})</span> 的共轭在 <span class="tex">B_1,B_2</span> 平面上旋转 <span class="tex">t</span>。当 <span class="tex">t=2\pi</span>，下面的旋转已经回到单位元，上面却到达 <span class="tex">-I</span>。直到 <span class="tex">4\pi</span> 才回到 <span class="tex">I</span>。一圈闭路的提升没有闭合，故下面的群不单连通。</p>
+<div class="diagram"><img src="figures/dialogue-290fd2108034d5b3.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 380 218&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;380&quot; height=&quot;218&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;191&quot; y=&quot;24&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;同一条运动的两种记录&lt;/text&gt;&lt;text x=&quot;41&quot; y=&quot;79&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;SU(2)&lt;/text&gt;&lt;path d=&quot;M102 74q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;path d=&quot;M217 74q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;circle cx=&quot;102&quot; cy=&quot;74&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;102&quot; y=&quot;93&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;I&lt;/text&gt;&lt;path d=&quot;M102 103V142 M98 136L102 142L106 136&quot; fill=&quot;none&quot; stroke=&quot;#77889c&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 2&quot;/&gt;&lt;circle cx=&quot;217&quot; cy=&quot;74&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;217&quot; y=&quot;93&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;−I&lt;/text&gt;&lt;path d=&quot;M217 103V142 M213 136L217 142L221 136&quot; fill=&quot;none&quot; stroke=&quot;#77889c&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 2&quot;/&gt;&lt;circle cx=&quot;332&quot; cy=&quot;74&quot; r=&quot;3.2&quot; fill=&quot;#2756b0&quot;/&gt;&lt;text x=&quot;332&quot; y=&quot;93&quot; text-anchor=&quot;middle&quot; fill=&quot;#2756b0&quot;&gt;I&lt;/text&gt;&lt;path d=&quot;M332 103V142 M328 136L332 142L336 136&quot; fill=&quot;none&quot; stroke=&quot;#77889c&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;4 2&quot;/&gt;&lt;text x=&quot;41&quot; y=&quot;161&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;SO(3)&lt;/text&gt;&lt;path d=&quot;M102 156q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;path d=&quot;M217 156q57.5 -59 115 0&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.2&quot; /&gt;&lt;circle cx=&quot;102&quot; cy=&quot;156&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;102&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;I&lt;/text&gt;&lt;text x=&quot;102&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;circle cx=&quot;217&quot; cy=&quot;156&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;217&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;I&lt;/text&gt;&lt;text x=&quot;217&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;2π&lt;/text&gt;&lt;circle cx=&quot;332&quot; cy=&quot;156&quot; r=&quot;3.2&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;332&quot; y=&quot;175&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;I&lt;/text&gt;&lt;text x=&quot;332&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;4π&lt;/text&gt;&lt;text x=&quot;42&quot; y=&quot;202&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;转角&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 3　横向按转角标出起点、一圈和两圈，虚线表示覆盖映射。每个上方的 <span class="tex">I</span> 是二阶单位矩阵，下方的 <span class="tex">I</span> 是三阶单位矩阵。弧线只表示运动的先后。</p>
 <hr>
 <a class="target" id="sec-44"></a>
 <h1>44. 李代数与局部李群结构</h1>
@@ -134,6 +158,7 @@ X^*=-X,\&#32;
 <li>局部群乘法的 Baker--Campbell--Hausdorff 展开；</li>
 <li>连通单连通覆盖群的局部结构。</li>
 </ul>
+<p>给定李代数同构 <span class="tex">\varphi:\operatorname{Lie}(G)\to\operatorname{Lie}(H)</span>，在足够小的单位元邻域里试定义 <span class="tex">F(g)=\exp_H(\varphi(\log_G g))</span>。它有由 <span class="tex">\varphi^{-1}</span> 构造的局部逆。因为 <span class="tex">\varphi</span> 保持每一项嵌套括号，局部乘法的收敛展开逐项对应，所以在 <span class="tex">g,h,gh</span> 都充分接近单位元时 <span class="tex">F(gh)=F(g)F(h)</span>。这个构造给出了“局部相同”的具体含义。</p>
 <a class="target" id="sec-44-2"></a>
 <h2>44.2 李代数不直接保留什么</h2>
 <p>仅凭李代数通常不能直接恢复：</p>
@@ -150,6 +175,7 @@ X^*=-X,\&#32;
 \quad
 \text{李群还包含全局拓扑信息。}
 }</div>
+<p>把 <span class="tex">\mathbb R</span> 和 <span class="tex">S^1</span> 作一对比较，已经能看到紧性、基本群与周期都未由一维零括号决定。再把 <span class="tex">SO(2)</span> 与 <span class="tex">O(2)</span> 比较，单位元附近完全相同，后者却多出反射分支。最后 <span class="tex">SU(2)</span> 与 <span class="tex">SO(3)</span> 都紧且连通，仍有二重覆盖的差异。这里所谓指数的“核”是指 <span class="tex">\exp_G^{-1}(\{e_G\})</span>，第 38.3 节说明一般不能按线性映射的核来处理。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-cochain" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-cochain">李括号如何改变上同调</option><option value="lab-haar">用 Haar 平均得到不变内积</option><option value="lab-spin">SU(2) 到 SO(3) 的双覆盖</option></select>

@@ -20,6 +20,9 @@
 <h2>54.1 为什么需要 Cartan 子代数</h2>
 <p>对于半单李代数，希望找到一个尽可能大的、可以同时“对角化”伴随作用的交换方向。</p>
 <p>在复半单李代数中，这会导向 Cartan 子代数。</p>
+<p>先在复无迹三阶矩阵中同时观察所有对角方向。取 <span class="tex">H=\operatorname{diag}(h_1,h_2,h_3)</span>，<span class="tex">h_1+h_2+h_3=0</span>。左乘 <span class="tex">H</span> 把 <span class="tex">E_{ij}</span> 的第 <span class="tex">i</span> 行乘 <span class="tex">h_i</span>，右乘则把第 <span class="tex">j</span> 列乘 <span class="tex">h_j</span>。相减得到</p>
+<div class="tex">[H,E_{ij}]=(h_i-h_j)E_{ij}.</div>
+<p>让三个对角元任意改变，矩阵单位的方向始终没变，只有前面的系数变化。选择 Cartan 子代数的用意，就是寻找一批能用同一组方向读出它们全部作用的输入。</p>
 <a class="target" id="sec-54-2"></a>
 <h2>54.2 复半单情形中的 Cartan 子代数</h2>
 <p>本节只讨论如下明确条件：</p>
@@ -29,6 +32,8 @@
 </ul>
 <p>在有限维复半单李代数中，Cartan 子代数可以等价地刻画为极大环面型子代数；也可以取为极大交换子代数，使其中各元素的伴随线性算子在伴随表示中可同时对角化。</p>
 <p>对于一般有限维李代数，Cartan 子代数的定义需要使用幂零性和自正规化条件。后续每个使用根空间分解的章节都会重新写明“有限维复半单李代数”这一假设，而不把本节条件当作自动延续到后文的全局条件。</p>
+<p>在 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 中，若矩阵 <span class="tex">A</span> 与上节每个 <span class="tex">H</span> 交换，就有 <span class="tex">(h_i-h_j)A_{ij}=0</span>。每对不同的指标都能选到 <span class="tex">h_i\ne h_j</span>，故 <span class="tex">A</span> 只能是无迹对角矩阵。于是对角子代数已不能再加新的交换方向，且上一节的计算给出同时对角化。</p>
+<p>只要极大交换够不够？在二阶复无迹矩阵中，直接解 <span class="tex">[A,E_{12}]=0</span> 得 <span class="tex">A\in\mathbb CE_{12}</span>。这条线已经极大交换，但 <span class="tex">\operatorname{ad}_{E_{12}}</span> 把 <span class="tex">E_{21}</span> 送到 <span class="tex">E_{11}-E_{22}</span>，再送到 <span class="tex">-2E_{12}</span>，再送到零。它是非零幂零算子，不能对角化，所以这条线不是此处的 Cartan 子代数。</p>
 <a class="target" id="sec-54-3"></a>
 <h2>54.3 秩</h2>
 <p>定义</p>
@@ -36,13 +41,14 @@
 =
 \dim_{\mathbb C}\mathfrak h.</div>
 <p>复半单李代数的所有 Cartan 子代数维数相同。</p>
+<p>在 <span class="tex">\mathfrak{sl}_n(\mathbb C)</span> 中，取无迹对角矩阵，前 <span class="tex">n-1</span> 个对角元可任取，最后一个必须等于它们之和的相反数。由同样的矩阵单位计算，它们构成 Cartan 子代数。因此秩为 <span class="tex">n-1</span>，而整个代数的维数是 <span class="tex">n^2-1</span>。例如三阶情形，秩是二，代数维数是八，一般元素作为矩阵的秩还可能等于三。这里“秩”由哪一个对象决定必须分清。</p>
 <hr>
 <a class="target" id="sec-55"></a>
 <h1>55. 根与根空间分解</h1>
-<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并固定 Cartan 子代数 <span class="tex">\mathfrak h\subseteq\mathfrak g</span>。</p>
+<p>本章设 <span class="tex">\mathfrak g</span> 为有限维复半单李代数，并在以下各节中使用同一个 Cartan 子代数。</p>
 <a class="target" id="sec-55-1"></a>
 <h2>55.1 伴随作用的同时对角化</h2>
-<p>固定 Cartan 子代数</p>
+<p>把选定的 Cartan 子代数记为</p>
 <div class="tex">\mathfrak h\subseteq\mathfrak g.</div>
 <p>对每个</p>
 <div class="tex">H\in\mathfrak h,</div>
@@ -56,7 +62,8 @@
 \operatorname{ad}_{[H_1,H_2]}
 =
 0.</div>
-<p>因此这些算子可以同时进行谱分解。</p>
+<p>又由第 54.2 节的 Cartan 子代数条件，每个伴随算子在这里都可对角化。因此这些算子可以同时进行谱分解。</p>
+<p>具体做法是取 <span class="tex">\mathfrak h</span> 的一组基，先按第一个伴随算子的特征值分块。若 <span class="tex">Av=cv</span> 且 <span class="tex">AB=BA</span>，则 <span class="tex">A(Bv)=cBv</span>，所以第二个算子保持每个已有的特征空间。可对角化算子限制在不变子空间上仍可对角化，因为其最小多项式整除原来的无重根多项式。于是在每块内再分解，有限次后得到公共特征向量基。最后用线性性覆盖 <span class="tex">\mathfrak h</span> 中的每个元素。第 54.2 节的幂零例子表明，若只知道交换，第一步就可能失败。</p>
 <a class="target" id="sec-55-2"></a>
 <h2>55.2 根</h2>
 <p>非零线性泛函</p>
@@ -65,6 +72,7 @@
 <div class="tex">X\in\mathfrak g</div>
 <p>满足对所有 <span class="tex">H\in\mathfrak h</span>，</p>
 <div class="tex">[H,X]=\alpha(H)X.</div>
+<p>在 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 的无迹对角子代数上，定义 <span class="tex">\varepsilon_i(H)=h_i</span>。那么 <span class="tex">E_{12}</span> 对应根 <span class="tex">\alpha_{12}=\varepsilon_1-\varepsilon_2</span>。取 <span class="tex">H_1=\operatorname{diag}(1,-1,0)</span>，得到 <span class="tex">\alpha_{12}(H_1)=2</span>。取 <span class="tex">H_2=\operatorname{diag}(1,1,-2)</span>，同一个根却取值零。非零泛函只要求它不恒为零，允许在某些非零输入上消失。只观察一个 <span class="tex">H_2</span>，还会把 <span class="tex">E_{12}</span> 错放进与整个 Cartan 子代数交换的部分。</p>
 <a class="target" id="sec-55-3"></a>
 <h2>55.3 根空间</h2>
 <p>定义</p>
@@ -75,6 +83,7 @@
 \text{ 对所有 }H\in\mathfrak h\}.</div>
 <p>根集合记为</p>
 <div class="tex">\Phi\subseteq\mathfrak h^*.</div>
+<p>若 <span class="tex">A</span> 属于 <span class="tex">\alpha_{12}</span> 的公共特征空间，比较 <span class="tex">[H,A]</span> 的各矩阵元。任何非零的 <span class="tex">A_{ij}</span> 都要求 <span class="tex">h_i-h_j=h_1-h_2</span> 对所有无迹对角 <span class="tex">H</span> 成立。只有 <span class="tex">(i,j)=(1,2)</span> 符合，所以 <span class="tex">\mathfrak g_{\alpha_{12}}=\mathbb CE_{12}</span>。根是给每个 <span class="tex">H</span> 一个数的规则，根空间是一条由矩阵组成的直线，而 <span class="tex">E_{12}</span> 是这条线上挑出的一支向量。</p>
 <a class="target" id="sec-55-4"></a>
 <h2>55.4 根空间分解</h2>
 <p>对复半单李代数，</p>
@@ -86,6 +95,7 @@
 \bigoplus_{\alpha\in\Phi}\mathfrak g_\alpha.
 }</div>
 <p>这是半单李代数结构论的核心分解。</p>
+<p>三阶无迹矩阵的对角部分有两个自由度，非对角部分有六个矩阵单位，对应六个不同的根。因而维数核对是 <span class="tex">8=2+6</span>。为何直和中还要单写 <span class="tex">\mathfrak h</span>？公共零特征空间由与所有 <span class="tex">H</span> 交换的元素组成。在复半单情形，Cartan 子代数的中心化子就是自身，而根的定义已经排除了零泛函。省掉这一块，连对角矩阵都表示不了。</p>
 <hr>
 <a class="target" id="sec-56"></a>
 <h1>56. 根空间括号规律</h1>
@@ -99,6 +109,11 @@ Y\in\mathfrak g_\beta,</div>
 <p>则</p>
 <div class="tex">[X,Y]\in\mathfrak g_{\alpha+\beta}</div>
 <p>当 <span class="tex">\alpha+\beta</span> 是根时成立；若 <span class="tex">\alpha+\beta</span> 既不是根也不是 <span class="tex">0</span>，则相应括号为 <span class="tex">0</span>。</p>
+<p>要补上 <span class="tex">\beta=-\alpha</span> 的情形。此时下面的计算给出 <span class="tex">[H,[X,Y]]=0</span> 对所有 <span class="tex">H\in\mathfrak h</span> 成立，所以 <span class="tex">[X,Y]\in\mathfrak h</span>。在三阶无迹矩阵中三种情形都能看见。</p>
+<div class="tex">[E_{12},E_{23}]=E_{13},\qquad
+[E_{12},E_{21}]=E_{11}-E_{22},\qquad
+[E_{12},E_{13}]=0.</div>
+<p>第一对的根相加时中间的 <span class="tex">\varepsilon_2</span> 消掉，第二对的根互为相反数，第三对的和 <span class="tex">2\varepsilon_1-\varepsilon_2-\varepsilon_3</span> 既非根也非零。</p>
 <a class="target" id="sec-56-2"></a>
 <h2>56.2 推导</h2>
 <p>对任意 <span class="tex">H\in\mathfrak h</span>，Jacobi 恒等式给出</p>
@@ -114,6 +129,7 @@ Y\in\mathfrak g_\beta,</div>
 (\alpha+\beta)(H)[X,Y].
 \end{aligned}</div>
 <p>所以若 <span class="tex">[X,Y]\neq0</span>，它属于权 <span class="tex">\alpha+\beta</span> 的公共特征空间。</p>
+<p>推导最后一步使用了括号的双线性。固定 <span class="tex">H</span> 后，<span class="tex">\alpha(H)</span> 和 <span class="tex">\beta(H)</span> 是两个可以提出的标量。因为这个等式对每个 <span class="tex">H</span> 同时成立，我们才读出整支泛函 <span class="tex">\alpha+\beta</span>。若对应的公共特征空间不存在，等式仍允许零向量作为解。由此得到的是括号的落点限制，不能仅凭这一行就声称给定两向量的括号一定非零。</p>
 <hr>
 <a class="target" id="sec-57"></a>
 <h1>57. <span class="tex">\mathfrak{sl}_2(\mathbb C)</span>：半单理论的基本模型</h1>
@@ -146,6 +162,7 @@ a,b,c\in\mathbb C
 0&amp;0\\
 1&amp;0
 \end{pmatrix}.</div>
+<p>任意无迹矩阵唯一写成 <span class="tex">aH+bE+cF</span>，所以 <span class="tex">H,E,F</span> 是复基。在标准列向量 <span class="tex">e_1,e_2</span> 上，<span class="tex">H</span> 分别乘一和负一，<span class="tex">E</span> 把 <span class="tex">e_2</span> 送到 <span class="tex">e_1</span> 并消掉 <span class="tex">e_1</span>，<span class="tex">F</span> 的作用正好反过来。用这张作用表就能在不展开整张矩阵的情况下检验所有括号。</p>
 <a class="target" id="sec-57-2"></a>
 <h2>57.2 括号关系</h2>
 <p>直接计算得到</p>
@@ -153,6 +170,8 @@ a,b,c\in\mathbb C
 <div class="tex">[H,F]=-2F,</div>
 <div class="tex">[E,F]=H.</div>
 <p>这三个关系极其重要。</p>
+<p>左乘 <span class="tex">H</span> 使 <span class="tex">E</span> 保持不变，右乘 <span class="tex">H</span> 却给 <span class="tex">-E</span>，相减得到 <span class="tex">2E</span>。对 <span class="tex">F</span> 刚好反过来。另外 <span class="tex">EF=E_{11}</span>、<span class="tex">FE=E_{22}</span>，所以差为 <span class="tex">H</span>。</p>
+<p>现在证明这个代数是单的。非零理想对 <span class="tex">A=\operatorname{ad}_H</span> 不变，因而也对 <span class="tex">A</span> 的任意多项式不变。<span class="tex">A</span> 在 <span class="tex">H,E,F</span> 上的特征值分别为 <span class="tex">0,2,-2</span>。算子 <span class="tex">1-A^2/4</span>、<span class="tex">A(A+2)/8</span>、<span class="tex">A(A-2)/8</span> 分别投到这三条直线上，其中常数项按恒等算子理解。从理想内任取非零向量，至少一次投影非零，故理想含有某根基向量。再用上面三条括号关系，就得到另外两根。故理想只能是全代数。</p>
 <a class="target" id="sec-57-3"></a>
 <h2>57.3 Cartan 子代数</h2>
 <p>取</p>
@@ -170,6 +189,7 @@ a,b,c\in\mathbb C
 \mathbb CH
 \oplus
 \mathbb CE.</div>
+<p>这里的 <span class="tex">\alpha</span> 由 <span class="tex">\alpha(tH)=2t</span> 完全确定，负根由 <span class="tex">-2t</span> 给出。在有序基 <span class="tex">(F,H,E)</span> 下，<span class="tex">\operatorname{ad}_{tH}</span> 的矩阵就是 <span class="tex">\operatorname{diag}(-2t,0,2t)</span>。直接在这个矩阵上求平方的迹得到 <span class="tex">B(H,H)=8</span>。结合不变性，<span class="tex">2B(E,F)=B([H,E],F)=B(H,[E,F])=8</span>，故 <span class="tex">B(E,F)=4</span>。这说明为什么正、负两个根空间之间会出现配对。</p>
 <hr>
 <a class="target" id="sec-58"></a>
 <h1>58. <span class="tex">\mathfrak{sl}_2</span> 三元组</h1>
@@ -183,10 +203,12 @@ a,b,c\in\mathbb C
 <div class="tex">[h,f]=-2f,</div>
 <div class="tex">[e,f]=h,</div>
 <p>则称它们构成一个 <span class="tex">\mathfrak{sl}_2</span> 三元组。</p>
+<p>在复李代数中，若三元组非零，三条关系给出从 <span class="tex">\mathfrak{sl}_2(\mathbb C)</span> 到该代数的同态，分别把 <span class="tex">H,E,F</span> 送到 <span class="tex">h,e,f</span>。核是理想，因第 57.2 节的单性和映射非零，核只能为零。因此得到的确实是一份三维子代数。若只照抄三个等式，<span class="tex">(0,0,0)</span> 也形式上满足，却没有这个结论。谈论嵌入时要排除该情形。</p>
 <a class="target" id="sec-58-2"></a>
 <h2>58.2 为什么重要</h2>
 <p>复半单李代数的每个根方向都可以嵌入一个 <span class="tex">\mathfrak{sl}_2</span> 型局部结构。</p>
 <p>因此大量根系性质最终都归结为 <span class="tex">\mathfrak{sl}_2</span> 的表示论。</p>
+<p>以 <span class="tex">\mathfrak{sl}_3(\mathbb C)</span> 的根 <span class="tex">\varepsilon_1-\varepsilon_2</span> 为例，取 <span class="tex">e=E_{12},f=E_{21},h=E_{11}-E_{22}</span>。三元组只占左上二阶块，却能作用在块外。对 <span class="tex">E_{23}</span> 作括号，<span class="tex">[h,E_{23}]=-E_{23}</span>、<span class="tex">[e,E_{23}]=E_{13}</span>、<span class="tex">[h,E_{13}]=E_{13}</span>，再用 <span class="tex">f</span> 又能把 <span class="tex">E_{13}</span> 送回 <span class="tex">E_{23}</span>。所以这一对方向在小代数作用下自己组成二维表示。把一个大代数按不同的这种小代数逐次观察，就是根串计算的起点。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-roots" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-roots">A₂ 根系与 Weyl 反射</option></select>

@@ -75,6 +75,11 @@
 <td><span class="tex">\int_0^1\eta(x)\,dx=0</span></td>
 </tr>
 </tbody></table></div>
+<p><strong>把约束换掉，刚才的下降方向还允许吗？</strong> 保留 <span class="tex">J[u]=\int_0^1u^2\,dx</span>，现在规定 <span class="tex">\int_0^1u\,dx=1</span>，在实值连续函数中求极小。常函数 <span class="tex">u_*=1</span> 仍符合约束，但刚才的 <span class="tex">\eta=-1</span> 会改变积分，不能再用。对允许的方向，</p>
+<div class="tex">\delta J[1;\eta]=2\int_0^1\eta\,dx=0.</div>
+<p>这只说明驻定。要验证极小，取任意一个可行函数写成 <span class="tex">u=1+h</span>。这时 <span class="tex">\int_0^1h=0</span>，并没有要求 <span class="tex">h</span> 很小。于是</p>
+<div class="tex">J[1+h]-J[1]=2\int_0^1 h\,dx+\int_0^1h^2\,dx=\int_0^1h^2\,dx\ge0.</div>
+<p>等号要求 <span class="tex">h</span> 恒为零，这一步用到连续性。在 <span class="tex">L^2</span> 里则应读作几乎处处为零。若用乘子，把 <span class="tex">J</span> 减去 <span class="tex">\lambda(\int_0^1u-1)</span>，对任意方向求导便得到 <span class="tex">\int_0^1(2u-\lambda)\eta\,dx=0</span>。取 <span class="tex">\eta=2u-\lambda</span> 可知 <span class="tex">u=\lambda/2</span>，再由约束求出 <span class="tex">\lambda=2</span>。乘子补回了原先不允许独立改变的平均值方向。</p>
 <h2>三、第二变分与完整例题</h2>
 <p>第二变分是同一个单变量函数在 <span class="tex">\varepsilon=0</span> 处的二阶导数：</p>
 <div class="tex">\delta^2J[u;\eta]
@@ -94,6 +99,13 @@ E[u_*+\varepsilon\eta]-E[u_*]
 <div class="tex">E[u_*+\varepsilon\eta]-E[u_*]
 =\frac{\varepsilon^2}{2}\int_0^1\eta'(x)^2\,dx\ge 0.</div>
 <p>对任意可行函数 <span class="tex">u</span>，取 <span class="tex">\eta=u-u_*</span>、<span class="tex">\varepsilon=1</span> 即可进行比较。等号要求 <span class="tex">\eta'</span> 恒为零，于是 <span class="tex">\eta</span> 是常数。结合 <span class="tex">\eta(0)=0</span>，可知 <span class="tex">\eta</span> 恒为零。因此 <span class="tex">u_*(x)=x</span> 是<strong>唯一的全局极小解</strong>，最小值为 <span class="tex">1/2</span>。</p>
+<p><strong>端点松开以后，边界项给出什么方程？</strong> 取 <span class="tex">u(0)=0</span>，右端点自由，给右端再装一根弹簧。设 <span class="tex">k&gt;0</span>，弹簧希望右端落在高度 <span class="tex">a</span>，总能量为</p>
+<div class="tex">E[u]=\frac12\int_0^1(u')^2\,dx+\frac{k}{2}(u(1)-a)^2.</div>
+<p>对两次连续可微的候选解作变分，只能要求 <span class="tex">\eta(0)=0</span>。先求导，再做分部积分，</p>
+<div class="tex">\delta E[u;\eta]=-\int_0^1u''\eta\,dx+
+\big(u'(1)+k(u(1)-a)\big)\eta(1).</div>
+<p>先取支集在内部的扰动。若 <span class="tex">u''</span> 在某点为正，它就在一小段上为正，选非负且在那里不恒为零的光滑扰动便得到矛盾。负值同理，故 <span class="tex">u''=0</span>。再取 <span class="tex">\eta(x)=x</span>，这次边界项必须自己为零。代入 <span class="tex">u=cx</span> 得 <span class="tex">c=k(a-c)</span>，即 <span class="tex">c=ka/(1+k)</span>。当 <span class="tex">k</span> 越来越大，端点越来越接近 <span class="tex">a</span>。当 <span class="tex">k</span> 趋于零，端点条件趋向 <span class="tex">u'(1)=0</span>。</p>
+<p>最后直接代回去，<span class="tex">E[u+\eta]-E[u]=\tfrac12\int_0^1(\eta')^2\,dx+\tfrac k2\eta(1)^2</span>。等号时 <span class="tex">\eta</span> 为常数，再由左端固定知它为零。由此确认得到的是唯一极小解。</p>
 <h2>从固定端点的能量泛函到力学轨道</h2>
 <p>上面的极小问题只涉及速度。若加入位置的影响，就要分清轨道的作用量 <span class="tex">\int(T-V)\,dt</span> 与沿轨道考察的机械能 <span class="tex">T+V</span>。先从一维牛顿方程看势能项的来源。</p>
 <h3>从初始状态确定运动</h3>
@@ -864,6 +876,14 @@ p\dot q-L(q,\dot q,t),</div>
 <p>其中速度 <span class="tex">\dot q</span> 要用 <span class="tex">q,p,t</span> 表示。只有在常见的标准力学系统中，它才化为</p>
 <div class="tex">H=T+V.</div>
 <p>下一讲应当先引入“自由度、约束和广义坐标”，因为拉格朗日力学中的 <span class="tex">q</span> 不一定是普通的直角坐标，它也可以是角度、距离或其他能够描述系统状态的变量。</p>
+<h3>驻定轨道与作用量的符号</h3>
+<p><strong>运动轨道总使作用量最小吗？</strong> 取质量和弹性系数都为 <span class="tex">1</span> 的振子，在 <span class="tex">[0,T]</span> 固定 <span class="tex">q(0)=q(T)=0</span>。静止轨道 <span class="tex">q=0</span> 满足运动方程。令 <span class="tex">\eta_n(t)=\sin(n\pi t/T)</span>，它们也符合端点条件。计算作用量沿这些方向的变化，</p>
+<div class="tex">\begin{aligned}
+S[\varepsilon\eta_n]-S[0]
+&amp;=\frac{\varepsilon^2}{2}\int_0^T(\dot\eta_n^2-\eta_n^2)\,dt\\
+&amp;=\frac{\varepsilon^2T}{4}\left(\frac{n^2\pi^2}{T^2}-1\right).
+\end{aligned}</div>
+<p>第二行用到了正弦平方与余弦平方在这段上的积分都是 <span class="tex">T/2</span>。取 <span class="tex">T=3\pi/2</span>，第一种扰动降低作用量，第二种却提高作用量，两种方向上的一阶导数都为零。取 <span class="tex">T=\pi</span>，第一种扰动给出一整族作用量相同的解 <span class="tex">q=\varepsilon\sin t</span>。这也解释了初值问题和两端固定问题的区别，给定两个端点有时仍然选不出唯一轨道。</p>
 <h2>四、学习大纲</h2>
 <h3>基础与极值判别</h3>
 <ol>

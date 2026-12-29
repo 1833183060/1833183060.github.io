@@ -280,6 +280,13 @@ S^1\times S^1\times S^1</div>
 <p>第一项具体示例可以从 <span class="tex">S^3</span> 开始：一边播放 <span class="tex">x_4=t</span> 的二维球面切片，一边显示立体投影下的三维测地线。这样才能真正表现“三维流形”，而不只是再画一个普通球壳。</p>
 <p><strong>三维球面。</strong> 第四卷讨论了切片。若直接舍去单位三维球面的第四坐标，像是闭单位球。内部每点 <span class="tex">p</span> 对应 <span class="tex">x_4=\pm\sqrt{1-\|p\|^2}</span> 两个原像，边界上合为一个。可用两种颜色显示两层。若要保留一一对应关系，去掉北极后使用立体投影 <span class="tex">p=(x_1,x_2,x_3)/(1-x_4)</span>，其逆为</p>
 <div class="tex">p\longmapsto\left(\frac{2p}{1+\|p\|^2},\frac{\|p\|^2-1}{1+\|p\|^2}\right).</div>
+<p><strong>把逆公式从直线和球面的交点算出来。</strong> 在 <span class="tex">\mathbb R^4</span> 中把北极写成 <span class="tex">N=(0,0,0,1)</span>，把显示用的三维坐标 <span class="tex">p</span> 看成赤道超平面内的 <span class="tex">(p,0)</span>。连接两点，直线为 <span class="tex">(\lambda p,1-\lambda)</span>。代入单位球面方程，</p>
+<div class="tex">\lambda^2\|p\|^2+(1-\lambda)^2=1
+\iff \lambda\big((1+\|p\|^2)\lambda-2\big)=0.</div>
+<p>零根给出北极，取另一个根便得到上面的逆映射。检查三个位置，<span class="tex">p=0</span> 对应南极，<span class="tex">\|p\|=1</span> 对应赤道，<span class="tex">\|p\|\to\infty</span> 时前三个分量都趋于零，最后一个分量趋于 <span class="tex">1</span>。用有限窗口显示时，总会有一块北极附近的区域在窗口以外。</p>
+<p><strong>同一张切片在两种投影里有多大？</strong> 固定 <span class="tex">x_4=t</span>，<span class="tex">-1&lt;t&lt;1</span>。舍去第四坐标得到半径 <span class="tex">\sqrt{1-t^2}</span>。立体投影又除以 <span class="tex">1-t</span>，半径变为</p>
+<div class="tex">\rho(t)=\sqrt{\frac{1+t}{1-t}}.</div>
+<p>取 <span class="tex">t=\pm3/5</span>，前者都得到半径 <span class="tex">4/5</span>，后者分别得到 <span class="tex">2</span> 和 <span class="tex">1/2</span>。所以两层重叠来自投影公式，不能据此判断原流形有自交。若沿过北极的大圆 <span class="tex">(\sin s,0,0,\cos s)</span> 运动，像为 <span class="tex">(\cot(s/2),0,0)</span>。屏幕上两头无界的直线，加回北极才恢复原来的闭合大圆。</p>
 <p>前一种画法丢失层的区别，后一种把接近北极的区域送得很远。切片、投影和坐标图回答的是三个不同的观察问题。</p>
 </article><section class="experiment" id="experiment" data-studio="manifold3" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="manifold3">三维流形</option><option value="lab-sphere">球极投影与无穷远点</option></select>

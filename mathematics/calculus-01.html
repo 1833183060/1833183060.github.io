@@ -28,6 +28,30 @@
 <li>Riemann 积分；</li>
 <li>函数列与一致收敛。</li>
 </ol>
+<p><strong>完备性到底在哪一步起作用？</strong> 在 <span class="tex">[1,2]</span> 上找 <span class="tex">x^2=2</span> 的正根。取中点，比一比它的平方和 <span class="tex">2</span>，留下端点平方夹住 <span class="tex">2</span> 的那一半。第 <span class="tex">n</span> 步的闭区间记为 <span class="tex">[a_n,b_n]</span>。左端点递增而且有上界，实数的上确界性质给出 <span class="tex">s=\sup_n a_n</span>。每个 <span class="tex">b_n</span> 都是所有左端点的上界，所以</p>
+<div class="tex">a_n\le s\le b_n,\qquad b_n-a_n=2^{-n}.</div>
+<p>两端都趋于 <span class="tex">s</span>。从 <span class="tex">a_n^2\le2\le b_n^2</span> 取极限得 <span class="tex">s^2=2</span>。如果只允许有理数，前面每次取中点都能做，最后却找不到有理数 <span class="tex">s</span>。第 10 章构造反函数时同样会遇到这个问题，算法给出一列越来越接近的点，需要证明极限还在允许的空间里。</p>
+<p><strong>连续和一致连续，量词差在哪里？</strong> 在区间 <span class="tex">I</span> 上，给定误差 <span class="tex">\varepsilon&gt;0</span>。逐点连续允许先指定 <span class="tex">x</span> 再选 <span class="tex">\delta</span>，一致连续则要求同一个 <span class="tex">\delta</span> 对任意 <span class="tex">x,y\in I</span> 都有用。以 <span class="tex">f(x)=x^2</span> 为例，在 <span class="tex">[-M,M]</span> 上有</p>
+<div class="tex">|x^2-y^2|\le 2M|x-y|.</div>
+<p>若 <span class="tex">M&gt;0</span>，取 <span class="tex">\delta=\varepsilon/(2M)</span> 就行。到了整个实轴，取 <span class="tex">x_n=n</span>，<span class="tex">y_n=n+1/n</span>，输入距离趋零，输出距离却趋于 <span class="tex">2</span>。第 13 章要让一个网格尺度同时管住所有小矩形，靠的正是一致连续。</p>
+<p><strong>导数怎样给出整段的控制？</strong> 若 <span class="tex">f</span> 在 <span class="tex">[a,b]</span> 连续，在内部可导，减去端点连线，得到</p>
+<div class="tex">g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).</div>
+<p>两端函数值都为零。若 <span class="tex">g</span> 不恒为零，最大值或最小值必有一个在内部取得，那里 <span class="tex">g'=0</span>。若恒为零，任选内点即可。这样就得到中值定理。特别地，若 <span class="tex">|f'|\le C</span>，则 <span class="tex">|f(b)-f(a)|\le C|b-a|</span>。这个结论对实值函数成立。向量值曲线 <span class="tex">t\mapsto(\cos t,\sin t)</span> 走完一周，首尾差是零，速度却从不为零，所以不能要求所有分量共用一个中值点。</p>
+<p><strong>为什么变上限积分求导就能取回被积函数？</strong> 设 <span class="tex">f</span> 在闭区间上连续，令 <span class="tex">A(x)=\int_a^x f(t)\,dt</span>。先用积分的区间可加性，再把常数 <span class="tex">f(x)</span> 写成一段积分的平均值。对内点 <span class="tex">x</span> 和足够小的 <span class="tex">h\ne0</span>，</p>
+<div class="tex">\frac{A(x+h)-A(x)}{h}-f(x)
+=\frac1h\int_x^{x+h}\bigl(f(t)-f(x)\bigr)\,dt.</div>
+<p>右边的绝对值至多为 <span class="tex">\sup_{|t-x|\le |h|}|f(t)-f(x)|</span>，由连续性趋于零。<span class="tex">h&lt;0</span> 时积分限和分母一起变号，估计仍成立。端点处取单侧导数。若 <span class="tex">F'=f</span>，中值定理告诉我们 <span class="tex">F-A</span> 为常数，所以 <span class="tex">\int_a^b f=F(b)-F(a)</span>。这两步分别解释了怎样造出原函数，以及为何任取一支原函数都能算定积分。</p>
+<p>还有一种直接从 Riemann 和出发的证明。设 <span class="tex">F</span> 在闭区间连续、内部可导，且 <span class="tex">F'</span> 有界并可作 Riemann 积分。把 <span class="tex">[a,b]</span> 分成小段，每一段单独使用中值定理，</p>
+<div class="tex">F(b)-F(a)=\sum_j\bigl(F(x_j)-F(x_{j-1})\bigr)
+=\sum_j F'(\xi_j)(x_j-x_{j-1}).</div>
+<p>右端是允许的取样和，网格趋零就得到 <span class="tex">\int_a^b F'</span>。这里无须假定导数连续。两种证明用的假设略有差别。</p>
+<p><strong>从一次变化到二次余项。</strong> 若 <span class="tex">f\in C^2</span>，先写 <span class="tex">f(x+h)-f(x)=\int_0^1 f'(x+th)h\,dt</span>，再对 <span class="tex">f'</span> 作同样的事。把三角形 <span class="tex">0\le s\le t\le1</span> 上的连续函数换序积分，得到</p>
+<div class="tex">f(x+h)=f(x)+f'(x)h+h^2\int_0^1(1-s)f''(x+sh)\,ds.</div>
+<p>把积分中的 <span class="tex">f''(x)</span> 单独拿出来，因 <span class="tex">\int_0^1(1-s)\,ds=1/2</span>，二阶系数就出现了。余下项除以 <span class="tex">h^2</span> 后，由 <span class="tex">f''</span> 在 <span class="tex">x</span> 处连续而趋零。第 7 章将沿一条线段使用同一个公式。</p>
+<p><strong>取极限能否穿过积分号？</strong> 若连续函数列 <span class="tex">f_n</span> 在 <span class="tex">[a,b]</span> 一致收敛到 <span class="tex">f</span>，则 <span class="tex">f</span> 连续。证明时固定一个足够大的 <span class="tex">n</span>，把 <span class="tex">|f(x)-f(y)|</span> 拆成两头的一致误差和中间的 <span class="tex">|f_n(x)-f_n(y)|</span>，各控制在 <span class="tex">\varepsilon/3</span> 内即可。于是</p>
+<div class="tex">\left|\int_a^b f_n-\int_a^b f\right|
+\le (b-a)\sup_{[a,b]}|f_n-f|\longrightarrow0.</div>
+<p>只逐点收敛会怎样？在 <span class="tex">[0,1]</span> 上画一个底为 <span class="tex">[0,1/n]</span>、顶点为 <span class="tex">(1/(2n),2n)</span> 的三角形，底外函数恒为零。任意固定点最终都取值零，每个三角形的面积却都是 <span class="tex">1</span>。这个反例在第 21 章还会用到。</p>
 <a class="target" id="sec-1-2"></a>
 <h2>1.2 多元微积分主线</h2>
 <p>本课程当前主线为：</p>
@@ -62,6 +86,7 @@
 \text{曲线/曲面积分}
 \to
 \text{Green/Gauss/Stokes}.</div>
+<p>带着一个具体问题往下走。设一块薄板占据圆盘 <span class="tex">x^2+y^2\le1</span>，温度为 <span class="tex">T(x,y)=x+2y</span>。在某点朝哪边走升温最快？若只能沿圆周走，答案怎样改变？整块板的平均温度是多少？第一个问题要让一个线性映射接收方向，第二个问题先要知道哪些方向允许，第三个问题要明确按面积还是按弧长加权。先猜一下最高温度的位置，再到第 9 章核对。</p>
 <hr>
 <a class="target" id="sec-2"></a>
 <h1>2. 欧氏空间 <span class="tex">\mathbb R^n</span> 的基础结构</h1>
@@ -78,6 +103,11 @@
 <div class="tex">q-p\in\mathbb R^n</div>
 <p>表示从点 <span class="tex">p</span> 指向点 <span class="tex">q</span> 的位移向量。</p>
 <p>虽然点与向量在这个模型中都用实数 <span class="tex">n</span> 元组表示，正文仍会在需要处明确当前对象的角色，而不把这种识别当作可任意省略说明的约定。</p>
+<p><strong>底点和速度都能写成有序数对，它们各管什么？</strong> 取 <span class="tex">p=(2,1)</span>、<span class="tex">v=(3,-2)</span>。曲线 <span class="tex">\gamma(t)=p+tv</span> 在 <span class="tex">t=0</span> 经过 <span class="tex">p</span>，速度是 <span class="tex">v</span>，而 <span class="tex">\gamma(2)=(8,-3)</span> 是两单位时间后的位置。把坐标原点平移到 <span class="tex">p</span>，同一条曲线写成 <span class="tex">tv</span>，底点的坐标变成 <span class="tex">(0,0)</span>，速度的坐标仍是 <span class="tex">(3,-2)</span>。</p>
+<p>若用 <span class="tex">V</span> 表示平移向量空间，固定 <span class="tex">p</span> 后有自然对应</p>
+<div class="tex">\iota_p:V\to T_pV,\qquad v\longmapsto
+\left.\frac{d}{dt}\right|_{t=0}(p+tv).</div>
+<p>这里 <span class="tex">T_pV</span> 收集所有经过 <span class="tex">p</span> 的曲线在该点的速度。两条曲线在 <span class="tex">p</span> 的各坐标导数相同，就代表同一速度。给定任意一条曲线，取它的坐标导数组成 <span class="tex">v</span>，直线 <span class="tex">p+tv</span> 就实现了这支速度，所以对应是满的。不同的 <span class="tex">v</span> 给出不同的坐标导数，故又是单的。坐标导数逐项相加、数乘，这个对应也就保持线性。</p>
 <a class="target" id="sec-2-2"></a>
 <h2>2.2 范数</h2>
 <p>欧氏范数定义为</p>
@@ -89,11 +119,18 @@
 <div class="tex">\|x\|=0\iff x=0,</div>
 <div class="tex">\|\lambda x\|=|\lambda|\|x\|,</div>
 <div class="tex">\|x+y\|\le\|x\|+\|y\|.</div>
+<p>前三条可以逐项代入平方根核对。三角不等式需要控制交叉项。当 <span class="tex">y\ne0</span> 时，把 <span class="tex">x</span> 中沿 <span class="tex">y</span> 的分量减去，剩下向量的长度平方非负，</p>
+<div class="tex">0\le\left\|x-\frac{\langle x,y\rangle}{\|y\|^2}y\right\|^2
+=\|x\|^2-\frac{\langle x,y\rangle^2}{\|y\|^2}.</div>
+<p>得到 <span class="tex">|\langle x,y\rangle|\le\|x\|\|y\|</span>，这就是 Cauchy–Schwarz 不等式，<span class="tex">y=0</span> 时也成立。于是 <span class="tex">\|x+y\|^2\le(\|x\|+\|y\|)^2</span>。两边非负，开平方即得所求。对非零向量，最后取等要求它们同向，反向时交叉项为负。</p>
 <a class="target" id="sec-2-3"></a>
 <h2>2.3 距离</h2>
 <p>定义</p>
 <div class="tex">d(p,q)=\|p-q\|.</div>
 <p>于是多元极限中的“趋近”全部由距离表达。</p>
+<p>从 <span class="tex">p</span> 先到 <span class="tex">q</span> 再到 <span class="tex">a</span>，三角不等式给出 <span class="tex">\|p-a\|\le\|p-q\|+\|q-a\|</span>。交换 <span class="tex">p,q</span> 再合起来，</p>
+<div class="tex">\bigl|\|p-a\|-\|q-a\|\bigr|\le\|p-q\|.</div>
+<p>这说明测量点到固定点的距离时，把测量点挪动 <span class="tex">0.01</span>，读数至多改变 <span class="tex">0.01</span>。下面证明开球是开集就靠这个估计。</p>
 <a class="target" id="sec-2-4"></a>
 <h2>2.4 点列收敛</h2>
 <p>点列</p>
@@ -102,6 +139,9 @@
 <div class="tex">\|x_k-a\|\to0.</div>
 <p>等价地，对每个坐标 <span class="tex">i</span>，</p>
 <div class="tex">(x_k)_i\to a_i.</div>
+<p>把所有坐标中误差最大的一个记作 <span class="tex">m_k=\max_i|(x_k)_i-a_i|</span>。从平方和里只保留最大项得到下界，把每项都换成最大项得到上界，</p>
+<div class="tex">m_k\le\|x_k-a\|\le\sqrt n\,m_k.</div>
+<p>若每个坐标都收敛，给定 <span class="tex">\varepsilon&gt;0</span>，第 <span class="tex">i</span> 个坐标从 <span class="tex">N_i</span> 起误差小于 <span class="tex">\varepsilon/\sqrt n</span>。取有限多个 <span class="tex">N_i</span> 的最大值，就能同时控制所有坐标。反向直接用左侧不等式。有限维在这里很关键。在平方可和的无限序列空间里，第 <span class="tex">k</span> 个位置为 <span class="tex">1</span>、其余全为 <span class="tex">0</span> 的向量 <span class="tex">e_k</span> 每个固定坐标都趋零，长度却始终是 <span class="tex">1</span>。</p>
 <hr>
 <a class="target" id="sec-3"></a>
 <h1>3. 多元极限、开集与连续性</h1>
@@ -111,6 +151,7 @@
 <div class="tex">B(a,r)
 =
 \{x\in\mathbb R^n:\|x-a\|&lt;r\}.</div>
+<p>若 <span class="tex">q\in B(a,r)</span>，距球面的余量为 <span class="tex">\eta=r-\|q-a\|&gt;0</span>。任取 <span class="tex">x</span> 满足 <span class="tex">\|x-q\|&lt;\eta</span>，就有 <span class="tex">\|x-a\|\le\|x-q\|+\|q-a\|&lt;r</span>。所以每个内点都能以自己为中心再放一个球。靠近球面时这个半径可以很小，定义并没有要求所有点共用同一个半径。</p>
 <a class="target" id="sec-3-2"></a>
 <h2>3.2 开集</h2>
 <p>集合 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，是指：</p>
@@ -118,11 +159,13 @@
 \exists r&gt;0,\quad
 B(a,r)\subseteq U.</div>
 <p>任意多个开集的并仍为开集；有限多个开集的交仍为开集。</p>
+<p>落在并集中的点至少属于其中一个开集，沿用那个开集给的半径即可。落在有限交集中的点要同时满足所有要求，把各个正半径取最小值仍然为正。若改成无限交，考虑实轴上的 <span class="tex">U_k=(-1/k,1/k)</span>。它们都开，但 <span class="tex">\bigcap_{k\ge1} U_k=\{0\}</span>，在零点放不下任何正半径开区间。</p>
 <a class="target" id="sec-3-3"></a>
 <h2>3.3 邻域</h2>
 <p>集合 <span class="tex">N\subseteq\mathbb R^n</span> 是点 <span class="tex">a</span> 的邻域，是指存在 <span class="tex">r&gt;0</span>，使得</p>
 <div class="tex">B(a,r)\subseteq N.</div>
 <p>邻域本身不要求是开集。</p>
+<p>闭区间 <span class="tex">[-1,1]</span> 是 <span class="tex">0</span> 的邻域，也是 <span class="tex">1/2</span> 的邻域，却不是 <span class="tex">1</span> 的邻域。邻域要指定中心点，开集则要求集合对自己的每个点都是邻域。特别是当函数只定义在某个集合 <span class="tex">U</span> 上时，我们只能代入 <span class="tex">U</span> 中的点，球有一部分落在 <span class="tex">U</span> 外也无妨。</p>
 <a class="target" id="sec-3-4"></a>
 <h2>3.4 多元函数极限</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span>，取聚点 <span class="tex">a\in\mathbb R^n</span> 满足每个以 <span class="tex">a</span> 为中心的开球都与 <span class="tex">U\setminus\{a\}</span> 相交，并设</p>
@@ -138,6 +181,10 @@ B(a,r)\subseteq U.</div>
 <div class="tex">0&lt;\|x-a\|&lt;\delta,</div>
 <p>就有</p>
 <div class="tex">\|F(x)-b\|&lt;\varepsilon.</div>
+<p>在上面的蕴含中，变量 <span class="tex">x</span> 取自 <span class="tex">U</span>。聚点的要求保证任意小的去心球中都有可用的输入，避免把没有输入的检验误当成对任意 <span class="tex">b</span> 都成立的极限。</p>
+<p><strong>怎样真的给出一个 <span class="tex">\delta</span>？</strong> 取 <span class="tex">F(x,y)=x^2+xy</span>，在 <span class="tex">(1,2)</span> 附近写 <span class="tex">x=1+u,y=2+v</span>，令 <span class="tex">r=\sqrt{u^2+v^2}</span>。展开得到</p>
+<div class="tex">F(1+u,2+v)-3=4u+v+u^2+uv.</div>
+<p>每个分量的绝对值都不超过 <span class="tex">r</span>，所以右边绝对值至多 <span class="tex">5r+2r^2</span>。先要求 <span class="tex">r&lt;1</span>，就可把它压到 <span class="tex">7r</span> 以内。再取 <span class="tex">\delta=\min(1,\varepsilon/7)</span>。这里先缩到固定小球，是为了把二次项也用一次项控制，最后的半径同方向无关。</p>
 <a class="target" id="sec-3-5"></a>
 <h2>3.5 路径检验的逻辑</h2>
 <p>若沿两条趋近路径得到不同极限，则多元极限不存在。</p>
@@ -149,6 +196,12 @@ B(a,r)\subseteq U.</div>
 <p>沿 <span class="tex">y=-x</span>：</p>
 <div class="tex">f(x,-x)=-\frac12.</div>
 <p>因此原点处极限不存在。</p>
+<p>把所有穿过原点的直线都试完够不够？改看</p>
+<div class="tex">g(x,y)=\frac{x^2y}{x^4+y^2},\qquad (x,y)\ne(0,0).</div>
+<p>在 <span class="tex">y=mx</span> 上，<span class="tex">m\ne0</span> 时得到 <span class="tex">mx/(x^2+m^2)\to0</span>，两条坐标轴上也恒为零。但沿 <span class="tex">y=x^2</span> 代入，分子是 <span class="tex">x^4</span>，分母是 <span class="tex">2x^4</span>，商恒为 <span class="tex">1/2</span>。这条曲线怎样找出来的？让分母中的两项同阶，<span class="tex">y^2=x^4</span> 自然提示了它。一条固定直线只考察一个固定斜率，抛物线上的斜率 <span class="tex">y/x=x</span> 会随位置趋零。</p>
+<div class="diagram"><img src="figures/dialogue-f055d56687572a54.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 405 208&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;405&quot; height=&quot;208&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;path d=&quot;M18 176H386 M160 192V16 M154 24L160 16L166 24 M378 170L386 176L378 182&quot; fill=&quot;none&quot; stroke=&quot;#64748b&quot; stroke-width=&quot;1.3&quot; /&gt;&lt;text x=&quot;386&quot; y=&quot;195&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;x&lt;/text&gt;&lt;text x=&quot;145&quot; y=&quot;20&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;y&lt;/text&gt;&lt;path d=&quot;M20 36Q160 316 300 36&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M136 200L310 26&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;path d=&quot;M124 194L344 84&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&lt;text x=&quot;67&quot; y=&quot;31&quot; text-anchor=&quot;middle&quot; fill=&quot;#08776f&quot;&gt;y = x²&lt;/text&gt;&lt;text x=&quot;337&quot; y=&quot;26&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;y = x&lt;/text&gt;&lt;text x=&quot;351&quot; y=&quot;74&quot; text-anchor=&quot;middle&quot; fill=&quot;#235bb4&quot;&gt;y = x/2&lt;/text&gt;&lt;circle cx=&quot;160&quot; cy=&quot;176&quot; r=&quot;3.5&quot; fill=&quot;#b45309&quot;/&gt;&lt;text x=&quot;174&quot; y=&quot;196&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;O&lt;/text&gt;&lt;circle cx=&quot;230&quot; cy=&quot;141&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;circle cx=&quot;195&quot; cy=&quot;167.25&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>蓝色虚线各有固定斜率。沿绿色抛物线上的点走向原点时，连接该点与原点的直线斜率却在不断改变。</p>
 <a class="target" id="sec-3-6"></a>
 <h2>3.6 连续性</h2>
 <p>设</p>
@@ -162,10 +215,13 @@ B(a,r)\subseteq U.</div>
 <div class="tex">x\in U,\qquad \|x-a\|&lt;\delta,</div>
 <p>则</p>
 <div class="tex">\|F(x)-F(a)\|&lt;\varepsilon.</div>
+<p>按第 3.4 节对极限的约定，上面的极限写法用于 <span class="tex">a</span> 同时是 <span class="tex">U</span> 的聚点时。若 <span class="tex">a</span> 孤立，直接用后一条不等式定义连续。例如 <span class="tex">U=\{0\}\cup[1,2]</span>，在 <span class="tex">a=0</span> 取 <span class="tex">\delta=1/2</span>，唯一需要检查的就是 <span class="tex">x=0</span>，所以任意定义在 <span class="tex">U</span> 上的函数在这里都连续。</p>
 <a class="target" id="sec-3-7"></a>
 <h2>3.7 序列刻画</h2>
 <p>在欧氏空间中，<span class="tex">F</span> 在 <span class="tex">a</span> 连续，当且仅当对任何点列 <span class="tex">x_k\to a</span>，都有</p>
 <div class="tex">F(x_k)\to F(a).</div>
+<p>先设 <span class="tex">F</span> 连续，且 <span class="tex">x_k\in U</span>。对给定 <span class="tex">\varepsilon</span>，由连续性选出 <span class="tex">\delta</span>，再由 <span class="tex">x_k\to a</span> 选出 <span class="tex">N</span>。当 <span class="tex">k\ge N</span> 时，<span class="tex">x_k</span> 落入这个球，因而 <span class="tex">F(x_k)</span> 落入 <span class="tex">F(a)</span> 的 <span class="tex">\varepsilon</span> 球。</p>
+<p>反向要把“不连续”变成一列具体的坏点。否定连续性的量词，得到一个固定的 <span class="tex">\varepsilon_0&gt;0</span>，不论把半径取得多小，总能找到 <span class="tex">x\in U</span> 满足 <span class="tex">\|x-a\|&lt;\delta</span> 而 <span class="tex">\|F(x)-F(a)\|\ge\varepsilon_0</span>。逐次令 <span class="tex">\delta=1/k</span> 选出 <span class="tex">x_k</span>。输入趋于 <span class="tex">a</span>，输出却始终离目标至少 <span class="tex">\varepsilon_0</span>，与序列条件矛盾。这也解释了为何反例只要找到一列坏点就够。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-limits" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-limits">二元极限的路径依赖</option></select>

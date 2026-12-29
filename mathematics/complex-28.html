@@ -36,6 +36,7 @@ g_p^{\mathbb C}
 \text{对每个 }p\in U.</div>
 <p>于是得到正的光滑函数</p>
 <div class="tex">\det H:U\to\mathbb R_{&gt;0}.</div>
+<p><strong>为什么取行列式？</strong> 换基时，每个新基向量的长度一般取决于多个旧基向量及其相互之间的内积。把所有框架向量一起作最高次外积，换基矩阵只留下它的行列式。外积向量长度的平方就是原来那组向量的 Gram 行列式 <span class="tex">\det H</span>。在正交基的情形这很直观，<span class="tex">H</span> 是对角矩阵，行列式就是各个向量长度平方的乘积。一般情形作 Gram–Schmidt 正交化，每次从一个向量中减去前面向量的线性组合，最高次外积不变，Gram 行列式也不变，因为这类三角换基矩阵的行列式为 <span class="tex">1</span>。</p>
 <a class="target" id="sec-28-2-1"></a>
 <h2>28.2.1 Ricci 形式的局部公式及坐标无关性</h2>
 <p>设 <span class="tex">(M,J,g)</span> 是复维数为 <span class="tex">n</span> 的 Kähler 流形，取复坐标图 <span class="tex">\varphi:U\to V\subseteq\mathbb C^n</span>，并按第 28.1.1 节定义 Hermitian 矩阵函数</p>
@@ -57,9 +58,11 @@ A^i{}_a
 \sum_{i=1}^n
 A^i{}_a
 \frac{\partial}{\partial z^i}.</div>
+<p>按第 25.1.1 节的约定，将上式代入内积的两个变量，得到</p>
+<div class="tex">(H_w)_{a\bar b}=\sum_{i,j} A^i{}_a (H_z)_{i\bar j}\overline{A^j{}_b}.</div>
 <p>所以新坐标中的 Hermitian 矩阵满足</p>
 <div class="tex">\boxed{
-H_w=A^*H_zA.
+H_w=A^{\mathsf T}H_z\overline A.
 }</div>
 <p>取行列式得到</p>
 <div class="tex">\boxed{
@@ -88,6 +91,12 @@ H_w=A^*H_zA.
 <p>得到</p>
 <div class="tex">d\rho=0.</div>
 <p>这个全局实闭 <span class="tex">(1,1)</span>-形式定义为 Kähler 度量的 Ricci 形式。</p>
+<p><strong>用一组带虚数的坐标验证转置的位置。</strong> 第 25 讲取第一变量复线性。设 <span class="tex">H_z=I_2</span>，用 <span class="tex">z^1=w^1+iw^2</span>、<span class="tex">z^2=w^2</span> 换图。新基的第二个向量为 <span class="tex">iZ_1+Z_2</span>，第一个向量为 <span class="tex">Z_1</span>，其中 <span class="tex">Z_j=\partial/\partial z^j</span>。直接计算 <span class="tex">h(Z_1,iZ_1+Z_2)=-i</span>，因此</p>
+<div class="tex">A=\begin{pmatrix}1&amp;i\\0&amp;1\end{pmatrix},\qquad
+H_w=\begin{pmatrix}1&amp;-i\\i&amp;2\end{pmatrix},\qquad
+\det H_w=1.</div>
+<p>若把内积的第一变量改为共轭线性，矩阵才写成 <span class="tex">A^*H_zA</span>，其中 <span class="tex">A^*=\bar A^{\mathsf T}</span>。两种约定给出的行列式变换律相同，单看行列式检查不出非对角元的符号。</p>
+<p><strong>再看一个会随位置改变的例子。</strong> 在穿孔平面取 <span class="tex">z=1/w</span>。即使 <span class="tex">h_{z\bar z}=1/2</span> 恒定，也有 <span class="tex">h_{w\bar w}=1/(2|w|^4)</span>。后者的对数为 <span class="tex">-\log 2-2\log|w|^2</span>，而 <span class="tex">\partial\log|w|^2=dw/w</span> 在这里全纯。再取 <span class="tex">\bar\partial</span> 得零。于是两张图都算出 <span class="tex">\rho=0</span>，即使系数函数看起来差别很大。</p>
 <a class="target" id="sec-28-3-0"></a>
 <h2>28.3.0 de Rham 上同调与第一 Chern 类</h2>
 <p>对每个整数 <span class="tex">k\ge0</span>，定义</p>
@@ -147,7 +156,12 @@ c_1(E)
 \in
 H^2_{dR}(M;\mathbb R).
 }</div>
-<p>这里方括号表示闭 <span class="tex">2</span>-形式在第 <span class="tex">2</span> 个实 de Rham 上同调中的等价类。</p>
+<p>这里方括号表示闭 <span class="tex">2</span>-形式在第 <span class="tex">2</span> 阶实 de Rham 上同调群中的等价类。</p>
+<p><strong>曲率不为零，第一 Chern 类会不会为零？</strong> 第 27 讲的平凡线丛给出 <span class="tex">iF_\nabla=2\,dx\wedge dy=d(2x\,dy)</span>。这个实二形式每一点都非零，但它是全局恰当形式，故在商空间里与零代表同一个类。</p>
+<p>一般地，在同一个全纯线丛上取两个度量 <span class="tex">h,h'</span>。局部框架变换时两个度量下的长度平方都乘以同一个因子，故 <span class="tex">\psi=\log(h'_s/h_s)</span> 是全局实函数。第 27 讲给出</p>
+<div class="tex">iF_{\nabla'}-iF_\nabla=-i\partial\bar\partial\psi
+=d\left(\tfrac i2(\partial\psi-\bar\partial\psi)\right).</div>
+<p>括号里的形式是实的，因为共轭同时交换两项并把 <span class="tex">i</span> 变成 <span class="tex">-i</span>。这就在线丛情形直接证明了换度量不改变实上同调类。</p>
 <a class="target" id="sec-28-3-1"></a>
 <h2>28.3.1 Ricci 形式与 <span class="tex">c_1(T^{1,0}M)</span></h2>
 <p>设 <span class="tex">E\to M</span> 是秩 <span class="tex">n</span> 的复向量丛。定义行列式线丛</p>
@@ -157,7 +171,7 @@ H^2_{dR}(M;\mathbb R).
 \Lambda_{\mathbb C}^n E
 \to M.
 }</div>
-<p>若 <span class="tex">\nabla</span> 是 <span class="tex">E</span> 上的联络，则它诱导 <span class="tex">\det(E)</span> 上的联络。标准曲率计算给出：诱导行列式联络的曲率等于</p>
+<p>若 <span class="tex">\nabla</span> 是 <span class="tex">E</span> 上的联络，则它诱导 <span class="tex">\det(E)</span> 上的联络。标准曲率计算给出：行列式线丛上这个诱导联络的曲率等于</p>
 <div class="tex">\operatorname{Tr}(F_\nabla).</div>
 <p>现在令</p>
 <div class="tex">E=T^{1,0}M</div>
@@ -209,11 +223,18 @@ c_1(T^{1,0}M).
 =
 c_1(M).
 }</div>
+<p><strong>为什么取迹？</strong> 对局部截面 <span class="tex">e_1\wedge\cdots\wedge e_n</span> 用联络的乘积法则，每次只把一个 <span class="tex">e_a</span> 换成 <span class="tex">\sum_c\theta^c{}_a\otimes e_c</span>。若 <span class="tex">c\ne a</span>，就有重复向量，外积为零。留下来的联络一形式正好是 <span class="tex">\sum_a\theta^a{}_a</span>。又因为</p>
+<div class="tex">\operatorname{Tr}(\Theta\wedge\Theta)
+=\sum_{a,c}\theta^a{}_c\wedge\theta^c{}_a=0,</div>
+<p>对角项自身为零，非对角项成对抵消，故 <span class="tex">d\operatorname{Tr}\Theta=\operatorname{Tr}F_\nabla</span>。行列式线丛的曲率正好等于原向量丛曲率的迹。</p>
 <a class="target" id="sec-28-4-1"></a>
 <h2>28.4.1 Kähler--Einstein 条件</h2>
 <p>若存在实常数 <span class="tex">\lambda</span> 使</p>
 <div class="tex">\boxed{\rho=\lambda\omega,}</div>
 <p>则称 Kähler 度量为 Kähler--Einstein 度量。</p>
+<p>第 26.2.1 节的例子在 <span class="tex">\mathbb C</span> 上给出 <span class="tex">h_{z\bar z}=(1+|z|^2)^{-2}</span>，对数把平方变成系数 <span class="tex">-2</span>。因此</p>
+<div class="tex">\rho=2i\partial\bar\partial\log(1+|z|^2)=2\omega.</div>
+<p>在复维数为 <span class="tex">n</span> 的流形上，把度量乘以正常数 <span class="tex">c</span> 后，<span class="tex">\log\det H</span> 增加常数 <span class="tex">n\log c</span>，Ricci 形式不变，基本形式变为 <span class="tex">c\omega</span>。所以新的常数是 <span class="tex">\lambda/c</span>。第 33 讲比较球面度量时，必须连同这个尺度一起核对。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-chernnumber" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-chernnumber">射影直线上的第一 Chern 数</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

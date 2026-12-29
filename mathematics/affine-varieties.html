@@ -25,6 +25,7 @@
 <p>再增加方程，允许存在的点通常会变少。例如，同时要求纵坐标等于零，就只剩原点。</p>
 <p>这就是仿射代数几何最初的思路：<strong>把多项式方程视为几何约束，把共同满足约束的点组成的集合视为几何对象。</strong></p>
 <p>为什么特别要求“多项式”？因为多项式既可以相加、相乘，又可以代入、消元。这让几何问题有机会转化成可以系统研究的代数问题。</p>
+<p>我们通常在纸上画的抛物线是实点的图像。若用复数作底域，<span class="tex">(i,-1)</span> 同样满足 <span class="tex">y=x^2</span>，平面里的实图没有把它画出来。方程也允许尖点和高维解集。因而“能在纸上画出来”与“由多项式定义”是两种不同的要求。“仿射”也不限制方程的次数，椭圆和更高次曲线都可以出现在仿射平面中。</p>
 <p><strong>把这个直觉写成定义。</strong></p>
 <p>下面固定一个代数闭域 <span class="tex">k</span>，最典型的例子是复数域 <span class="tex">\mathbb C</span>。代数闭的意思是：每个非常数的一元多项式在 <span class="tex">k</span> 中都有根。</p>
 <p>先定义仿射空间：</p>
@@ -80,6 +81,11 @@ f_1(a)=\cdots=f_r(a)=0
 \text{非空、不可约的仿射代数集}
 }</div>
 <p>阅读不同教材时，要先确认作者采用哪种约定。</p>
+<p>这里在 <span class="tex">\mathbb A_k^n</span> 中用多项式的公共零点集作闭集，在 <span class="tex">X</span> 中则用额外的方程切出闭子集。<strong>这些集合为什么能充当闭集？</strong> 在 <span class="tex">R=k[x_1,\ldots,x_n]</span> 中，<span class="tex">V(0)</span> 是全空间，<span class="tex">V(1)</span> 是空集。要同时满足许多组方程，只须把方程合起来。要满足两组方程中的至少一组，则把第一组中每个式子同第二组中每个式子相乘。写成理想运算就是</p>
+<div class="tex">\bigcap_\lambda V(I_\lambda)=V\left(\sum_\lambda I_\lambda\right),\qquad
+V(I)\cup V(J)=V(IJ).</div>
+<p>第二式中最值得证明的是从右到左。若 <span class="tex">p\notin V(I)</span>，可取 <span class="tex">f\in I</span> 使 <span class="tex">f(p)\ne0</span>。任取 <span class="tex">g\in J</span>，由 <span class="tex">fg\in IJ</span> 得 <span class="tex">f(p)g(p)=0</span>，所以每个 <span class="tex">g(p)</span> 都是零。于是 <span class="tex">p\in V(J)</span>。闭集公理给出 Zariski 拓扑。</p>
+<p>拿直线试一下这种拓扑。只要闭集不等于整条直线，它就被某个非零一元多项式的根集包含，因而是有限集。反过来，有限多个点 <span class="tex">a_i</span> 恰好由 <span class="tex">\prod_i(x-a_i)=0</span> 刻画。无限域上两个非空开集一定相交，这与画在纸上的两段互不相交的小区间很不一样。</p>
 <p><strong>“不可约”是什么意思？</strong></p>
 <p>看这个方程：</p>
 <div class="tex">xy=0.</div>
@@ -100,6 +106,8 @@ X=X_1\ \text{或}\ X=X_2,</div>
 <p>例如尖点曲线</p>
 <div class="tex">y^2=x^3</div>
 <p>是不可约的，但它在原点有奇点。</p>
+<p>怎样知道尖点曲线确实不可约？作代入 <span class="tex">x=t^2,y=t^3</span>。把任意多项式按 <span class="tex">y</span> 除以首一的 <span class="tex">y^2-x^3</span>，余式为 <span class="tex">a(x)+yb(x)</span>。代入后若 <span class="tex">a(t^2)+t^3b(t^2)=0</span>，第一部分只含偶次幂，第二部分只含奇次幂，故 <span class="tex">a=b=0</span>。因此商环嵌入整环 <span class="tex">k[t]</span>，像恰为 <span class="tex">k[t^2,t^3]</span>。由于底域无限，若原多项式在整条曲线上消失，代入后也确实是零多项式。</p>
+<p>这个环没有零因子。若曲线能拆成两个真闭子集，可从各自的定义方程中各挑一个在整条曲线上不恒为零的函数。它们的乘积在整个并集上为零，与刚才的结论矛盾。至于为什么原点仍然奇异，把方程的一次项抽出来就知道了，原点处没有任何一次约束，切空间维数是二，而曲线维数是一。</p>
 <h2>相同的函数为什么对应一个等价类？</h2>
 <p><strong>在这个解集上，多项式究竟还能区分哪些信息？</strong></p>
 <p>继续考虑抛物线</p>
@@ -152,6 +160,14 @@ x+x^2</div>
 <td><span class="tex">X</span> 上所有多项式函数组成的环</td>
 <td><span class="tex">\mathbb C[X]</span></td>
 </tr>
+<tr>
+<td>曲线上满足 <span class="tex">y=x^2</span></td>
+<td>坐标环中满足 <span class="tex">[y]=[x]^2</span></td>
+</tr>
+<tr>
+<td>函数相加、相乘</td>
+<td>商环中的加法、乘法</td>
+</tr>
 </tbody></table></div>
 <p>所以，<strong>坐标环就是把这个几何对象上的全部多项式函数组织起来的代数结构。</strong></p>
 <p>对于抛物线，</p>
@@ -167,6 +183,14 @@ x+x^2</div>
 <div class="tex">[y]=[x]^2</div>
 <p>成立。方括号表示多项式在商环中的等价类。</p>
 <p>它意味着：在抛物线自己的函数世界里，<span class="tex">y</span> 已经可以用 <span class="tex">x</span> 表示，不再是一个独立的坐标。</p>
+<p>把平面多项式 <span class="tex">f</span> 限制到 <span class="tex">X</span>，得到 <span class="tex">f|_X:X\longrightarrow k</span>。限制保持加法和乘法，所以它的核自然是理想。一般地，若 <span class="tex">X\subseteq k^n</span>，则</p>
+<div class="tex">I(X)=\left\{f\in k[x_1,\ldots,x_n]:\forall p\in X,\ f(p)=0\right\}.</div>
+<p>在抛物线 <span class="tex">X=\{(a,b):b=a^2\}</span> 上，取 <span class="tex">f(x,y)=x+y</span>，就有 <span class="tex">x+y=x+x^2</span>。对二次式再做一次，保留每个单项式来自哪一步，</p>
+<div class="tex">[x^2+xy+y^2]=[x]^2+[x][y]+[y]^2=[x^2+x^3+x^4].</div>
+<p>之所以能用同一条关系换掉两个位置的 <span class="tex">y</span>，正因为函数相加、相乘对应商环的加法、乘法。两边在平面中相差 <span class="tex">(y-x^2)(x+y+x^2)</span>。</p>
+<p>再把第一项换成常数，<span class="tex">f=y^2+xy+2</span>，先用 <span class="tex">y^2-x^4=(y-x^2)(y+x^2)</span>，再用 <span class="tex">xy-x^3=x(y-x^2)</span>，得到</p>
+<div class="tex">[f]=[x^4+x^3+2].</div>
+<p>在点 <span class="tex">(2,4)</span>，两种表达式都给出 <span class="tex">26</span>。单点核对只能用来检查算术，上面的因式分解才保证所有点同时成立。</p>
 <hr>
 <p>我们还可以进一步证明：</p>
 <div class="tex">\boxed{\mathbb C[X]\cong\mathbb C[t].}</div>
@@ -192,16 +216,19 @@ x+x^2</div>
 <p>为什么它还是同构？任何多项式 <span class="tex">f(x,y)</span> 都能写成</p>
 <div class="tex">f(x,y)=h(x,y)(y-x^2)+r(x).</div>
 <p>因此取商以后，每个元素都能唯一地由一个只含 <span class="tex">x</span> 的多项式表示。</p>
-<p>在几何上，这对应抛物线的参数化：</p>
-<div class="tex">t\longmapsto(t,t^2).</div>
+<p>在几何上，这对应抛物线的参数化。以下用 <span class="tex">\varphi,\psi</span> 标明两个方向的几何映射，先看从参数到曲线的方向。</p>
+<div class="tex">\varphi:\mathbb A_k^1\longrightarrow X,\qquad t\longmapsto(t,t^2).</div>
 <p>它的逆映射是</p>
-<div class="tex">(x,y)\longmapsto x.</div>
+<div class="tex">\psi:X\longrightarrow\mathbb A_k^1,\qquad (x,y)\longmapsto x.</div>
+<p>于是 <span class="tex">\psi\varphi(t)=t</span>，而 <span class="tex">\varphi\psi(x,y)=(x,x^2)=(x,y)</span> 的最后一步只在 <span class="tex">X</span> 上成立。对应的拉回把 <span class="tex">[x]</span> 送到 <span class="tex">t</span>，给出一般代数闭域上的同构 <span class="tex">k[X]=k[x,y]/(y-x^2)\cong k[t]</span>。</p>
 <p>两个方向都是多项式映射，所以抛物线与仿射直线作为代数簇是同构的。</p>
 <p>这给出了一个很有启发的结论：</p>
 <blockquote>
 <p><strong>抛物线在平面里看起来是弯的，但作为一个独立的代数簇，它与直线具有相同的代数结构。</strong></p>
 </blockquote>
 <p>它在平面中的摆放方式，和它自身的结构，是两个不同的问题。抛物线虽然用两个坐标描述，自身维数却是 <span class="tex">1</span>。</p>
+<p>还差一个容易忽略的条件。若 <span class="tex">r(x)</span> 在抛物线上恒取零，取遍 <span class="tex">(t,t^2)</span> 便知 <span class="tex">r</span> 有无限多个零点，所以 <span class="tex">r=0</span>。因此上面由除法得到的余式也能从点值唯一确定。若只在 <span class="tex">\mathbb F_2</span> 的两个有理点上试，<span class="tex">x^2-x</span> 处处为零，却是非零多项式。多项式环中的形式等式、商环中的等式、有限多个点上的取值相同，不能混用。</p>
+<p>所以 <span class="tex">X\cong\mathbb A_k^1</span> 说的是代数簇同构。在实图上，<span class="tex">0,1</span> 原来的距离为一，映成 <span class="tex">(0,0),(1,1)</span> 后距离为 <span class="tex">\sqrt2</span>。这种同构不要求保留距离或曲率。</p>
 <h2>从两条相交直线辨认零因子</h2>
 <p>现在回头看“不可约”，就能看出它为什么重要。</p>
 <p>对于两条坐标轴组成的代数集</p>
@@ -224,6 +251,12 @@ I(X)\text{ 是素理想}
 }</div>
 <p>几何中的“不能分成两个代数部分”，对应代数中的“没有非零零因子”。</p>
 <p>这正是代数几何的特色：<strong>几何性质能够被翻译成环的性质。</strong></p>
+<p><strong>能否把两条轴上的函数随意拼在一起？</strong> 把 <span class="tex">[f]\in k[x,y]/(xy)</span> 送到 <span class="tex">(f(x,0),f(0,y))</span>。两条轴在原点相交，所以两份多项式的常数项必须相同。反过来，若 <span class="tex">a(0)=b(0)=c</span>，取 <span class="tex">f=a(x)+b(y)-c</span> 就能实现这两份限制。若两份限制都为零，<span class="tex">f</span> 的每个非零单项式都同时含 <span class="tex">x,y</span>，故 <span class="tex">xy</span> 整除 <span class="tex">f</span>。于是</p>
+<div class="tex">k[x,y]/(xy)\cong\{(a,b)\in k[x]\times k[y]:a(0)=b(0)\}.</div>
+<p>这还说明为什么两条轴虽然可约，却不能像两个分离的点那样独立指定函数。想让一支恒取一、另一支恒取零，会在交点发生冲突。两支各自连通而且相交，整个空间仍然连通。</p>
+<div class="diagram"><img src="figures/dialogue-4c6d929b3b7b1a35.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 410 224&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;410&quot; height=&quot;224&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;105&quot; y=&quot;24&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;xy = 0&lt;/text&gt;&lt;text x=&quot;305&quot; y=&quot;24&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;x(x − 1) = 0&lt;/text&gt;&lt;path d=&quot;M22 110H187&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M105 40V178&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M257 40V178&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;3&quot; /&gt;&lt;path d=&quot;M350 40V178&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;3&quot; /&gt;&lt;circle cx=&quot;105&quot; cy=&quot;110&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;114&quot; y=&quot;97&quot; text-anchor=&quot;start&quot; fill=&quot;#ae460b&quot;&gt;(0,0)&lt;/text&gt;&lt;text x=&quot;105&quot; y=&quot;205&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;交点值必须相同&lt;/text&gt;&lt;text x=&quot;305&quot; y=&quot;205&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;两支可独立取值&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>左图的两支在原点相遇。右图的两条平行线没有公共点，给定两支上的函数 <span class="tex">p(y),q(y)</span>，用 <span class="tex">(1-x)p(y)+xq(y)</span> 就能同时实现它们。图示取实点。</p>
 <h2>方程、理想和零点集</h2>
 <p>还有一个容易混淆的细节：定义对象时写出的方程，不一定包含它全部的代数关系。</p>
 <p>例如</p>
@@ -303,6 +336,10 @@ f\longmapsto f\circ\varphi.</div>
 <p>不会。因为如果</p>
 <div class="tex">[f]=[g],</div>
 <p>那么 <span class="tex">f-g</span> 是 <span class="tex">y-x^2</span> 的倍数；代入 <span class="tex">x=t,y=t^2</span> 后，这个差就变成零。所以 <span class="tex">\varphi^*</span> 是良定义的。</p>
+<p>把箭头倒过来能否恢复原映射？设 <span class="tex">Y\subseteq\mathbb A^m</span>，取 <span class="tex">k</span>-代数同态 <span class="tex">\theta:k[Y]\to k[X]</span>。目标坐标函数的类记作 <span class="tex">\bar y_1,\ldots,\bar y_m</span>。对每个 <span class="tex">p\in X</span>，把它们的像逐个求值，</p>
+<div class="tex">F(p)=\big(\theta(\bar y_1)(p),\ldots,\theta(\bar y_m)(p)\big).</div>
+<p>若 <span class="tex">H</span> 是 <span class="tex">Y</span> 的定义方程，则 <span class="tex">H(\bar y_1,\ldots,\bar y_m)=0</span>。先作用 <span class="tex">\theta</span> 再在 <span class="tex">p</span> 求值便得到 <span class="tex">H(F(p))=0</span>。所以点确实落在 <span class="tex">Y</span>。目标的坐标已经决定每个像点，故 <span class="tex">F</span> 唯一。对任意多项式把变量逐一替换，便知 <span class="tex">F^*=\theta</span>。</p>
+<p>若再接一个映射 <span class="tex">G:Y\to Z</span>，拿 <span class="tex">Z</span> 上的函数 <span class="tex">h</span> 代入，<span class="tex">(G\circ F)^*h=h\circ G\circ F=F^*(G^*h)</span>。点先走 <span class="tex">F</span>，函数先走 <span class="tex">G^*</span>，方向反转正是复合的次序。</p>
 <p><strong>“几何空间”和“代数结构”的对应，可以概括到什么程度？</strong></p>
 <p>在代数闭域 <span class="tex">k</span> 上，有下面这些重要对应：</p>
 <div class="table"><table>
@@ -339,8 +376,6 @@ f\longmapsto f\circ\varphi.</div>
 k[x]/(x^2)</div>
 <p>并不相同。第二个环中，<span class="tex">[x]\neq0</span>，却有 <span class="tex">[x]^2=0</span>。</p>
 <p>所以，**仅把空间看成多项式的零点集，会丢失这种幂零信息。**经典代数集的坐标环使用的是全部消失多项式组成的 <span class="tex">I(X)</span>，因而是约化的。这也是以后引入概形时会重新处理的一个问题。</p>
-<p>最后，还需要给代数簇配上适合它的拓扑：<strong>Zariski 拓扑</strong>。它把由额外多项式方程切出的子集规定为闭集。</p>
-<p>例如，在仿射直线 <span class="tex">\mathbb A_k^1</span> 上，真闭集只有有限点集，因为非零的一元多项式只有有限多个根。这种拓扑与通常的距离拓扑很不一样，却正好适合研究多项式方程。</p>
 <p>你可以先牢牢记住这两个表达式：</p>
 <div class="tex">\boxed{
 X=V(I)
@@ -353,9 +388,10 @@ k[X]=k[x_1,\ldots,x_n]/I(X)
 <p>检验一下理解：对于两条坐标轴组成的空间 <span class="tex">V(xy)</span>，它的坐标环是</p>
 <div class="tex">k[x,y]/(xy).</div>
 <p>这里 <span class="tex">[x]\neq0</span>、<span class="tex">[y]\neq0</span>，但 <span class="tex">[x][y]=0</span>。你能否把这个“两个非零元素相乘为零”的现象，与空间能拆成两条轴联系起来？</p>
+<p>还有一个具体的检验。取仿射双曲线 <span class="tex">H=V(xy-1)</span>，由于 <span class="tex">[x][y]=1</span>，坐标环可写成 <span class="tex">k[t,t^{-1}]</span>，令 <span class="tex">[x]\mapsto t,[y]\mapsto t^{-1}</span>，反向把 <span class="tex">t</span> 送到 <span class="tex">[x]</span>。几何上投影到第一坐标得到去掉零点的直线，反向是 <span class="tex">t\mapsto(t,1/t)</span>。分母在允许的定义域里从不为零。若误把原点补回，公式立刻失效。环里的单位记录了哪些函数可以放心作分母。</p>
 <h2>从这个例子走向射影簇和概形</h2>
 <p>建议按 <strong>“具体方程与几何 → 坐标环与交换代数 → 层 → 概形 → 更深入的几何”</strong> 这条路线学习。</p>
-<p>你最近接触了多项式环、仿射代数簇、预层、芽和直接极限。下面把它们放进一个完整大纲中。<strong>接触过的内容可以边用边补，不必等所有基础学完才开始代数几何。</strong></p>
+<p>多项式环、仿射代数簇、预层、芽和直接极限怎样连起来？下面把它们放进一个完整大纲中。<strong>接触过的内容可以边用边补，不必等所有基础学完才开始代数几何。</strong></p>
 <div class="table"><table>
 <thead>
 <tr>

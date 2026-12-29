@@ -21,6 +21,9 @@
 <p>设 <span class="tex">V</span> 是有限维实向量空间。</p>
 <p>一个李群表示是光滑群同态</p>
 <div class="tex">\rho:G\to GL(V).</div>
+<p>把群作用在线性空间上还要逐个检查线性。平移 <span class="tex">x\mapsto x+b</span> 在 <span class="tex">b\ne0</span> 时把零送走，不能直接作为一维线性表示。可是在二维实向量空间中，保向仿射群有表示</p>
+<div class="tex">\rho(a,b)=\begin{pmatrix}a&amp;b\\0&amp;1\end{pmatrix}.</div>
+<p>将两矩阵相乘，第一行变成 <span class="tex">(ac,ad+b)</span>，正是第 1.1 节的复合。作用在列向量 <span class="tex">(x,1)^{\mathsf T}</span> 上得到 <span class="tex">(ax+b,1)^{\mathsf T}</span>。原来的一维直线对应第二坐标恒为一的仿射直线。它不经过原点，所以保留原来的平移与整个二维作用保持线性完全相容。</p>
 <a class="target" id="sec-25-2"></a>
 <h2>25.2 李代数表示</h2>
 <p>对单位元求微分：</p>
@@ -31,6 +34,10 @@
 =
 [d\rho_{e_G}(X),d\rho_{e_G}(Y)].</div>
 <p>其中右边是在 <span class="tex">\operatorname{End}(V)</span> 中的交换子。</p>
+<p>取上一节表示，在仿射群的全局坐标中沿 <span class="tex">(1+tu,tv)</span> 求导，以 <span class="tex">I+tA</span> 的初速度对应矩阵 <span class="tex">A</span>，得</p>
+<div class="tex">d\rho_{(1,0)}(u,v)\ \longleftrightarrow\
+\begin{pmatrix}u&amp;v\\0&amp;0\end{pmatrix}.</div>
+<p>两个这样的矩阵按两种次序相乘再相减，只有右上角可能非零，值为 <span class="tex">us-rv</span>，其中第二个输入为 <span class="tex">(r,s)</span>。第 13.1 节在群内算出的括号正是 <span class="tex">(0,us-rv)</span>。因此可以先算抽象括号再取表示，也可直接算矩阵交换子。</p>
 <a class="target" id="sec-25-3"></a>
 <h2>25.3 伴随表示是一个特殊表示</h2>
 <p>取</p>
@@ -40,6 +47,7 @@
 <p>就是李群自身最重要的自然表示之一。</p>
 <p>其微分是</p>
 <div class="tex">\operatorname{ad}:\mathfrak g\to\mathfrak{gl}(\mathfrak g).</div>
+<p>表示是否把不同元素区分开来？对伴随表示，若 <span class="tex">g</span> 与所有元素交换，则 <span class="tex">C_g</span> 是恒等映射，故 <span class="tex">\operatorname{Ad}_g</span> 也是恒等。反过来若 <span class="tex">\operatorname{Ad}_g</span> 恒等，第 11.4 节用于共轭同态表明 <span class="tex">g</span> 与每个 <span class="tex">\exp_G X</span> 交换。若 <span class="tex">G</span> 连通，单位元开邻域生成全群，所以 <span class="tex">g</span> 属于中心。理由是该邻域生成的子群为开子群，它的其他陪集也开，于是它同时闭。连通性排除了真开子群。</p>
 <hr>
 <a class="target" id="sec-26"></a>
 <h1>26. 核、像与第一同构现象</h1>
@@ -53,12 +61,16 @@
 =
 \{g\in G:\Phi(g)=e_H\}.</div>
 <p>它是 <span class="tex">G</span> 的闭正规子群，因此是 李子群。</p>
+<p>核是闭集，因为它是闭单点 <span class="tex">\{e_H\}</span> 的原像。若 <span class="tex">x</span> 在核中，则 <span class="tex">\Phi(gxg^{-1})=\Phi(g)e_H\Phi(g)^{-1}=e_H</span>，故它正规。更具体地，<span class="tex">\Phi(g_1)=\Phi(g_2)</span> 等价于 <span class="tex">g_2^{-1}g_1\in\ker\Phi</span>，所以 <span class="tex">g\ker\Phi\mapsto\Phi(g)</span> 在集合与群运算层面给出到像的同构。若把像看成环境空间的子集，必须另查拓扑，第 17.2 节的单射就没有连续的像上逆。</p>
 <a class="target" id="sec-26-2"></a>
 <h2>26.2 微分的核</h2>
 <p>有</p>
 <div class="tex">\operatorname{Lie}(\ker\Phi)
 =
 \ker(d\Phi_{e_G}).</div>
+<p>一边由对核内曲线求导立刻得到。另一边，假设 <span class="tex">d\Phi_{e_G}(X)=0</span>。则每个实数 <span class="tex">t</span> 都满足</p>
+<div class="tex">\Phi(\exp_G(tX))=\exp_H(0)=e_H .</div>
+<p>所以整条曲线都在核中，初速度 <span class="tex">X</span> 属于核的切空间。这里经核的包含微分识别了这个切空间。取正整数 <span class="tex">m</span>，令 <span class="tex">\Phi:S^1\to S^1</span> 为 <span class="tex">z\mapsto z^m</span>。在 <span class="tex">e^{it}</span> 给出的角坐标里微分为乘 <span class="tex">m</span>，核为零，但群同态的核有 <span class="tex">m</span> 个元素。单靠微分检测不到这些离散点。</p>
 <a class="target" id="sec-26-3"></a>
 <h2>26.3 连通群上的局部信息</h2>
 <p>若 <span class="tex">G</span> 连通，且</p>
@@ -67,6 +79,7 @@
 <p>由于群同态必须把单位元映到单位元，所以此时</p>
 <div class="tex">\Phi(g)=e_H</div>
 <p>对所有 <span class="tex">g\in G</span> 成立。</p>
+<p>若微分为零，上一节已证明所有指数都落在核中。指数映射在零附近覆盖单位元的开邻域，因此核是开子群。由第 25.3 节的陪集论证，连通时只能是全群。若去掉连通条件，<span class="tex">\Phi:O(2)\to\{1,-1\}</span>、<span class="tex">\Phi(A)=\det A</span> 在每个分支上常值，微分处处为零，整体却取两个不同值。一般情况下，单位元处的微分只能这样确定单位连通分支上的同态。</p>
 <hr>
 <a class="target" id="sec-27"></a>
 <h1>27. 覆盖李群与单连通李群</h1>
@@ -75,6 +88,7 @@
 <p>若</p>
 <div class="tex">\pi:\widetilde G\to G</div>
 <p>既是李群同态又是光滑覆盖映射，则称 <span class="tex">\widetilde G</span> 为 <span class="tex">G</span> 的覆盖李群。</p>
+<p>在 <span class="tex">S^1</span> 上取一段角宽小于 <span class="tex">2\pi</span> 的小开弧，写成 <span class="tex">e^{it}</span>，其中 <span class="tex">a&lt;t&lt;b</span>。它在实轴上的完整原像是互不相交的区间 <span class="tex">(a+2k\pi,b+2k\pi)</span>，<span class="tex">k\in\mathbb Z</span>。指数角映射在每个区间上都恰好覆盖小弧一次，逆由该区间内的连续角度给出。要求原像的每一片都这样覆盖，强于只知道某个原像点附近可逆。</p>
 <a class="target" id="sec-27-2"></a>
 <h2>27.2 覆盖映射在李代数层面</h2>
 <p>设</p>
@@ -93,6 +107,7 @@ T_{e_G}G</div>
 \cong
 \operatorname{Lie}(G).</div>
 <p>所以两个全局拓扑不同的李群可以具有同构的李代数。</p>
+<p>覆盖的每个局部逆都光滑，故在单位元处将两边复合求微分，得到 <span class="tex">d\pi_{e_{\widetilde G}}</span> 的线性逆。它保持括号由第 11.3 节保证。另一方面，核是单位元上方的离散纤维。若 <span class="tex">\widetilde G</span> 连通，固定核中元素 <span class="tex">k</span>，连续映射 <span class="tex">g\mapsto gkg^{-1}</span> 的像在这个离散核内，又包含 <span class="tex">k</span>，只能恒为 <span class="tex">k</span>。所以核还在中心里。这就解释了为什么从单连通群构造其他连通群时会出现离散中心子群。</p>
 <a class="target" id="sec-27-3"></a>
 <h2>27.3 例子</h2>
 <div class="tex">\mathbb R\to S^1,
@@ -102,6 +117,7 @@ t\mapsto e^{it}</div>
 <p>它们的李代数都同构于一维交换李代数</p>
 <div class="tex">\mathbb R.</div>
 <p>这说明李代数只记录李群的局部无穷小结构，不能单独恢复全部全局拓扑。</p>
+<p>取闭路 <span class="tex">c(t)=e^{2\pi it}</span>，<span class="tex">0\le t\le1</span>。从实轴上的零出发，提升曲线为 <span class="tex">2\pi t</span>，终点是 <span class="tex">2\pi</span>。换成绕两圈，终点为 <span class="tex">4\pi</span>。圆上的起点与终点完全相同，实轴上的差值却记录了绕行次数。微分在每一点都可逆，整条闭路提升后是否还闭合，仍要从这个差值判断。</p>
 <hr>
 <a class="target" id="sec-28"></a>
 <h1>28. 李第三定理与单连通积分</h1>
@@ -112,20 +128,25 @@ t\mapsto e^{it}</div>
 <div class="tex">\boxed{
 \text{每个有限维实李代数都可以被某个李群实现}.
 }</div>
+<p>先做一个可以亲自积分的例子。给二维实向量空间指定基 <span class="tex">U,V</span> 和括号 <span class="tex">[U,V]=V</span>。试让第一参数控制第二参数的放大倍数。取底流形 <span class="tex">\mathbb R^2</span>，乘法</p>
+<div class="tex">(s,x)(t,y)=(s+t,x+e^s y).</div>
+<p>结合律要求连续两次放大的倍率相乘，恰由 <span class="tex">e^{s+t}=e^se^t</span> 保证。单位元为 <span class="tex">(0,0)</span>，逆为 <span class="tex">(-s,-e^{-s}x)</span>。左平移微分把单位元坐标基变成 <span class="tex">\partial/\partial s</span>、<span class="tex">e^s\partial/\partial x</span>，括号正好是第二支场。因而这个群实现了所给李代数。一般存在性定理免去了为每张括号表猜乘法的困难。</p>
 <a class="target" id="sec-28-2"></a>
 <h2>28.2 单连通积分的唯一性</h2>
 <p>给定有限维实李代数 <span class="tex">\mathfrak g</span>，存在一个连通单连通李群 <span class="tex">G</span>，使</p>
 <div class="tex">\operatorname{Lie}(G)\cong\mathfrak g.</div>
 <p>这样的连通单连通李群在李群同构意义下唯一。</p>
+<p>若两个连通单连通李群 <span class="tex">G,H</span> 的李代数之间给了同构 <span class="tex">\varphi</span>，下一节的积分定理可分别用于 <span class="tex">\varphi</span> 和 <span class="tex">\varphi^{-1}</span>，得到 <span class="tex">\Phi:G\to H</span> 和 <span class="tex">\Psi:H\to G</span>。复合同态 <span class="tex">\Psi\circ\Phi</span> 在 <span class="tex">e_G</span> 的微分是恒等，与群恒等映射有同一个微分。由唯一性它们相等，反序同理。这个论证说明，唯一性指可以构造出互逆的光滑群同态，并没有要求两个底层集合相同。</p>
 <a class="target" id="sec-28-3"></a>
 <h2>28.3 李代数同态的积分</h2>
-<p>若 <span class="tex">G</span> 是连通单连通李群，<span class="tex">H</span> 是李群，并给定李代数同态</p>
+<p>若 <span class="tex">G</span> 是连通单连通李群，<span class="tex">H</span> 是李群，令 <span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>、<span class="tex">\mathfrak h=\operatorname{Lie}(H)</span>，并给定李代数同态</p>
 <div class="tex">\varphi:\mathfrak g\to\mathfrak h,</div>
 <p>则存在唯一李群同态</p>
 <div class="tex">\Phi:G\to H</div>
 <p>使</p>
 <div class="tex">d\Phi_{e_G}=\varphi.</div>
 <p>单连通条件在这里非常重要。</p>
+<p>把两个圆群的单位元切向量都用 <span class="tex">t\mapsto e^{itu}</span> 的初速度表示。由于括号为零，任意 <span class="tex">u\mapsto cu</span> 都是实李代数同态。若它来自圆群同态，自然性迫使 <span class="tex">\Phi(e^{it})=e^{ict}</span>。取 <span class="tex">t</span> 和 <span class="tex">t+2\pi</span>，必须有 <span class="tex">e^{2\pi ic}=1</span>，即 <span class="tex">c\in\mathbb Z</span>。反过来整数 <span class="tex">c</span> 给出 <span class="tex">z\mapsto z^c</span>。取 <span class="tex">c=1/2</span>，从实轴出发的同态毫无问题，在圆上却会把同一点同时送到 <span class="tex">1</span> 和 <span class="tex">-1</span>。障碍在源群的周期。</p>
 <hr>
 <a class="target" id="sec-29"></a>
 <h1>29. 阿贝尔李群与阿贝尔李代数</h1>
@@ -134,10 +155,12 @@ t\mapsto e^{it}</div>
 <p>若</p>
 <div class="tex">[X,Y]=0</div>
 <p>对所有 <span class="tex">X,Y\in\mathfrak g</span> 成立，则称 <span class="tex">\mathfrak g</span> 为阿贝尔李代数。</p>
+<p>若所有括号为零，任一线性子空间既是子代数也是理想，任何到另一个阿贝尔李代数的线性映射都保持括号。要判断一个具体矩阵李代数是否阿贝尔，只需检查基矩阵两两交换。所有实对角矩阵当然满足，而由一个非对角矩阵张成的一维空间也满足，所以“矩阵已经是对角形”远强于所需条件。</p>
 <a class="target" id="sec-29-2"></a>
 <h2>29.2 连通阿贝尔李群</h2>
 <p>若 <span class="tex">G</span> 是连通阿贝尔李群，则其李代数是阿贝尔的。</p>
 <p>反过来，如果 <span class="tex">G</span> 连通且其李代数是阿贝尔的，则 <span class="tex">G</span> 本身是阿贝尔李群。</p>
+<p>若群交换，共轭恒等，对 <span class="tex">\operatorname{Ad}</span> 再求微分便得 <span class="tex">\operatorname{ad}_X=0</span>。反之，若括号恒零，局部乘法展开中一切含括号的项都消失，取充分小的对称单位元邻域，其中任意两个元素交换。它们的有限乘积也彼此交换，连通性保证这些乘积穷尽群。缺少连通性时，<span class="tex">O(2)</span> 的李代数只有一维，但将水平轴反射同旋转复合，交换次序会把转角变号。</p>
 <a class="target" id="sec-29-3"></a>
 <h2>29.3 典型结构</h2>
 <p>有限维连通阿贝尔李群在全局上同构于</p>
@@ -145,6 +168,8 @@ t\mapsto e^{it}</div>
 <p>其中</p>
 <div class="tex">\mathbb T^b=(S^1)^b.</div>
 <p>这再次显示：相同维数的阿贝尔李代数不能区分欧氏方向和圆周方向的全局拓扑。</p>
+<p>连通阿贝尔群上，<span class="tex">t\mapsto\exp_G(tX)\exp_G(tY)</span> 满足时间相加律且初速度为 <span class="tex">X+Y</span>，故 <span class="tex">\exp_G</span> 是从加法群到 <span class="tex">G</span> 的同态。它的像开，所以满射，核因局部可逆而离散。由欧氏向量空间离散子群的结构定理，选适当实基可把核写成 <span class="tex">\{0\}^a\times\mathbb Z^b</span>，逐坐标取商便得到正文的分解。</p>
+<p>例如实二维加法群除去零子群仍是平面，除去一条方向的整数平移得到圆柱，除去两条独立方向的整数平移得到环面。对复环面 <span class="tex">\mathbb C/\Lambda</span>，选格基 <span class="tex">\omega_1,\omega_2</span> 后，<span class="tex">[s\omega_1+t\omega_2]\mapsto(e^{2\pi is},e^{2\pi it})</span> 给出实李群同构。若还要保留复结构，仅知道两个圆的乘积就不够了。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-character" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-character">圆群的整数权</option></select>

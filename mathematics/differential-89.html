@@ -74,6 +74,7 @@ N_pM.</div>
 <p>所有法空间 <span class="tex">N_pM</span> 拼成一个 rank <span class="tex">n-m</span> 的光滑实向量丛</p>
 <div class="tex">NM\to M,</div>
 <p>称为法丛。</p>
+<p>在欧氏四维空间中取二维平面 <span class="tex">\iota(u,v)=(u,v,0,0)</span>。点 <span class="tex">p</span> 处的环境向量以 <span class="tex">(a,b,c,d)</span> 表示时，切向投影的代表是 <span class="tex">(a,b,0,0)</span>，法向投影为 <span class="tex">(0,0,c,d)</span>。法空间有两维，挑一支单位法向只读到法向分量的一部分。因此一般余维下，第二基本形式必须保留整支法向量。</p>
 <hr>
 <a class="target" id="sec-90"></a>
 <h1>90. 一般第二基本形式与 Gauss 公式</h1>
@@ -143,6 +144,7 @@ d\iota_p
 \qquad
 u,v\in T_pM.
 }</div>
+<p>为什么投影后不再依赖 <span class="tex">Y</span> 怎样延拓？若两个延拓在子流形上相等，它们的差沿每条子流形曲线恒为零，所以沿切方向的环境协变导数也为零。再把 <span class="tex">Y</span> 换成 <span class="tex">fY</span>，乘积法则多出的 <span class="tex">X(f)d\iota(Y)</span> 完全切向，被法向投影消掉。故法向部分对两个输入都是函数线性的。交换输入取差，无挠性使差等于切向的括号项在法空间的投影，仍为零，得到对称性。</p>
 <hr>
 <a class="target" id="sec-91"></a>
 <h1>91. Shape Operator、法联络与 Weingarten 公式</h1>
@@ -226,6 +228,7 @@ v
 u,v\in T_pM.
 }</div>
 <p>由于第二基本形式对称，<span class="tex">\operatorname{ShapeOperator}_{\xi,p}</span> 关于 <span class="tex">g_p</span> 自伴。</p>
+<p>对恒等式 <span class="tex">\bar g(\xi,d\iota(Y))=0</span> 沿 <span class="tex">X</span> 求导。度量相容性给出两项，一项含法场的切向变化，另一项只留下第二基本形式与 <span class="tex">\xi</span> 的内积。把第一项移到等号另一边，就是形算子定义里负号的来历。若余维大于一，单位法场的导数只保证垂直于它自身，还可能沿另一支法向转动。这部分由法联络记录。</p>
 <hr>
 <a class="target" id="sec-92"></a>
 <h1>92. Gauss 方程</h1>
@@ -275,6 +278,14 @@ R_p(u,v)z,w
 <p>如果环境曲率满足</p>
 <div class="tex">\bar R_{\iota(p)}=0</div>
 <p>对每个 <span class="tex">p\in M</span> 成立，例如 <span class="tex">\bar M</span> 是带标准欧氏度量的欧氏空间，那么 <span class="tex">M</span> 的内蕴曲率完全由第二基本形式的二次组合决定。二维欧氏曲面情形由此得到 Gauss 的 Theorema Egregium。</p>
+<p>在欧氏环境中取 <span class="tex">p</span> 处一对正交单位切向量 <span class="tex">u,v</span>。把 Gauss 方程的四个位置依次选为 <span class="tex">u,v,v,u</span>，得到</p>
+<div class="tex">\begin{aligned}
+g_p(R_p(u,v)v,u)
+={}&amp;\bar g_{\iota(p)}\bigl(\operatorname{SecondFundamentalForm}_p(u,u),
+\operatorname{SecondFundamentalForm}_p(v,v)\bigr)\\
+&amp;-\|\operatorname{SecondFundamentalForm}_p(u,v)\|_{\bar g,\iota(p)}^2 .
+\end{aligned}</div>
+<p>若是超曲面且选主方向，混合项为零，第一项就是两个主曲率的乘积。第 8.2 节的鞍面在原点却使用非主方向，两个对角项都为零，混合项长度为一，仍得到 <span class="tex">-1</span>。这说明为何坐标轴上法曲率都为零也不能断言内在平坦。</p>
 <hr>
 <a class="target" id="sec-93"></a>
 <h1>93. Codazzi 方程</h1>
@@ -334,6 +345,8 @@ d\iota_p(Z_p)
 \left(
 \nabla_Y\operatorname{SecondFundamentalForm}
 \right)(X,Z).</div>
+<p>对沿子流形的切场连续作两次环境协变导数，第一次分为切向与法向。再对切向部分求导，法向投影产生第二基本形式作用在一个协变导数上。再对法向部分求导，法向投影产生法联络导数。交换两个求导方向并减去括号项，无挠性使剩下的修正恰好是对第二基本形式两个输入求导的两项。这就是本节定义中为什么有两个减号。</p>
+<p>取欧氏球面和外法向 <span class="tex">N</span>，第二基本形式为 <span class="tex">-(1/R)gN</span>。度量平行，半径是常数，单位法向的法联络导数为零，所以两侧协变导数都为零，符合 Euclidean 环境的 Codazzi 方程。</p>
 <hr>
 <a class="target" id="sec-94"></a>
 <h1>94. Ricci 方程</h1>
@@ -407,6 +420,10 @@ v
 \operatorname{ShapeOperator}_{\xi,p}.
 }</div>
 <p>Gauss 方程、Codazzi 方程和 Ricci 方程共同给出内蕴曲率、第二基本形式、法联络与环境曲率之间的兼容关系。</p>
+<p>在欧氏环境中，法曲率由两个形算子的交换子控制。若在同一组正交基里两个形算子都对角，则它们可交换。反过来看一个点上的代数算例，在两支正交单位法向上设形算子的矩阵分别为</p>
+<div class="tex">\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\qquad
+\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.</div>
+<p>先后相乘再相减得到 <span class="tex">\begin{pmatrix}0&amp;2\\-2&amp;0\end{pmatrix}</span>。两者各自对称，交换子却斜对称且非零。这组数据可在图像 <span class="tex">(x,y,(x^2-y^2)/2,xy)</span> 的原点用两个竖直单位法向直接算出，因该点一阶高度导数全为零。余维一时只有一个独立法向，任何两个形算子都成比例，这种现象就消失了。</p>
 <a class="target" id="sec-95"></a>
 <h1>95. 平均曲率向量</h1>
 <p>设 <span class="tex">M^m\subset\bar M</span> 是黎曼子流形。固定 <span class="tex">p\in M</span>，取任意 <span class="tex">g_p</span>-正交标准基 <span class="tex">(e_i)_{i=1}^{m}</span>。定义平均曲率向量</p>
@@ -433,6 +450,7 @@ v
 \sum_{i=1}^{m}
 g_p\bigl(A_{N(p)}e_i,e_i\bigr).
 }</div>
+<p>若单位法向改为 <span class="tex">-N</span>，标量平均曲率变号，乘上法向后向量却不变。半径 <span class="tex">R</span> 的圆球面取外法向时，平均曲率向量指向球心，长度为 <span class="tex">1/R</span>。圆柱面有一个主曲率为零，平均曲率向量长度只有 <span class="tex">1/(2R)</span>。这里按定义除以维数，有些资料直接取迹，比较数值时要先核对这一因子。</p>
 <hr>
 <a class="target" id="sec-96"></a>
 <h1>96. 极小子流形</h1>
@@ -442,6 +460,7 @@ g_p\bigl(A_{N(p)}e_i,e_i\bigr).
 }</div>
 <p>在 <span class="tex">M</span> 紧或者变分具有紧支集等足以保证第一变分公式成立的条件下，上述条件等价于：对每一个允许的紧支集法向变分，体积泛函在变分参数 <span class="tex">s=0</span> 处的一阶导数等于零。</p>
 <p>因此“极小”首先表示体积泛函的一阶临界条件，而不是声称该子流形在所有竞争对象中取得全局最小体积。</p>
+<p>在欧氏空间取悬链面参数化 <span class="tex">X(u,v)=(\cosh v\cos u,\cosh v\sin u,v)</span>，<span class="tex">u</span> 在不跨接缝的角度区间内，<span class="tex">v\in\mathbb R</span>。两支偏导向量正交，长度均为 <span class="tex">\cosh v</span>。取单位法向 <span class="tex">(\cos u/\cosh v,\sin u/\cosh v,-\tanh v)</span>，与三个二阶偏导向量配对，依次得到 <span class="tex">-1,0,1</span>。因此主曲率为 <span class="tex">-1/\cosh^2v</span> 和 <span class="tex">1/\cosh^2v</span>，平均曲率处处为零，而 Gauss 曲率处处为负。极小曲面可以明显弯曲。</p>
 <hr>
 <a class="target" id="sec-97"></a>
 <h1>97. 余维为 1 的黎曼子流形</h1>
@@ -472,6 +491,7 @@ A_N(X):=-\bar\nabla_XN.
 :=
 \prod_{i=1}^{n}\kappa_i(p).
 }</div>
+<p>在本节的包含记号中，切空间已经借助 <span class="tex">d\iota_p</span> 与其环境像识别。撤去识别时，<span class="tex">-\bar\nabla_XN</span> 给出的是像中的向量，还需用 <span class="tex">d\iota_p</span> 在像上的逆。若反转法向，所有主曲率同时反号，所以 Gauss–Kronecker 曲率乘以 <span class="tex">(-1)^n</span>。二维时符号不变，三维超曲面则会改变。</p>
 <hr>
 <a class="target" id="sec-98"></a>
 <h1>98. Tubular neighborhood</h1>
@@ -508,6 +528,7 @@ q=
 \operatorname{NormalExponentialMap}(p,\xi).
 }</div>
 <p>这个唯一性只在所选管状邻域 <span class="tex">\mathcal U</span> 中成立；不能据此声称法指数映射在整个法丛上单射。</p>
+<p>取平面内半径 <span class="tex">R</span> 的圆。用极角 <span class="tex">\theta</span> 标记底点，沿外单位法向走有符号距离 <span class="tex">s</span>，像为 <span class="tex">((R+s)\cos\theta,(R+s)\sin\theta)</span>。限制 <span class="tex">|s|&lt;\varepsilon&lt;R</span> 时，先读出到圆心的距离减去 <span class="tex">R</span>，再读出径向单位向量，就唯一恢复 <span class="tex">s</span> 和底点。若让 <span class="tex">s=-R</span>，所有底点都映到圆心。管状邻域必须限制法向位移。对非紧子流形，允许的半径还可能需要随底点改变。</p>
 <a class="target" id="sec-99"></a>
 <h1>99. Fermi 坐标</h1>
 <p>Fermi coordinates 是利用一个子流形及其 normal exponential map 构造的局部坐标。</p>
@@ -526,6 +547,9 @@ y^\alpha\nu_\alpha(p(x))
 <div class="tex">(x^1,\dots,x^m,y^1,\dots,y^{n-m})</div>
 <p>构成环境流形的局部坐标。这些坐标称为相对于 <span class="tex">M</span> 的 Fermi coordinates。</p>
 <p>当 <span class="tex">M</span> 是一条测地线时，这给出常见的“沿测地线方向 + 正交法方向”的 Fermi 坐标。</p>
+<p>在上一节的圆周上改用弧长坐标 <span class="tex">t=R\theta</span>，法方向仍取有符号距离 <span class="tex">s</span>，只取一段不跨接缝的圆弧。分别对参数求导，得到两支正交向量，长度为 <span class="tex">1+s/R</span> 和 <span class="tex">1</span>。故环境平面在这张图中的度量为</p>
+<div class="tex">\bar g=(1+s/R)^2\,dt\otimes dt+ds\otimes ds.</div>
+<p>沿圆周本身 <span class="tex">s=0</span> 时两方向都是单位方向。往外走后，同样的底点弧长增量在外圈上对应更长的一段。曲线的弯曲因此反映在切向度量系数沿法向的一阶变化里。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="shape-operator" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="shape-operator">形算子</option><option value="second-form">第二基本形式</option><option value="curvature">曲率</option></select>

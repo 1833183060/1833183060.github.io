@@ -29,6 +29,7 @@
 <p>则称 <span class="tex">H</span> 为 <span class="tex">G</span> 的<strong>嵌入李子群</strong>。</p>
 <p>若只要求包含映射 <span class="tex">\iota:H\to G</span> 是光滑浸入，而不要求它是拓扑嵌入，则称 <span class="tex">H</span> 为<strong>浸入李子群</strong>。</p>
 <p>后续每个定理会直接写明需要“嵌入李子群”“闭嵌入李子群”还是“浸入李子群”，不设一个统一的省略含义。</p>
+<p>先把三层条件分开。作为子群，只检查乘法、单位元和逆。给子群一套自己的流形结构后，要检验包含映射 <span class="tex">j:H\to G</span> 的微分是否处处单射。要再成为嵌入，还必须检查 <span class="tex">j</span> 的逆从带子空间拓扑的像回到 <span class="tex">H</span> 是否连续。检验最后一条的办法是找一列在环境群中回到单位元附近的点，看它们在子群自己的参数里是否也回来。第 17.2 节会出现参数越走越远而像越来越近的具体序列。</p>
 <a class="target" id="sec-15-2"></a>
 <h2>15.2 李子代数</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是李代数。</p>
@@ -37,13 +38,18 @@
 <p>若满足</p>
 <div class="tex">[X,Y]\in\mathfrak h</div>
 <p>对所有 <span class="tex">X,Y\in\mathfrak h</span> 成立，则称 <span class="tex">\mathfrak h</span> 为 李子代数。</p>
+<p>在实二阶矩阵李代数中，取所有上三角矩阵构成的空间。两个上三角矩阵的乘积仍上三角，所以对交换子封闭。反过来，所有对称矩阵虽然构成线性子空间，却含有 <span class="tex">E_{11}</span> 和 <span class="tex">E_{12}+E_{21}</span>，两者括号为 <span class="tex">E_{12}-E_{21}</span>，不再对称。检验时只需算一组基的全部配对，双线性保证其余输入不会产生新方向。</p>
 <a class="target" id="sec-15-3"></a>
 <h2>15.3 子群诱导子代数</h2>
-<p>若 <span class="tex">H</span> 是 <span class="tex">G</span> 的 李子群，则</p>
+<p>设 <span class="tex">H</span> 是 <span class="tex">G</span> 的浸入李子群，<span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>。经包含映射在 <span class="tex">e_H</span> 处的微分识别后，</p>
 <div class="tex">T_{e_H}H\subseteq T_{e_G}G</div>
 <p>并且</p>
 <div class="tex">\mathfrak h:=T_{e_H}H</div>
 <p>是 <span class="tex">\mathfrak g</span> 的 李子代数。</p>
+<p>准确地说，取浸入李子群的包含映射 <span class="tex">j:H\to G</span>，则 <span class="tex">dj_{e_H}:T_{e_H}H\to T_{e_G}G</span> 是单射。正文的包含号表示把定义域用这个映射送到其像。由第 11.3 节，</p>
+<div class="tex">[dj_{e_H}(u),dj_{e_H}(v)]_{\operatorname{Lie}(G)}
+=dj_{e_H}([u,v]_{\operatorname{Lie}(H)}).</div>
+<p>右边仍属于像，所以封闭性成立。这一步只用浸入和群同态，尚未使用子空间拓扑。</p>
 <hr>
 <a class="target" id="sec-16"></a>
 <h1>16. 闭子群定理</h1>
@@ -52,6 +58,7 @@
 <p>设 <span class="tex">G</span> 是有限维李群，<span class="tex">H\subseteq G</span> 是一个在 <span class="tex">G</span> 中闭的子群。</p>
 <p>则存在唯一的光滑流形结构，使 <span class="tex">H</span> 成为 <span class="tex">G</span> 的嵌入 李子群。</p>
 <p>这就是闭子群定理。</p>
+<p>例如 <span class="tex">O(n)</span> 是连续映射 <span class="tex">A\mapsto A^TA</span> 在单位矩阵上的原像，因而在 <span class="tex">GL(n,\mathbb R)</span> 中闭，且乘法、逆运算均保持正交性。闭子群定理立即保证它是嵌入子流形。若再问有多少维，需继续计算。上述映射取值于对称矩阵空间，在 <span class="tex">I</span> 处沿 <span class="tex">I+tX</span> 求导得 <span class="tex">X^T+X</span>。任意对称矩阵 <span class="tex">S</span> 都可由 <span class="tex">X=S/2</span> 产生，故秩为 <span class="tex">n(n+1)/2</span>。核维数为 <span class="tex">n(n-1)/2</span>，左平移把这个维数带到每一点。</p>
 <a class="target" id="sec-16-2"></a>
 <h2>16.2 意义</h2>
 <p>它说明在有限维李群中：</p>
@@ -61,18 +68,21 @@
 \text{自动具有 李子群结构}.
 }</div>
 <p>这是一条非常强的结果。</p>
+<p>在加法群 <span class="tex">\mathbb R</span> 中，整数子群 <span class="tex">\mathbb Z</span> 是闭集，每个整数附近取半径小于 <span class="tex">1/2</span> 的区间即可隔开，故它是零维嵌入李子群。相反，有理数子群 <span class="tex">\mathbb Q</span> 在实轴中稠密。带子空间拓扑时单点不开，不能是零维流形，又因为每个非空开区间都不可数，不能是正维流形。若改给它离散拓扑，包含映射是单射浸入，却不再是嵌入。这解释了为什么定理必须说清楚拓扑。</p>
 <hr>
 <a class="target" id="sec-17"></a>
 <h1>17. 从 李子代数积分出 李子群</h1>
 <a class="target" id="sec-17-1"></a>
 <h2>17.1 存在性</h2>
-<p>设 <span class="tex">G</span> 是李群，</p>
+<p>设 <span class="tex">G</span> 是李群，<span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，</p>
 <div class="tex">\mathfrak h\subseteq\mathfrak g</div>
 <p>是 李子代数。</p>
 <p>则存在唯一的<strong>连通浸入 李子群</strong></p>
 <div class="tex">H\subseteq G</div>
 <p>使</p>
 <div class="tex">\operatorname{Lie}(H)=\mathfrak h.</div>
+<p>把给定的子代数 <span class="tex">\mathfrak h\subseteq T_{e_G}G</span> 搬到每点，令 <span class="tex">D_g=d(L_g)_{e_G}(\mathfrak h)</span>。选 <span class="tex">\mathfrak h</span> 的一组基，左移后给出这个分布的光滑标架。基场的括号仍在分布中，对带函数系数的场再用乘积法则，附加项仍是这些基场的倍数。由 Frobenius 定理，它有经过 <span class="tex">e_G</span> 的极大连通积分叶 <span class="tex">H</span>。</p>
+<p>每个左平移都保持分布。若 <span class="tex">h\in H</span>，<span class="tex">L_h</span> 把 <span class="tex">H</span> 送到经过 <span class="tex">h</span> 的极大叶，仍是 <span class="tex">H</span>。于是 <span class="tex">hH=H</span>，从中同时得到乘法封闭和 <span class="tex">h^{-1}\in H</span>。利用积分叶上的适配坐标，群运算限制为光滑映射。任何具有该李代数的连通浸入子群都在这张叶中，维数相同使它成为开子群，连通性再迫使二者相等。</p>
 <a class="target" id="sec-17-2"></a>
 <h2>17.2 为什么只保证浸入而不一定闭嵌入</h2>
 <p>一个 李子代数对应的连通子群可能在 <span class="tex">G</span> 中不是闭集。</p>
@@ -83,6 +93,12 @@
 \not\Rightarrow
 \text{闭嵌入子群}.
 }</div>
+<p>取 <span class="tex">G=\mathbb R^2/\mathbb Z^2</span>，即把平面坐标分别模一，在单位正方形中粘合两对对边。固定无理数 <span class="tex">\alpha</span>，令 <span class="tex">\gamma(t)=[(t,\alpha t)]</span>。若 <span class="tex">\gamma(t)</span> 为单位元，<span class="tex">t</span> 和 <span class="tex">\alpha t</span> 必须都是整数，故 <span class="tex">t=0</span>。商映射局部为微分同胚，速度在局部提升中为 <span class="tex">(1,\alpha)</span>，故这是单射浸入。</p>
+<p>为什么像稠密？把 <span class="tex">0,\alpha,\ldots,N\alpha</span> 的小数部分放入 <span class="tex">N</span> 个等长小格，有两个落入同一格。相减并适当取反，得到整数 <span class="tex">q\ne0</span> 使 <span class="tex">q\alpha</span> 模一的代表 <span class="tex">\delta</span> 满足 <span class="tex">0&lt;\delta&lt;1/N</span>。整数倍 <span class="tex">0,\delta,\ldots,\lfloor1/\delta\rfloor\delta</span> 已能以小于 <span class="tex">1/N</span> 的误差靠近每个纵坐标。给定横坐标 <span class="tex">x</span>，取 <span class="tex">t=x+kq</span>，横坐标不变，纵坐标按 <span class="tex">\delta</span> 逐次推进。因此像稠密。横坐标为零时纵坐标只有可数多种，所以像不等于整个环面。</p>
+<p>当 <span class="tex">N</span> 趋于无穷，这样选出的 <span class="tex">|q|</span> 必须趋于无穷，否则有限多个非零余数会有正下界。于是 <span class="tex">\gamma(q)</span> 趋于单位元，而参数不趋于零。逆映射不连续，这条子群不能嵌入。</p>
+<div class="diagram"><img src="figures/dialogue-f21e1c6719740820.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 380 222&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;380&quot; height=&quot;222&quot; rx=&quot;10&quot; fill=&quot;#f8fafc&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#22354b&quot;&gt;&lt;text x=&quot;95&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;参数从 0 到 2&lt;/text&gt;&lt;path d=&quot;M20 196h150v-150h-150Z&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;text x=&quot;13&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;170&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;10&quot; y=&quot;51&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M20.00 196.00L126.07 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M126.07 196.00L170.00 133.87&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M20.00 133.87L82.13 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M82.13 196.00L170.00 71.74&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;circle cx=&quot;20&quot; cy=&quot;196&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;circle cx=&quot;170&quot; cy=&quot;71.73593128807146&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;text x=&quot;285&quot; y=&quot;25&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;参数从 0 到 9&lt;/text&gt;&lt;path d=&quot;M210 196h150v-150h-150Z&quot; fill=&quot;none&quot; stroke=&quot;#8496aa&quot; stroke-width=&quot;1.2&quot; /&gt;&lt;text x=&quot;203&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;0&lt;/text&gt;&lt;text x=&quot;360&quot; y=&quot;211&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;51&quot; text-anchor=&quot;middle&quot; fill=&quot;#22354b&quot;&gt;1&lt;/text&gt;&lt;path d=&quot;M210.00 196.00L316.07 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M316.07 196.00L360.00 133.87&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M210.00 133.87L272.13 46.00&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M272.13 196.00L360.00 71.74&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2&quot; /&gt;&lt;path d=&quot;M210.00 71.74L228.20 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M228.20 196.00L334.26 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M334.26 196.00L360.00 159.60&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 159.60L290.33 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M290.33 196.00L360.00 97.47&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 97.47L246.40 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M246.40 196.00L352.46 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M352.46 196.00L360.00 185.34&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 185.34L308.53 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M308.53 196.00L360.00 123.21&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 123.21L264.59 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M264.59 196.00L360.00 61.08&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 61.08L220.66 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M220.66 196.00L326.73 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M326.73 196.00L360.00 148.94&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M210.00 148.94L282.79 46.00&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;path d=&quot;M282.79 196.00L360.00 86.81&quot; fill=&quot;none&quot; stroke=&quot;#2756b0&quot; stroke-width=&quot;1.45&quot; /&gt;&lt;circle cx=&quot;210&quot; cy=&quot;196&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;circle cx=&quot;360&quot; cy=&quot;86.81169079632146&quot; r=&quot;3.2&quot; fill=&quot;#ae460b&quot;/&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 2　把 <span class="tex">\alpha=\sqrt2</span> 的直线画在单位正方形中。右边出界后从左边继续，上边出界后从下边继续。右图把左图的绿色轨迹延长到参数九。图只显示有限段，稠密性由上面的论证保证。</p>
 <hr>
 <a class="target" id="sec-18"></a>
 <h1>18. 正规子群与理想</h1>
@@ -91,6 +107,7 @@
 <p>李子群 <span class="tex">N\subseteq G</span> 称为正规，如果</p>
 <div class="tex">gNg^{-1}=N</div>
 <p>对所有 <span class="tex">g\in G</span> 成立。</p>
+<p>在保向仿射群 <span class="tex">G</span> 中，平移子群 <span class="tex">N=\{(1,t):t\in\mathbb R\}</span> 经 <span class="tex">(a,b)</span> 共轭后成为 <span class="tex">(1,at)</span> 的全体，仍等于 <span class="tex">N</span>。而纯伸缩子群中的 <span class="tex">(2,0)</span> 被 <span class="tex">(1,1)</span> 共轭后变成 <span class="tex">(2,-1)</span>，离开纯伸缩子群。用几何语言说，所有平移换了原点仍是平移，固定某个特定中心的伸缩换了中心便可能离开原来的集合。</p>
 <a class="target" id="sec-18-2"></a>
 <h2>18.2 李代数中的理想</h2>
 <p>设 <span class="tex">\mathfrak g</span> 是李代数，<span class="tex">\mathfrak n\subseteq\mathfrak g</span> 是李子代数。</p>
@@ -104,12 +121,15 @@
 <p>符号</p>
 <div class="tex">\mathfrak n\triangleleft\mathfrak g</div>
 <p>表示“<span class="tex">\mathfrak n</span> 是 <span class="tex">\mathfrak g</span> 的理想”；这里该符号是对这一完整关系的名称，而不是省略某个未写出的条件。</p>
+<p>在有基 <span class="tex">U,V</span> 且 <span class="tex">[U,V]=V</span> 的二维实李代数中，<span class="tex">\mathbb RU</span> 和 <span class="tex">\mathbb RV</span> 都是一维子代数，因为同一方向的两个向量括号为零。检验理想时另一栏允许取整个代数中的元素。<span class="tex">[V,U]=-V</span> 不在 <span class="tex">\mathbb RU</span> 中，而 <span class="tex">[aU+bV,cV]=acV</span> 总在 <span class="tex">\mathbb RV</span> 中。这与上一节两种子群的表现对应。</p>
 <a class="target" id="sec-18-3"></a>
 <h2>18.3 正规子群诱导理想</h2>
-<p>若 <span class="tex">N</span> 是 <span class="tex">G</span> 的正规 李子群，则</p>
-<div class="tex">\mathfrak n=T_eN</div>
+<p>若 <span class="tex">N</span> 是 <span class="tex">G</span> 的正规李子群，<span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，则</p>
+<div class="tex">\mathfrak n=dj_{e_N}(T_{e_N}N),\qquad j:N\hookrightarrow G</div>
 <p>是 <span class="tex">\mathfrak g</span> 的理想。</p>
-<p>这是“正规子群 <span class="tex">\leftrightarrow</span> 理想”对应关系的无穷小版本。</p>
+<p>这是“正规子群 <span class="tex">\leftrightarrow</span> 理想”对应关系中从群到代数的方向。</p>
+<p>先对闭正规子群说明证明。用包含映射 <span class="tex">j:N\hookrightarrow G</span> 的微分 <span class="tex">dj_{e_N}</span> 把 <span class="tex">\operatorname{Lie}(N)</span> 表示为 <span class="tex">T_{e_G}G</span> 中的子空间。因共轭保持 <span class="tex">N</span>，对 <span class="tex">N</span> 内经过单位元的曲线求导得 <span class="tex">\operatorname{Ad}_g</span> 保持这个子空间。取 <span class="tex">g=\exp_G(tX)</span>，再对 <span class="tex">t</span> 在零处求导，得到 <span class="tex">[X,Y]\in\operatorname{Lie}(N)</span>。对浸入正规子群也可用同样的论证，需用浸入李子群的初始子流形性质保证共轭限制为光滑映射。</p>
+<p>反向推断要留意连通性。离散子群的李代数全为零，零当然是理想，但离散子群未必正规。例如在仿射群里只取整数平移，倍率 <span class="tex">1/2</span> 的共轭就会把平移一格送到平移半格。</p>
 <hr>
 <a class="target" id="sec-19"></a>
 <h1>19. 商李群与商 李代数</h1>
@@ -123,9 +143,12 @@
 <div class="tex">\pi:G\to G/N,
 \qquad
 \pi(g)=gN.</div>
+<p>若代表改成 <span class="tex">gn_1,hn_2</span>，其中 <span class="tex">n_1,n_2\in N</span>，则</p>
+<div class="tex">(gn_1)(hn_2)=gh(h^{-1}n_1h)n_2\in ghN.</div>
+<p>正规性保证乘法不依赖代表。闭性另有作用。若商空间是 Hausdorff 空间，单位元单点必闭，它在连续投影下的原像正是 <span class="tex">N</span>。第 17.2 节的稠密真子群虽然在交换群中自动正规，商却不能成为通常意义的李群。</p>
 <a class="target" id="sec-19-2"></a>
 <h2>19.2 商 李代数</h2>
-<p>令</p>
+<p>沿用闭正规子群 <span class="tex">N\subseteq G</span>，取 <span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，经包含映射在 <span class="tex">e_N</span> 处的微分把 <span class="tex">\operatorname{Lie}(N)</span> 视为其中的子空间。令</p>
 <div class="tex">\mathfrak n=\operatorname{Lie}(N).</div>
 <p>则</p>
 <div class="tex">\boxed{
@@ -138,6 +161,7 @@
 =
 [X,Y]+\mathfrak n.</div>
 <p>理想条件保证该定义与代表元选择无关。</p>
+<p>将 <span class="tex">X,Y</span> 换成 <span class="tex">X+U,Y+V</span>，其中 <span class="tex">U,V\in\mathfrak n</span>。括号之差为 <span class="tex">[X,V]+[U,Y]+[U,V]</span>，三项全在理想中。商映射 <span class="tex">\pi</span> 是浸没，<span class="tex">d\pi_{e_G}</span> 满射，核为单位元纤维 <span class="tex">N</span> 的切空间，按包含微分视作 <span class="tex">\mathfrak n</span>。因此具体同构为 <span class="tex">X+\mathfrak n\mapsto d\pi_{e_G}(X)</span>。在仿射群除去全部平移的例子里，群映射为 <span class="tex">(a,b)\mapsto a</span>，微分在相应坐标中为 <span class="tex">(u,v)\mapsto u</span>，确实只遗忘了平移方向。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-rotations" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-rotations">一参数子群与旋转生成元</option></select>

@@ -25,8 +25,8 @@
 <div class="tex">\iota:\mathbb C\to\mathbb R^2,
 \qquad
 \iota(x+iy)=(x,y).</div>
-<p>这个映射是双射。因此在需要使用实坐标时，本文件通过 <span class="tex">\iota</span> 把复数 <span class="tex">z=x+iy</span> 的坐标记为 <span class="tex">(x,y)</span>。</p>
-<p>这里首先只是<strong>集合之间的双射</strong>。以后当讨论向量空间结构、流形点或切向量时，会分别说明正在使用哪一种结构，不能仅凭 <span class="tex">\mathbb C\cong\mathbb R^2</span> 就把不同类型的对象混为一谈。</p>
+<p>这个映射是双射。因此，当需要使用实坐标时，我们就通过 <span class="tex">\iota</span> 把复数 <span class="tex">z=x+iy</span> 的坐标记为 <span class="tex">(x,y)</span>。</p>
+<p>这里暂时只把 <span class="tex">\iota</span> 看作<strong>集合之间的双射</strong>。以后讨论向量空间结构、流形上的点或切向量时，我们会分别说明所用的结构。不能仅凭 <span class="tex">\mathbb C\cong\mathbb R^2</span> 就把不同类型的对象混为一谈。</p>
 <p>复数乘法为</p>
 <div class="tex">(x+iy)(u+iv)=(xu-yv)+i(xv+yu).</div>
 <a class="target" id="sec-1-1-2"></a>
@@ -47,10 +47,10 @@
 <div class="tex">\mathbb R\hookrightarrow\mathbb C,
 \qquad
 a\mapsto a+0i,</div>
-<p>把标量域限制为 <span class="tex">\mathbb R</span>。也就是说，实数 <span class="tex">a\in\mathbb R</span> 对 <span class="tex">z\in\mathbb C</span> 的标量作用仍定义为普通复数乘法 <span class="tex">az</span>。这样得到 <span class="tex">\mathbb C</span> 的实向量空间结构。</p>
+<p>把标量域限制为 <span class="tex">\mathbb R</span>。也就是说，对实数 <span class="tex">a\in\mathbb R</span> 和复数 <span class="tex">z\in\mathbb C</span>，标量乘法 <span class="tex">az</span> 仍按通常的复数乘法计算。这样就得到了 <span class="tex">\mathbb C</span> 的实向量空间结构。</p>
 <p>在这个实向量空间中，</p>
 <div class="tex">\{1,i\}</div>
-<p>是实基，因为每个 <span class="tex">z=x+iy</span> 唯一写成</p>
+<p>是一组实基，因为每个复数 <span class="tex">z=x+iy</span> 都能唯一地写成</p>
 <div class="tex">z=x\cdot1+y\cdot i,
 \qquad
 x,y\in\mathbb R.</div>
@@ -60,16 +60,16 @@ x,y\in\mathbb R.</div>
 }</div>
 <a class="target" id="sec-1-2-1"></a>
 <h2>1.2.1 复数乘以 <span class="tex">i</span> 的实线性代数模型</h2>
-<p>本节只讨论模型实向量空间 <span class="tex">\mathbb R^2</span>。</p>
+<p>本节只讨论实向量空间 <span class="tex">\mathbb R^2</span> 这一模型。</p>
 <p>定义实线性映射</p>
 <div class="tex">\boxed{
 J_{\mathrm{model}}:\mathbb R^2\to\mathbb R^2,
 \qquad
 J_{\mathrm{model}}(a,b)=(-b,a).
 }</div>
-<p>第 1.1.1 节定义的实线性同构</p>
+<p>第 1.1.1 节定义的映射</p>
 <div class="tex">\iota:\mathbb C\to\mathbb R^2</div>
-<p>满足：对每个 <span class="tex">z=a+ib\in\mathbb C</span>，</p>
+<p>是实线性同构。对每个 <span class="tex">z=a+ib\in\mathbb C</span>，都有</p>
 <div class="tex">\begin{aligned}
 \iota(iz)
 &amp;=
@@ -95,7 +95,7 @@ J_{\mathrm{model}}^2
 =
 -I_{\mathbb R^2}.
 }</div>
-<p>这里的 <span class="tex">J_{\mathrm{model}}</span> 是固定向量空间 <span class="tex">\mathbb R^2</span> 上的线性映射。第 21 讲将另外定义每个点 <span class="tex">q\in\mathbb C^n</span> 的切空间上的标准复结构</p>
+<p>这里的 <span class="tex">J_{\mathrm{model}}</span> 定义在固定的实向量空间 <span class="tex">\mathbb R^2</span> 上，是一个线性映射。到了第 21 讲，我们还会在每一点 <span class="tex">q\in\mathbb C^n</span> 的切空间上定义标准复结构</p>
 <div class="tex">(J_0^{(n)})_q:
 T_q\mathbb C^n\to T_q\mathbb C^n.</div>
 <p>这两个对象不是同一个映射。</p>
@@ -109,18 +109,18 @@ T_q\mathbb C^n\to T_q\mathbb C^n.</div>
 <p>其中 <span class="tex">u,v</span> 是实值函数。</p>
 <p>令</p>
 <div class="tex">\widetilde U=\iota(U)\subseteq\mathbb R^2.</div>
-<p>通过前面定义的双射 <span class="tex">\iota</span>，定义实坐标表示</p>
+<p>利用前面定义的双射 <span class="tex">\iota</span>，我们定义 <span class="tex">f</span> 的实坐标表示</p>
 <div class="tex">\widetilde f
 =
 \iota\circ f\circ\iota^{-1}:\widetilde U\to\mathbb R^2.</div>
 <p>于是</p>
 <div class="tex">\widetilde f(x,y)=(u(x,y),v(x,y)).</div>
-<p>所以后文说“把复函数写成实二维映射”时，严格含义就是使用上述共轭坐标表示 <span class="tex">\widetilde f=\iota\circ f\circ\iota^{-1}</span>。</p>
+<p>因此，后文所说的“把复函数写成实二维映射”，严格地说，就是采用上述共轭坐标表示 <span class="tex">\widetilde f=\iota\circ f\circ\iota^{-1}</span>。</p>
 <a class="target" id="sec-1-4-1"></a>
 <h2>1.4.1 实可微的严格定义</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span>，取 <span class="tex">U</span> 的内点 <span class="tex">p</span>，并设</p>
 <div class="tex">f:U\to\mathbb C.</div>
-<p>在定义域和值域中都使用第 1.1.2 节通过限制标量域得到的实向量空间结构。若存在实线性映射</p>
+<p>无论是输入还是输出，我们都把 <span class="tex">\mathbb C</span> 看作实向量空间，沿用第 1.1.2 节中通过限制标量域得到的结构。若存在实线性映射</p>
 <div class="tex">L:\mathbb C\to\mathbb C</div>
 <p>满足</p>
 <div class="tex">\boxed{
@@ -133,7 +133,7 @@ T_q\mathbb C^n\to T_q\mathbb C^n.</div>
 =
 0,
 }</div>
-<p>则称 <span class="tex">f</span> 在 <span class="tex">p</span> 处实可微，并定义其实微分为</p>
+<p>则称 <span class="tex">f</span> 在 <span class="tex">p</span> 处实可微，并将 <span class="tex">f</span> 在 <span class="tex">p</span> 处的实微分定义为</p>
 <div class="tex">\boxed{
 Df_p:=L.
 }</div>
@@ -142,6 +142,7 @@ Df_p:=L.
 <h2>1.4.2 复可微的严格定义</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span>，取 <span class="tex">U</span> 的内点 <span class="tex">p</span>，并设</p>
 <div class="tex">f:U\to\mathbb C.</div>
+<p><strong>怎样才算预报得准？</strong> 无论小箭头指向哪个方向，我们都想用同一个复数 <span class="tex">a</span> 来预报函数值的变化。具体来说，给定增量 <span class="tex">h</span>，我们用 <span class="tex">ah</span> 来近似 <span class="tex">f(p+h)-f(p)</span>。如果只要求误差趋于零，这个条件就太宽松了。只要 <span class="tex">f</span> 在 <span class="tex">p</span> 处连续，取 <span class="tex">a=0</span> 就行了。我们还要用箭头本身的长度来衡量误差。先来看差商。</p>
 <p>如果复数极限</p>
 <div class="tex">\boxed{
 f'(p)
@@ -154,18 +155,18 @@ f'(p)
 <div class="tex">r(h)
 :=
 f(p+h)-f(p)-ah.</div>
-<p>导数极限存在等价于</p>
-<div class="tex">\lim_{\substack{h\to0\\p+h\in U}}
+<p>差商趋于 <span class="tex">a</span> 与下式等价。</p>
+<div class="tex">\lim_{\substack{h\to0\\h\ne0,\ p+h\in U}}
 \frac{|r(h)|}{|h|}
-=
-0.</div>
+=\lim_{\substack{h\to0\\h\ne0,\ p+h\in U}}
+\left|\frac{f(p+h)-f(p)}{h}-a\right|=0.</div>
 <p>因此</p>
 <div class="tex">f(p+h)=f(p)+ah+r(h).</div>
 <p>若同时把 <span class="tex">\mathbb C</span> 当作实向量空间，则实线性映射</p>
 <div class="tex">L_a:\mathbb C\to\mathbb C,
 \qquad
 L_a(h):=ah</div>
-<p>满足第 1.4.1 节的实可微定义，所以复可微必推出实可微，并且其实微分为</p>
+<p>满足第 1.4.1 节定义中的极限条件。因此，若 <span class="tex">f</span> 在 <span class="tex">p</span> 处复可微，则它在该点也实可微，且实微分为</p>
 <div class="tex">\boxed{
 Df_p=L_a.
 }</div>
@@ -201,7 +202,7 @@ aL(h)+biL(h)\\
 <div class="tex">c:=L(1)\in\mathbb C.</div>
 <p>对任意 <span class="tex">h\in\mathbb C</span>，</p>
 <div class="tex">L(h)=L(h\cdot1)=hL(1)=ch.</div>
-<p>因此任意复线性映射 <span class="tex">\mathbb C\to\mathbb C</span> 唯一具有形式</p>
+<p>因此，任意复线性映射 <span class="tex">\mathbb C\to\mathbb C</span> 都可以唯一地写成</p>
 <div class="tex">L(h)=ch.</div>
 <p>结合第 1.4.1--1.4.2 节可得：设 <span class="tex">U\subseteq\mathbb C</span>，<span class="tex">p</span> 是 <span class="tex">U</span> 的内点，并设 <span class="tex">f:U\to\mathbb C</span>。则</p>
 <div class="tex">\boxed{
@@ -209,14 +210,42 @@ f\text{ 在 }p\text{ 处复可微}
 \iff
 f\text{ 在 }p\text{ 处实可微且 }Df_p\text{ 复线性}.
 }</div>
+<p><strong>从两个基向量看这个判据。</strong> 当 <span class="tex">f</span> 在 <span class="tex">p</span> 处实可微时，就有一个实线性映射 <span class="tex">L:\mathbb C\to\mathbb C</span> 作一阶近似。设 <span class="tex">L(1)=a</span>，<span class="tex">L(i)=b</span>。把 <span class="tex">h=x+iy</span> 拆开，就有 <span class="tex">L(h)=xa+yb</span>。对所有 <span class="tex">h</span> 都有 <span class="tex">L(h)=ah</span> 的充要条件是 <span class="tex">b=ia</span>。也就是说，若 <span class="tex">L</span> 是复线性的，只要知道向右的单位箭头被映到哪里，就能确定向上的单位箭头被映到哪里。一般的 <span class="tex">2\times 2</span> 实矩阵有四个实参数，这里只剩下 <span class="tex">a</span> 的实部和虚部。</p>
+<p><strong>换一个变形试试。</strong> 令 <span class="tex">T(x+iy)=2x+iy</span>。坐标轴仍然垂直，这能说明它有复导数吗？沿实轴的差商为 <span class="tex">2</span>，沿虚轴为 <span class="tex">1</span>。再看对角线方向 <span class="tex">1+i</span> 和 <span class="tex">-1+i</span>，像向量的点积为 <span class="tex">-4+1=-3</span>。可见，变换保留了坐标轴之间的直角，却未必保留其他直角。</p>
+<a class="target" id="sec-1-0-2"></a>
 <a class="target" id="sec-1-6-1"></a>
 <h2>1.6.1 例子：<span class="tex">f(z)=z^2</span></h2>
-<p>在非零点 <span class="tex">p=1+2i</span>，</p>
+<p>先在纸上画一个点 <span class="tex">p=1+i</span>。以这个点为共同起点，向右、向上各画一支长度为 <span class="tex">0.01</span> 的箭头。现在把纸上每个点 <span class="tex">z</span> 都送到 <span class="tex">f(z)=z^2</span>。先别求导，猜一猜，像平面上的两支箭头还垂直吗？</p>
+<p><strong>先认清在算哪支箭头。</strong> 用 <span class="tex">x+iy</span> 表示实平面上的点 <span class="tex">(x,y)</span>，其中 <span class="tex">i^2=-1</span>。增量 <span class="tex">h</span> 也可以用复数表示。要算出像平面上的箭头，就用终点的像 <span class="tex">f(p+h)</span> 减去起点的像 <span class="tex">f(p)=2i</span>。所以</p>
 <div class="tex">f(p+h)-f(p)=2ph+h^2.</div>
+<p>把两支箭头所对应的增量分别代入，得到</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原增量 <span class="tex">h</span></th>
+<th>实际的像增量</th>
+<th>只保留 <span class="tex">2ph</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0.01</span></td>
+<td><span class="tex">0.0201+0.02i</span></td>
+<td><span class="tex">0.02+0.02i</span></td>
+</tr>
+<tr>
+<td><span class="tex">0.01i</span></td>
+<td><span class="tex">-0.0201+0.02i</span></td>
+<td><span class="tex">-0.02+0.02i</span></td>
+</tr>
+</tbody></table></div>
+<p>第二列给出了两个实际的像增量，它们的点积是 <span class="tex">-0.0201^2+0.02^2</span>，并不为零。最后一列中两个向量的点积却恰好为零。我们常说的“保角”是哪一列的性质？是最后一列。这里说的角，是两条曲线在交点处的<strong>切向量</strong>所成的角。有限长的弦还会受到曲线弯曲的影响。</p>
+<p><strong>为什么最后一列可以用一个复数概括？</strong> 把非零复数 <span class="tex">A</span> 写成 <span class="tex">\rho(\cos\theta+i\sin\theta)</span>，其中 <span class="tex">\rho=|A|&gt;0</span>。由三角函数的加法公式可知，把非零向量 <span class="tex">h</span> 乘以 <span class="tex">A</span> 后，长度变为原来的 <span class="tex">\rho</span> 倍，方向角增加 <span class="tex">\theta</span>。在这个例子里 <span class="tex">A=2+2i</span>，各个方向的向量都伸长到原来的 <span class="tex">2\sqrt2</span> 倍，并逆时针旋转 <span class="tex">45^\circ</span>。</p>
+<p>上面的恒等式对任意 <span class="tex">p\in\mathbb C</span> 成立。一阶近似的误差比是 <span class="tex">|h^2|/|h|=|h|</span>，跟方向完全无关。把起点换成 <span class="tex">p=1+2i</span>，仍有 <span class="tex">f(p+h)-f(p)=2ph+h^2</span>。</p>
 <p>所以</p>
 <div class="tex">Df_p(h)=2ph,</div>
 <p>并且</p>
 <div class="tex">f'(p)=2p=2+4i.</div>
+<p>最后回到 <span class="tex">z^2</span>，把起点换成 <span class="tex">0</span>。这次 <span class="tex">A=0</span>，所有箭头的一阶像都是零向量，根本谈不上它们的夹角。真正决定方向的是二次项。从原点分别沿正实轴和正虚轴出发，对应的像点就分别沿正实轴和负实轴移动。请记住这个点。第 10 讲我们会数一数，原点附近的每个值有几个原像。</p>
 <a class="target" id="sec-1-6-2"></a>
 <h2>1.6.2 反例：<span class="tex">f(z)=\bar z</span></h2>
 <p>函数 <span class="tex">f(z)=\bar z</span> 作为实映射处处实可微，且</p>
@@ -225,7 +254,7 @@ f\text{ 在 }p\text{ 处实可微且 }Df_p\text{ 复线性}.
 <div class="tex">Df_p(ih)=\overline{ih}=-i\bar h</div>
 <p>而</p>
 <div class="tex">iDf_p(h)=i\bar h.</div>
-<p>二者一般不等，因此 <span class="tex">Df_p</span> 不是复线性的，因此 <span class="tex">f</span> 在任何点都不复可微。特别在 <span class="tex">0</span> 处，沿实方向与虚方向的差商分别为 <span class="tex">1</span> 和 <span class="tex">-1</span>，所以复导数不存在。</p>
+<p>二者一般不等，因此 <span class="tex">Df_p</span> 不是复线性的，故 <span class="tex">f</span> 在任何点都不复可微。特别在 <span class="tex">0</span> 处，沿实方向与虚方向的差商分别为 <span class="tex">1</span> 和 <span class="tex">-1</span>，所以复导数不存在。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-cr" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-cr">复导数为什么与方向无关</option><option value="complex">复函数映射</option></select>

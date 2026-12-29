@@ -24,12 +24,14 @@
 <p>这里有一个重要事实：<strong>把 <span class="tex">\mathbb C^2</span> 看成实四维空间时，这四个周期向量在实数意义下线性独立。</strong> 所以它们的整数线性组合确实形成一个离散的格子 <span class="tex">\Lambda</span>。把相差格点的向量认成同一点，就得到</p>
 <div class="tex">\boxed{\operatorname{Jac}(X)=\mathbb C^2/\Lambda.}</div>
 <p>这个复二维环面叫作 <span class="tex">X</span> 的<strong>雅可比簇</strong>。</p>
+<p>这里的两维是复维数。把两项积分分别拆成实部、虚部，就有四个实坐标，周期格的整数秩也是四。参见 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=128">McMullen 定理 15.1</a>。</p>
 <h4>2. 曲面上的点怎样送到雅可比簇？</h4>
 <p>固定一个起点 <span class="tex">P_0</span>。对于曲面上的点 <span class="tex">P</span>，选一条从 <span class="tex">P_0</span> 到 <span class="tex">P</span> 的路径，沿同一条路做两个积分：</p>
 <div class="tex">\boxed{
 A(P)=\left[\left(\int_{P_0}^{P}\omega_1,\ \int_{P_0}^{P}\omega_2\right)\right].
 }</div>
 <p>换一条路，两个积分组成的向量会改变。但<strong>两条路的差是一条闭路</strong>，所以改变的恰好是一个周期向量。取商以后，这两个结果代表同一个点。因此 <span class="tex">A(P)</span> 只由终点 <span class="tex">P</span> 决定。这个映射叫作<strong>阿贝尔–雅可比映射</strong>。</p>
+<p><a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=129">McMullen 定理 15.2</a> 中的基点也值得保留在记号里。把基点由 <span class="tex">P_0</span> 换到 <span class="tex">Q</span>，就有 <span class="tex">A_Q(P)=A_{P_0}(P)-A_{P_0}(Q)</span>，整条像曲线作同一个平移。</p>
 <h4>3. 为什么要构造这个空间？</h4>
 <p>在雅可比簇里，点可以用向量加法相加。因此我们可以把前面学过的<strong>除子</strong>和积分连起来。例如，对除子 <span class="tex">P+Q-R-S</span>，计算</p>
 <div class="tex">A(P)+A(Q)-A(R)-A(S).</div>

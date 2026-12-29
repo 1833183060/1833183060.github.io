@@ -45,6 +45,7 @@ X\in\Gamma(TM):
 X(p)\in\mathcal D_p\text{ 对每个 }p\in M\text{ 成立}
 \right\}.
 }</div>
+<p>在 <span class="tex">\mathbb R^3</span> 的标准坐标 <span class="tex">(x,y,z)</span> 中，先给每一点指定规则 <span class="tex">dz=0</span>。允许的速度为 <span class="tex">(a,b,0)</span>，所以每一点得到一个水平二维平面。若换成 <span class="tex">\alpha=dz-x\,dy</span>，允许速度满足 <span class="tex">c=xb</span>，即由 <span class="tex">(1,0,0)</span> 和 <span class="tex">(0,1,x)</span> 张成。两支生成向量随点光滑且始终线性无关，故 <span class="tex">\ker\alpha</span> 也是光滑秩二分布。问题是，这些逐点给出的平面能否同时成为一张曲面的切平面？</p>
 <a class="target" id="sec-75-2"></a>
 <h2>75.2. 积分流形</h2>
 <p>设 <span class="tex">S</span> 是 <span class="tex">M</span> 的连通、浸入的 <span class="tex">k</span> 维光滑子流形。若对每个 <span class="tex">p\in S</span>，包含映射 <span class="tex">\iota:S\to M</span> 的微分</p>
@@ -54,6 +55,7 @@ X(p)\in\mathcal D_p\text{ 对每个 }p\in M\text{ 成立}
 d\iota_p(T_pS)=\mathcal D_p,
 }</div>
 <p>则称 <span class="tex">S</span> 是分布 <span class="tex">\mathcal D</span> 的积分流形。这里显式写出 <span class="tex">d\iota_p</span>，因此没有把 <span class="tex">T_pS</span> 与 <span class="tex">T_pM</span> 中的子空间直接当作同一个对象。</p>
+<p>对第一个分布，经过 <span class="tex">(x_0,y_0,z_0)</span> 的水平面 <span class="tex">z=z_0</span> 就是积分流形。反过来，在连通积分流形上沿任意分段光滑路移动，高度导数都为零，所以整片只能留在同一高度。第二个分布若能写成图像 <span class="tex">z=f(x,y)</span> 的切平面，则须有 <span class="tex">\partial f/\partial x=0</span> 和 <span class="tex">\partial f/\partial y=x</span>。第一式迫使 <span class="tex">f</span> 局部与 <span class="tex">x</span> 无关，第二式却让纵向导数依赖 <span class="tex">x</span>，矛盾。投影到 <span class="tex">xy</span> 平面在每个允许平面上都可逆，所以局部图像假设没有漏掉其他可能的积分面。</p>
 <hr>
 <a class="target" id="sec-76"></a>
 <h1>76. Frobenius 定理</h1>
@@ -65,6 +67,7 @@ X,Y\in\Gamma(\mathcal D)
 \Longrightarrow
 [X,Y]\in\Gamma(\mathcal D).
 }</div>
+<p>用同一组三维坐标。令 <span class="tex">X=\frac{\partial}{\partial x}</span>、<span class="tex">Y=\frac{\partial}{\partial y}+x\frac{\partial}{\partial z}</span>。两场都在 <span class="tex">\ker(dz-x\,dy)</span> 中，然而 <span class="tex">[X,Y]=\frac{\partial}{\partial z}</span>，代入该一形式得到 <span class="tex">1</span>。括号走出了分布。先沿 <span class="tex">X</span> 走 <span class="tex">s</span> 再沿 <span class="tex">Y</span> 走 <span class="tex">t</span>，比反过来多升高 <span class="tex">st</span>，这个额外高度就是前面无法拼成积分面的原因。</p>
 <a class="target" id="sec-76-2"></a>
 <h2>76.2. Frobenius 定理</h2>
 <p>对 constant-rank smooth distribution <span class="tex">\mathcal D</span>，下列条件等价：</p>
@@ -83,6 +86,7 @@ X,Y\in\Gamma(\mathcal D)
 }</div>
 <p>这就是 Frobenius theorem。</p>
 <p>因此“允许方向场能否拼成叶片”精确等价于 Lie bracket 对该方向场空间的封闭性。</p>
+<p>若已有适配坐标，对 <span class="tex">1\le i,j\le k</span>，坐标向量场之间的括号全为零。乘上光滑函数再作括号，只会多出系数函数的导数乘原来的坐标场，因此仍在分布内。固定后面 <span class="tex">n-k</span> 个坐标又直接给出积分流形。深的一步是从对括号封闭构造适配坐标，这里引用 Frobenius 定理。可先检验秩一的特例，局部由非零场 <span class="tex">X</span> 生成时 <span class="tex">[fX,gX]=(fX(g)-gX(f))X</span>，积分曲线本身就给出叶片。</p>
 <hr>
 <a class="target" id="sec-77"></a>
 <h1>77. 黎曼度量诱导的向量与协向量互换，以及梯度</h1>
@@ -119,6 +123,7 @@ T_p^*M\to T_pM
 =
 \operatorname{IdentityMap}_{T_p^*M}.</div>
 <p>这里不使用升指标、降指标的音乐符号；每次需要时直接写出上述映射名称。</p>
+<p>在第 5.2 节 <span class="tex">a=b=1</span> 的斜平面图 <span class="tex">X^{-1}</span> 中，固定 <span class="tex">p</span>，切向量分量若为 <span class="tex">(s,t)</span>，与任意分量 <span class="tex">(h,k)</span> 配对就得到 <span class="tex">(2s+t)h+(s+2t)k</span>。所以对应协向量的分量为 <span class="tex">(2s+t,s+2t)</span>。反向要解线性方程，若给出的是 <span class="tex">(1,0)</span>，得到 <span class="tex">(2/3,-1/3)</span>。正定性在这里保证矩阵可逆，每支协向量都恰好对应一支向量。</p>
 <a class="target" id="sec-77-2"></a>
 <h2>77.2. 梯度的正式定义</h2>
 <p>设 <span class="tex">f:M\to\mathbb R</span> 是光滑函数。对每个 <span class="tex">p\in M</span>，微分</p>
@@ -136,6 +141,7 @@ g_p\bigl(\operatorname{Gradient}_g(f)(p),v\bigr)
 =
 df_p(v).
 }</div>
+<p>在同一张图上取函数 <span class="tex">f(X(u,v))=u</span>。上节的协向量 <span class="tex">(1,0)</span> 正好是 <span class="tex">df_p</span>，故梯度的分量为 <span class="tex">(2/3,-1/3)</span>。沿 <span class="tex">v</span> 变化时 <span class="tex">f</span> 不变，梯度与第二支坐标向量应正交。直接检验 <span class="tex">2/3+2(-1/3)=0</span>。若把普通偏导数排成 <span class="tex">(1,0)</span> 就当成梯度，内积反而等于 <span class="tex">1</span>。这个例子也说明梯度垂直于正则等值集的切空间，依据是 <span class="tex">df_p</span> 在该空间上为零。</p>
 <hr>
 <a class="target" id="sec-78"></a>
 <h1>78. 黎曼体积形式</h1>
@@ -160,6 +166,7 @@ g_q\left(\left.\frac{\partial}{\partial x^i}\right|_q,
 \;dx^1\wedge\cdots\wedge dx^n.
 }</div>
 <p>若 <span class="tex">M</span> 不可定向，则不存在由定向选出的全局顶维形式，但黎曼度量仍定义一个全局体积密度和相应测度。</p>
+<p>在本节正向坐标图的点 <span class="tex">p</span>，把各坐标基在一组正交单位正向基下的分量排成矩阵 <span class="tex">A</span>。则度量矩阵为 <span class="tex">A^{\mathsf T}A</span>，其行列式是 <span class="tex">(\det A)^2</span>。坐标平行多面体体积为 <span class="tex">|\det A|</span>，所以体积权重必须开平方。第 5.2 节斜平面的矩阵行列式为 <span class="tex">3</span>，参数单位正方形的像面积为 <span class="tex">\sqrt3</span>，也可由 <span class="tex">(1,0,1)</span> 和 <span class="tex">(0,1,1)</span> 的叉积长度复核。</p>
 <a class="target" id="sec-78-2"></a>
 <h2>78.2. 黎曼体积</h2>
 <p>若 <span class="tex">\Omega\subset M</span> 是可测集合，则其黎曼体积写成</p>
@@ -169,6 +176,9 @@ g_q\left(\left.\frac{\partial}{\partial x^i}\right|_q,
 \int_\Omega \operatorname{RiemannianVolumeForm}_g
 }</div>
 <p>在定向情形按顶维形式积分理解；不可定向情形使用由 <span class="tex">g</span> 定义的体积测度。</p>
+<p>在第 10.3 节球面图中按外法向定向，体积形式是 <span class="tex">r^2\sin u\,du\wedge dv</span>。去掉的两极和一条经线面积为零，故球面面积为</p>
+<div class="tex">\int_0^{2\pi}\int_0^\pi r^2\sin u\,du\,dv=4\pi r^2.</div>
+<p>若流形不可定向，仍可用坐标换元的绝对行列式把体积密度拼起来计算无符号体积，不能据此推出存在全局处处非零的顶维微分形式。</p>
 <hr>
 <a class="target" id="sec-79"></a>
 <h1>79. 散度</h1>
@@ -185,6 +195,7 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \operatorname{Trace}(A_{X,p}),
 \qquad p\in M.
 }</div>
+<p>在欧氏平面的标准坐标中取 <span class="tex">X=x\frac{\partial}{\partial x}-y\frac{\partial}{\partial y}</span>。任意点的协变导数映射把 <span class="tex">(a,b)</span> 送到 <span class="tex">(a,-b)</span>，迹为零。流 <span class="tex">\Phi_t(x,y)=(e^t x,e^{-t}y)</span> 在一个方向拉伸，另一个方向缩短，矩形面积不变。所以散度为零允许形状发生很大变化。</p>
 <a class="target" id="sec-79-2"></a>
 <h2>79.2. 坐标表达</h2>
 <p>固定坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>。设</p>
@@ -202,6 +213,7 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \sqrt{\det((g_{ab})_{1\le a,b\le n})}\,X^i
 \right)(p).
 }</div>
+<p>在欧氏平面极坐标图 <span class="tex">r&gt;0,-\pi&lt;\theta&lt;\pi</span> 内，体积权重为 <span class="tex">r</span>。场 <span class="tex">X=\frac{\partial}{\partial r}</span> 的分量恒为 <span class="tex">(1,0)</span>，但散度是 <span class="tex">\frac1r\frac{\partial r}{\partial r}=1/r</span>。半径增加相同距离时，圆周变长，沿周向相邻的两条径向流线会分开。若换成 <span class="tex">Y=\frac1r\frac{\partial}{\partial r}</span>，加权后的径向分量恒为 <span class="tex">1</span>，散度变成零。</p>
 <a class="target" id="sec-79-3"></a>
 <h2>79.3. 散度定理</h2>
 <p>设 <span class="tex">(M,g)</span> 是 <span class="tex">n</span> 维、紧、定向、具有光滑边界的黎曼流形，<span class="tex">X\in\Gamma(TM)</span>。对每个 <span class="tex">p\in\partial M</span>，令 <span class="tex">\nu(p)\in T_pM</span> 为外单位法向量。令 <span class="tex">g_{\partial M}</span> 为边界上的诱导黎曼度量，令</p>
@@ -216,6 +228,7 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \bigl[p\mapsto g_p(X(p),\nu(p))\bigr]
 \operatorname{RiemannianVolumeForm}_{g_{\partial M}}.
 }</div>
+<p>让上一节的 <span class="tex">Y</span> 作用在圆环 <span class="tex">a\le r\le b</span>，其中 <span class="tex">0&lt;a&lt;b</span>。外圈通量为 <span class="tex">(1/b)2\pi b=2\pi</span>，内圈外法向指向圆心，通量为 <span class="tex">-(1/a)2\pi a=-2\pi</span>，总和为零。不能令 <span class="tex">a=0</span> 后把内圈直接删除，场在原点没有光滑定义。这里的边界积分检测到了定义域中缺失的点。</p>
 <a class="target" id="sec-80"></a>
 <h1>80. Laplace--Beltrami 算子</h1>
 <a class="target" id="sec-80-1"></a>
@@ -234,6 +247,10 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \frac{\partial^2f}{\partial(x^i)^2}(x),
 \qquad x\in\mathbb R^n.
 }</div>
+<p>在欧氏直线上，本课的符号约定给出 <span class="tex">\operatorname{LaplaceBeltrami}_g(f)=\frac{d^2 f}{dx^2}</span>，所以 <span class="tex">f(x)=\cos x</span> 的特征值是 <span class="tex">-1</span>。若教材采用非负的函数 Laplacian，公式整体差一个负号。检查时可在紧无边界流形上对 <span class="tex">f\operatorname{Gradient}_g(f)</span> 用散度定理，得到</p>
+<div class="tex">\int_M f\operatorname{LaplaceBeltrami}_g(f)\,dV_g
+=-\int_M\|\operatorname{Gradient}_g(f)(p)\|_{g,p}^2\,dV_g(p),</div>
+<p>这里 <span class="tex">dV_g</span> 表示黎曼体积积分。于是紧连通无边界流形上的光滑调和实函数梯度恒为零，必为常函数。</p>
 <a class="target" id="sec-80-2"></a>
 <h2>80.2. 坐标表达</h2>
 <p>固定坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>。对每个 <span class="tex">p\in U</span>，令 <span class="tex">(g_{ab}(p))_{1\le a,b\le n}</span> 为度量矩阵，令 <span class="tex">(g^{ij}(p))_{1\le i,j\le n}</span> 为它的逆矩阵。则</p>
@@ -248,6 +265,12 @@ A_{X,p}(v):=(\nabla_vX)_p.</div>
 \sum_{j=1}^{n}g^{ij}\frac{\partial f}{\partial x^j}
 \right)(p).
 }</div>
+<p>在第 79.2 节极坐标图中，度量逆矩阵的对角元为 <span class="tex">1,1/r^2</span>。代入坐标公式并展开径向乘积，得到</p>
+<div class="tex">\operatorname{LaplaceBeltrami}_g(f)
+=\frac{\partial^2 f}{\partial r^2}
++\frac1r\frac{\partial f}{\partial r}
++\frac1{r^2}\frac{\partial^2 f}{\partial\theta^2}.</div>
+<p>取 <span class="tex">f=\log r</span>，前两项分别为 <span class="tex">-1/r^2,1/r^2</span>，故它在穿孔平面上调和。取 <span class="tex">f=r^2</span> 则得到 <span class="tex">2+2=4</span>，与直角坐标下对 <span class="tex">x^2+y^2</span> 求两次偏导再相加一致。</p>
 <a class="target" id="sec-81"></a>
 <h1>81. Hessian</h1>
 <a class="target" id="sec-81-1"></a>
@@ -265,6 +288,11 @@ g\bigl(\nabla_X\operatorname{Gradient}_g(f),Y\bigr),
 =
 X\bigl(Y(f)\bigr)-(\nabla_XY)(f).
 }</div>
+<p>沿仿射参数测地线 <span class="tex">\gamma</span> 对 <span class="tex">f\circ\gamma</span> 求两次导数。第一次得到梯度与速度的配对。第二次用度量相容性，一项是梯度的协变变化与速度的配对，另一项含速度的协变导数而消失。所以</p>
+<div class="tex">\frac{d^2(f\circ\gamma)}{dt^2}(t)=
+\operatorname{Hessian}_g(f)_{\gamma(t)}
+\left(\frac{d\gamma}{dt}(t),\frac{d\gamma}{dt}(t)\right).</div>
+<p>若改用一般曲线，还要加上微分作用在协变加速度上的项。</p>
 <a class="target" id="sec-81-2"></a>
 <h2>81.2. 坐标表达</h2>
 <p>固定坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span>。对每个 <span class="tex">i,j\in\{1,\ldots,n\}</span>，定义 Hessian 的坐标分量函数为</p>
@@ -286,6 +314,7 @@ X\bigl(Y(f)\bigr)-(\nabla_XY)(f).
 \frac{\partial f}{\partial x^k},
 \qquad i,j\in\{1,\ldots,n\}.
 }</div>
+<p>在欧氏极坐标图内取 <span class="tex">f(r,\theta)=r</span>。虽然所有普通二阶偏导都为零，但 <span class="tex">\Gamma^r_{\theta\theta}=-r</span>，故角向 Hessian 分量为 <span class="tex">r</span>。换成单位角向量后要除以 <span class="tex">r^2</span>，读数为 <span class="tex">1/r</span>。用直线检验，在 <span class="tex">(r,0)</span> 沿纵向单位速度走，距离函数变成 <span class="tex">\sqrt{r^2+t^2}</span>，零点二阶导数正好是 <span class="tex">1/r</span>。坐标公式中的联络项不能省去。</p>
 <a class="target" id="sec-81-3"></a>
 <h2>81.3. 对称性</h2>
 <p>Levi-Civita 联络无挠，因此对任意 <span class="tex">X,Y\in\Gamma(TM)</span>，</p>
@@ -300,6 +329,7 @@ X\bigl(Y(f)\bigr)-(\nabla_XY)(f).
 <div class="tex">\boxed{
 \operatorname{Hessian}_g(f)(X,Y)=\operatorname{Hessian}_g(f)(Y,X).
 }</div>
+<p>在临界点 <span class="tex">df_p=0</span>，联络修正项全部消失，所以普通二阶偏导矩阵在该点确实表示一个与图无关的双线性形式。若联络有挠，按 <span class="tex">T(X,Y)=\nabla_XY-\nabla_YX-[X,Y]</span> 定义其挠率，则用 <span class="tex">X(Yf)-(\nabla_XY)f</span> 定义的二阶形式交换输入后之差为 <span class="tex">-df(T(X,Y))</span>。这指出了上面证明中无挠性的用途。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lie-bracket" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lie-bracket">向量场与李括号</option></select>

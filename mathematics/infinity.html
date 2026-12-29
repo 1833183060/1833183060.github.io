@@ -48,6 +48,13 @@
 <p>在 <span class="tex">O=(0,0)</span>，</p>
 <div class="tex">\boxed{F_v(0,0)=1\ne0.}</div>
 <p>所以在 <span class="tex">O</span> 附近，有唯一的全纯函数 <span class="tex">v=\varphi(u)</span>，且 <span class="tex">\varphi(0)=0</span>。因此 <span class="tex">u</span> 是 <span class="tex">E</span> 在 <span class="tex">O</span> 的局部坐标。</p>
+<p><strong>把隐函数定理给出的逆映射写出来。</strong> 在 <span class="tex">Y\ne0</span> 图中，取足够小的原点邻域，使其中所有解都在图像 <span class="tex">v=\varphi(u)</span> 上。限制到曲线的投影 <span class="tex">\chi([X:Y:Z])=X/Y</span>，候选逆映射为</p>
+<div class="tex">\psi(s)=[s:1:\varphi(s)].</div>
+<p>检查 <span class="tex">\chi(\psi(s))=s</span> 很直接。另一个方向更关键。若 <span class="tex">P=[u:1:v]</span> 已在这块曲线上，则 <span class="tex">v</span> 和 <span class="tex">\varphi(u)</span> 都满足原方程，隐函数定理的局部唯一性给出 <span class="tex">v=\varphi(u)</span>，所以 <span class="tex">\psi(\chi(P))=P</span>。两个复坐标缩成一个参数，依靠的是曲线方程及其局部唯一解。</p>
+<p>还可以直接解 <span class="tex">uv^2+v-u^3=0</span>。在原点附近选择满足 <span class="tex">\sqrt{1+4u^4}|_{u=0}=1</span> 的分支。对 <span class="tex">u\ne0</span>，靠近原点的根为</p>
+<div class="tex">\varphi(u)=\frac{-1+\sqrt{1+4u^4}}{2u}
+=\frac{2u^3}{1+\sqrt{1+4u^4}}.</div>
+<p>第二种写法在 <span class="tex">u=0</span> 仍有意义。另一个根的主项为 <span class="tex">-1/u</span>，离开了所选邻域。二次方程有两个根和局部只存在一个解可以同时成立。</p>
 <h3>为什么 <span class="tex">v</span> 不能作为该点的局部坐标？</h3>
 <p>由于 <span class="tex">F_u(0,0)=0</span>，隐函数定理不能用来将 <span class="tex">u</span> 表示为 <span class="tex">v</span> 的全纯函数；这本身尚不能证明 <span class="tex">v</span> 不是局部坐标，但下面的级数展开能说明它的确不是。</p>
 <p>由 <span class="tex">v=u^3-uv^2</span> 递推得到</p>
@@ -85,6 +92,11 @@
 <p>由第 3 节得知 <span class="tex">u</span> 是曲线在 <span class="tex">O</span> 附近的局部坐标，所以 <span class="tex">du</span> 是那里局部余切空间的非零基元。因此</p>
 <div class="tex">\boxed{\omega|_O=-2\,du|_O\neq0.}</div>
 <p>这证明 <span class="tex">dx/y</span> <strong>在无穷远点可正则延拓且延拓值非零</strong>。</p>
+<p><strong>用阶数做一次独立检查。</strong> 由上面的显式根，<span class="tex">v=u^3(1-u^4+O(u^8))</span>，故</p>
+<div class="tex">x=u^{-2}+u^2+O(u^6),\quad
+y=u^{-3}+u+O(u^5),\quad
+dx=(-2u^{-3}+2u+O(u^5))\,du.</div>
+<p>这些是收敛 Laurent 展开的截断式。分子分母同时乘 <span class="tex">u^3</span> 后，<span class="tex">dx/y=(-2+4u^4+O(u^8))\,du</span>，与精确公式一致。若换坐标 <span class="tex">s=2u</span>，在 <span class="tex">O</span> 处同一个余切向量写成 <span class="tex">-ds|_O</span>。系数从 <span class="tex">-2</span> 变成 <span class="tex">-1</span>，其非零性保持不变。检验正则性时须连同 <span class="tex">du</span> 一起换，单看函数 <span class="tex">x</span> 的极点会遗漏求导带来的一阶变化。</p>
 <h2>6. 与亏格 <span class="tex">g(E)=1</span> 的联系</h2>
 <p>在仿射部分 <span class="tex">y\ne0</span> 的点，<span class="tex">x</span> 可作为局部坐标，因此 <span class="tex">dx/y</span> 正则且非零。对 <span class="tex">y=0</span> 的三个点（<span class="tex">x=0,\pm1</span>），由</p>
 <div class="tex">2y\,dy=(3x^2-1)\,dx</div>

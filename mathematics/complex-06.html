@@ -16,8 +16,10 @@
    <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <a class="target" id="sec-6-0-1"></a>
 <h1>6.0.1 第6讲：Cauchy 积分公式、导数公式与幂级数</h1>
-   <a class="target" id="sec-6-1-1"></a>
+   <a class="target" id="sec-6-0-2"></a>
+<a class="target" id="sec-6-1-1"></a>
 <h2>6.1.1 Cauchy 积分公式</h2>
+<p>先想一个实变量问题。只给出一个光滑函数在区间两端的值，函数图像在区间内部完全可以鼓起一个包。现在把区间换成闭圆盘。只把圆周上的函数值读一遍，就能算出每个内部点的值吗？</p>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，取 <span class="tex">a\in U</span> 与 <span class="tex">r&gt;0</span>，并假设</p>
 <div class="tex">\overline{D(a,r)}
 :=
@@ -27,7 +29,7 @@
 <div class="tex">f:U\to\mathbb C</div>
 <p>全纯，并取</p>
 <div class="tex">z\in D(a,r).</div>
-<p>定义逆时针圆周参数化</p>
+<p>按逆时针方向将圆周参数化</p>
 <div class="tex">\gamma_{a,r}:[0,2\pi]\to U,
 \qquad
 \gamma_{a,r}(t)=a+re^{it}.</div>
@@ -53,7 +55,39 @@ f(a)
 \oint_{|\zeta-a|=r}
 \frac{f(\zeta)}{\zeta-a}\,d\zeta.
 }</div>
-<p>本节的 <span class="tex">\oint_{|\zeta-a|=r}</span> 始终表示上面已经明确给出的逆时针参数化所确定的有向曲线积分。</p>
+<p>本节的 <span class="tex">\oint_{|\zeta-a|=r}</span> 始终表示按上面给出的逆时针参数化计算的有向曲线积分。</p>
+<p>以下记 <span class="tex">C</span> 为刚才的正向圆周 <span class="tex">\gamma_{a,r}</span>。</p>
+<p><strong>先做一个失败的尝试。</strong> 直接计算 <span class="tex">\int_C f(\zeta)\,d\zeta</span> 只能得到零。要让积分记住 <span class="tex">z</span>，试着除以 <span class="tex">\zeta-z</span>。此时被积函数在其他点仍然全纯，只有在 <span class="tex">z</span> 处可能出问题。我们把圆周往 <span class="tex">z</span> 缩，看最后留下什么。</p>
+<p>取 <span class="tex">0&lt;\rho&lt;r-|z-a|</span>，记逆时针小圆为 <span class="tex">C_\rho=\{\zeta:|\zeta-z|=\rho\}</span>。两个圆心可以不同。下面给出一个始终避开 <span class="tex">z</span> 的变形，其中 <span class="tex">0\le s\le1</span>，<span class="tex">0\le t\le2\pi</span>。</p>
+<div class="tex">H(s,t)=(1-s)a+sz+\big((1-s)r+s\rho\big)e^{it}.</div>
+<p>变形过程中，圆周上的每个点都是大闭圆盘中两点的凸组合，因此始终留在大闭圆盘内。中间圆的圆心距 <span class="tex">z</span> 为 <span class="tex">(1-s)|a-z|</span>，严格小于它的半径。所以上一讲的方格抵消法在去掉 <span class="tex">z</span> 的开集里适用，上下两条闭路的积分相等。</p>
+<div class="diagram"><img src="figures/dialogue-d307350d1b0a6206.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 262&quot; width=&quot;640&quot; height=&quot;262&quot;&gt;
+&lt;rect width=&quot;640&quot; height=&quot;262&quot; rx=&quot;14&quot; fill=&quot;#f4f8fa&quot;/&gt;
+&lt;g fill=&quot;#193949&quot; font-family=&quot;Microsoft YaHei, sans-serif&quot; font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;circle cx=&quot;166&quot; cy=&quot;130&quot; r=&quot;108&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.5&quot; fill=&quot;none&quot;/&gt;
+&lt;circle cx=&quot;194&quot; cy=&quot;130&quot; r=&quot;67&quot; stroke=&quot;#91a8b3&quot; stroke-width=&quot;2.5&quot; fill=&quot;none&quot;/&gt;
+&lt;circle cx=&quot;222&quot; cy=&quot;130&quot; r=&quot;26&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.5&quot; fill=&quot;none&quot;/&gt;
+&lt;circle cx=&quot;166&quot; cy=&quot;130&quot; r=&quot;2&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.5&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;circle cx=&quot;222&quot; cy=&quot;130&quot; r=&quot;2&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.5&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;text x=&quot;154&quot; y=&quot;153&quot;&gt;a&lt;/text&gt;
+&lt;text x=&quot;230&quot; y=&quot;125&quot;&gt;z&lt;/text&gt;
+&lt;path transform=&quot;translate(166 22) rotate(180)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(222 104) rotate(180)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;path d=&quot;M322 76h36&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.6&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;text x=&quot;480&quot; y=&quot;82&quot;&gt;外圆以 a 为中心&lt;/text&gt;
+&lt;path d=&quot;M322 129h36&quot; stroke=&quot;#91a8b3&quot; stroke-width=&quot;2.6&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;text x=&quot;480&quot; y=&quot;135&quot;&gt;中间圆也围住 z&lt;/text&gt;
+&lt;path d=&quot;M322 182h36&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.6&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;text x=&quot;480&quot; y=&quot;188&quot;&gt;小圆以 z 为中心&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+</code></pre></div>
+<div class="tex">\int_C\frac{f(\zeta)}{\zeta-z}\,d\zeta
+=\int_{C_\rho}\frac{f(\zeta)}{\zeta-z}\,d\zeta
+=i\int_0^{2\pi}f(z+\rho e^{it})\,dt.</div>
+<p>最后一步是把 <span class="tex">d\zeta=i\rho e^{it}dt</span> 与分母约掉。小圆越小，弧长越短，但分母也等比例变小。右端与 <span class="tex">2\pi i f(z)</span> 的距离至多为</p>
+<div class="tex">2\pi\max_{|\zeta-z|=\rho}|f(\zeta)-f(z)|\longrightarrow0.</div>
+<p>左端根本不依赖 <span class="tex">\rho</span>，所以它就等于 <span class="tex">2\pi i f(z)</span>。这也解释了积分公式里的常数为什么恰好是 <span class="tex">1/(2\pi i)</span>。</p>
 <a class="target" id="sec-6-2-1"></a>
 <h2>6.2.1 Cauchy 导数公式</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，取 <span class="tex">a\in U</span> 与 <span class="tex">r&gt;0</span>，并假设</p>
@@ -69,7 +103,14 @@ f^{(n)}(a)
 \oint_{|\zeta-a|=r}
 \frac{f(\zeta)}{(\zeta-a)^{n+1}}\,d\zeta.
 }</div>
-<p>这里圆周按逆时针方向取向。特别地，右边对每个 <span class="tex">n</span> 都有定义，因此全纯函数在 <span class="tex">a</span> 处具有任意阶复导数。</p>
+<p>这里圆周按逆时针方向取向。先证明一阶情形。第 6.4.1 节将用幂级数统一证明各阶导数的存在性，并推导相应的公式。</p>
+<p><strong>能不能连导数一起读出来？</strong> 固定 <span class="tex">z</span>，令 <span class="tex">\delta=r-|z-a|&gt;0</span>。当 <span class="tex">0&lt;|h|&lt;\delta/2</span>，用同一个大圆写出 <span class="tex">f(z+h)</span> 和 <span class="tex">f(z)</span>，相减后除以 <span class="tex">h</span>。先将两个积分核通分。</p>
+<div class="tex">\frac1h\left(\frac1{\zeta-z-h}-\frac1{\zeta-z}\right)
+=\frac1{(\zeta-z-h)(\zeta-z)}.</div>
+<p>右边与 <span class="tex">1/(\zeta-z)^2</span> 之差的模至多为 <span class="tex">2|h|/\delta^3</span>。这个上界对圆周上所有点都适用，乘上 <span class="tex">\max_C|f|</span> 和圆周长后仍趋于零。因此可以交换取极限与积分的次序，得到一阶导数公式。</p>
+<p><strong>公式怎样用？</strong> 沿 <span class="tex">|\zeta|=2</span> 逆时针积分，求</p>
+<div class="tex">\int_{|\zeta|=2}\frac{\zeta^4+1}{(\zeta-1)^3}\,d\zeta.</div>
+<p>分母中的幂次为三，对应二阶导数。直接把分子在 <span class="tex">1</span> 处展开为 <span class="tex">2+4(\zeta-1)+6(\zeta-1)^2+4(\zeta-1)^3+(\zeta-1)^4</span>。所需系数是 <span class="tex">6</span>，答案为 <span class="tex">12\pi i</span>。若改成沿 <span class="tex">|\zeta|=1/2</span> 积分，<span class="tex">1</span> 在外面，整个被积函数在闭盘附近全纯，答案变成零。若半径恰为 <span class="tex">1</span>，路径通过奇点，前面两个答案都不能套用。</p>
 <a class="target" id="sec-6-3-1"></a>
 <h2>6.3.1 Cauchy 估计</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，<span class="tex">a\in U</span>，<span class="tex">r&gt;0</span>，<span class="tex">\overline{D(a,r)}\subseteq U</span>，并设 <span class="tex">f:U\to\mathbb C</span> 全纯。定义</p>
@@ -117,7 +158,7 @@ f^{(n)}(a)
 =
 \sum_{n=0}^{\infty}
 \frac{(z-a)^n}{(\zeta-a)^{n+1}}.</div>
-<p>对每个 <span class="tex">\zeta</span> 在该圆周上，第 <span class="tex">n</span> 项的模满足</p>
+<p>对该圆周上的每个 <span class="tex">\zeta</span>，第 <span class="tex">n</span> 项的模满足</p>
 <div class="tex">\left|
 \frac{(z-a)^n}{(\zeta-a)^{n+1}}
 \right|
@@ -126,7 +167,12 @@ f^{(n)}(a)
 <p>因为数值级数</p>
 <div class="tex">\sum_{n=0}^{\infty}\frac{q^n}{r}</div>
 <p>收敛，Weierstrass <span class="tex">M</span>-判别法说明上述函数级数在整个圆周上一致绝对收敛。</p>
-<p>又因为 <span class="tex">f</span> 在紧圆周上连续，所以有界。将级数乘以 <span class="tex">f(\zeta)</span> 后仍然一致收敛。因此可以使用一致收敛函数列的逐项积分定理：</p>
+<p>还可以直接看误差。记 <span class="tex">w=z-a</span>，把核写成 <span class="tex">\frac{1}{\zeta-a}\sum_{n\ge0}(w/(\zeta-a))^n</span>。固定 <span class="tex">0&lt;s&lt;r</span>，当 <span class="tex">|w|\le s</span> 时，保留到第 <span class="tex">N</span> 次项后，几何级数的余项满足</p>
+<div class="tex">\left|\frac{1}{\zeta-z}-\sum_{n=0}^{N}\frac{w^n}{(\zeta-a)^{n+1}}\right|
+\le \frac{1}{r}\frac{(s/r)^{N+1}}{1-s/r}
+=\frac{(s/r)^{N+1}}{r-s}.</div>
+<p>这也说明了为什么可以同时控制整个较小闭盘上的误差。</p>
+<p>又因为 <span class="tex">f</span> 在圆周上连续，且圆周是紧集，所以有界。将级数乘以 <span class="tex">f(\zeta)</span> 后仍然一致收敛。因此可以使用一致收敛函数列的逐项积分定理：</p>
 <div class="tex">\begin{aligned}
 f(z)
 &amp;=
@@ -143,7 +189,9 @@ f(z)
 \right]
 (z-a)^n.
 \end{aligned}</div>
-<p>由第 6.2.1 节的 Cauchy 导数公式，</p>
+<p>把方括号里的积分记作 <span class="tex">c_n</span>。这就得到了 <span class="tex">f(a+w)=\sum_{n=0}^\infty c_nw^n</span>，其中 <span class="tex">w=z-a</span>。还要说明，为什么它恰好是 Taylor 展开。</p>
+<p>令 <span class="tex">M=M_r</span> 为第 6.3.1 节中定义的圆周最大模。用圆周长乘以被积函数模的上界，再计入积分前的系数，得到 <span class="tex">|c_n|\le M/r^n</span>。逐项求导任意有限次后，所得级数在较小的闭圆盘上仍一致收敛。这是因为收敛的几何级数的各项乘以 <span class="tex">n</span> 的固定次幂后，所得级数仍然收敛。令 <span class="tex">w=0</span>，只有 <span class="tex">n</span> 次项对第 <span class="tex">n</span> 阶导数有贡献，故 <span class="tex">f^{(n)}(a)=n!c_n</span>。还可以任选一个内点，以它为圆心另画一个小圆。我们终于知道全纯函数有任意阶连续导数了。</p>
+<p>换回积分记号，就证明了第 6.2.1 节的各阶公式。</p>
 <div class="tex">\frac{1}{2\pi i}
 \oint_{|\zeta-a|=r}
 \frac{f(\zeta)}
@@ -164,7 +212,7 @@ f(z)
 <h2>6.5.1 解析函数的定义以及“全纯当且仅当解析”</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，并设</p>
 <div class="tex">f:U\to\mathbb C.</div>
-<p>称 <span class="tex">f</span> 在点 <span class="tex">a\in U</span> 处解析，如果存在 <span class="tex">r&gt;0</span> 与复数列</p>
+<p>取一点 <span class="tex">a\in U</span>。如果存在 <span class="tex">r&gt;0</span> 与复数列</p>
 <div class="tex">(c_n)_{n\ge0}</div>
 <p>使</p>
 <div class="tex">D(a,r)\subseteq U</div>
@@ -175,8 +223,8 @@ f(z)
 c_n(z-a)^n
 \qquad
 \text{对所有 }z\in D(a,r)</div>
-<p>成立。</p>
-<p>称 <span class="tex">f</span> 在 <span class="tex">U</span> 上解析，如果它在 <span class="tex">U</span> 的每一点都解析。</p>
+<p>成立，就称 <span class="tex">f</span> 在点 <span class="tex">a</span> 处解析。</p>
+<p>如果 <span class="tex">f</span> 在 <span class="tex">U</span> 的每一点都解析，就称它在 <span class="tex">U</span> 上解析。</p>
 <p>第 6.4.1 节已经证明：若 <span class="tex">f</span> 在 <span class="tex">U</span> 上全纯，则 <span class="tex">f</span> 在每一点附近由 Taylor 级数表示，因此 <span class="tex">f</span> 在 <span class="tex">U</span> 上解析。</p>
 <p>反过来，若在某个圆盘内</p>
 <div class="tex">f(z)=\sum_{n=0}^{\infty}c_n(z-a)^n,</div>

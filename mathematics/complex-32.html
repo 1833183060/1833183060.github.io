@@ -29,6 +29,10 @@
 <p>等价类写成</p>
 <div class="tex">[z_0:\cdots:z_n].</div>
 <p>与第 20 讲相同，本课程赋予 <span class="tex">\mathbb{CP}^n</span> 商拓扑：若 <span class="tex">q</span> 是商映射，则 <span class="tex">A\subseteq\mathbb{CP}^n</span> 开，当且仅当 <span class="tex">q^{-1}(A)</span> 开。</p>
+<p>为什么要求所有坐标同时乘同一个数？试着从 <span class="tex">(2,4,6)</span> 走到 <span class="tex">(1,2,3)</span>，乘以 <span class="tex">1/2</span> 就够了，所有分量之间的比例都保留下来。若只把第一项改成 <span class="tex">1</span>，第二项与第一项的比就从 <span class="tex">2</span> 变成 <span class="tex">4</span>，得到了另一个点。因此，对射影点 <span class="tex">[Z]</span>，通常不能问“第一分量是多少”，可以问“第一分量是否为零”，也可以在分母非零时问两个分量的比。</p>
+<p>商拓扑给出一个很方便的连续性判据。若 <span class="tex">F</span> 定义在射影空间上，任取目标空间中的开集 <span class="tex">W</span>，则</p>
+<div class="tex">q^{-1}(F^{-1}(W))=(F\circ q)^{-1}(W).</div>
+<p>由商拓扑的定义，<span class="tex">F</span> 连续当且仅当右边的集合对每个开集 <span class="tex">W</span> 都是开集。以后构造映射时，先在非零向量上写公式，检查同一等价类中的代表元是否给出相同的结果，再检验这个公式连续，就完成了从代表元到商空间的两步。</p>
 <a class="target" id="sec-32-1-2"></a>
 <h2>32.1.2 几何意义</h2>
 <p>定义</p>
@@ -39,7 +43,9 @@
 <div class="tex">\operatorname{Gr}_{\mathbb C}(1,n+1)</div>
 <p>为 <span class="tex">\mathbb C^{n+1}</span> 中所有一维复线性子空间组成的集合。上述映射给出明确的集合双射</p>
 <div class="tex">\mathbb{CP}^n\longleftrightarrow\operatorname{Gr}_{\mathbb C}(1,n+1).</div>
-<p>本节此处只主张集合双射；Grassmannian 的拓扑与复流形结构尚未在本课程定义，因此这里不提前把该双射称为同胚或双全纯同构。</p>
+<p>这里仅说明两个集合之间存在双射。Grassmannian 的拓扑与复流形结构在本课程中尚未定义，因此这里不提前把该双射称为同胚或双全纯同构。</p>
+<p>射影平面里的“点”和“直线”各要用多大的线性空间来表示？一个点来自 <span class="tex">\mathbb C^3</span> 的一维子空间。一个齐次线性方程 <span class="tex">aX+bY+cZ=0</span> 的系数不全为零时，它在 <span class="tex">\mathbb C^3</span> 中的解空间的复维数为二。把其中所有一维子空间收集起来，就得到一条射影直线。</p>
+<p>把 <span class="tex">Z\ne0</span> 的部分看作普通平面，用 <span class="tex">x=X/Z,\ y=Y/Z</span>。仿射直线 <span class="tex">x=c</span> 在射影平面中补成 <span class="tex">X=cZ</span>。要找它补上的点，令 <span class="tex">Z=0</span>，便有 <span class="tex">X=0</span>，还必须 <span class="tex">Y\ne0</span>，所以只剩 <span class="tex">[0:1:0]</span>。为什么所有竖直直线都经过同一个无穷远点？取 <span class="tex">[c:y:1]=[c/y:1:1/y]</span>，当 <span class="tex">|y|\to\infty</span> 时，截距的信息消失了，方向的信息保留下来。换成 <span class="tex">y=mx+b</span>，同样的计算给出 <span class="tex">[1:m:0]</span>。这些点合起来刚好是 <span class="tex">Z=0</span> 这条 <span class="tex">\mathbb{CP}^1</span>。要谈无穷远，得先指明选了哪一张仿射图。</p>
 <a class="target" id="sec-32-2-1"></a>
 <h2>32.2.1 标准坐标图及其逆映射</h2>
 <p>对每个整数</p>
@@ -75,7 +81,7 @@
 &amp;
 j+1\le r\le n.
 \end{cases}</div>
-<p>如果 <span class="tex">j=0</span>，第一种情形没有指标；如果 <span class="tex">j=n</span>，第二种情形没有指标。</p>
+<p>如果 <span class="tex">j=0</span>，没有指标属于第一种情形；如果 <span class="tex">j=n</span>，没有指标属于第二种情形。</p>
 <p>反过来，给定</p>
 <div class="tex">w=(w^1,\dots,w^n)\in\mathbb C^n,</div>
 <p>定义 <span class="tex">n+1</span> 个复数</p>
@@ -122,14 +128,19 @@ j&lt;\ell\le n.
 <div class="tex">\varphi_j^{-1}\circ\varphi_j
 =
 \operatorname{id}_{U_j}.</div>
-<p>映射 <span class="tex">\varphi_j</span> 的各坐标分量由连续商函数 <span class="tex">z_\ell/z_j</span> 在商空间上下降得到；<span class="tex">\varphi_j^{-1}</span> 是连续映射</p>
+<p>映射 <span class="tex">\varphi_j</span> 的各坐标分量由连续商函数 <span class="tex">z_\ell/z_j</span> 下降到商空间后得到。<span class="tex">\varphi_j^{-1}</span> 是连续映射</p>
 <div class="tex">w\mapsto
 q(a_0(w),\dots,a_n(w))</div>
 <p>的显式表达。因此 <span class="tex">\varphi_j</span> 是同胚。</p>
+<p>对 <span class="tex">P=[2:4:6]</span>，上面的分段公式可以这样用。选定一个非零分量，把所有分量都除以它，再删去它所在位置上的 <span class="tex">1</span>。三次操作依次给出</p>
+<div class="tex">\varphi_0(P)=(2,3),\qquad
+\varphi_1(P)=(1/2,3/2),\qquad
+\varphi_2(P)=(1/3,2/3).</div>
+<p>拿中间的结果做逆运算，必须把 <span class="tex">1</span> 插回中间，得到 <span class="tex">[1/2:1:3/2]</span>。如果把 <span class="tex">1</span> 插到最左边，就会得到另一个点。图的编号记录了被省略的位置。对于刚才的无穷远点 <span class="tex">[0:1:0]</span>，仅有中间那张图可用，坐标恰好是 <span class="tex">(0,0)</span>。</p>
 <a class="target" id="sec-32-2-2"></a>
 <h2>32.2.2 标准坐标图之间的坐标变换</h2>
 <p>取 <span class="tex">j\neq k</span>。考虑重叠区域 <span class="tex">U_j\cap U_k</span>。</p>
-<p>使用第 32.2.1 节已经逐项定义的函数 <span class="tex">a_0(w),\dots,a_n(w)</span>。在 <span class="tex">j</span> 图中，点写成</p>
+<p>使用第 32.2.1 节已经逐项定义的函数 <span class="tex">a_0(w),\dots,a_n(w)</span>。在第 <span class="tex">j</span> 张坐标图中，点写成</p>
 <div class="tex">w\in\varphi_j(U_j\cap U_k).</div>
 <p>属于 <span class="tex">U_k</span> 等价于</p>
 <div class="tex">a_k(w)\neq0.</div>
@@ -155,15 +166,25 @@ r,&amp;k+1\le r\le n.
 \frac{a_{\ell_k(r)}(w)}{a_k(w)}.
 }</div>
 <p>每个 <span class="tex">a_\ell(w)</span> 是常数函数 <span class="tex">1</span> 或某个坐标函数，而分母 <span class="tex">a_k(w)</span> 在定义域上处处非零。因此每个分量全纯，坐标变换全纯。</p>
-<p>交换 <span class="tex">j</span> 与 <span class="tex">k</span> 得到逆坐标变换 <span class="tex">\varphi_j\circ\varphi_k^{-1}</span>，同一个公式证明其全纯。因此这些坐标图定义 <span class="tex">\mathbb{CP}^n</span> 的复维数 <span class="tex">n</span> 的复流形结构。</p>
+<p>交换 <span class="tex">j</span> 与 <span class="tex">k</span> 得到逆坐标变换 <span class="tex">\varphi_j\circ\varphi_k^{-1}</span>，用同一公式就能证明它也全纯。因此，这些坐标图赋予 <span class="tex">\mathbb{CP}^n</span> 一个复维数为 <span class="tex">n</span> 的复流形结构。</p>
+<p>在 <span class="tex">U_2</span> 里写 <span class="tex">[x:y:1]</span>，换到 <span class="tex">U_1</span> 要求 <span class="tex">y\ne0</span>。记新坐标为 <span class="tex">(u,v)</span>，于是</p>
+<div class="tex">(u,v)=(x/y,1/y),\qquad (x,y)=(u/v,1/v).</div>
+<p>前一个映射的复 Jacobian 矩阵和行列式是</p>
+<div class="tex">\begin{pmatrix}1/y&amp;-x/y^2\\0&amp;-1/y^2\end{pmatrix},
+\qquad -1/y^3.</div>
+<p>它在交集上处处可逆。沿 <span class="tex">x=c</span> 接近无穷远时，这条直线在新坐标中就是 <span class="tex">u=cv</span>，可以一直写到 <span class="tex">v=0</span>。第 34 讲在无穷远点研究曲线时还会用这次换图。</p>
 <a class="target" id="sec-32-3-1"></a>
 <h2>32.3.1 紧性、Hausdorff 性与第二可数性</h2>
 <p>考虑单位球面</p>
 <div class="tex">S^{2n+1}=\{z\in\mathbb C^{n+1}:\|z\|=1\}.</div>
-<p>每个射影类都可通过除以长度选择单位代表元；两个单位代表元表示同一射影点，当且仅当相差一个 <span class="tex">S^1</span> 标量。因此 <span class="tex">\mathbb{CP}^n</span> 与轨道空间 <span class="tex">S^{2n+1}/S^1</span> 的商拓扑同胚。</p>
-<p>使用标准拓扑定理：若紧群连续作用在 Hausdorff 空间上，则轨道等价关系是闭的；若原空间还紧，则轨道空间是紧 Hausdorff。这里 <span class="tex">S^{2n+1}</span> 紧 Hausdorff，<span class="tex">S^1</span> 是紧群，所以 <span class="tex">\mathbb{CP}^n</span> 紧且 Hausdorff。</p>
-<p>另外，<span class="tex">\mathbb{CP}^n</span> 由有限个开集 <span class="tex">U_0,\dots,U_n</span> 覆盖，每个 <span class="tex">U_j</span> 与第二可数空间 <span class="tex">\mathbb C^n</span> 同胚。各图的可数基之有限并给出 <span class="tex">\mathbb{CP}^n</span> 的可数基，所以它第二可数。</p>
-<p>因此第 32.2 节的坐标图确实赋予 <span class="tex">\mathbb{CP}^n</span> 一个紧的复维数 <span class="tex">n</span> 复流形结构。</p>
+<p>把代表向量除以它的长度，就为该射影点选出了一个单位代表元。两个单位代表元表示同一射影点，当且仅当它们相差一个属于 <span class="tex">S^1</span> 的标量因子。因此 <span class="tex">\mathbb{CP}^n</span> 与赋予商拓扑的轨道空间 <span class="tex">S^{2n+1}/S^1</span> 同胚。</p>
+<p>使用标准拓扑定理：若紧群连续作用在 Hausdorff 空间上，则轨道等价关系是闭的；若原空间还是紧空间，则轨道空间是紧 Hausdorff 空间。这里 <span class="tex">S^{2n+1}</span> 是紧 Hausdorff 空间，<span class="tex">S^1</span> 是紧群，所以 <span class="tex">\mathbb{CP}^n</span> 紧且 Hausdorff。</p>
+<p>另外，<span class="tex">\mathbb{CP}^n</span> 由有限个开集 <span class="tex">U_0,\dots,U_n</span> 覆盖，每个 <span class="tex">U_j</span> 与第二可数空间 <span class="tex">\mathbb C^n</span> 同胚。将这有限张图的可数基合并起来，就得到 <span class="tex">\mathbb{CP}^n</span> 的可数基，所以它满足第二可数公理。</p>
+<p>因此第 32.2 节的坐标图确实使 <span class="tex">\mathbb{CP}^n</span> 成为复维数为 <span class="tex">n</span> 的紧复流形。</p>
+<p>还有一个可以直接把两个点分开的办法。对每条直线，写出到这条直线的正交投影矩阵</p>
+<div class="tex">P([Z])=\frac{ZZ^*}{Z^*Z}.</div>
+<p>分母是长度的平方，所以换代表元不影响结果。由商拓扑的连续性判据可知，这个映射连续。把这个矩阵作用在列向量 <span class="tex">v</span> 上，结果是 <span class="tex">Z</span> 的倍数，而 <span class="tex">P([Z])Z=Z</span>，所以从像空间就能恢复那条直线。两个不同的点给出两个不同的矩阵，在矩阵空间里取互不相交的小球再取原像，就得到了所需的两个不交开邻域。</p>
+<p>紧性也可以单独看。把 <span class="tex">q</span> 限制在单位球面上，得到的仍是连续满射，紧空间的连续像紧。有限张图的坐标域都同胚于非紧的 <span class="tex">\mathbb C^n</span>（<span class="tex">n\ge1</span>），这和整体紧并不冲突。刚才沿 <span class="tex">x=c</span> 跑出任意有界集的点，在 <span class="tex">U_1</span> 里恰好有极限。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-projective" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-projective">射影坐标与度量</option><option value="lab-sphere">球极投影与无穷远点</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

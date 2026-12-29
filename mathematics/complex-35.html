@@ -27,13 +27,19 @@ b&amp;a
 <p>其行列式为</p>
 <div class="tex">a^2+b^2&gt;0.</div>
 <p>因此所有复坐标图诱导相同的实二维定向。故 <span class="tex">X</span> 的底层实流形是紧、连通、定向、无边界的二维光滑流形。</p>
-<p>闭连通定向曲面分类定理断言：这样的实二维流形由唯一整数 <span class="tex">g\ge0</span> 决定到定向微分同胚。这个整数称为亏格。</p>
+<p>闭连通定向曲面分类定理断言：在保定向微分同胚的意义下，这样的二维实流形由唯一的整数 <span class="tex">g\ge0</span> 确定。这个整数称为亏格。</p>
 <ul>
 <li><span class="tex">g=0</span> 时底层曲面微分同胚于 <span class="tex">S^2</span>；</li>
 <li><span class="tex">g=1</span> 时底层曲面微分同胚于 <span class="tex">S^1\times S^1</span>；</li>
 <li><span class="tex">g\ge2</span> 时底层曲面是更高亏格的闭定向曲面。</li>
 </ul>
-<p>本节引用闭连通定向曲面分类定理。复结构包含的信息多于底层拓扑的亏格。</p>
+<p>本节引用闭连通定向曲面分类定理。复结构所含的信息比底层曲面的亏格更丰富。</p>
+<p>第 34 讲的光滑曲线 <span class="tex">E</span> 是射影平面中的闭集，所以紧。现在只看映射 <span class="tex">x:E\to\mathbb{CP}^1</span>。对于不等于 <span class="tex">0,1,2</span> 的有限值，方程 <span class="tex">y^2=P(x)</span> 有两个不同的解。对每个根 <span class="tex">b</span>，写 <span class="tex">P(x)=(x-b)Q(x)</span>，则</p>
+<div class="tex">x-b=\frac{y^2}{Q(x)},\qquad Q(b)\ne0.</div>
+<p>用 <span class="tex">y</span> 作参数可知这是二阶零点。在 <span class="tex">O</span> 附近，目标用 <span class="tex">1/x</span> 作坐标，上一讲算出 <span class="tex">1/x=u^2 a(u)</span>，又是二阶零点。在局部对非零因子取全纯平方根，再把这个平方根吸收到参数中，这四处的映射都化成 <span class="tex">t\mapsto t^2</span>。围着任一有限分支值转一圈，两层就会互换。因此，同一个普通值上方的两个点可以用路径连接。又因为底面去掉四个分支值后仍然道路连通，所以覆盖部分连通。添回四个极限点后，整条曲线仍然连通。</p>
+<p>怎样从这里数出把手的个数？在球面作三角剖分，把四个分支值都选作顶点，记顶点、边、面的数目为 <span class="tex">V,B,F</span>。每条边的内部和每个面的内部在覆盖空间中都各有两份。普通顶点也有两份，四个特殊顶点各只有一份。把这些提升当作胞腔来数，</p>
+<div class="tex">\chi(E)=(2V-4)-2B+2F=2\chi(S^2)-4=0.</div>
+<p>由 <span class="tex">\chi(E)=2-2g</span> 得 <span class="tex">g=1</span>。这里若漏掉无穷远点，就会算出奇数的 Euler 示性数，和闭定向曲面的公式冲突。</p>
 <a class="target" id="sec-35-2-1"></a>
 <h2>35.2.1 Riemann 曲面上的全纯 <span class="tex">1</span>-形式</h2>
 <p>设 <span class="tex">X</span> 是 Riemann 曲面，并设</p>
@@ -43,12 +49,21 @@ b&amp;a
 <div class="tex">\varphi:U\to V\subseteq\mathbb C</div>
 <p>并令局部坐标函数为</p>
 <div class="tex">z:=\varphi.</div>
-<p>由于 <span class="tex">\Lambda^{1,0}T^*X</span> 在 <span class="tex">U</span> 上由局部 <span class="tex">1</span>-形式 <span class="tex">dz</span> 张成，存在唯一光滑函数</p>
+<p>由于 <span class="tex">\Lambda^{1,0}T^*X</span> 在 <span class="tex">U</span> 上由局部 <span class="tex">1</span>-形式 <span class="tex">dz</span> 张成，存在唯一的光滑函数</p>
 <div class="tex">f_U:U\to\mathbb C</div>
 <p>使</p>
 <div class="tex">\omega|_U=f_U\,dz.</div>
 <p>称 <span class="tex">\omega</span> 为全纯 <span class="tex">1</span>-形式，当且仅当对每张复坐标图，上述局部系数函数 <span class="tex">f_U</span> 都是全纯函数。</p>
-<p>这个定义与复坐标图选择无关，因为坐标变换的导数是处处非零的全纯函数。</p>
+<p>这个定义与复坐标图的选择无关，因为坐标变换的导数是处处非零的全纯函数。</p>
+<p>曲线 <span class="tex">E</span> 上有一个看起来会出问题的式子 <span class="tex">\omega=dx/y</span>。先在 <span class="tex">y\ne0</span> 的有限部分定义它，那里 <span class="tex">x</span> 是坐标，系数 <span class="tex">1/y</span> 全纯且非零。接下来逐处检查。</p>
+<p>在 <span class="tex">y=0</span> 附近用 <span class="tex">y</span> 作坐标。由 <span class="tex">2y\,dy=P'(x)\,dx</span>，在去心邻域上</p>
+<div class="tex">\frac{dx}{y}=\frac{2}{P'(x)}\,dy.</div>
+<p>右端在中心全纯且非零，便给出延拓。比如 <span class="tex">x=1</span> 时 <span class="tex">P'(1)=-1</span>，系数等于 <span class="tex">-2</span>。若只看 <span class="tex">1/y</span>，就会误以为这里有一个极点，因为这里 <span class="tex">dx</span> 自己也消失了。</p>
+<p>在 <span class="tex">O</span> 附近代入 <span class="tex">x=u^{-2}a(u)^{-1},\ y=u^{-3}a(u)^{-1}</span>，直接用乘积法则，</p>
+<div class="tex">\frac{dx}{y}
+=u^3a(u)\left(-\frac{2}{u^3a(u)}-\frac{a'(u)}{u^2a(u)^2}\right)du
+=\left(-2-u\frac{a'(u)}{a(u)}\right)du.</div>
+<p>系数在 <span class="tex">u=0</span> 处是 <span class="tex">-2</span>。这样得到的 <span class="tex">\omega</span> 处处全纯且没有零点，于是它本身就给出了 <span class="tex">K_E</span> 的一个全局标架。以后计算典范除子时可以直接选 <span class="tex">\operatorname{div}(\omega)=0</span>。</p>
 <a class="target" id="sec-35-3-1"></a>
 <h2>35.3.1 紧 Riemann 曲面上全纯 <span class="tex">1</span>-形式空间的维数</h2>
 <p>设 <span class="tex">X</span> 是紧连通 Riemann 曲面。第 29.2.1 节定义其 canonical line bundle</p>
@@ -71,7 +86,11 @@ b&amp;a
 g,
 }</div>
 <p>其中 <span class="tex">g</span> 是第 35.1.1 节定义的亏格。这个定理可以由 Riemann--Roch 定理或 Hodge 理论推出；本节引用它。</p>
-<p>因此当 <span class="tex">g=0</span> 时，只有零全纯 <span class="tex">1</span>-形式；当 <span class="tex">g=1</span> 时，全局全纯 <span class="tex">1</span>-形式空间的复维数为 <span class="tex">1</span>。</p>
+<p>因此当 <span class="tex">g=0</span> 时，全局全纯 <span class="tex">1</span>-形式只有零形式；当 <span class="tex">g=1</span> 时，全局全纯 <span class="tex">1</span>-形式空间的复维数为 <span class="tex">1</span>。</p>
+<p>先在球面上独立验证一次。全纯微分限制在有限平面可以写成 <span class="tex">f(z)\,dz</span>，<span class="tex">f</span> 为整函数。沿用第 29.2.1 节的换基公式，换到 <span class="tex">w=1/z</span>，系数变为</p>
+<div class="tex">b(w)=-w^{-2}f(1/w).</div>
+<p>若 <span class="tex">b</span> 在原点全纯，它在一个小闭圆盘上有界，故当 <span class="tex">|z|</span> 足够大时，<span class="tex">|f(z)|\le C/|z|^2</span>。在剩下的紧圆盘上 <span class="tex">f</span> 也有界，Liouville 定理推出 <span class="tex">f</span> 为常数，再令 <span class="tex">|z|\to\infty</span> 得 <span class="tex">f=0</span>。特别地，有限平面上最简单的 <span class="tex">dz</span> 在无穷远点有二阶极点。</p>
+<p>在 <span class="tex">E</span> 上，我们已经有了处处非零的全纯微分 <span class="tex">\omega</span>。把任意另一个全纯微分 <span class="tex">\eta</span> 除以 <span class="tex">\omega</span> 时，换坐标带来的导数因子约掉，商是全局全纯函数。在紧连通曲面上它只能是常数，故所有 <span class="tex">\eta</span> 都是 <span class="tex">\omega</span> 的常数倍。这样算出的维数 <span class="tex">1</span> 和第 35.1.1 节数顶点得到的亏格吻合。</p>
 <a class="target" id="sec-35-4-1"></a>
 <h2>35.4.1 复环面上的全局全纯 <span class="tex">1</span>-形式</h2>
 <p>取两个在 <span class="tex">\mathbb R</span> 上线性无关的复数</p>
@@ -104,11 +123,17 @@ T_p^{*1,0}X</div>
 <div class="tex">q\circ T_\lambda=q</div>
 <p>且</p>
 <div class="tex">T_\lambda^*(dz)=dz.</div>
-<p>因此上面的 <span class="tex">\eta_p</span> 与代表元选择无关。于是得到全局 <span class="tex">1</span>-形式</p>
+<p>因此上面的 <span class="tex">\eta_p</span> 与代表元的选择无关。于是得到全局 <span class="tex">1</span>-形式</p>
 <div class="tex">\eta:p\mapsto\eta_p.</div>
-<p>由于 <span class="tex">q</span> 在每一点附近是双全纯坐标，并且局部有</p>
+<p>由于 <span class="tex">q</span> 在每一点附近都是双全纯映射，并且局部有</p>
 <div class="tex">q^*\eta=dz,</div>
 <p><span class="tex">\eta</span> 是处处非零的全局全纯 <span class="tex">1</span>-形式。</p>
+<p>这里有一个容易被记号掩盖的问题。<span class="tex">dz</span> 明明定义在 <span class="tex">\mathbb C</span> 上，为什么常常又说“环面上的 <span class="tex">dz</span>”？严格地区分，环面上的是 <span class="tex">\eta</span>，而 <span class="tex">q^*\eta=dz</span> 是覆盖平面上的等式。若 <span class="tex">F:Y\to X</span> 在小开集 <span class="tex">U</span> 上有提升 <span class="tex">\widetilde F:U\to\mathbb C</span>，那么</p>
+<div class="tex">(F^*\eta)|_U=\widetilde F^*(q^*\eta)=d\widetilde F.</div>
+<p>两个提升之差是取值于格点集的局部常值函数，求导后这个差就消失了。所以即使没有全局提升，右端仍能拼成 <span class="tex">Y</span> 上的形式。直接把 <span class="tex">F</span> 代进定义在覆盖平面上的形式，会跳过目标空间的检查。</p>
+<p>再取闭路 <span class="tex">\gamma(t)=q(z_0+t\omega_1)</span>，<span class="tex">0\le t\le1</span>。它的提升终点与起点相差 <span class="tex">\omega_1</span>，故</p>
+<div class="tex">\int_\gamma\eta=\int_0^1\omega_1\,dt=\omega_1\ne0.</div>
+<p>这就说明 <span class="tex">\eta</span> 不可能是某个全局单值函数的微分。最后，任意全纯微分拉回平面后写成 <span class="tex">f(z)\,dz</span>，其中 <span class="tex">f</span> 是双周期整函数。它在闭基本平行四边形上有界，周期性把这个界传到全平面，故 <span class="tex">f</span> 常值。由于 <span class="tex">q</span> 满射且局部双全纯，拉回相等就推出原来的形式相等，所以环面上的全纯微分恰好是 <span class="tex">\mathbb C\eta</span>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-genus" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-genus">双覆盖与分歧计数</option><option value="elliptic-curve">椭圆曲线的两层</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

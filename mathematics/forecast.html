@@ -16,6 +16,8 @@
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>7　任意距离外推时，精度如何变化？</h2>
 <p><strong>将半个点距推广至 <span class="tex">kd</span>。</strong> 对单个坐标，设 <span class="tex">Y_i=a+bi+\varepsilon_i</span>，序号 <span class="tex">0\le i&lt;N</span> 已知，误差独立、零均值、方差 <span class="tex">\sigma^2</span>。拟合值为</p>
+<div class="tex">\hat Y_*=\bar Y+(i_*-\bar i)\frac{\sum(i-\bar i)Y_i}{\sum(i-\bar i)^2}.</div>
+<p>这里取 <span class="tex">N\ge2</span>、<span class="tex">d&gt;0</span>，<span class="tex">\bar i</span> 是样本序号的平均数，<span class="tex">\bar Y</span> 是观测值的平均数。最后一个样本在 <span class="tex">N-1</span>，所以向外走 <span class="tex">k</span> 个点距应代入 <span class="tex">i_*=N-1+k</span>。先看 <span class="tex">k=1/2</span>，再将结果推广到任意 <span class="tex">k\ge0</span>。</p>
 <h3>从等距采样推导外推的方差</h3>
 <p>设这 <span class="tex">N</span> 个点的间距均为 <span class="tex">d</span>，每个点的测量误差相互独立、无偏，且具有相同的中误差（标准差）<span class="tex">\sigma</span>。</p>
 <p>假设各点沿直线的里程已知，采用最小二乘法拟合坐标，然后从最后一个拟合点向外延伸 <span class="tex">\frac d2</span>。</p>
@@ -25,6 +27,14 @@
 }</div>
 <p>当 <span class="tex">N</span> 比较大时，可以近似为</p>
 <div class="tex">\boxed{\sigma_P\approx\frac{2\sigma}{\sqrt N}}</div>
+<p><strong>把外推点写成测量值的加权和。</strong> 前面用里程序号 <span class="tex">i</span> 表示自变量，后面也会用物理位置 <span class="tex">x_i=id</span>。令 <span class="tex">\bar i=(N-1)/2</span>，<span class="tex">S_{ii}=\sum_{i=0}^{N-1}(i-\bar i)^2</span>，把拟合式中每个 <span class="tex">Y_i</span> 的系数单独收出来，</p>
+<div class="tex">w_i=\frac1N+\frac{(i_*-\bar i)(i-\bar i)}{S_{ii}},\qquad
+\hat Y_*=\sum_{i=0}^{N-1}w_iY_i.</div>
+<p>先核对常数和直线。因为 <span class="tex">\sum(i-\bar i)=0</span>，所以 <span class="tex">\sum w_i=1</span>。又因为 <span class="tex">\sum i(i-\bar i)=S_{ii}</span>，所以 <span class="tex">\sum i w_i=i_*</span>。于是没有噪声时 <span class="tex">\sum w_i(a+bi)=a+bi_*</span>，任意一条直线都能精确恢复。若目标超过最后一个点，非负权重的加权平均决不可能超过 <span class="tex">N-1</span>，因此一定有负权重。</p>
+<p>取 <span class="tex">N=3,k=1/2</span>，此时 <span class="tex">\bar i=1</span>、<span class="tex">i_*=2.5</span>、<span class="tex">S_{ii}=2</span>。三个权重依次为 <span class="tex">-5/12,4/12,13/12</span>。独立同方差时得到</p>
+<div class="tex">\operatorname{Var}(\hat Y_*)=\sigma^2\frac{25+16+169}{144}
+=\frac{35}{24}\sigma^2.</div>
+<p>开平方得到约 <span class="tex">1.2076\sigma</span>。独立噪声贡献的是平方和，所以负权重也会增加方差。若已知完整协方差矩阵 <span class="tex">\Sigma</span>，同一估计量的方差应计算为 <span class="tex">w^{\mathsf T}\Sigma w</span>。例如所有观测都有同一个随机平移 <span class="tex">C</span>，该项的系数就是 <span class="tex">\sum w_i=1</span>，多取点无法消除它。</p>
 <h4>不同点数对应的外推精度</h4>
 <p>假设每个点的测量中误差为 <span class="tex">1</span>。</p>
 <div class="table"><table>
@@ -157,9 +167,12 @@
 }</div>
 <p>值得注意的是，<strong>间距 <span class="tex">d</span> 被消掉了</strong>。因为间距增大虽然提高了方向估计的精度，但外推距离也同比例增大了。</p>
 <h4>推广到任意外推距离</h4>
-<p>如果向外延伸 <span class="tex">kd</span>，那么可以得到更一般的公式：</p>
+<p>如果向外延伸 <span class="tex">kd</span>，就把 <span class="tex">i_*=N-1+k</span> 代入序号表示的拟合式。平均值 <span class="tex">\bar Y</span> 与斜率修正项的协方差为零，因为</p>
+<div class="tex">\operatorname{Cov}\left(\bar Y,\sum_i(i-\bar i)Y_i\right)
+=\frac{\sigma^2}{N}\sum_i(i-\bar i)=0.</div>
+<p>因此两项方差可以相加。用 <span class="tex">i_*-\bar i=(N-1+2k)/2</span> 和 <span class="tex">S_{ii}=N(N^2-1)/12</span>，得到拟合位置的标准差</p>
 <div class="tex">\boxed{
-\sigma_P
+\sigma_P=\sigma_*
 =
 \sigma\sqrt{
 \frac1N+
@@ -206,6 +219,10 @@
 <td align="right"><span class="tex">1.0927\sigma</span></td>
 </tr>
 </tbody></table></div>
+<h5>用点距表示结果并核对特例</h5>
+<p>先用两个点独立验算。<span class="tex">N=2</span> 时拟合直线恰好经过两点，外推半个点距得到 <span class="tex">\hat Y_*=Y_1+(Y_1-Y_0)/2</span>。两个权重是 <span class="tex">-1/2,3/2</span>，因此标准差倍率是 <span class="tex">\sqrt{1/4+9/4}=\sqrt{5/2}\approx1.5811</span>，与第一张表的第一行一致。</p>
+<p>再取 <span class="tex">N=10</span>，<span class="tex">S_{ii}=82.5</span>。从中心数起，末端、外推半个点距和一个点距的位置依次相距 <span class="tex">4.5,5,5.5</span> 个点距。用中心距离 <span class="tex">h</span> 直接算 <span class="tex">\sqrt{1/10+h^2/82.5}</span>，得到 <span class="tex">0.5878,0.6348,0.6831</span>，与上表对应的三行一致。两张表都包含的半个点距给出同一个 <span class="tex">0.6348</span>。</p>
+<p>固定 <span class="tex">k</span> 时，根号内两项分别以 <span class="tex">1/N</span> 与 <span class="tex">3/N</span> 为首项，所以大样本近似为 <span class="tex">2\sigma/\sqrt N</span>。还要看预测目标。若要预测一次新的独立观测 <span class="tex">Y_*^{\rm new}</span>，新噪声本身也会波动，误差方差变成 <span class="tex">\operatorname{Var}(Y_*^{\rm new}-\hat Y_*)=\sigma^2+\sigma_P^2</span>。</p>
 <h4>对于实际二维坐标测量，需要注意</h4>
 <p>如果你测量的是二维坐标</p>
 <div class="tex">P_i=(X_i,Y_i)</div>
@@ -215,50 +232,18 @@
 <p>外推点为</p>
 <div class="tex">\hat{\mathbf P}_P=\hat{\mathbf A}
 +\left(N-\frac12\right)\hat{\mathbf B}</div>
-<p>这种方式下，上述误差公式对两个坐标分量分别精确成立，对点位中误差也具有相同的放大系数。这里没有额外强制 <span class="tex">\|\mathbf B\|=d</span>。</p>
+<p>这种方式下，上述误差公式对两个坐标分量分别精确成立，若各点误差向量相互独立且具有同一协方差矩阵 <span class="tex">C</span>，同一线性组合的协方差为 <span class="tex">(\sum_i w_i^2)C</span>。取迹再开平方可知，二维点位均方根误差也具有表中相同的放大系数。这里没有额外强制 <span class="tex">\|\mathbf B\|=d</span>。</p>
+<p><strong>把问题换成固定外推长度会怎样？</strong> 设希望向外延伸的物理距离是 <span class="tex">L</span>，则 <span class="tex">k=L/d</span>。固定 <span class="tex">L</span> 而减小采样间隔，<span class="tex">k</span> 会增大，所以前面说的间距消掉只适用于固定点距倍数的比较。例如取 <span class="tex">N=10</span>、<span class="tex">L=1</span> 米，<span class="tex">d=1</span> 米时取 <span class="tex">k=1</span>，倍率约 <span class="tex">0.6831</span>。若 <span class="tex">d=0.2</span> 米，则 <span class="tex">k=5</span>，倍率约 <span class="tex">1.0927</span>。第二条基线只长 <span class="tex">1.8</span> 米，同样大小的坐标噪声会造成更大的方向不确定性。</p>
 <p><strong>方式二：采用正交最小二乘法（TLS、PCA）拟合直线，然后将最后一个实测点投影到拟合直线上，再延伸固定距离 <span class="tex">d/2</span>。</strong></p>
-<p>这种情况下，在测量误差相对间距很小时，若每个坐标的中误差均为 <span class="tex">\sigma</span>，一阶近似为</p>
+<p>沿单位方向外推需要对拟合方向归一化，不能直接套用前面的线性组合公式。在测量误差相对间距很小时，若每个坐标的中误差均为 <span class="tex">\sigma</span>，一阶近似为</p>
 <div class="tex">\begin{cases}
 \displaystyle \sigma_{\perp}
 \approx\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}\\[8pt]
 \displaystyle \sigma_{\parallel}\approx\sigma
 \end{cases}</div>
 <p>即横向精度随点数增加而提高，纵向精度仍然受最后一个实测点的影响。</p>
+<p>为什么纵向还留下最后一点的误差？把真实直线放在水平轴，写实测点为 <span class="tex">(id+u_i,v_i)</span>。误差相对点距小时，拟合线的转角 <span class="tex">\delta</span> 很小，单位方向为 <span class="tex">(1,\delta)</span> 加二阶项。将末点正交投影到拟合线上，所需法向位移本身就是一阶小量，它的横坐标分量还要乘一次转角，故只在二阶才影响沿线位置。再沿单位方向前进 <span class="tex">d/2</span>，水平增量为 <span class="tex">(d/2)\cos\delta</span>，与 <span class="tex">d/2</span> 也只差二阶量。所以一阶纵向误差仍是 <span class="tex">u_{N-1}</span>。横向增量却有 <span class="tex">(d/2)\delta</span>，要把拟合线截距与斜率一并计入。这个近似以真实点列共线、方向可稳定辨认、噪声相对跨度小为前提。</p>
 <p><strong>因此，如果你是在做之前提到的多段线识别、直线段提取及延伸，并且主要关心外推点偏离真实直线的距离，那么直接使用本文的横向误差公式即可。</strong></p>
-<h3>用点距表示结果并核对特例</h3>
-<div class="tex">\hat Y_*=\bar Y+(i_*-\bar i)\frac{\sum(i-\bar i)Y_i}{\sum(i-\bar i)^2}.</div>
-<p>两项协方差为零，因为 <span class="tex">\sum(i-\bar i)=0</span>。代入 <span class="tex">i_*=N-1+k</span> 和 <span class="tex">\sum(i-\bar i)^2=N(N^2-1)/12</span> 得</p>
-<div class="tex">\sigma_*=\sigma\sqrt{\frac1N+\frac{3(N-1+2k)^2}{N(N^2-1)}}.</div>
-<div class="table"><table>
-<thead>
-<tr>
-<th>点数</th>
-<th>外推点距倍数</th>
-<th>拟合位置标准差与单次测量标准差之比</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>2</td>
-<td>0.5</td>
-<td>1.5811</td>
-</tr>
-<tr>
-<td>10</td>
-<td>0</td>
-<td>0.5878</td>
-</tr>
-<tr>
-<td>10</td>
-<td>0.5</td>
-<td>0.6348</td>
-</tr>
-<tr>
-<td>10</td>
-<td>1</td>
-<td>0.6831</td>
-</tr>
-</tbody></table></div>
-<p>固定 <span class="tex">k</span> 时，大样本近似为 <span class="tex">2\sigma/\sqrt N</span>。若预测一次新的独立观测，方差还要加 <span class="tex">\sigma^2</span>。若给出的是二维点位均方根误差，同一线性组合在各点误差独立且同协方差时仍使用表中倍率。先做正交拟合再沿单位方向延伸固定物理距离会引入方向归一化，不能直接套用。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-error" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-error">外推会放大多少误差</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

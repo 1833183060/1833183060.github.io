@@ -68,6 +68,9 @@
 </tr>
 </tbody></table></div>
 <p>其中，<strong>环、理想、商环、多项式环</strong>应当先掌握；张量积、正合列和范畴语言可以在后续阶段逐步学习。</p>
+<p><strong>怎样判断自己已会用商环？</strong> 取 <span class="tex">k</span> 为域，先给平面上的点加上约束 <span class="tex">y=x^2</span>。如果只许用 <span class="tex">x</span> 写答案，<span class="tex">y^2+xy+1</span> 应当变成什么？代入得到 <span class="tex">x^4+x^3+1</span>。再把两个答案相减，</p>
+<div class="tex">y^2+xy+1-(x^4+x^3+1)=(y-x^2)(y+x^2+x).</div>
+<p>等号右边说明这次代入在商环里有根据。更一般地，任何两份相差一个 <span class="tex">y-x^2</span> 的多项式倍数的答案，都在商环里代表同一元素。下一步要查的是反过来是否成立，尤其要分清“模掉给定理想”与“在所有解上取同一值”这两个判断。</p>
 <p><strong>第二阶段：仿射代数几何——建立代数与几何的字典</strong></p>
 <p>先在代数闭域上学习，例如复数域 <span class="tex">\mathbb C</span>。</p>
 <p>主要内容：</p>
@@ -119,6 +122,10 @@
 \cong \mathbb C[t].</div>
 <p>这说明：虽然抛物线在平面里是弯的，<strong>作为仿射代数簇，它与仿射直线同构</strong>。</p>
 <p>阶段目标：能够在“方程、点集、理想、坐标环”四种描述之间转换。</p>
+<p>沿用这条曲线，给它添一个条件 <span class="tex">x^2=1</span>。在复数上得到 <span class="tex">(1,1)</span> 和 <span class="tex">(-1,1)</span>。怎样只凭环看出它裂成了两个互不相交的点？先消掉 <span class="tex">y</span>，再把剩下的函数分别送到两点取值，</p>
+<div class="tex">\mathbb C[x]/(x^2-1)\longrightarrow\mathbb C\times\mathbb C,\qquad
+[f]\longmapsto(f(1),f(-1)).</div>
+<p>每个余类都能写为 <span class="tex">a+bx</span>。指定左右两个值 <span class="tex">u,v</span>，解 <span class="tex">a+b=u,\ a-b=v</span> 得 <span class="tex">a=(u+v)/2,\ b=(u-v)/2</span>，这同时证明了存在和唯一。两个环因子各记录一个点上的值。改成 <span class="tex">x^2=0</span>，余类仍可写成 <span class="tex">a+bx</span>，在唯一的点上却只能读出 <span class="tex">a</span>。这个差异会在第六阶段重新出现。</p>
 <p><strong>第三阶段：交换代数与局部几何</strong></p>
 <p>这一阶段回答：<strong>怎样只研究一个点附近的几何？</strong></p>
 <p>主要内容：</p>
@@ -158,6 +165,8 @@
 \mathbb C[t]_{(t)}</div>
 <p>描述。其元素可以写为 <span class="tex">f(t)/g(t)</span>，其中 <span class="tex">g(0)\ne0</span>：分母在原点不为零，所以这个函数在原点附近有意义。</p>
 <p>阶段目标：理解<strong>局部化为什么能提取一个点附近的信息</strong>，并能计算简单曲线的切空间。</p>
+<p><strong>先算出三条曲线的切空间。</strong> 在原点试探一个方向 <span class="tex">(a,b)</span>，把 <span class="tex">x=a\varepsilon,\ y=b\varepsilon</span> 代入方程，规定 <span class="tex">\varepsilon^2=0</span>。这样做保留一次变化，并把更高次项全部去掉。对 <span class="tex">y-x^2</span>，代入得到 <span class="tex">b\varepsilon</span>，所以只允许 <span class="tex">b=0</span>。对 <span class="tex">xy</span> 和 <span class="tex">y^2-x^3</span>，每项都至少有两个 <span class="tex">\varepsilon</span>，所有方向都通过。</p>
+<p>后两个答案都给出二维切空间，怎样区分两幅图？继续看最低次非零齐次项。<span class="tex">xy</span> 给出两条不同的轴，<span class="tex">y^2</span> 给出重合两次的水平线。这叫考察切锥。只取一次近似所得到的向量空间，并不会告诉我们分支究竟有几条。</p>
 <p><strong>第四阶段：射影代数几何</strong></p>
 <p>这一阶段回答：<strong>如何加入无穷远处，使几何空间更完整？</strong></p>
 <p>主要内容：</p>
@@ -192,6 +201,8 @@
 </tr>
 </tbody></table></div>
 <p>阶段目标：会把仿射方程齐次化，找到无穷远点，并理解为什么交点计数需要考虑重数。</p>
+<p>还是抛物线。取射影坐标 <span class="tex">[X_0:X_1:X_2]</span>，令 <span class="tex">x=X_1/X_0,\ y=X_2/X_0</span>，齐次方程为 <span class="tex">X_0X_2=X_1^2</span>。求与无穷远直线 <span class="tex">X_0=0</span> 的交，只看到 <span class="tex">[0:0:1]</span> 一个点。直线与二次曲线的两个交点怎么少了一个？</p>
+<p>在这个点附近取 <span class="tex">X_2=1</span>，写 <span class="tex">s=X_0/X_2,\ t=X_1/X_2</span>。方程变成 <span class="tex">s=t^2</span>，无穷远直线是 <span class="tex">s=0</span>。联立后留下 <span class="tex">k[t]/(t^2)</span>，基为 <span class="tex">1,t</span>。这里交点重数就是该局部交环的长度二。单个点占了两次。这个计算也解释了为何第三阶段要学习局部环。</p>
 <p><strong>第五阶段：预层、层与局部到整体</strong></p>
 <p>这一阶段回答：<strong>怎样把不同开集上的函数组织起来，并把相容的局部数据粘合？</strong></p>
 <p>推荐顺序：</p>
@@ -234,6 +245,9 @@
 </tr>
 </tbody></table></div>
 <p>阶段目标：能清楚地区分<strong>截面、芽、茎和层</strong>，并理解局部环为何自然出现在结构层中。</p>
+<p><strong>拼接时究竟比较什么？</strong> 用 <span class="tex">U_0,U_1</span> 两张标准仿射图覆盖射影直线，坐标分别为 <span class="tex">t,s</span>，交叠处 <span class="tex">s=1/t</span>。若两张图上分别给多项式 <span class="tex">f(t)</span> 与 <span class="tex">g(s)</span>，拼成整体正则函数的条件是</p>
+<div class="tex">f(t)=g(1/t)\quad\text{在 } k[t,t^{-1}]\text{ 中成立}.</div>
+<p>左侧只有非负次幂，右侧只有非正次幂，相同的只能是常数。比如第一张图上取 <span class="tex">t</span>，第二张就必须写成 <span class="tex">1/s</span>，在 <span class="tex">s=0</span> 处过不去。这里限制映射把两份表达式送到同一个环里，层公理再保证相容的表达式有唯一的整体来源。</p>
 <p><strong>第六阶段：概形——从一般交换环构造几何</strong></p>
 <p>这一阶段是现代代数几何的核心。</p>
 <p>主要内容：</p>
@@ -260,6 +274,7 @@
 </ul>
 <p>例如，<span class="tex">x=0</span> 与 <span class="tex">x^2=0</span> 的经典零点集相同，但相应概形不同。<strong>概形能够保存单靠点集看不到的代数结构。</strong></p>
 <p>阶段目标：理解为什么概形需要同时包含<strong>拓扑空间与结构层</strong>。</p>
+<p>把 <span class="tex">\operatorname{Spec}\mathbb Z</span> 也当作一条可以取点值的空间。全局截面 <span class="tex">6</span> 在点 <span class="tex">(2)</span> 处的值是 <span class="tex">\overline 0\in\mathbb F_2</span>，在 <span class="tex">(5)</span> 处是 <span class="tex">\overline1\in\mathbb F_5</span>，在 <span class="tex">(0)</span> 处却是 <span class="tex">6\in\mathbb Q</span>。值所在的域随点改变。要找这个截面在哪里可逆，恰好要删去 <span class="tex">(2)</span> 和 <span class="tex">(3)</span>，留下基本开集 <span class="tex">D(6)</span>。在这片开集上能写出截面 <span class="tex">1/6</span>，其所在的环是 <span class="tex">\mathbb Z[1/6]</span>。</p>
 <p><strong>第七阶段：层上同调与整体几何</strong></p>
 <p>主要内容：</p>
 <ul>
@@ -277,6 +292,10 @@
 <p>局部可以做到的事情，为什么在整个空间上可能做不到？怎样计算这种整体障碍？</p>
 </blockquote>
 <p>建议先在射影直线和光滑射影曲线上学习，再推广到高维空间。</p>
+<p><strong>把障碍算成一个剩余的系数。</strong> 沿用第五阶段的两张图。对线丛 <span class="tex">\mathcal O(-2)</span> 选局部基 <span class="tex">e_0,e_1</span>，使交叠上 <span class="tex">e_1=t^{-2}e_0</span>。把交叠处的一份数据写成 <span class="tex">h(t)e_0</span>。若允许从两张图各减去一个局部截面的限制，哪些部分能消去？第一张能消去所有非负次幂，第二张能消去次数不超过 <span class="tex">-2</span> 的项。仅剩 <span class="tex">t^{-1}</span> 的系数无法改变。因此</p>
+<div class="tex">\frac{k[t,t^{-1}]}{k[t]+t^{-2}k[t^{-1}]}
+=k\cdot[t^{-1}].</div>
+<p>分母是向量子空间之和。这个商就是该覆盖的 Čech 一阶上同调。两片及其交叠都仿射，所用层拟凝聚，因而这里它也计算层上同调。换成结构层，基的过渡因子为一，两边能消去全部幂次，于是同一空间上得到零。计算时要同时说明空间和所取的层。</p>
 <p><strong>第八阶段：选择进阶方向</strong></p>
 <div class="table"><table>
 <thead>
@@ -317,6 +336,7 @@
 <li>为什么局部环允许分母在指定点以外的地方为零？</li>
 </ol>
 <p>这三个问题串起了代数几何最初的主线：<strong>方程如何定义空间，环如何记录几何，局部化如何观察一个点附近。</strong></p>
+<p>可以用 <span class="tex">A=k[x,y]/(xy)</span> 一次检验三问。若一个元素的幂在某点取零，值域是域，元素在该点也取零。这就解释了取根理想为什么不改变点集。在 <span class="tex">A</span> 中，<span class="tex">\bar x,\bar y</span> 分别在 <span class="tex">(1,0),(0,1)</span> 处非零，乘积却为零。移到 <span class="tex">(1,0)</span> 的局部环，<span class="tex">\bar x</span> 成为单位，故 <span class="tex">\bar y=0</span>。在原点则两个因子都不能这样约去。全局的两条分支，走到其中一条远离交点的地方，只留下经过该点的那一条。</p>
 </article>
    <nav class="turn"><a href="index.html#algebra">返回系列目录</a><a href="affine-varieties.html"><small>下一篇 →</small>仿射代数簇</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

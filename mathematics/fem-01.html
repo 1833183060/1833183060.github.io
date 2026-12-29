@@ -14,7 +14,9 @@
    <aside><details open><summary>有限元方法 · 7 篇</summary><div><a class="item " href="fem-00.html"><span>有限元方法：从弱形式到数值实现</span></a><a class="item here" href="fem-01.html"><span>1. 有限元方法要解决什么问题</span><i>实验</i></a><a class="item " href="fem-03.html"><span>3. 从强形式推导弱形式</span><i>实验</i></a><a class="item " href="fem-06.html"><span>6. 一维分片线性有限元空间</span><i>实验</i></a><a class="item " href="fem-08.html"><span>8. 一个完整的三单元例子</span><i>实验</i></a><a class="item " href="fem-11.html"><span>11. 后续章节目录</span><i>实验</i></a><a class="item " href="fem-12.html"><span>12. 第一阶段总结</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　<a href="fem.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h2>1. 有限元方法要解决什么问题</h2>
+   <a class="target" id="sec-1"></a>
+<h2>1. 有限元方法要解决什么问题</h2>
+<a class="target" id="sec-1-1"></a>
 <h3>1.1 从连续问题到有限维问题</h3>
 <p>偏微分方程的未知量通常是一个函数。例如，在有界区域 <span class="tex">\Omega\subseteq\mathbb R^d</span> 上求函数</p>
 <div class="tex">u:\overline\Omega\longrightarrow\mathbb R.</div>
@@ -27,6 +29,10 @@
 <div class="tex">u_h\in V_h.</div>
 <p>这里下标 <span class="tex">h</span> 通常表示网格尺度。随着网格变细，<span class="tex">h</span> 逐渐减小，有限元空间通常逐渐增大。</p>
 <p>有限元方法不是简单地在若干点上代入偏微分方程。它首先把微分方程改写为弱形式，再在有限维的分片多项式空间中求解该弱形式。</p>
+<p><strong>只存几个点，能知道中间发生了什么吗？</strong> 假设一根长度为三的细线两端固定，在 <span class="tex">x=0,1,2,3</span> 四处量得的高度依次为 <span class="tex">0,1,1,0</span>。把相邻点用直线连起来，中间一段水平，高度恒为一。换成抛物线 <span class="tex">x(3-x)/2</span>，四个读数一个也没变，正中间却高达 <span class="tex">9/8</span>。如果在抛物线上再加 <span class="tex">c\sin(\pi x)</span>，任取实数 <span class="tex">c</span> 仍给出同一组读数。</p>
+<p>现在给出一条额外规则，每两个相邻测点之间只允许画直线。零点和一点之间的直线被两端唯一确定，其余两段也一样。此时四个数就足以恢复每个位置的高度。两端已固定为零，真正需要求的只剩中间两个数。</p>
+<p>这里有两个独立的问题。第一，规定了哪一类函数之后，有限个数能唯一描述一个函数？第二，在这批允许的函数中，依据什么方程挑出一个？第 6 章回答前一个问题，第 3～5 章回答后一个问题。第 8 章会从方程本身算出刚才给出的四个读数。</p>
+<a class="target" id="sec-1-2"></a>
 <h3>1.2 有限元方法的六个核心步骤</h3>
 <p>对一个典型边值问题，有限元方法包含以下步骤：</p>
 <ol>
@@ -47,6 +53,10 @@
 \longrightarrow
 \text{矩阵方程}
 }</div>
+<p>把这六步放到一根拉紧的线下方来想。设竖直向下为正，暂把张力系数取一。沿线施加分布载荷 <span class="tex">f</span>，用 <span class="tex">u</span> 表示平衡时的位移。若轻轻改变线的形状，位移增量写作 <span class="tex">\varepsilon v</span>。这里 <span class="tex">v</span> 决定在哪儿动、往哪边动，<span class="tex">\varepsilon</span> 决定动多少。</p>
+<p>先只让左半段动，外载荷对这种变化的响应由 <span class="tex">\int fv</span> 记录。内部张力对变化的响应与斜率有关，由 <span class="tex">\int u'v'</span> 记录。若两边在某个允许方向上不平衡，我们就找到了可以继续改变形状的方向。第 3 章会从微分方程严格导出这两个积分，第 4 章再说明它们为什么能用来判断平衡。</p>
+<p>假如只允许单独抬高第一个内点、单独抬高第二个内点，并让中间各段保持笔直，就剩两种独立变化。第一种变化给矩阵第一行，第二种给第二行。求解之后，还要把得到的两个数放回那两种形状中，才能回答“离左端 <span class="tex">1.4</span> 的位置位移是多少”。</p>
+<a class="target" id="sec-1-3"></a>
 <h3>1.3 为什么称为“有限元”</h3>
 <p>区域 <span class="tex">\Omega</span> 被分割成有限个较小的子区域。这些子区域称为单元。例如：</p>
 <ul>
@@ -56,8 +66,14 @@
 </ul>
 <p>在每个单元上，近似函数属于一个低次多项式空间；不同单元上的局部多项式按照连续性或其他约束拼接成全局函数。</p>
 <p>“有限”首先指网格中只有有限个单元，也指最终近似空间是有限维的。</p>
+<p>拿三个线段做一次自由度计数。若各段互不相干，每段有左、右两个端值，共六个数。公共节点处，左段的右端值必须等于右段的左端值。两个接缝给出两个独立约束，于是只剩四个数。再固定两端，就得到两个独立未知量。也可以从每条直线的斜率与截距开始数，结果应当相同。</p>
+<p>更精确地说，实际构造一个有限元要说清三件事。用哪一块几何区域，允许在上面取哪些函数，用哪些数唯一辨认这些函数。对区间 <span class="tex">[a,b]</span>，<span class="tex">a&lt;b</span>，若允许 <span class="tex">p(x)=c_0+c_1x</span>，取 <span class="tex">p(a),p(b)</span> 就够了，因为</p>
+<div class="tex">c_1=\frac{p(b)-p(a)}{b-a},\qquad c_0=p(a)-ac_1.</div>
+<p>若允许二次多项式，只给两端还不够，任加一项 <span class="tex">c(x-a)(x-b)</span> 都不会改变这两个值。这时可增加中点值。由此也可以看出，在同一张网格上提高局部次数同样能增加可用的自由度。</p>
 <hr>
+<a class="target" id="sec-2"></a>
 <h2>2. 贯穿全课程的一维模型问题</h2>
+<a class="target" id="sec-2-1"></a>
 <h3>2.1 问题的完整陈述</h3>
 <p>固定实数 <span class="tex">L&gt;0</span>，令</p>
 <div class="tex">\Omega=(0,L).</div>
@@ -73,12 +89,23 @@
 u(L)=0.</div>
 <p>这里的负号不是装饰。它使与问题对应的能量二次型具有正号：</p>
 <div class="tex">\int_0^L |u'(x)|^2\,dx\geq 0.</div>
+<p><strong>为什么两端各需要一条条件？</strong> 暂设 <span class="tex">f</span> 在 <span class="tex">[0,L]</span> 上连续，先把初始高度 <span class="tex">A=u(0)</span> 和初始斜率 <span class="tex">B=u'(0)</span> 留出来。对 <span class="tex">-u''=f</span> 从零积到 <span class="tex">x</span>，再积一次，</p>
+<div class="tex">u'(x)=B-\int_0^x f(s)\,ds,\qquad
+u(x)=A+Bx-\int_0^x(x-s)f(s)\,ds .</div>
+<p>第二次积分中，固定 <span class="tex">s</span> 后外层变量从 <span class="tex">s</span> 走到 <span class="tex">x</span>，长度是 <span class="tex">x-s</span>，这就给出最后的权重。令 <span class="tex">u(0)=0</span> 得 <span class="tex">A=0</span>，再令 <span class="tex">u(L)=0</span> 得</p>
+<div class="tex">B=\frac1L\int_0^L(L-s)f(s)\,ds.</div>
+<p>如果只固定左端，任加一项 <span class="tex">cx</span> 仍满足同一方程和左端条件。右端条件恰好消除了这个自由度。</p>
+<p>当 <span class="tex">f(x)=1</span>，<span class="tex">B=L/2</span>，曲线是 <span class="tex">u(x)=x(L-x)/2</span>。它从左端以正斜率出发，在中点水平，到右端斜率为 <span class="tex">-L/2</span>。取 <span class="tex">L=3</span> 就回到第 1.1 节的抛物线。把符号与图形核对一遍，<span class="tex">f&gt;0</span> 给 <span class="tex">u''&lt;0</span>，两端固定为零的凹函数在中间高于连接两端的弦。这里的曲线纵坐标表示所选正方向上的位移量。</p>
+<a class="target" id="sec-2-2"></a>
 <h3>2.2 强解</h3>
 <p>如果</p>
 <div class="tex">u\in C^2([0,L])</div>
 <p>并且逐点满足微分方程和两个边界条件，那么称 <span class="tex">u</span> 是该边值问题的经典解或强解。</p>
 <p>强解概念要求二阶导数逐点存在并连续。有限元方法所使用的分片线性函数在网格节点处通常没有经典二阶导数，因此它一般不可能成为强解。</p>
 <p>这并不表示分片线性函数不能近似原问题。需要先把原问题改写成只要求一阶导数的形式。</p>
+<p>本课在这一维模型里把逐点满足方程的 <span class="tex">C^2</span> 解称为经典解或强解。有的偏微分方程教材把具有二阶弱导数、方程几乎处处成立的解也叫强解。阅读时应先核对所要求的正则性。</p>
+<p>现在尝试把第 1.1 节的折线代进去。它在三个开单元上的斜率为 <span class="tex">1,0,-1</span>，各段内部的二阶导数全是零。因此在每段内部都无法满足 <span class="tex">-u_h''=1</span>。而在 <span class="tex">x=1</span>，从左侧算一阶导数得到一，从右侧得到零，连一阶经典导数也不存在。多加几个节点，分段直线在每段内部的二阶导数仍然是零。</p>
+<p>这就出现了一个值得追问的现象。折线在位置上可以任意接近抛物线，甚至斜率也能在绝大多数位置很接近，逐点二阶导数却完全看不出这个趋势。下一章把比较对象改成斜率与试验函数斜率的积分。那时斜率每跳一次，都会在积分中留下可以算出的贡献。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-weak" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-weak">弱形式与试探函数</option><option value="lab-mesh">有限元解与真解之间</option></select>

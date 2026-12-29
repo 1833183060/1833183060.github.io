@@ -18,7 +18,7 @@
 <h1>24.0.1 第24讲：Almost Complex Structure 与可积性</h1>
    <a class="target" id="sec-24-1-1"></a>
 <h2>24.1.1 几乎复结构</h2>
-<p>设 <span class="tex">M</span> 是 <span class="tex">2n</span> 维实光滑流形，<span class="tex">\pi:TM\to M</span> 为切丛投影。一个 almost complex structure 是一个光滑向量丛映射</p>
+<p>设 <span class="tex">M</span> 是 <span class="tex">2n</span> 维实光滑流形，<span class="tex">\pi:TM\to M</span> 为切丛投影。几乎复结构（almost complex structure）是一个光滑向量丛映射</p>
 <div class="tex">J:TM\to TM</div>
 <p>覆盖恒等映射，即</p>
 <div class="tex">\pi\circ J=\pi,</div>
@@ -26,7 +26,9 @@
 <div class="tex">J_p:T_pM\to T_pM</div>
 <p>为实线性映射且满足</p>
 <div class="tex">\boxed{J_p^2=-I_{T_pM}}</div>
-<p>对所有 <span class="tex">p\in M</span> 成立。由 <span class="tex">J_p^2=-I</span> 可知 <span class="tex">J_p^{-1}=-J_p</span>，所以它自动是纤维线性同构。称 <span class="tex">(M,J)</span> 为几乎复流形。</p>
+<p>对所有 <span class="tex">p\in M</span> 成立。由 <span class="tex">J_p^2=-I</span> 可知 <span class="tex">J_p^{-1}=-J_p</span>，所以它在每个纤维上都是线性同构。称 <span class="tex">(M,J)</span> 为几乎复流形。</p>
+<p><strong>只在一个点转九十度，能不能得到一张复坐标图？</strong> 先看向量空间。给定 <span class="tex">0\ne v\in T_pM</span>，若 <span class="tex">J_pv=av</span> 对某个实数 <span class="tex">a</span> 成立，再作用一次就得到 <span class="tex">-v=a^2v</span>，不可能。因此 <span class="tex">v,J_pv</span> 实线性无关。它们张成的平面在 <span class="tex">J_p</span> 的作用下保持不变。<span class="tex">J_p</span> 把第一个向量映到第二个向量，把第二个向量映到第一个向量的相反向量。</p>
+<p>这个“九十度”是相对于基 <span class="tex">(v,J_pv)</span> 来说的。还没有指定度量，就不能断言原来画在纸上的两支箭头等长、垂直。比如在标准实平面取 <span class="tex">J(e_1)=2e_2</span>，<span class="tex">J(e_2)=-e_1/2</span>，仍有 <span class="tex">J^2=-I</span>，但它不保持标准欧氏长度。第 25 讲将专门讨论哪些度量适合给定的 <span class="tex">J</span>。</p>
 <a class="target" id="sec-24-1-2"></a>
 <h2>24.1.2 复流形诱导几乎复结构</h2>
 <p>设 <span class="tex">M</span> 是复维数为 <span class="tex">n</span> 的复流形。</p>
@@ -100,12 +102,14 @@ N_J
 \Lambda^2T^*M\otimes_{\mathbb R}TM
 \right).
 }</div>
+<p><strong>为什么会出现向量场的括号？</strong> 如果只在每个点单独选择基，总能把 <span class="tex">J_p</span> 写成标准形式。要让这些基来自同一张坐标图，还要考虑这些基在邻域内怎样随点变化。坐标向量场的括号为零，因为对光滑函数求二阶混合偏导时可以交换求导次序。随意挑的光滑框架就未必如此。</p>
+<p>例如在实平面取 <span class="tex">X=\partial_x</span>、<span class="tex">Y=e^x\partial_y</span>。直接算 <span class="tex">X(Yf)-Y(Xf)</span> 得到 <span class="tex">e^x\partial_y f</span>，所以 <span class="tex">[X,Y]=Y</span>。这排除了这对向量场同时充当某张图的坐标向量场，但仍有可能改用另一组标架。要判断 <span class="tex">J</span> 本身，必须让结论不依赖所选的框架。这正是上面验证 <span class="tex">N_J</span> 对函数系数线性的意义。</p>
 <a class="target" id="sec-24-2-2"></a>
 <h2>24.2.2 可积性的定义与 Newlander--Nirenberg 定理</h2>
 <p>设 <span class="tex">M</span> 是 <span class="tex">2n</span> 维实光滑流形，并设</p>
 <div class="tex">J:TM\to TM</div>
 <p>是第 24.1.1 节定义的光滑几乎复结构。</p>
-<p>称 <span class="tex">J</span> <strong>可积</strong>，如果对每个</p>
+<p>说 <span class="tex">J</span> <strong>可积</strong>，是指对每个</p>
 <div class="tex">p\in M</div>
 <p>都存在：</p>
 <ul>
@@ -142,6 +146,8 @@ J\text{ 可积}
 N_J=0.
 }</div>
 <p>这里 <span class="tex">N_J</span> 是第 24.2.1 节已经定义的 Nijenhuis 张量。本节引用 Newlander--Nirenberg 定理，不把这个等价关系当作纯代数恒等式。</p>
+<p><strong>先证明容易的一边。</strong> 假设已有相容复坐标。在相应的实坐标基下，<span class="tex">J</span> 把每个 <span class="tex">\partial_{x^j}</span> 送到 <span class="tex">\partial_{y^j}</span>，把 <span class="tex">\partial_{y^j}</span> 送到 <span class="tex">-\partial_{x^j}</span>。把两个坐标基向量代入 <span class="tex">N_J</span> 的四项，每一项都是常系数坐标向量场的括号，因而全为零。由张量性，代入任意两个向量都得零。</p>
+<p>要证明反过来的结论，就得从微分条件出发构造局部坐标函数。它要求找到 <span class="tex">n</span> 个微分线性无关、同时满足复线性条件的复值函数。逐点把一个矩阵对角化不能完成这个构造，这一步用到上述定理。</p>
 <a class="target" id="sec-24-3-1"></a>
 <h2>24.3.1 <span class="tex">T^{0,1}</span> 的闭合条件</h2>
 <p>把实向量场的 Lie bracket 复双线性延拓到复化切丛的光滑截面。若</p>
@@ -149,6 +155,14 @@ N_J=0.
 <p>则可积性等价于</p>
 <div class="tex">[X,Y]\in\Gamma(T^{0,1}M).</div>
 <p>也就是说，<span class="tex">T^{0,1}M</span> 的光滑截面空间在复线性延拓的 Lie bracket 下闭合。</p>
+<p><strong>把两种判据接起来。</strong> 在复化切丛上，令 <span class="tex">X,Y</span> 是 <span class="tex">-i</span> 特征子丛的局部截面。此处 <span class="tex">J</span> 和 <span class="tex">N_J</span> 均作复线性延拓。把 <span class="tex">JX=-iX</span>、<span class="tex">JY=-iY</span> 代入，常数 <span class="tex">-i</span> 可以直接提出括号。若 <span class="tex">[X,Y]=A+B</span>，其中 <span class="tex">A</span> 为 <span class="tex">(1,0)</span> 型、<span class="tex">B</span> 为 <span class="tex">(0,1)</span> 型，就有</p>
+<div class="tex">N_J(X,Y)=-2[X,Y]+2iJ[X,Y]=-4A.</div>
+<p>所以这一项量出了括号在另一个特征子丛中的分量。两个 <span class="tex">(1,0)</span> 型场的情形取共轭即可。两个向量场分别属于这两种型时，第一项和末项相消，两个中间项也相消。因此闭合条件恰好等价于 <span class="tex">N_J=0</span>。</p>
+<p><strong>实际造一个不闭合的例子。</strong> 在作为实四维空间的 <span class="tex">\mathbb C^2</span> 上用原有复坐标 <span class="tex">z,w</span> 描述向量场，规定新的 <span class="tex">(0,1)</span> 型空间由</p>
+<div class="tex">L_1=\partial_{\bar z},\qquad
+L_2=\partial_{\bar w}+\bar z\,\partial_z</div>
+<p>张成。这两个向量场连同它们的共轭场，在每一点都线性无关。只需先比较 <span class="tex">\partial_w,\partial_{\bar w}</span> 的系数，再比较 <span class="tex">\partial_z,\partial_{\bar z}</span> 的系数。令新算子在前两个向量场上作用为乘以 <span class="tex">-i</span>，在相应的共轭场上作用为乘以 <span class="tex">i</span>。它与共轭交换，因而限制为实切丛上的光滑算子，且它的平方是恒等映射的相反数。</p>
+<p>现在 <span class="tex">[L_1,L_2]=(\partial_{\bar z}\bar z)\partial_z=\partial_z</span>，恰好落在新的 <span class="tex">(1,0)</span> 型子空间中。于是这个几乎复结构不可积。相反，当复维数为一时，局部只需一个生成元 <span class="tex">L</span>，<span class="tex">[fL,gL]=(fL(g)-gL(f))L</span> 自动闭合。由 Newlander–Nirenberg 定理，实二维上的光滑几乎复结构总是可积。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-structure" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-structure">复结构与相容内积</option></select>

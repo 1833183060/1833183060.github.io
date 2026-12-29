@@ -28,7 +28,7 @@
 <p>设</p>
 <div class="tex">f:A(a;r,R)\to\mathbb C</div>
 <p>全纯。</p>
-<p>Laurent 定理断言：存在唯一复数族</p>
+<p>Laurent 定理断言：存在唯一的复数族</p>
 <div class="tex">(a_n)_{n\in\mathbb Z}</div>
 <p>使</p>
 <div class="tex">\boxed{
@@ -46,6 +46,17 @@ a_n(z-a)^n
 <p>这两个级数都在圆环的每个紧子集上一致收敛。负指数部分</p>
 <div class="tex">\sum_{n=1}^{\infty}a_{-n}(z-a)^{-n}</div>
 <p>称为 Laurent 展开的主部。</p>
+<p><strong>在纸上画三个圆。</strong> 固定圆环内的一点 <span class="tex">z</span>，取 <span class="tex">r&lt;r_1&lt;|z-a|&lt;r_2&lt;R</span>。画出以 <span class="tex">a</span> 为圆心、半径分别为 <span class="tex">r_1,r_2</span> 的两个圆 <span class="tex">C_1,C_2</span>，都按逆时针参数化。再在 <span class="tex">z</span> 周围挖掉一个很小的圆盘。对剩下的区域，被积函数 <span class="tex">f(\zeta)/(\zeta-z)</span> 全纯。和第 11.2.1 节一样，应用 Green 公式可知，沿外圈的积分减去沿两个内圈的积分之和，结果为零。把最小的圈缩向 <span class="tex">z</span>，第 6 讲的计算给出</p>
+<div class="tex">f(z)=\frac1{2\pi i}
+\left(\int_{C_2}-\int_{C_1}\right)
+\frac{f(\zeta)}{\zeta-z}\,d\zeta.</div>
+<p>请先圈出内圈前面的负号。它很快会和另一个负号抵消。</p>
+<p><strong>外圈的分母怎么拆？</strong> 记 <span class="tex">w=z-a</span>，<span class="tex">u=\zeta-a</span>。外圈上 <span class="tex">|w/u|&lt;1</span>，内圈上却是 <span class="tex">|u/w|&lt;1</span>。所以分别有</p>
+<div class="tex">\begin{aligned}
+C_2:\quad \frac1{u-w}&amp;=\sum_{n=0}^\infty\frac{w^n}{u^{n+1}},\\
+C_1:\quad \frac1{u-w}&amp;=-\sum_{n=0}^\infty\frac{u^n}{w^{n+1}}.
+\end{aligned}</div>
+<p>在两圆之间任取一个不碰边界的闭子圆环，两种公比的模都不超过同一个小于 <span class="tex">1</span> 的常数。几何级数的余项一致趋零，故可逐项积分。整理以后，内圈给出负次幂，外圈给出非负次幂。</p>
 <a class="target" id="sec-12-1-2"></a>
 <h2>12.1.2 Laurent 系数公式</h2>
 <p>在第 12.1.1 节的条件下，任取</p>
@@ -66,7 +77,8 @@ a_n
 {(\zeta-a)^{n+1}}
 \,d\zeta.
 }</div>
-<p>Laurent 定理还保证右边与所选半径 <span class="tex">\rho</span> 无关，只要 <span class="tex">r&lt;\rho&lt;R</span>。</p>
+<p>只要不越过奇点，两个半径对应的积分之差就是夹在中间的圆环的边界积分，等于零。反过来把任意一套收敛的 Laurent 展开代入这个积分，沿圆周逐项积分，只剩第 <span class="tex">n</span> 项。这证明同一个圆环里的系数唯一。</p>
+<a class="target" id="sec-12-0-2"></a>
 <a class="target" id="sec-12-2-1"></a>
 <h2>12.2.1 同一个函数在不同圆环上的 Laurent 展开可以不同</h2>
 <p>考虑函数</p>
@@ -81,6 +93,7 @@ f(z)=\frac1{z-1}.</div>
 -\frac1{1-z}
 =
 -\sum_{n=0}^{\infty}z^n.</div>
+<p>如果把 <span class="tex">z=2</span> 代进右边的幂级数，级数的通项甚至不趋于零。可左边的分母在这一点并不为零。要换掉的是公比，改用 <span class="tex">1/z</span> 试试。</p>
 <p>而在外圆环</p>
 <div class="tex">|z|&gt;1</div>
 <p>中，</p>
@@ -91,6 +104,10 @@ f(z)=\frac1{z-1}.</div>
 =
 \sum_{n=1}^{\infty}z^{-n}.</div>
 <p>两个级数都严格等于同一个函数，但它们的收敛区域不同，因此 Laurent 展开必须连同所指定的圆环一起理解。</p>
+<p>在第二个展开中代入 <span class="tex">2</span>，得到 <span class="tex">1/2+1/4+\cdots=1</span>。若把函数换成 <span class="tex">1/(1-z)</span>，两边同时变号。此时内圈的展开是 <span class="tex">1+z+z^2+\cdots</span>，代入 <span class="tex">2</span> 后部分和越来越大，外圈的展开却给出正确的值</p>
+<div class="tex">\frac1{1-z}=-\frac1z\,\frac1{1-1/z}
+=-\sum_{n=1}^\infty z^{-n}\qquad (|z|&gt;1),</div>
+<p>即 <span class="tex">-1/2-1/4-\cdots=-1</span>。</p>
 <a class="target" id="sec-12-3-1"></a>
 <h2>12.3.1 孤立奇点与可去奇点</h2>
 <p>取 <span class="tex">a\in\mathbb C</span> 与 <span class="tex">R&gt;0</span>。设</p>
@@ -107,12 +124,13 @@ f(z)=\frac1{z-1}.</div>
 <p>由恒等定理，这样的全纯延拓若存在则唯一。</p>
 <a class="target" id="sec-12-3-2"></a>
 <h2>12.3.2 孤立奇点的 Laurent 分类</h2>
-<p>设 <span class="tex">a\in\mathbb C</span>、<span class="tex">R&gt;0</span>，并设 <span class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</span> 全纯。在这个穿孔圆盘中有唯一 Laurent 展开</p>
+<p><strong>现在辨认奇点。</strong> 只有当内半径可以取到 <span class="tex">0</span>，即能在整个去心小圆盘里展开，才可以靠负幂判定中心的孤立奇点。第 12.2.1 节 <span class="tex">|z|&gt;1</span> 的展开有无穷多个负次幂项，却不能据此断言 <span class="tex">0</span> 是本性奇点。</p>
+<p>设 <span class="tex">a\in\mathbb C</span>、<span class="tex">R&gt;0</span>，并设 <span class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</span> 全纯。在这个穿孔圆盘中有唯一的 Laurent 展开</p>
 <div class="tex">f(z)
 =
 \sum_{n=-\infty}^{\infty}
 a_n(z-a)^n.</div>
-<p>根据主部得到三个互斥且穷尽的情形：</p>
+<p>根据主部，可以分为以下三种互不重叠的情形。它们涵盖了所有可能。</p>
 <ol>
 <li>若</li>
 </ol>
@@ -129,6 +147,7 @@ a_n(z-a)^n.</div>
 <ol start="3">
 <li>若负指数系数中有无限多个非零项，则 <span class="tex">a</span> 是本性奇点。</li>
 </ol>
+<p>若最低幂是 <span class="tex">-m</span>，则 <span class="tex">(z-a)^mf(z)</span> 补上非零值 <span class="tex">a_{-m}</span> 后全纯，这就是 <span class="tex">m</span> 阶极点。若有无穷多个非零的负次幂项，乘以任何固定次幂都不能消去所有负次幂项，就是本性奇点。</p>
 <p>例如：</p>
 <div class="tex">\frac{\sin z}{z}</div>
 <p>在 <span class="tex">0</span> 处是可去奇点；</p>
@@ -136,6 +155,7 @@ a_n(z-a)^n.</div>
 <p>在 <span class="tex">a</span> 处是 <span class="tex">m</span> 阶极点；</p>
 <div class="tex">e^{1/z}</div>
 <p>在 <span class="tex">0</span> 处是本性奇点。</p>
+<p><strong>为什么最后这个例子容易误判？</strong> 当 <span class="tex">z</span> 沿正实轴趋于零时，<span class="tex">e^{1/z}</span> 趋于正无穷。若改沿负实轴趋于零，函数值就趋于零。若沿虚轴趋于零，函数值的模则恒为一。只看第一条路会误判成极点。展开为 <span class="tex">\sum_{n\ge0}z^{-n}/n!</span> 才看到，任意小的去心盘内都有无穷多负次项。</p>
 <a class="target" id="sec-12-4-1"></a>
 <h2>12.4.1 Riemann 可去奇点定理</h2>
 <p>设</p>
@@ -146,10 +166,13 @@ a_n(z-a)^n.</div>
 \qquad
 \text{对所有 }0&lt;|z-a|&lt;\rho,</div>
 <p>则 <span class="tex">a</span> 是 <span class="tex">f</span> 的可去奇点。</p>
-<p>等价地，存在唯一全纯函数</p>
+<p>等价地，存在唯一的全纯函数</p>
 <div class="tex">F:D(a,R)\to\mathbb C</div>
 <p>满足</p>
 <div class="tex">F|_{D(a,R)\setminus\{a\}}=f.</div>
+<p>用第 12.1.2 节的系数公式证明。任取 <span class="tex">0&lt;s&lt;\rho</span>，对整数 <span class="tex">m\ge1</span>，在半径 <span class="tex">s</span> 的圆周上估计</p>
+<div class="tex">|a_{-m}|\le\frac{1}{2\pi}\,(2\pi s)M s^{m-1}=Ms^m.</div>
+<p>系数与半径无关。让 <span class="tex">s</span> 缩到零，所有负次幂项的系数都为零，剩下的幂级数在中心也收敛。取 <span class="tex">F(a)=a_0</span> 就得到了所需的延拓。</p>
 <a class="target" id="sec-12-5-1"></a>
 <h2>12.5.1 极点的模增长判别</h2>
 <p>设</p>
@@ -165,8 +188,8 @@ a_n(z-a)^n.</div>
 <div class="tex">|f(z)|&gt;M.</div>
 <p>若 <span class="tex">a</span> 是 <span class="tex">m</span> 阶极点，则局部分解可写为</p>
 <div class="tex">f(z)=(z-a)^{-m}g(z),</div>
-<p>其中 <span class="tex">g</span> 在 <span class="tex">a</span> 的邻域全纯且 <span class="tex">g(a)\neq0</span>，从而上述模极限成立。</p>
-<p>反方向是孤立奇点分类的一个标准推论：若 <span class="tex">|f(z)|\to+\infty</span>，则 <span class="tex">1/f</span> 在 <span class="tex">a</span> 附近有界并趋于 <span class="tex">0</span>；Riemann 可去奇点定理把 <span class="tex">1/f</span> 延拓为在 <span class="tex">a</span> 取零值的全纯函数，因此 <span class="tex">f</span> 在 <span class="tex">a</span> 是有限阶极点。</p>
+<p>其中 <span class="tex">g</span> 在 <span class="tex">a</span> 的某个邻域内全纯且 <span class="tex">g(a)\neq0</span>，从而上述模极限成立。</p>
+<p>反过来的结论是孤立奇点分类的一个标准推论：若 <span class="tex">|f(z)|\to+\infty</span>，则 <span class="tex">1/f</span> 在 <span class="tex">a</span> 附近有界并趋于 <span class="tex">0</span>；Riemann 可去奇点定理把 <span class="tex">1/f</span> 延拓为在 <span class="tex">a</span> 取零值的全纯函数，因此 <span class="tex">f</span> 在 <span class="tex">a</span> 处有有限阶极点。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-series" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-series">几何级数的收敛圆</option><option value="complex">复函数映射</option></select>

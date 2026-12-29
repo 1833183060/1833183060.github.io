@@ -24,6 +24,7 @@
 <p>在无穷远点 <span class="tex">O</span> 附近取局部坐标 <span class="tex">u</span>，令 <span class="tex">u(O)=0</span>。一个至多有二阶极点的函数可以写成</p>
 <div class="tex">f(u)=u^{-2}h(u),\qquad h(u)=u^2f(u)\ \text{全纯}.</div>
 <p>构造线丛 <span class="tex">\mathcal O(2O)</span> 时，我们<strong>用 <span class="tex">u^{-2}</span> 作为局部基底的记号</strong>。于是，判断这个截面是否全纯，只需看它在该基底下的系数 <span class="tex">h</span>。例如，椭圆曲线上的 <span class="tex">x</span> 在 <span class="tex">O</span> 有二阶极点，但 <span class="tex">u^2x</span> 在 <span class="tex">O</span> 全纯且取值 <span class="tex">1</span>，所以 <strong><span class="tex">x</span> 作为 <span class="tex">\mathcal O(2O)</span> 的截面，在 <span class="tex">O</span> 全纯且非零</strong>。</p>
+<p>用 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=119">McMullen 第 14 节的局部平凡化</a> 来检查，局部基取 <span class="tex">u^{-2}</span>，截面的系数便是 <span class="tex">u^2x</span>。若改用 <span class="tex">v(u)u^{-2}</span> 作基，其中 <span class="tex">v(0)\ne0</span>，系数就除以 <span class="tex">v(u)</span>，在原点非零的结论不变。</p>
 <p>第九课说明了换局部坐标时可以写成 <span class="tex">u=t\,b(t)</span>，其中 <span class="tex">b</span> 全纯且非零。这在这里正好派上用场：</p>
 <div class="tex">u^{-2}=t^{-2}b(t)^{-2}.</div>
 <p>两套局部基底只差一个全纯且非零的因子，因此用哪套坐标，都会得到同样的全纯性判断。</p>
@@ -33,6 +34,7 @@
 <p>如果 <span class="tex">D'=D+\operatorname{div}(g)</span>，把 <span class="tex">f</span> 送到 <span class="tex">f/g</span>，就把 <span class="tex">D</span> 的条件换成了 <span class="tex">D'</span> 的条件，因为</p>
 <div class="tex">\operatorname{div}(f/g)+D'=\operatorname{div}(f)+D.</div>
 <p>因此，<strong>线性等价的除子给出同构的线丛</strong>。在紧致黎曼曲面上，这个对应把<strong>除子类</strong>和<strong>全纯线丛的同构类</strong>一一对应起来。前面定义的 Picard 群，也就可以理解为这些线丛组成的群，除子相加对应线丛的张量积。</p>
+<p>参见 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=130">McMullen 第 15 节关于 Picard 群的讨论</a>。在一点附近用 <span class="tex">t^{-m}</span> 与 <span class="tex">t^{-n}</span> 作两个局部基，张量积的基对应 <span class="tex">t^{-(m+n)}</span>，恰好给出该点的除子系数相加。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-bundle" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-bundle">过渡函数与绕数</option><option value="lab-divisor">球面上的极点与截面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

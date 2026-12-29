@@ -18,48 +18,57 @@
 <h1>3.0.1 第3讲：全纯函数与局部几何</h1>
    <a class="target" id="sec-3-1-1"></a>
 <h2>3.1.1 开集与区域</h2>
-<p>若 <span class="tex">U\subseteq\mathbb C</span> 对每个 <span class="tex">p\in U</span> 都存在 <span class="tex">r&gt;0</span> 使</p>
+<p>设 <span class="tex">U\subseteq\mathbb C</span>。若对每个 <span class="tex">p\in U</span>，都存在 <span class="tex">r&gt;0</span>，使得</p>
 <div class="tex">D(p,r)\subseteq U,</div>
 <p>则称 <span class="tex">U</span> 为开集。开且连通的集合称为区域。</p>
+<p><strong>为什么课上总要说“开集”？</strong> 在点 <span class="tex">p</span> 附近讨论差商时，我们希望能找到一个 <span class="tex">r&gt;0</span>，使得只要 <span class="tex">|h|&lt;r</span>，就有 <span class="tex">p+h\in U</span>。这样，所有满足 <span class="tex">0&lt;|h|&lt;r</span> 的增量 <span class="tex">h</span> 都可以代入差商。开集恰好保证了这样的圆盘存在。以后还要在这个圆盘里取一条以 <span class="tex">p</span> 为圆心的小圆周，用圆周上的函数值算出圆心处的函数值。定义“区域”时还要求连通，是为了让局部得到的结论有可能推广到整个定义域。</p>
+<a class="target" id="sec-3-0-2"></a>
 <a class="target" id="sec-3-1-2"></a>
 <h2>3.1.2 全纯函数与整函数</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，并设</p>
 <div class="tex">f:U\to\mathbb C.</div>
-<p>如果对每个</p>
+<p>如果第 1.4.2 节中定义的复导数 <span class="tex">f'(p)</span> 对每个</p>
 <div class="tex">p\in U</div>
-<p>第 1.4.2 节定义的复导数 <span class="tex">f'(p)</span> 都存在，则称 <span class="tex">f</span> 在 <span class="tex">U</span> 上全纯。</p>
+<p>都存在，则称 <span class="tex">f</span> 在 <span class="tex">U</span> 上全纯。</p>
 <p>如果</p>
 <div class="tex">U=\mathbb C,</div>
 <p>则称全纯函数</p>
 <div class="tex">f:\mathbb C\to\mathbb C</div>
 <p>为整函数。</p>
-<p>在复分析前半部分，凡需表达全纯性都直接写明函数的定义域、值域以及“全纯”这一性质，不另引入缩写符号。第 31 讲引入结构层时，会另外定义一个真正的层对象。</p>
+<p>在复分析课程的前半部分，我们会直接写明函数的定义域和值域，并说明函数在哪个集合上全纯，不另设简写符号。第 31 讲引入结构层时，我们会正式定义由全纯函数构成的层。</p>
+<p><strong>在一点可导，离全纯还有多远？</strong></p>
+<p>在复平面上考虑 <span class="tex">f(z)=|z|^2</span>。用实坐标来写，<span class="tex">f(z)</span> 就是 <span class="tex">x^2+y^2</span>，光滑得很。先问问自己，<span class="tex">f</span> 在原点的复导数是多少？</p>
+<div class="tex">\frac{f(h)-f(0)}h=\frac{h\bar h}h=\bar h\longrightarrow0.</div>
+<p>无论 <span class="tex">h</span> 沿哪条曲线趋近于零，差商都趋于零。现在把起点挪到任意一点 <span class="tex">p\ne0</span>，展开乘积。</p>
+<div class="tex">\frac{(p+h)(\bar p+\bar h)-p\bar p}{h}
+=\bar p+p\frac{\bar h}{h}+\bar h.</div>
+<p>当 <span class="tex">h</span> 沿实轴趋于零时，差商的极限是 <span class="tex">\bar p+p</span>。当 <span class="tex">h</span> 沿虚轴趋于零时，差商的极限是 <span class="tex">\bar p-p</span>。这两个极限相差 <span class="tex">2p</span>，所以原点是 <span class="tex">f</span> 唯一的复可微点。要说一个函数在原点全纯，就要求它在某个以原点为圆心的开圆盘内处处复可微。在这个例子里，无论把半径取得多小，圆盘内总有复导数不存在的点。</p>
 <a class="target" id="sec-3-2-1"></a>
 <h2>3.2.1 复可微推出连续</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span>，取 <span class="tex">U</span> 的内点 <span class="tex">p</span>，并设</p>
 <div class="tex">f:U\to\mathbb C</div>
 <p>在 <span class="tex">p</span> 处复可微。</p>
-<p>由第 1.4.2 节，存在余项函数 <span class="tex">r</span> 使</p>
+<p>由第 1.4.2 节可知，存在余项函数 <span class="tex">r</span>，使得</p>
 <div class="tex">f(p+h)
 =
 f(p)+f'(p)h+r(h)</div>
-<p>并满足</p>
+<p>且 <span class="tex">r</span> 满足</p>
 <div class="tex">\lim_{\substack{h\to0\\p+h\in U}}
 \frac{|r(h)|}{|h|}
 =
 0.</div>
 <p>因此 <span class="tex">h\to0</span> 时</p>
 <div class="tex">f'(p)h\to0.</div>
-<p>又由余项极限，存在 <span class="tex">\delta&gt;0</span>，使 <span class="tex">0&lt;|h|&lt;\delta</span> 时</p>
+<p>又因为 <span class="tex">|r(h)|/|h|\to0</span>，所以存在 <span class="tex">\delta&gt;0</span>，使得当 <span class="tex">0&lt;|h|&lt;\delta</span> 时，</p>
 <div class="tex">|r(h)|\le |h|,</div>
 <p>所以 <span class="tex">r(h)\to0</span>。于是</p>
 <div class="tex">\lim_{\substack{h\to0\\p+h\in U}}f(p+h)=f(p),</div>
 <p>即 <span class="tex">f</span> 在 <span class="tex">p</span> 处连续。</p>
 <a class="target" id="sec-3-3-1"></a>
 <h2>3.3.1 全纯函数的运算规则</h2>
-<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，设</p>
+<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集，且函数</p>
 <div class="tex">f,g:U\to\mathbb C</div>
-<p>全纯。则 <span class="tex">f+g</span> 与 <span class="tex">fg</span> 在 <span class="tex">U</span> 上全纯；在开集</p>
+<p>都在 <span class="tex">U</span> 上全纯。则 <span class="tex">f+g</span> 与 <span class="tex">fg</span> 也在 <span class="tex">U</span> 上全纯。在开集</p>
 <div class="tex">U_g:=\{z\in U:g(z)\neq0\}</div>
 <p>上，函数 <span class="tex">f/g</span> 全纯。</p>
 <p>若 <span class="tex">V\subseteq\mathbb C</span> 是开集，</p>
@@ -88,10 +97,10 @@ r&gt;0.</div>
 <div class="tex">c_{q,h}(t):=q+t h</div>
 <p>并令</p>
 <div class="tex">A_q(h):=\dot c_{q,h}(0).</div>
-<p>这里定义域中的 <span class="tex">\mathbb C</span> 使用第 1.1.2 节的实向量空间结构。</p>
-<p>微分为</p>
+<p>这里，<span class="tex">A_q</span> 的定义域 <span class="tex">\mathbb C</span> 采用第 1.1.2 节中定义的实向量空间结构。</p>
+<p>函数 <span class="tex">f</span> 在 <span class="tex">p</span> 处的微分为</p>
 <div class="tex">df_p:T_p\mathbb C\to T_{f(p)}\mathbb C.</div>
-<p>定义模型向量空间上的表示</p>
+<p>借助 <span class="tex">A_p</span> 和 <span class="tex">A_{f(p)}</span>，我们把微分 <span class="tex">df_p</span> 表示为模型向量空间 <span class="tex">\mathbb C</span> 上的线性映射</p>
 <div class="tex">L_p
 :=
 A_{f(p)}^{-1}
@@ -101,17 +110,25 @@ df_p
 A_p
 :
 \mathbb C\to\mathbb C.</div>
-<p>第 1.4.2 节说明</p>
+<p>由第 1.4.2 节可知，</p>
 <div class="tex">\boxed{
 L_p(h)=f'(p)h=re^{i\theta}h.
 }</div>
-<p>因此对任意 <span class="tex">h\in\mathbb C</span>，<span class="tex">L_p</span> 把模型向量 <span class="tex">h</span> 旋转有向角 <span class="tex">\theta</span>，并把其欧氏长度乘以 <span class="tex">r</span>。</p>
-<p>由于 <span class="tex">A_p</span> 与 <span class="tex">A_{f(p)}</span> 已经明确给出，关于 <span class="tex">L_p</span> 的这个结论严格对应到微分</p>
+<p>因此，对任意模型向量 <span class="tex">h\in\mathbb C</span>，<span class="tex">L_p</span> 的作用都可以分成两步。先将 <span class="tex">h</span> 按有向角 <span class="tex">\theta</span> 旋转，再将它的欧氏长度变为原来的 <span class="tex">r</span> 倍。</p>
+<p>借助上面给出的同构 <span class="tex">A_p</span> 和 <span class="tex">A_{f(p)}</span>，我们可以用 <span class="tex">L_p</span> 的旋转和伸缩来描述微分</p>
 <div class="tex">df_p:T_p\mathbb C\to T_{f(p)}\mathbb C</div>
-<p>的局部线性几何性质。</p>
+<p>对切向量的作用。</p>
+<p><strong>看看相交的曲线在全纯映射下怎样变化。</strong> 取一条以实数为参数的曲线 <span class="tex">\gamma:(-\delta,\delta)\to U</span>，满足 <span class="tex">\gamma(0)=p</span>、<span class="tex">\gamma'(0)=v\ne0</span>。把 <span class="tex">\gamma(t)-p=tv+o(|t|)</span> 代入第 1 讲的一阶近似。当 <span class="tex">t</span> 趋于零时，<span class="tex">|\gamma(t)-p|</span> 至多是 <span class="tex">|t|</span> 的常数倍，因此代入后的误差仍为 <span class="tex">o(|t|)</span>。由此得到</p>
+<div class="tex">(f\circ\gamma)'(0)=f'(p)v.</div>
+<p>设两条曲线在交点 <span class="tex">p</span> 处的非零切向量分别为 <span class="tex">v_1,v_2</span>。当 <span class="tex">f'(p)\ne0</span> 时，两条像曲线在 <span class="tex">f(p)</span> 处的切向量之比为 <span class="tex">f'(p)v_2/(f'(p)v_1)=v_2/v_1</span>。取等式两边的辐角，就知道有向夹角保持不变。若 <span class="tex">f'(p)=0</span>，就不能像上面那样约分了。</p>
 <a class="target" id="sec-3-5-1"></a>
 <h2>3.5.1 典型例子</h2>
 <p>多项式处处全纯；有理函数在分母非零处全纯；<span class="tex">e^z</span>、<span class="tex">\sin z</span>、<span class="tex">\cos z</span> 都是整函数；<span class="tex">1/z</span> 在 <span class="tex">\mathbb C^\times</span> 上全纯。</p>
+<p>拿 <span class="tex">F(z)=1/z</span> 做一次心算。在 <span class="tex">p=i</span> 处，导数为 <span class="tex">-1/i^2=1</span>。向右的切向量仍然向右，向上的切向量仍然向上。可 <span class="tex">i</span> 明明跑到了 <span class="tex">-i</span>，怎么会没变？变的是基点。直接计算可得</p>
+<div class="tex">\frac1{i+h}-\frac1i=\frac{-h}{i(i+h)},\qquad
+\frac{-1}{i(i+h)}\longrightarrow1.</div>
+<p>所以，基点从 <span class="tex">i</span> 移到了 <span class="tex">-i</span>，而在一阶近似下，两支小箭头的方向和长度都保持不变。</p>
+<p><strong>再想一层。</strong> 处处保角的函数能不能把两个不同的点送到同一点？能。把 <span class="tex">F(z)=z^2</span> 限制在穿孔平面上，它的导数 <span class="tex">2z</span> 处处非零，却有 <span class="tex">F(1)=F(-1)</span>。在每个点附近，这个映射看起来都可逆。可一旦考虑整个穿孔平面，要判断该选哪一个原像，仍然需要额外的信息。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-power" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-power">局部重数与分歧</option><option value="complex">复函数映射</option></select>

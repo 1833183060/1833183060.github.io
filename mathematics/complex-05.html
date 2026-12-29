@@ -16,9 +16,10 @@
    <div class="eyebrow"><a href="index.html#complex">复分析与复几何</a>　/　<a href="complex.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <a class="target" id="sec-5-0-1"></a>
 <h1>5.0.1 第5讲：Cauchy 定理、单连通与原函数</h1>
-   <a class="target" id="sec-5-1-1"></a>
+   <a class="target" id="sec-5-0-2"></a>
+<a class="target" id="sec-5-1-1"></a>
 <h2>5.1.1 三角形版本的 Cauchy--Goursat 定理</h2>
-<p>设 <span class="tex">U\subseteq\mathbb C</span> 是开集。设 <span class="tex">T\subseteq U</span> 是一个闭三角形，并且三角形内部也包含在 <span class="tex">U</span> 中；等价地，</p>
+<p>上一讲，我们沿三角形边界按正向对 <span class="tex">\bar z</span> 积分，结果等于三角形面积的两倍乘以 <span class="tex">i</span>。换成全纯函数，为什么积分就等于零？设 <span class="tex">U\subseteq\mathbb C</span> 是开集，闭三角形 <span class="tex">T</span> 满足</p>
 <div class="tex">T\subseteq U</div>
 <p>这里的 <span class="tex">T</span> 包含三条边和内部区域。</p>
 <p>设</p>
@@ -29,9 +30,47 @@
 }</div>
 <p>这里 <span class="tex">\int_{\partial T}</span> 表示三条有向边上的曲线积分之和。</p>
 <p>该定理只假设 <span class="tex">f</span> 全纯，不额外假设导函数 <span class="tex">f'</span> 连续。</p>
+<p>也许你想用 Green 公式，再把 Cauchy–Riemann 方程代进去。若实部、虚部有连续的一阶偏导数，这条路确实行得通。可是现在我们只知道复导数在每一点都存在，还没证明导数连续。我们只用复可微的定义来试一次。</p>
+<p><strong>第一步，保留边界积分的模最大的一块。</strong> 对闭三角形 <span class="tex">S\subset U</span> 记 <span class="tex">I(S)=\int_{\partial S}f(z)\,dz</span>，边界一律取逆时针方向。依次连接 <span class="tex">T</span> 各边的中点，得到四个三角形。把它们的边界积分相加，每条内部边恰好走了两遍，方向相反。因此四个复数的和等于 <span class="tex">I(T)</span>。</p>
+<div class="diagram"><img src="figures/dialogue-992badb82bfe00a5.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 640 262&quot; width=&quot;640&quot; height=&quot;262&quot;&gt;
+&lt;rect width=&quot;640&quot; height=&quot;262&quot; rx=&quot;14&quot; fill=&quot;#f4f8fa&quot;/&gt;
+&lt;g fill=&quot;#193949&quot; font-family=&quot;Microsoft YaHei, sans-serif&quot; font-size=&quot;17&quot; text-anchor=&quot;middle&quot;&gt;
+&lt;path d=&quot;M19 199h182l-91 -145.6Z&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.6&quot; fill=&quot;#d9efeb&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M229 199h182l-91 -145.6Z&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.6&quot; fill=&quot;#d9efeb&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M274.5 126.2h91l-45.5 72.8Z&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.6&quot; fill=&quot;#fce2d1&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M439 199h182l-91 -145.6Z&quot; stroke=&quot;#06766e&quot; stroke-width=&quot;2.6&quot; fill=&quot;#d9efeb&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M484.5 126.2h91l-45.5 72.8Z&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.6&quot; fill=&quot;#fce2d1&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;path d=&quot;M507.25 162.6h45.5l-22.75 -36.4Z&quot; stroke=&quot;#b44420&quot; stroke-width=&quot;2.6&quot; fill=&quot;#fff&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;text x=&quot;110&quot; y=&quot;232&quot;&gt;原三角形&lt;/text&gt;
+&lt;text x=&quot;320&quot; y=&quot;232&quot;&gt;四等分，选一块&lt;/text&gt;
+&lt;text x=&quot;530&quot; y=&quot;232&quot;&gt;在选中块内再分&lt;/text&gt;
+&lt;path transform=&quot;translate(104 199) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(159 132) rotate(-122)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(62 130) rotate(122)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#06766e&quot;/&gt;
+&lt;path transform=&quot;translate(320 120) rotate(0)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;path transform=&quot;translate(320 132) rotate(180)&quot; d=&quot;M8 0L-6 -6V6Z&quot; fill=&quot;#b44420&quot;/&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+</code></pre></div>
+<p>四个数中至少有一个数的模不小于 <span class="tex">|I(T)|/4</span>。否则根据三角不等式，连它们的模相加都凑不够 <span class="tex">|I(T)|</span>。选出这样一个三角形，记为 <span class="tex">T_1</span>，继续细分。设原三角形的直径为 <span class="tex">d</span>，周长为 <span class="tex">L</span>，第 <span class="tex">n</span> 次保留的三角形满足</p>
+<div class="tex">|I(T)|\le 4^n|I(T_n)|,\qquad
+\operatorname{diam}(T_n)=2^{-n}d,\qquad
+\operatorname{length}(\partial T_n)=2^{-n}L.</div>
+<p>看起来越来越糟，右边多了一个 <span class="tex">4^n</span>。如果只用 <span class="tex">|f|</span> 的上界乘以周长，确实抵不掉。还缺一个 <span class="tex">2^{-n}</span>，上哪儿找？</p>
+<p><strong>第二步，在所有三角形的唯一公共点处作线性近似。</strong> 这些闭三角形都是非空紧集，且逐个嵌套，直径趋于零，交集恰有一点 <span class="tex">p</span>。它即使落在边上也没关系，因为 <span class="tex">p</span> 仍在开集 <span class="tex">U</span> 里。任给 <span class="tex">\varepsilon&gt;0</span>，由复可微性可知，在 <span class="tex">p</span> 的某个邻域里有</p>
+<div class="tex">f(z)=f(p)+f'(p)(z-p)+R(z),
+\qquad |R(z)|\le\varepsilon |z-p|.</div>
+<p>常数项和一次项沿闭路积分都为零，它们的原函数分别是 <span class="tex">f(p)(z-p)</span> 和 <span class="tex">f'(p)(z-p)^2/2</span>。当 <span class="tex">n</span> 足够大，整个 <span class="tex">T_n</span> 进入这个邻域。余项估计中的 <span class="tex">|z-p|</span> 正好给出了刚才缺少的因子。</p>
+<div class="tex">\begin{aligned}
+|I(T)|
+&amp;\le 4^n\left|\int_{\partial T_n}R(z)\,dz\right|\\
+&amp;\le 4^n\,\varepsilon\,2^{-n}d\,2^{-n}L
+=\varepsilon dL.
+\end{aligned}</div>
+<p>左边跟 <span class="tex">\varepsilon</span> 无关，故只能为零。注意我们始终在同一点 <span class="tex">p</span> 处估计误差，完全没有比较不同点上的导数。这就证明了三角形版本的 Cauchy–Goursat 定理。</p>
 <a class="target" id="sec-5-2-1"></a>
 <h2>5.2.1 单连通</h2>
-<p>本节所说“闭路”是连续映射 <span class="tex">\gamma:[0,1]\to U</span> 且 <span class="tex">\gamma(0)=\gamma(1)</span>。区域 <span class="tex">U</span> 称为单连通，如果对每条闭路 <span class="tex">\gamma</span>，存在连续映射</p>
+<p>本节所说的“闭路”是指连续映射 <span class="tex">\gamma:[0,1]\to U</span>，它满足 <span class="tex">\gamma(0)=\gamma(1)</span>。说区域 <span class="tex">U</span> 单连通，意思是对每条闭路 <span class="tex">\gamma</span>，都存在连续映射</p>
 <div class="tex">H:[0,1]\times[0,1]\to U</div>
 <p>满足</p>
 <div class="tex">H(s,0)=\gamma(s),</div>
@@ -50,11 +89,11 @@
 <div class="tex">\gamma:[0,1]\to\mathbb C^\times,
 \qquad
 \gamma(t)=e^{2\pi it}.</div>
-<p>结论是：不存在第 5.2.1 节意义下把 <span class="tex">\gamma</span> 缩成常值闭路的同伦。因此</p>
+<p>按照第 5.2.1 节的定义，不存在能把 <span class="tex">\gamma</span> 缩成常值闭路的同伦。因此</p>
 <div class="tex">\boxed{
 \mathbb C^\times\text{ 不是单连通区域}.
 }</div>
-<p>严格证明可由绕数的同伦不变性得到。第 11.2.2 节将定义绕数，第 19.5.1 节将从基本群角度再次表述这个结论。本节把“穿孔平面非单连通”作为后续会证明和使用的标准拓扑事实。</p>
+<p>第 5.3.1 节将用闭路积分直接证明这一点。另一种证明用到绕数的同伦不变性，第 11.2.2 节给出绕数的定义，第 19.5.1 节从基本群角度证明它在同伦下不变。</p>
 <a class="target" id="sec-5-3-1"></a>
 <h2>5.3.1 单连通区域上的 Cauchy 定理</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是单连通区域，并设</p>
@@ -67,14 +106,21 @@
 <div class="tex">\boxed{
 \int_\gamma f(z)\,dz=0.
 }</div>
-<p>这里积分符号中的曲线对象是映射 <span class="tex">\gamma:[a,b]\to U</span>；不使用“<span class="tex">\gamma\subset U</span>”把曲线映射与其像集混写。</p>
+<p>这里积分符号中的曲线指的是映射 <span class="tex">\gamma:[a,b]\to U</span>。为区分曲线映射与它的像集，我们不用“<span class="tex">\gamma\subset U</span>”这样的写法。</p>
+<p><strong>从三条直边走到任意小曲线。</strong> 在 <span class="tex">U</span> 内取开圆盘 <span class="tex">B</span>，中心为 <span class="tex">c</span>。对 <span class="tex">z\in B</span>，沿直线段定义 <span class="tex">F(z)=\int_{[c,z]}f(\zeta)\,d\zeta</span>。圆盘凸，所以只要 <span class="tex">z,z+h\in B</span>，三角形 <span class="tex">c,z,z+h</span> 就在盘里。把三条边上的积分之和为零这一等式改写为</p>
+<div class="tex">F(z+h)-F(z)=\int_{[z,z+h]} f(\zeta)\,d\zeta.</div>
+<p>三点共线时，由沿线段积分的可加性也能得到这个等式。用 <span class="tex">\zeta=z+th</span> 参数化，再除以非零的 <span class="tex">h</span>，差商等于 <span class="tex">\int_0^1f(z+th)\,dt</span>。它与 <span class="tex">f(z)</span> 的距离至多为 <span class="tex">\max_{0\le t\le1}|f(z+th)-f(z)|</span>，由连续性趋于零。于是 <span class="tex">F'=f</span>。在圆盘内，即使沿曲线积分，也只需用原函数在终点的值减去它在起点的值。</p>
+<p><strong>怎样处理一条跨过许多圆盘的闭路？</strong> 通过线性换元，把参数区间改为 <span class="tex">[0,1]</span>。此时闭路 <span class="tex">\gamma:[0,1]\to U</span> 分段光滑，有连续收缩 <span class="tex">H:[0,1]^2\to U</span>。下边对应 <span class="tex">\gamma</span>，上边对应常值路径，左右两边的对应点有相同的像。这里有个陷阱，<span class="tex">H</span> 只保证连续，未必能沿网格边的像作通常的曲线积分。</p>
+<p>把正方形切成足够小的方格，使每格的像都落在某一个包含于 <span class="tex">U</span> 的圆盘里。为什么可以这样分？因为整个正方形的像是紧集，我们可以选定同一个正半径，使得以任一像点为圆心、以此为半径的开圆盘都包含在 <span class="tex">U</span> 中。再用 <span class="tex">H</span> 的一致连续性控制每格像的直径。</p>
+<p>现在只取格点的像，用<strong>直线段</strong>连接相邻的像点。每个小格的四条新边都在同一个凸圆盘里，积分和为零。相邻两格用的是同一条线段，方向相反。相加后，内部各边上的积分两两抵消，左右两侧的积分也相互抵消，上边退化为点。下边折线的每一段又与原路径的对应小段在同一个圆盘里，端点相同，积分相同。故 <span class="tex">\int_\gamma f(z)\,dz=0</span>。</p>
+<p><strong>反过来检验。</strong> 如果单位圆能在穿孔平面内缩成一点，上面的论证对 <span class="tex">f(z)=1/z</span> 也适用，便会得到 <span class="tex">2\pi i=0</span>。这同时证明了单位圆不能在穿孔平面内收缩。这里甚至不必等到学会绕数。</p>
 <a class="target" id="sec-5-4-1"></a>
 <h2>5.4.1 由路径无关性构造原函数</h2>
 <p>设 <span class="tex">U\subseteq\mathbb C</span> 是区域，并设</p>
 <div class="tex">f:U\to\mathbb C</div>
 <p>全纯。固定基点</p>
 <div class="tex">z_0\in U.</div>
-<p>假设对任意 <span class="tex">z\in U</span>，任意两条从 <span class="tex">z_0</span> 到 <span class="tex">z</span> 的分段 <span class="tex">C^1</span> 路径具有相同的 <span class="tex">f</span>-积分。</p>
+<p>假设对任意 <span class="tex">z\in U</span>，沿任意两条从 <span class="tex">z_0</span> 到 <span class="tex">z</span> 的分段 <span class="tex">C^1</span> 路径对 <span class="tex">f</span> 积分，结果都相同。</p>
 <p>对每个 <span class="tex">z\in U</span>，选择一条分段 <span class="tex">C^1</span> 路径</p>
 <div class="tex">\gamma_{z_0,z}:[0,1]\to U</div>
 <p>满足</p>
@@ -100,7 +146,7 @@ F(z)
 <div class="tex">\frac{F(z+h)-F(z)}{h}
 =
 \int_0^1f(z+th)\,dt.</div>
-<p>因为 <span class="tex">f</span> 在 <span class="tex">z</span> 连续，右边在 <span class="tex">h\to0</span> 时趋于 <span class="tex">f(z)</span>。因此</p>
+<p>因为 <span class="tex">f</span> 在 <span class="tex">z</span> 处连续，右边在 <span class="tex">h\to0</span> 时趋于 <span class="tex">f(z)</span>。因此</p>
 <div class="tex">F'(z)=f(z).</div>
 <p>由于 <span class="tex">z\in U</span> 任意，</p>
 <div class="tex">\boxed{
@@ -113,7 +159,7 @@ F'=f\text{ 在整个 }U\text{ 上成立}.
 <p>全纯，并取任意 <span class="tex">p\in U</span>。</p>
 <p>由于 <span class="tex">U</span> 开，存在 <span class="tex">r&gt;0</span> 使</p>
 <div class="tex">D(p,r)\subseteq U.</div>
-<p>圆盘 <span class="tex">D(p,r)</span> 是凸区域，因此是单连通区域。由第 5.3.1 节，<span class="tex">f|_{D(p,r)}</span> 沿闭曲线的积分为零，从而路径积分只依赖端点。第 5.4.1 节于是构造出全纯函数</p>
+<p>圆盘 <span class="tex">D(p,r)</span> 是凸区域，因此是单连通区域。由第 5.3.1 节，<span class="tex">f|_{D(p,r)}</span> 沿闭曲线的积分为零，从而路径积分只依赖端点。于是，按第 5.4.1 节的方法可以构造出全纯函数</p>
 <div class="tex">F:D(p,r)\to\mathbb C</div>
 <p>满足</p>
 <div class="tex">F'=f|_{D(p,r)}.</div>

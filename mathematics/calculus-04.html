@@ -32,6 +32,7 @@
 \lim_{h\to0}
 \frac{f(a,b+h)-f(a,b)}{h}.</div>
 <p>偏导数只是把其他变量固定后得到的一元函数的普通导数。</p>
+<p>用第 3.4 节的函数 <span class="tex">f(x,y)=x^2+xy</span> 看看固定另一个变量是什么意思。在 <span class="tex">p=(1,2)</span> 先截出 <span class="tex">y=2</span> 的那条线，得到 <span class="tex">x\mapsto x^2+2x</span>，在 <span class="tex">x=1</span> 求导得 <span class="tex">4</span>。再截出 <span class="tex">x=1</span> 的线，得到 <span class="tex">y\mapsto1+y</span>，在 <span class="tex">y=2</span> 求导得 <span class="tex">1</span>。这两个数已经出现在上章展开式的 <span class="tex">4u+v</span> 里。下面要查明，知道这两个数，能不能预测斜着走的变化。</p>
 <a class="target" id="sec-4-2"></a>
 <h2>4.2 方向导数</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，设</p>
@@ -55,6 +56,9 @@ v\in\mathbb R^n.</div>
 =
 \left.\frac{d}{dt}\right|_{t=0}
 f(\gamma(t)).</div>
+<p>取 <span class="tex">v=(2,-1)</span>。令 <span class="tex">u=2t</span>，第二个坐标的增量为 <span class="tex">-t</span>，直接代入得</p>
+<div class="tex">f(1+2t,2-t)=3+7t+2t^2,\qquad D_vf(p)=7.</div>
+<p>如果用同样的方向走得快一倍，令 <span class="tex">t</span> 换成 <span class="tex">2t</span>，导数就变成 <span class="tex">14</span>。本课的方向向量携带速度大小。若要问每走一个单位长度变化多少，应当用 <span class="tex">v/\|v\|</span>，此例为 <span class="tex">7/\sqrt5</span>。这里极限取双侧，故只要原极限存在，代换参数就得到 <span class="tex">D_{cv}f(p)=cD_vf(p)</span>，负数 <span class="tex">c</span> 也适用。<span class="tex">c=0</span> 时沿常曲线导数为零。</p>
 <a class="target" id="sec-4-3"></a>
 <h2>4.3 偏导数是特殊方向导数</h2>
 <p>设标准基为</p>
@@ -63,6 +67,7 @@ f(\gamma(t)).</div>
 <div class="tex">\frac{\partial f}{\partial x_i}(p)
 =
 D_{e_i}f(p).</div>
+<p>在 <span class="tex">\mathbb R^n</span> 中，走 <span class="tex">te_i</span> 只改变第 <span class="tex">i</span> 个分量，所以两个差商逐项相同。容易在这里多走一步，想把 <span class="tex">v=\sum_i v_i e_i</span> 代进去就写出 <span class="tex">D_vf(p)=\sum_i v_i D_{e_i}f(p)</span>。我们刚证明了数乘能提出，尚未证明两个方向相加时导数也能相加。第 4.5 节会看到其中的差别。</p>
 <a class="target" id="sec-4-4"></a>
 <h2>4.4 偏导存在不推出连续</h2>
 <p>例如</p>
@@ -79,10 +84,18 @@ D_{e_i}f(p).</div>
 <div class="tex">\text{偏导存在}
 \not\Rightarrow
 \text{连续}.</div>
+<p>把 <span class="tex">y=0</span> 固定住，整个差商的分子都是零，沿另一个坐标轴也是如此。可是取 <span class="tex">p_k=(1/k,1/k)</span>，有 <span class="tex">p_k\to(0,0)</span> 且 <span class="tex">f(p_k)=1/2</span>。这正是上一章的序列判据。这里已经不能期待函数有一张能描述所有方向变化的切平面。</p>
 <a class="target" id="sec-4-5"></a>
 <h2>4.5 所有方向导数存在仍不保证可微</h2>
 <p>即使每个方向的方向导数都存在，也可能无法由一个统一的线性映射同时描述。</p>
 <p>可微性要求的是“对所有小位移统一成立的线性一阶结构”。</p>
+<p>先造一个仍然连续的例子。令 <span class="tex">f(0,0)=0</span>，其余点取 <span class="tex">f(x,y)=x^3/(x^2+y^2)</span>。因为 <span class="tex">|f(x,y)|\le |x|</span>，它在原点连续。固定 <span class="tex">v=(a,b)\ne0</span>，代入直线后约掉 <span class="tex">t</span>，</p>
+<div class="tex">D_v f(0)=\lim_{t\to0}\frac{t^3 a^3}{t^3(a^2+b^2)}=\frac{a^3}{a^2+b^2}.</div>
+<p>分别取 <span class="tex">e_1,e_2,e_1+e_2</span>，读数为 <span class="tex">1,0,1/2</span>。最后一个不等于前两个之和，找不到一个线性映射同时给出这三个数。</p>
+<p>再追问一步。如果所有方向的读数都等于零，连线性也满足了，能不能仍然失败？把第 3.5 节的 <span class="tex">g</span> 在原点补成零，令 <span class="tex">h(x,y)=xg(x,y)</span>。由 <span class="tex">2|x^2y|\le x^4+y^2</span> 得 <span class="tex">|h|\le|x|/2</span>，所以 <span class="tex">h</span> 连续。对每个固定方向，<span class="tex">h(ta,tb)/t=a\,g(ta,tb)\to0</span>。可沿 <span class="tex">(x,x^2)</span> 趋近时，</p>
+<div class="tex">\frac{|h(x,x^2)|}{\|(x,x^2)\|}
+=\frac{|x|/2}{|x|\sqrt{1+x^2}}\longrightarrow\frac12.</div>
+<p>这里失败的是误差的统一控制。沿每个固定方向可各选一个尺度，下一节的可微定义却要求一个尺度对所有方向同时有效。</p>
 <a class="target" id="sec-4-6"></a>
 <h2>4.6 Fréchet 可微的定义</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，</p>
@@ -107,12 +120,22 @@ D_{e_i}f(p).</div>
 Df(p)(h)+R(h),</div>
 <p>其中</p>
 <div class="tex">\frac{\|R(h)\|}{\|h\|}\to0.</div>
+<p>把定义里的 <span class="tex">h</span> 当成一整支位移。对 <span class="tex">f(x,y)=x^2+xy</span>，固定底点 <span class="tex">p=(1,2)</span>，现在用 <span class="tex">h=(u,v)</span>。已经算出的恒等式给出候选映射和误差，</p>
+<div class="tex">L(u,v)=4u+v,\qquad R(u,v)=u^2+uv.</div>
+<p>先检查 <span class="tex">L</span> 线性，再估计 <span class="tex">|R|\le2\|h\|^2</span>，故 <span class="tex">|R|/\|h\|\le2\|h\|\to0</span>。这就完成了可微性的证明。比如位移 <span class="tex">(0.02,-0.01)</span> 给出的一阶变化为 <span class="tex">0.07</span>，实际变化为 <span class="tex">0.0702</span>。误差的上界是 <span class="tex">0.001</span>，实际误差 <span class="tex">0.0002</span> 落在界内。</p>
+<p><strong><span class="tex">df_p</span> 的下标和括号里的向量分别是什么？</strong> 下标 <span class="tex">p</span> 固定了在哪一点取微分，<span class="tex">df_p</span> 可以接收该点的切向量。第 2.1 节的平移同构 <span class="tex">\iota_p:V\to T_pV</span> 有对偶映射</p>
+<div class="tex">\iota_p^*:T_p^*V\to V^*,\qquad \alpha\longmapsto\alpha\circ\iota_p.</div>
+<p>对标量函数，把目标的速度用实数表示，有 <span class="tex">Df(p)=\iota_p^*(df_p)</span>。所以 <span class="tex">Df(p)(h)</span> 先把位移 <span class="tex">h</span> 看成从 <span class="tex">p</span> 出发的速度，再交给 <span class="tex">df_p</span>。取另一底点 <span class="tex">(0,0)</span>，同一函数的一阶映射就变成零，即使输入的 <span class="tex">h</span> 不变。</p>
 <a class="target" id="sec-4-7"></a>
 <h2>4.7 导数的唯一性</h2>
 <p>若两个线性映射 <span class="tex">L_1,L_2</span> 都满足可微定义，则对任意固定 <span class="tex">v\neq0</span>，取 <span class="tex">h=tv</span>，可得</p>
 <div class="tex">\frac{\|(L_1-L_2)(v)\|}{\|v\|}=0.</div>
 <p>因此</p>
 <div class="tex">L_1=L_2.</div>
+<p>把分别对应 <span class="tex">L_1,L_2</span> 的余项记作 <span class="tex">R_1,R_2</span>。两份增量公式相减，再代入 <span class="tex">h=tv</span>，对 <span class="tex">t\ne0</span> 有</p>
+<div class="tex">\frac{\|(L_1-L_2)v\|}{\|v\|}
+\le\frac{\|R_1(tv)\|+\|R_2(tv)\|}{\|tv\|}.</div>
+<p>右边趋零，而左边甚至不含 <span class="tex">t</span>，所以只能恒为零。两映射在零向量处又都取零。这个证明也给了一个找导数的办法，先沿基向量确定唯一候选，再回到全部小位移检查余项。</p>
 <a class="target" id="sec-4-8"></a>
 <h2>4.8 可微推出连续</h2>
 <p>若</p>
@@ -127,6 +150,10 @@ Df(p)(h)+R(h),</div>
 <div class="tex">\boxed{
 \text{可微}\Longrightarrow\text{连续}.
 }</div>
+<p>线性项的常数 <span class="tex">C</span> 从哪里来？把 <span class="tex">h</span> 展成标准基，令 <span class="tex">A=Df(p)</span>。由三角不等式和 Cauchy–Schwarz 不等式，</p>
+<div class="tex">\|Ah\|\le\sum_j |h_j|\,\|Ae_j\|
+\le\|h\|\left(\sum_j\|Ae_j\|^2\right)^{1/2}.</div>
+<p>有限项的平方和给出可用的常数。余项在足够小的球内满足 <span class="tex">\|R(h)\|\le\|h\|</span>，于是总变化不超过 <span class="tex">(C+1)\|h\|</span>。这里只控制了与固定底点的差，尚未比较球内任意两点。</p>
 <a class="target" id="sec-4-9"></a>
 <h2>4.9 可微时的方向导数</h2>
 <p>若 <span class="tex">f</span> 在 <span class="tex">p</span> 可微，则对任意 <span class="tex">v</span>：</p>
@@ -134,6 +161,11 @@ Df(p)(h)+R(h),</div>
 <p>因此</p>
 <div class="tex">v\mapsto D_vf(p)</div>
 <p>必须是线性的。</p>
+<p>固定 <span class="tex">v\ne0</span>，由可微定义，</p>
+<div class="tex">\frac{f(p+tv)-f(p)}t=Df(p)(v)+\frac{R(tv)}t,\qquad
+\left\|\frac{R(tv)}t\right\|
+=\|v\|\frac{\|R(tv)\|}{\|tv\|}.</div>
+<p>最后一项趋零。现在才有理由把一般方向拆成各坐标方向。回看第 4.5 节的第二个例子，若它可微，所有方向的值已经迫使导数是零映射，抛物线路径又排除了这一候选。</p>
 <hr>
 <a class="target" id="sec-5"></a>
 <h1>5. Jacobian、梯度与链式法则</h1>
@@ -154,6 +186,10 @@ Df(p)(h)+R(h),</div>
 \frac{\partial F_m}{\partial x_1}(p)&amp;\cdots&amp;
 \frac{\partial F_m}{\partial x_n}(p)
 \end{pmatrix}.</div>
+<p><strong>如果函数值是向量，微分该交出什么？</strong> 取 <span class="tex">F(x,y)=(x^2+xy,x-y,xy)</span>，把三个分量的变化分别排好。在 <span class="tex">p=(1,2)</span>，</p>
+<div class="tex">J_F(p)=\begin{pmatrix}4&amp;1\\1&amp;-1\\2&amp;1\end{pmatrix},\qquad
+DF(p)(u,v)=(4u+v,u-v,2u+v).</div>
+<p>第一列是让输入沿 <span class="tex">e_1</span> 运动时三个分量各自的速度，第一行则是第一个输出分量的微分。两者回答的问题不同。代入 <span class="tex">(2,-1)</span> 得 <span class="tex">(7,3,3)</span>，这是目标空间 <span class="tex">\mathbb R^3</span> 中的一支向量。若想用一形式来写，就把 <span class="tex">(dF_1,dF_2,dF_3)</span> 看成一个向量值一形式，三项同时接收同一支输入向量。</p>
 <a class="target" id="sec-5-2"></a>
 <h2>5.2 梯度</h2>
 <p>设 <span class="tex">U\subseteq\mathbb R^n</span> 是开集，设</p>
@@ -181,6 +217,8 @@ f_{x_n}(p)
 <div class="tex">D_vf(p)
 =
 \nabla f(p)\cdot v.</div>
+<p>先让 <span class="tex">v</span> 只在单位球面上变化。由 Cauchy–Schwarz 不等式，<span class="tex">D_vf(p)\le\|\nabla f(p)\|</span>。梯度非零时取 <span class="tex">v=\nabla f(p)/\|\nabla f(p)\|</span> 就达到上界，反向达到下界。若梯度为零，所有方向的一阶读数都一样，不能据此挑出唯一最快方向。对于薄板温度 <span class="tex">T=x+2y</span>，最快升温方向为 <span class="tex">(1,2)/\sqrt5</span>，单位距离的变化率为 <span class="tex">\sqrt5</span>。</p>
+<p>再换一把量长度的尺子。对同一个 <span class="tex">T</span>，规定 <span class="tex">\langle u,v\rangle_G=4u_1v_1+u_2v_2</span>。要找向量 <span class="tex">w</span> 使 <span class="tex">\langle w,v\rangle_G=v_1+2v_2</span> 对任意 <span class="tex">v</span> 成立，逐项比较得 <span class="tex">w=(1/4,2)</span>。微分仍是原来的线性泛函，但把它表示成向量时用到了所选内积。也正因为单位球变了，对“最快”的回答会变。</p>
 <a class="target" id="sec-5-3"></a>
 <h2>5.3 链式法则</h2>
 <p>设</p>
@@ -199,9 +237,16 @@ J_{g\circ f}(p)
 =
 J_g(f(p))J_f(p).
 }</div>
+<p><strong>为什么两个小误差复合后仍然够小？</strong> 设 <span class="tex">q=f(p)</span>，<span class="tex">A=Df(p)</span>，<span class="tex">B=Dg(q)</span>，并把中间层的真实位移记作 <span class="tex">w=f(p+h)-q</span>。分别写出两份可微定义，</p>
+<div class="tex">w=Ah+r(h),\qquad g(q+w)-g(q)=Bw+s(w).</div>
+<p>代入后，减掉候选的线性部分 <span class="tex">B(Ah)</span>，剩下 <span class="tex">Br(h)+s(w)</span>。第一项除以 <span class="tex">\|h\|</span> 后由线性映射有界性趋零。对第二项，上一章已给出 <span class="tex">\|w\|\le C\|h\|</span>。若 <span class="tex">w\ne0</span>，</p>
+<div class="tex">\frac{\|s(w)\|}{\|h\|}
+=\frac{\|s(w)\|}{\|w\|}\frac{\|w\|}{\|h\|}
+\le C\frac{\|s(w)\|}{\|w\|}\longrightarrow0.</div>
+<p>若 <span class="tex">w=0</span>，直接用 <span class="tex">s(0)=0</span>，无需除以零。矩阵乘法的次序也可从这里读出，先把 <span class="tex">n</span> 个输入变为 <span class="tex">m</span> 个中间分量，再变成 <span class="tex">k</span> 个输出分量。</p>
 <a class="target" id="sec-5-4"></a>
 <h2>5.4 沿曲线的链式法则</h2>
-<p>若</p>
+<p>若下列映射分别在 <span class="tex">t</span> 和 <span class="tex">\gamma(t)</span> 处可微，</p>
 <div class="tex">\gamma:\mathbb R\to\mathbb R^n,
 \qquad
 f:\mathbb R^n\to\mathbb R,</div>
@@ -213,12 +258,25 @@ Df(\gamma(t))(\gamma'(t)).</div>
 <div class="tex">\frac{d}{dt}f(\gamma(t))
 =
 \nabla f(\gamma(t))\cdot\gamma'(t).</div>
+<p>取可微曲线 <span class="tex">\gamma(t)=(1+2t,2-t+t^2)</span> 和 <span class="tex">f(x,y)=x^2+xy</span>。在 <span class="tex">t=0</span>，曲线的速度仍是 <span class="tex">(2,-1)</span>，所以复合函数的导数是 <span class="tex">4\cdot2+1\cdot(-1)=7</span>。直接展开有</p>
+<div class="tex">f(\gamma(t))=3+7t+3t^2+2t^3.</div>
+<p>这条曲线和第 4.2 节的直线弯曲程度不同，初速度相同，故一阶变化相同。</p>
 <a class="target" id="sec-5-5"></a>
 <h2>5.5 偏导连续推出可微</h2>
 <p>若各一阶偏导在某邻域中存在并在点 <span class="tex">p</span> 连续，则 <span class="tex">f</span> 在 <span class="tex">p</span> 可微。</p>
 <p>二维情形可通过分解：</p>
 <div class="tex">f(a+u,b+v)-f(a,b)</div>
 <p>为先沿 <span class="tex">x</span> 再沿 <span class="tex">y</span> 的两个增量，再使用一元中值定理证明。</p>
+<p>把折线路径真的写出来。令 <span class="tex">p=(a,b)</span>，取一个包含在定义域中的小球，使下面两段都在球里。对实值函数，先加减 <span class="tex">f(a+u,b)</span>，再分别用中值定理，得到</p>
+<div class="tex">\begin{aligned}
+f(a+u,b+v)-f(a,b)
+&amp;=u f_x(a+\theta u,b)\\
+&amp;\quad+v f_y(a+u,b+\eta v),
+\end{aligned}</div>
+<p>其中 <span class="tex">0&lt;\theta,\eta&lt;1</span>，某段长度为零时该段对应的项直接为零。减去 <span class="tex">u f_x(p)+v f_y(p)</span>。给定 <span class="tex">\varepsilon&gt;0</span>，只要 <span class="tex">\sqrt{u^2+v^2}</span> 足够小，两个中间点都足够靠近 <span class="tex">p</span>，两个偏导与在 <span class="tex">p</span> 的读数之差都小于 <span class="tex">\varepsilon</span>。总余项于是满足</p>
+<div class="tex">|R(u,v)|\le\varepsilon(|u|+|v|)\le\sqrt2\,\varepsilon\sqrt{u^2+v^2}.</div>
+<p>由于 <span class="tex">\varepsilon</span> 任意，这正是所需极限。高维时沿各轴依次走，常数换成 <span class="tex">\sqrt n</span>。向量值时逐分量证明，各分量的中值点可以不同。</p>
+<p>这个充分条件能反推吗？令 <span class="tex">f(x,y)=x^2\sin(1/x)</span>（<span class="tex">x\ne0</span>），在 <span class="tex">x=0</span> 处取零。原点处 <span class="tex">|f|\le\|(x,y)\|^2</span>，所以可微且导数为零。但 <span class="tex">x\ne0</span> 时 <span class="tex">f_x=2x\sin(1/x)-\cos(1/x)</span>，沿 <span class="tex">x=1/(2\pi n)</span> 得 <span class="tex">-1</span>，在原点不连续。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-pullback" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-pullback">沿着抛物面上升</option><option value="lab-jacobian">雅可比与有向面积</option></select>

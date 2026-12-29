@@ -75,6 +75,10 @@ i
 =
 (\partial f)|_U+(\bar\partial f)|_U.</div>
 <p>第 23.2.1 节将用坐标无关的型投影说明这些局部定义在重叠区域上一致，因此确定全局算子 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span>。</p>
+<p><strong>用两条路线算同一个微分。</strong> 取 <span class="tex">f:\mathbb C\to\mathbb R</span>，<span class="tex">f(z)=|z|^2</span>，也可把它看成复值函数。实坐标下 <span class="tex">df=2x\,dx+2y\,dy</span>。用 <span class="tex">f=z\bar z</span> 和乘积法则得到</p>
+<div class="tex">df=\underbrace{\bar z\,dz}_{\partial f}
+  +\underbrace{z\,d\bar z}_{\bar\partial f}.</div>
+<p>在 <span class="tex">z=2+i</span> 处沿速度 <span class="tex">3-2i</span> 求值。第一项为 <span class="tex">(2-i)(3-2i)=4-7i</span>，第二项为 <span class="tex">4+7i</span>，相加得 <span class="tex">8</span>。实坐标下的结果是 <span class="tex">2\cdot2\cdot3+2\cdot1\cdot(-2)=8</span>。每个型分量都可能取非实值，合起来才是实函数的方向导数。</p>
 <a class="target" id="sec-23-2-1"></a>
 <h2>23.2.1 对一般 <span class="tex">(p,q)</span>-形式定义 <span class="tex">\partial</span> 与 <span class="tex">\bar\partial</span></h2>
 <p>设</p>
@@ -90,8 +94,8 @@ i
 \Omega^{p+q+1}(M;\mathbb C)
 \to
 \Omega^{r,s}(M)</div>
-<p>表示这个直接和分解的线性投影。</p>
-<p>对于复流形上的外微分，局部坐标计算表明：如果 <span class="tex">\alpha</span> 具有型 <span class="tex">(p,q)</span>，则 <span class="tex">d\alpha</span> 只有型 <span class="tex">(p+1,q)</span> 和 <span class="tex">(p,q+1)</span> 两个分量。于是定义</p>
+<p>表示这个直和分解的线性投影。</p>
+<p>对于复流形上的外微分，局部坐标计算表明：如果 <span class="tex">\alpha</span> 是 <span class="tex">(p,q)</span> 型形式，则 <span class="tex">d\alpha</span> 只可能含有 <span class="tex">(p+1,q)</span> 和 <span class="tex">(p,q+1)</span> 两个分量。于是定义</p>
 <div class="tex">\boxed{
 \partial\alpha
 :=
@@ -117,7 +121,13 @@ i
 <div class="tex">\boxed{
 d\alpha=\partial\alpha+\bar\partial\alpha.
 }</div>
-<p>由于定义使用的是第 22 讲已经证明与复坐标选择无关的型分解，所以这里的 <span class="tex">\partial\alpha</span> 与 <span class="tex">\bar\partial\alpha</span> 是全局定义的形式。</p>
+<p>第 22 讲已经证明，型分解与复坐标的选择无关。因此，按型分解定义的 <span class="tex">\partial\alpha</span> 与 <span class="tex">\bar\partial\alpha</span> 是全局定义的形式。</p>
+<p><strong>碰到形式时，横线究竟加在哪里？</strong> 设 <span class="tex">\alpha=z^1\bar z^2\,dz^2</span> 是 <span class="tex">\mathbb C^2</span> 上的 <span class="tex">(1,0)</span> 型形式。这里上标是坐标编号。先按外微分的乘积法则算，注意 <span class="tex">d(dz^2)=0</span>，</p>
+<div class="tex">d\alpha=(\bar z^2\,dz^1+z^1\,d\bar z^2)\wedge dz^2.</div>
+<p>把两项分开并恢复标准次序，</p>
+<div class="tex">\partial\alpha=\bar z^2\,dz^1\wedge dz^2,\qquad
+\bar\partial\alpha=-z^1\,dz^2\wedge d\bar z^2.</div>
+<p>第二项的负号来自交换两个一形式。若用 <span class="tex">d\bar z^2</span> 替换原来 <span class="tex">\alpha</span> 末尾的 <span class="tex">dz^2</span>，对同一个系数求导后，楔积中会出现两个相同的因子 <span class="tex">d\bar z^2</span>，这一项就消失了。只对系数求偏导还不能决定答案，还须把求导产生的基形式放进楔积。</p>
 <a class="target" id="sec-23-2-2"></a>
 <h2>23.2.2 由 <span class="tex">d^2=0</span> 得到的恒等式</h2>
 <p>对任意 <span class="tex">(p,q)</span>-形式，</p>
@@ -128,6 +138,10 @@ d\alpha=\partial\alpha+\bar\partial\alpha.
 <div class="tex">\boxed{\partial^2=0,}</div>
 <div class="tex">\boxed{\bar\partial^2=0,}</div>
 <div class="tex">\boxed{\partial\bar\partial+\bar\partial\partial=0.}</div>
+<p>在第 23.1.1 节的 <span class="tex">f=z\bar z</span> 上，先算右边的算子，得到</p>
+<div class="tex">\partial\bar\partial f=\partial(z\,d\bar z)=dz\wedge d\bar z,\qquad
+\bar\partial\partial f=\bar\partial(\bar z\,dz)=d\bar z\wedge dz.</div>
+<p>它们各自都非零，相加却为零。对一般光滑函数，求二阶混合偏导时可以交换求导次序，而交换外积中的两个一形式恰好会多出一个负号。这两个事实同时成立，才会出现反交换关系。</p>
 <a class="target" id="sec-23-3-1"></a>
 <h2>23.3.1 全纯函数的 Dolbeault 判别</h2>
 <p>设 <span class="tex">f:M\to\mathbb C</span> 至少为 <span class="tex">C^1</span>。定义“<span class="tex">f</span> 全纯”是指：对每个复坐标图 <span class="tex">\varphi:U\to V\subseteq\mathbb C^n</span>，坐标表示 <span class="tex">f\circ\varphi^{-1}:V\to\mathbb C</span> 全纯。</p>
@@ -140,6 +154,7 @@ f\text{ 全纯}
 \iff
 \bar\partial f=0.
 }</div>
+<p>再看第 3 讲的例子。<span class="tex">f(z)=|z|^2</span> 在原点满足 <span class="tex">(\bar\partial f)_0=0</span>，但任何包含原点的开圆盘中都有点 <span class="tex">z\ne0</span>，在那里 <span class="tex">z\,d\bar z</span> 非零。所以要检查的是整片开集上的截面是否处处为零。在多变量的情形下，也容易只看一个变量就下结论。例如，<span class="tex">f(z^1,z^2)=z^1\bar z^2</span> 对第一个变量是全纯的，但 <span class="tex">\bar\partial f=z^1d\bar z^2</span> 揭示了第二个变量的问题。</p>
 <a class="target" id="sec-23-4-1"></a>
 <h2>23.4.1 <span class="tex">\bar\partial</span>-复形与 Dolbeault 上同调预告</h2>
 <p>由 <span class="tex">\bar\partial^2=0</span>，对固定 <span class="tex">p</span> 得到复形</p>
@@ -150,6 +165,7 @@ f\text{ 全纯}
 \Omega^{p,2}(M)
 \to\cdots.</div>
 <p>其上同调将在第 31 讲严格定义。</p>
+<p>在复平面上，任意光滑的 <span class="tex">\beta=b(z,\bar z)\,d\bar z</span> 都满足 <span class="tex">\bar\partial\beta=0</span>，因为没有非零的 <span class="tex">(0,2)</span> 型形式。能不能进一步找到 <span class="tex">u</span> 使 <span class="tex">\beta=\bar\partial u</span>？若 <span class="tex">b=z</span>，取 <span class="tex">u=z\bar z</span> 即可。若 <span class="tex">u_1,u_2</span> 都是解，则 <span class="tex">\bar\partial(u_1-u_2)=0</span>，两个解恰好差一个全纯函数。第 31 讲将在复环面上给出局部处处有解、全局却无解的例子。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-cr" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-cr">复导数为什么与方向无关</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

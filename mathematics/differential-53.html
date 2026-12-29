@@ -22,6 +22,7 @@
 <p>从 Riemann 曲率张量取迹得到：</p>
 <div class="tex">\operatorname{RicciCurvature}_g.</div>
 <p>它衡量体积与测地线族的平均聚焦性质。</p>
+<p>沿一支单位速度测地线，在某点选与速度正交的 <span class="tex">n-1</span> 个单位方向组成正交基。每个方向和速度张成一个平面，分别检测一个横向变化。把这些平面的截面曲率相加，得到速度方向的 Ricci 曲率。这个和能控制总体趋势，未必能恢复每个方向的数值。</p>
 <a class="target" id="sec-53-2"></a>
 <h2>53.2. 标量曲率</h2>
 <p>第 86 节会正式定义标量曲率函数</p>
@@ -36,6 +37,7 @@
 \bigr),
 \qquad p\in M.
 }</div>
+<p>在二维球面上只有一个切平面，两个正交单位方向分别给出 <span class="tex">1/R^2</span>，再取迹得到 <span class="tex">2/R^2</span>。所以二维的标量曲率是 Gauss 曲率的两倍。这个因子来自求和，并非半径的选取。</p>
 <a class="target" id="sec-53-3"></a>
 <h2>53.3. 常截面曲率空间</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">c\in\mathbb R</span>。如果对每个 <span class="tex">p\in M</span> 和每个二维线性子空间 <span class="tex">\sigma\subset T_pM</span> 都有</p>
@@ -44,6 +46,7 @@
 }</div>
 <p>则称 <span class="tex">(M,g)</span> 具有常截面曲率 <span class="tex">c</span>。</p>
 <p>标准欧氏空间具有常截面曲率 <span class="tex">0</span>；带标准圆度量的球面具有正的常截面曲率；标准双曲空间具有负的常截面曲率。具体常数取决于所选度量的尺度。</p>
+<p>若把度量改成 <span class="tex">\widetilde g=\lambda^2g</span>，其中 <span class="tex">\lambda&gt;0</span> 为常数，原联络仍无挠且与新度量相容。曲率算子不变，截面曲率分子多出 <span class="tex">\lambda^2</span>，分母多出 <span class="tex">\lambda^4</span>，结果除以 <span class="tex">\lambda^2</span>。这就解释了单位球的答案怎样变成半径 <span class="tex">R</span> 的答案。</p>
 <a class="target" id="sec-53-4"></a>
 <h2>53.4. 比较几何</h2>
 <p>进一步学习：</p>
@@ -62,6 +65,7 @@ Toponogov theorem
 <li>拓扑；</li>
 </ul>
 <p>的全局结论。</p>
+<p>先从第 38 节的三支函数作预测。相同初始张角下，正曲率球面上的横向分离比平面小，负曲率模型比平面大。若只知道曲率有界，能否把这些等式改成不等式？第 106 节比较单支 Jacobi 场，第 109 节比较球体积，两者用的曲率假设有所不同。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-ricci" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-ricci">从截面曲率到两次取迹</option></select>

@@ -15,15 +15,15 @@
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>6　从 CAD 操作还原几何问题</h2>
-<p><strong>多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
 <h3>在指定位置求多段线的切向</h3>
+<p><strong>多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
 <p>在 AutoCAD .NET API 中，如果你想在 <strong>Polyline</strong> 上某个指定距离处获取方向向量（切向向量），可以通过 <strong><code>GetPointAtDist</code></strong> 和 <strong><code>GetFirstDerivative</code></strong> / <strong><code>GetSegmentType</code></strong> 的组合来实现。下面我给你详细说明：</p>
 <h4>1️⃣ 基本思路</h4>
 <ul>
 <li><strong>Polyline</strong> 可以是直线段和圆弧段的组合。</li>
 <li>对于任意距离 <code>d</code>：<ol>
 <li>先用 <code>GetPointAtDist(d)</code> 获取点位置。</li>
-<li>再用 <code>GetFirstDerivative</code>（或自己计算切向量）获取方向。</li>
+<li>再用 <code>GetParameterAtDistance(d)</code> 换算曲线参数，传给 <code>GetFirstDerivative</code> 获取方向，也可以自行按线段或圆弧计算。</li>
 </ol>
 </li>
 <li>对于 <strong>ArcSegment</strong> 或 <strong>LineSegment</strong>：<ul>
@@ -32,9 +32,11 @@
 </ul>
 </li>
 </ul>
+<p><strong>距离和曲线参数怎样衔接？</strong> 取参数曲线 <span class="tex">c(t)=(3t,4t,0)</span>，<span class="tex">0\le t\le1</span>。速度的模是 <span class="tex">5</span>，走到距离 <span class="tex">2</span> 时对应 <span class="tex">t=2/5</span>，直接把 <span class="tex">2</span> 当参数甚至超出了定义域。多段线中各段长度通常不同，也不能靠一个全局比例换算。用距离取点时可以直接读位置。用数值参数求导时，先按 <a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-ManagedRefGuide/files/OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_Curve_GetParameterAtDistance_double.html">Autodesk 的距离换算说明</a>取得该位置的参数，再取<a href="https://help.autodesk.com/view/OARX/2026/ENU/?guid=OARX-RefGuide-AcDbCurve__getFirstDeriv_double_AcGeVector3d__const">该参数处的一阶导数</a>。下面的归一化步骤用于切向唯一且导数非零的常规位置。恰好落在折角时，需先按后面的单侧规则选段。</p>
 <h4>2️⃣ 示例代码（C#）</h4>
 <pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.EditorInput;
 using Autodesk.AutoCAD.Geometry;
 using Autodesk.AutoCAD.Runtime;
 
@@ -73,8 +75,15 @@ public class PolylineUtils
             // 获取点
             Point3d pointOnPline = pline.GetPointAtDist(dist);
 
-            // 获取切向量
-            Vector3d tangent = pline.GetFirstDerivative(dist).GetNormal();
+            // 有向弧长先换成曲线参数，再求导
+            double parameter = pline.GetParameterAtDistance(dist);
+            Vector3d velocity = pline.GetFirstDerivative(parameter);
+            if (velocity.Length &lt;= Tolerance.Global.EqualVector)
+            {
+                ed.WriteMessage(&quot;\n当前位置导数太小，需检查零长段或改用单侧切向。&quot;);
+                return;
+            }
+            Vector3d tangent = velocity.GetNormal();
 
             ed.WriteMessage($&quot;\n点坐标: {pointOnPline}&quot;);
             ed.WriteMessage($&quot;\n方向向量: {tangent}&quot;);
@@ -97,7 +106,11 @@ public class PolylineUtils
 <td>返回沿 Polyline 指定距离的点（从起点开始累积长度）</td>
 </tr>
 <tr>
-<td><code>GetFirstDerivative(double dist)</code></td>
+<td><code>GetParameterAtDistance(double dist)</code></td>
+<td>从起点的累计距离换到该位置的曲线参数</td>
+</tr>
+<tr>
+<td><code>GetFirstDerivative(double parameter)</code></td>
 <td>返回切向量（未归一化，需要 <code>.GetNormal()</code>）</td>
 </tr>
 <tr>
@@ -120,6 +133,14 @@ public class PolylineUtils
 </ul>
 </li>
 </ol>
+<p><strong>在接点恰好取得一个距离，方向该取哪边？</strong> 取依次连结 <span class="tex">(0,0),(3,0),(3,4)</span> 的折线，按弧长写为</p>
+<div class="tex">\gamma(s)=
+\begin{cases}
+(s,0),&amp;0\le s\le3,\\
+(3,s-3),&amp;3\le s\le7.
+\end{cases}</div>
+<p>求 <span class="tex">s=3</span> 的位置时两式都给 <span class="tex">(3,0)</span>。但从小的一侧求导得到 <span class="tex">(1,0)</span>，另一侧得到 <span class="tex">(0,1)</span>。若要把已走过的段延长，取前一侧。若要从接点沿下一段前进，就取后一侧。取单位角平分向量会得到第三条方向，在标注时可能有用，却不再是任一段的切向。</p>
+<p>换参数也值得检验。令 <span class="tex">s=t^2</span>，在 <span class="tex">0&lt;t&lt;\sqrt3</span> 时速度为 <span class="tex">(2t,0)</span>，归一化后仍是 <span class="tex">(1,0)</span>。在 <span class="tex">t=0</span> 时直接除以模长会除以零，即使几何折线的第一段完全笔直。实现时要区分参数速度退化、重复顶点造成的零长段、真实折角三种情况。</p>
 <h3>把切向延长成射线</h3>
 <p>在 AutoCAD .NET API 中，绘制 <strong>射线（Ray）</strong> 是很直接的。射线从一个点开始，沿一个方向无限延伸。下面我给你整理了详细步骤和示例代码。  </p>
 <h4>1️⃣ 射线对象简介</h4>
@@ -206,6 +227,8 @@ public class RayExample
 <li>第二次点击选择方向点，射线会沿着向量方向无限延伸。</li>
 <li>方向向量必须归一化，否则会报错。</li>
 </ol>
+<p><strong>能否让射线沿多段线自动出发？</strong> 取曲线上一点 <span class="tex">P</span> 和同一参数处的非零导数 <span class="tex">v</span>，令 <span class="tex">T=v/\|v\|</span>。在 <a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-ManagedRefGuide/files/OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_Ray.html">AutoCAD 的 <code>Ray</code> 对象</a> 里把 <code>BasePoint</code> 设为 <span class="tex">P</span>、<a href="https://help.autodesk.com/view/OARX/2027/ENU/?guid=OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_Ray_UnitDir"><code>UnitDir</code></a> 设为 <span class="tex">T</span>，就得到 <span class="tex">P+\lambda T</span>，其中 <span class="tex">\lambda\ge0</span>。</p>
+<p>例如 <span class="tex">P=(2,1,0)</span>、<span class="tex">v=(3,4,0)</span>，射线上走 <span class="tex">5</span> 个单位应到 <span class="tex">(5,5,0)</span>。反向延伸就用 <span class="tex">-T</span>。若速度接近零，先停下检查参数。若恰在折角处，先约定采用入段还是出段的单侧切向，再做归一化。</p>
 <h3>去掉参数下界得到无限直线</h3>
 <p>在 AutoCAD .NET 中，<strong>Xline（Construction Line，构造线）</strong> 和 <strong>Ray（射线）</strong> 很类似，但 Xline 可以沿两个方向无限延伸。下面我给你详细讲解构造方法。  </p>
 <h4>1️⃣ Xline 对象简介</h4>
@@ -313,7 +336,6 @@ public class XlineExample
 <li>如果你希望从 Polyline 某点生成沿切线方向的 Xline，可以把之前计算的切向量直接赋值给 <code>UnitDir</code>。</li>
 </ul>
 <hr>
-<p><strong>鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
 <h3>模型中的面选择与深度判断</h3>
 <p>使用 <strong>ODA Visualize SDK</strong>，它支持鼠标选择实体，也支持选择网格或 shell 中的面。关键是先把选择层级设到几何或子几何；默认设置通常只会选中整个实体。ODA 官方给出的设置示例是：</p>
 <pre><code class="language-cpp">OdTvModelPtr model = modelId.openObject(OdTv::kForWrite);
@@ -322,6 +344,7 @@ OdTvSelectabilityDef selectability;
 selectability.setGeometries(true);
 model-&gt;setSelectability(selectability);
 </code></pre>
+<p>对照 <a href="https://www.opendesign.com/faq/question/how-pick-out-geometry-which-makes-entities-and-highlight-them-and-not-whole-entity">ODA 的选择层级示例</a>。上面几行演示打开几何层的入口。要区分同一个壳上的两张面，还应检查当前版本的子几何设置，并在返回路径中保留子几何编号。</p>
 <p>但**“能选面”和“保证选到鼠标下最上面的面”是两个条件**。后一个条件应定义为：从当前相机穿过鼠标位置发出一条射线，在所有合格的面交点中，取沿射线距离相机最近的交点。不能仅凭选择结果的迭代顺序，或面的世界坐标 <span class="tex">z</span> 值来判断前后。</p>
 <p>实现时建议按这个顺序检查：</p>
 <ol>
@@ -330,12 +353,19 @@ model-&gt;setSelectability(selectability);
 <li>将返回的子几何标识映射回模型中的面。若还要编辑精确的 B-rep 面，需确认这个标识能映射到原始拓扑面；显示用的三角片面未必等于 B-rep 面。</li>
 </ol>
 <p>如果你用的是 <strong>ODA Drawings SDK</strong> 处理 DWG，入口则是 <code>OdDbSelectionSet::select(...)</code>，其中有子实体选择模式参数；具体怎样取到三维实体的面，还取决于实体类型和视图设置。</p>
+<p><a href="https://cloud.opendesign.com/docs/drawingapi/classes/Module.OdDbSelectionSet.html">ODA 的选择集接口</a>列出了取子实体路径的操作。该页展示的是 DrawingWeb 绑定。核对本地 C++ 重载时，要把实体标识和该实体内部的子路径分别对应起来，不能照抄另一种语言的参数顺序。</p>
 <h3>独立网格没有数据库实体时怎样拾取？</h3>
+<p><strong>鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
 <p>要把 <strong>DWG 数据库对象的选择</strong>和<strong>独立网格的面拾取</strong>分开。<code>OdDbSelectionSet</code> 不适合拿来选择一个未放入 DWG 数据库的网格面。</p>
 <p>如果你的网格放在 <strong>ODA Visualize SDK</strong> 的模型中，可以走它自己的选择接口，不需要 <code>OdDb</code>：把网格作为 Visualize 的几何对象显示，开启几何／子几何层级的可选择性，再从鼠标位置做面级选择。ODA 明确支持选中网格或 shell 内部的面；默认可选择性通常只到整个实体，因此这一步需要配置。</p>
+<p><a href="https://www.opendesign.com/blog/2019/january/oda-releases-visualize-sdk-20192">ODA 的 Visualize 说明</a>明确提到网格与壳内的面。做一个两层测试，把两张三角形放在同一条视线上，射线参数分别为 <span class="tex">2</span> 和 <span class="tex">5</span>。交换它们的录入顺序，若两面均可选且没有额外的遮挡限制，最近命中仍应是 <span class="tex">2</span>。</p>
 <p>如果你手里只是一个<strong>顶点数组＋三角形索引数组</strong>，没有放进 Visualize 的可选择模型，那么最直接、也最容易保证“选到上面的面”的办法是自行做射线拾取：</p>
 <div class="tex">\mathbf r(t)=\mathbf o+t\mathbf d,\qquad t&gt;0.</div>
 <p>从鼠标位置生成视线射线，对网格各三角形求交，取 <strong><span class="tex">t</span> 最小</strong>的交点，返回对应的三角形索引。这里的“上面”指从当前相机看最靠前，与世界坐标的 <span class="tex">z</span> 值无关。若一个逻辑面由多个三角形组成，再用“三角形索引 → 逻辑面 ID”的映射返回你要的面。</p>
+<p><strong>算一个两个面重叠的例子。</strong> 取视线 <span class="tex">\mathbf o=(1/4,1/4,5)</span>、<span class="tex">\mathbf d=(0,0,-2)</span>，三角形顶点为 <span class="tex">A=(0,0,h),B=(1,0,h),C=(0,1,h)</span>。把交点从两侧各写一次，</p>
+<div class="tex">\mathbf o+t\mathbf d=A+u(B-A)+v(C-A).</div>
+<p>前两行给 <span class="tex">u=v=1/4</span>，第三行给 <span class="tex">t=(5-h)/2</span>。重心权重为 <span class="tex">(1/2,1/4,1/4)</span>，都非负，交点在三角形内。若两个候选面高度分别为 <span class="tex">1</span> 和 <span class="tex">3</span>，就得到 <span class="tex">t=2</span> 和 <span class="tex">t=1</span>，选后者。若另有一面位于 <span class="tex">h=7</span>，它给出负参数，必须先排除。这里 <span class="tex">t=1</span> 对应的实际距离是 <span class="tex">2</span>，只有方向单位化后参数才等于距离。</p>
+<p>各个面共用同一条射线时，比较正参数就够了。若分别变换到不同的局部坐标系，仿射变换的线性部分应直接作用于方向。逐个局部坐标系再归一化会改变参数尺度，此时应将交点变回同一坐标系再比较。若 <span class="tex">u+v=1</span>，射线打在公共边上，两个三角片可能同时命中，应先检查它们是否属于同一个逻辑面。</p>
 <p>据此可以按网格的存储方式选择拾取方法。</p>
 <div class="table"><table>
 <thead>
@@ -357,8 +387,16 @@ model-&gt;setSelectability(selectability);
 <td><code>OdDb</code> 的子实体选择</td>
 </tr>
 </tbody></table></div>
+<h3>裁剪后留下的是哪部分曲面？</h3>
 <p><strong>T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
+<p><strong>参数点在孔内时，求值程序为什么仍会返回坐标？</strong> 取 <span class="tex">S(u,v)=(u,v,u^2+v^2)</span>，参数方形 <span class="tex">[-1,1]^2</span> 内去掉 <span class="tex">u^2+v^2&lt;1/4</span>。公式照样能算出 <span class="tex">S(0,0)=(0,0,0)</span>，但它不属于保留的曲面。孔边界的像为 <span class="tex">(\cos t/2,\sin t/2,1/4)</span>。如果孔边实测高度为 <span class="tex">0.30</span>，只删去孔内三角片不能消除 <span class="tex">0.05</span> 的高度差，必须调整几何拟合。</p>
+<p>还可以用线段 <span class="tex">(-0.8,0)</span> 到 <span class="tex">(0.8,0)</span> 检验网格。两个端点都在有效域，连线却穿孔。只检查三角形的三个顶点会留下跨孔的边。边界离散后应把边界段作为剖分约束，并对生成的面做内外分类。</p>
+<h3>长点列怎样按整段误差验收？</h3>
 <p><strong>11 月 1 日、9 日、13 日 · 很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
+<p><strong>为什么最小特征值方向是法向？</strong> 给定单位法向 <span class="tex">n</span>，直线写作 <span class="tex">n\cdot P=c</span>。固定 <span class="tex">n</span> 后对 <span class="tex">\sum_i(n\cdot P_i-c)^2</span> 关于 <span class="tex">c</span> 求导，最优值为 <span class="tex">c=n\cdot\bar P</span>。再令</p>
+<div class="tex">C=\frac1N\sum_i(P_i-\bar P)(P_i-\bar P)^{\mathsf T}.</div>
+<p>平均正交距离平方正好是 <span class="tex">n^{\mathsf T}Cn</span>。把 <span class="tex">n</span> 在两条正交单位特征向量上展开为 <span class="tex">a e_1+b e_2</span>，结果为 <span class="tex">\lambda_1a^2+\lambda_2b^2</span>，其中 <span class="tex">a^2+b^2=1</span>。若 <span class="tex">\lambda_1&lt;\lambda_2</span>，最小值在 <span class="tex">b=0</span> 时取得。若两者相等，所有方向一样好，算法输出的某一个法向没有唯一的几何意义。</p>
+<p>合并长点段时可累计 <span class="tex">N</span>、<span class="tex">\sum P_i</span>、<span class="tex">\sum P_iP_i^{\mathsf T}</span> 来快速更新 <span class="tex">C</span>。若世界坐标很大而点间距很小，先减去一个附近的固定原点能减少大数相减的误差。这些统计量给出平方和，仍不能直接推出最大偏差满足公差，接受合并前还需要检查原始点。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-pca" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-pca">点列的正交直线拟合</option><option value="nurbs">NURBS 曲面</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

@@ -16,7 +16,7 @@
    <div class="eyebrow"><a href="index.html#lie">李群与李代数</a>　/　<a href="lie.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <a class="target" id="sec-68"></a>
 <h1>68. 群表示与李代数表示之间的关系</h1>
-   <p>本章同时讨论李群 <span class="tex">G</span>、其李代数 <span class="tex">\operatorname{Lie}(G)=T_{e_G}G</span> 以及表示空间 <span class="tex">V</span>；每个表示映射都保留其定义域和值域。</p>
+   <p>本章取 <span class="tex">\mathfrak g=\operatorname{Lie}(G)</span>，同时讨论李群 <span class="tex">G</span>、其李代数 <span class="tex">\operatorname{Lie}(G)=T_{e_G}G</span> 以及表示空间 <span class="tex">V</span>；每个表示映射都保留其定义域和值域。</p>
 <a class="target" id="sec-68-1"></a>
 <h2>68.1 从群表示到代数表示</h2>
 <p>若</p>
@@ -24,6 +24,10 @@
 <p>是李群表示，则</p>
 <div class="tex">d\rho_{e_G}:\mathfrak g\to\mathfrak{gl}(V)</div>
 <p>是李代数表示。</p>
+<p>对 <span class="tex">X\in T_{e_G}G</span> 和 <span class="tex">v\in V</span>，令 <span class="tex">A_X</span> 是 <span class="tex">d\rho_{e_G}(X)</span> 的算子代表，即将 <span class="tex">A</span> 对应到 <span class="tex">t\mapsto\operatorname{id}_V+tA</span> 的初速度。直接在向量空间 <span class="tex">V</span> 里计算</p>
+<div class="tex">A_Xv=\left.\frac d{dt}\right|_{0}\rho(\exp_G(tX))v,\qquad
+\rho(\exp_G(tX))v=e^{tA_X}v .</div>
+<p>第二式是指数映射的自然性。若 <span class="tex">V</span> 为复空间，<span class="tex">G</span> 是实李群，微分先给出从实李代数到复线性算子空间的实线性映射。要讨论复化的李代数，还需按复线性延拓。</p>
 <a class="target" id="sec-68-2"></a>
 <h2>68.2 从李代数表示积分到群表示</h2>
 <p>若 <span class="tex">G</span> 连通且单连通，则每个有限维李代数表示</p>
@@ -32,10 +36,14 @@
 <div class="tex">\rho:G\to GL(V)</div>
 <p>满足</p>
 <div class="tex">d\rho_{e_G}=\varphi.</div>
+<p>取目标群为 <span class="tex">GL(V)</span>，将算子 <span class="tex">A</span> 读成 <span class="tex">\operatorname{id}_V+tA</span> 的初速度，第 28.3 节于是给出积分。可用实轴加法群直接检验。设其单位坐标方向作用为矩阵 <span class="tex">A</span>，则表示必须为 <span class="tex">\rho(t)=e^{tA}</span>，因实轴上每个点都能按这个参数达到。对一般连通群，每个元素是有限个小指数的乘积，所以一旦存在，取值也被确定。真正需要证明的是不同乘积分解给出同一结果，积分定理中的单连通性保证了这一步。</p>
 <a class="target" id="sec-68-3"></a>
 <h2>68.3 非单连通情形的障碍</h2>
-<p>若 <span class="tex">G</span> 非单连通，并非每个 <span class="tex">\mathfrak g</span> 表示都能下降为 <span class="tex">G</span> 的表示。</p>
+<p>若 <span class="tex">G</span> 连通但非单连通，一般并非每个 <span class="tex">\mathfrak g</span> 表示都能下降为 <span class="tex">G</span> 的表示。</p>
 <p>它首先积分到 <span class="tex">G</span> 的单连通覆盖群，再需要检查覆盖核是否作用为恒等。</p>
+<p>设 <span class="tex">G</span> 连通，<span class="tex">\pi:\widetilde G\to G</span> 为单连通覆盖群同态。若 <span class="tex">\widetilde\rho=\rho\circ\pi</span>，覆盖核当然作用为恒等。反过来，若核作用平凡，给 <span class="tex">g</span> 任挑一个提升 <span class="tex">\widetilde g</span>，定义 <span class="tex">\rho(g)=\widetilde\rho(\widetilde g)</span>。两个提升相差核元素，故结果与选择无关。局部取覆盖逆片便知所得映射光滑。</p>
+<p>回到 <span class="tex">SU(2)\to SO(3)</span>。将 <span class="tex">x,y</span> 看作 <span class="tex">\mathbb C^2</span> 的两根基向量，对它们先作通常矩阵作用，再将作用按乘法延拓到 <span class="tex">n</span> 次对称幂，就得到第 65 节的齐次多项式模型。对角矩阵 <span class="tex">\operatorname{diag}(z,z^{-1})</span> 在 <span class="tex">x^{n-k}y^k</span> 上乘 <span class="tex">z^{n-2k}</span>。取 <span class="tex">z=-1</span>，得到 <span class="tex">(-1)^n</span>，与 <span class="tex">k</span> 无关。因此恰好偶数最高权的这些表示能下降到 <span class="tex">SO(3)</span>。二维自然表示不行，三维的二次模型可以。</p>
+<p>还可以直接核对为什么这一群表示的微分就是第 65 节的算子。群元素 <span class="tex">\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> 把两根基 <span class="tex">x,y</span> 分别送到 <span class="tex">ax+cy,bx+dy</span>。同一规则定义在 <span class="tex">SL(2,\mathbb C)</span> 上，限制到 <span class="tex">SU(2)</span> 后微分可复线性延拓。沿 <span class="tex">I+tE</span>，<span class="tex">x</span> 不变而 <span class="tex">y</span> 变成 <span class="tex">y+tx</span>，在零处求导给 <span class="tex">x\,\partial/\partial y</span>。沿 <span class="tex">I+tF</span> 则是 <span class="tex">x</span> 变成 <span class="tex">x+ty</span>，给 <span class="tex">y\,\partial/\partial x</span>。沿 <span class="tex">\operatorname{diag}(e^t,e^{-t})</span> 求导即得 <span class="tex">x\,\partial/\partial x-y\,\partial/\partial y</span>。这里求导的三条曲线都取在复特殊线性群内，不能误认为它们全在酉群内。</p>
 <hr>
 <a class="target" id="sec-69"></a>
 <h1>69. 最大环面</h1>
@@ -44,16 +52,19 @@
 <p>紧连通阿贝尔李群同构于</p>
 <div class="tex">\mathbb T^r=(S^1)^r.</div>
 <p>这样的群称为环面。</p>
+<p>由第 29.3 节，紧性排除了非紧的欧氏直线因子，只剩圆周因子。具体的覆盖同态 <span class="tex">\mathbb R^r\to\mathbb T^r</span> 将 <span class="tex">(t_1,\ldots,t_r)</span> 送到 <span class="tex">(e^{it_1},\ldots,e^{it_r})</span>，核为 <span class="tex">2\pi\mathbb Z^r</span>。因此方向向量 <span class="tex">u</span> 给出的运动在正时间 <span class="tex">T</span> 返回起点，当且仅当 <span class="tex">Tu</span> 的每个分量都在 <span class="tex">2\pi\mathbb Z</span> 中。尽管环面紧，方向 <span class="tex">(1,\sqrt2)</span> 仍不会精确返回。</p>
 <a class="target" id="sec-69-2"></a>
 <h2>69.2 最大环面</h2>
 <p>设 <span class="tex">G</span> 是紧连通李群。</p>
 <p>最大环面是 <span class="tex">G</span> 中按包含关系极大的连通阿贝尔紧子群</p>
 <div class="tex">T\subseteq G.</div>
+<p>在 <span class="tex">U(n)</span> 中，对角酉矩阵组成 <span class="tex">\mathbb T^n</span>。若某矩阵 <span class="tex">A</span> 与所有 <span class="tex">\operatorname{diag}(z_1,\ldots,z_n)</span> 交换，则 <span class="tex">(z_i-z_j)A_{ij}=0</span>。任取不同的 <span class="tex">i,j</span> 都能令 <span class="tex">z_i\ne z_j</span>，所以 <span class="tex">A</span> 也只能对角。于是没有更大的交换子群能包含它。转到 <span class="tex">SU(n)</span> 时再加 <span class="tex">\prod_{j=1}^n z_j=1</span>，最后一项由前面各项确定，所得最大环面维数为 <span class="tex">n-1</span>。</p>
 <a class="target" id="sec-69-3"></a>
 <h2>69.3 共轭性</h2>
 <p>紧连通李群中的所有最大环面彼此共轭。</p>
 <p>并且每个群元素都属于某个最大环面。</p>
 <p>这使最大环面成为研究紧李群的核心局部—全局桥梁。</p>
+<p>在酉群中可以直接证明上述结论。每个酉矩阵都正规，可用酉基对角化，故它属于对角环面的某个共轭。对整族彼此交换的酉矩阵，先用一个非标量成员把空间分成正交特征空间，其他成员保持各块，再在每块中归纳，便得到公共酉基。于是任一环面都可同时搬入对角环面，极大性迫使两者相等。对特殊酉群，把换基矩阵乘上合适的单位复标量即可使行列式为一，又不改变共轭结果。一般紧连通群的结论需用最大环面定理。</p>
 <hr>
 <a class="target" id="sec-70"></a>
 <h1>70. Peter--Weyl 理论入口</h1>
@@ -63,12 +74,23 @@
 <p>对 <span class="tex">v,w\in V</span>，函数</p>
 <div class="tex">g\mapsto\langle \rho(g)v,w\rangle</div>
 <p>称为矩阵系数。</p>
+<p>在本节取复内积对第一栏线性。固定酉表示 <span class="tex">\rho:G\to U(V)</span> 和正交标准基 <span class="tex">e_1,\ldots,e_d</span>，令 <span class="tex">c_{ij}(g)=\langle\rho(g)e_j,e_i\rangle</span>。这正是表示矩阵的第 <span class="tex">i</span> 行第 <span class="tex">j</span> 列。对一般 <span class="tex">v,w</span> 展开，只会得到这些函数的线性组合。矩阵乘法给</p>
+<div class="tex">c_{ij}(gh)=\sum_{k=1}^d c_{ik}(g)c_{kj}(h).</div>
+<p>因此平移一个系数函数，仍留在同一有限维函数空间中。以平面旋转的复化表示为例，系数中就出现了 <span class="tex">\cos t,\sin t</span>。</p>
 <a class="target" id="sec-70-2"></a>
 <h2>70.2 Peter--Weyl 定理的核心信息</h2>
 <p>有限维不可约酉表示的矩阵系数在</p>
 <div class="tex">L^2(G)</div>
 <p>中构成正交分解的基本块，并在适当意义下张成稠密子空间。</p>
 <p>这把紧李群上的 Fourier 分析推广到非交换群。</p>
+<p>取总质量一的 Haar 测度。每个不可约酉表示的等价类只选一个代表，固定各自的正交标准基。若 <span class="tex">d_\rho=\dim V_\rho</span>，精确的正交关系是</p>
+<div class="tex">\int_G c^\rho_{ij}(g)\overline{c^\sigma_{kl}(g)}\,dg
+=\begin{cases}
+\delta_{ik}\delta_{jl}/d_\rho,&amp;\rho=\sigma,\\
+0,&amp;\rho\ne\sigma .
+\end{cases}</div>
+<p>这里 <span class="tex">\delta_{ab}</span> 在 <span class="tex">a=b</span> 时为一，其他时候为零。因而要把系数乘以 <span class="tex">\sqrt{d_\rho}</span> 才得到单位范数。</p>
+<p>为什么有维数因子？对线性映射 <span class="tex">A:V_\sigma\to V_\rho</span>，平均 <span class="tex">\rho(g)A\sigma(g)^{-1}</span>。由换元知平均结果与两边作用相容，核与像都是不变子空间。不等价不可约表示之间这种映射只能为零。同一表示时，平均结果取一个复特征值，减去该标量倍恒等映射后有非零核，由不可约性只能为零。因此平均结果是标量矩阵。再取迹知标量为 <span class="tex">\operatorname{tr}(A)/d_\rho</span>。选 <span class="tex">A</span> 为单个矩阵单位就得到上式。正交性只说明不同项互不干扰，所有这些函数的有限线性组合在 <span class="tex">L^2(G)</span> 中稠密才是完备性结论。</p>
 <a class="target" id="sec-70-3"></a>
 <h2>70.3 与圆周 Fourier 级数的关系</h2>
 <p>当</p>
@@ -78,6 +100,10 @@
 \qquad
 n\in\mathbb Z.</div>
 <p>Peter--Weyl 理论在这一情形退化为普通 Fourier 级数理论。</p>
+<p>圆群交换，有限维酉表示可以同时对角化，所以不可约时维数必为一。提升到实轴后是 <span class="tex">t\mapsto e^{ict}</span>，要能回到圆周就必须 <span class="tex">c\in\mathbb Z</span>。对 <span class="tex">n,m\in\mathbb Z</span>，</p>
+<div class="tex">\frac1{2\pi}\int_0^{2\pi}e^{i(n-m)t}\,dt
+=\begin{cases}1,&amp;n=m,\\0,&amp;n\ne m.\end{cases}</div>
+<p>所以第 <span class="tex">n</span> 个系数通过乘 <span class="tex">e^{-int}</span> 再取平均提取。若 <span class="tex">f(e^{it})=\cos^2t</span>，展开为 <span class="tex">\tfrac12+\tfrac14e^{2it}+\tfrac14e^{-2it}</span>，只出现三个频率。系数模平方和为 <span class="tex">3/8</span>，直接积分 <span class="tex">\cos^4t</span> 的平均也等于 <span class="tex">3/8</span>。一般 <span class="tex">L^2</span> 展开说的是均方收敛，不能凭这条定理承诺处处逐点收敛。</p>
 <hr>
 <a class="target" id="sec-71"></a>
 <h1>71. 从本课程继续到根系与表示论时的对象层级</h1>
@@ -104,6 +130,36 @@ n\in\mathbb Z.</div>
 <li>权来自一般表示 <span class="tex">V</span>。</li>
 </ul>
 <p>不得因为二者都属于 <span class="tex">\mathfrak h^*</span> 就把它们视为同一种对象。</p>
+<p>把第 57 节和第 65 节放在同一张表里。固定 <span class="tex">\mathfrak h=\mathbb CH</span>，将泛函用在 <span class="tex">H</span> 上的值标记。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>作用所在空间</th>
+<th>运算</th>
+<th>权的读数</th>
+<th>读数为 <span class="tex">2</span> 的空间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\mathfrak{sl}_2(\mathbb C)</span></td>
+<td><span class="tex">A\mapsto[H,A]</span></td>
+<td><span class="tex">2,0,-2</span></td>
+<td><span class="tex">\mathbb CE</span></td>
+</tr>
+<tr>
+<td><span class="tex">\mathbb C^2</span></td>
+<td><span class="tex">v\mapsto Hv</span></td>
+<td><span class="tex">1,-1</span></td>
+<td>零空间</td>
+</tr>
+<tr>
+<td>二次齐次多项式 <span class="tex">V_2</span></td>
+<td><span class="tex">p\mapsto\rho_2(H)p</span></td>
+<td><span class="tex">2,0,-2</span></td>
+<td><span class="tex">\mathbb Cx^2</span></td>
+</tr>
+</tbody></table></div>
+<p>第一行和第三行的权相同，但 <span class="tex">E</span> 是矩阵，<span class="tex">x^2</span> 是多项式。若真要把这两种表示联系起来，可指定 <span class="tex">E\mapsto x^2</span>、<span class="tex">H\mapsto-2xy</span>、<span class="tex">F\mapsto-y^2</span>。例如 <span class="tex">[F,E]=-H</span> 被送到 <span class="tex">2xy</span>，恰是 <span class="tex">\rho_2(F)x^2</span>。再对另两根基作同样检验，就得到一个具体的表示同构。</p>
 <hr>
 <a class="target" id="sec-72"></a>
 <h1>72. 完整课程逻辑图</h1>
@@ -151,6 +207,8 @@ T_{e_G}G=\mathfrak g\\
 <div class="tex">\boxed{
 \text{半单李代数和它的有限维表示如何分类？}
 }</div>
+<p><strong>用一条曲线从头走到最后。</strong> 取第 43 节的 <span class="tex">B_3</span>，沿 <span class="tex">A(t)=e^{tB_3}</span> 运动。第一步看初速度，按复矩阵元逐项求导得到 <span class="tex">B_3</span>。第二步看伴随作用，它使 <span class="tex">B_1,B_2</span> 所张平面旋转 <span class="tex">t</span>，因此下方 <span class="tex">SO(3)</span> 的运动在 <span class="tex">2\pi</span> 返回。第三步让同一条曲线作用在 <span class="tex">V_n</span> 上。令 <span class="tex">z=e^{-it/2}</span>，第 68.3 节的计算给每个单项式的因子 <span class="tex">e^{-i(n-2k)t/2}</span>。</p>
+<p>取 <span class="tex">n=2</span>，三个因子为 <span class="tex">e^{-it},1,e^{it}</span>，在 <span class="tex">2\pi</span> 时都回到一。取 <span class="tex">n=3</span>，四个因子在 <span class="tex">2\pi</span> 时却都等于负一，必须等到 <span class="tex">4\pi</span> 才全部回到一。若最初只给出微分方程，我们可以算出每个时刻沿提升的运动。要判断这个运动能否由下方的旋转唯一决定，还必须知道上方哪两个点投到同一个旋转。至此，生成元、权和覆盖核在一次计算中各自承担了明确的一步。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-character" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-character">圆群的整数权</option><option value="lab-rotations">一参数子群与旋转生成元</option></select>

@@ -56,6 +56,9 @@ v\mapsto(v/\|v\|,\|v\|),\quad (u,r)\mapsto ru.</div>
 <p><strong>第二步</strong>把相差整体相位的单位向量送到同一个射影点。对单位向量 <span class="tex">u</span>，映射 <span class="tex">q(u)=[u]</span> 的纤维为</p>
 <div class="tex">q^{-1}([u])=\{e^{i\theta}u:0\leq\theta&lt;2\pi\}\cong S^1.</div>
 <p>因为每个非零复数都能写成 <span class="tex">re^{i\theta}</span>，两步合起来恰好实现射影等价关系。把每条相位圆当作一个点后，诱导映射给出同胚 <span class="tex">S^5/S^1\cong\mathbb{CP}^2</span>。映射 <span class="tex">q</span> 是霍普夫纤维化的一个例子。</p>
+<p><strong>怎样在一张图里把相位也选定？</strong> 在 <span class="tex">Z\ne0</span> 的区域，把 <span class="tex">[X:Y:Z]</span> 写成 <span class="tex">[x:y:1]</span>。要求最后一个坐标是正实数，就有唯一单位代表</p>
+<div class="tex">s_Z([X:Y:Z])=\frac{(x,y,1)}{\sqrt{|x|^2+|y|^2+1}}.</div>
+<p>直接代入可见 <span class="tex">q\circ s_Z</span> 是恒等映射。其余两张图也有这样的连续选择。在重叠区域，两个单位代表相差一个相位，所以取相位圆后，这些局部选择给出同一个逆映射。这就把上面的同胚具体写了出来。若让 <span class="tex">Z</span> 趋于零，坐标 <span class="tex">X/Z,Y/Z</span> 可能无界，此时应该换图。例如 <span class="tex">[n:1:1]=[1:1/n:1/n]</span> 在射影空间中收敛到 <span class="tex">[1:0:0]</span>。</p>
 <h2>2. 为什么连续满射就能证明紧性？</h2>
 <p>紧性指每个开覆盖都有有限子覆盖。投影 <span class="tex">q</span> 是连续的，因为它是射影商映射在单位球面上的限制。每个射影点都能选取单位代表元，故 <span class="tex">q</span> 是满射。</p>
 <div class="diagram"><img src="figures/dialogue-4e70efdb356ffb9d.svg" alt="" /><pre><code class="language-mermaid">flowchart TD
@@ -82,6 +85,12 @@ S=\{[X:Y:Z]:F(X,Y,Z)=0\}.</div>
  C --&gt; E[&quot;S 紧&quot;]
 </code></pre></div>
 <p>为什么闭子集仍紧？把 <span class="tex">S</span> 的开覆盖用环境空间的开集表示，加上开集 <span class="tex">\mathbb{CP}^2\setminus S</span>，就覆盖了整个射影空间。选出有限子覆盖后，去掉补集仍能覆盖 <span class="tex">S</span>。</p>
+<p><strong>怎样确认补上的点把曲线封住了？</strong> 考虑仿射曲线上一列点，满足 <span class="tex">|x_n|\to\infty</span>。在 <span class="tex">Y\ne0</span> 的图中有</p>
+<div class="tex">\left|\frac{x_n}{y_n}\right|^2
+=\frac{|x_n|}{|x_n-1|\,|x_n-2|}\longrightarrow0,
+\qquad \frac1{y_n}\longrightarrow0.</div>
+<p>因此无论 <span class="tex">y_n</span> 取哪个平方根，<span class="tex">[x_n:y_n:1]</span> 都趋于 <span class="tex">[0:1:0]</span>。如果 <span class="tex">x_n</span> 有界，方程又保证 <span class="tex">y_n</span> 有界，便可取到收敛子列，其极限仍满足方程。一般的序列若 <span class="tex">x_n</span> 无界，先抽取 <span class="tex">|x_n|\to\infty</span> 的子列。这是从序列角度看紧性的另一条证明，所用空间可度量。</p>
+<p>还要分清紧性与光滑性。前面的闭集论证对有尖点的射影曲线也成立。此处有限点上若 <span class="tex">F_y=2y=0</span>，就有 <span class="tex">x=0,1,2</span>，而 <span class="tex">p(x)=x(x-1)(x-2)</span> 在这三点的导数依次为 <span class="tex">2,-1,2</span>，所以 <span class="tex">F_x=-p'(x)\ne0</span>。在补点附近改用 <span class="tex">r=X/Y,s=Z/Y</span>，方程 <span class="tex">s-r(r-s)(r-2s)=0</span> 对 <span class="tex">s</span> 的偏导在原点为 <span class="tex">1</span>。每一点都能用一个复参数描述，这一步才允许我们应用光滑曲面的定理。</p>
 <h2>4. 从紧性到环面</h2>
 <p>有限处令 <span class="tex">p(x)=x(x-1)(x-2)</span>。奇点要求 <span class="tex">y=0</span> 且 <span class="tex">p(x)=p'(x)=0</span>，而三个根都是单根。无穷远点处 <span class="tex">F_Z(0,1,0)=1</span>，所以这里也光滑。</p>
 <p>投影到 <span class="tex">x</span> 是二重分歧覆盖，绕一个简单分支值一圈会交换两层，因此曲面连通。有限分支值为 <span class="tex">0,1,2</span>。在无穷远附近令 <span class="tex">u=1/x,\ v=y/x^2</span>，则</p>

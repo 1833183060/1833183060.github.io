@@ -20,7 +20,7 @@
 <h2>13.1.1 留数的定义</h2>
 <p>设 <span class="tex">a\in\mathbb C</span>，并设存在 <span class="tex">R&gt;0</span>，使函数</p>
 <div class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</div>
-<p>全纯。由 Laurent 定理，存在唯一 Laurent 展开</p>
+<p>全纯。由 Laurent 定理，存在唯一的 Laurent 展开</p>
 <div class="tex">f(z)
 =
 \sum_{n=-\infty}^{\infty}
@@ -31,6 +31,7 @@ a_n(z-a)^n,
 <div class="tex">\boxed{
 \operatorname{Res}(f,a):=a_{-1}.
 }</div>
+<a class="target" id="sec-13-0-2"></a>
 <a class="target" id="sec-13-1-2"></a>
 <h2>13.1.2 留数与小圆积分</h2>
 <p>设 <span class="tex">a\in\mathbb C</span>、<span class="tex">R&gt;0</span>，并设</p>
@@ -42,6 +43,10 @@ a_n(z-a)^n,
 <div class="tex">\gamma_r:[0,2\pi]\to\mathbb C,
 \qquad
 \gamma_r(t)=a+re^{it}.</div>
+<p><strong>围着奇点走一圈，为什么只剩下一项？</strong> 先按上面的参数化直接算一项。</p>
+<div class="tex">\int_{\gamma_r}(z-a)^n\,dz
+=ir^{n+1}\int_0^{2\pi} e^{i(n+1)t}\,dt.</div>
+<p>若 <span class="tex">n+1\ne0</span>，代表被积函数值的箭头转了整数圈，积分为零。只有 <span class="tex">n=-1</span> 时指数变成零，箭头始终不动，结果是 <span class="tex">2\pi i</span>。指数为什么偏偏要加一？因为 <span class="tex">dz</span> 本身也在转。</p>
 <p>对任意整数 <span class="tex">n</span>，</p>
 <div class="tex">\int_{\gamma_r}(z-a)^n\,dz
 =
@@ -55,9 +60,10 @@ a_n(z-a)^n,
 =
 2\pi i\operatorname{Res}(f,a).
 }</div>
+<p>例如 <span class="tex">1/z^7</span> 在原点发散得比 <span class="tex">1/z</span> 快得多，留数却是零。留数反映的是这个奇点对闭路积分的贡献。</p>
 <a class="target" id="sec-13-2-1"></a>
 <h2>13.2.1 留数定理</h2>
-<p>设 <span class="tex">D\subseteq\mathbb C</span> 是有界区域。假设其边界由有限条互不相交的分段 <span class="tex">C^1</span> Jordan 曲线像组成：</p>
+<p>设 <span class="tex">D\subseteq\mathbb C</span> 是有界区域。假设其边界由有限条互不相交的分段 <span class="tex">C^1</span> Jordan 曲线的像组成：</p>
 <div class="tex">\partial D
 =
 \Gamma_1\cup\cdots\cup\Gamma_m.</div>
@@ -67,7 +73,7 @@ a_n(z-a)^n,
 <div class="tex">\gamma_k([0,1])=\Gamma_k,
 \qquad
 \gamma_k(0)=\gamma_k(1),</div>
-<p>并要求其方向使区域 <span class="tex">D</span> 局部位于有向边界的左侧。</p>
+<p>选取方向时，要求区域 <span class="tex">D</span> 局部位于有向边界的左侧。</p>
 <p>定义边界积分为有限和</p>
 <div class="tex">\boxed{
 \int_{\partial D}f(z)\,dz
@@ -93,11 +99,15 @@ U\setminus\{a_1,\dots,a_N\}
 \operatorname{Res}(f,a_j).
 }</div>
 <p>这里边界积分已经由上面的有限和正式定义，所以不再依赖未说明的“多边界轮廓”记号。</p>
+<p><strong>多个奇点的贡献为什么能相加？</strong> 在每个奇点周围挖一个足够小的闭盘，使这些盘互不相交且完全在 <span class="tex">D</span> 内。把按逆时针方向定向的各个小圆记为 <span class="tex">C_j</span>。挖去小圆盘后，沿剩余区域的正向边界行进时，要顺时针绕过每个小圆。</p>
+<p>在剩下的闭区域附近，<span class="tex">f</span> 已经全纯。用第 11 讲介绍的 Green 公式计算，得到</p>
+<div class="tex">0=\int_{\partial D}f(z)\,dz-\sum_{j=1}^N\int_{C_j} f(z)\,dz.</div>
+<p>把各个小圆上的积分移到等式右边，就证明了留数定理。原区域中各个洞的边界仍包含在 <span class="tex">\partial D</span> 里。比如在 <span class="tex">1&lt;|z|&lt;2</span> 上积 <span class="tex">1/z</span>，外边界给 <span class="tex">2\pi i</span>，内边界给 <span class="tex">-2\pi i</span>，总和为零。原点根本不在区域里。</p>
 <a class="target" id="sec-13-3-1"></a>
 <h2>13.3.1 简单极点的留数公式</h2>
 <p>设</p>
 <div class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</div>
-<p>全纯，并且 <span class="tex">a</span> 是 <span class="tex">f</span> 的简单极点。则存在在 <span class="tex">a</span> 邻域全纯且满足 <span class="tex">g(a)\neq0</span> 的函数 <span class="tex">g</span>，使</p>
+<p>全纯，并且 <span class="tex">a</span> 是 <span class="tex">f</span> 的简单极点。于是存在函数 <span class="tex">g</span>，它在 <span class="tex">a</span> 的某个邻域内全纯，满足 <span class="tex">g(a)\neq0</span>，并且</p>
 <div class="tex">f(z)=\frac{g(z)}{z-a}.</div>
 <p>因此</p>
 <div class="tex">\boxed{
@@ -107,7 +117,7 @@ g(a)
 =
 \lim_{z\to a}(z-a)f(z).
 }</div>
-<p>特别地，设 <span class="tex">P</span> 与 <span class="tex">Q</span> 在 <span class="tex">a</span> 的某个邻域全纯，并满足</p>
+<p>特别地，设 <span class="tex">P</span> 与 <span class="tex">Q</span> 在 <span class="tex">a</span> 的某个邻域内全纯，并满足</p>
 <div class="tex">Q(a)=0,
 \qquad
 Q'(a)\neq0,
@@ -115,7 +125,7 @@ Q'(a)\neq0,
 P(a)\neq0.</div>
 <p>则</p>
 <div class="tex">f(z):=\frac{P(z)}{Q(z)}</div>
-<p>在 <span class="tex">a</span> 有简单极点，并且</p>
+<p>在 <span class="tex">a</span> 处有简单极点，并且</p>
 <div class="tex">\boxed{
 \operatorname{Res}(f,a)
 =
@@ -126,12 +136,12 @@ P(a)\neq0.</div>
 <p>设</p>
 <div class="tex">f:D(a,R)\setminus\{a\}\to\mathbb C</div>
 <p>全纯，并且 <span class="tex">a</span> 是 <span class="tex">f</span> 的 <span class="tex">m</span> 阶极点，其中 <span class="tex">m\ge1</span>。</p>
-<p>定义</p>
+<p>对 <span class="tex">z\neq a</span>，定义</p>
 <div class="tex">g(z):=(z-a)^m f(z)</div>
-<p>对 <span class="tex">z\neq a</span>。极点定义保证 <span class="tex">g</span> 在 <span class="tex">a</span> 处具有唯一全纯延拓，且 <span class="tex">g(a)\neq0</span>。</p>
+<p>由极点的定义可知，<span class="tex">g</span> 在 <span class="tex">a</span> 处具有唯一的全纯延拓，且 <span class="tex">g(a)\neq0</span>。</p>
 <p>由</p>
 <div class="tex">f(z)=\frac{g(z)}{(z-a)^m}</div>
-<p>和 <span class="tex">g</span> 的 Taylor 展开，<span class="tex">f</span> 中 <span class="tex">(z-a)^{-1}</span> 的系数等于</p>
+<p>和 <span class="tex">g</span> 的 Taylor 展开可见，除以 <span class="tex">(z-a)^m</span> 后要让幂次降到 <span class="tex">-1</span>，原先的幂次就要等于 <span class="tex">m-1</span>。所以 <span class="tex">f</span> 中 <span class="tex">(z-a)^{-1}</span> 的系数等于</p>
 <div class="tex">\frac{g^{(m-1)}(a)}{(m-1)!}.</div>
 <p>所以</p>
 <div class="tex">\boxed{
@@ -143,6 +153,11 @@ P(a)\neq0.</div>
 \left[(z-a)^m f(z)\right]
 \right|_{z=a}.
 }</div>
+<p>若分母中有平方因子，先检查分子是否也在这里为零，否则容易把实际的阶数判断错。</p>
+<p><strong>做一道同时有两种极点的题。</strong> 令 <span class="tex">f(z)=e^z/[z^2(z-1)]</span>，先沿 <span class="tex">|z|=1/2</span> 正向积分。暂时去掉分母中的 <span class="tex">z^2</span>，就知道只需找出 <span class="tex">e^z/(z-1)</span> 的一次项即可。因为</p>
+<div class="tex">\frac{e^z}{z-1}=-(1+z+\cdots)(1+z+\cdots)
+=-1-2z+\cdots,</div>
+<p>在 <span class="tex">0</span> 处的留数为 <span class="tex">-2</span>，积分为 <span class="tex">-4\pi i</span>。现在把圆扩大到 <span class="tex">|z|=2</span>，多包进一个简单极点 <span class="tex">1</span>。把 <span class="tex">z-1</span> 乘回去再代入 <span class="tex">1</span>，得到留数 <span class="tex">e</span>。新积分为 <span class="tex">2\pi i(e-2)</span>。</p>
 <a class="target" id="sec-13-4-1"></a>
 <h2>13.4.1 本性奇点的留数仍然有定义</h2>
 <p>留数的定义只要求 <span class="tex">a</span> 是孤立奇点，并不要求奇点是极点。</p>
@@ -185,6 +200,7 @@ g(a)\neq0,</div>
 =
 N-P.
 }</div>
+<p><strong>把两种符号合在一起看。</strong> 在零点或极点附近写 <span class="tex">f(z)=(z-a)^k h(z)</span>，其中 <span class="tex">k</span> 为整数，<span class="tex">h</span> 在附近全纯且非零。则 <span class="tex">f'/f=k/(z-a)+h'/h</span>。零点给正数，极点给负数。只要边界上没有零点和极点，对 <span class="tex">f'/f</span> 用刚证明的定理，就得到边界绕数等于内部零点总阶数减去极点总阶数。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-residue" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-residue">极点穿过积分路径</option></select>

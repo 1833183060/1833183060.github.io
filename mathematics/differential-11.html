@@ -30,6 +30,7 @@ w_q\in T_qM,</div>
 <div class="tex">v_p-w_q</div>
 <p>在没有额外识别映射时<strong>没有定义</strong>。</p>
 <p>联络提供的不是一个预先固定的“所有切空间天然相等”关系，而是一套对向量场作方向微分、并进一步沿曲线定义平行移动的规则。</p>
+<p>在球面上取两点，各画一支切向量。若已知球面嵌在三维空间里，可以借用环境空间相减。若只给抽象流形，两个不同纤维之间没有预先指定的减法。联络给出沿一个方向求变化率的规则。反过来，要求沿途变化率为零，就能沿选定曲线把起点向量送到终点。第 14 节将看到，同一对端点选不同道路，答案可以不同。</p>
 <a class="target" id="sec-11-1-1"></a>
 <h2>11.1.1. 仿射联络的正式定义</h2>
 <p>在光滑流形 <span class="tex">M</span> 上，一个仿射联络是映射</p>
@@ -49,6 +50,7 @@ X(f)Y+f\nabla_XY,
 <p>以及</p>
 <div class="tex">\nabla_{fX}Y=f\nabla_XY.</div>
 <p>因此 <span class="tex">\nabla_XY</span> 是一个向量场；在点 <span class="tex">p</span> 的值只依赖 <span class="tex">X_p</span>，但一般依赖 <span class="tex">Y</span> 在 <span class="tex">p</span> 附近的一阶变化。</p>
+<p>两个输入的地位不同。由第一变量对函数线性，若 <span class="tex">f(p)=0</span>，则 <span class="tex">(\nabla_{fX}Y)_p=0_p</span>。若把 <span class="tex">f</span> 放在第二个位置，就剩下 <span class="tex">(\nabla_X(fY))_p=X_p(f)Y_p</span>。在实轴标准图中，取 <span class="tex">f(x)=x</span>，<span class="tex">X=Y=\frac{\partial}{\partial x}</span>，在原点第二个结果恰是单位坐标向量。这也说明联络本身不满足张量在两个位置上都只看点值的要求。</p>
 <a class="target" id="sec-11-1-2"></a>
 <h2>11.1.2. 本节所用 Lie bracket</h2>
 <p>在第 63 节系统讨论之前，这里先给出首次使用所需的正式定义。对光滑向量场 <span class="tex">X,Y</span>，定义</p>
@@ -60,6 +62,7 @@ X(Yf)-Y(Xf),
 f\in C^\infty(M,\mathbb R).
 }</div>
 <p>这个算子仍是导子，因此对应唯一光滑向量场 <span class="tex">[X,Y]</span>。</p>
+<p>在标准平面坐标 <span class="tex">(x,y)</span> 中取 <span class="tex">X=\frac{\partial}{\partial x}</span>，<span class="tex">Y=x\frac{\partial}{\partial y}</span>。作用在光滑函数 <span class="tex">f</span> 上，<span class="tex">X(Yf)</span> 比 <span class="tex">Y(Xf)</span> 多出一项 <span class="tex">\partial f/\partial y</span>，所以 <span class="tex">[X,Y]=\frac{\partial}{\partial y}</span>。即使在 <span class="tex">Y</span> 取零的原点，括号也不为零。要知道括号，必须看邻域中的场。</p>
 <a class="target" id="sec-11-2"></a>
 <h2>11.2. Levi-Civita 联络的存在唯一性定理</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形。存在唯一仿射联络 <span class="tex">\nabla</span> 同时满足下列两个条件。</p>
@@ -75,6 +78,7 @@ g(Y,\nabla_XZ).
 }</div>
 <p>这里 <span class="tex">g(Y,Z)</span> 表示光滑函数</p>
 <div class="tex">p\mapsto g_p(Y_p,Z_p).</div>
+<p>把两支沿曲线平行的向量场代入度量相容公式，内积的导数为零，所以长度和夹角一起保持。在普通平面上若故意规定某支恒定单位向量沿自身的协变导数等于它自己，长度平方明明恒为 <span class="tex">1</span>，公式右端却给出 <span class="tex">2</span>，这样的联络就与欧氏度量不相容。</p>
 <a class="target" id="sec-11-2-2"></a>
 <h3>11.2.2. 无挠</h3>
 <p>对所有 <span class="tex">X,Y\in\Gamma(TM)</span>：</p>
@@ -83,6 +87,7 @@ g(Y,\nabla_XZ).
 }</div>
 <p>这个唯一联络称为 <span class="tex">(M,g)</span> 的 Levi-Civita 联络。</p>
 <p>第 82 节的 Koszul 公式会给出其存在性和唯一性的显式表达。</p>
+<p>在坐标图 <span class="tex">\varphi:U\to V\subset\mathbb R^n</span> 中，两支坐标向量场的括号为零，所以 <span class="tex">\Gamma^k_{ij}(p)=\Gamma^k_{ji}(p)</span>，其中 <span class="tex">p\in U</span>，<span class="tex">1\le i,j,k\le n</span>。若换成第 11.1.2 节的场，无挠反而要求两种求导次序相差 <span class="tex">\frac{\partial}{\partial y}</span>。可见离开坐标基后，不能只检查两个下标交换。</p>
 <a class="target" id="sec-11-3"></a>
 <h2>11.3. 一般坐标公式</h2>
 <p>在坐标邻域 <span class="tex">U</span> 内设</p>
@@ -108,6 +113,7 @@ X^i\Gamma^k_{ij}Y^j
 \frac{\partial}{\partial x^k}.
 }</div>
 <p>右侧是当前坐标图中的表达；改变坐标后，<span class="tex">Y^j</span> 和 <span class="tex">\Gamma^k_{ij}</span> 都会按各自规律改变，但组合后的几何向量场 <span class="tex">\nabla_XY</span> 不依赖坐标选择。</p>
+<p>回到第 10.3 节的球面图。只检验沿余纬方向的度量相容性就能读出一个系数。取 <span class="tex">Y=\frac{\partial}{\partial v}</span>，则 <span class="tex">g(Y,Y)</span> 的坐标表达为 <span class="tex">r^2\sin^2u</span>。对 <span class="tex">u</span> 求导，左端得到 <span class="tex">2r^2\sin u\cos u</span>。右端由相容性等于 <span class="tex">2\Gamma^v_{uv}r^2\sin^2u</span>，因为两个坐标方向正交。除去公共因子得 <span class="tex">\Gamma^v_{uv}=\cot u</span>。第 82 节把这种从内积变化反解联络的做法推广到任意向量场。</p>
 <hr>
 <a class="target" id="sec-12"></a>
 <h1>12. 沿曲线的协变导数</h1>
@@ -118,6 +124,7 @@ X^i\Gamma^k_{ij}Y^j
 <p>是光滑曲线。一个沿 <span class="tex">\gamma</span> 的光滑向量场是赋值</p>
 <div class="tex">V:t\mapsto V(t)\in T_{\gamma(t)}M</div>
 <p>并要求在任意局部坐标中其分量是光滑函数。它不是 <span class="tex">M</span> 上的普通向量场，因为其定义域是参数区间 <span class="tex">I</span>，不是 <span class="tex">M</span>。</p>
+<p>沿单位圆 <span class="tex">\gamma(t)=(\cos t,\sin t)</span> 取平面向量场的沿曲线取值 <span class="tex">V(t)=(\cos(t/2),\sin(t/2))</span>，这里用标准平移同构写各速度的代表，<span class="tex">0\le t\le2\pi</span>。首尾落在平面同一点，<span class="tex">V(0)</span> 和 <span class="tex">V(2\pi)</span> 却方向相反。它是合法的沿曲线向量场，不能由平面上一支单值向量场限制得到。这是定义中保留参数 <span class="tex">t</span> 的理由。</p>
 <a class="target" id="sec-12-2"></a>
 <h2>12.2. 沿曲线协变导数的定义</h2>
 <p>设曲线的一段包含在坐标邻域 <span class="tex">U</span> 中。写</p>
@@ -156,6 +163,9 @@ V^k(t)
 \nabla_{\frac{d\gamma}{dt}}Y
 \quad\text{沿 }\gamma.
 }</div>
+<p>在第 10.1 节的极坐标图内沿 <span class="tex">r=1,\ \theta=t</span> 走，<span class="tex">0&lt;t&lt;\pi</span>。令 <span class="tex">V(t)</span> 为该点的角坐标向量。其两分量恒为 <span class="tex">(0,1)</span>，分量导数全为零。但联络项中 <span class="tex">\Gamma^r_{\theta\theta}=-1</span>，所以</p>
+<div class="tex">\frac{DV}{dt}(t)=-\left.\frac{\partial}{\partial r}\right|_{\gamma(t)}.</div>
+<p>换到平面直角坐标，<span class="tex">V(t)</span> 的代表是 <span class="tex">(-\sin t,\cos t)</span>，直接求导也是 <span class="tex">(-\cos t,-\sin t)</span>。联络项恰好补上了移动坐标基的变化。</p>
 <a class="target" id="sec-12-3"></a>
 <h2>12.3. 嵌入曲面中的环境代表、普通导数与协变导数</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是光滑嵌入曲面，包含映射为</p>
@@ -225,6 +235,7 @@ d\iota_{\gamma(t)}
 \right).
 }</div>
 <p>因此，“协变导数是环境普通导数的切向部分”这一句话的精确含义就是上面的等式；正文不再使用上标 <span class="tex">\top</span> 来代替这个投影映射。</p>
+<p>把刚才的圆放到三维空间的 <span class="tex">z=0</span> 平面上。若把它看作平面内的曲线，向心加速度仍在平面里，切向投影保留全部。若把它看作单位球赤道，完全相同的加速度却沿球面法向，切向投影为零。求协变导数之前，必须先说曲线活在哪个带度量的空间里。</p>
 <a class="target" id="sec-13"></a>
 <h1>13. 平行向量场</h1>
 <a class="target" id="sec-13-1"></a>
@@ -235,6 +246,7 @@ d\iota_{\gamma(t)}
 \quad\text{对所有 }t\in I,
 }</div>
 <p>则称 <span class="tex">V</span> 沿 <span class="tex">\gamma</span> 平行。</p>
+<p>在欧氏平面的直角坐标图内，平行场恰好有常分量。沿上一节的半圆走，取代表恒为 <span class="tex">(1,0)</span> 的场。在极坐标图中它在 <span class="tex">\gamma(t)</span> 处的分量为 <span class="tex">(\cos t,-\sin t)</span>。检验径向方程得到 <span class="tex">-\sin t+(-1)(-\sin t)=0</span>，检验角向方程得到 <span class="tex">-\cos t+\cos t=0</span>。分量一直变，协变变化率却为零。</p>
 <a class="target" id="sec-13-2"></a>
 <h2>13.2. 嵌入曲面中的几何解释</h2>
 <p>设 <span class="tex">S\subset\mathbb R^3</span> 是定向光滑嵌入曲面，并使用第 9 节定义的诱导 Levi-Civita 联络。设 <span class="tex">\gamma:I\to S</span> 是光滑曲线，<span class="tex">V</span> 是沿 <span class="tex">\gamma</span> 的光滑向量场，并使用第 12.3 节定义的环境代表 <span class="tex">\widetilde V:I\to\mathbb R^3</span>。</p>
@@ -269,6 +281,7 @@ d\iota_{\gamma(t)}
 \text{对每个 }t\in I.
 }</div>
 <p>也就是说，<span class="tex">\widetilde V</span> 在环境欧氏空间中的变化可以非零，但它的变化向量只能位于当前曲面的法向方向；这就是“平行移动时向量在环境空间中可以转动”的精确含义。</p>
+<p>在单位球赤道上，取两支切向量场，环境代表分别为 <span class="tex">(-\sin t,\cos t,0)</span> 和 <span class="tex">(0,0,1)</span>。第一支的环境导数是法向，第二支的环境导数是零。两者都平行，而且在每一点构成一组正交单位基。于是初值在这两支基下的系数原封不动带到终点，就得到任意初向量的平行移动。</p>
 <a class="target" id="sec-14"></a>
 <h1>14. 平行移动</h1>
 <a class="target" id="sec-14-1"></a>
@@ -295,6 +308,7 @@ P_\gamma:T_pM\to T_qM,
 P_\gamma(v):=V(b).
 }</div>
 <p>注意 <span class="tex">P_\gamma</span> 的定义依赖整条曲线 <span class="tex">\gamma</span> 和联络 <span class="tex">\nabla</span>；一般不能只写成 <span class="tex">P_{p\to q}</span> 而省略路径。</p>
+<p>若 <span class="tex">\gamma</span> 是从 <span class="tex">p</span> 到 <span class="tex">q</span> 的光滑道路，给定 <span class="tex">v\in T_pM</span>，平行移动是先解整条路上的平行方程，最后在 <span class="tex">q</span> 读出解的值。它的输入只有一支起点向量。指定整支向量场后问它是否平行，则是另一件事，可以直接代入方程检验。</p>
 <a class="target" id="sec-14-2"></a>
 <h2>14.2. 坐标常微分方程</h2>
 <div class="tex">\boxed{
@@ -308,6 +322,10 @@ P_\gamma(v):=V(b).
 \qquad
 k\in\{1,\ldots,n\}.
 }</div>
+<p>在第 10.3 节的球面图上沿固定经度 <span class="tex">v=v_0</span> 改变余纬 <span class="tex">u</span>。令沿途的场在坐标基下分量为 <span class="tex">(A(u),B(u))</span>。平行方程化成</p>
+<div class="tex">\frac{dA}{du}=0,\qquad
+\frac{dB}{du}+\cot u\,B=0.</div>
+<p>第二式乘 <span class="tex">\sin u</span> 就是 <span class="tex">\frac{d}{du}(B(u)\sin u)=0</span>。若在赤道给出的分量为 <span class="tex">(0,1)</span>，到余纬 <span class="tex">\pi/6</span> 时变成 <span class="tex">(0,2)</span>。看起来分量加倍，实际经度基长度从 <span class="tex">r</span> 缩到 <span class="tex">r/2</span>，向量长度仍是 <span class="tex">r</span>。</p>
 <a class="target" id="sec-14-3"></a>
 <h2>14.3. 基本性质</h2>
 <p><span class="tex">P_\gamma</span> 线性。</p>
@@ -318,6 +336,7 @@ g_q(P_\gamma v,P_\gamma w)
 g_p(v,w).
 }</div>
 <p>所以平行移动保持长度和夹角。</p>
+<p>平行方程是齐次线性常微分方程，所以两个解的常系数线性组合对应初值的同一组合。沿原路再反向走，反向参数下原解仍满足平行方程，唯一性保证回到原向量。把两段道路接起来，先沿第一段解到接点，再以该值作第二段初值，给出的线性映射就是两次平行移动的复合。</p>
 <a class="target" id="sec-14-4"></a>
 <h2>14.4. 路径依赖</h2>
 <p>一般：</p>
@@ -328,6 +347,10 @@ P_{\gamma_2}</div>
 <div class="tex">\gamma_1(a)=\gamma_2(a)=p,</div>
 <div class="tex">\gamma_1(b)=\gamma_2(b)=q.</div>
 <p>这正是曲率出现的重要来源之一。</p>
+<p><strong>在球面上走一个直角三角形。</strong> 取单位球面三点 <span class="tex">A=(1,0,0)</span>、<span class="tex">B=(0,1,0)</span>、<span class="tex">C=(0,0,1)</span>，按 <span class="tex">A\to B\to C\to A</span> 走短大圆弧。初向量的环境代表为 <span class="tex">(0,1,0)</span>。在第一段它是单位速度，到 <span class="tex">B</span> 变成 <span class="tex">(-1,0,0)</span>。第二段在 <span class="tex">yz</span> 平面内，这个恒向量始终切于球面，故原样到达 <span class="tex">C</span>。第三段从 <span class="tex">C</span> 朝 <span class="tex">A</span> 走，携带的向量恰好与行进方向相反，到 <span class="tex">A</span> 变为 <span class="tex">(0,0,1)</span>。回到同一点，原向量却转了直角。</p>
+<div class="diagram"><img src="figures/dialogue-90ce5bdeb0f9631a.svg" alt="" /><pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 391 254&quot; width=&quot;100%&quot;&gt;&lt;rect width=&quot;391&quot; height=&quot;254&quot; fill=&quot;#f8fafc&quot; rx=&quot;10&quot;/&gt;&lt;g font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; fill=&quot;#203449&quot;&gt;&lt;circle cx=&quot;126&quot; cy=&quot;129&quot; r=&quot;108&quot; stroke=&quot;#cbd5e1&quot; fill=&quot;#eaf0f7&quot;/&gt;&lt;path d=&quot;M126 129L49.63 173.09&quot; fill=&quot;none&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;4 3&quot;/&gt;&lt;path d=&quot;M49.63 173.09L54.79 175.88L60.25 178.47L66.00 180.85L72.00 183.00L78.23 184.92L84.67 186.61L91.28 188.04L98.05 189.23L104.93 190.16L111.90 190.82L118.94 191.22L126.00 191.35L133.06 191.22L140.10 190.82L147.07 190.16L153.95 189.23L160.72 188.04L167.33 186.61L173.77 184.92L180.00 183.00L186.00 180.85L191.75 178.47L197.21 175.88L202.37 173.09&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.6&quot; /&gt;&lt;path d=&quot;M126 129L202.37 173.09&quot; fill=&quot;none&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;4 3&quot;/&gt;&lt;path d=&quot;M202.37 173.09L202.20 167.23L201.71 161.20L200.90 155.04L199.77 148.77L198.31 142.41L196.55 135.99L194.49 129.54L192.14 123.09L189.50 116.67L186.59 110.30L183.42 104.01L180.00 97.82L176.35 91.77L172.49 85.88L168.43 80.18L164.18 74.68L159.78 69.41L155.22 64.40L150.55 59.67L145.77 55.23L140.90 51.11L135.97 47.33L130.99 43.89L126.00 40.82&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.6&quot; /&gt;&lt;path d=&quot;M126 129L126.00 40.82&quot; fill=&quot;none&quot; stroke=&quot;#94a3b8&quot; stroke-width=&quot;1&quot; stroke-dasharray=&quot;4 3&quot;/&gt;&lt;path d=&quot;M126.00 40.82L121.01 43.89L116.03 47.33L111.10 51.11L106.23 55.23L101.45 59.67L96.78 64.40L92.22 69.41L87.82 74.68L83.57 80.18L79.51 85.88L75.65 91.77L72.00 97.82L68.58 104.01L65.41 110.30L62.50 116.67L59.86 123.09L57.51 129.54L55.45 135.99L53.69 142.41L52.23 148.77L51.10 155.04L50.29 161.20L49.80 167.23L49.63 173.09&quot; fill=&quot;none&quot; stroke=&quot;#08776f&quot; stroke-width=&quot;2.6&quot; /&gt;&lt;text x=&quot;35&quot; y=&quot;171&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;A&lt;/text&gt;&lt;text x=&quot;212&quot; y=&quot;190&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;B&lt;/text&gt;&lt;text x=&quot;114&quot; y=&quot;35&quot; text-anchor=&quot;middle&quot; fill=&quot;#203449&quot;&gt;C&lt;/text&gt;&lt;path d=&quot;M49.63 173.09L87.05 194.70M76.98 194.86L87.05 194.70L82.16 185.88&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2.6&quot; /&gt;&lt;circle cx=&quot;49.632467631852876&quot; cy=&quot;173.0908153700972&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M202.37 173.09L239.79 151.49M234.90 160.30L239.79 151.49L229.71 151.32&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2.6&quot; /&gt;&lt;circle cx=&quot;202.36753236814712&quot; cy=&quot;173.0908153700972&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M126.00 40.82L163.42 19.21M158.53 28.03L163.42 19.21L153.34 19.04&quot; fill=&quot;none&quot; stroke=&quot;#235bb4&quot; stroke-width=&quot;2.6&quot; /&gt;&lt;circle cx=&quot;126&quot; cy=&quot;40.81836925980558&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;path d=&quot;M49.63 173.09L49.63 129.88M54.82 138.52L49.63 129.88L44.45 138.52&quot; fill=&quot;none&quot; stroke=&quot;#b45309&quot; stroke-width=&quot;2.6&quot; /&gt;&lt;circle cx=&quot;49.632467631852876&quot; cy=&quot;173.0908153700972&quot; r=&quot;3.5&quot; fill=&quot;#08776f&quot;/&gt;&lt;text x=&quot;264&quot; y=&quot;56&quot; text-anchor=&quot;start&quot; fill=&quot;#08776f&quot;&gt;A → B → C → A&lt;/text&gt;&lt;text x=&quot;264&quot; y=&quot;95&quot; text-anchor=&quot;start&quot; fill=&quot;#235bb4&quot;&gt;出发   +y&lt;/text&gt;&lt;text x=&quot;264&quot; y=&quot;120&quot; text-anchor=&quot;start&quot; fill=&quot;#235bb4&quot;&gt;到 B    −x&lt;/text&gt;&lt;text x=&quot;264&quot; y=&quot;145&quot; text-anchor=&quot;start&quot; fill=&quot;#235bb4&quot;&gt;到 C    −x&lt;/text&gt;&lt;text x=&quot;264&quot; y=&quot;170&quot; text-anchor=&quot;start&quot; fill=&quot;#b45309&quot;&gt;返回   +z&lt;/text&gt;&lt;text x=&quot;264&quot; y=&quot;211&quot; text-anchor=&quot;start&quot; fill=&quot;#b45309&quot;&gt;转角   90°&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+</code></pre></div>
+<p>图 2　沿三条短大圆弧平行移动。蓝箭头依次表示出发及到达 <span class="tex">B,C</span> 时携带的向量，橙箭头表示返回 <span class="tex">A</span> 时的向量。图为正投影，直角在球面切平面内测量。</p>
 <hr>
 <a class="target" id="sec-15"></a>
 <h1>15. 曲率张量</h1>
@@ -336,6 +359,7 @@ P_{\gamma_2}</div>
 <p>在平坦空间中，沿一个小闭合回路平行移动向量，向量回到原点时方向不变。</p>
 <p>在弯曲空间中，一般会产生净旋转。</p>
 <p>这个失败由曲率张量刻画。</p>
+<p>上一节算的是一条有限闭路。若要检测一点附近的几何，可以让两支方向各走一小段，再沿相反方向走回。对一般向量场，两种行走次序甚至不能保证落在同一个点。比较所带向量的变化之前，还要扣掉道路本身错开的影响，这就是下面括号项的来历。</p>
 <a class="target" id="sec-15-2"></a>
 <h2>15.2. Riemann 曲率算子的正式定义</h2>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\nabla</span> 是第 11 节定义的 Levi-Civita 联络。对光滑向量场 <span class="tex">X,Y,Z\in\Gamma(TM)</span>，定义</p>
@@ -349,12 +373,16 @@ R(X,Y)Z
 \nabla_{[X,Y]}Z.
 }</div>
 <p>对固定 <span class="tex">X,Y</span>，映射 <span class="tex">Z\mapsto R(X,Y)Z</span> 在每一点只依赖 <span class="tex">X_p,Y_p,Z_p</span>，所以 <span class="tex">R</span> 确实定义一个 <span class="tex">(1,3)</span> 型张量场，而不是依赖向量场延拓方式的算子。</p>
+<p>直接检查第三个输入。用 <span class="tex">fZ</span> 代替 <span class="tex">Z</span>，其中 <span class="tex">f</span> 为光滑函数。展开前两项，含 <span class="tex">X(f)\nabla_Y Z</span> 和 <span class="tex">Y(f)\nabla_X Z</span> 的项逐对抵消，剩下多出的系数是</p>
+<div class="tex">X(Y(f))-Y(X(f))-[X,Y](f)=0.</div>
+<p>故 <span class="tex">R(X,Y)(fZ)=fR(X,Y)Z</span>。再用 <span class="tex">[fX,Y]=f[X,Y]-Y(f)X</span>，第一变量产生的 <span class="tex">-Y(f)\nabla_XZ</span> 也被消去。第二变量由反对称性得到。少了最后的括号项，这个张量性就无法保证。</p>
 <a class="target" id="sec-15-3"></a>
 <h2>15.3. 几何意义</h2>
 <p><span class="tex">R(X,Y)Z</span> 衡量：</p>
 <blockquote>
 <p>先沿 <span class="tex">X</span> 再沿 <span class="tex">Y</span> 与先沿 <span class="tex">Y</span> 再沿 <span class="tex">X</span> 做协变变化时产生的差异。</p>
 </blockquote>
+<p>在平面上取第 11.1.2 节的 <span class="tex">X,Y</span>，再取 <span class="tex">Z=y\frac{\partial}{\partial x}</span>。欧氏联络给出 <span class="tex">\nabla_YZ=x\frac{\partial}{\partial x}</span>，<span class="tex">\nabla_XZ=0</span>。两次求导之差为 <span class="tex">\frac{\partial}{\partial x}</span>，恰等于 <span class="tex">\nabla_{[X,Y]}Z</span>。所以 <span class="tex">R(X,Y)Z=0</span>，与平面平坦相符。</p>
 <a class="target" id="sec-15-4"></a>
 <h2>15.4. 截面曲率</h2>
 <p>固定 <span class="tex">p\in M</span>，设</p>
@@ -377,6 +405,13 @@ g_p(u,u)g_p(v,v)-g_p(u,v)^2
 \longmapsto
 \operatorname{SectionalCurvature}_{g,p}(T_pM)</div>
 <p>是一个实值函数。按照第 7.1 节对 Shape Operator 的定义以及第 15.2 节对 Riemann 曲率算子的定义，它与第 7.4 节定义的 Gauss 曲率函数相同。</p>
+<p>在第 10.3 节的球面图中取坐标向量场 <span class="tex">X=\frac{\partial}{\partial u}</span>、<span class="tex">Y=\frac{\partial}{\partial v}</span>。它们的括号为零。用已经算出的联络系数，逐项得到</p>
+<div class="tex">\begin{aligned}
+\nabla_X\nabla_Y Y&amp;=(\sin^2u-\cos^2u)X,\\
+\nabla_Y\nabla_X Y&amp;=-\cos^2u\,X,\\
+R(X,Y)Y&amp;=\sin^2u\,X .
+\end{aligned}</div>
+<p>第二行用了 <span class="tex">Y(\cot u)=0</span>。在点 <span class="tex">p</span> 处，把 <span class="tex">u</span> 取为该点余纬，分子为 <span class="tex">r^2\sin^2u</span>，分母为 <span class="tex">r^4\sin^2u</span>，故截面曲率为 <span class="tex">1/r^2</span>。这同第 7 节两个主曲率的乘积一致，计算过程中没有使用球面法向。极点处可旋转球面换取另一张图，答案不变。</p>
 </article><section class="experiment" id="experiment" data-studio="parallel-transport" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="parallel-transport">平行移动</option><option value="connection">环境导数与协变导数</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

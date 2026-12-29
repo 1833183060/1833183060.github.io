@@ -44,6 +44,9 @@ J(1)
 d(\exp_p)_v\bigl(\iota_v^{T_pM}(w)\bigr).
 }</div>
 <p>所以 <span class="tex">d(\exp_p)_v</span> 是否有非零核，可以通过满足 <span class="tex">J(0)=0</span> 的 Jacobi 场是否在终点再次为零来判断。</p>
+<p>在任意允许的时刻 <span class="tex">t</span>，对 <span class="tex">s</span> 求导的源曲线是 <span class="tex">s\mapsto tv+st w</span>，它在 <span class="tex">s=0</span> 的速度为 <span class="tex">\iota_{tv}^{T_pM}(tw)</span>。所以</p>
+<div class="tex">J(t)=d(\exp_p)_{tv}\bigl(\iota_{tv}^{T_pM}(tw)\bigr).</div>
+<p>这里的 <span class="tex">t</span> 不能漏。漏掉它会在 <span class="tex">t=0</span> 时错误地得到 <span class="tex">w</span>。取 <span class="tex">t=1</span> 才是本节终点公式。若 <span class="tex">w=v</span>，这族变分只改变走路速度，得到 <span class="tex">J(t)=t\frac{d\gamma}{dt}(t)</span>，在非常值测地线上没有第二个零点。</p>
 <hr>
 <a class="target" id="sec-41"></a>
 <h1>41. 共轭点</h1>
@@ -60,6 +63,7 @@ d(\exp_p)_v\bigl(\iota_v^{T_pM}(w)\bigr).
 <p>与：</p>
 <div class="tex">\gamma(0)</div>
 <p>沿 <span class="tex">\gamma</span> 共轭。</p>
+<p>非零场指不恒为零，允许它在指定的两个端点为零。如果还要求初始协变导数为零，二阶初值唯一性就会迫使整支场恒为零。因此一对共轭点必然允许某个非零初速度变化，在一阶上不改变终点。这个判据本身没有声称所有有限幅度的扰动仍恰好回到同一个点。</p>
 <a class="target" id="sec-41-2"></a>
 <h2>41.2. 与指数映射微分的关系</h2>
 <p>设 <span class="tex">p\in M</span>，取 <span class="tex">v\in T_pM</span>，并假设测地线</p>
@@ -96,6 +100,7 @@ d(\exp_p)_v\circ\iota_v^{T_pM}
 \{0_p\}.
 }</div>
 <p>因为 <span class="tex">\iota_v^{T_pM}</span> 是线性同构，所以这又等价于 <span class="tex">d(\exp_p)_v</span> 不是线性同构。</p>
+<p>令 <span class="tex">n=\dim M</span>。指数映射微分的源和目标维数都是 <span class="tex">n</span>，所以有非零核等价于不满秩。由第 39、40 节，核中每个方向恰好确定一支两端消失的 Jacobi 场，反过来也由初始协变导数恢复那个方向。因此核的维数就是共轭重数。径向方向本身不会被压成零，退化出现在横向。</p>
 <a class="target" id="sec-42"></a>
 <h1>42. 球面上的共轭点</h1>
 <p>在单位球面上，从北极出发的所有大圆测地线最终在南极重新汇聚。</p>
@@ -106,6 +111,7 @@ d(\exp_p)_v\circ\iota_v^{T_pM}
 <div class="tex">\boxed{
 \pi R.
 }</div>
+<p>第 37.1 节的经线变分给出了一个两端消失的例子。要断言“第一个”，还要排除较早的零点。沿半径 <span class="tex">R</span> 的球面单位速度大圆，切向分量满足二阶导数为零，法于速度但仍切于球面的分量满足第 38 节中 <span class="tex">c=1/R^2</span> 的方程。若起点消失，前者为 <span class="tex">at</span>，后者为 <span class="tex">bR\sin(t/R)</span>。在 <span class="tex">0&lt;t&lt;\pi R</span> 二者同时为零只能有 <span class="tex">a=b=0</span>。到了 <span class="tex">\pi R</span>，<span class="tex">b</span> 才能任取非零值。二维球面上这个共轭点的重数为一。</p>
 <hr>
 <a class="target" id="sec-43"></a>
 <h1>43. 能量的第二变分</h1>
@@ -168,6 +174,9 @@ W(t)
 \operatorname{IndexForm}_{\gamma}(V,V).
 }</div>
 <p>如果变分端点不是固定的，则第二变分公式还包含边界项；因此这里的公式不能直接用于任意端点变化的变分。</p>
+<p>从第 22 节固定端点的第一变分开始，再对变分参数求一次导数。沿变分使用第 37.2 节的 <span class="tex">S,T</span>。在中心测地线上 <span class="tex">\frac{DT}{dt}=0</span>，所以导数落在第一变分中与加速度配对的变分场上时，该项消失。剩下的加速度变化率正是</p>
+<div class="tex">\frac{D^2 V}{dt^2}+R\left(V,\frac{d\gamma}{dt}\right)\frac{d\gamma}{dt}.</div>
+<p>第一变分原有负号。对二阶协变导数项用度量相容性分部积分，边界项因 <span class="tex">V(a)=V(b)=0</span> 消失，余下导数长度平方取正号，曲率项仍带负号。这样得到本节公式，此处 <span class="tex">V</span> 无须是 Jacobi 场。</p>
 <a class="target" id="sec-44"></a>
 <h1>44. 第二变分与曲率项</h1>
 <p>对第 43 节中的固定端点向量场 <span class="tex">V</span>，</p>
@@ -218,12 +227,17 @@ V(t)
 \right)</div>
 <p>直接含有 Riemann 曲率算子。</p>
 <p>当 <span class="tex">V(t)</span> 与 <span class="tex">\frac{d\gamma}{dt}(t)</span> 线性无关时，这个曲率项可以通过第 15.4 节定义的截面曲率解释。正截面曲率使邻近测地线更容易聚焦，并可能使某些变分方向上的第二变分减小。第 104 至 106 节会把这一联系进一步表述为 Index Form、Jacobi 场和 Rauch 比较定理。</p>
+<p>在半径 <span class="tex">R</span> 的球面上取长度 <span class="tex">L&gt;0</span> 的单位速度大圆弧，令 <span class="tex">E</span> 为垂直于速度的平行单位切向量场。选 <span class="tex">V(t)=\sin(\pi t/L)E(t)</span>，<span class="tex">0\le t\le L</span>。它满足固定端点条件。余弦平方和正弦平方在此区间上积分都等于 <span class="tex">L/2</span>，所以</p>
+<div class="tex">\operatorname{IndexForm}_\gamma(V,V)
+=\frac L2\left(\frac{\pi^2}{L^2}-\frac1{R^2}\right).</div>
+<p>长度不到半圈时这一方向给正值，正好半圈为零，越过半圈后为负。这里仅检验了一支场，找到负值足以排除极小，仅在一支场上得到正值并不足以证明极小。</p>
 <a class="target" id="sec-45"></a>
 <h1>45. 共轭点与最短性的关系</h1>
 <p>设 <span class="tex">(M,g)</span> 是黎曼流形，<span class="tex">\gamma:[a,b]\to M</span> 是使用仿射参数的测地线。</p>
 <p>若开区间 <span class="tex">(a,b)</span> 内没有与 <span class="tex">\gamma(a)</span> 沿 <span class="tex">\gamma</span> 共轭的点，则在适当条件下，第 43 节的 Index Form 对非零固定端点变分场保持正性，从而支持 <span class="tex">\gamma</span> 的局部最短性。</p>
 <p>若在 <span class="tex">\gamma</span> 上越过第一个共轭点，则 Morse index theorem 表明 Index Form 出现负方向，因此可以构造固定端点变分，使中央测地线不再保持局部能量最小性。</p>
 <p>但是，测地线失去<strong>全局</strong>最短性还可能有另一种机制：到同一个终点出现另一条不同的最短测地线。这个全局现象由第 46 至 50 节的割点、割迹与单射半径描述。</p>
+<p>在 <span class="tex">L=\pi R</span> 时，上一节的零方向可由转动大圆平面实现。不同经线都有相同的长度和能量，所以这时仍能最短，只是失去唯一性。若 <span class="tex">L&gt;\pi R</span>，负方向可用 <span class="tex">F(s,t)=\exp_{\gamma(t)}(sV(t))</span> 实现为固定端点变分。一次导数为零，二次导数严格负，故任意小的非零扰动参数在足够小的范围内都给出更低的能量。由第 21.3 节，中心曲线常速取等，变分曲线的长度也随之严格减小。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-jacobi">球面测地线与共轭点</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

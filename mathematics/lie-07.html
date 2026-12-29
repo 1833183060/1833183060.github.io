@@ -28,6 +28,7 @@
 <p>这个结论也可以直接由</p>
 <div class="tex">\gamma(0)=\gamma(0+0)=\gamma(0)^2</div>
 <p>以及群中的消去律得到。</p>
+<p>想象把时间轴平移 <span class="tex">s</span>。等式要求此后每一段运动都可以由从零开始的同一段运动左乘 <span class="tex">\gamma(s)</span> 得到。它还给出 <span class="tex">\gamma(-t)=\gamma(t)^{-1}</span>。更重要的是 <span class="tex">\gamma(s)\gamma(t)=\gamma(s+t)=\gamma(t+s)=\gamma(t)\gamma(s)</span>，所以即使环境群不交换，一条一参数子群内的元素也彼此交换。若将二维旋转曲线改成 <span class="tex">R(t^2)</span>，虽然它仍经过单位元，却不满足时间相加律。例如 <span class="tex">s=t=1</span> 时两边旋转角分别是四和二弧度。</p>
 <a class="target" id="sec-7-2"></a>
 <h2>7.2 一参数子群由初速度决定</h2>
 <p>设</p>
@@ -51,6 +52,15 @@ d(L_{\gamma(t)})_{e_G}(X).</div>
 <p>由常微分方程解的唯一性，一参数子群由其初速度</p>
 <div class="tex">\gamma'(0)\in T_{e_G}G</div>
 <p>唯一确定。</p>
+<p>在第 1.1 节的仿射群坐标中写 <span class="tex">\gamma(t)=(a(t),b(t))</span>，初速度分量为 <span class="tex">(u,v)</span>。由左平移的微分，</p>
+<div class="tex">a'(t)=u a(t),\qquad b'(t)=v a(t),\qquad a(0)=1,\quad b(0)=0.</div>
+<p>先解第一式，再将它代入第二式积分，得到</p>
+<div class="tex">\gamma(t)=
+\begin{cases}
+(e^{ut},v(e^{ut}-1)/u),&amp;u\ne0,\\
+(1,vt),&amp;u=0 .
+\end{cases}</div>
+<p>容易误写成 <span class="tex">(e^{ut},vt)</span>。把这个猜想代回乘法，第二分量应有 <span class="tex">v(s+t)=vs+e^{us}vt</span>，通常不成立。放大运动会改变后续平移的尺度，这正是第二式中出现 <span class="tex">a(t)</span> 的原因。</p>
 <a class="target" id="sec-8"></a>
 <h1>8. 指数映射</h1>
 <a class="target" id="sec-8-1"></a>
@@ -68,6 +78,7 @@ d(L_{\gamma(t)})_{e_G}(X).</div>
 <div class="tex">\exp_G(X):=\gamma_X(1).</div>
 <p>本文件在涉及李群指数映射时保留群下标 <span class="tex">G</span>；若同时出现另一个李群 <span class="tex">H</span>，它的指数映射写作</p>
 <div class="tex">\exp_H:T_{e_H}H\to H.</div>
+<p>先补上存在性的思路。给定 <span class="tex">X\in T_{e_G}G</span>，从 <span class="tex">e_G</span> 出发求左不变场 <span class="tex">X^L</span> 的局部积分曲线 <span class="tex">c</span>。对固定 <span class="tex">s</span>，<span class="tex">t\mapsto c(s)c(t)</span> 由左不变性仍是积分曲线，且在零时经过 <span class="tex">c(s)</span>，所以和 <span class="tex">t\mapsto c(s+t)</span> 在共同的零附近相同。若从单位元能解到 <span class="tex">|t|&lt;\delta</span>，左乘任意初始点就能从该点解同样长的时间。每次往前走 <span class="tex">\delta/2</span>，从新点重复，靠唯一性粘接。负方向同理。于是得到全时间解，时间相加律也由唯一性在全实轴成立。选时刻一取值，就是让初速度同时记录方向和运动的快慢。</p>
 <a class="target" id="sec-8-2"></a>
 <h2>8.2 一参数子群与指数映射</h2>
 <p>设</p>
@@ -91,6 +102,8 @@ d(L_{\gamma(t)})_{e_G}(X).</div>
 <div class="tex">\exp_G(X+Y)
 =
 \exp_G(X)\exp_G(Y).</div>
+<p>将时间改成 <span class="tex">s\mapsto ts</span>，曲线 <span class="tex">s\mapsto\gamma_X(ts)</span> 仍满足相加律，初速度变成 <span class="tex">tX</span>。由唯一性它就是 <span class="tex">\gamma_{tX}</span>，在 <span class="tex">s=1</span> 取值便得到正文公式。注意 <span class="tex">t=0</span> 给常值曲线，<span class="tex">t&lt;0</span> 给反向运动。</p>
+<p>在仿射群中取单位元处坐标分量分别为 <span class="tex">(1,0),(0,1)</span> 的 <span class="tex">X,Y</span>。第 7.2 节给出 <span class="tex">\exp_G(X+Y)=(e,e-1)</span>，而 <span class="tex">\exp_G(X)\exp_G(Y)=(e,e)</span>，反序则为 <span class="tex">(e,1)</span>。这里 <span class="tex">e</span> 为自然对数的底。把两种初速度合在一起持续作用一秒，与让它们分先后各作用一秒，得到三个不同结果。</p>
 <a class="target" id="sec-8-3"></a>
 <h2>8.3 指数映射在原点处的微分</h2>
 <p>指数映射</p>
@@ -121,6 +134,7 @@ T_0(T_{e_G}G),
 <div class="tex">\left.\exp_G\right|_U:U\to V</div>
 <p>是微分同胚。</p>
 <p>这个结论是局部结论，不推出 <span class="tex">\exp_G</span> 在整个 <span class="tex">T_{e_G}G</span> 上是单射或满射。</p>
+<p>对固定 <span class="tex">X\in T_{e_G}G</span>，曲线 <span class="tex">s\mapsto sX</span> 在零点的速度属于 <span class="tex">T_0(T_{e_G}G)</span>。将它送入指数映射后得到 <span class="tex">\gamma_X(s)</span>，零时速度就是 <span class="tex">X</span>。每个输入都可用这种直线的速度表示，因此微分可逆。逆函数定理给出的反解只在小邻域里唯一。圆群上 <span class="tex">t\mapsto e^{it}</span> 在 <span class="tex">(-\pi,\pi)</span> 中可以用辐角反解，若把区间扩大到同时含有零和 <span class="tex">2\pi</span>，两者都送到一，再也不能唯一反解。</p>
 <a class="target" id="sec-9"></a>
 <h1>9. 矩阵指数</h1>
 <a class="target" id="sec-9-1"></a>
@@ -132,6 +146,9 @@ T_0(T_{e_G}G),
 =
 \sum_{k=0}^{\infty}\frac{X^k}{k!}.</div>
 <p>该级数在任意矩阵范数下绝对收敛。</p>
+<p>取一个次乘性矩阵范数（即 <span class="tex">\|AB\|\le\|A\|\|B\|</span>），正次数项满足 <span class="tex">\|X^k\|\le\|X\|^k</span>，与实数指数级数比较就得绝对收敛。有限维空间的范数等价，所以结论与所选范数无关。对 <span class="tex">|t|\le T</span>，截断 <span class="tex">e^{tX}</span> 到 <span class="tex">m</span> 次，余项范数至多为</p>
+<div class="tex">e^{T\|X\|}\frac{(T\|X\|)^{m+1}}{(m+1)!}.</div>
+<p>这是从尾和提出第一项，再用 <span class="tex">(m+1+j)!\ge(m+1)!j!</span> 得到的。若 <span class="tex">X=E_{12}</span> 是二阶矩阵单位，<span class="tex">X^2=0</span>，此时 <span class="tex">e^{tX}=I+tX</span> 精确成立。</p>
 <a class="target" id="sec-9-2"></a>
 <h2>9.2 矩阵指数产生一参数子群</h2>
 <p>固定 <span class="tex">X</span>。</p>
@@ -147,6 +164,7 @@ T_0(T_{e_G}G),
 \exp_G(X)=e^X
 }</div>
 <p>只要 <span class="tex">X\in\mathfrak g</span>。</p>
+<p>在有界时间区间中，逐项求导后的级数同样被收敛的数项级数一致控制，所以 <span class="tex">\frac{d}{dt}e^{tX}=e^{tX}X=Xe^{tX}</span>。将 <span class="tex">s=-t</span> 代入乘法等式可见它始终可逆。对嵌入矩阵李群 <span class="tex">G</span>，取 <span class="tex">v\in T_IG</span>，用包含映射 <span class="tex">j</span> 和 <span class="tex">\iota_I^{-1}\circ dj_I</span> 取得矩阵 <span class="tex">X</span>。将群内的一参数子群 <span class="tex">\gamma_v</span> 看成矩阵曲线后，它也解 <span class="tex">A'(t)=A(t)X,\ A(0)=I</span>。矩阵方程解唯一，故 <span class="tex">j(\gamma_v(t))=e^{tX}</span>。这就证明级数算出的曲线全程留在指定群中。</p>
 <a class="target" id="sec-9-3"></a>
 <h2>9.3 <span class="tex">SO(2)</span> 的指数</h2>
 <p>取</p>
@@ -182,6 +200,7 @@ e^{tJ}
 \sin t&amp;\cos t
 \end{pmatrix}.
 }</div>
+<p>计算 <span class="tex">e^{t\omega J}</span> 只需在公式中把 <span class="tex">t</span> 换成 <span class="tex">\omega t</span>。当 <span class="tex">\omega\ne0</span>，回到单位矩阵的充要条件是 <span class="tex">\omega t\in2\pi\mathbb Z</span>，最小正周期为 <span class="tex">2\pi/|\omega|</span>。给定一个转角为 <span class="tex">\theta</span> 的旋转，全部反对称对数恰为 <span class="tex">(\theta+2k\pi)J</span>，<span class="tex">k\in\mathbb Z</span>，因为第 6.3 节已穷尽所有二阶反对称矩阵。</p>
 <hr>
 <a class="target" id="sec-10"></a>
 <h1>10. “无穷小方向”和“生成元”的严格含义</h1>
@@ -191,6 +210,7 @@ e^{tJ}
 <div class="tex">v\in T_pM</div>
 <p>都可以称为点 <span class="tex">p</span> 处的无穷小方向，因为它由经过 <span class="tex">p</span> 的曲线的一阶速度定义。</p>
 <p>因此“无穷小方向”并不是李代数专有的概念。</p>
+<p>在平面中取两条曲线 <span class="tex">c(t)=(t,0)</span> 和 <span class="tex">d(t)=(t,t^2)</span>。它们经过同一个原点，初速度都由 <span class="tex">(1,0)</span> 表示，二阶变化却不同。因此指定初速度并未指定未来轨迹。若把平面看成加法群，<span class="tex">c</span> 满足时间相加律，<span class="tex">d</span> 的第二分量多出 <span class="tex">2st</span>，只有前者符合一参数子群的要求。</p>
 <a class="target" id="sec-10-2"></a>
 <h2>10.2 李代数元素为什么更特殊</h2>
 <p>李代数元素</p>
@@ -205,6 +225,7 @@ e^{tJ}
 <li>一条全局定义的一参数群运动。</li>
 </ol>
 <p>所以称其为“无穷小生成元”。</p>
+<p>为什么还要区分场和曲线？固定 <span class="tex">X\in T_{e_G}G</span>，从任意 <span class="tex">g\in G</span> 出发，令 <span class="tex">c_g(t)=g\exp_G(tX)</span>。对 <span class="tex">c_g(t+s)=c_g(t)\exp_G(sX)</span> 关于 <span class="tex">s</span> 在零处求导，得到 <span class="tex">c'_g(t)=d(L_{c_g(t)})_{e_G}(X)</span>。所以同一个初始生成元决定了一整族从不同点出发的曲线。观察固定时间 <span class="tex">t</span> 对所有起点的作用，它把 <span class="tex">g</span> 送到 <span class="tex">g\exp_G(tX)</span>，这是右平移。左不变场的流从右边乘，后面第 14 节的符号正和这个次序有关。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-rotations" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-rotations">一参数子群与旋转生成元</option><option value="lab-rotation3">Rodrigues 公式与旋转轴</option></select>

@@ -14,7 +14,8 @@
    <aside><details open><summary>有限元方法 · 7 篇</summary><div><a class="item " href="fem-00.html"><span>有限元方法：从弱形式到数值实现</span></a><a class="item " href="fem-01.html"><span>1. 有限元方法要解决什么问题</span><i>实验</i></a><a class="item " href="fem-03.html"><span>3. 从强形式推导弱形式</span><i>实验</i></a><a class="item " href="fem-06.html"><span>6. 一维分片线性有限元空间</span><i>实验</i></a><a class="item " href="fem-08.html"><span>8. 一个完整的三单元例子</span><i>实验</i></a><a class="item " href="fem-11.html"><span>11. 后续章节目录</span><i>实验</i></a><a class="item here" href="fem-12.html"><span>12. 第一阶段总结</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#fem">有限元方法</a>　/　<a href="fem.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h2>12. 第一阶段总结</h2>
+   <a class="target" id="sec-12"></a>
+<h2>12. 第一阶段总结</h2>
 <p>有限元方法的核心不是先画网格，也不是先写矩阵，而是先建立弱问题。对于一维 Poisson 方程，逻辑链是：</p>
 <div class="tex">-u''=f</div>
 <p>经过乘试验函数和分部积分，得到</p>
@@ -32,6 +33,25 @@
 \text{矩阵方程是离散变分问题的坐标表示。}
 }</div>
 <p>这个观点会贯穿所有有限元模型，包括二维 Poisson 方程、线性弹性、热传导、波动方程和流体问题。</p>
+<h4>把整套推导交给一个能独立验算的问题</h4>
+<p>这次先指定希望得到的解 <span class="tex">u(x)=x-x^3</span>，<span class="tex">0\le x\le1</span>。对它求两次导数，得到载荷 <span class="tex">f(x)=6x</span>，两端值都为零。这样做叫制造解法。常载荷检验不出把局部载荷左右写反的问题，这次载荷向右逐渐增大，左右两项终于有了区别。</p>
+<p>在节点 <span class="tex">0,1/2,1</span> 上，左段载荷向量为 <span class="tex">(1/4,1/2)^{\mathsf T}</span>，右段为 <span class="tex">(1,5/4)^{\mathsf T}</span>。内部收到 <span class="tex">1/2+1=3/2</span>，刚度为四，所以 <span class="tex">U_1=3/8</span>。若把两段的左右项同时颠倒，这组均匀网格的内部和仍是 <span class="tex">1/4+5/4=3/2</span>。这次连线性载荷也没能让错误暴露出来。把内点移到 <span class="tex">1/3</span>，正确的内部贡献变成 <span class="tex">2/9+10/9=4/3</span>，刚度为 <span class="tex">9/2</span>，给 <span class="tex">U_1=8/27</span>。反过来装则为 <span class="tex">1/9+14/9=5/3</span>，给出 <span class="tex">10/27</span>。这个对照说明为什么验证需要改变网格。</p>
+<p>把下面几行接在第 8.4 节程序之后。先预测输出为 <span class="tex">8/27</span>，再看每次对半加密时，节点差和单元中点差分别怎样变化。</p>
+<pre><code class="language-python">print(poisson_1d([0, 1/3, 1], lambda x: 6*x)[1])
+for n in (2, 4, 8, 16):
+    x = [i / n for i in range(n + 1)]
+    u = poisson_1d(x, lambda t: 6*t)
+    nodal = max(abs(y - (t - t**3)) for t, y in zip(x, u))
+    middle = 0.0
+    for i in range(n):
+        t = (x[i] + x[i + 1]) / 2
+        middle = max(middle, abs((u[i] + u[i + 1])/2 - (t - t**3)))
+    print(n, nodal, middle)
+</code></pre>
+<p>对以 <span class="tex">t</span> 为中点、长度为 <span class="tex">h</span> 的任一段，展开两端的三次式，奇次增量相消，得到</p>
+<div class="tex">u(t)-\frac{u(t-h/2)+u(t+h/2)}2=\frac{3th^2}{4}.</div>
+<p>因此最大的中点差出现在最后一段，为 <span class="tex">3(1-h/2)h^2/4</span>。前两次加密实验的中点差应给出 <span class="tex">9/64</span> 和 <span class="tex">21/512</span>，比值逐渐接近四。节点差则只剩浮点舍入的影响。中点差是取样结果，这里没有声称它就是整个区间上的最大误差。</p>
+<p>若把这个算例扩展成自己的程序，可把网格与编号、单元积分、装配、边界处理、线性求解和函数重构分开检查。逐个对照局部行和与一阶矩、全局能量与反力、给定端值以及单元内部误差。出现偏差时，能根据第一个失配的中间量决定回到哪一步查找原因。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-weak" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-weak">弱形式与试探函数</option><option value="lab-hats">帽函数与全局装配</option><option value="lab-mesh">有限元解与真解之间</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

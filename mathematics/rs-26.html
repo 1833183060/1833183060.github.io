@@ -22,6 +22,7 @@
 <p>如果 <span class="tex">t</span> 是局部坐标，<span class="tex">dt_P</span> 就是一个复线性映射：输入切向量 <span class="tex">v</span>，输出沿着 <span class="tex">v</span> 的坐标变化率 <span class="tex">dt_P(v)</span>。换到坐标 <span class="tex">s</span> 时，</p>
 <div class="tex">dt=\frac{dt}{ds}\,ds.</div>
 <p>因为换坐标的导数全纯且非零，<span class="tex">dt</span> 和 <span class="tex">ds</span> 可以作为同一个线丛的两套局部基底。因此，<strong>典范线丛的全纯截面，正是我们之前积分的全纯 <span class="tex">1</span>-形式</strong>。</p>
+<p>对照 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=120">McMullen 第 14 节的典范线丛例子</a>，把同一截面写成 <span class="tex">a(t)\,dt=b(s)\,ds</span>，可见 <span class="tex">b(s)=a(t(s))\,dt/ds</span>。坐标基和系数的变化相互抵消。</p>
 <h4>2. 一个 <span class="tex">1</span>-形式也有除子</h4>
 <p>在坐标 <span class="tex">t</span> 里，把非零亚纯 <span class="tex">1</span>-形式写成 <span class="tex">\omega=a(t)\,dt</span>。它在该点的阶，就是系数 <span class="tex">a(t)</span> 的阶。换基底时，系数只会乘上一个全纯且非零的因子，所以阶不会改变。</p>
 <p>看我们已经算过的三个例子：</p>
@@ -50,6 +51,7 @@
 </tr>
 </tbody></table></div>
 <p>这些除子的次数分别是 <span class="tex">-2,0,2</span>。一般地，种数为 <span class="tex">g</span> 的紧致黎曼曲面上，<strong>非零亚纯 <span class="tex">1</span>-形式的除子次数总是 <span class="tex">2g-2</span></strong>。选一个这样的除子，记为 <span class="tex">K</span>，就有 <span class="tex">K_X\cong\mathcal O(K)</span>。</p>
+<p>还可以从 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=89">McMullen 推论 9.10</a> 反查。对 <span class="tex">D=K</span> 写黎曼–罗赫，代入 <span class="tex">\ell(K)=g</span> 与 <span class="tex">\ell(0)=1</span>，就有 <span class="tex">g-1=\deg K+1-g</span>。</p>
 <h4>3. 为什么黎曼–罗赫里会出现 <span class="tex">K-D</span>？</h4>
 <p>以前的 <span class="tex">i(D)</span> 数的是<strong>全纯 <span class="tex">1</span>-形式中，在 <span class="tex">D</span> 指定的点消失到足够阶数的那些形式</strong>。现在固定一个亚纯 <span class="tex">1</span>-形式 <span class="tex">\omega</span>，令 <span class="tex">K=\operatorname{div}(\omega)</span>。其他亚纯 <span class="tex">1</span>-形式都能写成 <span class="tex">f\omega</span>，而要求它至少按 <span class="tex">D</span> 消失，就是要求</p>
 <div class="tex">\operatorname{div}(f\omega)\ge D
@@ -58,6 +60,7 @@
 <p>右边正是 <span class="tex">f\in L(K-D)</span> 的条件。于是 <span class="tex">i(D)=\ell(K-D)</span>，黎曼–罗赫就写成了常见的形式：</p>
 <div class="tex">\boxed{\ell(D)-\ell(K-D)=\deg D+1-g.}</div>
 <p>所以，公式里那个看起来抽象的 <span class="tex">K-D</span>，是在用<strong>函数的零极点条件</strong>来数<strong>带有指定零点的全纯 <span class="tex">1</span>-形式</strong>。</p>
+<p>固定一份非零亚纯微分 <span class="tex">\eta</span> 使 <span class="tex">\operatorname{div}(\eta)=K</span>。<a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=98">黎曼–罗赫的对偶项</a>可以这样核对，<span class="tex">\operatorname{div}(f\eta)\ge D</span> 等价于 <span class="tex">\operatorname{div}(f)+K-D\ge0</span>。两边还要各自添入零截面。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-bundle" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-bundle">过渡函数与绕数</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

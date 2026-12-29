@@ -16,7 +16,20 @@
    <div class="eyebrow"><a href="index.html#problems">问题手记</a>　/　<a href="continuation.html">全文</a> <a class="jump" href="#experiment">动手试试 ↓</a></div>
    <h2>4　导数算符究竟作用在哪个对象上？</h2>
 <p>在定向欧氏三维空间，将向量场 <span class="tex">V=(P,Q,R)</span> 配成一形式 <span class="tex">\alpha=Pdx+Qdy+Rdz</span>。外微分 <span class="tex">d\alpha</span> 的 <span class="tex">dy\wedge dz</span> 系数为 <span class="tex">\partial_yR-\partial_zQ</span>，正是旋度第一分量。另把同一场配成通量形式 <span class="tex">\beta=Pdy\wedge dz+Qdz\wedge dx+Rdx\wedge dy</span>，则 <span class="tex">d\beta=(\operatorname{div}V)\,dx\wedge dy\wedge dz</span>。两个运算都用 <span class="tex">d</span>，输入形式的次数不同。由 <span class="tex">d^2=0</span> 可得梯度的旋度、旋度的散度都为零。</p>
+<p><strong>试着给同一组分量做两次不同的运算。</strong> 取 <span class="tex">V=(-y,x,z)</span>。写成一形式和通量形式后分别求外微分，</p>
+<div class="tex">\begin{aligned}
+d(-y\,dx+x\,dy+z\,dz)
+&amp;=-dy\wedge dx+dx\wedge dy=2\,dx\wedge dy,\\
+d(-y\,dy\wedge dz+x\,dz\wedge dx+z\,dx\wedge dy)
+&amp;=dz\wedge dx\wedge dy.
+\end{aligned}</div>
+<p>第一行给出旋度 <span class="tex">(0,0,2)</span>。沿 <span class="tex">z=0</span> 平面单位圆逆时针走一圈，代入 <span class="tex">x=\cos t,y=\sin t</span>，一形式拉回为 <span class="tex">dt</span>，积分为 <span class="tex">2\pi</span>，等于单位圆盘上的旋度通量。第二行给出散度 <span class="tex">1</span>。在单位立方体上，两对竖直面的通量相互抵消，上盖通量为 <span class="tex">1</span>，下盖为零，正好等于体积分。一次测环流，一次测流出量，输入时选取的形式已经决定了边界上要测什么。</p>
+<h3>从矩阵乘法算出李括号</h3>
 <p>在矩阵群上，<span class="tex">L_A(B)=AB</span> 与 <span class="tex">R_A(B)=BA</span> 的微分分别把 <span class="tex">H</span> 送到 <span class="tex">AH</span> 与 <span class="tex">HA</span>。于是从单位元处的同一个 <span class="tex">V</span> 得到两个场 <span class="tex">AV</span>、<span class="tex">VA</span>。对左不变场 <span class="tex">X(A)=AU,Y(A)=AV</span>，计算 <span class="tex">DY_A(X_A)-DX_A(Y_A)=A(UV-VU)</span>，在单位元处即矩阵交换子。</p>
+<p>可以在 <span class="tex">GL(2,\mathbb R)</span> 里用两个不交换的矩阵把次序算清楚。令 <span class="tex">U=E_{12},V=E_{21}</span>，其中 <span class="tex">E_{ij}</span> 仅在第 <span class="tex">i</span> 行第 <span class="tex">j</span> 列为 <span class="tex">1</span>。沿 <span class="tex">A+tH</span> 求导，左不变场 <span class="tex">Y(A)=AV</span> 的变化是 <span class="tex">HV</span>。令 <span class="tex">H=AU</span>，得到 <span class="tex">AUV</span>。交换角色再相减，在单位元处得到</p>
+<div class="tex">UV-VU=
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}.</div>
+<p>若改成右不变场 <span class="tex">X(A)=UA,Y(A)=VA</span>，第一项就变成 <span class="tex">VUA</span>，第二项变成 <span class="tex">UVA</span>。在相同的括号约定下，单位元处恰好差一个负号。这里不能把切向量的左右乘位置省去。</p>
 <h3>先在球面上算度量与曲率</h3>
 <p>我们从<strong>半径为 <span class="tex">r&gt;0</span> 的球面</strong>入手。这个例子能把微分几何中的一条计算链走完：</p>
 <div class="tex">\text{度量 }g
@@ -96,8 +109,10 @@ gaussK = FullSimplify[rLower/Det[g], assumptions];
 <span class="tex">\Gamma^1{}_{22}=-\sin u\cos u</span> 和
 <span class="tex">\Gamma^2{}_{12}=\cot u</span>；第四项说的是<strong>球面每一点的高斯曲率都是 <span class="tex">1/r^2</span></strong>。因此半径为 <span class="tex">2</span> 时，曲率恰好是 <span class="tex">1/4</span>。</p>
 <p>这里最值得观察的是：Christoffel 符号随坐标 <span class="tex">u</span> 变化，而计算得到的高斯曲率却是常数。这段代码用到的 <code>D</code>、<code>Table</code> 和带假设的 <code>FullSimplify</code> 均是 Wolfram Language 的内置函数。</p>
+<p>逐层核对程序。用 <a href="https://reference.wolfram.com/language/ref/D.html"><code>D</code></a> 对参数求偏导，<a href="https://reference.wolfram.com/language/ref/Table.html"><code>Table</code></a> 把每组指标的值排列成分量表，最后把坐标范围交给 <a href="https://reference.wolfram.com/language/ref/FullSimplify.html"><code>FullSimplify</code></a>。例如在 <span class="tex">0&lt;u&lt;\pi</span> 内才可以把 <span class="tex">\sqrt{\sin^2 u}</span> 直接化为 <span class="tex">\sin u</span>，没有这个假设时实数范围的结果是 <span class="tex">|\sin u|</span>。</p>
 <h3>把参数输入和几何结果画在一起</h3>
 <p>下面这个 Mathematica 单元把<strong>输入</strong>做成滑块，把<strong>结果</strong>同时显示在三维球面和数值面板中。红点是所选位置；蓝色、橙色箭头分别表示该点的两个坐标切向量。拖动滑块时，图和计算结果会一起更新。<code>Manipulate</code> 用于生成交互控件，<code>Graphics3D</code> 用于绘制球面、点和箭头。</p>
+<p>把 <a href="https://reference.wolfram.com/language/ref/Manipulate.html"><code>Manipulate</code></a> 暂时拿掉，先固定一组角度，核对 <a href="https://reference.wolfram.com/language/ref/Graphics3D.html"><code>Graphics3D</code></a> 中点和箭头的坐标，再恢复滑块。若曲面上的点变了，箭头起点却不动，就去检查起点是否也用了同一对参数。</p>
 <pre><code class="language-wolfram">Manipulate[
  Module[
   {p, xu, xv, metric, gamma122, gamma212, curvature},
@@ -179,6 +194,9 @@ gaussK = FullSimplify[rLower/Det[g], assumptions];
 FullSimplify[-Inverse[metric][[1, 1]] D[metric[[2, 2]], u]/2,
   Assumptions -&gt; r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi]
 </code></pre>
+<p><strong>在两条纬线上分别核对。</strong> 沿固定 <span class="tex">u</span> 的纬线，环境空间中的二阶导数为</p>
+<div class="tex">X_{vv}=r(-\sin u\cos v,-\sin u\sin v,0).</div>
+<p>与 <span class="tex">X_u</span> 点乘得到 <span class="tex">-r^2\sin u\cos u</span>，与 <span class="tex">X_v</span> 点乘得到零。要读出坐标分量，还得把第一个点积除以 <span class="tex">\|X_u\|^2=r^2</span>，于是切向分量就是 <span class="tex">-\sin u\cos u\,X_u</span>。余下的法向分量为 <span class="tex">-\sin^2u\,X</span>。在赤道 <span class="tex">u=\pi/2</span>，环境导数并不为零，切向部分却恰好消失。在 <span class="tex">u=\pi/4</span>，切向部分是 <span class="tex">-X_u/2</span>。注意这里用的是参数 <span class="tex">v</span>。若要比较单位速度的弯曲程度，同一条纬线上速度为常数 <span class="tex">r\sin u</span>，加速度还要除以它的平方。</p>
 <h3>让导数算符作用在球面向量场上</h3>
 <p>沿用上一例的球面，我们演示<strong>导数算符作用在向量场上</strong>。取</p>
 <div class="tex">X(u,v)=r(\sin u\cos v,\ \sin u\sin v,\ \cos u),
@@ -218,6 +236,7 @@ FullSimplify[
 ]
 </code></pre>
 <p>最后得到 <code>True</code>。这里 <code>D</code> 真正计算的是参数表示在三维空间中的导数；把结果投影到球面的切平面，才得到球面上这个向量场的协变导数。</p>
+<p>检查 <a href="https://reference.wolfram.com/language/ref/D.html"><code>D</code></a> 的输出时可取单位球赤道 <span class="tex">\gamma(t)=(\cos t,\sin t,0)</span>。速度场 <span class="tex">V=\gamma^\prime</span> 的普通导数是 <span class="tex">-\gamma</span>，它完全沿法向。代入 <span class="tex">V^\prime-(V^\prime\cdot\gamma)\gamma</span> 得零，这才是沿赤道的协变导数。</p>
 <p>接着运行这个交互图：</p>
 <pre><code class="language-wolfram">Manipulate[
  Module[{rules, p, y, ordinary, covariant, perpendicular},
@@ -282,6 +301,7 @@ FullSimplify[
 <div class="tex">\nabla_{\partial/\partial v}Y
 =-\frac{\sqrt3}{4}\frac{\partial}{\partial u}.</div>
 <p>这也说明符号上的区别：<span class="tex">\nabla Y</span> 仍保留一个“沿哪个方向求导”的输入位置；写成 <span class="tex">\nabla_{\partial/\partial v}Y</span>，才是给这个位置指定方向后得到的向量场。<code>Manipulate</code> 的滑块和 <code>Graphics3D</code> 的箭头会让这个方向变化可见。</p>
+<p>按 <a href="https://reference.wolfram.com/language/ref/Arrow.html"><code>Arrow</code></a> 的参数约定，基点为 <span class="tex">P</span>、向量为 <span class="tex">V</span> 时，端点应取 <span class="tex">P+\lambda V</span>。例如 <span class="tex">P=(1,0,0)</span>、<span class="tex">V=(0,1,0)</span>、<span class="tex">\lambda=1/2</span>，箭头应指向 <span class="tex">(1,1/2,0)</span>。若直接以 <span class="tex">V</span> 作终点，画出的方向会变成 <span class="tex">V-P</span>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-circulation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-circulation">Green 公式与环流</option><option value="connection">环境导数与协变导数</option><option value="lie-bracket">向量场与李括号</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

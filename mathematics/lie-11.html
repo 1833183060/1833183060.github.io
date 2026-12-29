@@ -25,6 +25,7 @@
 <div class="tex">\Phi(gh)=\Phi(g)\Phi(h).</div>
 <p>自动有</p>
 <div class="tex">\Phi(e_G)=e_H.</div>
+<p>同态要求先运算再映射与先映射再运算结果相同。取 <span class="tex">G=GL(n,\mathbb R)</span>、<span class="tex">H=\mathbb R^\times</span>，后者为非零实数乘法群。行列式光滑，且 <span class="tex">\det(AB)=\det A\det B</span>，所以是李群同态。迹也光滑，却不能把矩阵乘法送成实数加法，因为 <span class="tex">\operatorname{tr}I=n</span>，没有送到加法单位元零。即使改成 <span class="tex">\operatorname{tr}A-n</span>，在 <span class="tex">A=B=2I</span> 处也不满足相加律。单位元的检查只能排除，不能代替对所有乘积的验证。</p>
 <a class="target" id="sec-11-2"></a>
 <h2>11.2 单位元处的微分</h2>
 <p>因为</p>
@@ -33,6 +34,7 @@
 <div class="tex">d\Phi_{e_G}:T_{e_G}G\to T_{e_H}H.</div>
 <p>即</p>
 <div class="tex">d\Phi_{e_G}:\mathfrak g\to\mathfrak h.</div>
+<p>沿用行列式同态 <span class="tex">\Phi</span>。在源空间把 <span class="tex">X</span> 送到曲线 <span class="tex">I+tX</span> 的初速度，在目标空间把实数 <span class="tex">u</span> 送到曲线 <span class="tex">1+tu</span> 的初速度。按这两条明确的对应，第 6.1 节的列展开说明 <span class="tex">d\Phi_I</span> 的矩阵坐标表达就是 <span class="tex">X\mapsto\operatorname{tr}X</span>。迹在上一节未能直接给出群同态，却精确描述了行列式在单位元处的变化。行列式为一的曲线的初速度必落到它的核中。</p>
 <a class="target" id="sec-11-3"></a>
 <h2>11.3 单位元处微分是李代数同态</h2>
 <p>设</p>
@@ -61,6 +63,9 @@ d\Phi_{e_G}(Y)
 <p>若需要把“对李群同态取单位元处微分”视为一个函子层面的操作，可以定义</p>
 <div class="tex">\operatorname{Lie}(\Phi):=d\Phi_{e_G}.</div>
 <p>这里等号本身就是定义，不再把 <span class="tex">\operatorname{Lie}(\Phi)</span> 描述成对 <span class="tex">d\Phi_{e_G}</span> 的省略写法。</p>
+<p><strong>即使同态不可逆，括号为什么仍保持？</strong> 恒等式 <span class="tex">\Phi\circ L_g=L_{\Phi(g)}\circ\Phi</span> 在 <span class="tex">e_G</span> 处求微分给出</p>
+<div class="tex">d\Phi_g\circ d(L_g)_{e_G}=d(L_{\Phi(g)})_{e_H}\circ d\Phi_{e_G}.</div>
+<p>故由 <span class="tex">X\in T_{e_G}G</span> 生成的左不变场 <span class="tex">X^L</span> 和由 <span class="tex">d\Phi_{e_G}(X)</span> 生成的场 <span class="tex">\widetilde X^L</span> 满足 <span class="tex">X^L(f\circ\Phi)=(\widetilde X^L f)\circ\Phi</span>，其中 <span class="tex">f</span> 为 <span class="tex">H</span> 上的光滑实函数。对另一个输入 <span class="tex">Y</span> 也写一遍，依次作用再交换相减，便得到两边括号也有这个关系。最后在 <span class="tex">e_G</span> 处取值即得所求。这里一直在拉回测试函数，整个过程没有求 <span class="tex">\Phi</span> 的逆。</p>
 <a class="target" id="sec-11-4"></a>
 <h2>11.4 指数映射的自然性</h2>
 <p>设</p>
@@ -78,6 +83,9 @@ d\Phi_{e_G}(Y)
 <div class="tex">\Phi(\exp_G(tX))
 =
 \exp_H\bigl(t\,d\Phi_{e_G}(X)\bigr).</div>
+<p>考察曲线 <span class="tex">c(t)=\Phi(\exp_G(tX))</span>。由同态性，它满足时间相加律，初速度为 <span class="tex">d\Phi_{e_G}(X)</span>。目标群中满足这两条要求的曲线唯一，所以得到上式。对行列式同态，在单位矩阵处把 <span class="tex">X</span> 读成直线 <span class="tex">I+tX</span> 的速度，目标群在一处把 <span class="tex">u</span> 读成 <span class="tex">1+tu</span> 的速度。实数乘法群中初速度为 <span class="tex">u</span> 的一参数子群是 <span class="tex">t\mapsto e^{tu}</span>，因此</p>
+<div class="tex">\det(e^{tX})=e^{t\operatorname{tr}X}.</div>
+<p>现在还可用这条等式反查第 6.1 节，无迹矩阵的整条指数曲线确实留在特殊线性群里。</p>
 <a class="target" id="sec-12"></a>
 <h1>12. 伴随表示 <span class="tex">\operatorname{Ad}</span></h1>
 <a class="target" id="sec-12-1"></a>
@@ -94,6 +102,9 @@ d\Phi_{e_G}(Y)
 T_{e_G}G
 \to
 T_{e_G}G.</div>
+<p>回到第 1.1 节的保向仿射群。固定 <span class="tex">g=(a,b)</span>，用乘法公式把 <span class="tex">g(c,d)g^{-1}</span> 逐项算出，得到</p>
+<div class="tex">C_g(c,d)=(c,ad+(1-c)b).</div>
+<p>若 <span class="tex">(c,d)=(1,t)</span> 是平移，就变成 <span class="tex">(1,at)</span>。若 <span class="tex">(c,d)=(c,0)</span> 是绕零点的伸缩，就变成把 <span class="tex">x</span> 送到 <span class="tex">b+c(x-b)</span> 的变换。它现在固定 <span class="tex">b</span>。共轭的几何意义可以从操作次序看出，先用 <span class="tex">g^{-1}</span> 把点带回原坐标，做完原变换，再用 <span class="tex">g</span> 送回来。</p>
 <a class="target" id="sec-12-2"></a>
 <h2>12.2 伴随表示的定义</h2>
 <p>设 <span class="tex">G</span> 是李群。</p>
@@ -120,6 +131,9 @@ g\mapsto \operatorname{Ad}_g.</div>
 =
 \operatorname{Ad}_g\circ\operatorname{Ad}_h.</div>
 <p>因此 <span class="tex">\operatorname{Ad}</span> 是李群 <span class="tex">G</span> 在线性空间 <span class="tex">T_{e_G}G</span> 上的一个表示，称为<strong>伴随表示</strong>。</p>
+<p>沿曲线 <span class="tex">(1+tu,tv)</span> 求导，用仿射群坐标读取单位元处的速度。上一节给出</p>
+<div class="tex">\operatorname{Ad}_{(a,b)}(u,v)=(u,av-bu).</div>
+<p>例如单位平移方向 <span class="tex">(0,1)</span> 被放大为 <span class="tex">(0,a)</span>，纯伸缩方向 <span class="tex">(1,0)</span> 却变成 <span class="tex">(1,-b)</span>。后一个平移分量来自伸缩中心的移动。若再取 <span class="tex">h=(c,d)</span>，先作用 <span class="tex">\operatorname{Ad}_h</span> 再作用 <span class="tex">\operatorname{Ad}_g</span> 得 <span class="tex">(u,acv-(ad+b)u)</span>，恰与 <span class="tex">gh=(ac,ad+b)</span> 的公式一致。</p>
 <a class="target" id="sec-12-3"></a>
 <h2>12.3 矩阵群中的 <span class="tex">\operatorname{Ad}</span></h2>
 <p>若 <span class="tex">G</span> 是矩阵李群，则</p>
@@ -130,6 +144,7 @@ g\mapsto \operatorname{Ad}_g.</div>
 <div class="tex">\boxed{
 \operatorname{Ad}_g(X)=gXg^{-1}.
 }</div>
+<p>这里应选群内曲线 <span class="tex">h(t)</span>，其初速度经包含映射 <span class="tex">j</span> 的微分和 <span class="tex">\iota_I^{-1}</span> 读成 <span class="tex">X</span>。矩阵元坐标中 <span class="tex">h(t)=I+tX+o(t)</span> 只说明余项除以 <span class="tex">t</span> 后趋零。固定 <span class="tex">g</span> 后，左右乘矩阵是连续线性运算，余项仍为 <span class="tex">o(t)</span>。具体取 <span class="tex">g=\operatorname{diag}(2,1)</span>，则 <span class="tex">gE_{12}g^{-1}=2E_{12}</span>、<span class="tex">gE_{21}g^{-1}=E_{21}/2</span>。相同的共轭作用在两个方向上有相反的伸缩效果。</p>
 <hr>
 <a class="target" id="sec-13"></a>
 <h1>13. 无穷小伴随表示 <span class="tex">\operatorname{ad}</span></h1>
@@ -158,6 +173,9 @@ d(\operatorname{Ad})_{e_G}.</div>
 T_{e_G}G
 \to
 T_{e_G}G.</div>
+<p>要分清两次求导的变量。第一次固定 <span class="tex">g</span>，让被共轭的点动，得到 <span class="tex">\operatorname{Ad}_g</span>。第二次固定输入向量 <span class="tex">Y</span>，让共轭者沿 <span class="tex">g(t)</span> 运动，其中 <span class="tex">g(0)=e_G</span>、<span class="tex">g'(0)=X</span>。在向量空间 <span class="tex">T_{e_G}G</span> 中便可计算</p>
+<div class="tex">\operatorname{ad}_X(Y)=\left.\frac d{dt}\right|_{0}\operatorname{Ad}_{g(t)}(Y).</div>
+<p>例如仿射群中令 <span class="tex">g(t)=(1+tu,tv)</span>，在单位元处用该图的速度分量写 <span class="tex">Y=(r,s)</span>，得到 <span class="tex">\operatorname{ad}_X(Y)=(0,us-vr)</span>。和第 4.4.1 节计算的二维括号逐项一致。</p>
 <a class="target" id="sec-13-2"></a>
 <h2>13.2 与李括号的关系</h2>
 <p>核心公式是</p>
@@ -165,6 +183,8 @@ T_{e_G}G.</div>
 \operatorname{ad}_X(Y)=[X,Y].
 }</div>
 <p>也就是说，抽象的李括号本身可以解释成伴随表示的无穷小版本。</p>
+<p>在矩阵群中用 <span class="tex">\iota_I^{-1}\circ dj_I</span> 读取单位元处的速度，其中 <span class="tex">j</span> 为包含映射。对 <span class="tex">g(t)g(t)^{-1}=I</span> 求导，知逆曲线在零时的速度代表是 <span class="tex">-X</span>。所以 <span class="tex">g(t)Yg(t)^{-1}</span> 在零时的导数为 <span class="tex">XY-YX</span>。</p>
+<p>一般李群上，取 <span class="tex">X^L</span> 的流 <span class="tex">F_t(h)=h\exp_G(tX)</span>。把 <span class="tex">Y^L(F_t(e_G))</span> 用 <span class="tex">d(F_{-t})_{F_t(e_G)}</span> 搬回 <span class="tex">T_{e_G}G</span>，由右乘与左乘的复合，恰得到 <span class="tex">\operatorname{Ad}_{\exp_G(tX)}Y</span>。在局部坐标中，场值求导贡献 <span class="tex">D(Y^L)X^L</span>，逆流的微分求导贡献 <span class="tex">-D(X^L)Y^L</span>，二者在 <span class="tex">e_G</span> 处的差正是 <span class="tex">[X^L,Y^L](e_G)</span>。这就把抽象证明和矩阵计算联系起来。</p>
 <a class="target" id="sec-13-3"></a>
 <h2>13.3 Jacobi 恒等式的另一种写法</h2>
 <p>Jacobi 恒等式等价于</p>
@@ -174,6 +194,9 @@ T_{e_G}G.</div>
 <p>其中左边是在</p>
 <div class="tex">\operatorname{End}(\mathfrak g)</div>
 <p>中的交换子。</p>
+<p>两个算子是否相同，可以让它们都作用在任意 <span class="tex">Z</span> 上。左边是 <span class="tex">[X,[Y,Z]]-[Y,[X,Z]]</span>，右边是 <span class="tex">[[X,Y],Z]</span>。把右边移到左边，使用两次反对称性，恰得 Jacobi 恒等式。换一种排列又得到</p>
+<div class="tex">[X,[Y,Z]]=[[X,Y],Z]+[Y,[X,Z]].</div>
+<p>这和乘积求导法则十分相似。以后证明导出代数是理想、两个根空间的括号落在哪里，都要用到这个排列。</p>
 <hr>
 <a class="target" id="sec-14"></a>
 <h1>14. 左不变与右不变向量场</h1>
@@ -185,6 +208,16 @@ T_{e_G}G.</div>
 <div class="tex">X_v^R(g)=d(R_g)_{e_G}(v).</div>
 <p>它满足</p>
 <div class="tex">d(R_a)_g(X_v^R(g))=X_v^R(ga).</div>
+<p>用 <span class="tex">X_h</span> 记录场值时，上式也写成 <span class="tex">d(R_g)_h(X_h)=X_{hg}</span>。若 <span class="tex">G</span> 是矩阵群，<span class="tex">j</span> 为包含映射，每个 <span class="tex">A</span> 处的速度都用 <span class="tex">\iota_A^{-1}\circ dj_A</span> 读成矩阵。取单位元处的同一个速度代表 <span class="tex">V</span>。</p>
+<p>左不变向量场的形式是</p>
+<div class="tex">X_A=AV,</div>
+<p>右不变向量场的形式是</p>
+<div class="tex">Y_A=VA.</div>
+<p>由于一般</p>
+<div class="tex">AV\neq VA,</div>
+<p>所以左不变向量场与右不变向量场一般不同。</p>
+<p>在交换李群中，例如 <span class="tex">\mathbb R^n</span> 或 <span class="tex">S^1</span>，左乘和右乘相同，因此左不变与右不变也相同。</p>
+<p>用第 5.3 节的数值 <span class="tex">A=\begin{pmatrix}2&amp;1\\0&amp;1\end{pmatrix}</span>、<span class="tex">V=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}</span>，在 <span class="tex">A</span> 处用包含映射的微分和 <span class="tex">\iota_A^{-1}</span> 读取速度。左不变场给出 <span class="tex">AV=\begin{pmatrix}1&amp;-2\\1&amp;0\end{pmatrix}</span>，右不变场给出 <span class="tex">VA=\begin{pmatrix}0&amp;-1\\2&amp;1\end{pmatrix}</span>。它们在单位矩阵处取同一个值，却从不同一侧搬运，到了 <span class="tex">A</span> 就能区分。</p>
 <a class="target" id="sec-14-2"></a>
 <h2>14.2 左不变构造与右不变构造产生的符号差异</h2>
 <p>设 <span class="tex">G</span> 是矩阵李群。</p>
@@ -200,6 +233,7 @@ XY-YX.</div>
 <div class="tex">X^R(g)=d(R_g)_{e_G}(X)</div>
 <p>把 <span class="tex">T_{e_G}G</span> 与右不变向量场空间联系起来，则由右不变向量场括号拉回得到的是相反号。</p>
 <p>因此第 4.3 节对李群李代数的定义本身已经明确采用左不变向量场；这里不再设置一个“以后默认采用左边”的附加规则。</p>
+<p>把两支右不变场在矩阵 <span class="tex">A</span> 处的速度经 <span class="tex">\iota_A^{-1}\circ dj_A</span> 写成 <span class="tex">XA,YA</span>，其中 <span class="tex">j</span> 为群的包含映射。沿第一支场对第二支场求导得到 <span class="tex">Y(XA)</span>，反过来得到 <span class="tex">X(YA)</span>。相减为 <span class="tex">(YX-XY)A</span>，与 <span class="tex">[X,Y]A</span> 差一个负号。若希望用右不变场实现同一个李代数，可以把对应改成 <span class="tex">X\mapsto-X^R</span>。括号两栏各一个负号相消，输出端恰好还有定义所需的负号。</p>
 <a class="target" id="sec-14-3"></a>
 <h2>14.3 左不变场和右不变场彼此可交换</h2>
 <p>对于任意</p>
@@ -208,6 +242,7 @@ XY-YX.</div>
 <div class="tex">[X^L,Y^R]=0.</div>
 <p>原因是左平移与右平移满足</p>
 <div class="tex">L_g\circ R_h=R_h\circ L_g.</div>
+<p>固定 <span class="tex">g\in G</span>，先沿 <span class="tex">X^L</span> 流动时间 <span class="tex">s</span>，再沿 <span class="tex">Y^R</span> 流动时间 <span class="tex">t</span>，终点是 <span class="tex">\exp_G(tY)g\exp_G(sX)</span>。反过来终点完全相同。对任意光滑实函数在这一两参数曲面上求两次混合偏导，在原点交换次序，得到 <span class="tex">X^L(Y^R f)(g)=Y^R(X^L f)(g)</span>。这里根本没有交换两个指数因子的次序，因此无须 <span class="tex">[X,Y]=0</span>。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-character" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-character">圆群的整数权</option><option value="lab-rotations">一参数子群与旋转生成元</option></select>

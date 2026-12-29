@@ -316,6 +316,11 @@ M_h
 \frac{d}{dx}\int_a^x f(t)\,dt=f(x)
 }</div>
 <p>整个证明中没有使用任何近似等式。</p>
+<p><strong>若只在一个点不连续，会发生什么？</strong> 令 <span class="tex">f(t)</span> 在 <span class="tex">t&lt;0</span> 时为 <span class="tex">-1</span>，在 <span class="tex">t&gt;0</span> 时为 <span class="tex">1</span>，并令 <span class="tex">f(0)=0</span>。直接分段积分得 <span class="tex">F(x)=\int_0^xf(t)\,dt=|x|</span>。在零点，左、右差商分别为 <span class="tex">-1,1</span>。修改 <span class="tex">f(0)</span> 对积分毫无影响，无法使这里的 <span class="tex">F</span> 可微。</p>
+<p>再换一个只在零点不连续的例子，令 <span class="tex">f(0)=1</span>，其余地方恒为零。这次 <span class="tex">F</span> 恒为零，导数存在却不等于 <span class="tex">f(0)</span>。两个例子的区别可以直接从</p>
+<div class="tex">\frac{F(x+h)-F(x)}h-f(x)
+=\frac1h\int_x^{x+h}\big(f(t)-f(x)\big)\,dt</div>
+<p>看出。差商读取的是短区间的平均。连续性让右边的绝对值被区间内 <span class="tex">|f(t)-f(x)|</span> 的上确界控制并趋于零。没有这个保证，平均可能从两侧趋向不同结果，也可能两边一致却与指定点值不同。</p>
 <h4>证明第二基本定理</h4>
 <p>假设</p>
 <div class="tex">G'(x)=f(x)</div>
@@ -1416,6 +1421,11 @@ E\longrightarrow\mathbb C/\Lambda
 <p><strong>那么 <span class="tex">F</span> 的终点与起点之差就是积分。</strong></p>
 <div class="tex">\boxed{\int_\gamma\omega=F(b)-F(a)}</div>
 <p>整个解释都不需要借助微小线段或者近似。</p>
+<p><strong>面积和二形式的积分怎样区分方向？</strong> 取平面三角形 <span class="tex">D=\{s,t\ge0:s+t\le1\}</span>，令 <span class="tex">X(s,t)=(s,t,s+2t)</span>。有 <span class="tex">X_s=(1,0,1)</span>、<span class="tex">X_t=(0,1,2)</span>，故</p>
+<div class="tex">X_s\times X_t=(-1,-2,1),\qquad
+\operatorname{Area}(X(D))=\int_D\sqrt6\,ds\,dt=\frac{\sqrt6}{2}.</div>
+<p>改为积分 <span class="tex">\omega=dz\wedge dx</span>。由 <span class="tex">X^*dz=ds+2dt</span>，得 <span class="tex">X^*\omega=-2\,ds\wedge dt</span>，因此结果为 <span class="tex">-1</span>。交换参数顺序，同一个三角形被反向扫过，叉积变号，长度不变，二形式的积分却变成 <span class="tex">+1</span>。如果只是换参数表示同一个已定向曲面，就必须把参数域的方向也作相应调整。</p>
+<p>还能用边界独立核对。因为 <span class="tex">d(z\,dx)=dz\wedge dx</span>，沿参数域正向边界依次走 <span class="tex">(0,0)\to(1,0)\to(0,1)\to(0,0)</span>。第一边贡献 <span class="tex">\int_0^1s\,ds=1/2</span>，第二边取 <span class="tex">s=1-t</span>，贡献 <span class="tex">-\int_0^1(1+t)\,dt=-3/2</span>，第三边 <span class="tex">dx=0</span>。总和正是 <span class="tex">-1</span>。</p>
 <h3>再看切向量与投影</h3>
 <p><strong>左不变向量场怎么由一个向量确定？</strong> 设 <span class="tex">L_g(h)=gh</span>，选 <span class="tex">v\in T_eG</span>，令 <span class="tex">X_g=(dL_g)_ev</span>。由 <span class="tex">L_h\circ L_g=L_{hg}</span> 得 <span class="tex">(dL_h)_gX_g=X_{hg}</span>。矩阵群上写作 <span class="tex">X_g=gv</span>。这里跨点比较向量的依据是左平移的微分。</p>
 <p><strong>三维流形如何画？</strong> 例子 <span class="tex">S^3\subset\mathbb R^4</span> 满足 <span class="tex">\sum x_i^2=1</span>。固定第四坐标 <span class="tex">t</span> 得半径 <span class="tex">\sqrt{1-t^2}</span> 的二维球面，端点退化为点。连续浏览切片时，第三个自由度由滑块表示。另一种教学演示可在 Mathematica 中让球面上的曲线和切向量同步变化，比较普通导数与切向投影给出的协变导数。</p>

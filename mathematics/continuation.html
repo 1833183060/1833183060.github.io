@@ -16,22 +16,38 @@
 <p><strong>12 月 5—6 日 · 典范线丛、黎曼–罗赫与超椭圆曲线。</strong> 第二卷常用三次方程。这里换成五次方程 <span class="tex">y^2=x^5-1</span>，取光滑紧化 <span class="tex">X</span>，无穷远点记作 <span class="tex">O</span>。</p>
 <p>投影 <span class="tex">x:X\to\mathbb P^1</span> 有五个有限分支值和无穷远这个分支值，每处的分歧指数都是 2。黎曼–赫尔维茨公式给出</p>
 <div class="tex">2g-2=2(-2)+6=2,\qquad g=2.</div>
+<p><strong>先把无穷远点找出来，为什么它只算一个点？</strong> 在 <span class="tex">x\ne0</span> 处令 <span class="tex">u=1/x</span>、<span class="tex">v=y/x^3</span>，方程变成</p>
+<div class="tex">v^2=u-u^6.</div>
+<p>补入 <span class="tex">u=0</span> 时只能有 <span class="tex">v=0</span>。方程 <span class="tex">u-u^6-v^2=0</span> 对 <span class="tex">u</span> 的偏导在原点为 <span class="tex">1</span>，所以在光滑模型上 <span class="tex">v</span> 是一个局部参数，<span class="tex">u</span> 是它的全纯函数。由 <span class="tex">u(1-u^5)=v^2</span> 得 <span class="tex">\operatorname{ord}_O u=2</span>。取在原点为 <span class="tex">1</span> 的全纯平方根，令 <span class="tex">t=v/\sqrt{1-u^5}</span>，便有 <span class="tex">t^2=u</span> 且 <span class="tex">dt/dv</span> 在原点为 <span class="tex">1</span>。这一步给出了下面参数的来历，也说明映到无穷远的局部次数是 <span class="tex">2</span>。</p>
+<p>有限分歧点上 <span class="tex">x=a</span>、<span class="tex">a^5=1</span>。因为 <span class="tex">5a^4\ne0</span>，在 <span class="tex">y</span> 坐标中 <span class="tex">x-a=y^2/(5a^4)+O(y^4)</span>。因此每个这样的点只贡献 <span class="tex">2-1=1</span>。五个有限点和一个补点合计六份贡献。把次数和分歧贡献分开数，就不会把两张普通的覆盖层也重复算进去。</p>
 <p>在有限分歧点用 <span class="tex">y</span> 作坐标，<span class="tex">dx/y=2\,dy/(5x^4)</span>，全纯且不为零。在 <span class="tex">O</span> 附近取 <span class="tex">x=t^{-2}</span>，选择 <span class="tex">t</span> 的符号使 <span class="tex">y=t^{-5}\sqrt{1-t^{10}}</span>，于是</p>
 <div class="tex">\omega_0=\frac{dx}{y}=\frac{-2t^2\,dt}{\sqrt{1-t^{10}}},\qquad
 \omega_1=x\frac{dx}{y}=\frac{-2\,dt}{\sqrt{1-t^{10}}}.</div>
 <p>这说明 <span class="tex">\operatorname{div}(\omega_0)=2O</span>。两个微分的比值是非常数 <span class="tex">x</span>，故线性无关。全纯微分空间的维数是 2，它们构成一组基。</p>
 <p><strong>不同纤维的向量怎样拿来作射影坐标？</strong> 在固定点 <span class="tex">P</span>，两个微分同属余切线 <span class="tex">K_{X,P}</span> 的纤维。写成 <span class="tex">\omega_i=f_i(s)\,ds</span>，用 <span class="tex">[f_0(P):f_1(P)]</span> 定义像。换坐标时两项同时乘以同一非零数，射影点不变。有限点映到 <span class="tex">[1:x]</span>，无穷远点映到 <span class="tex">[0:1]</span>。一般情形下 <span class="tex">(x,y)</span> 与 <span class="tex">(x,-y)</span> 的像重合。</p>
+<p><strong>在系数为零的地方怎样取比值？</strong> 若把两个系数当成一对普通复数再相除，分母为零时就会卡住。射影坐标允许换分母。比如 <span class="tex">[2:6]=[1:3]</span>，在这一张图中读数为 <span class="tex">3</span>。到了 <span class="tex">O</span>，取上面的 <span class="tex">t</span>，两个系数在中心为 <span class="tex">0,-2</span>，可以改读第一项除以第二项。这个比值正好是 <span class="tex">t^2=1/x</span>，在原点有二阶零点。由此同时看出了映射在 <span class="tex">O</span> 全纯和它在这里分歧。</p>
+<p>取 <span class="tex">x=0</span> 时两点为 <span class="tex">(0,i)</span> 和 <span class="tex">(0,-i)</span>。它们的 <span class="tex">dx/y</span> 在 <span class="tex">x</span> 坐标中的系数互为相反数，但第二项都为零，射影像同为 <span class="tex">[1:0]</span>。更一般地，换坐标会把同一点的两项同时乘以一个非零导数。不同点的余切向量不必先搬到同一个余切空间里比较。</p>
 <h3>怎样判定哪两个点被合并？</h3>
 <p>设 <span class="tex">P\ne Q</span>，<span class="tex">g\ge2</span>，<span class="tex">K</span> 为典范除子，<span class="tex">\ell(D)=\dim H^0(X,\mathcal O(D))</span>。在 <span class="tex">P,Q</span> 分别选择局部标架，考察把全纯微分送到两处系数的线性映射。其核的维数是 <span class="tex">\ell(K-P-Q)</span>。典范系无基点，故两个像重合恰好意味着该映射秩为 1，即核维数为 <span class="tex">g-1</span>。</p>
+<p><strong>无基点和秩的判断各用到了什么？</strong> 先证 <span class="tex">\ell(P)=1</span>。若有非常数函数只有一个至多一阶的极点，它就给出到球面的次数一映射。次数一迫使每个纤维只有一个普通点，局部逆拼成双全纯逆，这与 <span class="tex">g\ge2</span> 矛盾。由黎曼–罗赫得</p>
+<div class="tex">\ell(K-P)=\ell(P)+g-2=g-1&lt;g.</div>
+<p>故总有一个形式在 <span class="tex">P</span> 不消失。在 <span class="tex">Q</span> 也一样。取全纯微分的一组基，分别把它们在两点的局部系数排成两行。两行都非零，表示同一个射影点恰好意味着两行成比例，也等价于在 <span class="tex">P</span> 消失的形式与在 <span class="tex">Q</span> 消失的形式完全相同。用矩阵语言，秩从二降到一，核的维数便从 <span class="tex">g-2</span> 增到 <span class="tex">g-1</span>。</p>
 <p>对 <span class="tex">P+Q</span> 应用黎曼–罗赫，</p>
 <div class="tex">\ell(K-P-Q)=g-3+\ell(P+Q).</div>
 <p>因此两点被合并当且仅当 <span class="tex">\ell(P+Q)=2</span>。例如 <span class="tex">x(P)=x(Q)=a</span> 的两个不同原像上，<span class="tex">1/(x-a)</span> 恰在这两处有简单极点，和常数函数一起给出所需的两个独立函数。</p>
+<p><strong>两点靠到一起时要检查哪一个量？</strong> 令 <span class="tex">Q=P</span>，原先的两次取值会成为完全相同的两行。要检测切方向，应改用系数的常数项和一次项。选择 <span class="tex">\omega_0</span> 在 <span class="tex">P</span> 不为零，其他形式减去它的合适倍数，使其在 <span class="tex">P</span> 消失。若其中一个恰好一阶消失，除以 <span class="tex">\omega_0</span> 后就有非零导数，能看见切方向。若全都至少二阶消失，就有 <span class="tex">\ell(K-2P)=g-1</span>，由同一公式等价于 <span class="tex">\ell(2P)=2</span>。</p>
+<p>于是，不同点未被分开或某点的切方向未被分开，都会给出一个总极点阶数至多二的非常数函数。次数一已被排除，剩下的恰是二重覆盖。反过来，二重覆盖的一般纤维给出这样的 <span class="tex">P+Q</span>，把对应的目标值移到无穷远就得到所需函数。这解释了非超椭圆情形下典范映射为何能分离点和切向量。再用源曲面紧致，就得到到射影空间的全纯嵌入。</p>
 <h3>Picard 群在这里做什么？</h3>
 <p>两个除子相差某个亚纯函数的主除子时，给出同构的线丛。除子相加对应线丛张量积，得到 <span class="tex">\mathrm{Pic}(X)=\mathrm{Div}(X)/\mathrm{Prin}(X)</span>。零次数部分 <span class="tex">\mathrm{Pic}^0(X)</span> 同构于雅可比簇。上例直接给出 <span class="tex">K\sim2O</span>。注意第二卷椭圆曲线的典范丛是平凡的，同一个符号 <span class="tex">2O</span> 在两条曲线上承担不同角色。</p>
 <h2>2　从抽象的种数 1 曲面到平面三次曲线</h2>
 <p><strong>如何从曲面构造嵌入？</strong> 下面补出从第二卷线丛到方程的步骤。固定 <span class="tex">O</span>，记 <span class="tex">L(nO)</span> 为仅允许在 <span class="tex">O</span> 有至多 <span class="tex">n</span> 阶极点的亚纯函数空间。由黎曼–罗赫，<span class="tex">n\ge1</span> 时 <span class="tex">\ell(nO)=n</span>。于是可依次选出恰有二阶和三阶极点的 <span class="tex">x,y</span>。</p>
+<p><strong>逐次放宽极点，为什么跳过了一阶？</strong> 亏格一时 <span class="tex">\deg K=0</span>，所以 <span class="tex">n&gt;0</span> 时 <span class="tex">\deg(K-nO)&lt;0</span>，该除子不可能与有效除子线性等价。于是 <span class="tex">\ell(K-nO)=0</span>。黎曼–罗赫给出 <span class="tex">\ell(nO)=n</span>，而 <span class="tex">\ell(0)=1</span> 来自紧致连通曲面上的全纯函数为常数。因此 <span class="tex">L(O)=L(0)</span>。从 <span class="tex">L(O)</span> 到 <span class="tex">L(2O)</span> 才第一次多出一维，选一个新元素 <span class="tex">x</span>，它在 <span class="tex">O</span> 的极点只能恰为二阶。下一次多出的一维可用 <span class="tex">y</span> 表示。若局部参数是 <span class="tex">u</span>，把它们的首项写成 <span class="tex">a u^{-2},b u^{-3}</span>，其中 <span class="tex">ab\ne0</span>。在若干不同阶的项之间，最高极项没有伙伴可以抵消，这就是下面判断线性无关的依据。</p>
 <p>在 <span class="tex">L(6O)</span> 中，<span class="tex">1,x,y,x^2,xy,x^3</span> 的极点阶数互异，分别为 <span class="tex">0,2,3,4,5,6</span>，故构成基。<span class="tex">y^2</span> 同样在这个空间中，必为这六项的线性组合，且 <span class="tex">x^3</span> 的系数非零。配方并平移横坐标后即得魏尔斯特拉斯方程。</p>
+<p><strong>把配方的步骤展开。</strong> 将线性组合按含 <span class="tex">y</span> 的项重新排列，</p>
+<div class="tex">y^2-(cx+d)y=Ax^3+Bx^2+Cx+D.</div>
+<p>最高阶给出 <span class="tex">A=b^2/a^3\ne0</span>。令 <span class="tex">Y=y-(cx+d)/2</span>，右端增加 <span class="tex">(cx+d)^2/4</span>。将新系数记为 <span class="tex">B',C',D'</span>，再代入 <span class="tex">x=X-B'/(3A)</span>，二次项系数就成为 <span class="tex">-B'+B'=0</span>。最后在复数域选定 <span class="tex">\sqrt A</span>，把 <span class="tex">Y</span> 除以它，方程变成首项系数为一的短三次式。这里除以 <span class="tex">2,3</span> 都是合法的，若将推导搬到正特征域需要重新检查。</p>
 <p>为什么 <span class="tex">[1:x:y]</span> 给出嵌入？对任意点 <span class="tex">P,Q</span>（允许重合），<span class="tex">\ell(3O)=3</span>、<span class="tex">\ell(3O-P)=2</span>、<span class="tex">\ell(3O-P-Q)=1</span>。每加一个消失条件维数下降一。第一次下降说明无基点，第二次在异点时说明分离点，在同点时说明分离切向量。在 <span class="tex">O</span> 处要先把三个函数同乘局部因子 <span class="tex">u^3</span> 再取值，得到 <span class="tex">[0:0:1]</span>。</p>
+<p>例如要分离 <span class="tex">P,Q</span>，在 <span class="tex">L(3O-P)</span> 中取一个不属于 <span class="tex">L(3O-P-Q)</span> 的截面。它在 <span class="tex">P</span> 消失而在 <span class="tex">Q</span> 不消失。若两点的三个齐次坐标成比例，任一线性组合在一处为零就会在另一处也为零，矛盾。若 <span class="tex">P=Q</span>，同样的选法得到在 <span class="tex">P</span> 恰有一阶零点的截面。再除以一个在 <span class="tex">P</span> 非零的截面，就得到导数非零的局部函数。在 <span class="tex">O</span> 处可以具体看到这件事，<span class="tex">u^3x</span> 的首项是 <span class="tex">au</span>，<span class="tex">u^3y</span> 的首项是非零常数 <span class="tex">b</span>，所以比值 <span class="tex">x/y</span> 的一次项系数为 <span class="tex">a/b</span>。</p>
 <p><strong>坐标归一化。</strong> 对 <span class="tex">y^2=x(x-1)(x-2)</span>，令 <span class="tex">X=x-1,Y=2y</span>，得到 <span class="tex">Y^2=4X^3-4X</span>。选取相应周期格后才可写 <span class="tex">X=\wp(z),Y=\wp'(z)</span>。原坐标相应为 <span class="tex">x=1+\wp(z),y=\wp'(z)/2</span>。</p>
 <h3>抽象曲面上的点怎样变成直线的交点？</h3>
 <p>这里需要区分<strong>椭圆曲线本身</strong>和<strong>椭圆曲线所在的环境空间</strong>。</p>
@@ -230,16 +246,86 @@ f^{-1}(0)
 (F|_A)^{-1}(B)=A\cap F^{-1}(B).
 }</div>
 <p>与椭圆曲线本身没有特殊关系。</p>
+<p><strong>怎样从交点集合走到带重数的除子？</strong> 在 <span class="tex">y^2=x(x-1)(x-2)</span> 上先取 <span class="tex">y=0</span>，三个交点的横坐标为 <span class="tex">0,1,2</span>。每一处都能用 <span class="tex">y</span> 作局部参数，所以函数 <span class="tex">y</span> 各有一个简单零点，又在 <span class="tex">O</span> 有三阶极点。这就得到 <span class="tex">\operatorname{div}(y)=(0,0)+(1,0)+(2,0)-3O</span>，括号内的有序对在这里表示曲线上的点。</p>
+<p>再看竖线 <span class="tex">x=1</span>。仿射交点只剩 <span class="tex">(1,0)</span>，在该点 <span class="tex">x-1=-y^2+O(y^6)</span>，交数为二。函数 <span class="tex">x-1</span> 在 <span class="tex">O</span> 有二阶极点，因此 <span class="tex">\operatorname{div}(x-1)=2(1,0)-2O</span>。若问射影直线与三次曲线的第三次相交在哪里，要回到截面。在 <span class="tex">\mathcal O(3O)</span> 的标架下，<span class="tex">u^3(x-1)</span> 在 <span class="tex">O</span> 还留有一阶零点。函数的极点和截面的零点次数相差的正是这次平凡化带来的三阶。</p>
 <h2>3　沿闭路继续一个函数会发生什么？</h2>
 <p><strong>12 月 2 日起 · 平方根、对数、解析延拓与覆盖。</strong> 让底面路径为 <span class="tex">z(s)=e^{2\pi i s}</span>，从 <span class="tex">s=0</span> 走到 1。平方根从 1 出发的提升是 <span class="tex">e^{\pi i s}</span>，终点为 <span class="tex">-1</span>。对数从 0 出发的提升是 <span class="tex">2\pi i s</span>，终点为 <span class="tex">2\pi i</span>。走 <span class="tex">n</span> 圈，前者仅记住奇偶性，后者记住整个整数。绕圈对各分支的这种作用称为单值化作用（monodromy）。</p>
+<p><strong>每一步都能选分支，为何走完一圈不能接回去？</strong> 在路径上取一串不含零点的小圆盘，每个圆盘上都能选一个全纯平方根。相邻两张图在包含交接点的重叠分支上，两个平方根的比值只能是 <span class="tex">\pm1</span>。把后一个的符号选到在交接点相同，整个重叠分支上就相同。对对数分支做相同的事，调整量是 <span class="tex">2\pi i</span> 的整数倍。这样沿路逐步接续，初始选择就决定了终点。最后一张图虽然又盖住起点，它与最初一张图之间仍可能相差一个符号或一份对数周期。</p>
+<p>若底面路径不走标准圆，写成 <span class="tex">z(s)=r(s)e^{i\theta(s)}</span>，其中 <span class="tex">r(s)&gt;0</span>，<span class="tex">\theta</span> 沿路径连续取值。闭路给出 <span class="tex">\theta(1)-\theta(0)=2\pi n</span>。从选定的平方根 <span class="tex">a</span> 和对数值 <span class="tex">b</span> 出发，提升分别为</p>
+<div class="tex">a\sqrt{\frac{r(s)}{r(0)}}e^{i(\theta(s)-\theta(0))/2},
+\qquad b+\ln\frac{r(s)}{r(0)}+i(\theta(s)-\theta(0)).</div>
+<p>平方或取指数都能检验它们确实投回 <span class="tex">z(s)</span>。走两圈时平方根回到原值，对数还多出 <span class="tex">4\pi i</span>。因此仅凭一张终点图无法知道完整的绕行次数。</p>
+<h3>六张覆盖层从哪里来？</h3>
+<p>先看三次映射 <span class="tex">w=z^3-3z</span>。令 <span class="tex">z=t+t^{-1}</span>，则</p>
+<div class="tex">(t+t^{-1})^3-3(t+t^{-1})=t^3+t^{-3}.</div>
+<p>取 <span class="tex">\zeta=e^{2\pi i/3}</span>，以 <span class="tex">\zeta^jt</span> 代替 <span class="tex">t</span> 不改变右边。于是对一般的 <span class="tex">w</span>，三个不同的根可以同时写为</p>
+<div class="tex">z_j=\zeta^jt+\zeta^{-j}t^{-1},\qquad j=0,1,2.</div>
+<p>旋转 <span class="tex">r(t)=\zeta t</span> 使三个下标循环移动，取倒数 <span class="tex">s(t)=1/t</span> 固定 <span class="tex">z_0</span> 并交换 <span class="tex">z_1,z_2</span>。直接复合可得 <span class="tex">r^3=s^2=1</span>、<span class="tex">srs=r^{-1}</span>。把所有 <span class="tex">s</span> 移到右边，任一复合都写成 <span class="tex">r^j</span> 或 <span class="tex">r^js</span>。这六个变换彼此不同，产生三个根的全部排列。</p>
+<p>为什么参数 <span class="tex">t</span> 没有额外保存与根无关的信息？消去 <span class="tex">t^{-1}</span> 得</p>
+<div class="tex">z_1-\zeta^{-1}z_0=(\zeta-\zeta^{-1})t.</div>
+<p>所以 <span class="tex">\mathbb C(w)(z_0,z_1,z_2)=\mathbb C(t)</span>。原来的三次扩张只加入一个根，加入所有根得到它的伽罗瓦闭包。这里的函数域等式是关于亚纯函数的恒等式，在特殊纤维上要另外计算有多少个不同的点。</p>
 <p><strong>12 月 7 日 · 六重覆盖的分歧点。</strong> 在黎曼球面上取 <span class="tex">w=t^3+t^{-3}</span>。置 <span class="tex">q=t^3</span>，则 <span class="tex">q^2-wq+1=0</span>。一般的有限值给出两个不同的非零根，每个根再给出三个 <span class="tex">t</span>。当 <span class="tex">w=\pm2</span> 时，</p>
 <span class="tex">w-2=\frac{(t^3-1)^2}{t^3},\qquad w+2=\frac{(t^3+1)^2}{t^3}.</span>
 <p>所以 <span class="tex">t^3=1</span> 和 <span class="tex">t^3=-1</span> 各有三个分歧点，指数都是 2。无穷远值的原像是 <span class="tex">0,\infty</span>，在这两点分别取 <span class="tex">s=t</span> 和 <span class="tex">s=1/t</span>，均有 <span class="tex">1/w=s^3/(1+s^6)</span>，故指数都是 3。总分歧量为 <span class="tex">6(2-1)+2(3-1)=10</span>，与球面到球面的六次映射所需的 <span class="tex">2\cdot6-2</span> 一致。</p>
+<h3>把六次映射拆成两步</h3>
+<p>先认同 <span class="tex">t</span> 和 <span class="tex">1/t</span>，同一个 <span class="tex">z</span> 对应的方程为 <span class="tex">t^2-zt+1=0</span>，两个根互为倒数，得到 <span class="tex">t\mapsto z\mapsto z^3-3z</span>，次数是 <span class="tex">2\cdot3</span>。若先认同 <span class="tex">t,\zeta t,\zeta^2t</span>，中间坐标就是 <span class="tex">q=t^3</span>，后一步为 <span class="tex">q\mapsto q+q^{-1}</span>，次数是 <span class="tex">3\cdot2</span>。</p>
+<p>两种商有一个重要差别。取倒数把一个旋转轨道送到另一个旋转轨道，在 <span class="tex">q</span> 球面上留下 <span class="tex">q\mapsto1/q</span>。反过来，把一对互为倒数的数同时乘 <span class="tex">\zeta</span>，所得两数的乘积是 <span class="tex">\zeta^2\ne1</span>，一般也不相等。旋转不能在 <span class="tex">z</span> 球面上定义一个与代表元无关的变换。这就是为什么完整的六种对称在中间的三重覆盖上看不到。</p>
+<p><strong>还可以直接数稳定子。</strong> 非恒等旋转只固定 <span class="tex">0,\infty</span>，这两点的稳定子各有三个元素。其余三个变换 <span class="tex">r^js</span> 的不动点满足 <span class="tex">t^2=\zeta^j</span>，共六点，恰好满足 <span class="tex">t^6=1</span>。每个这样的点只被一个非恒等变换固定。其余点稳定子平凡。对这个商映射，局部次数分别为 <span class="tex">3,2,1</span>，与上面用零点阶数的计算相符。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目标值</th>
+<th align="right">不同原像数</th>
+<th align="right">每点局部次数</th>
+<th align="right">计重总数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">w\notin\{2,-2,\infty\}</span></td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><span class="tex">2</span></td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><span class="tex">-2</span></td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><span class="tex">\infty</span></td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">6</td>
+</tr>
+</tbody></table></div>
+<p>以 <span class="tex">w=2</span> 为例，三个原像各自附近都像平方映射，所以绕它一圈同时产生三个不相交的换位。绕无穷远一圈则是两个三循环。删去三个特殊值和它们的原像后，剩下的才是处处有六张局部覆盖层的通常覆盖。</p>
+<h3>同一个环面上的两种度量</h3>
 <p><strong>复环面和甜甜圈的区别。</strong> 商空间 <span class="tex">\mathbb C/\Lambda</span> 上的欧氏度量由平移不变性下降，高斯曲率处处为零。三维空间里的旋转环面取诱导度量，主半径 <span class="tex">R&gt;r</span>，截面角 <span class="tex">\theta</span> 自外侧起算，则 <span class="tex">K=\cos\theta/[r(R+r\cos\theta)]</span>，外侧正、内侧负。二者微分同胚，这两套度量却不等距。还可以把同一环面上的度量乘正的光滑函数来改变曲率而保持共形结构。</p>
+<p>这个曲率公式可以在参数图上直接检查。令 <span class="tex">\rho=R+r\cos\theta</span>，用参数化 <span class="tex">X=(\rho\cos\phi,\rho\sin\phi,r\sin\theta)</span>。两条坐标切向量正交，平方长度为 <span class="tex">r^2,\rho^2</span>。取外法向 <span class="tex">N=(\cos\theta\cos\phi,\cos\theta\sin\phi,\sin\theta)</span>，用二阶导数与 <span class="tex">N</span> 点乘，得到第二基本形式的对角系数 <span class="tex">-r,-\rho\cos\theta</span>，混合项为零。两行列式相除正是上述 <span class="tex">K</span>。乘面积元 <span class="tex">r\rho\,d\theta\,d\phi</span> 后只剩 <span class="tex">\cos\theta\,d\theta\,d\phi</span>，全环面积分为零。总曲率相同却不能推出逐点曲率相同。</p>
 <p><strong>符号约定。</strong> 说 <span class="tex">z</span> 是变量时应先明确它取值的空间。若 <span class="tex">z:U\to\mathbb C</span> 是坐标，<span class="tex">dz</span> 是该函数的微分。平面上的标准坐标微分能下降到复环面，因为格平移保持它。坐标函数本身在平移后多出一个周期，不能按同一方式下降。</p>
 <h2>4　导数算符究竟作用在哪个对象上？</h2>
 <p>在定向欧氏三维空间，将向量场 <span class="tex">V=(P,Q,R)</span> 配成一形式 <span class="tex">\alpha=Pdx+Qdy+Rdz</span>。外微分 <span class="tex">d\alpha</span> 的 <span class="tex">dy\wedge dz</span> 系数为 <span class="tex">\partial_yR-\partial_zQ</span>，正是旋度第一分量。另把同一场配成通量形式 <span class="tex">\beta=Pdy\wedge dz+Qdz\wedge dx+Rdx\wedge dy</span>，则 <span class="tex">d\beta=(\operatorname{div}V)\,dx\wedge dy\wedge dz</span>。两个运算都用 <span class="tex">d</span>，输入形式的次数不同。由 <span class="tex">d^2=0</span> 可得梯度的旋度、旋度的散度都为零。</p>
+<p><strong>试着给同一组分量做两次不同的运算。</strong> 取 <span class="tex">V=(-y,x,z)</span>。写成一形式和通量形式后分别求外微分，</p>
+<div class="tex">\begin{aligned}
+d(-y\,dx+x\,dy+z\,dz)
+&amp;=-dy\wedge dx+dx\wedge dy=2\,dx\wedge dy,\\
+d(-y\,dy\wedge dz+x\,dz\wedge dx+z\,dx\wedge dy)
+&amp;=dz\wedge dx\wedge dy.
+\end{aligned}</div>
+<p>第一行给出旋度 <span class="tex">(0,0,2)</span>。沿 <span class="tex">z=0</span> 平面单位圆逆时针走一圈，代入 <span class="tex">x=\cos t,y=\sin t</span>，一形式拉回为 <span class="tex">dt</span>，积分为 <span class="tex">2\pi</span>，等于单位圆盘上的旋度通量。第二行给出散度 <span class="tex">1</span>。在单位立方体上，两对竖直面的通量相互抵消，上盖通量为 <span class="tex">1</span>，下盖为零，正好等于体积分。一次测环流，一次测流出量，输入时选取的形式已经决定了边界上要测什么。</p>
+<h3>从矩阵乘法算出李括号</h3>
 <p>在矩阵群上，<span class="tex">L_A(B)=AB</span> 与 <span class="tex">R_A(B)=BA</span> 的微分分别把 <span class="tex">H</span> 送到 <span class="tex">AH</span> 与 <span class="tex">HA</span>。于是从单位元处的同一个 <span class="tex">V</span> 得到两个场 <span class="tex">AV</span>、<span class="tex">VA</span>。对左不变场 <span class="tex">X(A)=AU,Y(A)=AV</span>，计算 <span class="tex">DY_A(X_A)-DX_A(Y_A)=A(UV-VU)</span>，在单位元处即矩阵交换子。</p>
+<p>可以在 <span class="tex">GL(2,\mathbb R)</span> 里用两个不交换的矩阵把次序算清楚。令 <span class="tex">U=E_{12},V=E_{21}</span>，其中 <span class="tex">E_{ij}</span> 仅在第 <span class="tex">i</span> 行第 <span class="tex">j</span> 列为 <span class="tex">1</span>。沿 <span class="tex">A+tH</span> 求导，左不变场 <span class="tex">Y(A)=AV</span> 的变化是 <span class="tex">HV</span>。令 <span class="tex">H=AU</span>，得到 <span class="tex">AUV</span>。交换角色再相减，在单位元处得到</p>
+<div class="tex">UV-VU=
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}.</div>
+<p>若改成右不变场 <span class="tex">X(A)=UA,Y(A)=VA</span>，第一项就变成 <span class="tex">VUA</span>，第二项变成 <span class="tex">UVA</span>。在相同的括号约定下，单位元处恰好差一个负号。这里不能把切向量的左右乘位置省去。</p>
 <h3>先在球面上算度量与曲率</h3>
 <p>我们从<strong>半径为 <span class="tex">r&gt;0</span> 的球面</strong>入手。这个例子能把微分几何中的一条计算链走完：</p>
 <div class="tex">\text{度量 }g
@@ -319,8 +405,10 @@ gaussK = FullSimplify[rLower/Det[g], assumptions];
 <span class="tex">\Gamma^1{}_{22}=-\sin u\cos u</span> 和
 <span class="tex">\Gamma^2{}_{12}=\cot u</span>；第四项说的是<strong>球面每一点的高斯曲率都是 <span class="tex">1/r^2</span></strong>。因此半径为 <span class="tex">2</span> 时，曲率恰好是 <span class="tex">1/4</span>。</p>
 <p>这里最值得观察的是：Christoffel 符号随坐标 <span class="tex">u</span> 变化，而计算得到的高斯曲率却是常数。这段代码用到的 <code>D</code>、<code>Table</code> 和带假设的 <code>FullSimplify</code> 均是 Wolfram Language 的内置函数。</p>
+<p>逐层核对程序。用 <a href="https://reference.wolfram.com/language/ref/D.html"><code>D</code></a> 对参数求偏导，<a href="https://reference.wolfram.com/language/ref/Table.html"><code>Table</code></a> 把每组指标的值排列成分量表，最后把坐标范围交给 <a href="https://reference.wolfram.com/language/ref/FullSimplify.html"><code>FullSimplify</code></a>。例如在 <span class="tex">0&lt;u&lt;\pi</span> 内才可以把 <span class="tex">\sqrt{\sin^2 u}</span> 直接化为 <span class="tex">\sin u</span>，没有这个假设时实数范围的结果是 <span class="tex">|\sin u|</span>。</p>
 <h3>把参数输入和几何结果画在一起</h3>
 <p>下面这个 Mathematica 单元把<strong>输入</strong>做成滑块，把<strong>结果</strong>同时显示在三维球面和数值面板中。红点是所选位置；蓝色、橙色箭头分别表示该点的两个坐标切向量。拖动滑块时，图和计算结果会一起更新。<code>Manipulate</code> 用于生成交互控件，<code>Graphics3D</code> 用于绘制球面、点和箭头。</p>
+<p>把 <a href="https://reference.wolfram.com/language/ref/Manipulate.html"><code>Manipulate</code></a> 暂时拿掉，先固定一组角度，核对 <a href="https://reference.wolfram.com/language/ref/Graphics3D.html"><code>Graphics3D</code></a> 中点和箭头的坐标，再恢复滑块。若曲面上的点变了，箭头起点却不动，就去检查起点是否也用了同一对参数。</p>
 <pre><code class="language-wolfram">Manipulate[
  Module[
   {p, xu, xv, metric, gamma122, gamma212, curvature},
@@ -402,6 +490,9 @@ gaussK = FullSimplify[rLower/Det[g], assumptions];
 FullSimplify[-Inverse[metric][[1, 1]] D[metric[[2, 2]], u]/2,
   Assumptions -&gt; r &gt; 0 &amp;&amp; 0 &lt; u &lt; Pi]
 </code></pre>
+<p><strong>在两条纬线上分别核对。</strong> 沿固定 <span class="tex">u</span> 的纬线，环境空间中的二阶导数为</p>
+<div class="tex">X_{vv}=r(-\sin u\cos v,-\sin u\sin v,0).</div>
+<p>与 <span class="tex">X_u</span> 点乘得到 <span class="tex">-r^2\sin u\cos u</span>，与 <span class="tex">X_v</span> 点乘得到零。要读出坐标分量，还得把第一个点积除以 <span class="tex">\|X_u\|^2=r^2</span>，于是切向分量就是 <span class="tex">-\sin u\cos u\,X_u</span>。余下的法向分量为 <span class="tex">-\sin^2u\,X</span>。在赤道 <span class="tex">u=\pi/2</span>，环境导数并不为零，切向部分却恰好消失。在 <span class="tex">u=\pi/4</span>，切向部分是 <span class="tex">-X_u/2</span>。注意这里用的是参数 <span class="tex">v</span>。若要比较单位速度的弯曲程度，同一条纬线上速度为常数 <span class="tex">r\sin u</span>，加速度还要除以它的平方。</p>
 <h3>让导数算符作用在球面向量场上</h3>
 <p>沿用上一例的球面，我们演示<strong>导数算符作用在向量场上</strong>。取</p>
 <div class="tex">X(u,v)=r(\sin u\cos v,\ \sin u\sin v,\ \cos u),
@@ -441,6 +532,7 @@ FullSimplify[
 ]
 </code></pre>
 <p>最后得到 <code>True</code>。这里 <code>D</code> 真正计算的是参数表示在三维空间中的导数；把结果投影到球面的切平面，才得到球面上这个向量场的协变导数。</p>
+<p>检查 <a href="https://reference.wolfram.com/language/ref/D.html"><code>D</code></a> 的输出时可取单位球赤道 <span class="tex">\gamma(t)=(\cos t,\sin t,0)</span>。速度场 <span class="tex">V=\gamma^\prime</span> 的普通导数是 <span class="tex">-\gamma</span>，它完全沿法向。代入 <span class="tex">V^\prime-(V^\prime\cdot\gamma)\gamma</span> 得零，这才是沿赤道的协变导数。</p>
 <p>接着运行这个交互图：</p>
 <pre><code class="language-wolfram">Manipulate[
  Module[{rules, p, y, ordinary, covariant, perpendicular},
@@ -505,6 +597,7 @@ FullSimplify[
 <div class="tex">\nabla_{\partial/\partial v}Y
 =-\frac{\sqrt3}{4}\frac{\partial}{\partial u}.</div>
 <p>这也说明符号上的区别：<span class="tex">\nabla Y</span> 仍保留一个“沿哪个方向求导”的输入位置；写成 <span class="tex">\nabla_{\partial/\partial v}Y</span>，才是给这个位置指定方向后得到的向量场。<code>Manipulate</code> 的滑块和 <code>Graphics3D</code> 的箭头会让这个方向变化可见。</p>
+<p>按 <a href="https://reference.wolfram.com/language/ref/Arrow.html"><code>Arrow</code></a> 的参数约定，基点为 <span class="tex">P</span>、向量为 <span class="tex">V</span> 时，端点应取 <span class="tex">P+\lambda V</span>。例如 <span class="tex">P=(1,0,0)</span>、<span class="tex">V=(0,1,0)</span>、<span class="tex">\lambda=1/2</span>，箭头应指向 <span class="tex">(1,1/2,0)</span>。若直接以 <span class="tex">V</span> 作终点，画出的方向会变成 <span class="tex">V-P</span>。</p>
 <h2>5　三维流形怎样投到屏幕上？</h2>
 <h3>三维流形需要几个参数？</h3>
 <p>具有三个独立实参数的流形在微分几何中通常不再称为“曲面”，而称为：</p>
@@ -771,17 +864,24 @@ S^1\times S^1\times S^1</div>
 <p>第一项具体示例可以从 <span class="tex">S^3</span> 开始：一边播放 <span class="tex">x_4=t</span> 的二维球面切片，一边显示立体投影下的三维测地线。这样才能真正表现“三维流形”，而不只是再画一个普通球壳。</p>
 <p><strong>三维球面。</strong> 第四卷讨论了切片。若直接舍去单位三维球面的第四坐标，像是闭单位球。内部每点 <span class="tex">p</span> 对应 <span class="tex">x_4=\pm\sqrt{1-\|p\|^2}</span> 两个原像，边界上合为一个。可用两种颜色显示两层。若要保留一一对应关系，去掉北极后使用立体投影 <span class="tex">p=(x_1,x_2,x_3)/(1-x_4)</span>，其逆为</p>
 <div class="tex">p\longmapsto\left(\frac{2p}{1+\|p\|^2},\frac{\|p\|^2-1}{1+\|p\|^2}\right).</div>
+<p><strong>把逆公式从直线和球面的交点算出来。</strong> 在 <span class="tex">\mathbb R^4</span> 中把北极写成 <span class="tex">N=(0,0,0,1)</span>，把显示用的三维坐标 <span class="tex">p</span> 看成赤道超平面内的 <span class="tex">(p,0)</span>。连接两点，直线为 <span class="tex">(\lambda p,1-\lambda)</span>。代入单位球面方程，</p>
+<div class="tex">\lambda^2\|p\|^2+(1-\lambda)^2=1
+\iff \lambda\big((1+\|p\|^2)\lambda-2\big)=0.</div>
+<p>零根给出北极，取另一个根便得到上面的逆映射。检查三个位置，<span class="tex">p=0</span> 对应南极，<span class="tex">\|p\|=1</span> 对应赤道，<span class="tex">\|p\|\to\infty</span> 时前三个分量都趋于零，最后一个分量趋于 <span class="tex">1</span>。用有限窗口显示时，总会有一块北极附近的区域在窗口以外。</p>
+<p><strong>同一张切片在两种投影里有多大？</strong> 固定 <span class="tex">x_4=t</span>，<span class="tex">-1&lt;t&lt;1</span>。舍去第四坐标得到半径 <span class="tex">\sqrt{1-t^2}</span>。立体投影又除以 <span class="tex">1-t</span>，半径变为</p>
+<div class="tex">\rho(t)=\sqrt{\frac{1+t}{1-t}}.</div>
+<p>取 <span class="tex">t=\pm3/5</span>，前者都得到半径 <span class="tex">4/5</span>，后者分别得到 <span class="tex">2</span> 和 <span class="tex">1/2</span>。所以两层重叠来自投影公式，不能据此判断原流形有自交。若沿过北极的大圆 <span class="tex">(\sin s,0,0,\cos s)</span> 运动，像为 <span class="tex">(\cot(s/2),0,0)</span>。屏幕上两头无界的直线，加回北极才恢复原来的闭合大圆。</p>
 <p>前一种画法丢失层的区别，后一种把接近北极的区域送得很远。切片、投影和坐标图回答的是三个不同的观察问题。</p>
 <h2>6　从 CAD 操作还原几何问题</h2>
-<p><strong>多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
 <h3>在指定位置求多段线的切向</h3>
+<p><strong>多段线方向。</strong> 若曲线按弧长参数化，距离 <span class="tex">s</span> 对应的单位切向量为 <span class="tex">\gamma'(s)</span>。一般参数下用 <span class="tex">\gamma'(t)/\|\gamma'(t)\|</span>。折角处需约定取前段或后段的单侧切向。起点 <span class="tex">P</span> 和方向 <span class="tex">v\ne0</span> 确定 <span class="tex">P+tv</span>，取 <span class="tex">t\ge0</span> 得射线，取所有实数得无限直线。</p>
 <p>在 AutoCAD .NET API 中，如果你想在 <strong>Polyline</strong> 上某个指定距离处获取方向向量（切向向量），可以通过 <strong><code>GetPointAtDist</code></strong> 和 <strong><code>GetFirstDerivative</code></strong> / <strong><code>GetSegmentType</code></strong> 的组合来实现。下面我给你详细说明：</p>
 <h4>1️⃣ 基本思路</h4>
 <ul>
 <li><strong>Polyline</strong> 可以是直线段和圆弧段的组合。</li>
 <li>对于任意距离 <code>d</code>：<ol>
 <li>先用 <code>GetPointAtDist(d)</code> 获取点位置。</li>
-<li>再用 <code>GetFirstDerivative</code>（或自己计算切向量）获取方向。</li>
+<li>再用 <code>GetParameterAtDistance(d)</code> 换算曲线参数，传给 <code>GetFirstDerivative</code> 获取方向，也可以自行按线段或圆弧计算。</li>
 </ol>
 </li>
 <li>对于 <strong>ArcSegment</strong> 或 <strong>LineSegment</strong>：<ul>
@@ -790,9 +890,11 @@ S^1\times S^1\times S^1</div>
 </ul>
 </li>
 </ul>
+<p><strong>距离和曲线参数怎样衔接？</strong> 取参数曲线 <span class="tex">c(t)=(3t,4t,0)</span>，<span class="tex">0\le t\le1</span>。速度的模是 <span class="tex">5</span>，走到距离 <span class="tex">2</span> 时对应 <span class="tex">t=2/5</span>，直接把 <span class="tex">2</span> 当参数甚至超出了定义域。多段线中各段长度通常不同，也不能靠一个全局比例换算。用距离取点时可以直接读位置。用数值参数求导时，先按 <a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-ManagedRefGuide/files/OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_Curve_GetParameterAtDistance_double.html">Autodesk 的距离换算说明</a>取得该位置的参数，再取<a href="https://help.autodesk.com/view/OARX/2026/ENU/?guid=OARX-RefGuide-AcDbCurve__getFirstDeriv_double_AcGeVector3d__const">该参数处的一阶导数</a>。下面的归一化步骤用于切向唯一且导数非零的常规位置。恰好落在折角时，需先按后面的单侧规则选段。</p>
 <h4>2️⃣ 示例代码（C#）</h4>
 <pre><code class="language-csharp">using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
+using Autodesk.AutoCAD.EditorInput;
 using Autodesk.AutoCAD.Geometry;
 using Autodesk.AutoCAD.Runtime;
 
@@ -831,8 +933,15 @@ public class PolylineUtils
             // 获取点
             Point3d pointOnPline = pline.GetPointAtDist(dist);
 
-            // 获取切向量
-            Vector3d tangent = pline.GetFirstDerivative(dist).GetNormal();
+            // 有向弧长先换成曲线参数，再求导
+            double parameter = pline.GetParameterAtDistance(dist);
+            Vector3d velocity = pline.GetFirstDerivative(parameter);
+            if (velocity.Length &lt;= Tolerance.Global.EqualVector)
+            {
+                ed.WriteMessage(&quot;\n当前位置导数太小，需检查零长段或改用单侧切向。&quot;);
+                return;
+            }
+            Vector3d tangent = velocity.GetNormal();
 
             ed.WriteMessage($&quot;\n点坐标: {pointOnPline}&quot;);
             ed.WriteMessage($&quot;\n方向向量: {tangent}&quot;);
@@ -855,7 +964,11 @@ public class PolylineUtils
 <td>返回沿 Polyline 指定距离的点（从起点开始累积长度）</td>
 </tr>
 <tr>
-<td><code>GetFirstDerivative(double dist)</code></td>
+<td><code>GetParameterAtDistance(double dist)</code></td>
+<td>从起点的累计距离换到该位置的曲线参数</td>
+</tr>
+<tr>
+<td><code>GetFirstDerivative(double parameter)</code></td>
 <td>返回切向量（未归一化，需要 <code>.GetNormal()</code>）</td>
 </tr>
 <tr>
@@ -878,6 +991,14 @@ public class PolylineUtils
 </ul>
 </li>
 </ol>
+<p><strong>在接点恰好取得一个距离，方向该取哪边？</strong> 取依次连结 <span class="tex">(0,0),(3,0),(3,4)</span> 的折线，按弧长写为</p>
+<div class="tex">\gamma(s)=
+\begin{cases}
+(s,0),&amp;0\le s\le3,\\
+(3,s-3),&amp;3\le s\le7.
+\end{cases}</div>
+<p>求 <span class="tex">s=3</span> 的位置时两式都给 <span class="tex">(3,0)</span>。但从小的一侧求导得到 <span class="tex">(1,0)</span>，另一侧得到 <span class="tex">(0,1)</span>。若要把已走过的段延长，取前一侧。若要从接点沿下一段前进，就取后一侧。取单位角平分向量会得到第三条方向，在标注时可能有用，却不再是任一段的切向。</p>
+<p>换参数也值得检验。令 <span class="tex">s=t^2</span>，在 <span class="tex">0&lt;t&lt;\sqrt3</span> 时速度为 <span class="tex">(2t,0)</span>，归一化后仍是 <span class="tex">(1,0)</span>。在 <span class="tex">t=0</span> 时直接除以模长会除以零，即使几何折线的第一段完全笔直。实现时要区分参数速度退化、重复顶点造成的零长段、真实折角三种情况。</p>
 <h3>把切向延长成射线</h3>
 <p>在 AutoCAD .NET API 中，绘制 <strong>射线（Ray）</strong> 是很直接的。射线从一个点开始，沿一个方向无限延伸。下面我给你整理了详细步骤和示例代码。  </p>
 <h4>1️⃣ 射线对象简介</h4>
@@ -964,6 +1085,8 @@ public class RayExample
 <li>第二次点击选择方向点，射线会沿着向量方向无限延伸。</li>
 <li>方向向量必须归一化，否则会报错。</li>
 </ol>
+<p><strong>能否让射线沿多段线自动出发？</strong> 取曲线上一点 <span class="tex">P</span> 和同一参数处的非零导数 <span class="tex">v</span>，令 <span class="tex">T=v/\|v\|</span>。在 <a href="https://help.autodesk.com/cloudhelp/2026/ENU/OARX-ManagedRefGuide/files/OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_Ray.html">AutoCAD 的 <code>Ray</code> 对象</a> 里把 <code>BasePoint</code> 设为 <span class="tex">P</span>、<a href="https://help.autodesk.com/view/OARX/2027/ENU/?guid=OARX-ManagedRefGuide-Autodesk_AutoCAD_DatabaseServices_Ray_UnitDir"><code>UnitDir</code></a> 设为 <span class="tex">T</span>，就得到 <span class="tex">P+\lambda T</span>，其中 <span class="tex">\lambda\ge0</span>。</p>
+<p>例如 <span class="tex">P=(2,1,0)</span>、<span class="tex">v=(3,4,0)</span>，射线上走 <span class="tex">5</span> 个单位应到 <span class="tex">(5,5,0)</span>。反向延伸就用 <span class="tex">-T</span>。若速度接近零，先停下检查参数。若恰在折角处，先约定采用入段还是出段的单侧切向，再做归一化。</p>
 <h3>去掉参数下界得到无限直线</h3>
 <p>在 AutoCAD .NET 中，<strong>Xline（Construction Line，构造线）</strong> 和 <strong>Ray（射线）</strong> 很类似，但 Xline 可以沿两个方向无限延伸。下面我给你详细讲解构造方法。  </p>
 <h4>1️⃣ Xline 对象简介</h4>
@@ -1071,7 +1194,6 @@ public class XlineExample
 <li>如果你希望从 Polyline 某点生成沿切线方向的 Xline，可以把之前计算的切向量直接赋值给 <code>UnitDir</code>。</li>
 </ul>
 <hr>
-<p><strong>鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
 <h3>模型中的面选择与深度判断</h3>
 <p>使用 <strong>ODA Visualize SDK</strong>，它支持鼠标选择实体，也支持选择网格或 shell 中的面。关键是先把选择层级设到几何或子几何；默认设置通常只会选中整个实体。ODA 官方给出的设置示例是：</p>
 <pre><code class="language-cpp">OdTvModelPtr model = modelId.openObject(OdTv::kForWrite);
@@ -1080,6 +1202,7 @@ OdTvSelectabilityDef selectability;
 selectability.setGeometries(true);
 model-&gt;setSelectability(selectability);
 </code></pre>
+<p>对照 <a href="https://www.opendesign.com/faq/question/how-pick-out-geometry-which-makes-entities-and-highlight-them-and-not-whole-entity">ODA 的选择层级示例</a>。上面几行演示打开几何层的入口。要区分同一个壳上的两张面，还应检查当前版本的子几何设置，并在返回路径中保留子几何编号。</p>
 <p>但**“能选面”和“保证选到鼠标下最上面的面”是两个条件**。后一个条件应定义为：从当前相机穿过鼠标位置发出一条射线，在所有合格的面交点中，取沿射线距离相机最近的交点。不能仅凭选择结果的迭代顺序，或面的世界坐标 <span class="tex">z</span> 值来判断前后。</p>
 <p>实现时建议按这个顺序检查：</p>
 <ol>
@@ -1088,12 +1211,19 @@ model-&gt;setSelectability(selectability);
 <li>将返回的子几何标识映射回模型中的面。若还要编辑精确的 B-rep 面，需确认这个标识能映射到原始拓扑面；显示用的三角片面未必等于 B-rep 面。</li>
 </ol>
 <p>如果你用的是 <strong>ODA Drawings SDK</strong> 处理 DWG，入口则是 <code>OdDbSelectionSet::select(...)</code>，其中有子实体选择模式参数；具体怎样取到三维实体的面，还取决于实体类型和视图设置。</p>
+<p><a href="https://cloud.opendesign.com/docs/drawingapi/classes/Module.OdDbSelectionSet.html">ODA 的选择集接口</a>列出了取子实体路径的操作。该页展示的是 DrawingWeb 绑定。核对本地 C++ 重载时，要把实体标识和该实体内部的子路径分别对应起来，不能照抄另一种语言的参数顺序。</p>
 <h3>独立网格没有数据库实体时怎样拾取？</h3>
+<p><strong>鼠标拾取网格面。</strong> 从像素向场景发出射线 <span class="tex">o+td</span>，将各候选三角形统一到同一坐标系，解 <span class="tex">o+td=A+u(B-A)+v(C-A)</span>。保留 <span class="tex">u,v\ge0,\ u+v\le1</span> 以及裁剪范围内的正向交点。取最小有效深度并返回面索引。世界坐标最高的面可能被遮挡。重叠面、共享边和透明面需要单独指定选择规则。</p>
 <p>要把 <strong>DWG 数据库对象的选择</strong>和<strong>独立网格的面拾取</strong>分开。<code>OdDbSelectionSet</code> 不适合拿来选择一个未放入 DWG 数据库的网格面。</p>
 <p>如果你的网格放在 <strong>ODA Visualize SDK</strong> 的模型中，可以走它自己的选择接口，不需要 <code>OdDb</code>：把网格作为 Visualize 的几何对象显示，开启几何／子几何层级的可选择性，再从鼠标位置做面级选择。ODA 明确支持选中网格或 shell 内部的面；默认可选择性通常只到整个实体，因此这一步需要配置。</p>
+<p><a href="https://www.opendesign.com/blog/2019/january/oda-releases-visualize-sdk-20192">ODA 的 Visualize 说明</a>明确提到网格与壳内的面。做一个两层测试，把两张三角形放在同一条视线上，射线参数分别为 <span class="tex">2</span> 和 <span class="tex">5</span>。交换它们的录入顺序，若两面均可选且没有额外的遮挡限制，最近命中仍应是 <span class="tex">2</span>。</p>
 <p>如果你手里只是一个<strong>顶点数组＋三角形索引数组</strong>，没有放进 Visualize 的可选择模型，那么最直接、也最容易保证“选到上面的面”的办法是自行做射线拾取：</p>
 <div class="tex">\mathbf r(t)=\mathbf o+t\mathbf d,\qquad t&gt;0.</div>
 <p>从鼠标位置生成视线射线，对网格各三角形求交，取 <strong><span class="tex">t</span> 最小</strong>的交点，返回对应的三角形索引。这里的“上面”指从当前相机看最靠前，与世界坐标的 <span class="tex">z</span> 值无关。若一个逻辑面由多个三角形组成，再用“三角形索引 → 逻辑面 ID”的映射返回你要的面。</p>
+<p><strong>算一个两个面重叠的例子。</strong> 取视线 <span class="tex">\mathbf o=(1/4,1/4,5)</span>、<span class="tex">\mathbf d=(0,0,-2)</span>，三角形顶点为 <span class="tex">A=(0,0,h),B=(1,0,h),C=(0,1,h)</span>。把交点从两侧各写一次，</p>
+<div class="tex">\mathbf o+t\mathbf d=A+u(B-A)+v(C-A).</div>
+<p>前两行给 <span class="tex">u=v=1/4</span>，第三行给 <span class="tex">t=(5-h)/2</span>。重心权重为 <span class="tex">(1/2,1/4,1/4)</span>，都非负，交点在三角形内。若两个候选面高度分别为 <span class="tex">1</span> 和 <span class="tex">3</span>，就得到 <span class="tex">t=2</span> 和 <span class="tex">t=1</span>，选后者。若另有一面位于 <span class="tex">h=7</span>，它给出负参数，必须先排除。这里 <span class="tex">t=1</span> 对应的实际距离是 <span class="tex">2</span>，只有方向单位化后参数才等于距离。</p>
+<p>各个面共用同一条射线时，比较正参数就够了。若分别变换到不同的局部坐标系，仿射变换的线性部分应直接作用于方向。逐个局部坐标系再归一化会改变参数尺度，此时应将交点变回同一坐标系再比较。若 <span class="tex">u+v=1</span>，射线打在公共边上，两个三角片可能同时命中，应先检查它们是否属于同一个逻辑面。</p>
 <p>据此可以按网格的存储方式选择拾取方法。</p>
 <div class="table"><table>
 <thead>
@@ -1115,10 +1245,20 @@ model-&gt;setSelectability(selectability);
 <td><code>OdDb</code> 的子实体选择</td>
 </tr>
 </tbody></table></div>
+<h3>裁剪后留下的是哪部分曲面？</h3>
 <p><strong>T 样条孔洞。</strong> 曲面向内凹与参数域有凹边界是两个问题。后者可以建立外环和内环，在有效参数域内约束三角剖分，再映回曲面。裁剪只限制保留范围。若孔边必须通过实测点，还需将相应插值条件加入线性系统，并检查参数域映射是否折叠。</p>
+<p><strong>参数点在孔内时，求值程序为什么仍会返回坐标？</strong> 取 <span class="tex">S(u,v)=(u,v,u^2+v^2)</span>，参数方形 <span class="tex">[-1,1]^2</span> 内去掉 <span class="tex">u^2+v^2&lt;1/4</span>。公式照样能算出 <span class="tex">S(0,0)=(0,0,0)</span>，但它不属于保留的曲面。孔边界的像为 <span class="tex">(\cos t/2,\sin t/2,1/4)</span>。如果孔边实测高度为 <span class="tex">0.30</span>，只删去孔内三角片不能消除 <span class="tex">0.05</span> 的高度差，必须调整几何拟合。</p>
+<p>还可以用线段 <span class="tex">(-0.8,0)</span> 到 <span class="tex">(0.8,0)</span> 检验网格。两个端点都在有效域，连线却穿孔。只检查三角形的三个顶点会留下跨孔的边。边界离散后应把边界段作为剖分约束，并对生成的面做内外分类。</p>
+<h3>长点列怎样按整段误差验收？</h3>
 <p><strong>11 月 1 日、9 日、13 日 · 很长的带噪点列。</strong> 自底向上合并相邻小段时，对合并区间重新正交拟合。以质心为原点，协方差矩阵最小特征值对应的单位特征向量 <span class="tex">n</span> 给出法向。用 <span class="tex">\max_i|n\cdot(P_i-\bar P)|\le\varepsilon</span> 作全段检查，避免只看相邻方向造成逐步漂移。圆弧另外检查半径残差与展开后的极角是否按同一方向变化。相切处圆心到切点的半径应垂直直线。最大偏差对离群点敏感，若允许异常点，应明确记录被剔除的点。</p>
+<p><strong>为什么最小特征值方向是法向？</strong> 给定单位法向 <span class="tex">n</span>，直线写作 <span class="tex">n\cdot P=c</span>。固定 <span class="tex">n</span> 后对 <span class="tex">\sum_i(n\cdot P_i-c)^2</span> 关于 <span class="tex">c</span> 求导，最优值为 <span class="tex">c=n\cdot\bar P</span>。再令</p>
+<div class="tex">C=\frac1N\sum_i(P_i-\bar P)(P_i-\bar P)^{\mathsf T}.</div>
+<p>平均正交距离平方正好是 <span class="tex">n^{\mathsf T}Cn</span>。把 <span class="tex">n</span> 在两条正交单位特征向量上展开为 <span class="tex">a e_1+b e_2</span>，结果为 <span class="tex">\lambda_1a^2+\lambda_2b^2</span>，其中 <span class="tex">a^2+b^2=1</span>。若 <span class="tex">\lambda_1&lt;\lambda_2</span>，最小值在 <span class="tex">b=0</span> 时取得。若两者相等，所有方向一样好，算法输出的某一个法向没有唯一的几何意义。</p>
+<p>合并长点段时可累计 <span class="tex">N</span>、<span class="tex">\sum P_i</span>、<span class="tex">\sum P_iP_i^{\mathsf T}</span> 来快速更新 <span class="tex">C</span>。若世界坐标很大而点间距很小，先减去一个附近的固定原点能减少大数相减的误差。这些统计量给出平方和，仍不能直接推出最大偏差满足公差，接受合并前还需要检查原始点。</p>
 <h2>7　任意距离外推时，精度如何变化？</h2>
 <p><strong>将半个点距推广至 <span class="tex">kd</span>。</strong> 对单个坐标，设 <span class="tex">Y_i=a+bi+\varepsilon_i</span>，序号 <span class="tex">0\le i&lt;N</span> 已知，误差独立、零均值、方差 <span class="tex">\sigma^2</span>。拟合值为</p>
+<div class="tex">\hat Y_*=\bar Y+(i_*-\bar i)\frac{\sum(i-\bar i)Y_i}{\sum(i-\bar i)^2}.</div>
+<p>这里取 <span class="tex">N\ge2</span>、<span class="tex">d&gt;0</span>，<span class="tex">\bar i</span> 是样本序号的平均数，<span class="tex">\bar Y</span> 是观测值的平均数。最后一个样本在 <span class="tex">N-1</span>，所以向外走 <span class="tex">k</span> 个点距应代入 <span class="tex">i_*=N-1+k</span>。先看 <span class="tex">k=1/2</span>，再将结果推广到任意 <span class="tex">k\ge0</span>。</p>
 <h3>从等距采样推导外推的方差</h3>
 <p>设这 <span class="tex">N</span> 个点的间距均为 <span class="tex">d</span>，每个点的测量误差相互独立、无偏，且具有相同的中误差（标准差）<span class="tex">\sigma</span>。</p>
 <p>假设各点沿直线的里程已知，采用最小二乘法拟合坐标，然后从最后一个拟合点向外延伸 <span class="tex">\frac d2</span>。</p>
@@ -1128,6 +1268,14 @@ model-&gt;setSelectability(selectability);
 }</div>
 <p>当 <span class="tex">N</span> 比较大时，可以近似为</p>
 <div class="tex">\boxed{\sigma_P\approx\frac{2\sigma}{\sqrt N}}</div>
+<p><strong>把外推点写成测量值的加权和。</strong> 前面用里程序号 <span class="tex">i</span> 表示自变量，后面也会用物理位置 <span class="tex">x_i=id</span>。令 <span class="tex">\bar i=(N-1)/2</span>，<span class="tex">S_{ii}=\sum_{i=0}^{N-1}(i-\bar i)^2</span>，把拟合式中每个 <span class="tex">Y_i</span> 的系数单独收出来，</p>
+<div class="tex">w_i=\frac1N+\frac{(i_*-\bar i)(i-\bar i)}{S_{ii}},\qquad
+\hat Y_*=\sum_{i=0}^{N-1}w_iY_i.</div>
+<p>先核对常数和直线。因为 <span class="tex">\sum(i-\bar i)=0</span>，所以 <span class="tex">\sum w_i=1</span>。又因为 <span class="tex">\sum i(i-\bar i)=S_{ii}</span>，所以 <span class="tex">\sum i w_i=i_*</span>。于是没有噪声时 <span class="tex">\sum w_i(a+bi)=a+bi_*</span>，任意一条直线都能精确恢复。若目标超过最后一个点，非负权重的加权平均决不可能超过 <span class="tex">N-1</span>，因此一定有负权重。</p>
+<p>取 <span class="tex">N=3,k=1/2</span>，此时 <span class="tex">\bar i=1</span>、<span class="tex">i_*=2.5</span>、<span class="tex">S_{ii}=2</span>。三个权重依次为 <span class="tex">-5/12,4/12,13/12</span>。独立同方差时得到</p>
+<div class="tex">\operatorname{Var}(\hat Y_*)=\sigma^2\frac{25+16+169}{144}
+=\frac{35}{24}\sigma^2.</div>
+<p>开平方得到约 <span class="tex">1.2076\sigma</span>。独立噪声贡献的是平方和，所以负权重也会增加方差。若已知完整协方差矩阵 <span class="tex">\Sigma</span>，同一估计量的方差应计算为 <span class="tex">w^{\mathsf T}\Sigma w</span>。例如所有观测都有同一个随机平移 <span class="tex">C</span>，该项的系数就是 <span class="tex">\sum w_i=1</span>，多取点无法消除它。</p>
 <h4>不同点数对应的外推精度</h4>
 <p>假设每个点的测量中误差为 <span class="tex">1</span>。</p>
 <div class="table"><table>
@@ -1260,9 +1408,12 @@ model-&gt;setSelectability(selectability);
 }</div>
 <p>值得注意的是，<strong>间距 <span class="tex">d</span> 被消掉了</strong>。因为间距增大虽然提高了方向估计的精度，但外推距离也同比例增大了。</p>
 <h4>推广到任意外推距离</h4>
-<p>如果向外延伸 <span class="tex">kd</span>，那么可以得到更一般的公式：</p>
+<p>如果向外延伸 <span class="tex">kd</span>，就把 <span class="tex">i_*=N-1+k</span> 代入序号表示的拟合式。平均值 <span class="tex">\bar Y</span> 与斜率修正项的协方差为零，因为</p>
+<div class="tex">\operatorname{Cov}\left(\bar Y,\sum_i(i-\bar i)Y_i\right)
+=\frac{\sigma^2}{N}\sum_i(i-\bar i)=0.</div>
+<p>因此两项方差可以相加。用 <span class="tex">i_*-\bar i=(N-1+2k)/2</span> 和 <span class="tex">S_{ii}=N(N^2-1)/12</span>，得到拟合位置的标准差</p>
 <div class="tex">\boxed{
-\sigma_P
+\sigma_P=\sigma_*
 =
 \sigma\sqrt{
 \frac1N+
@@ -1309,6 +1460,10 @@ model-&gt;setSelectability(selectability);
 <td align="right"><span class="tex">1.0927\sigma</span></td>
 </tr>
 </tbody></table></div>
+<h5>用点距表示结果并核对特例</h5>
+<p>先用两个点独立验算。<span class="tex">N=2</span> 时拟合直线恰好经过两点，外推半个点距得到 <span class="tex">\hat Y_*=Y_1+(Y_1-Y_0)/2</span>。两个权重是 <span class="tex">-1/2,3/2</span>，因此标准差倍率是 <span class="tex">\sqrt{1/4+9/4}=\sqrt{5/2}\approx1.5811</span>，与第一张表的第一行一致。</p>
+<p>再取 <span class="tex">N=10</span>，<span class="tex">S_{ii}=82.5</span>。从中心数起，末端、外推半个点距和一个点距的位置依次相距 <span class="tex">4.5,5,5.5</span> 个点距。用中心距离 <span class="tex">h</span> 直接算 <span class="tex">\sqrt{1/10+h^2/82.5}</span>，得到 <span class="tex">0.5878,0.6348,0.6831</span>，与上表对应的三行一致。两张表都包含的半个点距给出同一个 <span class="tex">0.6348</span>。</p>
+<p>固定 <span class="tex">k</span> 时，根号内两项分别以 <span class="tex">1/N</span> 与 <span class="tex">3/N</span> 为首项，所以大样本近似为 <span class="tex">2\sigma/\sqrt N</span>。还要看预测目标。若要预测一次新的独立观测 <span class="tex">Y_*^{\rm new}</span>，新噪声本身也会波动，误差方差变成 <span class="tex">\operatorname{Var}(Y_*^{\rm new}-\hat Y_*)=\sigma^2+\sigma_P^2</span>。</p>
 <h4>对于实际二维坐标测量，需要注意</h4>
 <p>如果你测量的是二维坐标</p>
 <div class="tex">P_i=(X_i,Y_i)</div>
@@ -1318,50 +1473,18 @@ model-&gt;setSelectability(selectability);
 <p>外推点为</p>
 <div class="tex">\hat{\mathbf P}_P=\hat{\mathbf A}
 +\left(N-\frac12\right)\hat{\mathbf B}</div>
-<p>这种方式下，上述误差公式对两个坐标分量分别精确成立，对点位中误差也具有相同的放大系数。这里没有额外强制 <span class="tex">\|\mathbf B\|=d</span>。</p>
+<p>这种方式下，上述误差公式对两个坐标分量分别精确成立，若各点误差向量相互独立且具有同一协方差矩阵 <span class="tex">C</span>，同一线性组合的协方差为 <span class="tex">(\sum_i w_i^2)C</span>。取迹再开平方可知，二维点位均方根误差也具有表中相同的放大系数。这里没有额外强制 <span class="tex">\|\mathbf B\|=d</span>。</p>
+<p><strong>把问题换成固定外推长度会怎样？</strong> 设希望向外延伸的物理距离是 <span class="tex">L</span>，则 <span class="tex">k=L/d</span>。固定 <span class="tex">L</span> 而减小采样间隔，<span class="tex">k</span> 会增大，所以前面说的间距消掉只适用于固定点距倍数的比较。例如取 <span class="tex">N=10</span>、<span class="tex">L=1</span> 米，<span class="tex">d=1</span> 米时取 <span class="tex">k=1</span>，倍率约 <span class="tex">0.6831</span>。若 <span class="tex">d=0.2</span> 米，则 <span class="tex">k=5</span>，倍率约 <span class="tex">1.0927</span>。第二条基线只长 <span class="tex">1.8</span> 米，同样大小的坐标噪声会造成更大的方向不确定性。</p>
 <p><strong>方式二：采用正交最小二乘法（TLS、PCA）拟合直线，然后将最后一个实测点投影到拟合直线上，再延伸固定距离 <span class="tex">d/2</span>。</strong></p>
-<p>这种情况下，在测量误差相对间距很小时，若每个坐标的中误差均为 <span class="tex">\sigma</span>，一阶近似为</p>
+<p>沿单位方向外推需要对拟合方向归一化，不能直接套用前面的线性组合公式。在测量误差相对间距很小时，若每个坐标的中误差均为 <span class="tex">\sigma</span>，一阶近似为</p>
 <div class="tex">\begin{cases}
 \displaystyle \sigma_{\perp}
 \approx\sigma\sqrt{\frac{4N^2-1}{N(N^2-1)}}\\[8pt]
 \displaystyle \sigma_{\parallel}\approx\sigma
 \end{cases}</div>
 <p>即横向精度随点数增加而提高，纵向精度仍然受最后一个实测点的影响。</p>
+<p>为什么纵向还留下最后一点的误差？把真实直线放在水平轴，写实测点为 <span class="tex">(id+u_i,v_i)</span>。误差相对点距小时，拟合线的转角 <span class="tex">\delta</span> 很小，单位方向为 <span class="tex">(1,\delta)</span> 加二阶项。将末点正交投影到拟合线上，所需法向位移本身就是一阶小量，它的横坐标分量还要乘一次转角，故只在二阶才影响沿线位置。再沿单位方向前进 <span class="tex">d/2</span>，水平增量为 <span class="tex">(d/2)\cos\delta</span>，与 <span class="tex">d/2</span> 也只差二阶量。所以一阶纵向误差仍是 <span class="tex">u_{N-1}</span>。横向增量却有 <span class="tex">(d/2)\delta</span>，要把拟合线截距与斜率一并计入。这个近似以真实点列共线、方向可稳定辨认、噪声相对跨度小为前提。</p>
 <p><strong>因此，如果你是在做之前提到的多段线识别、直线段提取及延伸，并且主要关心外推点偏离真实直线的距离，那么直接使用本文的横向误差公式即可。</strong></p>
-<h3>用点距表示结果并核对特例</h3>
-<div class="tex">\hat Y_*=\bar Y+(i_*-\bar i)\frac{\sum(i-\bar i)Y_i}{\sum(i-\bar i)^2}.</div>
-<p>两项协方差为零，因为 <span class="tex">\sum(i-\bar i)=0</span>。代入 <span class="tex">i_*=N-1+k</span> 和 <span class="tex">\sum(i-\bar i)^2=N(N^2-1)/12</span> 得</p>
-<div class="tex">\sigma_*=\sigma\sqrt{\frac1N+\frac{3(N-1+2k)^2}{N(N^2-1)}}.</div>
-<div class="table"><table>
-<thead>
-<tr>
-<th>点数</th>
-<th>外推点距倍数</th>
-<th>拟合位置标准差与单次测量标准差之比</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>2</td>
-<td>0.5</td>
-<td>1.5811</td>
-</tr>
-<tr>
-<td>10</td>
-<td>0</td>
-<td>0.5878</td>
-</tr>
-<tr>
-<td>10</td>
-<td>0.5</td>
-<td>0.6348</td>
-</tr>
-<tr>
-<td>10</td>
-<td>1</td>
-<td>0.6831</td>
-</tr>
-</tbody></table></div>
-<p>固定 <span class="tex">k</span> 时，大样本近似为 <span class="tex">2\sigma/\sqrt N</span>。若预测一次新的独立观测，方差还要加 <span class="tex">\sigma^2</span>。若给出的是二维点位均方根误差，同一线性组合在各点误差独立且同协方差时仍使用表中倍率。先做正交拟合再沿单位方向延伸固定物理距离会引入方向归一化，不能直接套用。</p>
 <h2>8　把旧问题接回前四卷</h2>
 <div class="table"><table>
 <thead>
@@ -1395,6 +1518,11 @@ model-&gt;setSelectability(selectability);
 <td>第二卷及总目录中的 Lean 文件。历史记录中的形式化结论依赖路径提升和积分等前提，不能据此宣称已在 Lean 中从基础实现整套黎曼曲面理论。</td>
 </tr>
 </tbody></table></div>
+<h3>从“能不能改写”回到表达式树</h3>
+<p>把 <span class="tex">a(b+c)</span> 改成 <span class="tex">ab+ac</span>，先逐项标记运算。若把“加法”解释为正实数的普通乘法，把“乘法”也解释为普通乘法，两者各自都满足结合律。取 <span class="tex">a=2,b=3,c=5</span>，左边按这套解释得到 <span class="tex">2(3\cdot5)=30</span>，右边得到 <span class="tex">(2\cdot3)(2\cdot5)=60</span>。所以两条结合律即使同时成立，也给不出分配律。若把表达式解释到多项式环中，还要说明乘法怎样作用在系数上。比如 <span class="tex">(1+2x)(3+x)</span> 的一次项来自下标和为一的两对系数，得到 <span class="tex">1\cdot1+2\cdot3=7</span>。这就是形式序列卷积在一次项上的具体含义。</p>
+<h3>从“走过的路”回到积分和证明</h3>
+<p>把八边形的边按 <span class="tex">a,b,a^{-1},b^{-1},c,d,c^{-1},d^{-1}</span> 依次走完。设 <span class="tex">\omega</span> 是商曲面上的闭一形式，记它沿前两条生成闭路的积分为 <span class="tex">A,B</span>。第一组四边贡献 <span class="tex">A+B-A-B=0</span>，第二组同理。即使没有沿相反方向逐段退回，积分仍然把先后顺序消去了。因而从等式 <span class="tex">\int_\gamma\omega=0</span> 不能倒推 <span class="tex">\gamma</span> 可缩。例如环面上的水平闭路 <span class="tex">(x,y)=(t,0)\bmod\mathbb Z^2</span> 对 <span class="tex">dy</span> 的积分为零，但它提升后的终点与起点相差 <span class="tex">(1,0)</span>。</p>
+<p>把这个检验带到 Abel–Jacobi 映射中，先写出待证的两个对象。<span class="tex">F_*([\gamma])</span> 属于目标基本群，<span class="tex">\oint_\gamma\omega</span> 属于周期格。若没有把闭路类送到提升终点的同构 <span class="tex">\Phi</span>，直接把两者写成等式会跳过一次类型转换。写成 <span class="tex">\Phi(F_*([\gamma]))=\oint_\gamma\omega</span> 后，便可以分别核对提升存在、提升唯一、终点与同伦类相容，以及周期格的定义。阅读形式化代码时，逐项分清哪一步由本文件证明、哪一步由参数提供，才能判断最后的单射结论用了哪些前提。</p>
 <h2>检索边界</h2>
 <p>本轮分 7 个时间批次、8 个主题批次和 6 个专项批次检索。部分时间批次无结果，随后用问题关键词找回了其中一些讨论。2025 年及更早的数学对话未检出。六重覆盖的初始片段被截断，后经专项检索补全，见第 3 节。以上内容是专题整理，无法核对全账户会话数或逐轮还原所有追问。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-genus" ><div class="lab-bar"><strong>MathStudio</strong>

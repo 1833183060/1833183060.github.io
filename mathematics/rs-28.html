@@ -19,6 +19,7 @@
 <p>上一课算出，<span class="tex">y^2=x^5-1</span> 的典范映射就是 <span class="tex">(x,y)\mapsto x</span>。所以，<span class="tex">x</span> 相同的两个点会映到同一个位置。今天用<strong>黎曼–罗赫定理</strong>解释这个现象，并看看什么时候典范映射能把整张曲面嵌入射影空间。</p>
 <h4>1. 什么叫超椭圆曲面？</h4>
 <p>种数 <span class="tex">g\ge2</span> 的紧致黎曼曲面，如果存在一个到黎曼球面的<strong>二重分歧覆盖</strong>，就叫<strong>超椭圆曲面</strong>。我们熟悉的 <span class="tex">y^2=x^5-1</span> 就是例子，因为投影到 <span class="tex">x</span> 球面后，通常一个 <span class="tex">x</span> 有两个原像。</p>
+<p><a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=109">McMullen 定理 13.1</a> 中的二重映射要求目标是球面。仅仅在曲面上找到了一个二阶自同构，还得检查商曲面的种数是否为零。</p>
 <p>从函数的角度看，<strong>二重覆盖就是一个总极点阶数为 <span class="tex">2</span> 的亚纯函数</strong>。比如这条曲线上的 <span class="tex">x</span>，只在无穷远点 <span class="tex">O</span> 有一个二阶极点，所以它给出的球面映射次数就是 <span class="tex">2</span>。</p>
 <h4>2. 黎曼–罗赫怎样判断两个点会不会合并？</h4>
 <p>给定两个不同的点 <span class="tex">P,Q</span>。典范映射在一点记录的是<strong>所有全纯 <span class="tex">1</span>-形式在该点取值的比例</strong>。所以，<span class="tex">P,Q</span> 的像相同，恰好意味着：<strong>在 <span class="tex">P</span> 消失的那些形式，和在 <span class="tex">Q</span> 消失的那些形式，是同一批。</strong></p>
@@ -27,7 +28,9 @@
 <p>对 <span class="tex">P+Q</span> 用黎曼–罗赫，</p>
 <div class="tex">\ell(K-P-Q)=g-3+\ell(P+Q).</div>
 <p>所以，<strong>两个点被合并，恰好对应 <span class="tex">\ell(P+Q)=2</span></strong>。这意味着除了常数，还有一个非常数函数，只允许在 <span class="tex">P,Q</span> 各有一阶极点。它给出的就是一个到球面的二重覆盖。</p>
+<p>为什么这里的次数恰好是二？极点总阶数至多为二，函数非常值排除了零次。若是一次，曲面就与球面双全纯，和 <span class="tex">g\ge2</span> 矛盾。参见 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=110">典范线性系的分点判据</a>。</p>
 <p>同样，用 <span class="tex">2P</span> 可以检查典范映射在 <span class="tex">P</span> 的导数是否为零。综合这两个检查，<strong>非超椭圆曲面的典范映射既能区分不同的点，又在每一点保留切方向，因此是一个嵌入。</strong> </p>
+<p><a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=110">McMullen 定理 13.1 的证明</a>将 <span class="tex">P+Q</span> 和 <span class="tex">2P</span> 一起处理。在局部参数下模掉 <span class="tex">t^2</span>，剩下的常数项和一次项分别记录取值与一阶变化。它们能独立指定，正是这里所需的两个条件。</p>
 <h4>3. 看两条种数都为 <span class="tex">3</span> 的曲线</h4>
 <div class="table"><table>
 <thead>
@@ -46,6 +49,7 @@
 </tr>
 </tbody></table></div>
 <p>这两个例子的目标都是 <span class="tex">\mathbb{CP}^2</span>。判断典范映射能否区分曲面上的点，关键要看<strong>曲面上是否存在一个次数为 <span class="tex">2</span> 的球面映射</strong>。</p>
+<p>对照 <a href="https://people.math.harvard.edu/~ctm/math213b/home/course/course.pdf#page=115">McMullen 第 13 节的种数三分类</a>。在超椭圆情形，典范映射二对一地落到二次曲线上；在非超椭圆情形，它的像是光滑平面四次曲线。前者的 <span class="tex">2\times2</span> 和后者的 <span class="tex">1\times4</span> 都等于 <span class="tex">\deg K=4</span>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-genus" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-genus">双覆盖与分歧计数</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>

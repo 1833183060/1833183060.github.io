@@ -120,6 +120,10 @@ n\longmapsto n+4\mathbb Z.</div>
 <p>这个例子中，<span class="tex">1</span> 和 <span class="tex">5</span> 的像相同，原因正是它们相差的 <span class="tex">4</span> 属于核。</p>
 <p>注意：一般情况下结论是与 <strong><span class="tex">\operatorname{im}f</span></strong> 同构；只有当 <span class="tex">f</span> 满射时，才有</p>
 <div class="tex">M/\ker f\cong P.</div>
+<p><strong>如果把值域写大了，定理还能直接用吗？</strong> 取 <span class="tex">f:\mathbb Z^2\to\mathbb Z</span>，<span class="tex">f(a,b)=4a+6b</span>。解 <span class="tex">2a=-3b</span> 得 <span class="tex">(a,b)=(3t,-2t)</span>，故核由 <span class="tex">(3,-2)</span> 生成。所有输出是偶数，而 <span class="tex">f(-1,1)=2</span>，故像恰为 <span class="tex">2\mathbb Z</span>。于是</p>
+<div class="tex">\mathbb Z^2/\mathbb Z(3,-2)\longrightarrow2\mathbb Z,\qquad
+[(a,b)]\longmapsto4a+6b</div>
+<p>为同构。反向把 <span class="tex">2m</span> 送到 <span class="tex">[(-m,m)]</span>。若另选使函数值为二的原像 <span class="tex">(2,-1)</span>，它与 <span class="tex">(-1,1)</span> 相差 <span class="tex">(3,-2)</span>，在商模里得到相同的类。虽然 <span class="tex">2\mathbb Z</span> 与 <span class="tex">\mathbb Z</span> 抽象同构，原映射仍然取不到一。要把这个商写成 <span class="tex">\mathbb Z</span>，还要另作一次除以二的同构。</p>
 <hr>
 <p><strong>第二同构定理说：把 <span class="tex">A+B</span> 中的 <span class="tex">B</span> 除掉，等于把 <span class="tex">A</span> 中的 <span class="tex">A\cap B</span> 除掉。</strong></p>
 <p>设 <span class="tex">A,B</span> 是 <span class="tex">M</span> 的两个子模。它们不必互相包含。</p>
@@ -191,6 +195,7 @@ g(a)=a+B.</div>
 </tr>
 </tbody></table></div>
 <p>两边都有三个元素。但定理比“元素个数相同”更强：上面的对应保持模运算。</p>
+<p>反向怎样从 <span class="tex">2+6\mathbb Z</span> 找回左边的类？要在 <span class="tex">4\mathbb Z</span> 中找一个模六余二的数。<span class="tex">2=8-6</span>，所以选八。若另选负四，二者相差十二，回到左边仍是同一个类。一般地，先把 <span class="tex">z\in A+B</span> 写成 <span class="tex">a+b</span>，再取 <span class="tex">a+(A\cap B)</span>。若还可写成 <span class="tex">a'+b'</span>，则 <span class="tex">a-a'=b'-b\in A\cap B</span>。若把 <span class="tex">z</span> 换成同一 <span class="tex">B</span> 陪集里的另一个代表，只需改动 <span class="tex">b</span>。这就把反向映射可能受影响的两种选择都检查完了。</p>
 <hr>
 <p><strong>第三同构定理说：商模再取商，可以合并成一次取商。</strong></p>
 <p>设</p>
@@ -273,6 +278,7 @@ h(m+N)=m+L.</div>
 </tr>
 </tbody></table></div>
 <p>这就具体展示了为什么“两次取商”最终得到模 <span class="tex">4</span> 的结构。</p>
+<p>若把包含关系颠倒，试写 <span class="tex">m+4\mathbb Z\mapsto m+12\mathbb Z</span>。左边零和四是同一类，右边却是两个不同的类，所以连函数都得不到。判断一个映射能否从 <span class="tex">M</span> 降到 <span class="tex">M/N</span>，可以先问它是否把 <span class="tex">N</span> 全部送到零。通过这个检验以后，再求新映射的核，才知道是否还要取第二次商。</p>
 <hr>
 <p>三个定理的证明其实有同一个方法：<strong>构造一个合适的满同态，再计算它的核。</strong></p>
 <div class="table"><table>
@@ -434,6 +440,7 @@ e_2=(0,1,0,\ldots),\quad\ldots</div>
 <p>这里要特别注意：<strong>直积中的无限序列，本身是一个元素，不需要解释成某个无穷级数的和。</strong> 普通模没有预先定义无穷求和或收敛，所以不能直接把它当作</p>
 <div class="tex">e_1+e_2+e_3+\cdots</div>
 <p>来运算。</p>
+<p>从这两个空间之间的自然包含还能看出唯一性问题。设 <span class="tex">P=\prod_{i\ge1}k</span>、<span class="tex">D=\bigoplus_{i\ge1}k</span>。定义商映射 <span class="tex">q:P\to P/D</span>。对每个坐标轴的嵌入 <span class="tex">\iota_i:k\to P</span> 都有 <span class="tex">q\iota_i=0</span>，但常数列 <span class="tex">(1,1,\ldots)</span> 的像却非零。于是 <span class="tex">q</span> 与零映射在每条坐标轴上一致，在整个 <span class="tex">P</span> 上不同。即便不去讨论无穷和如何收敛，单凭这两个映射也能否定“直积连同自然嵌入就是无限余积”。</p>
 <hr>
 <p><strong>“两个子模的和是直和”，强调的是分解唯一。</strong></p>
 <p>前面我们把多个模组合成一个新模，这叫<strong>外直和</strong>。</p>
@@ -472,6 +479,7 @@ B=\{(0,y):y\in\mathbb R\}.</div>
 <p><strong>三个及以上子模时，仅仅“两两交为零”并不足以保证是直和。</strong> 例如平面中的 <span class="tex">x</span> 轴、<span class="tex">y</span> 轴与直线 <span class="tex">y=x</span>，两两交为零，但</p>
 <div class="tex">(1,1)=(1,0)+(0,1)</div>
 <p>让分解不再唯一。</p>
+<p>把三条线分别参数化为 <span class="tex">(a,0),(0,b),(c,c)</span>，相加得到 <span class="tex">(a+c,b+c)</span>。这个加法映射的核是所有 <span class="tex">(-c,-c,c)</span>，所以恰好有一维的重复表示。一般判据是每个 <span class="tex">M_i</span> 与其余子模之和的交为零。若有一条有限关系 <span class="tex">\sum m_i=0</span>，把第 <span class="tex">i</span> 项移到一边，它就在这个交里，故每项都为零。反过来，一个非零交点立刻给出两种不同分解。</p>
 <hr>
 <p><strong>内直和与外直和，通过一个自然映射联系起来。</strong></p>
 <p>对 <span class="tex">M</span> 的两个子模 <span class="tex">A,B</span>，构造</p>
@@ -703,6 +711,14 @@ g(a,b)
 <li>直积：若 <span class="tex">f_1(5)=10</span>、<span class="tex">f_2(5)=15</span>，那么打包后的 <span class="tex">f(5)</span> 必须是 <strong><span class="tex">(10,15)</span></strong>。</li>
 <li>直和：若 <span class="tex">g_1(2)=4</span>、<span class="tex">g_2(3)=9</span>，那么合并后的 <span class="tex">g(2,3)</span> 必须是 <strong><span class="tex">4+9=13</span></strong>。</li>
 </ul>
+<p><strong>把“唯一”写成两个同态集合之间的双射。</strong> 给定 <span class="tex">R</span>-模 <span class="tex">T</span>，从直积的万有性质得到</p>
+<div class="tex">\operatorname{Hom}_R(T,\prod_i M_i)\longrightarrow
+\prod_i\operatorname{Hom}_R(T,M_i),\qquad f\longmapsto(p_i f)_i .</div>
+<p>右端随意挑一族 <span class="tex">f_i</span>，反向送到 <span class="tex">t\mapsto(f_i(t))_i</span>。先拆开再装回，逐个坐标都没变。先装回再拆开，第 <span class="tex">i</span> 项仍为 <span class="tex">f_i</span>。这里两个方向的复合都是恒等，一个说明分量没有遗漏，另一个说明相同的分量不能装出两种映射。</p>
+<p>对直和则得到</p>
+<div class="tex">\operatorname{Hom}_R(\bigoplus_i M_i,T)\longrightarrow
+\prod_i\operatorname{Hom}_R(M_i,T),\qquad g\longmapsto(g\iota_i)_i .</div>
+<p>右边依旧是直积，因为可以为每个 <span class="tex">i</span> 各指定一个非零规则。有限支撑限制施加在输入 <span class="tex">(m_i)</span> 上，并未要求整族 <span class="tex">g_i</span> 只有有限个非零。比如每条整数轴上都取恒等，一个具体输入 <span class="tex">(2,0,-3,0,\ldots)</span> 只会调用两项，算出 <span class="tex">-1</span>。</p>
 <h2>忘掉元素，用箭头定义积与余积</h2>
 <p>在范畴论中，基本概念叫做<strong>积（product）<strong>和</strong>余积（coproduct）</strong>。</p>
 <p>在模范畴里：</p>
@@ -777,6 +793,7 @@ g(a,b)
 <p>给定所有 <span class="tex">f_i:X\to A_i</span>，唯一可能的 <span class="tex">u</span> 是</p>
 <div class="tex">u(x)=(f_i(x))_{i\in I}.</div>
 <p>但在一般范畴里，未必能谈论这种“元素”。<strong>定义本身只需要对象、态射和复合。</strong></p>
+<p>万有性质怎样决定积本身？假设另一个候选 <span class="tex">Q</span> 带投影 <span class="tex">q_i</span>，原来的积 <span class="tex">P</span> 带投影 <span class="tex">p_i</span>。由 <span class="tex">Q</span> 的性质得到唯一 <span class="tex">u:P\to Q</span> 使 <span class="tex">q_i u=p_i</span>，由 <span class="tex">P</span> 的性质得到唯一 <span class="tex">v:Q\to P</span> 使 <span class="tex">p_i v=q_i</span>。于是 <span class="tex">p_i vu=p_i=p_i\operatorname{id}_P</span>。这次以 <span class="tex">P</span> 自己为测试对象，用唯一性得到 <span class="tex">vu=\operatorname{id}_P</span>。同理 <span class="tex">uv=\operatorname{id}_Q</span>。所以两个候选之间存在唯一保持投影的同构。若忘掉投影，交换两个相等因子的自同构就可能破坏唯一性。</p>
 <hr>
 <p><strong>余积的定义：所有“从各个对象映出”的态射，都能唯一地通过它。</strong></p>
 <p>把积定义中的所有箭头反向，就得到余积。</p>
@@ -910,6 +927,9 @@ p_B:A\oplus B\to B.</div>
 <li>讨论加性范畴中的有限“直和”时，通常指<strong>双积</strong>。</li>
 </ul>
 <p>最后再澄清一种唯一性：万有性质中的 <span class="tex">u,v</span> 是<strong>严格唯一</strong>的；而满足定义的积对象或余积对象，则是<strong>在保持结构态射的唯一同构意义下唯一</strong>的，不要求它们作为具体对象完全相等。</p>
+<p>在有限维向量空间里，用双积的四条箭头就能解释分块矩阵乘法。给 <span class="tex">F:A\oplus B\to C\oplus D</span>，用 <span class="tex">p_C F\iota_B</span> 选出的正是从 <span class="tex">B</span> 到 <span class="tex">C</span> 的右上角块。若后面再复合 <span class="tex">G:C\oplus D\to E</span>，在二者之间插入 <span class="tex">\iota_Cp_C+\iota_Dp_D=1</span>，就有</p>
+<div class="tex">GF\iota_B=(G\iota_C)(p_CF\iota_B)+(G\iota_D)(p_DF\iota_B).</div>
+<p>每一项对应从 <span class="tex">B</span> 出发经过一个中间分量到达 <span class="tex">E</span> 的路径。之所以可以把路径相加，靠的是模同态之间能做加法且复合对加法分配。把这一步搬到一般集合范畴，就缺少了这种加法。</p>
 <h2>换到群等其他范畴，直和仍是余积吗？</h2>
 <p>可以，但要加上一个关键条件：<strong>积和余积在不同范畴中，会表现为不同的具体构造。</strong></p>
 <div class="table"><table>
@@ -1099,22 +1119,14 @@ X\to M\times N,\quad x\mapsto(f(x),g(x)),\\[4pt]
 M\oplus N\to X,\quad(m,n)\mapsto f(m)+g(n).
 \end{array}</div>
 <p>这种同时兼具积和余积、并且两套结构相容的构造，称为<strong>双积</strong>。</p>
-<p>对于<strong>无限个模</strong>，则需要区别：</p>
-<div class="tex">\prod_{i\in I}M_i
-=
-\{(m_i):m_i\in M_i\},</div>
-<p>而</p>
-<div class="tex">\bigoplus_{i\in I}M_i
-=
-\{(m_i):\text{只有有限个 }m_i\neq0\}.</div>
-<p>直和要求有限支撑，正是为了能够对任意一族模同态 <span class="tex">f_i:M_i\to X</span>，定义：</p>
-<div class="tex">u((m_i))=\sum_{i\in I}f_i(m_i).</div>
-<p>右边只有有限个非零项，因此普通模里就能求和。无限直积允许无限多个非零分量，而一般的模没有“任意无限求和”的运算。</p>
+<p>对于无限族，前面坐标轴上的反例指出了双积公式失效的那一步。直和上每个输入只有有限个分量，因此 <span class="tex">u((m_i))=\sum_i f_i(m_i)</span> 总有意义。若改在直积上尝试把各坐标投影再嵌入并求和，常数列会产生无限多个非零项。一般模中没有这种求和运算。</p>
 <p>最后可以用一个问题检查理解：</p>
 <blockquote>
 <p>为什么定义积时使用的是“投影”，定义余积时使用的是“各部分进入整体的映射”？</p>
 </blockquote>
 <p>因为<strong>积要让“到整体的映射”由各个输出分量唯一确定；余积要让“从整体出发的映射”由它在各部分上的作用唯一确定。</strong></p>
+<p><strong>换成群，究竟是哪一步行不通？</strong> 取两个二阶循环群，打算把各自的非单位元分别送到 <span class="tex">S_3</span> 中的 <span class="tex">(12)</span> 和 <span class="tex">(23)</span>。两条同态各自合法。如果它们能从直积 <span class="tex">C_2\times C_2</span> 一起映出，两个像就必须交换，因为两条坐标轴中的元素彼此交换。但按从右往左的置换复合规则，<span class="tex">(12)(23)=(123)</span>，<span class="tex">(23)(12)=(132)</span>。所以直积做不到。</p>
+<p>自由积 <span class="tex">C_2*C_2=\langle a,b\mid a^2=b^2=1\rangle</span> 只规定两个因子内部的关系。沿用上面两种像，对任意交错的字按顺序代入，去掉 <span class="tex">aa</span> 或 <span class="tex">bb</span> 不改变结果，于是得到同态。每个字的像已由两个生成元决定，所以同态唯一。这恰好解释了群范畴里的余积为什么是自由积。</p>
 </article>
    <nav class="turn"><a href="base-change.html"><small>← 上一篇</small>基变换、参数空间与坐标</a><a href="tensor-products.html"><small>下一篇 →</small>张量积的构造</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>

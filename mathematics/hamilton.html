@@ -145,10 +145,24 @@ q^2+p^2=1.</div>
 </tbody></table></div>
 <p>画图时，把这四个点依次标在圆的<strong>右、下、左、上</strong>，就能看到状态点沿顺时针方向走。能量等式给出了它走在<strong>哪条曲线</strong>上，哈密顿方程给出了它沿曲线<strong>朝哪个方向、以多快的速度</strong>走。</p>
 <p>这一讲里的 <span class="tex">H</span> 可以直接从总能量写出。下一讲从更一般的问题开始：<strong>如果给定的是拉格朗日量 <span class="tex">L(q,\dot q)</span>，怎样系统地求出 <span class="tex">p</span> 和 <span class="tex">H(q,p)</span>？</strong> 这一步就是 <strong>Legendre 变换</strong>。</p>
+<h3>用单摆看清楚分离曲线</h3>
+<p>谐振子的正能量轨道都是椭圆。现在让位置变量换成与铅直向下方向的夹角 <span class="tex">q</span>，相差 <span class="tex">2\pi</span> 的角度表示同一个位置。质量为 <span class="tex">m&gt;0</span>、摆长为 <span class="tex">\ell&gt;0</span>，重力加速度大小为 <span class="tex">g&gt;0</span>。取最低点势能为零，动量为 <span class="tex">p=m\ell^2\dot q</span>，则</p>
+<div class="tex">H=\frac{p^2}{2m\ell^2}+mg\ell(1-\cos q),\quad
+\dot q=\frac{p}{m\ell^2},\quad \dot p=-mg\ell\sin q.</div>
+<p>先别解微分方程。给定能量 <span class="tex">E</span>，把 <span class="tex">p</span> 解出来，</p>
+<div class="tex">p=\pm\sqrt{2m\ell^2[E-mg\ell(1-\cos q)]}.</div>
+<p>若 <span class="tex">0&lt;E&lt;2mg\ell</span>，根号里有一段为负，摆到 <span class="tex">q=\pm\arccos(1-E/(mg\ell))</span> 就得折返。若 <span class="tex">E&gt;2mg\ell</span>，动量始终不为零，角度可沿同一方向转完一圈再继续。在圆柱相空间上这两类闭轨道不同，前者能缩到一点，后者绕圆柱一周。</p>
+<p>临界能量 <span class="tex">2mg\ell</span> 时，从下方接近 <span class="tex">q=\pi</span>，有 <span class="tex">\dot q=2\sqrt{g/\ell}\cos(q/2)</span>。令 <span class="tex">u=\pi-q</span>，则 <span class="tex">\dot q</span> 与 <span class="tex">\sqrt{g/\ell}\,u</span> 之比趋于 <span class="tex">1</span>。所需时间与 <span class="tex">\int_0^\delta du/u</span> 一样发散。所以临界轨道无限接近顶点，不能在有限时间走到顶点再穿过去。顶点本身另是一条静止解。分离曲线在图上的相接并不表示解会相交。</p>
 <h2>把前三章串起来的核心例子</h2>
 <p>取一维谐振子，哈密顿量为</p>
 <div class="tex">H(q,p)=\frac{p^2}{2m}+\frac12 kq^2.</div>
 <p>哈密顿方程给出 <span class="tex">\dot q=p/m</span>、<span class="tex">\dot p=-kq</span>。相图把同一个运动画成正能量等值线 <span class="tex">H=E</span> 上的椭圆。泊松括号则把能量守恒写成 <span class="tex">\dot H=\{H,H\}=0</span>。第 6 章会用 <span class="tex">\omega=dq\wedge dp</span> 和 <span class="tex">\iota_{X_H}\omega=dH</span> 推回这两条运动方程，把坐标计算和几何定义接起来。</p>
+<h3>泊松括号怎样描述运动和对称？</h3>
+<p>把一个观测量 <span class="tex">f(q,p,t)</span> 带到轨道上求导。依次代入两条运动方程，得到</p>
+<div class="tex">\frac{df}{dt}=f_t+f_qH_p-f_pH_q=f_t+\{f,H\},\qquad
+\{f,h\}=f_qh_p-f_ph_q.</div>
+<p>依次取 <span class="tex">f=q,p,H</span>，就能核对两个符号以及 <span class="tex">dH/dt=H_t</span>。若弹性系数由外界调成 <span class="tex">k(t)</span>，此时 <span class="tex">\{H,H\}=0</span> 仍成立，但 <span class="tex">dH/dt=\dot k(t)q^2/2</span>。因此判断守恒量时得先查看显含时间的那一项。</p>
+<p>再把生成函数取为 <span class="tex">p</span>，用参数 <span class="tex">s</span> 表示沿其向量场行进的量。因为 <span class="tex">dq/ds=\{q,p\}=1</span>、<span class="tex">dp/ds=\{p,p\}=0</span>，流就是 <span class="tex">(q,p)\mapsto(q+s,p)</span>。若 <span class="tex">H</span> 在这种平移下不变，则 <span class="tex">H_q=0</span>，因而 <span class="tex">\dot p=0</span>。对谐振子，平移会改变弹簧的伸长量，故相同的动量仍生成平移，却不守恒。</p>
 <h3>从哪一道题开始</h3>
 <p>取一维谐振子。先从拉格朗日量求共轭动量和哈密顿量：</p>
 <div class="tex">L(q,\dot q)=\frac12m\dot q^2-\frac12kq^2,
@@ -161,6 +175,17 @@ H(q,p)=\frac{p^2}{2m}+\frac12kq^2.</div>
 <p>中固定 <span class="tex">q</span> 的两个端点，分别对 <span class="tex">q</span> 和 <span class="tex">p</span> 作变分，得到</p>
 <div class="tex">\dot q=\frac{p}{m},\qquad \dot p=-kq.</div>
 <p>接下来画出 <span class="tex">H=E&gt;0</span> 对应的椭圆，标出轨道的运动方向。学完第 6 章后，再用 <span class="tex">\omega=dq\wedge dp</span> 和 <span class="tex">\iota_{X_H}\omega=dH</span> 推出同一组方程。这样就把<strong>作用量、相图和辛几何</strong>连在了同一个例子里。</p>
+<h3>在变分中让两个坐标独立</h3>
+<p>让 <span class="tex">q</span> 变成 <span class="tex">q+\varepsilon\eta</span>，<span class="tex">p</span> 变成 <span class="tex">p+\varepsilon\xi</span>，只规定 <span class="tex">\eta(t_0)=\eta(t_1)=0</span>。项 <span class="tex">p\dot q</span> 的变化同时有 <span class="tex">\xi\dot q</span> 与 <span class="tex">p\dot\eta</span>。把后者分部积分，就得到</p>
+<div class="tex">\delta S=[p\eta]_{t_0}^{t_1}
++\int_{t_0}^{t_1}\big[(\dot q-H_p)\xi+(-\dot p-H_q)\eta\big]\,dt.</div>
+<p>先令 <span class="tex">\eta=0</span>，用任意内部支撑的 <span class="tex">\xi</span> 检出第一条方程。再令 <span class="tex">\xi=0</span> 得到第二条。没有 <span class="tex">\dot\xi</span> 项，因而这里不需要给 <span class="tex">p</span> 再指定两端的值。若在变分之前就把 <span class="tex">p=m\dot q</span> 代进去，得到的是位置作用量，那时独立扰动只剩一个，推出来的是二阶方程。</p>
+<h3>把相图面积换成作用量</h3>
+<p>取 <span class="tex">\nu=\sqrt{k/m}</span>，在 <span class="tex">E&gt;0</span> 的一条椭圆上写 <span class="tex">q=\sqrt{2E/k}\sin\theta</span>、<span class="tex">p=\sqrt{2mE}\cos\theta</span>。沿运动方向 <span class="tex">\dot\theta=\nu</span>，所以</p>
+<div class="tex">I=\frac1{2\pi}\oint p\,dq
+=\frac{2E}{2\pi\nu}\int_0^{2\pi}\cos^2\theta\,d\theta
+=\frac E\nu.</div>
+<p>将 <span class="tex">E=\nu I</span> 代回参数式，外微分后得到 <span class="tex">dq\wedge dp=(\cos^2\theta+\sin^2\theta)d\theta\wedge dI</span>。于是 <span class="tex">H=\nu I</span> 给出 <span class="tex">\dot I=0</span>、<span class="tex">\dot\theta=\nu</span>。一条轨道由 <span class="tex">I</span> 指定，点在轨道上的位置由角度指定。原点的椭圆缩成一点，角度失去定义，因此这套坐标只用于去掉原点的相平面。</p>
 <h2>建议学习顺序</h2>
 <p>先学 <strong>1 → 2 → 3 → 6</strong>。第 1 章可以直接从相空间作用量</p>
 <div class="tex">S[q,p]=\int (p\dot q-H)\,dt</div>

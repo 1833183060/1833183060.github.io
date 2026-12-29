@@ -40,11 +40,12 @@
 =
 \exp_G(X)\exp_G(Y).</div>
 <p>这里没有把群元素与切向量放在同一个向量空间中相加；乘法发生在 <span class="tex">G</span> 中，而 <span class="tex">\operatorname{BCH}_G(X,Y)</span> 属于 <span class="tex">T_{e_G}G</span>。</p>
+<p>圆群上用 <span class="tex">s\mapsto e^{is}</span> 的初速度给单位元切空间选实坐标，局部对数取 <span class="tex">(-\pi,\pi)</span> 内的角度。若两角各为 <span class="tex">3\pi/4</span>，乘积仍有主辐角，但读出来是 <span class="tex">-\pi/2</span>，并非 <span class="tex">3\pi/2</span>。可见局部对数能取值，与它能用以零为中心的同一支级数计算是两个问题。以下作级数展开时，要把两个输入共同限制在足够小的零邻域内。</p>
 <a class="target" id="sec-20-2"></a>
 <h2>20.2 Baker--Campbell--Hausdorff 展开</h2>
 <p>设 <span class="tex">G</span> 是有限维李群，并令</p>
 <div class="tex">\mathfrak g:=\operatorname{Lie}(G)=T_{e_G}G.</div>
-<p>在第 20.1 节给出的局部邻域中，<span class="tex">\operatorname{BCH}_G(X,Y)</span> 可以按 <span class="tex">X,Y\in\mathfrak g</span> 展开为</p>
+<p>在第 20.1 节给出的局部邻域中，将两个输入共同限制得充分小时，<span class="tex">\operatorname{BCH}_G(X,Y)</span> 可以按 <span class="tex">X,Y\in\mathfrak g</span> 展开为</p>
 <div class="tex">\boxed{
 \begin{aligned}
 \operatorname{BCH}_G(X,Y)
@@ -60,6 +61,11 @@
 <p>若 <span class="tex">G</span> 是矩阵李群，第 9 章的矩阵指数给出</p>
 <div class="tex">\exp_G(X)=e^X,</div>
 <p>这时第 20.1 节的抽象公式才可以具体写成矩阵指数和矩阵对数的公式。</p>
+<p><strong>先亲手算出系数 <span class="tex">1/2</span>。</strong> 在一般线性群中把矩阵 <span class="tex">X,Y</span> 分别解释为 <span class="tex">I+tX,I+tY</span> 的初速度代表。引入实参数 <span class="tex">s</span>，设 <span class="tex">W=e^{sX}e^{sY}-I</span>。在固定次乘性范数下，<span class="tex">s\to0</span> 时</p>
+<div class="tex">W=s(X+Y)+s^2(X^2/2+XY+Y^2/2)+O(s^3).</div>
+<p>当 <span class="tex">\|W\|&lt;1</span>，可用 <span class="tex">\log(I+W)=W-W^2/2+O(\|W\|^3)</span>。在平方项中只保留一次部分的乘积，二次系数就成为</p>
+<div class="tex">X^2/2+XY+Y^2/2-(X^2+XY+YX+Y^2)/2=(XY-YX)/2.</div>
+<p>这里绝不能把 <span class="tex">(X+Y)^2</span> 的中间两项写成 <span class="tex">2XY</span>。若继续算三次，令 <span class="tex">A=X+Y</span>、<span class="tex">B=X^2/2+XY+Y^2/2</span>、<span class="tex">C=X^3/6+X^2Y/2+XY^2/2+Y^3/6</span>，对数的三次系数为 <span class="tex">C-(AB+BA)/2+A^3/3</span>。按单词次序合并，得到 <span class="tex">(X^2Y-2XYX+YX^2+Y^2X-2YXY+XY^2)/12</span>，正是正文两项嵌套括号。</p>
 <a class="target" id="sec-20-3"></a>
 <h2>20.3 李括号在局部群乘法中的位置</h2>
 <p>在第 20.2 节的展开中，一次项为</p>
@@ -70,6 +76,10 @@
 <div class="tex">[X,Y]_{\mathfrak g}=0,</div>
 <p>则这一最低阶非交换修正消失。</p>
 <p>因此李括号不是额外添加到切空间上的任意运算；它出现在李群乘法通过局部指数坐标搬回 <span class="tex">T_{e_G}G</span> 后的最低阶非交换项中。</p>
+<p>取三阶矩阵单位 <span class="tex">X=E_{12},Y=E_{23},Z=E_{13}</span>。由于 <span class="tex">XY=Z</span> 而 <span class="tex">YX=0</span>，并且 <span class="tex">Z</span> 与这两矩阵的乘积都为零，</p>
+<div class="tex">e^{sX}e^{tY}=I+sX+tY+stZ,\qquad
+e^{sX+tY}=I+sX+tY+\tfrac12stZ.</div>
+<p>要让右式补齐缺少的半份，只需把指数换成 <span class="tex">sX+tY+stZ/2</span>。所有超过二次的乘积都为零，所以在这个例子里是精确等式。第 32 节会说明为什么这三个方向构成一个重要模型。</p>
 <a class="target" id="sec-21"></a>
 <h1>21. 交换子与李括号的几何来源</h1>
 <a class="target" id="sec-21-1"></a>
@@ -91,6 +101,7 @@
 <div class="tex">c(0,0)=e_G.</div>
 <p>若 <span class="tex">G</span> 是交换李群，则对所有足够小的 <span class="tex">s,t</span> 都有</p>
 <div class="tex">c(s,t)=e_G.</div>
+<p>把四个因子按原顺序相乘。若 <span class="tex">s=0</span> 或 <span class="tex">t=0</span>，另两个因子互逆，整条坐标轴都映到 <span class="tex">e_G</span>。所以只沿一条坐标轴求导肯定看不出差异。用第 20.3 节的矩阵单位，先乘前两个因子，再右乘 <span class="tex">I-sX</span>，一次的 <span class="tex">sX</span> 消去，留下 <span class="tex">I+tY+stZ</span>。最后右乘 <span class="tex">I-tY</span> 得 <span class="tex">I+stZ</span>。现在把 <span class="tex">s,t</span> 同时减半，剩下的偏移只有原来的四分之一。</p>
 <a class="target" id="sec-21-2"></a>
 <h2>21.2 李括号作为群交换子的混合二阶变化</h2>
 <p>沿用第 21.1 节的有限维李群 <span class="tex">G</span>、李代数</p>
@@ -115,6 +126,10 @@
 <p>注意不能在抽象李群中直接写</p>
 <div class="tex">e_G+st[X,Y]_{\mathfrak g},</div>
 <p>因为 <span class="tex">e_G\in G</span> 是流形上的点，而 <span class="tex">[X,Y]_{\mathfrak g}\in T_{e_G}G</span> 是切向量；二者不属于同一个预先给定的向量空间。只有先选定局部坐标或使用 <span class="tex">\log_G</span> 把群元素送回 <span class="tex">T_{e_G}G</span> 后，才可以进行向量加法。</p>
+<p>固定 <span class="tex">s</span>，把前三个因子看成对 <span class="tex">\exp_G(tY)</span> 作共轭。在 <span class="tex">t=0</span>，这个共轭和最后一因子都取单位元。乘法在 <span class="tex">(e_G,e_G)</span> 的微分把 <span class="tex">(u,v)</span> 送到 <span class="tex">u+v</span>，因为分别固定一栏为单位元时另一栏是恒等映射。由第 8.3 节，局部对数的微分把单位元处速度还原成向量空间中的分量。因此</p>
+<div class="tex">\left.\frac{\partial}{\partial t}\right|_{t=0}\log_G(c(s,t))
+=\operatorname{Ad}_{\exp_G(sX)}Y-Y.</div>
+<p>再对 <span class="tex">s</span> 在零点求导，正好得到 <span class="tex">\operatorname{ad}_X(Y)=[X,Y]</span>。这里没有 <span class="tex">1/2</span>，因为交换子比较的是两种次序，交换次序会让二次项变号，两份半量相减得到整份。</p>
 <a class="target" id="sec-22"></a>
 <h1>22. 李群作用</h1>
 <a class="target" id="sec-22-1"></a>
@@ -129,6 +144,7 @@
 =
 \Phi(gh,p).</div>
 <p>后续讨论这个作用时继续写 <span class="tex">\Phi(g,p)</span>，不把它替换成点号表达式。这样公式中始终可以直接看出正在使用的是哪一个作用映射。</p>
+<p>取 <span class="tex">G=SO(2)</span>、<span class="tex">M=\mathbb R^2</span>，定义 <span class="tex">\Phi(A,p)=Ap</span>，把点写成列向量。单位矩阵不移动点，且 <span class="tex">\Phi(A,\Phi(B,p))=A(Bp)=(AB)p</span>，所以这是左作用。若改成 <span class="tex">\Psi(A,p)=A^{-1}p</span>，连续作用两次给出 <span class="tex">(BA)^{-1}p</span>。平面旋转彼此交换，这个例子会掩盖次序错误。换到三维，绕不同坐标轴的旋转一般不交换，便不能继续把后一条规则当成左作用。</p>
 <a class="target" id="sec-22-2"></a>
 <h2>22.2 轨道</h2>
 <p>设</p>
@@ -139,6 +155,7 @@
 :=
 \{\Phi(g,p):g\in G\}
 \subseteq M.</div>
+<p>对平面旋转作用 <span class="tex">\Phi(A,p)=Ap</span>，长度保持，所以轨道只能在半径为 <span class="tex">\|p\|</span> 的圆上。若 <span class="tex">p\ne0</span>，任一等长点 <span class="tex">q</span> 与 <span class="tex">p</span> 的辐角之差给出将 <span class="tex">p</span> 送到 <span class="tex">q</span> 的转角，故整圈都在轨道上。若 <span class="tex">p=0</span>，轨道缩为单点。同一个群的同一个作用，轨道维数可以随起点而变。</p>
 <a class="target" id="sec-22-3"></a>
 <h2>22.3 稳定子</h2>
 <p>设</p>
@@ -155,6 +172,7 @@
 \qquad
 g\mapsto\Phi(g,p)</div>
 <p>连续，而单点集合 <span class="tex">\{p\}\subseteq M</span> 在 Hausdorff 流形中闭，所以 <span class="tex">\operatorname{Stab}_{\Phi}(p)</span> 是 <span class="tex">G</span> 的闭子群。由闭子群定理，它具有唯一的嵌入李子群结构。</p>
+<p>先检查子群性。若 <span class="tex">g,h</span> 都固定 <span class="tex">p</span>，则 <span class="tex">h^{-1}</span> 也固定 <span class="tex">p</span>，从而 <span class="tex">\Phi(gh^{-1},p)=p</span>。再看闭性，稳定子就是连续映射 <span class="tex">g\mapsto\Phi(g,p)</span> 对闭集 <span class="tex">\{p\}</span> 的原像。在平面旋转例子中，非零点的稳定子只含单位矩阵，原点的稳定子却是整个 <span class="tex">SO(2)</span>。固定一个点与固定所有点是两种要求。</p>
 <a class="target" id="sec-22-4"></a>
 <h2>22.4 轨道映射</h2>
 <p>设</p>
@@ -172,6 +190,7 @@ T_{e_G}G
 \to
 T_pM.</div>
 <p>这个线性映射描述李群作用在点 <span class="tex">p</span> 处能够产生的无穷小运动方向。</p>
+<p>取 <span class="tex">p=(r,0)</span>、<span class="tex">r\ge0</span>，让 <span class="tex">R(t)</span> 表示第 6.3 节的旋转矩阵。轨道映射将 <span class="tex">R(t)</span> 送到 <span class="tex">(r\cos t,r\sin t)</span>。在单位元处，输入曲线 <span class="tex">R(\omega t)</span> 的初速度，输出的速度在平面坐标中为 <span class="tex">(0,r\omega)</span>。当 <span class="tex">r&gt;0</span>，像是一条竖直切线方向。当 <span class="tex">r=0</span>，整个微分消失。这里的秩恰好反映有多少独立运动真的改变了这个点。</p>
 <a class="target" id="sec-23"></a>
 <h1>23. 基本向量场</h1>
 <a class="target" id="sec-23-1"></a>
@@ -190,6 +209,7 @@ T_pM.</div>
 <div class="tex">t\mapsto\Phi(\exp_G(tX),p)</div>
 <p>在 <span class="tex">t=0</span> 时经过 <span class="tex">p</span>，所以</p>
 <div class="tex">X_M(p)\in T_pM.</div>
+<p>对 <span class="tex">\Phi(A,p)=Ap</span>，取 <span class="tex">X\in T_I SO(2)</span> 为曲线 <span class="tex">R(t)</span> 的初速度。将 <span class="tex">p=(x,y)</span> 代入定义，得到 <span class="tex">X_M(p)</span> 的坐标分量为 <span class="tex">(-y,x)</span>。这是整个平面上的场，包含原点处的零向量。若把作用换成群对自身的左乘 <span class="tex">\Phi(g,h)=gh</span>，时间曲线成为 <span class="tex">\exp_G(tX)h</span>，所以所生成的场却是右不变的。这也解释了为什么按这里的正号约定，左作用的基本向量场对应会反转括号符号。</p>
 <a class="target" id="sec-23-2"></a>
 <h2>23.2 基本向量场与轨道切空间的关系</h2>
 <p>设</p>
@@ -211,6 +231,9 @@ T_pM.</div>
 \left(
 d(\Phi_p)_{e_G}
 \right).</div>
+<p>若 <span class="tex">X</span> 在 <span class="tex">d(\Phi_p)_{e_G}</span> 的核中，则 <span class="tex">X_M(p)=0</span>。曲线 <span class="tex">t\mapsto\Phi(\exp_G(tX),p)</span> 是基本向量场的积分曲线，而常值曲线也是从 <span class="tex">p</span> 出发的解。唯一性说明整条曲线固定 <span class="tex">p</span>，故一参数子群留在稳定子中。反过来沿稳定子里的曲线求导，显然给出零。用包含微分把稳定子李代数送入 <span class="tex">T_{e_G}G</span>，它便是核。由秩与零度公式，</p>
+<div class="tex">\dim\operatorname{Orb}_{\Phi}(p)=\dim G-\dim\operatorname{Stab}_{\Phi}(p).</div>
+<p>轨道在这里取其浸入流形结构。第 17.2 节的一条稠密轨道仍只是一维。</p>
 <a class="target" id="sec-24"></a>
 <h1>24. 齐性空间</h1>
 <a class="target" id="sec-24-1"></a>
@@ -222,6 +245,7 @@ d(\Phi_p)_{e_G}
 <div class="tex">\Phi(g,p)=q,</div>
 <p>则称 <span class="tex">\Phi</span> 是传递作用。</p>
 <p>如果存在这样的传递光滑作用，则称 <span class="tex">M</span> 是关于该作用 <span class="tex">\Phi</span> 的齐性空间。</p>
+<p>旋转群在整个平面上不传递，因为它不能将半径一的点送到半径二的点。限制到任意固定的正半径圆周上，作用就传递了。一般地，每条轨道上作用都传递。若 <span class="tex">q_1=\Phi(g_1,p)</span>、<span class="tex">q_2=\Phi(g_2,p)</span>，取 <span class="tex">g=g_2g_1^{-1}</span>，便有 <span class="tex">\Phi(g,q_1)=q_2</span>。</p>
 <a class="target" id="sec-24-2"></a>
 <h2>24.2 <span class="tex">G/H</span> 模型</h2>
 <p>固定 <span class="tex">p\in M</span>，令</p>
@@ -229,9 +253,10 @@ d(\Phi_p)_{e_G}
 <p>在适当标准条件下，</p>
 <div class="tex">M\cong G/H.</div>
 <p>因此大量几何空间都可以写成李群对其子群的商。</p>
+<p>对有限维李群的光滑传递作用，令 <span class="tex">H=G_p=\operatorname{Stab}_\Phi(p)</span>。若 <span class="tex">\Phi(g_1,p)=\Phi(g_2,p)</span>，两边同时作用 <span class="tex">g_2^{-1}</span>，便得到 <span class="tex">g_2^{-1}g_1\in H</span>，即 <span class="tex">g_1H=g_2H</span>。反推也成立。因此 <span class="tex">gH\mapsto\Phi(g,p)</span> 良定义且双射。它的微分经商投影去掉的恰是上一节算出的核，轨道定理给出局部微分同胚，故为微分同胚。这里仅需 <span class="tex">H</span> 闭，若希望陪集还按代表元相乘成为商群，才需要正规性。</p>
 <a class="target" id="sec-24-3"></a>
 <h2>24.3 例子：球面</h2>
-<p><span class="tex">SO(n)</span> 自然作用在</p>
+<p>设 <span class="tex">n\ge2</span>。<span class="tex">SO(n)</span> 通过 <span class="tex">\Phi(A,p)=Ap</span> 自然作用在</p>
 <div class="tex">S^{n-1}\subseteq\mathbb R^n</div>
 <p>上。</p>
 <p>固定北极</p>
@@ -242,6 +267,7 @@ d(\Phi_p)_{e_G}
 <div class="tex">\boxed{
 S^{n-1}\cong SO(n)/SO(n-1).
 }</div>
+<p>设 <span class="tex">n\ge2</span>。把任意单位向量补成正向正交基并放在最后一列，得到一个把 <span class="tex">e_n</span> 送到该点的特殊正交矩阵。若某矩阵固定 <span class="tex">e_n</span>，最后一列为 <span class="tex">e_n</span>，正交性迫使最后一行也是相应的行向量，左上块只能是 <span class="tex">SO(n-1)</span> 的元素。反过来每个这样的分块对角矩阵都固定北极。对 <span class="tex">n=3</span>，把旋转矩阵送到最后一列，便得到 <span class="tex">SO(3)/SO(2)\to S^2</span> 的具体映射。维数验算为 <span class="tex">3-1=2</span>。若 <span class="tex">n=1</span>，平凡群不能在两个点上作传递旋转，故要排除。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lab-bracket" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-bracket">不交换的两次剪切</option></select>

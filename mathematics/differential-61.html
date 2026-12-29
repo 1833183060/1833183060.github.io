@@ -31,6 +31,7 @@ TM
 \pi(v)=p\quad(v\in T_pM).
 }</div>
 <p>这里不交并中的元素带有底点信息，所以即使两个切向量在某个坐标表示中具有相同分量，只要底点不同，它们仍是 <span class="tex">TM</span> 中不同的元素。</p>
+<p>切丛中的零向量也带底点。若 <span class="tex">p\ne q</span>，则 <span class="tex">0_p</span> 与 <span class="tex">0_q</span> 是不同点，分别投影到 <span class="tex">p,q</span>。所有 <span class="tex">0_p</span> 组成一份与 <span class="tex">M</span> 微分同胚的零截面。对于 <span class="tex">n</span> 维流形，在一张图里先给 <span class="tex">n</span> 个位置坐标，再给 <span class="tex">n</span> 个速度分量，所以总空间局部为 <span class="tex">2n</span> 维。</p>
 <a class="target" id="sec-61-2"></a>
 <h2>61.2. 切丛的光滑结构</h2>
 <p>设 <span class="tex">(U,x^1,\dots,x^n)</span> 是 <span class="tex">M</span> 的局部坐标。任意 <span class="tex">v\in T_pM</span>、<span class="tex">p\in U</span> 唯一写成</p>
@@ -47,6 +48,9 @@ TM
 <div class="tex">\boxed{
 \dim TM=2n.
 }</div>
+<p>在正半轴用标准坐标 <span class="tex">x</span> 和另一坐标 <span class="tex">y=\log x</span>。若一条曲线在点 <span class="tex">x</span> 的速度分量为 <span class="tex">a</span>，则新分量为 <span class="tex">a/x</span>。切丛图之间的转移为</p>
+<div class="tex">(x,a)\longmapsto(\log x,a/x).</div>
+<p>它关于两个变量都光滑，固定底点后关于速度线性。在一般情形，底点按转移函数变化，速度按该函数在对应底点的 Jacobian 变化。这同时保证了光滑性与纤维上线性结构的一致性。</p>
 <a class="target" id="sec-61-3"></a>
 <h2>61.3. 向量场作为截面</h2>
 <p>光滑向量场等价于光滑映射</p>
@@ -56,6 +60,7 @@ TM
 \pi\circ X=\operatorname{IdentityMap}_M.
 }</div>
 <p>也就是说 <span class="tex">X(p)\in T_pM</span>。这与第 0.4 节的局部分量定义等价。</p>
+<p>在实轴标准图中，用有序对表示切丛点。映射 <span class="tex">x\mapsto(x,x^2)</span> 是截面，因为再投影得到原来的 <span class="tex">x</span>。映射 <span class="tex">x\mapsto(2x,x^2)</span> 虽然也是光滑的，却把速度放在了 <span class="tex">2x</span> 处，故不能充当底点 <span class="tex">x</span> 处的场。检验截面先看投影，再谈分量。</p>
 <hr>
 <a class="target" id="sec-62"></a>
 <h1>62. 积分曲线与 Flow</h1>
@@ -70,6 +75,7 @@ TM
 <p>给定初值 <span class="tex">\gamma(0)=p</span>，这在局部坐标中是一个一阶光滑 常微分方程，因此存在唯一最大积分曲线</p>
 <div class="tex">\gamma_p:I_p\to M,
 \qquad 0\in I_p.</div>
+<p>取实轴标准图中的场 <span class="tex">X=x^2\frac{\partial}{\partial x}</span>。初始位置为 <span class="tex">a</span> 时，积分曲线满足 <span class="tex">\frac{dx}{dt}=x^2</span>。若 <span class="tex">a\ne0</span>，在不穿过零点的区间上对 <span class="tex">1/x</span> 求导等于 <span class="tex">-1</span>，故 <span class="tex">x(t)=a/(1-at)</span>。当 <span class="tex">a=0</span>，常曲线满足方程，代回同一公式也得到零。</p>
 <a class="target" id="sec-62-2"></a>
 <h2>62.2. 最大局部流</h2>
 <p>定义</p>
@@ -87,6 +93,7 @@ TM
 <p>上定义</p>
 <div class="tex">\Phi_t(p):=\Phi(t,p).</div>
 <p>因此一般的局部流 <span class="tex">\Phi_t</span> <strong>不是</strong>对所有 <span class="tex">p\in M</span> 都有定义。</p>
+<p>上述解的最大区间必须是含零的那一段。当 <span class="tex">a&gt;0</span> 时为 <span class="tex">(-\infty,1/a)</span>，当 <span class="tex">a&lt;0</span> 时为 <span class="tex">(1/a,\infty)</span>，当 <span class="tex">a=0</span> 时为整条实轴。因此最大局部流的定义域为 <span class="tex">\{(t,a):1-at&gt;0\}</span>。分母为负时有理式也能算出数，却无法穿过爆破时刻同原初值解相接。</p>
 <a class="target" id="sec-62-3"></a>
 <h2>62.3. 局部群性质</h2>
 <p>只要两边都有定义，就有</p>
@@ -102,6 +109,9 @@ TM
 <p>若 <span class="tex">I_p=\mathbb R</span> 对所有 <span class="tex">p</span> 成立，则称向量场 <span class="tex">X</span> complete；此时每个</p>
 <div class="tex">\Phi_t:M\to M</div>
 <p>都是全局微分同胚，并满足真正的单参数群关系。</p>
+<p>直接代入得</p>
+<div class="tex">\frac{a/(1-at)}{1-sa/(1-at)}=\frac{a}{1-(s+t)a}.</div>
+<p>左端要求 <span class="tex">1-at&gt;0</span>，还要求 <span class="tex">1-sa/(1-at)&gt;0</span>。只有两步都存在才可讨论复合。令 <span class="tex">s=-t</span>，就看出反向流在相应的像上是正向流的逆。</p>
 <hr>
 <a class="target" id="sec-63"></a>
 <h1>63. Lie bracket</h1>
@@ -113,6 +123,7 @@ TM
 =
 X(Yf)-Y(Xf).
 }</div>
+<p>两个一阶导子复合通常含二阶导数。对乘积 <span class="tex">fg</span> 展开 <span class="tex">X(Y(fg))</span> 和 <span class="tex">Y(X(fg))</span>，其中交叉项分别都是 <span class="tex">X(f)Y(g)+Y(f)X(g)</span>。相减后只剩 <span class="tex">[X,Y](f)g+f[X,Y](g)</span>。因此括号仍是一阶导子，能解释成向量场。</p>
 <a class="target" id="sec-63-2"></a>
 <h2>63.2. 坐标表达</h2>
 <p>若：</p>
@@ -137,12 +148,14 @@ Y^i\frac{\partial X^k}{\partial x^i}
 \right]
 \frac{\partial}{\partial x^k}.
 }</div>
+<p>在标准平面图中取 <span class="tex">X=y\frac{\partial}{\partial x}</span>、<span class="tex">Y=x\frac{\partial}{\partial y}</span>。第一分量是 <span class="tex">X(0)-Y(y)=-x</span>，第二分量是 <span class="tex">X(x)-Y(0)=y</span>。故 <span class="tex">[X,Y]=-x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}</span>。即使两场都只沿坐标轴指向，系数随位置变化仍会产生非零括号。</p>
 <a class="target" id="sec-63-3"></a>
 <h2>63.3. 几何意义</h2>
 <p><span class="tex">[X,Y]</span> 测量：</p>
 <blockquote>
 <p>沿 <span class="tex">X</span> 和 <span class="tex">Y</span> 的局部流先后执行时，二者不交换的一阶误差。</p>
 </blockquote>
+<p>回到第 11.1.2 节的两支场。先沿 <span class="tex">X</span> 走时间 <span class="tex">s</span>，再沿 <span class="tex">Y</span> 走时间 <span class="tex">t</span>，得到 <span class="tex">(x+s,y+(x+s)t)</span>。交换次序，得到 <span class="tex">(x+s,y+xt)</span>。两者相差 <span class="tex">(0,st)</span>。除以 <span class="tex">st</span> 得到第二坐标方向，刚好是 <span class="tex">[X,Y]</span> 的分量。这里的差是两次流的精确计算。</p>
 <a class="target" id="sec-63-4"></a>
 <h2>63.4. 与坐标向量场</h2>
 <p>坐标向量场满足：</p>
@@ -150,6 +163,7 @@ Y^i\frac{\partial X^k}{\partial x^i}
 [\frac{\partial}{\partial x^i},\frac{\partial}{\partial x^j}]=0.
 }</div>
 <p>因此若一组向量场可以成为某套局部坐标的坐标基，则它们必须两两交换。</p>
+<p>若某一对场能同时成为同一张图的坐标向量场，它们的括号必须处处为零。因此第 63.3 节给出了一个不能同时选作坐标基的例子。单独把一支非零场拉直与把多支场同时拉直有不同的要求。</p>
 <hr>
 <a class="target" id="sec-64"></a>
 <h1>64. Lie 导数</h1>
@@ -166,12 +180,14 @@ Y^i\frac{\partial X^k}{\partial x^i}
 X(f).
 }</div>
 <p>这里等式在 <span class="tex">t=0</span> 附近流有定义的局部区域中理解。</p>
+<p>在实轴标准图中取 <span class="tex">X=x\frac{\partial}{\partial x}</span>，流为 <span class="tex">\Phi_t(x)=e^t x</span>。令 <span class="tex">f(x)=x^2</span>，则 <span class="tex">f(\Phi_t(x))=e^{2t}x^2</span>，在零时刻对 <span class="tex">t</span> 求导得到 <span class="tex">2x^2</span>，正是 <span class="tex">X(f)</span>。</p>
 <a class="target" id="sec-64-2"></a>
 <h2>64.2. 向量场的 Lie 导数</h2>
 <p>对 <span class="tex">Y\in\Gamma(TM)</span>，用流的 pushforward 把 <span class="tex">Y_{\Phi_{-t}(p)}</span> 运到 <span class="tex">T_pM</span> 后求导，可定义 <span class="tex">\operatorname{LieDerivative}_XY</span>。计算得到</p>
 <div class="tex">\boxed{
 \operatorname{LieDerivative}_XY=[X,Y].
 }</div>
+<p>沿同一条流比较 <span class="tex">Y=\frac{\partial}{\partial x}</span>。先取像点处的向量，再用反向流的微分拉回原底点，分量变为 <span class="tex">e^{-t}</span>，求导得 <span class="tex">-1</span>。故 Lie 导数为 <span class="tex">-Y</span>，与 <span class="tex">[X,Y]</span> 一致。若只对 <span class="tex">Y</span> 的常分量求导就会误得零，遗漏的是把不同底点送回同一切空间的步骤。</p>
 <a class="target" id="sec-64-3"></a>
 <h2>64.3. 协变张量和微分形式</h2>
 <p>若 <span class="tex">T</span> 是协变张量场，局部流存在时定义</p>
@@ -189,6 +205,7 @@ Covariant derivative
     由 connection 定义
 </code></pre>
 <p>二者一般不是同一个运算。</p>
+<p>在上述实轴图上，<span class="tex">\Phi_t^*dx=e^t dx</span>，所以 <span class="tex">\operatorname{LieDerivative}_X(dx)=dx</span>。对欧氏度量 <span class="tex">g=dx\otimes dx</span>，两支协变因子各贡献一个 <span class="tex">e^t</span>，因此 <span class="tex">\Phi_t^*g=e^{2t}g</span>，零时刻的导数为 <span class="tex">2g</span>。这支场的流在拉伸距离，因而不是等距变换。</p>
 <hr>
 <a class="target" id="sec-65"></a>
 <h1>65. 余切丛与张量丛</h1>
@@ -201,6 +218,7 @@ T^*M
 \bigsqcup_{p\in M}T_p^*M.
 }</div>
 <p>利用坐标余基 <span class="tex">(dx^i)_p</span> 可像第 61.2 节一样赋予 <span class="tex">T^*M</span> 自然的 <span class="tex">2n</span> 维光滑结构。<span class="tex">T^*M</span> 的光滑截面称为 1-形式。</p>
+<p>在第 61.2 节的正半轴图内，<span class="tex">(dy)_p=(dx)_p/x(p)</span>。同一个协向量若写成 <span class="tex">b(dx)_p</span>，换到新图就写成 <span class="tex">b\,x(p)(dy)_p</span>。向量分量除以 <span class="tex">x(p)</span>，协向量分量却乘上 <span class="tex">x(p)</span>，二者的配对值保持不变。一般的矩阵规律也可由要求配对不变推出。</p>
 <a class="target" id="sec-65-2"></a>
 <h2>65.2. <span class="tex">(r,s)</span> 型张量</h2>
 <p>固定 <span class="tex">p\in M</span>。根据第 0.10 节的张量型别定义，定义</p>
@@ -214,12 +232,18 @@ T^r_s(T_pM)
 <p>等价地，一个 <span class="tex">(r,s)</span> 型张量可以视为一个多重线性映射</p>
 <div class="tex">(T_p^*M)^r\times(T_pM)^s\to\mathbb R.</div>
 <p>这里的 <span class="tex">r</span> 和 <span class="tex">s</span> 已经由第 0.10 节的正式定义确定：<span class="tex">r</span> 表示 <span class="tex">T_pM</span> 张量因子的个数，<span class="tex">s</span> 表示 <span class="tex">T_p^*M</span> 张量因子的个数。</p>
+<p><strong>张量积是直接把 <span class="tex">V\times W</span> 中的一些点认作同一个点吗？</strong> 取有限维实向量空间 <span class="tex">V,W</span>。先在集合 <span class="tex">V\times W</span> 上取自由向量空间，其元素允许是有限个符号 <span class="tex">[v,w]</span> 的线性组合。再把表示两个变量分别线性的关系所张成的子空间商掉，例如</p>
+<div class="tex">[v+v',w]-[v,w]-[v',w],\qquad
+[v,aw]-a[v,w],</div>
+<p>另两条分别是第一变量的数乘和第二变量的加法。<span class="tex">[v,w]</span> 的像记为 <span class="tex">v\otimes w</span>。若 <span class="tex">B:V\times W\to E</span> 双线性，先把 <span class="tex">[v,w]</span> 送到 <span class="tex">B(v,w)</span> 并线性延拓。所有上述关系都映到零，所以它唯一地下降成 <span class="tex">V\otimes W\to E</span> 的线性映射。</p>
+<p>为什么要先允许有限和？在二维空间选一组基 <span class="tex">e_1,e_2</span>，把 <span class="tex">v\otimes w</span> 对应到两列分量的外积矩阵 <span class="tex">vw^{\mathsf T}</span>，它至多秩一，而 <span class="tex">e_1\otimes e_1+e_2\otimes e_2</span> 对应单位阵，秩二。只记录单独一对向量，连这个和都表示不了。</p>
 <a class="target" id="sec-65-3"></a>
 <h2>65.3. 张量丛与张量场</h2>
 <p>把各点的 <span class="tex">T^r_s(T_pM)</span> 组成向量丛</p>
 <div class="tex">T^r_sM
 \to M.</div>
 <p>其光滑截面称为 <span class="tex">(r,s)</span> 型张量场。黎曼度量 <span class="tex">g</span> 是一个对称正定的 <span class="tex">(0,2)</span> 型张量场。</p>
+<p>固定底点 <span class="tex">p</span>，一个双线性形式可以任意有 <span class="tex">n^2</span> 个分量。若要在邻域上给出光滑的协变二阶张量场，需要在一张图中让这些分量随点光滑，并在重叠处遵守两个协变位置的换基规律。第 5 节的度量还额外满足对称和正定。外二形式则反对称，不能把任意双线性形式都当作面积形式。</p>
 <hr>
 </article><section class="experiment" id="experiment" data-studio="lie-bracket" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lie-bracket">向量场与李括号</option><option value="pullback">拉回度量</option></select>
