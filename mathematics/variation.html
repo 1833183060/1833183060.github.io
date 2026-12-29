@@ -17,6 +17,68 @@
    <h1>变分法笔记与学习大纲</h1>
    <p>变分法把整个函数、曲线或曲面当作变量，研究在给定约束下，长度、面积、能量等量怎样变化，以及它们何时取得极值。这份笔记从第一变分入手，用固定端点的例题说明如何直接证明全局极小，最后给出学习大纲。</p>
 <h2>一、泛函与扰动</h2>
+<p><strong>从哪道题开始？</strong> 设一个质点沿直线运动，时刻 <span class="tex">x=0</span> 在位置 <span class="tex">0</span>，时刻 <span class="tex">x=1</span> 到达位置 <span class="tex">1</span>。中间怎样走可以自己选。先猜一猜，匀速走完全程和先慢后快地走，哪一种的速度平方积分更小？</p>
+<p>用 <span class="tex">u(x)</span> 表示位置，<span class="tex">u'(x)</span> 就是速度。对满足这两个端点条件的实值连续可微函数，定义</p>
+<div class="tex">E[u]=\frac12\int_0^1 u'(x)^2\,dx.</div>
+<p>先比较两种走法。<span class="tex">u(x)=x</span> 的速度恒为 <span class="tex">1</span>，而 <span class="tex">v(x)=x^2</span> 的速度从 <span class="tex">0</span> 增加到 <span class="tex">2</span>。代入得到</p>
+<div class="tex">E[u]=\frac12\int_0^1 1\,dx=\frac12,\qquad
+E[v]=\frac12\int_0^1 4x^2\,dx=\frac23.</div>
+<p>再试一条曲线 <span class="tex">w(x)=x^3</span>，它的能量是 <span class="tex">\frac92\int_0^1 x^4\,dx=\frac9{10}</span>。把三种走法放在一起比较。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>速度</th>
+<th>能量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1/2</span></td>
+</tr>
+<tr>
+<td><span class="tex">x^2</span></td>
+<td><span class="tex">2x</span></td>
+<td><span class="tex">2/3</span></td>
+</tr>
+<tr>
+<td><span class="tex">x^3</span></td>
+<td><span class="tex">3x^2</span></td>
+<td><span class="tex">9/10</span></td>
+</tr>
+</tbody></table></div>
+<p>在这三种走法中，匀速运动的能量最小。还有没有能量更小的走法？要回答这个问题，得把整条轨迹当作变量。用一元求导、定积分和微积分基本定理就能做完这道题。先看怎样给函数打分、怎样改变函数，再回到第三节验证匀速运动是否最优。</p>
+<p>回想一元微积分中的极值问题。要使 <span class="tex">f(x)=x^2-2x+3</span> 最小，先解 <span class="tex">f'(x)=2x-2=0</span> 得到 <span class="tex">x=1</span>。由于处处有 <span class="tex">f''(x)=2&gt;0</span>，这是唯一的全局极小点。这里我们可以把 <span class="tex">x</span> 换成 <span class="tex">x+\varepsilon</span>，考察函数值如何变化。求能量的极小值时，怎样对整条曲线做类似的改动？</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>比较项</th>
+<th>普通函数 <span class="tex">f</span></th>
+<th>能量泛函 <span class="tex">E</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入</td>
+<td>一个实数 <span class="tex">x</span></td>
+<td>一条满足端点条件的轨迹 <span class="tex">u</span></td>
+</tr>
+<tr>
+<td>输出</td>
+<td>实数 <span class="tex">f(x)</span></td>
+<td>实数 <span class="tex">E[u]</span></td>
+</tr>
+<tr>
+<td>改变输入</td>
+<td><span class="tex">x+\varepsilon</span></td>
+<td><span class="tex">u+\varepsilon\eta</span></td>
+</tr>
+<tr>
+<td>一阶变化率</td>
+<td>导数 <span class="tex">f'(x)</span></td>
+<td>第一变分 <span class="tex">\delta E[u;\eta]</span></td>
+</tr>
+</tbody></table></div>
 <p><strong>泛函</strong>是以函数为输入、以数为输出的映射。例如，在区间 <span class="tex">[0,1]</span> 上定义</p>
 <div class="tex">J[u]=\int_0^1 u(x)^2\,dx.</div>
 <p>输入 <span class="tex">u(x)=x</span> 时，<span class="tex">J[u]=1/3</span>。输入 <span class="tex">u(x)=x^2</span> 时，<span class="tex">J[u]=1/5</span>。每次计算都需要用到一整个函数。</p>
@@ -25,6 +87,7 @@
 <p><span class="tex">\eta</span> 表示怎样改变图像，<span class="tex">\varepsilon</span> 表示改多少。取 <span class="tex">u(x)=x</span>、<span class="tex">\eta(x)=x(1-x)</span>，就有</p>
 <div class="tex">u_\varepsilon(x)=x+\varepsilon x(1-x).</div>
 <p><span class="tex">\varepsilon&gt;0</span> 时，图像中部上抬。<span class="tex">\varepsilon&lt;0</span> 时，中部下压。因为 <span class="tex">\eta(0)=\eta(1)=0</span>，这族曲线的两端始终固定。也可以选一个只在小区间内非零的 <span class="tex">\eta</span>，这样就只改变曲线的一小段。</p>
+<p><strong>为什么不直接取 <span class="tex">\eta(x)=x</span>？</strong> 试着只换掉扰动函数，分别代入两个端点。此时 <span class="tex">u_\varepsilon(x)=x+\varepsilon x</span>，左端仍为 <span class="tex">0</span>，但右端变成了 <span class="tex">1+\varepsilon</span>。只要 <span class="tex">\varepsilon\ne 0</span>，就违反了右端固定的要求。选 <span class="tex">x(1-x)</span> 是因为它在两端都为零，换成 <span class="tex">\sin(\pi x)</span> 也可以。</p>
 <h2>二、第一变分与驻点</h2>
 <p>固定 <span class="tex">u</span> 和 <span class="tex">\eta</span> 后，<span class="tex">\varepsilon\mapsto J[u_\varepsilon]</span> 是一个普通的单变量函数。它在 <span class="tex">\varepsilon=0</span> 处的导数叫作 <strong>第一变分</strong>：</p>
 <div class="tex">\delta J[u;\eta]
@@ -86,7 +149,13 @@
 =\left.\frac{d^2}{d\varepsilon^2}J[u+\varepsilon\eta]\right|_{\varepsilon=0}.</div>
 <p>在驻点处，如果某个允许的方向有负的第二变分，沿该方向做足够小的扰动便能降低泛函值。如果还存在第二变分为正的方向，就能同时找到使泛函增大的小扰动，由此看出鞍点的特征。</p>
 <h3>固定端点，使能量最小</h3>
-<p>在所有满足 <span class="tex">u(0)=0</span>、<span class="tex">u(1)=1</span> 的光滑函数中，求</p>
+<p>回到开头的两种走法。第一节的 <span class="tex">u_\varepsilon(x)=x+\varepsilon x(1-x)</span> 恰好把它们连在一起，<span class="tex">\varepsilon=0</span> 时得到 <span class="tex">x</span>，<span class="tex">\varepsilon=-1</span> 时得到 <span class="tex">x^2</span>。现在只改变扰动的符号，取 <span class="tex">\varepsilon=1</span>，让质点先快后慢。猜一猜，能量会比先慢后快时更小吗？</p>
+<p>对 <span class="tex">x</span> 求导得到速度 <span class="tex">1+\varepsilon(1-2x)</span>。代入能量，利用 <span class="tex">\int_0^1(1-2x)\,dx=0</span> 和 <span class="tex">\int_0^1(1-2x)^2\,dx=1/3</span>，得到</p>
+<div class="tex">F(\varepsilon)=E[u_\varepsilon]
+=\frac12\int_0^1[1+\varepsilon(1-2x)]^2\,dx
+=\frac12+\frac{\varepsilon^2}{6}.</div>
+<p>所以 <span class="tex">F(1)=F(-1)=2/3</span>。这两种走法把相同的速度按相反的时间顺序排列，积分相同。再对 <span class="tex">\varepsilon</span> 求导，<span class="tex">F'(0)=0</span> 就是沿 <span class="tex">\eta(x)=x(1-x)</span> 的第一变分。这个计算只比较了一个方向上的轨迹。要覆盖所有走法，下一步就把 <span class="tex">x(1-x)</span> 换成任意允许的 <span class="tex">\eta</span>。</p>
+<p>在所有满足 <span class="tex">u(0)=0</span>、<span class="tex">u(1)=1</span> 的连续可微函数中，求</p>
 <div class="tex">E[u]=\frac12\int_0^1 u'(x)^2\,dx</div>
 <p>的最小值。选直线 <span class="tex">u_*(x)=x</span> 作为候选。对任意满足 <span class="tex">\eta(0)=\eta(1)=0</span> 的扰动，有</p>
 <div class="tex">\begin{aligned}
@@ -885,6 +954,62 @@ S[\varepsilon\eta_n]-S[0]
 \end{aligned}</div>
 <p>第二行用到了正弦平方与余弦平方在这段上的积分都是 <span class="tex">T/2</span>。取 <span class="tex">T=3\pi/2</span>，第一种扰动降低作用量，第二种却提高作用量，两种方向上的一阶导数都为零。取 <span class="tex">T=\pi</span>，第一种扰动给出一整族作用量相同的解 <span class="tex">q=\varepsilon\sin t</span>。这也解释了初值问题和两端固定问题的区别，给定两个端点有时仍然选不出唯一轨道。</p>
 <h2>四、学习大纲</h2>
+<h3>初学路线（九讲）</h3>
+<p>前两讲对应本文第一、二节。读完后可以先用第三节的例题检验自己的理解，再沿着下面的顺序学习。表中列出的是学习计划，后面的专题大纲按研究问题归类。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>讲次</th>
+<th>主题</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>泛函与扰动</td>
+<td>怎样把一个函数当作变量？</td>
+</tr>
+<tr>
+<td>2</td>
+<td>第一变分</td>
+<td>怎样把泛函的变化写成一元导数？</td>
+</tr>
+<tr>
+<td>3</td>
+<td>变分法基本引理</td>
+<td>怎样从对任意测试函数成立的积分等式得到逐点等式？</td>
+</tr>
+<tr>
+<td>4</td>
+<td>欧拉–拉格朗日方程</td>
+<td>怎样找出可能取得极值的函数？</td>
+</tr>
+<tr>
+<td>5</td>
+<td>第二变分</td>
+<td>怎样检验驻点的极值性质？</td>
+</tr>
+<tr>
+<td>6</td>
+<td>约束变分</td>
+<td>加入约束后，哪些扰动仍然允许？</td>
+</tr>
+<tr>
+<td>7</td>
+<td>测地线与极小曲面</td>
+<td>怎样研究长度和面积的变化？</td>
+</tr>
+<tr>
+<td>8</td>
+<td>最小作用量原理</td>
+<td>为什么力学轨道的作用量驻定，却未必最小？</td>
+</tr>
+<tr>
+<td>9</td>
+<td>现代变分法</td>
+<td>怎样证明极小解存在？</td>
+</tr>
+</tbody></table></div>
 <h3>基础与极值判别</h3>
 <ol>
 <li><strong>泛函与可行函数</strong><br>学习如何用积分表示长度、面积和能量。理解可行集、局部极小、全局极小和下确界，以及怎样衡量两个函数的接近程度。</li>
