@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第二变分：驻点是谷底、山顶还是鞍点 · 鸟哥的数学手记</title>
+<title>第二变分 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,77 +11,207 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动：怎样比较无穷多条曲线</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分：沿哪个方向改动能量会下降</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理：积分为零为什么能推出方程</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程：从能量写出边值问题</span></a><a class="item here" href="variation-05.html"><em>05</em><span>第二变分：驻点是谷底、山顶还是鞍点</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分：端点、面积和障碍物</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面：长度、能量和面积</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>驻定作用量：为什么真实轨道未必使作用量最小</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：从极小解的存在性到有限元</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程</span></a><a class="item here" href="variation-05.html"><em>05</em><span>第二变分</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>最小作用量原理</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：怎样证明极小解存在？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#variations">变分法九讲</a>　/　05 </div>
-   <h1>第二变分：驻点是谷底、山顶还是鞍点</h1>
-   <p>设一根弦的两端固定在零高度。弦偏离水平时，一部分能量惩罚斜率，另一部分鼓励位移。哪一部分会占上风？我们将用一个参数让同一条水平线从唯一极小解变成鞍点。</p>
-<h2>1. 一阶项消失后，还要看什么</h2>
-<p>固定方向 <span class="tex">\eta</span>，写 <span class="tex">F(\varepsilon)=J[u+\varepsilon\eta]</span>。若 <span class="tex">F</span> 在零附近二次连续可微，Taylor 公式给出</p>
-<div class="tex">F(\varepsilon)-F(0)
-=\varepsilon\delta J[u;\eta]
-+\frac{\varepsilon^2}{2}\delta^2 J[u;\eta]+o(\varepsilon^2).</div>
-<p>这里 <span class="tex">\delta^2 J[u;\eta]=F''(0)</span>。有些书把二次项系数称作第二变分，数值会相差因子 <span class="tex">2</span>。本讲始终用二阶导数。</p>
-<p>对第四讲的积分核 <span class="tex">L(x,y,p)</span>，再做一次链式求导，</p>
-<div class="tex">\delta^2J[u;\eta]=\int_a^b
-\left(L_{yy}\eta^2+2L_{yp}\eta\eta'+L_{pp}(\eta')^2\right)\,dx.</div>
-<p>两个混合项来自分别对 <span class="tex">L_y</span> 和 <span class="tex">L_p</span> 求导。因 <span class="tex">L</span> 二次连续可微，混合偏导相等。</p>
-<p>驻点若是局部极小解，每个允许的双向直线扰动上都应有 <span class="tex">F''(0)\ge0</span>。找到一个负方向就能排除极小。极大值的符号相反。若有一正一负两个方向，便能在任意小的邻域内同时找到更高和更低的值，这就是鞍点。</p>
-<h2>2. 只调一个参数</h2>
-<p>取 <span class="tex">u\in C^1[0,1]</span>，<span class="tex">u(0)=u(1)=0</span>，<span class="tex">\lambda\in\mathbb R</span>，令</p>
-<div class="tex">J_\lambda[u]=\frac12\int_0^1\big((u')^2-\lambda u^2\big)\,dx.</div>
-<p><span class="tex">u=0</span> 对每个 <span class="tex">\lambda</span> 都驻定，因为代入 <span class="tex">\varepsilon\eta</span> 后只有二次项。记第二变分为</p>
-<div class="tex">Q_\lambda[\eta]=\int_0^1\big((\eta')^2-\lambda\eta^2\big)\,dx.</div>
-<p>先试能在两端归零的正弦波 <span class="tex">\eta_n(x)=\sin(n\pi x)</span>，其中 <span class="tex">n</span> 为正整数。利用正弦平方与余弦平方的积分均为 <span class="tex">1/2</span>，得到</p>
-<div class="tex">Q_\lambda[\eta_n]=\frac{n^2\pi^2-\lambda}{2}.</div>
-<p>取 <span class="tex">\lambda=2\pi^2</span>，第一种波给出 <span class="tex">-\pi^2/2</span>，第二种给出 <span class="tex">\pi^2</span>。一条平缓的拱形能降低泛函值，而起伏更频繁的波要付出更大的斜率代价。于是零解是鞍点。</p>
-<p>若 <span class="tex">\lambda&lt;\pi^2</span>，这些波全给正值。可是我们还没有检查任意方向。下面补上这一环。</p>
-<h2>3. 从一个平方推出精确的界</h2>
-<p>令 <span class="tex">w(x)=\sin(\pi x)</span>，它在内部为正，满足 <span class="tex">w''=-\pi^2w</span>。先在 <span class="tex">[d,1-d]</span> 上计算，其中 <span class="tex">0&lt;d&lt;1/2</span>，避免除以零。记 <span class="tex">a=w'/w</span>，则 <span class="tex">a'+a^2=w''/w=-\pi^2</span>。展开可得</p>
-<div class="tex">(\eta'-a\eta)^2
-=(\eta')^2-\pi^2\eta^2-(a\eta^2)'.</div>
-<p>为什么端点处可以取极限？由于 <span class="tex">\eta(0)=0</span> 且 <span class="tex">\eta'</span> 有界，<span class="tex">|\eta(x)|\le x\max|\eta'|</span>，而 <span class="tex">a(x)</span> 在左端的量级是 <span class="tex">1/x</span>。所以 <span class="tex">a\eta^2\to0</span>。右端同理。积分后令 <span class="tex">d\downarrow0</span>，得到</p>
-<div class="tex">\int_0^1(\eta')^2\,dx-\pi^2\int_0^1\eta^2\,dx
-=\int_0^1(\eta'-a\eta)^2\,dx\ge0.</div>
-<p>右边按端点极限理解。这是区间上的 Poincaré 不等式，常数 <span class="tex">\pi^2</span> 不能增大。等号成立时，内部有 <span class="tex">(\eta/w)'=0</span>，故 <span class="tex">\eta=C\sin(\pi x)</span>。反过来这些函数都能取到等号。</p>
-<h2>4. 三种结局</h2>
-<p>由于 <span class="tex">J_\lambda[\eta]-J_\lambda[0]=Q_\lambda[\eta]/2</span> 是精确等式，没有高阶余项，得到完整判别。</p>
+   <h1>第二变分</h1>
+   <p>我们先来回答上一讲最后的问题。</p>
+<p>有两个泛函，</p>
+<div class="tex">E[u]=\frac12\int_0^1(u')^2\,dx,\qquad
+J[u]=-\frac12\int_0^1(u')^2\,dx.</div>
+<p>规定 <span class="tex">u(0)=0,\ u(1)=1</span>。</p>
+<p>我们分别写出它们的欧拉–拉格朗日方程。</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>参数</th>
-<th>零解的性质</th>
-<th>理由</th>
+<th>泛函</th>
+<th><span class="tex">L_p</span></th>
+<th>方程</th>
+<th>满足端点条件的解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">E[u]</span></td>
+<td><span class="tex">p</span></td>
+<td><span class="tex">-u''=0</span></td>
+<td><span class="tex">u=x</span></td>
+</tr>
+<tr>
+<td><span class="tex">J[u]</span></td>
+<td><span class="tex">-p</span></td>
+<td><span class="tex">u''=0</span></td>
+<td><span class="tex">u=x</span></td>
+</tr>
+</tbody></table></div>
+<p>两个方程算出来的是同一条直线。</p>
+<p>第二讲已经证明 <span class="tex">E[u]\ge1/2</span>，所以 <span class="tex">J[u]\le-1/2</span>。同一条直线让第一个泛函取到最小值，让第二个泛函取到最大值。</p>
+<p><strong>为什么方程没有把它们区别开来？</strong></p>
+<h2>一、回忆普通微积分里的二阶导数</h2>
+<p>我们熟悉的两个函数 <span class="tex">x^2</span> 和 <span class="tex">-x^2</span>，在零点的一阶导数都是零。</p>
+<p>如果再求一次导数呢？</p>
+<div class="tex">(x^2)''=2,\qquad (-x^2)''=-2.</div>
+<p>在研究泛函的时候，我们也曾经构造过一个普通的一元函数</p>
+<div class="tex">F(\varepsilon)=E[u+\varepsilon\eta].</div>
+<p>第一变分就是 <span class="tex">F'(0)</span>。现在还想知道它在零点附近是向上弯还是向下弯，自然就会想到再求一次导数。</p>
+<p>这就是<strong>第二变分</strong>。</p>
+<div class="tex">\boxed{\delta^2 E[u;\eta]=
+\left.\frac{d^2}{d\varepsilon^2}E[u+\varepsilon\eta]\right|_{\varepsilon=0}}</div>
+<h2>二、用第一讲的例子算一遍</h2>
+<p>取 <span class="tex">u=x</span>，<span class="tex">\eta=x(1-x)</span>。我们已经算过</p>
+<div class="tex">F(\varepsilon)=\frac12+\frac{\varepsilon^2}{6}.</div>
+<p>求一次导数，得到 <span class="tex">F'(\varepsilon)=\varepsilon/3</span>。再求一次，</p>
+<div class="tex">F''(0)=\frac13.</div>
+<p>换成 <span class="tex">J=-E</span>，就得到 <span class="tex">-1/3</span>。</p>
+<p>这里有个容易混淆的地方。<span class="tex">\varepsilon^2</span> 前面的系数是 <span class="tex">1/6</span>，为什么第二变分却是 <span class="tex">1/3</span>？</p>
+<p>因为 <span class="tex">(\varepsilon^2)''=2</span>。写出 Taylor 公式就能看得更清楚。假定 <span class="tex">F</span> 在零附近二次连续可微，</p>
+<div class="tex">F(\varepsilon)-F(0)
+=\varepsilon F'(0)+\frac{\varepsilon^2}{2}F''(0)+o(\varepsilon^2).</div>
+<p>最后一项除以 <span class="tex">\varepsilon^2</span> 后趋于零。本讲所说的第二变分是 <span class="tex">F''(0)</span>，有些教材采用的是二次项系数的约定。</p>
+<p>在驻点，一次项消失。因此，沿一个固定方向，如果第二变分小于零，往这个方向稍微改变一下，泛函值就会下降。</p>
+<p>只要找到这样一个方向，我们就能排除极小值。</p>
+<p><strong>一般的泛函怎样算第二变分？</strong> 对第四讲的一般积分核，把 <span class="tex">L_y\eta+L_p\eta'</span> 再对扰动参数求一次导数，得到</p>
+<div class="tex">\delta^2J[u;\eta]=\int_a^b
+\left(L_{yy}\eta^2+2L_{yp}\eta\eta'+L_{pp}(\eta')^2\right)\,dx.</div>
+<p>中间的 <span class="tex">2</span> 来自两项相等的混合偏导数，这里假设 <span class="tex">L</span> 二次连续可微。</p>
+<h2>三、会不会沿一个方向增大，沿另一个方向却减小？</h2>
+<p>我们先把两个端点都固定在零，考察</p>
+<div class="tex">J_\lambda[u]=\frac12\int_0^1\left((u')^2-\lambda u^2\right)dx.</div>
+<p><span class="tex">\lambda</span> 是一个给定的实数。先取 <span class="tex">u(x)=0</span>。</p>
+<p>把它稍微改变一下，得到 <span class="tex">u_\varepsilon=\varepsilon\eta</span>。直接代入，</p>
+<div class="tex">J_\lambda[\varepsilon\eta]
+=\frac{\varepsilon^2}{2}
+\int_0^1\left((\eta')^2-\lambda\eta^2\right)dx.</div>
+<p>里面没有 <span class="tex">\varepsilon</span> 的一次项。所以无论 <span class="tex">\lambda</span> 取多少，零函数都是驻点。</p>
+<p>第二变分呢？</p>
+<div class="tex">Q_\lambda[\eta]=\int_0^1\left((\eta')^2-\lambda\eta^2\right)dx.</div>
+<p>让我们把 <span class="tex">\lambda</span> 固定为 <span class="tex">2\pi^2</span>，试两种改变曲线的方式。</p>
+<p>第一种，取 <span class="tex">\eta_1(x)=\sin(\pi x)</span>。曲线在中间拱起来一次。</p>
+<p>第二种，取 <span class="tex">\eta_2(x)=\sin(2\pi x)</span>。前半段向上拱，后半段向下弯。</p>
+<p>两条曲线都满足端点条件。利用 <span class="tex">\sin^2 t=(1-\cos 2t)/2</span> 就可以算出下面这张表。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th><span class="tex">\int_0^1\eta^2\,dx</span></th>
+<th><span class="tex">\int_0^1(\eta')^2\,dx</span></th>
+<th>第二变分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\sin(\pi x)</span></td>
+<td><span class="tex">1/2</span></td>
+<td><span class="tex">\pi^2/2</span></td>
+<td><span class="tex">-\pi^2/2</span></td>
+</tr>
+<tr>
+<td><span class="tex">\sin(2\pi x)</span></td>
+<td><span class="tex">1/2</span></td>
+<td><span class="tex">2\pi^2</span></td>
+<td><span class="tex">\pi^2</span></td>
+</tr>
+</tbody></table></div>
+<p>两个方向的高度平方积分一样大。第二种曲线起伏更快，斜率平方的积分是第一种的四倍。</p>
+<p>这样我们就找到了一个驻点。在它附近，既能找到比它大的泛函值，也能找到比它小的泛函值。</p>
+<p>这种驻点叫作<strong>鞍点</strong>。</p>
+<h2>四、怎样才能检查所有方向？</h2>
+<p>如果把 <span class="tex">\lambda</span> 改为 <span class="tex">1</span>，刚才两个方向的第二变分就都是正数了。</p>
+<p>我们再试十个方向，能证明它是极小点吗？</p>
+<p>还是不能。为了对任意两端为零的 <span class="tex">\eta</span> 作出判断，我们需要比较</p>
+<div class="tex">\int_0^1(\eta')^2\,dx\qquad\text{和}\qquad\int_0^1\eta^2\,dx.</div>
+<p>先算一个简单的界。因为 <span class="tex">\eta(0)=0</span>，</p>
+<div class="tex">\eta(x)=\int_0^x\eta'(t)\,dt.</div>
+<p>用 Cauchy–Schwarz 不等式，得到</p>
+<div class="tex">|\eta(x)|^2\le x\int_0^1(\eta')^2\,dt.</div>
+<p>两边再对 <span class="tex">x</span> 从 <span class="tex">0</span> 到 <span class="tex">1</span> 积分，</p>
+<div class="tex">\int_0^1\eta^2\,dx\le\frac12\int_0^1(\eta')^2\,dx.</div>
+<p>所以 <span class="tex">\lambda=1</span> 时，<span class="tex">Q_1[\eta]\ge\frac12\int_0^1(\eta')^2\,dx</span>。只要 <span class="tex">\eta</span> 不恒为零，右边就严格大于零。</p>
+<p>而且本题恰好是二次式，<span class="tex">J_1[\eta]-J_1[0]=Q_1[\eta]/2</span> 对任意大小的 <span class="tex">\eta</span> 都成立。这样就证明了零函数是唯一的全局极小解。</p>
+<h2>五、从哪一个数开始，结论会发生变化？</h2>
+<p>刚才的估计只能直接处理 <span class="tex">\lambda\le2</span>。试一试 <span class="tex">\eta=\sin(\pi x)</span>，却得到</p>
+<div class="tex">Q_\lambda[\eta]=\frac{\pi^2-\lambda}{2}.</div>
+<p>临界值会不会恰好是 <span class="tex">\pi^2</span> 呢？</p>
+<p>要回答这个问题，我们来证明一个更精确的不等式。</p>
+<div class="tex">\boxed{\int_0^1(\eta')^2\,dx\ge\pi^2\int_0^1\eta^2\,dx.}</div>
+<p>我们已经知道，希望等号在 <span class="tex">\eta=w=\sin(\pi x)</span> 时成立。想把两边的差写成平方，就得找到一个在 <span class="tex">\eta=w</span> 时等于零的式子。</p>
+<p>例如，在 <span class="tex">0&lt;x&lt;1</span> 上，</p>
+<div class="tex">\eta'-\frac{w'}{w}\eta</div>
+<p>就满足这个要求。</p>
+<p>记 <span class="tex">a=w'/w</span>。由商的求导法则，</p>
+<div class="tex">a'+a^2=\frac{w''}{w}=-\pi^2.</div>
+<p>接着把平方展开，</p>
+<div class="tex">\begin{aligned}
+(\eta'-a\eta)^2
+&amp;=(\eta')^2-2a\eta\eta'+a^2\eta^2\\
+&amp;=(\eta')^2-(a\eta^2)'+(a'+a^2)\eta^2\\
+&amp;=(\eta')^2-\pi^2\eta^2-(a\eta^2)'.
+\end{aligned}</div>
+<p><strong>两个端点上 <span class="tex">w=0</span>，刚才不是除以零了吗？</strong></p>
+<p>先只在 <span class="tex">[d,1-d]</span> 上积分，<span class="tex">0&lt;d&lt;1/2</span>，最后再令 <span class="tex">d</span> 趋于零。左端附近 <span class="tex">a</span> 的量级是 <span class="tex">1/x</span>，而 <span class="tex">|\eta(x)|\le x\max|\eta'|</span>。所以 <span class="tex">a\eta^2</span> 趋于零。右端同理。</p>
+<p>这样边界项消失，得到</p>
+<div class="tex">\int_0^1(\eta')^2\,dx-\pi^2\int_0^1\eta^2\,dx
+=\int_0^1(\eta'-a\eta)^2\,dx\ge0.</div>
+<p>这就是这个区间上两端为零的 Poincaré 不等式。要取等号，必须有 <span class="tex">\eta'-a\eta=0</span>，即 <span class="tex">(\eta/w)'=0</span>。所以 <span class="tex">\eta=C\sin(\pi x)</span>。等号可以取到，说明常数 <span class="tex">\pi^2</span> 不能再增大。</p>
+<p>现在我们可以回答前面的问题了。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">\lambda</span> 的范围</th>
+<th>零函数的性质</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><span class="tex">\lambda&lt;\pi^2</span></td>
-<td>唯一全局极小</td>
-<td><span class="tex">Q_\lambda\ge(\pi^2-\lambda)\int\eta^2</span></td>
+<td>唯一的全局极小解</td>
 </tr>
 <tr>
 <td><span class="tex">\lambda=\pi^2</span></td>
-<td>非唯一全局极小</td>
-<td>全体极小解为 <span class="tex">C\sin(\pi x)</span></td>
+<td>所有 <span class="tex">C\sin(\pi x)</span> 都是全局极小解</td>
 </tr>
 <tr>
 <td><span class="tex">\lambda&gt;\pi^2</span></td>
-<td>鞍点，且泛函无下界</td>
-<td>第一种波为负，足够高频的波为正。放大负方向即可趋于负无穷</td>
+<td>鞍点</td>
 </tr>
 </tbody></table></div>
-<p>把 <span class="tex">J_\lambda</span> 换成 <span class="tex">-J_\lambda</span>，极小变极大，鞍点仍是鞍点。</p>
-<h2>5. 为什么一般情形还要小心</h2>
-<p>若二阶项为零，比较 <span class="tex">\int u^4</span> 和 <span class="tex">-\int u^4</span>。它们在零函数处的第一、第二变分都为零，但零函数分别是严格极小、严格极大。再看 <span class="tex">\int u^3</span>，沿 <span class="tex">\pm x(1-x)</span> 走便得到相反的符号。</p>
-<p>即使每个固定非零方向的二阶项都为正，各方向允许的步长也可能没有公共下界。一个实用的充分条件是能在同一种范数下证明</p>
+<p>最后一行可以自己核对。取 <span class="tex">\eta_n=\sin(n\pi x)</span>，第二变分为 <span class="tex">(n^2\pi^2-\lambda)/2</span>。取 <span class="tex">n=1</span> 得负值，把 <span class="tex">n</span> 取得足够大就得到正值。不断放大第一个方向，还能让泛函趋于负无穷。</p>
+<h2>六、第二变分为零又怎么办？</h2>
+<p>普通微积分里，<span class="tex">x^4</span>、<span class="tex">-x^4</span>、<span class="tex">x^3</span> 在原点的二阶导数都是零。我们把它们换成泛函试一下。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>泛函</th>
+<th>代入 <span class="tex">u=\varepsilon\eta</span> 后</th>
+<th>零函数的性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\int_0^1u^4\,dx</span></td>
+<td><span class="tex">\varepsilon^4\int_0^1\eta^4\,dx</span></td>
+<td>严格极小</td>
+</tr>
+<tr>
+<td><span class="tex">-\int_0^1u^4\,dx</span></td>
+<td><span class="tex">-\varepsilon^4\int_0^1\eta^4\,dx</span></td>
+<td>严格极大</td>
+</tr>
+<tr>
+<td><span class="tex">\int_0^1u^3\,dx</span></td>
+<td><span class="tex">\varepsilon^3\int_0^1\eta^3\,dx</span></td>
+<td>沿 <span class="tex">\eta=x(1-x)</span> 两侧异号</td>
+</tr>
+</tbody></table></div>
+<p>这三题的第一、第二变分全为零，结论却各不相同。</p>
+<p>还有一点要留意。一般泛函展开后还有余项。沿每个方向各自找到一个足够小的步长，未必就找到了适用于所有方向的同一个邻域。</p>
+<p>例如，在驻点 <span class="tex">u</span> 处，如果能用同一种范数证明，对某个 <span class="tex">c&gt;0</span> 和所有充分小的允许改动 <span class="tex">h</span> 都有</p>
 <div class="tex">\delta^2J[u;h]\ge c\|h\|^2,\qquad
-|R(h)|\le\frac c4\|h\|^2</div>
-<p>对某个 <span class="tex">c&gt;0</span> 和所有充分小的允许改动成立。这里 <span class="tex">R</span> 是减去常数、一次项和半个二阶项后的余项。在驻点处，两式合起来给出 <span class="tex">J[u+h]-J[u]\ge c\|h\|^2/4</span>。这一次邻域对所有方向同时有效。</p>
-<h2>练习与核对</h2>
-<p>把区间换成 <span class="tex">[0,T]</span>，<span class="tex">T&gt;0</span>，保留两端为零和 <span class="tex">\lambda=1</span>。零解何时失去唯一性？</p>
-<p><strong>核对</strong>　令 <span class="tex">s=x/T</span>，<span class="tex">v(s)=u(Ts)</span>。原泛函变成 <span class="tex">\frac1{2T}\int_0^1((v')^2-T^2v^2)\,ds</span>。临界值为 <span class="tex">T=\pi</span>。此时 <span class="tex">u=C\sin x</span> 都是极小解。<span class="tex">T&gt;\pi</span> 时零解是鞍点。第八讲会把 <span class="tex">T</span> 解释为运动持续的时间。</p>
-<p>延伸阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 1.3.3、2.6 节</a>。</p>
+|R(h)|\le\frac c4\|h\|^2,</div>
+<p>其中 <span class="tex">R</span> 是二阶展开的余项，那么 <span class="tex">J[u+h]-J[u]\ge c\|h\|^2/4</span>，这才给出了统一的保证。</p>
+<h2>七、留一道以后还会用到的题</h2>
+<p>把区间改为 <span class="tex">[0,T]</span>，<span class="tex">T&gt;0</span>，固定两端为零。对于 <span class="tex">\frac12\int_0^T((u')^2-u^2)\,dx</span>，零函数何时失去唯一极小性？</p>
+<p>令 <span class="tex">s=x/T</span>，<span class="tex">v(s)=u(Ts)</span>。因为 <span class="tex">u'=v'/T</span>，<span class="tex">dx=T\,ds</span>，原式成为</p>
+<div class="tex">\frac1{2T}\int_0^1\left((v')^2-T^2v^2\right)\,ds.</div>
+<p>这里的 <span class="tex">\lambda</span> 就是 <span class="tex">T^2</span>。所以临界点是 <span class="tex">T=\pi</span>。此时 <span class="tex">u=C\sin x</span> 都能取到最小值。第八讲会看到，<span class="tex">T</span> 可以是弹簧振子运动的时间。</p>
+<p>参考阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 1.3.3、2.6 节</a>。</p>
 </article>
-   <nav class="turn"><a href="variation-04.html"><small>← 上一篇</small>欧拉–拉格朗日方程：从能量写出边值问题</a><a href="variation-06.html"><small>下一篇 →</small>约束变分：端点、面积和障碍物</a></nav></div></main>
+   <nav class="turn"><a href="variation-04.html"><small>← 上一篇</small>欧拉–拉格朗日方程</a><a href="variation-06.html"><small>下一篇 →</small>约束变分</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

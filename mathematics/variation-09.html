@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>现代变分法：从极小解的存在性到有限元 · 鸟哥的数学手记</title>
+<title>现代变分法：怎样证明极小解存在？ · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,97 +11,343 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动：怎样比较无穷多条曲线</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分：沿哪个方向改动能量会下降</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理：积分为零为什么能推出方程</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程：从能量写出边值问题</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分：驻点是谷底、山顶还是鞍点</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分：端点、面积和障碍物</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面：长度、能量和面积</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>驻定作用量：为什么真实轨道未必使作用量最小</span><i>实验</i></a><a class="item here" href="variation-09.html"><em>09</em><span>现代变分法：从极小解的存在性到有限元</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>最小作用量原理</span><i>实验</i></a><a class="item here" href="variation-09.html"><em>09</em><span>现代变分法：怎样证明极小解存在？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#variations">变分法九讲</a>　/　09 <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h1>现代变分法：从极小解的存在性到有限元</h1>
-   <p>第三讲先假设弦有一条光滑的最佳形状，再推导它应满足的方程。第六讲却出现了一条带尖角的最佳曲线。找不到光滑解时，究竟是问题没有解，还是我们选择的函数空间太小？</p>
-<p>这一讲分两遍读。第一遍抓住折线、极小化序列和最后的网格计算。第二遍再看弱收敛的证明。会用到积分形式的 Cauchy–Schwarz 不等式，以及下文明确列出的 Hilbert 空间定理。</p>
-<h2>1. 下确界可能永远取不到</h2>
-<p>在 <span class="tex">u\in C^1[0,1]</span>、<span class="tex">u(0)=0,\ u(1)=1</span> 中最小化</p>
-<div class="tex">K[u]=\int_0^1u^2\,dx .</div>
-<p>试 <span class="tex">u_n(x)=x^n</span>，有 <span class="tex">K[u_n]=1/(2n+1)\to0</span>。由于 <span class="tex">K\ge0</span>，下确界就是零。如果某个连续函数真能取到零，它必处处为零，与 <span class="tex">u(1)=1</span> 矛盾。</p>
-<p>这列曲线怎样逃掉了？它们在靠近右端的越来越窄的区间内陡升，</p>
-<div class="tex">\int_0^1(u_n')^2\,dx=\frac{n^2}{2n-1}\longrightarrow\infty.</div>
-<p>只控制高度的平方积分，无法在这个例子里控制斜率。现在换回弦的总势能，看看控制斜率后能证明什么。</p>
-<h2>2. 容纳折线的空间</h2>
-<p>对 <span class="tex">1\le p&lt;\infty</span>，<span class="tex">L^p(0,1)</span> 由满足 <span class="tex">\int_0^1|v|^p&lt;\infty</span> 的可测函数组成，把几乎处处相等的函数看作同一个元素。记 <span class="tex">\|v\|_p=(\int|v|^p)^{1/p}</span>。在 <span class="tex">L^2</span> 中，内积为 <span class="tex">\langle v,w\rangle=\int vw</span>，本讲均取实值函数。</p>
-<p>若 <span class="tex">u,g\in L^2</span> 满足</p>
-<div class="tex">\int_0^1u\phi'\,dx=-\int_0^1g\phi\,dx
-\qquad(\phi\in C_c^\infty(0,1)),</div>
-<p>就称 <span class="tex">g</span> 为 <span class="tex">u</span> 的<strong>弱导数</strong>，记为 <span class="tex">u'</span>。这个定义保留了分部积分的结果，不要求每一点都有经典导数。</p>
-<p>以 <span class="tex">u(x)=\min(x,1-x)</span> 为例，分别在中点左右分部积分。左段末尾出现 <span class="tex">\phi(1/2)/2</span>，右段开头出现 <span class="tex">-\phi(1/2)/2</span>，恰好抵消。于是 <span class="tex">g</span> 在左段为 <span class="tex">1</span>、右段为 <span class="tex">-1</span>，中点取何值不影响积分。若函数本身在中点跳跃，边界项就不会抵消。</p>
-<p>定义 Sobolev 空间</p>
-<div class="tex">H^1(0,1)=\{u\in L^2:u'\in L^2\},\qquad
-\|u\|_{H^1}^2=\|u\|_2^2+\|u'\|_2^2.</div>
-<p><span class="tex">H_0^1</span> 是光滑紧支撑函数在此范数下的闭包。在区间上使用一维 Sobolev 空间的基本定理，每个 <span class="tex">H^1</span> 元素都有唯一的绝对连续代表，满足 <span class="tex">u(y)-u(x)=\int_x^y u'(s)\,ds</span>。<span class="tex">H_0^1</span> 恰对应这个代表的两个端点均为零。普通 <span class="tex">L^2</span> 元素不能靠指定单个点值来施加边界条件。</p>
-<p>对于 <span class="tex">u\in H_0^1</span>，由左端条件及 Cauchy–Schwarz 不等式，</p>
-<div class="tex">|u(x)|=\left|\int_0^xu'\right|
-\le\sqrt{x}\,\|u'\|_2\le\|u'\|_2 .</div>
-<p>所以 <span class="tex">\|u\|_2\le\|u'\|_2</span>。这个不等式的常数没有第五讲那么精确，却足够保证 <span class="tex">\|u'\|_2</span> 控制整个 <span class="tex">H^1</span> 范数。</p>
-<h2>3. 直接法的四步证明</h2>
-<p><strong>命题</strong>　给定 <span class="tex">f\in L^2(0,1)</span>，泛函</p>
-<div class="tex">J_f[u]=\frac12\|u'\|_2^2-\int_0^1fu\,dx</div>
-<p>在 <span class="tex">H_0^1(0,1)</span> 中有唯一的极小解。下面先证明存在性，整个过程不预设微分方程已经有解。</p>
-<h3>第一步：取逼近下确界的序列</h3>
-<p>上节的不等式给出</p>
-<div class="tex">J_f[u]\ge\frac12\|u'\|_2^2-\|f\|_2\|u'\|_2
-\ge\frac14\|u'\|_2^2-\|f\|_2^2 .</div>
-<p>最后一步来自 <span class="tex">(\|u'\|_2/2-\|f\|_2)^2\ge0</span>。故 <span class="tex">m=\inf J_f</span> 有限，且 <span class="tex">m\le J_f[0]=0</span>。按下确界定义选 <span class="tex">u_n</span> 使 <span class="tex">m\le J_f[u_n]&lt;m+1/n</span>。由上式，<span class="tex">\|u_n'\|_2</span> 有界，因而 <span class="tex">\|u_n\|_{H^1}</span> 有界。范数趋于无穷时能量也趋于无穷的性质叫作强制性。</p>
-<h3>第二步：取弱收敛子列</h3>
-<p>范数有界的序列在无限维空间里未必有范数收敛子列。比如 <span class="tex">L^2(0,1)</span> 中的 <span class="tex">\sqrt2\sin(n\pi x)</span> 两两正交，任意两个不同元素的距离都是 <span class="tex">\sqrt2</span>。</p>
-<p>在 Hilbert 空间 <span class="tex">H</span> 中，<span class="tex">u_n\rightharpoonup u</span> 表示对每个固定的 <span class="tex">v\in H</span> 都有 <span class="tex">\langle u_n,v\rangle_H\to\langle u,v\rangle_H</span>。等价地，每个连续线性泛函都在这列向量上收敛到它在 <span class="tex">u</span> 上的值。</p>
-<p>这里引用<strong>Hilbert 空间的有界序列有弱收敛子列</strong>这一弱紧性定理。<span class="tex">H_0^1</span> 是 Hilbert 空间，故抽取子列后可以写 <span class="tex">u_n\rightharpoonup u_*</span> 于 <span class="tex">H_0^1</span>。极限留在可行空间内。若另加约束，还得验证可行集对这种极限封闭。</p>
-<h3>第三步：核对能量在极限处不会向上跳</h3>
-<p>对每个 <span class="tex">v\in L^2</span>，映射 <span class="tex">u\mapsto\int vu'</span> 是连续线性的，故 <span class="tex">u_n'\rightharpoonup u_*'</span> 于 <span class="tex">L^2</span>。取 <span class="tex">v=u_*'</span>，展开</p>
+   <h1>现代变分法：怎样证明极小解存在？</h1>
+   <p>我们回到第一讲。</p>
+<p>仍然要求曲线经过 <span class="tex">(0,0)</span> 和 <span class="tex">(1,1)</span>。当时我们要使下面的泛函最小，</p>
+<div class="tex">E[u]=\frac12\int_0^1(u')^2\,dx.</div>
+<p>最后找到的答案是 <span class="tex">u(x)=x</span>。</p>
+<p>现在只改一下题目。把被积函数里的导数换成函数本身，考察</p>
+<div class="tex">K[u]=\int_0^1 u(x)^2\,dx.</div>
+<p>这一次，哪一条曲线能使它最小呢？</p>
+<h2>一、我们先把第一讲的三条曲线再算一遍</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">u(x)</span></th>
+<th>第一讲的 <span class="tex">E[u]</span></th>
+<th>现在的 <span class="tex">K[u]</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x</span></td>
+<td><span class="tex">1/2</span></td>
+<td><span class="tex">1/3</span></td>
+</tr>
+<tr>
+<td><span class="tex">x^2</span></td>
+<td><span class="tex">2/3</span></td>
+<td><span class="tex">1/5</span></td>
+</tr>
+<tr>
+<td><span class="tex">x^3</span></td>
+<td><span class="tex">9/10</span></td>
+<td><span class="tex">1/7</span></td>
+</tr>
+</tbody></table></div>
+<p>很有意思。第一列泛函值越来越大，第二列却越来越小。</p>
+<p>如果我们继续试下去呢？</p>
+<p>取 <span class="tex">u_n(x)=x^n</span>，其中 <span class="tex">n</span> 是正整数。每一条曲线都满足两个端点条件，并且</p>
+<div class="tex">K[u_n]=\int_0^1 x^{2n}\,dx=\frac1{2n+1}.</div>
+<p>只要把 <span class="tex">n</span> 取得足够大，这个数就能任意接近零。</p>
+<p>同时 <span class="tex">u^2\ge0</span>，所以不可能得到负值。</p>
+<p><strong>那么答案是不是零呢？</strong></p>
+<p>我们仔细想一想。假如真有一个连续函数 <span class="tex">u</span> 满足 <span class="tex">\int_0^1u^2\,dx=0</span>，它就必须处处等于零。否则只要有一点不为零，附近一小段的平方积分就会大于零。</p>
+<p>可是题目规定 <span class="tex">u(1)=1</span>。</p>
+<p>这就是说，在满足这两个端点条件的连续可微函数中，根本找不到这样的函数。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>这道题的结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>下确界</td>
+<td>是 <span class="tex">0</span>，可以无限接近</td>
+</tr>
+<tr>
+<td>最小值</td>
+<td>不存在，没有一条允许的曲线能取到 <span class="tex">0</span></td>
+</tr>
+</tbody></table></div>
+<p>过去我们常常直接设 <span class="tex">u_*</span> 是极小解，然后推导它满足什么方程。现在知道了，这个“设”字里面还有一个问题没有回答。</p>
+<h2>二、这些曲线到哪里去了？</h2>
+<p>我们挑几个点，看一看 <span class="tex">x^n</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>取值点 <span class="tex">x</span></th>
+<th><span class="tex">u_1(x)=x</span></th>
+<th><span class="tex">u_{10}(x)=x^{10}</span></th>
+<th><span class="tex">u_{100}(x)=x^{100}</span></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">0.9</span></td>
+<td><span class="tex">0.9</span></td>
+<td>约 <span class="tex">0.349</span></td>
+<td>约 <span class="tex">0.000027</span></td>
+</tr>
+<tr>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+</tbody></table></div>
+<p>对于任何固定的 <span class="tex">0\le x&lt;1</span>，都有 <span class="tex">x^n\to0</span>。但是 <span class="tex">1^n</span> 始终等于 <span class="tex">1</span>。</p>
+<p>逐点取极限，我们得到</p>
+<div class="tex">u(x)=\begin{cases}
+0,&amp;0\le x&lt;1,\\
+1,&amp;x=1.
+\end{cases}</div>
+<p>它在右端断开了。原来每个函数都连续，极限却不再连续。</p>
+<p>再算一下斜率的平方积分，</p>
+<div class="tex">\int_0^1(u_n')^2\,dx
+=n^2\int_0^1x^{2n-2}\,dx
+=\frac{n^2}{2n-1}\longrightarrow\infty.</div>
+<p>这些曲线几乎趴在横轴上，到最后一小段才急剧上升。<span class="tex">K[u]</span> 只看高度，这样做很合算。第一讲的 <span class="tex">E[u]</span> 还要计算斜率的代价，所以不允许我们用这种办法把能量降下去。</p>
+<p>这就提示我们，如果希望从一列越来越接近最优的函数中找到一个极限，要先弄清楚泛函究竟控制了什么量。</p>
+<h2>三、一条折线能不能参加比较？</h2>
+<p>还记得第六讲的尖顶障碍吗？当时我们找到了这样一条弦，</p>
+<div class="tex">u(x)=\min(x,1-x).</div>
+<p>左半段的斜率是 <span class="tex">1</span>，右半段的斜率是 <span class="tex">-1</span>。在 <span class="tex">x=1/2</span> 处，左右导数不相等。</p>
+<p>可是要计算能量，把积分拆开就行了，</p>
+<div class="tex">E[u]=\frac12\int_0^{1/2}1^2\,dx
++\frac12\int_{1/2}^1(-1)^2\,dx=\frac12.</div>
+<p>如果一开始就要求每一点都有连续的导数，这条能量有限的最优折线反而会被排除掉。</p>
+<p><strong>能不能保留求导时真正要用的性质，同时允许函数有这样的尖角呢？</strong></p>
+<p>我们回想一下，前面推导方程时反复使用了哪个公式？</p>
+<p>分部积分。</p>
+<h2>四、什么是弱导数？</h2>
+<p>先假定 <span class="tex">u</span> 连续可微。任取一个在两端附近恒为零的光滑函数 <span class="tex">\phi</span>，分部积分就有</p>
+<div class="tex">\int_0^1u\phi'\,dx=-\int_0^1u'\phi\,dx.</div>
+<p>注意等式左边。那里根本不需要对 <span class="tex">u</span> 求导。</p>
+<p>现在反过来想，如果能找到一个函数 <span class="tex">g</span>，使得对所有这样的 <span class="tex">\phi</span> 都有</p>
+<div class="tex">\boxed{\int_0^1u\phi'\,dx=-\int_0^1g\phi\,dx,}</div>
+<p>那么在这个积分公式里，<span class="tex">g</span> 就起到了导数的作用。我们把 <span class="tex">g</span> 叫作 <span class="tex">u</span> 的<strong>弱导数</strong>。</p>
+<p>让我们用折线实际算一次。</p>
+<div class="tex">\begin{aligned}
+\int_0^1u\phi'\,dx
+&amp;=\int_0^{1/2}x\phi'\,dx+\int_{1/2}^1(1-x)\phi'\,dx\\
+&amp;=\frac12\phi(1/2)-\int_0^{1/2}\phi\,dx\\
+&amp;\quad-\frac12\phi(1/2)+\int_{1/2}^1\phi\,dx.
+\end{aligned}</div>
+<p>中间出现了两个 <span class="tex">\phi(1/2)</span>，正好抵消。所以</p>
+<div class="tex">g(x)=\begin{cases}
+1,&amp;0&lt;x&lt;1/2,\\
+-1,&amp;1/2&lt;x&lt;1
+\end{cases}</div>
+<p>就是我们要找的弱导数。中点处给 <span class="tex">g</span> 赋什么值，都不影响积分。</p>
+<p>为什么两项能抵消？因为折线虽然在中点改变了斜率，左右两段却接在同一个高度。如果函数在内部发生跳跃，这两个边界项就不能这样消掉。</p>
+<h2>五、为什么要引入 Sobolev 空间？</h2>
+<p>现在有两类积分是我们希望能够计算的，</p>
+<div class="tex">\int_0^1|u|^2\,dx,\qquad \int_0^1|u'|^2\,dx.</div>
+<p>第一个积分有限，我们说 <span class="tex">u</span> 是平方可积的，记作 <span class="tex">u\in L^2(0,1)</span>。用</p>
+<div class="tex">\|u\|_2=\left(\int_0^1|u|^2\,dx\right)^{1/2}</div>
+<p>表示它的大小。类似地，<span class="tex">1\le p&lt;\infty</span> 时，<span class="tex">L^p</span> 要求可测函数的 <span class="tex">p</span> 次绝对值可积。只在零测集上不同的函数视为同一个元素。</p>
+<p>如果 <span class="tex">u</span> 和它的弱导数都属于 <span class="tex">L^2</span>，就把这些函数收集起来，记作</p>
+<div class="tex">H^1(0,1)=\{u\in L^2(0,1):u'\in L^2(0,1)\}.</div>
+<p>这就是我们这道题需要的 Sobolev 空间。通常用下面的范数同时衡量函数和导数，</p>
+<div class="tex">\|u\|_{H^1}^2=\|u\|_2^2+\|u'\|_2^2.</div>
+<p><strong>刚才说改变一个点的值不影响积分，那怎样规定端点的值呢？</strong></p>
+<p>在一维区间上，有一条重要定理。每个 <span class="tex">H^1</span> 元素都有唯一的绝对连续代表。选定这个代表后，可以像微积分中那样写</p>
+<div class="tex">u(y)-u(x)=\int_x^y u'(s)\,ds.</div>
+<p>我们规定的端点值就是这个代表的端点值。两端均为零的这些函数组成 <span class="tex">H_0^1(0,1)</span>。它也等于光滑紧支撑函数在 <span class="tex">H^1</span> 范数下的闭包。这两条关于空间的定理在这里引用，证明可查文末讲义。</p>
+<h2>六、怎样证明弦的极小解确实存在？</h2>
+<p>现在我们有了合适的函数空间，回到第三讲受外力的弦。</p>
+<p>给定一个平方可积的载荷 <span class="tex">f</span>，我们要在 <span class="tex">H_0^1(0,1)</span> 里寻找一个函数，使</p>
+<div class="tex">J_f[u]=\frac12\int_0^1(u')^2\,dx-\int_0^1fu\,dx</div>
+<p>取得最小值。</p>
+<p>上一次我们先推方程。这一次先不解方程，看看能不能直接证明有一个函数使能量最低。这种做法叫作<strong>变分直接法</strong>。</p>
+<h3>第一步，能量有没有下界？</h3>
+<p>看起来第一项总是非负的，可是第二项前面有个负号。会不会把 <span class="tex">u</span> 取得越来越大，总能让能量跟着下降？</p>
+<p>因为 <span class="tex">u(0)=0</span>，所以</p>
+<div class="tex">|u(x)|=\left|\int_0^x u'(s)\,ds\right|
+\le \sqrt x\,\|u'\|_2\le\|u'\|_2.</div>
+<p>平方后积分得到 <span class="tex">\|u\|_2\le\|u'\|_2</span>。再用一次 Cauchy–Schwarz 不等式，</p>
+<div class="tex">\left|\int_0^1fu\,dx\right|\le\|f\|_2\|u\|_2\le\|f\|_2\|u'\|_2.</div>
+<p>暂时把 <span class="tex">\|u'\|_2</span> 写成 <span class="tex">r</span>，把已知的 <span class="tex">\|f\|_2</span> 写成 <span class="tex">b</span>。这样就又回到了一元二次函数，</p>
+<div class="tex">J_f[u]\ge\frac12r^2-br
+=\frac14r^2+\left(\frac r2-b\right)^2-b^2
+\ge\frac14r^2-b^2.</div>
+<p>这一步告诉我们两件事。能量不会低于 <span class="tex">-b^2</span>。而且如果斜率的平方积分越来越大，能量也必然越来越大。后一种性质叫作强制性。</p>
+<h3>第二步，先找一列越来越接近下确界的函数</h3>
+<p>记 <span class="tex">m=\inf J_f</span>。因为零函数可以参加比较，所以 <span class="tex">-b^2\le m\le0</span>。</p>
+<p>按照下确界的定义，我们可以依次找出 <span class="tex">u_1,u_2,\ldots</span>，使</p>
+<div class="tex">m\le J_f[u_n]&lt;m+\frac1n.</div>
+<p>这就叫作极小化序列。</p>
+<p>第一步告诉我们 <span class="tex">\|u_n'\|_2^2\le4(1+b^2)</span>，从而 <span class="tex">\|u_n\|_{H^1}</span> 也有统一的上界。开头那组斜率越来越大的 <span class="tex">x^n</span>，在这里就不会出现了。</p>
+<h3>第三步，有界就一定能找到收敛的子列吗？</h3>
+<p>对于一列实数，我们熟悉有界数列必有收敛子列。</p>
+<p>换成函数要小心。比如在 <span class="tex">L^2(0,1)</span> 里，取 <span class="tex">v_n(x)=\sqrt2\sin(n\pi x)</span>。每个函数的范数都是 <span class="tex">1</span>，但由于不同的正弦波两两正交，对 <span class="tex">n\ne k</span> 有</p>
+<div class="tex">\|v_n-v_k\|_2^2=1+1-0=2.</div>
+<p>任意两个不同的函数都相距 <span class="tex">\sqrt2</span>。怎样挑也挑不出按这个范数收敛的子列。</p>
+<p>我们换一种比较办法。取一个固定的测试函数 <span class="tex">w\in L^2</span>，只看一列数 <span class="tex">\int v_nw</span>。如果对每个固定的 <span class="tex">w</span> 都有</p>
+<div class="tex">\int v_nw\longrightarrow\int vw,</div>
+<p>就说 <span class="tex">v_n</span> 在 <span class="tex">L^2</span> 中<strong>弱收敛</strong>到 <span class="tex">v</span>，记作 <span class="tex">v_n\rightharpoonup v</span>。</p>
+<p>一般在 Hilbert 空间里，把这个积分换成该空间的内积即可。等价地，每个连续线性泛函的值都收敛到它在极限上的值。</p>
+<p>现在引用一条弱紧性定理。<strong>Hilbert 空间里的每个有界序列，都有弱收敛的子列。</strong></p>
+<p><span class="tex">H_0^1</span> 正是这样的空间。于是从刚才的极小化序列中抽出一个子列，仍记作 <span class="tex">u_n</span>，使它在 <span class="tex">H_0^1</span> 中弱收敛到某个 <span class="tex">u_*</span>。极限就在我们允许的空间里。如果还有其他约束，就要另外检查极限是否仍然满足约束。</p>
+<h3>第四步，极限的能量会不会反而变大？</h3>
+<p>如果能直接断定 <span class="tex">J_f[u_n]\to J_f[u_*]</span> 就好了。可是弱收敛一般不能保证平方范数收敛。</p>
+<p>我们真的需要等号吗？</p>
+<p>只要能证明 <span class="tex">J_f[u_*]\le m</span> 就够了。因为 <span class="tex">m</span> 是下确界，反方向的不等式自动成立。</p>
+<p>对任意固定的 <span class="tex">w\in L^2</span>，<span class="tex">u\mapsto\int wu'</span> 是连续线性的。所以 <span class="tex">u_n'</span> 在 <span class="tex">L^2</span> 中弱收敛到 <span class="tex">u_*'</span>。特别地，取 <span class="tex">w=u_*'</span>，</p>
+<div class="tex">\int u_n'u_*'\,dx\longrightarrow\int(u_*')^2\,dx.</div>
+<p>现在用一个一定非负的平方，</p>
 <div class="tex">0\le\|u_n'-u_*'\|_2^2
-=\|u_n'\|_2^2-2\langle u_n',u_*'\rangle+\|u_*'\|_2^2 .</div>
-<p>中间内积趋于 <span class="tex">\|u_*'\|_2^2</span>，移项得到 <span class="tex">\|u_*'\|_2^2\le\liminf_n\|u_n'\|_2^2</span>。另一方面，<span class="tex">u\mapsto\int fu</span> 也是连续线性的，故载荷项直接收敛。两者合并给出<strong>弱下半连续性</strong></p>
-<div class="tex">J_f[u_*]\le\liminf_{n\to\infty}J_f[u_n].</div>
-<h3>第四步：把极限与下确界合在一起</h3>
-<p>由可行性有 <span class="tex">m\le J_f[u_*]</span>，由上一步有 <span class="tex">J_f[u_*]\le m</span>。两式合起来，<span class="tex">J_f[u_*]=m</span>。到这里才知道最优形状确实存在。</p>
-<h2>4. 从极小解到弱方程，再到正则性</h2>
-<p>对任意 <span class="tex">v\in H_0^1</span> 考察 <span class="tex">u_*+\varepsilon v</span>。展开二次式，令一次项为零，得到弱形式</p>
-<div class="tex">\int_0^1 u_*'v'\,dx=\int_0^1fv\,dx\qquad(v\in H_0^1).</div>
-<p>反过来，若 <span class="tex">u_*</span> 满足弱形式，就有 <span class="tex">J_f[u_*+v]-J_f[u_*]=\frac12\|v'\|_2^2</span>。等号迫使 <span class="tex">v=0</span>，所以极小解唯一。也可以说这个能量在零边界空间上严格凸。</p>
-<p>先取光滑紧支撑的 <span class="tex">v</span>，按弱导数定义可知 <span class="tex">u_*''=-f</span>。因为 <span class="tex">f\in L^2</span>，这里 <span class="tex">u_*\in H^2</span>，即二阶弱导数也平方可积。若 <span class="tex">f</span> 连续，一维基本定理还给出</p>
-<div class="tex">u_*'(x)=C-\int_0^x f(s)\,ds,</div>
-<p>于是 <span class="tex">u_*</span> 有二次连续可微的代表。取有跳跃的分段常数载荷时，二阶导数可能在跳跃点不存在。存在、唯一和光滑是三个需要分别论证的问题。</p>
-<h2>5. 二维情形怎样读</h2>
-<p>在有界光滑区域 <span class="tex">\Omega\subset\mathbb R^2</span>，取 <span class="tex">u\in H_0^1(\Omega)</span>，<span class="tex">f\in L^2(\Omega)</span>。用两个弱偏导数组成的梯度代替 <span class="tex">u'</span>，同样得到</p>
-<div class="tex">J[u]=\int_\Omega\left(\tfrac12|\nabla u|^2-fu\right)\,dA,
-\qquad
-\int_\Omega\nabla u\cdot\nabla v\,dA=\int_\Omega fv\,dA.</div>
-<p>第二式对全部 <span class="tex">v\in H_0^1(\Omega)</span> 成立。若解足够光滑，分部积分就得到 Poisson 方程 <span class="tex">-\Delta u=f</span>。直接法此时使用区域上的 Poincaré 不等式。边界条件由闭包或迹来解释，不能照搬一维的连续代表结论。</p>
-<p>手算一个例子。取单位圆盘，<span class="tex">f=1</span>，则 <span class="tex">u=(1-x^2-y^2)/4</span> 在边界为零，且 <span class="tex">u_{xx}=u_{yy}=-1/2</span>。它满足方程，也满足弱形式。用能量差可以再次验证唯一性。</p>
-<h2>6. Ritz 方法：只允许有限个方向</h2>
-<p>换回一维的 <span class="tex">-u''=1</span>，为了与页末实验一致，把区间换为 <span class="tex">[0,3]</span>，两端固定为零。真解为 <span class="tex">u=x(3-x)/2</span>。若不知道这个答案，可以先选有限个两端为零的线性无关函数 <span class="tex">\phi_i</span>，只比较 <span class="tex">u_h=\sum_j c_j\phi_j</span>。分别对 <span class="tex">c_i</span> 求导得到</p>
+=\|u_n'\|_2^2-2\int u_n'u_*'\,dx+\|u_*'\|_2^2.</div>
+<p>把后两项移到左边，取下极限，就得到</p>
+<div class="tex">\|u_*'\|_2^2\le\liminf_{n\to\infty}\|u_n'\|_2^2.</div>
+<p>至于载荷项，<span class="tex">u\mapsto\int fu</span> 本身就是连续线性的，因此直接收敛。</p>
+<p>两部分合起来，</p>
+<div class="tex">\boxed{m\le J_f[u_*]\le\liminf_{n\to\infty}J_f[u_n]=m.}</div>
+<p>中间的不等式叫作弱下半连续性。现在只能有 <span class="tex">J_f[u_*]=m</span>。</p>
+<p>我们还没有写出 <span class="tex">u_*(x)</span> 是什么样子，却已经证明了它一定存在。</p>
+<h2>七、它是不是唯一的？有没有二阶导数？</h2>
+<p>这时候再用我们熟悉的第一变分。任取 <span class="tex">v\in H_0^1</span>，把 <span class="tex">u_*+\varepsilon v</span> 代进去，令一次项等于零，</p>
+<div class="tex">\boxed{\int_0^1u_*'v'\,dx=\int_0^1fv\,dx.}</div>
+<p>这是弦的平衡方程的<strong>弱形式</strong>。它只需要用到一阶弱导数。</p>
+<p>将任意其他函数写成 <span class="tex">u_*+v</span>，展开能量的差。交叉项恰好由上式消掉，</p>
+<div class="tex">J_f[u_*+v]-J_f[u_*]=\frac12\int_0^1(v')^2\,dx.</div>
+<p>等号要求 <span class="tex">v'=0</span> 几乎处处，再由端点条件知 <span class="tex">v=0</span>。所以极小解唯一。这也可以从能量在零边界空间上的严格凸性看出。</p>
+<p>再看弱导数的定义。对于所有光滑紧支撑的 <span class="tex">v</span>，上面的弱方程恰好说明，<span class="tex">u_*'</span> 的弱导数是 <span class="tex">-f</span>。所以 <span class="tex">u_*''=-f</span>，并且二阶弱导数也平方可积，我们记作 <span class="tex">u_*\in H^2</span>。</p>
+<p>若 <span class="tex">f</span> 连续，利用一维的积分公式，</p>
+<div class="tex">u_*'(x)=C-\int_0^x f(s)\,ds.</div>
+<p>于是 <span class="tex">u_*</span> 有二次连续可微的代表。若 <span class="tex">f</span> 在中点从 <span class="tex">1</span> 跳到 <span class="tex">2</span>，那么 <span class="tex">u_*'</span> 的左右斜率就从 <span class="tex">-1</span> 变成 <span class="tex">-2</span>，中点的经典二阶导数不存在。</p>
+<p>现在我们可以分清三件事情。有没有解，解有几个，解能求几次导数。这分别是存在性、唯一性和正则性问题。</p>
+<h2>八、如果把弦换成一张膜呢？</h2>
+<p>一根弦的高度写成 <span class="tex">u(x)</span>，一张膜的高度写成 <span class="tex">u(x,y)</span>。沿两个坐标方向都可能发生倾斜，所以把 <span class="tex">(u')^2</span> 换成 <span class="tex">u_x^2+u_y^2=|\nabla u|^2</span>。</p>
+<p>在有界光滑区域 <span class="tex">\Omega</span> 上规定零边界，取 <span class="tex">u\in H_0^1(\Omega)</span>、<span class="tex">f\in L^2(\Omega)</span>。同样的计算得到</p>
+<div class="tex">J[u]=\int_\Omega\left(\frac12|\nabla u|^2-fu\right)\,dA,</div>
+<div class="tex">\int_\Omega\nabla u\cdot\nabla v\,dA=\int_\Omega fv\,dA
+\quad(v\in H_0^1(\Omega)).</div>
+<p>当解足够光滑时，分部积分就得到 Poisson 方程 <span class="tex">-\Delta u=f</span>。证明存在性时要用区域上的 Poincaré 不等式。二维中的零边界条件用闭包或迹来解释，不能直接照搬一维的连续代表结论。</p>
+<p>例如，在单位圆盘上取 <span class="tex">f=1</span>。试一试</p>
+<div class="tex">u(x,y)=\frac{1-x^2-y^2}{4}.</div>
+<p>圆周上 <span class="tex">x^2+y^2=1</span>，所以边界值为零。又有 <span class="tex">u_{xx}=u_{yy}=-1/2</span>，两项相加恰好给出 <span class="tex">\Delta u=-1</span>。</p>
+<p>这和第七讲的肥皂膜有什么关系？斜率很小时，<span class="tex">\sqrt{1+|\nabla u|^2}</span> 展开后的前两项是 <span class="tex">1+\frac12|\nabla u|^2</span>。积分中的常数不影响最优形状。再加上外力做功的影响，就得到这里的二次模型。</p>
+<h2>九、计算机怎样在无穷多条曲线中寻找答案？</h2>
+<p>我们最后做一道能从头算到尾的题。</p>
+<p>为了和页末的实验一致，把区间改成 <span class="tex">[0,3]</span>，求解</p>
+<div class="tex">-u''=1,\qquad u(0)=u(3)=0.</div>
+<p>积分两次就知道真解是 <span class="tex">u=x(3-x)/2</span>。我们先把答案放在一边，只准用三条线段来近似这条曲线。</p>
+<p>把 <span class="tex">0,1,2,3</span> 标在横轴上。两个端点已经固定，剩下哪几个数要确定？</p>
+<p>只有两个，<span class="tex">u_h(1)=c_1</span> 和 <span class="tex">u_h(2)=c_2</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>区间</th>
+<th>左端高度</th>
+<th>右端高度</th>
+<th>斜率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">[0,1]</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">c_1</span></td>
+<td><span class="tex">c_1</span></td>
+</tr>
+<tr>
+<td><span class="tex">[1,2]</span></td>
+<td><span class="tex">c_1</span></td>
+<td><span class="tex">c_2</span></td>
+<td><span class="tex">c_2-c_1</span></td>
+</tr>
+<tr>
+<td><span class="tex">[2,3]</span></td>
+<td><span class="tex">c_2</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">-c_2</span></td>
+</tr>
+</tbody></table></div>
+<p>三段的长度在横轴上都是 <span class="tex">1</span>。用梯形面积公式计算 <span class="tex">\int_0^3u_h\,dx</span>，得到 <span class="tex">c_1+c_2</span>。于是整个能量变成一个普通的二元函数，</p>
+<div class="tex">J(c_1,c_2)=\frac12\left[c_1^2+(c_2-c_1)^2+c_2^2\right]-c_1-c_2.</div>
+<p>分别对两个数求偏导数，令它们等于零，</p>
+<div class="tex">\begin{cases}
+2c_1-c_2=1,\\
+-c_1+2c_2=1.
+\end{cases}</div>
+<p>解得 <span class="tex">c_1=c_2=1</span>。</p>
+<p>看，我们从普通函数的极值问题出发，学了一遍变分法，最后计算的时候又回到了普通函数的极值问题。</p>
+<h2>十、这就是有限元方法吗？</h2>
+<p>刚才我们是用节点的高度来表示折线的。也可以换一种写法。</p>
+<p>取两顶“帽子”。<span class="tex">\phi_1</span> 在节点 <span class="tex">1</span> 处为 <span class="tex">1</span>，其他节点处为零。<span class="tex">\phi_2</span> 在节点 <span class="tex">2</span> 处为 <span class="tex">1</span>，其他节点处为零。节点之间用直线连起来。于是</p>
+<div class="tex">u_h=c_1\phi_1+c_2\phi_2.</div>
+<p>现在把这个方法推广一下。选取有限多个线性无关且满足零边界条件的函数 <span class="tex">\phi_j</span>，在所有 <span class="tex">u_h=\sum_j c_j\phi_j</span> 中寻找使能量最小的一个。这叫作 Ritz 方法。用网格上分片定义的帽函数来做这件事，就得到一维分片线性有限元。</p>
+<p>对每个 <span class="tex">c_i</span> 求偏导，等于沿 <span class="tex">\phi_i</span> 求第一变分。于是</p>
 <div class="tex">\sum_j K_{ij}c_j=b_i,\qquad
 K_{ij}=\int_0^3\phi_i'\phi_j'\,dx,\qquad
 b_i=\int_0^3\phi_i\,dx.</div>
-<p>这就是 Ritz 方法。矩阵正定，因为 <span class="tex">c^\mathsf{T} Kc=\int_0^3(u_h')^2</span>，它为零时 <span class="tex">u_h=0</span>，线性无关再给出 <span class="tex">c=0</span>。</p>
-<p>把区间分成三段，每段长 <span class="tex">1</span>。在内部节点 <span class="tex">1,2</span> 各放一个帽函数，自己的节点值为 <span class="tex">1</span>，其他节点值为 <span class="tex">0</span>，节点间线性连接。每个帽子有两段斜率 <span class="tex">1,-1</span>，故对角元为 <span class="tex">2</span>。相邻帽子只重合一段，斜率乘积为 <span class="tex">-1</span>。每顶帽子的面积为 <span class="tex">1</span>。于是</p>
+<p>每顶帽子的两边斜率分别是 <span class="tex">1</span> 和 <span class="tex">-1</span>，所以斜率平方积分是 <span class="tex">2</span>。两顶帽子只重合一段，斜率乘积为 <span class="tex">-1</span>。每顶帽子的面积为 <span class="tex">1</span>。这样又得到</p>
 <div class="tex">\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}
 \begin{pmatrix}c_1\\c_2\end{pmatrix}
-=\begin{pmatrix}1\\1\end{pmatrix},
-\qquad c_1=c_2=1.</div>
-<p>这条折线在节点处与真解相同，中间却有误差。例如 <span class="tex">x=1.5</span> 处，真解是 <span class="tex">1.125</span>，折线是 <span class="tex">1</span>。</p>
-<h2>7. 为什么网格加密一倍，误差缩小到四分之一</h2>
-<p>在均匀网格 <span class="tex">x_i=ih,\ h=3/n</span> 上，同样的计算给出 <span class="tex">2c_i-c_{i-1}-c_{i+1}=h^2</span>，端点系数为零。代入二次函数的节点值 <span class="tex">c_i=u(x_i)</span> 恰好成立，由唯一性知折线就是节点插值。每段上真解减去折线是两端为零、二阶导数为 <span class="tex">-1</span> 的二次函数，</p>
-<div class="tex">u(x)-u_h(x)=\tfrac12(x-x_i)(x_{i+1}-x).</div>
-<p>最大值在中点，为 <span class="tex">h^2/8</span>。页末将单元数从 <span class="tex">3</span> 调到 <span class="tex">6</span>，读数应从 <span class="tex">0.125</span> 变为 <span class="tex">0.03125</span>。这里证明的是特定模型的最大误差，不能把节点恰好吻合当作任意系数或维数下的规律。</p>
-<p>还有一个更一般的结论。把原弱方程和离散方程相减，得 <span class="tex">\int(u'-u_h')v_h'=0</span>，其中 <span class="tex">v_h</span> 是任意试探空间中的函数。把 <span class="tex">u-w_h=(u-u_h)+(u_h-w_h)</span> 代入平方范数，交叉项恰好为零，于是</p>
+=\begin{pmatrix}1\\1\end{pmatrix}.</div>
+<p>对任意系数向量 <span class="tex">c</span>，都有 <span class="tex">c^{\mathsf T}Kc=\int_0^3(u_h')^2\,dx</span>。这个量为零时，由端点条件知 <span class="tex">u_h=0</span>，再由线性无关知 <span class="tex">c=0</span>。所以矩阵正定，刚才解出的确实是唯一的极小点。</p>
+<h2>十一、近似解和真解相差多少？</h2>
+<p>先看 <span class="tex">x=1.5</span>。折线高度是 <span class="tex">1</span>，真解却是 <span class="tex">1.125</span>。相差 <span class="tex">0.125</span>。</p>
+<p>如果把三段改成六段，误差也减半吗？</p>
+<p>记单元数为 <span class="tex">n</span>，每段宽 <span class="tex">h=3/n</span>，节点 <span class="tex">x_i=ih</span>。这回帽子的斜率大小是 <span class="tex">1/h</span>，面积是 <span class="tex">h</span>，所以方程变成</p>
+<div class="tex">2c_i-c_{i-1}-c_{i+1}=h^2.</div>
+<p>把真解 <span class="tex">u(x_i)=x_i(3-x_i)/2</span> 代入左边，恰好得到 <span class="tex">h^2</span>。由唯一性，折线在每个节点的值都与真解相同。</p>
+<p>在任意一小段里，真解减去折线是一个二次函数。两端为零，二阶导数为 <span class="tex">-1</span>，所以</p>
+<div class="tex">u(x)-u_h(x)=\frac12(x-x_i)(x_{i+1}-x).</div>
+<p>最大值在中点，为 <span class="tex">h^2/8</span>。单元宽度减半，最大误差就缩小到原来的四分之一。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>单元数</th>
+<th>每段宽度</th>
+<th>最大误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">3</span></td>
+<td><span class="tex">1</span></td>
+<td><span class="tex">0.125</span></td>
+</tr>
+<tr>
+<td><span class="tex">6</span></td>
+<td><span class="tex">1/2</span></td>
+<td><span class="tex">0.03125</span></td>
+</tr>
+<tr>
+<td><span class="tex">12</span></td>
+<td><span class="tex">1/4</span></td>
+<td><span class="tex">0.0078125</span></td>
+</tr>
+</tbody></table></div>
+<p>在页末实验中改变单元数，就能核对这些结果。界面读数会四舍五入。这里的节点恰好吻合与具体方程有关，换成变系数问题时不能直接照搬。</p>
+<p><strong>如果不知道真解，还能说明算出的折线好在哪里吗？</strong></p>
+<p>真解的弱方程对任意允许的 <span class="tex">v</span> 成立。折线的方程对任意由这些帽函数组成的 <span class="tex">v_h</span> 成立。两式相减，</p>
+<div class="tex">\int_0^3(u'-u_h')v_h'\,dx=0.</div>
+<p>任取另一条同网格的零边界折线 <span class="tex">w_h</span>，令 <span class="tex">v_h=u_h-w_h</span>。展开平方时交叉项正好为零，得到</p>
 <div class="tex">\|(u-w_h)'\|_2^2
 =\|(u-u_h)'\|_2^2+\|(u_h-w_h)'\|_2^2.</div>
-<p>所以 <span class="tex">u_h</span> 在这个空间里使导数的平方误差最小。这是有限元近似和能量极小化之间的联系。</p>
-<h2>结课练习与核对</h2>
-<p>回到 <span class="tex">[0,1]</span>。把载荷换成 <span class="tex">f(x)=2x</span>，两端为零。独立完成三件事，写出弱形式，求经典解，用单个中点帽函数求近似解。先做完再往下看。</p>
-<p><strong>核对</strong>　弱形式为 <span class="tex">\int u'v'=\int 2xv</span>。由 <span class="tex">-u''=2x</span> 得 <span class="tex">u=(x-x^3)/3</span>。帽函数 <span class="tex">\phi</span> 在左右两半段斜率分别为 <span class="tex">2,-2</span>，所以 <span class="tex">\int(\phi')^2=4</span>。由对称性 <span class="tex">\int 2x\phi=\int\phi=1/2</span>，解出 <span class="tex">u_h=\phi/8</span>。真解在中点也是 <span class="tex">1/8</span>，但在 <span class="tex">x=1/4</span> 处，真解为 <span class="tex">5/64</span>，近似解只有 <span class="tex">1/16</span>。</p>
-<p>现在可以反过来复述整条推导。选择可行函数和能量，说明最低值能否取到，用允许的扰动求弱方程，检查正则性后再写经典方程。把扰动限制在有限维子空间，就得到可以在计算机上求解的方程组。</p>
-<p>继续学习可读<a href="fem-08.html">有限元方法中的三单元例题</a>和<a href="fem-11.html">弱导数、适定性与误差估计</a>。理论依据见 Baisheng Yan 的 <a href="https://users.math.msu.edu/users/yanb/yan-lecture.pdf">Introduction to Variational Methods in Partial Differential Equations and Applications</a> 第 1.3、2.1、3.4、4.3 节。</p>
+<p>因此在所有这样的折线中，<span class="tex">u_h</span> 使导数的平方误差最小。</p>
+<h2>十二、最后自己做一道题</h2>
+<p>回到 <span class="tex">[0,1]</span>，把载荷改成 <span class="tex">f(x)=2x</span>，两端固定为零。请试着写出弱方程，算出真解，再用两条线段近似它。</p>
+<p>先想一想，这一次需要求几个未知数？</p>
+<p><strong>解答</strong></p>
+<p>弱方程为 <span class="tex">\int_0^1u'v'\,dx=\int_0^1 2xv\,dx</span>。由 <span class="tex">-u''=2x</span> 和两个端点条件，得到 <span class="tex">u=(x-x^3)/3</span>。</p>
+<p>只有中点的高度未知。记中点帽函数为 <span class="tex">\phi</span>，近似解写成 <span class="tex">u_h=c\phi</span>。左右斜率分别为 <span class="tex">2,-2</span>，所以 <span class="tex">\int(\phi')^2=4</span>。由对称性，<span class="tex">\int 2x\phi=\int\phi=1/2</span>，解得 <span class="tex">c=1/8</span>。</p>
+<p>在中点，真解和折线的值都是 <span class="tex">1/8</span>。在 <span class="tex">x=1/4</span> 处，真解为 <span class="tex">5/64</span>，折线只有 <span class="tex">1/16</span>。</p>
+<p>第一讲，我们问的是怎样把一个函数当作变量。现在如果问“把一个函数改变一点，到底改变了什么”，看一看这道题就明白了。移动中间的一个节点，整条折线跟着改变。对中点的高度求导，正是在沿一个具体的扰动方向求第一变分。</p>
+<p>继续学习可读<a href="fem-08.html">有限元方法中的三单元例题</a>和<a href="fem-11.html">弱导数、适定性与误差估计</a>。关于弱紧性、Sobolev 空间、正则性和直接法，参阅 Baisheng Yan 的 <a href="https://users.math.msu.edu/users/yanb/yan-lecture.pdf">Introduction to Variational Methods in Partial Differential Equations and Applications</a> 第 1.3、2.1、3.4、4.3 节。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-mesh" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-mesh">有限元解与真解之间</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>
-   <nav class="turn"><a href="variation-08.html"><small>← 上一篇</small>驻定作用量：为什么真实轨道未必使作用量最小</a><a href="index.html#variations">返回系列目录</a></nav></div></main>
+   <nav class="turn"><a href="variation-08.html"><small>← 上一篇</small>最小作用量原理</a><a href="index.html#variations">返回系列目录</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

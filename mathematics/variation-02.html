@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第一变分：沿哪个方向改动能量会下降 · 鸟哥的数学手记</title>
+<title>第一变分 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,55 +11,181 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动：怎样比较无穷多条曲线</span><i>实验</i></a><a class="item here" href="variation-02.html"><em>02</em><span>第一变分：沿哪个方向改动能量会下降</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理：积分为零为什么能推出方程</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程：从能量写出边值问题</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分：驻点是谷底、山顶还是鞍点</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分：端点、面积和障碍物</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面：长度、能量和面积</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>驻定作用量：为什么真实轨道未必使作用量最小</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：从极小解的存在性到有限元</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动</span><i>实验</i></a><a class="item here" href="variation-02.html"><em>02</em><span>第一变分</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>最小作用量原理</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：怎样证明极小解存在？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#variations">变分法九讲</a>　/　02 <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h1>第一变分：沿哪个方向改动能量会下降</h1>
-   <p>假设你拿到的轨迹是 <span class="tex">u(x)=x^2</span>。现在只能稍微改一下它，起点和终点仍是 <span class="tex">0,1</span>。把中间抬高一点，能量会增加还是减少？先猜一个符号，随后用两种办法核对。</p>
-<h2>1. 两次求导在问不同的问题</h2>
-<p>给定 <span class="tex">u,\eta\in C^1[0,1]</span>，要求 <span class="tex">\eta(0)=\eta(1)=0</span>。令 <span class="tex">u_\varepsilon=u+\varepsilon\eta</span>。观察</p>
-<div class="tex">\frac{\partial u_\varepsilon}{\partial x}=u'+\varepsilon\eta',
-\qquad
-\frac{\partial u_\varepsilon}{\partial\varepsilon}=\eta.</div>
-<p>左边问在同一条曲线上向前走时，位置怎样变化。右边问在同一个时刻比较邻近轨迹时，位置怎样变化。要比较整条轨迹的能量，还得把轨迹送进泛函。</p>
-<p>若 <span class="tex">F(\varepsilon)=J[u+\varepsilon\eta]</span> 在零处可导，定义沿 <span class="tex">\eta</span> 的<strong>第一变分</strong></p>
-<div class="tex">\delta J[u;\eta]=F'(0)
-=\lim_{\varepsilon\to0}\frac{J[u+\varepsilon\eta]-J[u]}{\varepsilon}.</div>
-<p>它是一个数。固定 <span class="tex">u</span> 后，本讲的积分泛函给出关于 <span class="tex">\eta</span> 的线性映射。只知道各方向的导数存在，一般还不能保证线性。</p>
-<h2>2. 直接展开，先把符号算清楚</h2>
-<p>沿用 <span class="tex">E[u]=\frac12\int_0^1 (u')^2\,dx</span>。把平方展开，不丢掉任何项，</p>
-<div class="tex">E[u+\varepsilon\eta]-E[u]
-=\varepsilon\int_0^1 u'\eta'\,dx
-+\frac{\varepsilon^2}{2}\int_0^1(\eta')^2\,dx.</div>
-<p>除以 <span class="tex">\varepsilon</span> 再取极限，得到 <span class="tex">\delta E[u;\eta]=\int_0^1u'\eta'\,dx</span>。取 <span class="tex">u=x^2</span> 和 <span class="tex">\eta=x(1-x)</span>，</p>
-<div class="tex">\delta E[x^2;\eta]=\int_0^1 2x(1-2x)\,dx
-=1-\frac43=-\frac13.</div>
-<p>因为 <span class="tex">\eta</span> 在内部为正，抬高中间确实能降低能量。用有限改动核对，</p>
-<div class="tex">E[x^2+\varepsilon\eta]=\frac23-\frac{\varepsilon}{3}+\frac{\varepsilon^2}{6}.</div>
-<p>取 <span class="tex">\varepsilon=0.1</span> 得 <span class="tex">0.635</span>，比原值约 <span class="tex">0.6667</span> 小。取 <span class="tex">\varepsilon=1</span> 正好恢复直线。取 <span class="tex">\varepsilon=3</span> 却得到 <span class="tex">7/6</span>。负导数只保证足够小的正步长能下降，本例精确的下降范围是 <span class="tex">0&lt;\varepsilon&lt;2</span>。</p>
-<h2>3. 怎样判断一条曲线驻定</h2>
-<p>这里用 <span class="tex">\|h\|_{C^1}=\max|h|+\max|h'|</span> 衡量两条曲线的差。若存在 <span class="tex">r&gt;0</span>，使所有允许的 <span class="tex">\|h\|_{C^1}&lt;r</span> 都满足 <span class="tex">J[u+h]\ge J[u]</span>，就称 <span class="tex">u</span> 为局部极小解。改用只看函数值的距离会扩大需要比较的邻域，判别时须说明约定。</p>
-<p>固定任何可双向变化的 <span class="tex">\eta</span>，有 <span class="tex">\|\varepsilon\eta\|_{C^1}=|\varepsilon|\|\eta\|_{C^1}</span>。所以局部极小时，普通函数 <span class="tex">F</span> 在零处也局部极小。若可导，就有</p>
-<div class="tex">\delta J[u;\eta]=0\qquad\text{对每一个允许的方向 }\eta.</div>
-<p>满足这组等式的 <span class="tex">u</span> 称为驻点。只检测一个方向会漏掉什么？仍取 <span class="tex">u=x^2</span>。分部积分给出</p>
-<div class="tex">\int_0^1 2x\eta'\,dx=[2x\eta]_0^1-2\int_0^1\eta\,dx.</div>
-<p>若 <span class="tex">\eta=\sin(2\pi x)</span>，两个半区的面积抵消，结果为零。第二节的方向却给出 <span class="tex">-1/3</span>。两个结果并不矛盾，因为它们沿不同方向计算。</p>
-<h2>4. 换成承受载荷的弦</h2>
-<p>以下几讲改用两端高度为零的弦。用 <span class="tex">x</span> 表示水平坐标，<span class="tex">u</span> 表示竖直位移。取张力系数为 <span class="tex">1</span> 的小斜率模型，给定连续的向上分布载荷 <span class="tex">f</span>。弹性代价与外力做功之差是</p>
-<div class="tex">J_f[u]=\int_0^1\left(\frac12(u')^2-f(x)u\right)\,dx.</div>
-<p>线性项的变化正好是 <span class="tex">-\varepsilon\int f\eta</span>，因此</p>
-<div class="tex">\delta J_f[u;\eta]=\int_0^1(u'\eta'-f\eta)\,dx.</div>
-<p>令 <span class="tex">f=1</span>，从平直的弦 <span class="tex">u=0</span> 出发，取 <span class="tex">\eta=x(1-x)</span>，得到 <span class="tex">-1/6</span>。弦向上拱一点会降低总势能。若 <span class="tex">u</span> 二次连续可微，把导数从 <span class="tex">\eta</span> 移到 <span class="tex">u</span> 上可得</p>
-<div class="tex">\delta J_f[u;\eta]=[u'\eta]_0^1+\int_0^1(-u''-f)\eta\,dx.</div>
-<p>固定端点使边界项消失。下一讲要解释为什么剩下的积分对所有 <span class="tex">\eta</span> 都为零时，括号里的函数必定处处为零。</p>
-<h2>练习与核对</h2>
-<p>在单位载荷下只试 <span class="tex">u_a(x)=a x(1-x)</span>。先找这一族中的最佳 <span class="tex">a</span>，再检查它沿任意固定端点的方向是否驻定。</p>
-<p><strong>核对</strong>　<span class="tex">J_1[u_a]=(a^2-a)/6</span>，故 <span class="tex">a=1/2</span>。此时 <span class="tex">u_a''=-1</span>，上一式的边界项与积分项都为零。算出一个参数的最优值后再检验所有方向，是两步不同的工作。</p>
-<p>页末实验采用第一讲的无载荷直线。将 <span class="tex">\varepsilon</span> 从负值调到正值，观察能量先减后增，导数在零处换号。实验显示的是当前参数处的导数，取 <span class="tex">\varepsilon=0</span> 才是基准直线沿该方向的第一变分。</p>
-<p>延伸阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 1.3.2、2.2.1 节</a>。</p>
+   <h1>第一变分</h1>
+   <p>上一讲最后，我们留下了一个问题。</p>
+<p>我们要改变直线 <span class="tex">u(x)=x</span> 的形状。为什么选</p>
+<div class="tex">\eta(x)=x(1-x)</div>
+<p>而不直接选 <span class="tex">\eta(x)=x</span> 呢？</p>
+<h2>一、先把两个端点代进去</h2>
+<p>我们希望改变曲线以后，它仍然经过 <span class="tex">(0,0)</span> 和 <span class="tex">(1,1)</span>。</p>
+<p>把两种选法写在一起。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>扰动函数</th>
+<th>改变后的曲线</th>
+<th><span class="tex">x=0</span> 时</th>
+<th><span class="tex">x=1</span> 时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\eta(x)=x</span></td>
+<td><span class="tex">x+\varepsilon x</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">1+\varepsilon</span></td>
+</tr>
+<tr>
+<td><span class="tex">\eta(x)=x(1-x)</span></td>
+<td><span class="tex">x+\varepsilon x(1-x)</span></td>
+<td><span class="tex">0</span></td>
+<td><span class="tex">1</span></td>
+</tr>
+</tbody></table></div>
+<p>第一种选法有一个问题。即使 <span class="tex">\varepsilon</span> 只有 <span class="tex">0.001</span>，右端点也已经挪到了 <span class="tex">(1,1.001)</span>。</p>
+<p>我们再回头看一般的情形。</p>
+<div class="tex">u_\varepsilon(x)=u(x)+\varepsilon\eta(x).</div>
+<p>要让两个端点保持不动，就要有</p>
+<div class="tex">\boxed{\eta(0)=\eta(1)=0.}</div>
+<p>满足这个条件的函数有很多。例如 <span class="tex">\sin(\pi x)</span> 也可以。下面先沿用上一讲的 <span class="tex">x(1-x)</span>。</p>
+<h2>二、我们究竟要对谁求导？</h2>
+<p>回忆一下，我们要研究的泛函是</p>
+<div class="tex">E[u]=\frac12\int_0^1(u'(x))^2\,dx.</div>
+<p>现在把直线改成</p>
+<div class="tex">u_\varepsilon(x)=x+\varepsilon x(1-x).</div>
+<p>这里有两个字母，<span class="tex">x</span> 和 <span class="tex">\varepsilon</span>。</p>
+<p>我们先固定 <span class="tex">\varepsilon</span>，让 <span class="tex">x</span> 从 <span class="tex">0</span> 变到 <span class="tex">1</span>。这时我们沿着同一条曲线移动。</p>
+<p>再固定 <span class="tex">x=1/2</span>，只改变 <span class="tex">\varepsilon</span>。这时</p>
+<div class="tex">u_\varepsilon(1/2)=\frac12+\frac{\varepsilon}{4}.</div>
+<p>我们看到的是曲线的中点在上下移动。</p>
+<p><strong>如果想知道曲线变形以后，整个泛函的值怎样变化，应该对哪个字母求导呢？</strong></p>
+<p>我们实际算一次。</p>
+<p>为了代入 <span class="tex">E</span>，先对 <span class="tex">x</span> 求导，</p>
+<div class="tex">u_\varepsilon'(x)=1+\varepsilon(1-2x).</div>
+<p>因此</p>
+<div class="tex">\begin{aligned}
+F(\varepsilon)
+&amp;=E[u_\varepsilon]\\
+&amp;=\frac12\int_0^1[1+\varepsilon(1-2x)]^2\,dx\\
+&amp;=\frac12+\varepsilon\int_0^1(1-2x)\,dx
++\frac{\varepsilon^2}{2}\int_0^1(1-2x)^2\,dx.
+\end{aligned}</div>
+<p>第一个积分等于 <span class="tex">[x-x^2]_0^1=0</span>。第二个积分等于 <span class="tex">1-2+4/3=1/3</span>。</p>
+<p>所以</p>
+<div class="tex">F(\varepsilon)=\frac12+\frac{\varepsilon^2}{6}.</div>
+<p>注意，积分做完以后，<span class="tex">x</span> 已经消失了。现在只剩下一个普通的一元函数。</p>
+<p>我们对 <span class="tex">\varepsilon</span> 求导，得到</p>
+<div class="tex">F'(\varepsilon)=\frac{\varepsilon}{3}.</div>
+<p>原来的直线对应 <span class="tex">\varepsilon=0</span>，所以我们关心的是 <span class="tex">F'(0)=0</span>。</p>
+<h2>三、什么是第一变分？</h2>
+<p>刚才做的事情可以用一个公式表示。</p>
+<p>给定函数 <span class="tex">u</span>，选定改变它的方式 <span class="tex">\eta</span>。如果下面的导数存在，就把它叫作泛函 <span class="tex">E</span> 在 <span class="tex">u</span> 处沿 <span class="tex">\eta</span> 方向的<strong>第一变分</strong>。</p>
+<div class="tex">\boxed{\delta E[u;\eta]
+=\left.\frac{d}{d\varepsilon}E[u+\varepsilon\eta]\right|_{\varepsilon=0}}</div>
+<p>把普通导数的定义写出来，就是</p>
+<div class="tex">\delta E[u;\eta]
+=\lim_{\varepsilon\to0}
+\frac{E[u+\varepsilon\eta]-E[u]}{\varepsilon}.</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记号</th>
+<th>改变什么</th>
+<th>考察什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">u'(x)</span></td>
+<td><span class="tex">x</span></td>
+<td>原来那条曲线的斜率</td>
+</tr>
+<tr>
+<td><span class="tex">\delta E[u;\eta]</span></td>
+<td><span class="tex">\varepsilon</span></td>
+<td>沿指定方式改变曲线时，能量的变化率</td>
+</tr>
+</tbody></table></div>
+<p>为什么记号里还要写一个 <span class="tex">\eta</span>？我们换一条曲线就能看出来了。</p>
+<h2>四、把直线换成抛物线</h2>
+<p>取 <span class="tex">u(x)=x^2</span>。如果把它的中间部分稍微抬高一点，能量会增大还是减小？</p>
+<p>这次我们先把一般的计算做完。设 <span class="tex">u,\eta</span> 都连续可微。展开平方，</p>
+<div class="tex">\begin{aligned}
+E[u+\varepsilon\eta]
+&amp;=\frac12\int_0^1(u'+\varepsilon\eta')^2\,dx\\
+&amp;=E[u]+\varepsilon\int_0^1u'\eta'\,dx
++\frac{\varepsilon^2}{2}\int_0^1(\eta')^2\,dx .
+\end{aligned}</div>
+<p>对 <span class="tex">\varepsilon</span> 求导，再令它等于零，只剩一次项的系数。</p>
+<div class="tex">\boxed{\delta E[u;\eta]=\int_0^1u'(x)\eta'(x)\,dx.}</div>
+<p>代入 <span class="tex">u=x^2</span> 和 <span class="tex">\eta=x(1-x)</span>，</p>
+<div class="tex">\delta E[u;\eta]=\int_0^1 2x(1-2x)\,dx=1-\frac43=-\frac13.</div>
+<p>结果是负的。因此把中间稍微抬高，能量会下降。</p>
+<p>我们用具体数值验证一下。此时</p>
+<div class="tex">E[u+\varepsilon\eta]=\frac23-\frac{\varepsilon}{3}+\frac{\varepsilon^2}{6}.</div>
+<div class="table"><table>
+<thead>
+<tr>
+<th><span class="tex">\varepsilon</span></th>
+<th>曲线怎样改变</th>
+<th>能量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">0</span></td>
+<td>保持 <span class="tex">x^2</span></td>
+<td><span class="tex">2/3</span></td>
+</tr>
+<tr>
+<td><span class="tex">0.1</span></td>
+<td>中间稍微抬高</td>
+<td><span class="tex">0.635</span></td>
+</tr>
+<tr>
+<td><span class="tex">1</span></td>
+<td>恰好变成直线 <span class="tex">x</span></td>
+<td><span class="tex">1/2</span></td>
+</tr>
+<tr>
+<td><span class="tex">3</span></td>
+<td>越过直线，继续抬高</td>
+<td><span class="tex">7/6</span></td>
+</tr>
+</tbody></table></div>
+<p>负导数告诉我们向这个方向走一小步会怎样。走得很远，结论就可能变了。</p>
+<p><strong>如果仍然取 <span class="tex">u=x^2</span>，只把 <span class="tex">\eta</span> 换掉呢？</strong></p>
+<p>取 <span class="tex">\eta=\sin(2\pi x)</span>。分部积分得到</p>
+<div class="tex">\delta E[u;\eta]=[2x\eta]_0^1-2\int_0^1\eta\,dx=0.</div>
+<p>同一条抛物线，沿一个方向求得 <span class="tex">-1/3</span>，沿另一个方向却得到 <span class="tex">0</span>。现在就知道为什么要把 <span class="tex">\eta</span> 写出来了。</p>
+<h2>五、直线为什么能胜过所有其他曲线？</h2>
+<p>回到第一讲的问题。取 <span class="tex">u_*(x)=x</span>，这次让 <span class="tex">\eta</span> 是任意一个两端为零的连续可微函数。</p>
+<div class="tex">\delta E[u_*;\eta]=\int_0^1\eta'(x)\,dx
+=\eta(1)-\eta(0)=0.</div>
+<p>注意这里的“任意”。一个函数沿所有允许的双向扰动第一变分都为零，我们就称它为<strong>驻点</strong>。</p>
+<p>为什么极小点必须满足这个条件？如果已经取到极小值，那么固定一个方向后，普通函数 <span class="tex">F(\varepsilon)</span> 就在零处取到极小值。只要两边都允许变化，且 <span class="tex">F</span> 可导，就一定有 <span class="tex">F'(0)=0</span>。</p>
+<p>这里说的局部极小，需要约定曲线怎样才算接近。例如要求函数值和斜率的改变量都小，可以用 <span class="tex">\max|h|+\max|h'|</span> 衡量。固定 <span class="tex">\eta</span> 后，取足够小的 <span class="tex">|\varepsilon|</span> 就能让 <span class="tex">h=\varepsilon\eta</span> 满足这个要求。</p>
+<p><strong>驻点究竟是不是极小点呢？</strong></p>
+<p>把任意一条满足端点条件的曲线写成 <span class="tex">u=x+h</span>。为什么总能这样写？只要取 <span class="tex">h(x)=u(x)-x</span>，就有 <span class="tex">h(0)=h(1)=0</span>。</p>
+<p>把它代回刚才的平方展开式，取 <span class="tex">\varepsilon=1</span>。一次项已经证明为零，因此</p>
+<div class="tex">E[u]-E[x]=\frac12\int_0^1(h')^2\,dx
+=\frac12\int_0^1(u'-1)^2\,dx\ge0.</div>
+<p>要取等号，连续函数 <span class="tex">h'</span> 必须处处为零。于是 <span class="tex">h</span> 是常数，再由 <span class="tex">h(0)=0</span> 得到 <span class="tex">h=0</span>。</p>
+<p>到这里，我们才证明了第一讲的猜想。直线 <span class="tex">u=x</span> 是唯一的全局极小解，最小值为 <span class="tex">1/2</span>。</p>
+<p><strong>自己试一试</strong>　如果把右端点换成 <span class="tex">(1,b)</span> 呢？把 <span class="tex">u</span> 写成 <span class="tex">bx+h</span>，交叉项是 <span class="tex">b[h(1)-h(0)]=0</span>，所以最小值是 <span class="tex">b^2/2</span>。即使 <span class="tex">b&lt;0</span>，这个结论也成立。</p>
+<p>页末实验把扰动换成了 <span class="tex">\sin(\pi x)</span>。试着把滑块从 <span class="tex">-0.2</span> 移到 <span class="tex">0</span>，再移到 <span class="tex">0.2</span>。因为 <span class="tex">\int_0^1\cos^2(\pi x)\,dx=1/2</span>，这次的能量是 <span class="tex">1/2+\pi^2\varepsilon^2/4</span>。两边的能量都约为 <span class="tex">0.5987</span>，导数的符号却相反。</p>
+<h2>六、我们再想一个问题</h2>
+<p>刚才我们一开始就猜到了直线。</p>
+<p><strong>如果事先猜不到答案，能不能从第一变分等于零这个条件出发，把未知的函数算出来？</strong></p>
+<p>假定 <span class="tex">u</span> 有连续的二阶导数，分部积分就有</p>
+<div class="tex">0=\int_0^1u'\eta'\,dx=[u'\eta]_0^1-\int_0^1u''\eta\,dx.</div>
+<p>两端固定，第一项消失了。于是对每个允许的 <span class="tex">\eta</span>，都有</p>
+<div class="tex">\int_0^1u''(x)\eta(x)\,dx=0.</div>
+<p>我们能不能据此断定 <span class="tex">u''(x)=0</span> 呢？下一讲就从这里开始。</p>
+<p>参考阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 1.3 节</a>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-variation" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-variation">固定端点与第一变分</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>
-   <nav class="turn"><a href="variation-01.html"><small>← 上一篇</small>泛函与扰动：怎样比较无穷多条曲线</a><a href="variation-03.html"><small>下一篇 →</small>变分法基本引理：积分为零为什么能推出方程</a></nav></div></main>
+   <nav class="turn"><a href="variation-01.html"><small>← 上一篇</small>泛函与扰动</a><a href="variation-03.html"><small>下一篇 →</small>变分法基本引理</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

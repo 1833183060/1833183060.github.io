@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>约束变分：端点、面积和障碍物 · 鸟哥的数学手记</title>
+<title>约束变分 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,53 +11,157 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动：怎样比较无穷多条曲线</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分：沿哪个方向改动能量会下降</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理：积分为零为什么能推出方程</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程：从能量写出边值问题</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分：驻点是谷底、山顶还是鞍点</span></a><a class="item here" href="variation-06.html"><em>06</em><span>约束变分：端点、面积和障碍物</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面：长度、能量和面积</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>驻定作用量：为什么真实轨道未必使作用量最小</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：从极小解的存在性到有限元</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分</span></a><a class="item here" href="variation-06.html"><em>06</em><span>约束变分</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>最小作用量原理</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：怎样证明极小解存在？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#variations">变分法九讲</a>　/　06 </div>
-   <h1>约束变分：端点、面积和障碍物</h1>
-   <p>把一根弦的两端固定在桌面上，规定弦与桌面之间的有向面积。若只许把弦的一小段往上抬，却不许别处往下移，面积马上会变。怎样才能在不破坏约束的前提下求导？</p>
-<p>本讲沿用 <span class="tex">E[u]=\frac12\int_0^1(u')^2\,dx</span>。先看整体约束，再逐步放松端点，最后看只能单向移动的情形。</p>
-<h2>1. 固定积分时怎样找允许的方向</h2>
-<p>要求 <span class="tex">u(0)=u(1)=0</span>，并规定</p>
-<div class="tex">G[u]=\int_0^1 u(x)\,dx=A,\qquad A\in\mathbb R.</div>
-<p>这里没有要求 <span class="tex">u\ge0</span>。因为 <span class="tex">G</span> 线性，<span class="tex">u+\varepsilon\eta</span> 对所有小参数都可行，恰好要求 <span class="tex">\eta</span> 两端为零且 <span class="tex">\int\eta=0</span>。例如 <span class="tex">\sin(2\pi x)</span> 可用，<span class="tex">x(1-x)</span> 不可用。</p>
-<p>设 <span class="tex">u\in C^2</span> 是驻点。由分部积分，</p>
-<div class="tex">0=\int_0^1u'\eta'\,dx=\int_0^1(-u'')\eta\,dx.</div>
-<p>第三讲告诉我们这里最多推出 <span class="tex">-u''</span> 为常数。也可以直接构造这个常数。取 <span class="tex">\psi=6x(1-x)</span>，它两端为零且 <span class="tex">\int\psi=1</span>。对任意两端为零的 <span class="tex">\phi</span>，取 <span class="tex">\eta=\phi-(\int\phi)\psi</span>，代入得</p>
-<div class="tex">\delta E[u;\phi]=\lambda\int_0^1\phi\,dx,\qquad
-\lambda=\int_0^1u'\psi'\,dx.</div>
-<p>等价地，<span class="tex">E-\lambda(G-A)</span> 对所有固定端点方向都驻定。这个补偿被禁止方向的常数就是拉格朗日乘子。对一般非线性等式约束，通常需要约束导数非零等正则条件，还要区分可行曲线与其切方向。</p>
-<h2>2. 求出曲线，再查乘子的意义</h2>
-<p>由 <span class="tex">-u''=\lambda</span> 和两个端点，得到 <span class="tex">u=\lambda x(1-x)/2</span>。再用面积条件，</p>
-<div class="tex">A=\lambda/12,\qquad
-u_A=6Ax(1-x),\qquad E[u_A]=6A^2.</div>
-<p>直接算最后一步，<span class="tex">u_A'=6A(1-2x)</span>，而 <span class="tex">\int_0^1(1-2x)^2\,dx=1/3</span>。任意同面积的竞争函数写成 <span class="tex">u_A+h</span>，交叉项 <span class="tex">\int u_A'h'=\lambda\int h=0</span>，因此</p>
-<div class="tex">E[u_A+h]-E[u_A]=\frac12\int_0^1(h')^2\,dx.</div>
-<p>它给出唯一全局极小。再看最小能量随面积怎么变，<span class="tex">\frac d{dA}(6A^2)=12A=\lambda</span>。这个符号依赖于我们写的是 <span class="tex">E-\lambda(G-A)</span>。用加号定义乘子时，乘子的符号会反过来。</p>
-<h2>3. 右端可以自由移动</h2>
-<p>现在撤掉面积约束，只固定 <span class="tex">u(0)=0</span>。右端有一根刚度 <span class="tex">k&gt;0</span> 的弹簧，希望把它拉到高度 <span class="tex">b</span>。总能量为</p>
-<div class="tex">I[u]=E[u]+\frac k2(u(1)-b)^2.</div>
-<p>由于 <span class="tex">\eta(1)</span> 可以任取，分部积分后必须保留它，</p>
-<div class="tex">\delta I=-\int_0^1u''\eta\,dx+
-\big(u'(1)+k(u(1)-b)\big)\eta(1).</div>
-<p>先取内部扰动，得到 <span class="tex">u''=0</span>。再取 <span class="tex">\eta=x</span>，逼出自然边界条件 <span class="tex">u'(1)+k(u(1)-b)=0</span>。所以 <span class="tex">u(x)=kbx/(1+k)</span>。若 <span class="tex">k=0</span>，自由端满足 <span class="tex">u'(1)=0</span>。若 <span class="tex">k</span> 趋于无穷大，右端高度趋于 <span class="tex">b</span>。两个极限都符合直觉。</p>
-<p><strong>端点沿曲线滑动会怎样？</strong> 考虑平面路径 <span class="tex">q:[0,1]\to\mathbb R^2</span>，起点固定，终点可沿正则曲线 <span class="tex">c(s)</span> 滑动。取能量 <span class="tex">\frac12\int|q'|^2</span>。内部方程为 <span class="tex">q''=0</span>。若 <span class="tex">q(1)=c(s_0)</span>，允许的末端速度为 <span class="tex">c'(s_0)\sigma</span>，边界项要求</p>
+   <h1>约束变分</h1>
+   <p>假设我们把一根弦的两端固定在 <span class="tex">(0,0)</span> 和 <span class="tex">(1,0)</span>，要使</p>
+<div class="tex">E[u]=\frac12\int_0^1(u')^2\,dx</div>
+<p>最小。</p>
+<p>这道题很容易。取 <span class="tex">u(x)=0</span>，能量就等于零了。</p>
+<p>现在我们只增加一个条件，</p>
+<div class="tex">\int_0^1u(x)\,dx=\frac1{12}.</div>
+<p>原来的答案还能用吗？</p>
+<p>不能了。零函数的积分等于零，根本不在这次允许选择的函数里面。</p>
+<p><strong>可不可以仍然像以前那样，随便选一个两端为零的函数 <span class="tex">\eta</span> 来改变曲线呢？</strong></p>
+<h2>一、我们先试一试</h2>
+<p>假设 <span class="tex">u</span> 已经满足积分条件。我们把它换成 <span class="tex">u+\varepsilon\eta</span>，计算新的积分，</p>
+<div class="tex">\int_0^1(u+\varepsilon\eta)\,dx
+=\frac1{12}+\varepsilon\int_0^1\eta\,dx.</div>
+<p>问题马上就看出来了。要让积分保持不变，<span class="tex">\eta</span> 还必须满足 <span class="tex">\int_0^1\eta\,dx=0</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>我们选的 <span class="tex">\eta</span></th>
+<th>两端是否为零</th>
+<th>积分</th>
+<th>可以用吗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x(1-x)</span></td>
+<td>是</td>
+<td><span class="tex">1/6</span></td>
+<td>不可以</td>
+</tr>
+<tr>
+<td><span class="tex">\sin(\pi x)</span></td>
+<td>是</td>
+<td><span class="tex">2/\pi</span></td>
+<td>不可以</td>
+</tr>
+<tr>
+<td><span class="tex">\sin(2\pi x)</span></td>
+<td>是</td>
+<td><span class="tex">0</span></td>
+<td>可以</td>
+</tr>
+</tbody></table></div>
+<p>几何上，<span class="tex">\int u</span> 表示有向面积。我们把左边抬高一点，就得在别处压低一点，使增加的面积和减少的面积相等。</p>
+<p>第一讲用过的 <span class="tex">x(1-x)</span>，现在就不能直接拿来做扰动了。</p>
+<h2>二、为什么这次不能推出 <span class="tex">u''=0</span>？</h2>
+<p>仍然假定候选函数二次连续可微。第一变分的计算没有变，</p>
+<div class="tex">\delta E[u;\eta]
+=\int_0^1u'\eta'\,dx
+=-\int_0^1u''\eta\,dx.</div>
+<p>在驻点，这个式子对所有允许的扰动都等于零。</p>
+<p>按照第三讲的做法，我们能不能选一个只在某个小区间内为正、在其他地方都为零的 <span class="tex">\eta</span>？</p>
+<p>不能。这样的 <span class="tex">\eta</span> 积分一定大于零。</p>
+<p>假设 <span class="tex">-u''(x)=3</span>，我们会得到什么？</p>
+<div class="tex">\int_0^1(-u'')\eta\,dx=3\int_0^1\eta\,dx=0.</div>
+<p>换成 <span class="tex">5</span>、<span class="tex">-2</span> 或者任何一个常数，结果都一样。</p>
+<p>所以我们猜想，这次可以推出的也许是</p>
+<div class="tex">-u''(x)=\lambda,</div>
+<p>其中 <span class="tex">\lambda</span> 是一个还不知道的常数。</p>
+<h2>三、这个常数究竟从哪里来？</h2>
+<p>我们试着把原来不允许的扰动改造一下。</p>
+<p>任取两端为零的 <span class="tex">\phi</span>，把它的积分记为 <span class="tex">B</span>。如果能找到一个两端为零、积分恰好等于 <span class="tex">1</span> 的函数 <span class="tex">\psi</span>，就可以用 <span class="tex">B\psi</span> 把多出来的面积扣掉。</p>
+<p>这样的函数熟悉吗？</p>
+<div class="tex">\int_0^1x(1-x)\,dx=\frac16.</div>
+<p>所以只要取 <span class="tex">\psi(x)=6x(1-x)</span> 就行了。</p>
+<p>现在令</p>
+<div class="tex">\eta=\phi-B\psi,\qquad B=\int_0^1\phi\,dx.</div>
+<p>它的积分等于 <span class="tex">B-B=0</span>，这次可以代入驻定条件了。</p>
+<div class="tex">0=\int_0^1(-u'')\phi\,dx
+-B\int_0^1(-u'')\psi\,dx.</div>
+<p>第二个积分中的 <span class="tex">u</span> 和 <span class="tex">\psi</span> 都已经固定。我们怎么改变 <span class="tex">\phi</span>，这个积分都不变。把它记成 <span class="tex">\lambda</span>，再把 <span class="tex">B</span> 换回去，</p>
+<div class="tex">\int_0^1(-u''-\lambda)\phi\,dx=0.</div>
+<p><strong>现在 <span class="tex">\phi</span> 还要满足积分等于零吗？</strong></p>
+<p>不需要了。扣除面积的工作已经由 <span class="tex">B\psi</span> 做完。我们终于又可以使用基本引理了。</p>
+<div class="tex">\boxed{-u''=\lambda.}</div>
+<p>这个常数就叫作<strong>拉格朗日乘子</strong>。</p>
+<p>如果记 <span class="tex">G[u]=\int_0^1u\,dx</span>，一般的面积要求是 <span class="tex">G[u]=A</span>，刚才算出的等式也可以写成</p>
+<div class="tex">\delta E[u;\phi]-\lambda\,\delta G[u;\phi]=0.</div>
+<p>所以我们可以先对 <span class="tex">E[u]-\lambda(G[u]-A)</span> 求第一变分，再用原来的条件求 <span class="tex">\lambda</span>。这道题里 <span class="tex">G</span> 是线性的。换成非线性约束，还要检查约束导数是否非零，以及所取的方向能否由满足约束的曲线实现。</p>
+<h2>四、把开头的题算完</h2>
+<p>由 <span class="tex">u''=-\lambda</span>，积分两次，再代入 <span class="tex">u(0)=u(1)=0</span>，就有</p>
+<div class="tex">u(x)=\frac{\lambda}{2}x(1-x).</div>
+<p>我们还有一个条件没有用，</p>
+<div class="tex">\frac1{12}=\int_0^1u\,dx=\frac{\lambda}{12}.</div>
+<p>所以 <span class="tex">\lambda=1</span>，从而</p>
+<div class="tex">\boxed{u(x)=\frac{x(1-x)}2.}</div>
+<p>这条抛物线是不是很熟悉？第三讲受单位载荷的弦也是这个形状。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>哪一题</th>
+<th>已经知道什么</th>
+<th>要算出什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第三讲</td>
+<td>向上的单位载荷</td>
+<td>弦的形状以及拱起的面积</td>
+</tr>
+<tr>
+<td>这一讲</td>
+<td>拱起的面积是 <span class="tex">1/12</span></td>
+<td>弦的形状以及对应的均匀载荷</td>
+</tr>
+</tbody></table></div>
+<p>如果规定的面积换成 <span class="tex">A</span>，同理得到 <span class="tex">\lambda=12A</span>，<span class="tex">u_A=6Ax(1-x)</span>。</p>
+<p>要验证它确实最优，写 <span class="tex">u=u_A+h</span>。因为两条曲线的面积相同，<span class="tex">\int h=0</span>，所以交叉项为</p>
+<div class="tex">\int_0^1u_A'h'\,dx=-\int_0^1u_A''h\,dx
+=\lambda\int_0^1h\,dx=0.</div>
+<p>于是 <span class="tex">E[u]-E[u_A]=\frac12\int_0^1(h')^2\,dx\ge0</span>，等号只有 <span class="tex">h=0</span> 时成立。</p>
+<p>再算一下最小能量，</p>
+<div class="tex">E[u_A]=\frac12(6A)^2\int_0^1(1-2x)^2\,dx=6A^2.</div>
+<p>对 <span class="tex">A</span> 求导，得到 <span class="tex">12A</span>，恰好就是 <span class="tex">\lambda</span>。在本题采用的减号约定下，乘子还告诉我们，要求的面积稍微增加一点，最低能量会以多快的速度增加。</p>
+<h2>五、如果松开一个端点呢？</h2>
+<p>现在撤掉面积条件。左端固定，右端可以上下移动。</p>
+<p>前面每一次分部积分，我们都遇到了 <span class="tex">[u'\eta]_0^1</span>。当时两端都固定，所以它等于零。</p>
+<p>这一次 <span class="tex">\eta(0)=0</span>，但 <span class="tex">\eta(1)</span> 不一定为零。于是</p>
+<div class="tex">\delta E[u;\eta]=-\int_0^1u''\eta\,dx+u'(1)\eta(1).</div>
+<p>先选只改变中间一小段的扰动，仍能推出 <span class="tex">u''=0</span>。</p>
+<p>然后取 <span class="tex">\eta(x)=x</span>。第一讲最后问到的这个函数，现在终于可以用了。因为 <span class="tex">\eta(1)=1</span>，我们得到</p>
+<div class="tex">u'(1)=0.</div>
+<p>它叫作<strong>自然边界条件</strong>。固定右端时，我们事先给出右端的高度。让右端自由以后，计算反过来告诉我们它的斜率应当是多少。</p>
+<p>如果给右端加一根弹簧，希望把它拉到高度 <span class="tex">b</span>，刚度为 <span class="tex">k&gt;0</span>，总能量就多出 <span class="tex">\frac k2(u(1)-b)^2</span>。这项的第一变分是 <span class="tex">k(u(1)-b)\eta(1)</span>，所以右端条件变成</p>
+<div class="tex">u'(1)+k(u(1)-b)=0.</div>
+<p>内部仍然有 <span class="tex">u''=0</span>，左端仍在零高度，所以 <span class="tex">u=cx</span>。代入得 <span class="tex">c+k(c-b)=0</span>，即 <span class="tex">c=kb/(1+k)</span>。当 <span class="tex">k</span> 趋于零，右端趋于自由。弹簧越硬，右端就越接近高度 <span class="tex">b</span>。</p>
+<p><strong>如果端点只能在一条曲线上滑动呢？</strong> 设平面路径 <span class="tex">q(t)</span> 从固定点出发，终点是正则曲线上的 <span class="tex">c(s_0)</span>。求 <span class="tex">\frac12\int_0^1|q'|^2\,dt</span> 的驻点。内部仍给出 <span class="tex">q''=0</span>。把末端参数改为 <span class="tex">s_0+\varepsilon\sigma</span>，末端变化率就是 <span class="tex">c'(s_0)\sigma</span>。边界项要对任意实数 <span class="tex">\sigma</span> 为零，于是</p>
 <div class="tex">q'(1)\cdot c'(s_0)=0.</div>
-<p>所以非退化直线段应垂直于目标曲线。例如从原点到直线 <span class="tex">c(s)=(1,s)</span>，方程给出 <span class="tex">s_0=0</span>。此处固定了参数区间，允许变化的是平面中的终点位置。</p>
-<h2>4. 弦不能穿过障碍物</h2>
-<p>两端再固定为零。要求 <span class="tex">u(x)\ge\psi(x)</span>，其中 <span class="tex">\psi</span> 是给定障碍。若 <span class="tex">u</span> 最优，任取可行的 <span class="tex">v</span>，线段 <span class="tex">u+t(v-u)</span> 在 <span class="tex">0\le t\le1</span> 内仍可行。对 <span class="tex">t</span> 在零处取右导数，</p>
-<div class="tex">\int_0^1u'(v'-u')\,dx\ge0.</div>
-<p>这个<strong>变分不等式</strong>也是充分条件，因为完整能量差还要加上非负项 <span class="tex">\frac12\int(v'-u')^2</span>。当 <span class="tex">u&gt;\psi</span> 时，可在有严格间隙的小区间里双向扰动。接触处往下压可能立即违规，所以不应把上式处处写成等号。</p>
-<p>取一个尖顶障碍 <span class="tex">\psi(x)=\min(x,1-x)</span>。允许连续、分段 <span class="tex">C^1</span> 的曲线。猜测最优弦就是 <span class="tex">u=\psi</span>。设 <span class="tex">h=v-u</span>，则</p>
+<p>这就是我们熟悉的垂直关系。例如从原点到直线 <span class="tex">c(s)=(1,s)</span>，直线段的方向是 <span class="tex">(1,s)</span>。它与 <span class="tex">(0,1)</span> 垂直，便得到 <span class="tex">s=0</span>。</p>
+<h2>六、如果只能向上移动呢？</h2>
+<p>在弦的下面放一个尖顶障碍，要求</p>
+<div class="tex">u(x)\ge\psi(x)=\min(x,1-x),\qquad u(0)=u(1)=0.</div>
+<p>弦已经碰到障碍的地方，还能任意往下压吗？</p>
+<p>不能。这样一来，普通微积分里“极小点的导数等于零”就要小心使用了。想想 <span class="tex">f(t)=t</span> 在 <span class="tex">[0,1]</span> 上的最小值，明明在 <span class="tex">t=0</span> 处取得，右导数却是 <span class="tex">1</span>。</p>
+<p>取任意另一条可行曲线 <span class="tex">v</span>。从 <span class="tex">u</span> 朝 <span class="tex">v</span> 移动，</p>
+<div class="tex">u_t=u+t(v-u)=(1-t)u+tv,\qquad 0\le t\le1.</div>
+<p>因为 <span class="tex">u,v</span> 都在障碍上方，<span class="tex">u_t</span> 也在障碍上方。若 <span class="tex">u</span> 最优，零点的右导数必须非负，</p>
+<div class="tex">\boxed{\int_0^1u'(v'-u')\,dx\ge0.}</div>
+<p>这就是一个<strong>变分不等式</strong>。在与障碍有间隙的小区间内，还能双向改变曲线，因而那里仍满足原来的驻定条件。</p>
+<p>我们允许连续的分段光滑曲线，试试 <span class="tex">u=\psi</span>。记 <span class="tex">h=v-u</span>。左半段斜率为 <span class="tex">1</span>，右半段为 <span class="tex">-1</span>，所以</p>
 <div class="tex">\int_0^1u'h'\,dx
 =\int_0^{1/2}h'\,dx-\int_{1/2}^1h'\,dx
 =2h(1/2)\ge0.</div>
-<p>于是尖顶曲线确实唯一最优，能量为 <span class="tex">1/2</span>。它在中点没有经典导数，却有有限能量。第九讲会解释如何在统一的函数空间里容纳这种折线。</p>
-<h2>练习与核对</h2>
-<p>令 <span class="tex">A=1/12</span>。比较第一题的最优弦与第二讲受单位载荷的弦。为什么两个题的答案相同？它们允许的扰动是否相同？</p>
-<p><strong>核对</strong>　此时 <span class="tex">\lambda=1</span>，两题都得到 <span class="tex">u=x(1-x)/2</span>。固定面积时必须有 <span class="tex">\int\eta=0</span>。给定载荷时可任意改变面积，但能量里有 <span class="tex">-\int u</span>。同一个形状可以来自不同实验条件。</p>
-<p>延伸阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 2.3.5、2.5.1 节</a>，分别讨论可变端点和积分约束。</p>
+<p>再加上非负的 <span class="tex">\frac12\int(h')^2</span>，就是完整的能量差。因此这条折线确实是唯一极小解，能量为 <span class="tex">1/2</span>。</p>
+<p><strong>这条弦在中点连导数都不存在，为什么我们仍然能计算它的能量？</strong></p>
+<p>先记住这条折线。第九讲引入弱导数时，我们会回到这里。</p>
+<p>参考阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 2.3.5、2.5.1 节</a>。</p>
 </article>
-   <nav class="turn"><a href="variation-05.html"><small>← 上一篇</small>第二变分：驻点是谷底、山顶还是鞍点</a><a href="variation-07.html"><small>下一篇 →</small>测地线与极小曲面：长度、能量和面积</a></nav></div></main>
+   <nav class="turn"><a href="variation-05.html"><small>← 上一篇</small>第二变分</a><a href="variation-07.html"><small>下一篇 →</small>测地线与极小曲面</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

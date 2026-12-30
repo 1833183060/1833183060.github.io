@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>驻定作用量：为什么真实轨道未必使作用量最小 · 鸟哥的数学手记</title>
+<title>最小作用量原理 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,82 +11,184 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动：怎样比较无穷多条曲线</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分：沿哪个方向改动能量会下降</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理：积分为零为什么能推出方程</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程：从能量写出边值问题</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分：驻点是谷底、山顶还是鞍点</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分：端点、面积和障碍物</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面：长度、能量和面积</span><i>实验</i></a><a class="item here" href="variation-08.html"><em>08</em><span>驻定作用量：为什么真实轨道未必使作用量最小</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：从极小解的存在性到有限元</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面</span><i>实验</i></a><a class="item here" href="variation-08.html"><em>08</em><span>最小作用量原理</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：怎样证明极小解存在？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#variations">变分法九讲</a>　/　08 <a class="jump" href="#experiment">动手试试 ↓</a></div>
-   <h1>驻定作用量：为什么真实轨道未必使作用量最小</h1>
-   <p>松开一根被拉长的弹簧，质点向平衡位置加速。若只比较起点和终点相同的轨道，能否从一个积分中读出这条运动规律？本讲从牛顿方程出发反推积分里的符号，再考察运动时间变长时发生的变化。</p>
-<h2>1. 从力反推作用量</h2>
-<p>记位置为 <span class="tex">q(t)</span>，质量 <span class="tex">m&gt;0</span> 为常数，势能 <span class="tex">V(q)</span> 二次连续可微，保守力为 <span class="tex">-V'(q)</span>。牛顿方程为</p>
-<div class="tex">m\ddot q+V'(q)=0 .</div>
-<p>取任意在 <span class="tex">0,T</span> 两端为零的光滑函数 <span class="tex">\eta</span>。把方程乘以 <span class="tex">\eta</span> 后积分，将加速度项分部积分，再把等式两边乘以 <span class="tex">-1</span>，</p>
-<div class="tex">\int_0^T\big(m\dot q\dot\eta-V'(q)\eta\big)\,dt=0.</div>
-<p>第一项是动能 <span class="tex">\frac12m\dot q^2</span> 沿扰动的一阶变化，第二项是负势能的变化。于是定义拉格朗日量及作用量</p>
-<div class="tex">L(q,\dot q)=\frac12m\dot q^2-V(q),\qquad
-S[q]=\int_0^T L(q(t),\dot q(t))\,dt.</div>
-<p>上面的积分正是 <span class="tex">\delta S[q;\eta]</span>。反过来，从 <span class="tex">\delta S=0</span> 对所有 <span class="tex">\eta</span> 成立出发，再分部积分并使用基本引理，就恢复牛顿方程。两种表述在此光滑保守模型中等价。若把减号换成加号，力就会变成 <span class="tex">+V'(q)</span>。</p>
-<h2>2. 同一个弹簧，两种给定数据</h2>
-<p>设 <span class="tex">V(q)=kq^2/2</span>，<span class="tex">k&gt;0</span>，记 <span class="tex">\omega=\sqrt{k/m}</span>。运动方程为 <span class="tex">\ddot q+\omega^2q=0</span>，通解为</p>
-<div class="tex">q(t)=A\cos(\omega t)+B\sin(\omega t).</div>
-<p>给定初始位置 <span class="tex">q_0</span> 与初速度 <span class="tex">v_0</span>，立即得到 <span class="tex">A=q_0,\ B=v_0/\omega</span>。若改成给定两个位置 <span class="tex">q(0)=q_0,\ q(T)=q_1</span>，就要求</p>
-<div class="tex">B\sin(\omega T)=q_1-q_0\cos(\omega T).</div>
+   <h1>最小作用量原理</h1>
+   <p>假设有一个小球，受到重力作用，竖直向上抛出，过了 <span class="tex">T</span> 秒又回到原来的高度。</p>
+<p>我们知道，取向上为正方向，它的运动方程是</p>
+<div class="tex">m\ddot q=-mg.</div>
+<p>现在我们换一种问法。</p>
+<p>小球在 <span class="tex">t=0</span> 和 <span class="tex">t=T</span> 时都在高度零。在纸上，我们可以画出无穷多条满足这两个条件的高度曲线。</p>
+<p><strong>能不能像第一讲那样，给每一条曲线算出一个数，再从中找出小球实际走过的那条曲线？</strong></p>
+<h2>一、还用第一讲的泛函行不行？</h2>
+<p>第一讲我们用的是速度平方的积分。现在用 <span class="tex">t</span> 表示时间，<span class="tex">q(t)</span> 表示位置，<span class="tex">\dot q=dq/dt</span> 表示速度。把质量 <span class="tex">m&gt;0</span> 也写进去，得到</p>
+<div class="tex">J[q]=\int_0^T\frac12m\dot q^2\,dt.</div>
+<p>在 <span class="tex">q(0)=q(T)=0</span> 的条件下，哪一个函数使它最小呢？</p>
+<p>取 <span class="tex">q(t)=0</span> 就可以了。整个过程小球一动不动，积分等于零。</p>
+<p>可是我们明明把小球抛了出去。</p>
+<p>问题出在哪里？</p>
+<p>仔细看看刚才的泛函。里面只有速度，连重力加速度 <span class="tex">g</span> 都没有出现。把小球拿到月球上去，这个式子也完全不变。</p>
+<p>看来还得把重力的影响写进去。</p>
+<h2>二、为什么是动能减去势能？</h2>
+<p>小球的动能是 <span class="tex">\frac12m\dot q^2</span>，重力势能是 <span class="tex">mgq</span>。</p>
+<p>我们平常学过机械能等于动能加势能。那就先试试加号。</p>
+<p>令</p>
+<div class="tex">L(q,\dot q)=\frac12m\dot q^2+mgq.</div>
+<p>根据第四讲的欧拉–拉格朗日方程，</p>
+<div class="tex">\frac{\partial L}{\partial q}
+-\frac d{dt}\left(\frac{\partial L}{\partial\dot q}\right)=0.</div>
+<p>把两个偏导数分别算出来，</p>
+<div class="tex">\frac{\partial L}{\partial q}=mg,\qquad
+\frac{\partial L}{\partial\dot q}=m\dot q.</div>
+<p>于是 <span class="tex">mg-m\ddot q=0</span>，也就是 <span class="tex">\ddot q=g</span>。</p>
+<p>我们规定向上为正。这样算出来，加速度竟然向上了。</p>
+<p>现在只改一个符号，</p>
+<div class="tex">L(q,\dot q)=\frac12m\dot q^2-mgq.</div>
+<p>这次得到 <span class="tex">-mg-m\ddot q=0</span>，恰好是 <span class="tex">\ddot q=-g</span>。</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>条件</th>
-<th>轨道数目</th>
+<th>积分里的式子</th>
+<th>用欧拉–拉格朗日方程得到的加速度</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><span class="tex">\sin(\omega T)\ne0</span></td>
-<td>唯一，直接解出 <span class="tex">B</span></td>
+<td><span class="tex">\frac12m\dot q^2</span></td>
+<td><span class="tex">0</span></td>
 </tr>
 <tr>
-<td><span class="tex">\omega T=n\pi</span> 且 <span class="tex">q_1=(-1)^n q_0</span></td>
-<td>无穷多，<span class="tex">B</span> 任取</td>
+<td><span class="tex">\frac12m\dot q^2+mgq</span></td>
+<td><span class="tex">g</span></td>
 </tr>
 <tr>
-<td><span class="tex">\omega T=n\pi</span> 且 <span class="tex">q_1\ne(-1)^n q_0</span></td>
-<td>没有满足这两个端点的经典解</td>
+<td><span class="tex">\frac12m\dot q^2-mgq</span></td>
+<td><span class="tex">-g</span></td>
 </tr>
 </tbody></table></div>
-<p>例如 <span class="tex">m=k=1</span>，从 <span class="tex">q_0=0</span> 出发，经过 <span class="tex">\pi</span> 秒一定回到零。此时无论初速度多大，都不可能恰好落在位置 <span class="tex">1</span>。初值问题有唯一解，并不能保证指定两端位置的问题也有唯一解。</p>
-<h2>3. 真实轨道什么时候是鞍点</h2>
-<p>设 <span class="tex">q_*</span> 是满足给定端点的解。任意竞争轨道写成 <span class="tex">q_*+h</span>。由于积分核是二次式，交叉项恰好等于第一变分，故</p>
-<div class="tex">S[q_*+h]-S[q_*]
-=\frac m2\int_0^T\big(\dot h^2-\omega^2h^2\big)\,dt.</div>
-<p>代入 <span class="tex">h_n(t)=a\sin(n\pi t/T)</span>，得到</p>
-<div class="tex">\Delta S_n=\frac{ma^2T}{4}
-\left(\frac{n^2\pi^2}{T^2}-\omega^2\right).</div>
-<p>取 <span class="tex">m=k=1</span>、<span class="tex">T=3\pi/2</span>、两端为零。零轨道满足方程。代入第一、第二种波，作用量的改变量分别为 <span class="tex">-5\pi a^2/24</span> 和 <span class="tex">7\pi a^2/24</span>。取多小的非零 <span class="tex">a</span> 都能看到相反符号，真实轨道在这里是鞍点。</p>
-<p>第五讲的不等式经时间缩放后给出 <span class="tex">\int\dot h^2\ge(\pi/T)^2\int h^2</span>。因此：</p>
-<ul>
-<li><span class="tex">T&lt;\pi/\omega</span> 时，所有非零改动都使作用量严格增大。</li>
-<li><span class="tex">T=\pi/\omega</span> 时，若两端相容，沿 <span class="tex">h=a\sin(\omega t)</span> 改动不会改变作用量，极小解不唯一。</li>
-<li><span class="tex">T&gt;\pi/\omega</span> 时，只要驻定轨道存在，就有负方向与正方向。</li>
-</ul>
-<p>这解释了为什么更准确的说法是<strong>驻定作用量原理</strong>。临界时长恰好是该振子的半个周期。</p>
-<h2>4. 为什么守恒量里又是加号</h2>
-<p>对 <span class="tex">L(t,q,\dot q)</span> 定义动量 <span class="tex">p=L_{\dot q}</span>。沿满足 <span class="tex">\dot p=L_q</span> 的轨道，</p>
+<p>为什么用减号？在这个模型里，正是这个符号使势能产生的力指向势能降低的方向。</p>
+<h2>三、什么是作用量？</h2>
+<p>对于质量恒定、势能为 <span class="tex">V(q)</span> 的一维保守系统，我们把</p>
+<div class="tex">L(q,\dot q)=\frac12m\dot q^2-V(q)</div>
+<p>叫作<strong>拉格朗日量</strong>。沿着一条轨道，从初始时刻积到终止时刻，</p>
+<div class="tex">\boxed{S[q]=\int_0^T L(q(t),\dot q(t))\,dt.}</div>
+<p>这个数就叫作这条轨道的<strong>作用量</strong>。</p>
+<p>给定一个时刻，我们可以求那一刻的动能和势能。要计算作用量，则要知道整个时间区间上小球是怎样运动的。</p>
+<p>我们再用第一变分验证一下。固定起点、终点和两个时刻，取 <span class="tex">\eta(0)=\eta(T)=0</span>。把 <span class="tex">q+\varepsilon\eta</span> 代入并求导，</p>
 <div class="tex">\begin{aligned}
-\frac d{dt}(p\dot q-L)
-&amp;=\dot p\dot q+p\ddot q-L_t-L_q\dot q-L_{\dot q}\ddot q\\
-&amp;=-L_t .
+\delta S[q;\eta]
+&amp;=\int_0^T(m\dot q\dot\eta-V'(q)\eta)\,dt\\
+&amp;=[m\dot q\eta]_0^T
+-\int_0^T(m\ddot q+V'(q))\eta\,dt.
 \end{aligned}</div>
-<p>无显式时间依赖时，<span class="tex">p\dot q-L</span> 守恒。对本讲的 <span class="tex">L</span>，有 <span class="tex">p=m\dot q</span>，可把速度换成 <span class="tex">p/m</span>，于是得到哈密顿函数</p>
+<p>边界项等于零。利用基本引理，第一变分对所有允许的 <span class="tex">\eta</span> 都等于零，恰好等价于</p>
+<div class="tex">\boxed{m\ddot q=-V'(q).}</div>
+<p>这就是牛顿第二定律在这个保守系统中的写法。反过来，把牛顿方程代回积分，也马上得到 <span class="tex">\delta S=0</span>。这里假定 <span class="tex">V</span> 和候选轨道二次连续可微。</p>
+<h2>四、回到刚才抛出去的小球</h2>
+<p>把 <span class="tex">\ddot q=-g</span> 积分两次，</p>
+<div class="tex">q(t)=-\frac12gt^2+C_1t+C_2.</div>
+<p>由 <span class="tex">q(0)=0</span> 得 <span class="tex">C_2=0</span>，再由 <span class="tex">q(T)=0</span> 得 <span class="tex">C_1=gT/2</span>。所以</p>
+<div class="tex">\boxed{q_*(t)=\frac g2t(T-t).}</div>
+<p>现在连抛出时的速度也求出来了，它就是 <span class="tex">\dot q_*(0)=gT/2</span>。最高点出现在 <span class="tex">T/2</span> 时刻，高度为 <span class="tex">gT^2/8</span>。</p>
+<p>例如，取 <span class="tex">g=9.8\,\mathrm{m/s^2}</span>，<span class="tex">T=2\,\mathrm s</span>，初速度为 <span class="tex">9.8\,\mathrm{m/s}</span>，最高点为 <span class="tex">4.9\,\mathrm m</span>。</p>
+<p><strong>这条轨道的作用量真的是最小的吗？</strong></p>
+<p>写 <span class="tex">q=q_*+h</span>，其中 <span class="tex">h</span> 两端为零。展开得</p>
+<div class="tex">S[q_*+h]-S[q_*]
+=\underbrace{\int_0^T(m\dot q_*\dot h-mgh)\,dt}_{\delta S[q_*;h]=0}
++\frac m2\int_0^T\dot h^2\,dt.</div>
+<p>剩下的一项非负。等号只在 <span class="tex">h=0</span> 时成立。所以在这个例子里，真实轨道确实让作用量达到唯一的全局最小值。</p>
+<h2>五、把小球换成弹簧振子</h2>
+<p>弹簧刚度为 <span class="tex">k&gt;0</span>，势能是 <span class="tex">kq^2/2</span>。作用量变成</p>
+<div class="tex">S[q]=\frac12\int_0^T(m\dot q^2-kq^2)\,dt.</div>
+<p>与上一题相比，势能里面的 <span class="tex">q</span> 变成了 <span class="tex">q^2</span>。再作一次展开，势能也会留下二次项，而且带着负号。</p>
+<p>我们先求驻定轨道。令 <span class="tex">\omega=\sqrt{k/m}</span>，方程是</p>
+<div class="tex">m\ddot q=-kq,\qquad
+q(t)=A\cos(\omega t)+B\sin(\omega t).</div>
+<p>如果给定 <span class="tex">q(0)=q_0,\ \dot q(0)=v_0</span>，就有 <span class="tex">A=q_0,\ B=v_0/\omega</span>，轨道唯一确定。</p>
+<p>如果给定的却是两端的位置 <span class="tex">q(0)=q_0,\ q(T)=q_1</span> 呢？</p>
+<p>我们只能得到</p>
+<div class="tex">B\sin(\omega T)=q_1-q_0\cos(\omega T).</div>
+<p>设 <span class="tex">m=k=1</span>，初始位置是零，取 <span class="tex">T=\pi</span>。这时 <span class="tex">q(t)=B\sin t</span>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>规定的终点</th>
+<th>能找到多少条轨道</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">q(\pi)=0</span></td>
+<td>任意 <span class="tex">B</span> 都可以，有无穷多条</td>
+</tr>
+<tr>
+<td><span class="tex">q(\pi)=1</span></td>
+<td>无论怎样选 <span class="tex">B</span> 都不可能</td>
+</tr>
+</tbody></table></div>
+<p>一般地，当 <span class="tex">\sin(\omega T)\ne0</span> 时可以唯一解出 <span class="tex">B</span>。当 <span class="tex">\omega T=n\pi</span> 时，终点必须是 <span class="tex">(-1)^nq_0</span>，这时 <span class="tex">B</span> 任取。</p>
+<p>所以给定初始位置和速度，与给定两个时刻的位置，是两个不同的问题。</p>
+<h2>六、真实轨道的作用量也可能不是最小值</h2>
+<p>仍取 <span class="tex">m=k=1</span>，两个端点的位置都为零。这一次让 <span class="tex">T=3\pi/2</span>。</p>
+<p>小球一直静止在平衡位置 <span class="tex">q_*=0</span>，当然满足运动方程。它的作用量是零。</p>
+<p>现在取两条轨道来和它比较，</p>
+<div class="tex">q_1(t)=a\sin\frac{\pi t}T,\qquad
+q_2(t)=a\sin\frac{2\pi t}T.</div>
+<p>有没有觉得很熟悉？第五讲也比较过这两种扰动。</p>
+<p>因为正弦平方与余弦平方在这里的积分都是 <span class="tex">T/2</span>，所以</p>
+<div class="tex">S[q_n]=\frac{a^2T}4
+\left(\frac{n^2\pi^2}{T^2}-1\right).</div>
+<p>代入 <span class="tex">T=3\pi/2</span>，</p>
+<div class="tex">S[q_1]=-\frac{5\pi a^2}{24},\qquad
+S[q_2]=\frac{7\pi a^2}{24}.</div>
+<p>无论把非零的 <span class="tex">a</span> 取得多小，一个比零小，另一个比零大。</p>
+<p>真实轨道在这里竟然是一个鞍点。</p>
+<p>这就是为什么我们常说的“最小作用量原理”，更准确地应当表述为<strong>驻定作用量原理</strong>。</p>
+<p>对一般的 <span class="tex">m,k</span>，如果已有一条满足端点条件的解 <span class="tex">q_*</span>，我们计算作用量的差，</p>
+<div class="tex">S[q_*+h]-S[q_*]=\frac m2\int_0^T(\dot h^2-\omega^2h^2)\,dt.</div>
+<p>第五讲给出的不等式是 <span class="tex">\int\dot h^2\ge(\pi/T)^2\int h^2</span>。所以决定结果的是运动时间与半个周期的关系。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>运动时间</th>
+<th>驻定轨道的性质</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">T&lt;\pi/\omega</span></td>
+<td>唯一的全局极小解</td>
+</tr>
+<tr>
+<td><span class="tex">T=\pi/\omega</span></td>
+<td>两端相容时，沿 <span class="tex">h=a\sin(\omega t)</span> 改变，作用量不变，极小解不唯一</td>
+</tr>
+<tr>
+<td><span class="tex">T&gt;\pi/\omega</span></td>
+<td>若驻定轨道存在，它是鞍点。第一种波使作用量下降，足够高频的波使它上升</td>
+</tr>
+</tbody></table></div>
+<h2>七、为什么算机械能的时候又要用加号？</h2>
+<p>回到第二节。我们已经知道，求运动方程时用的是动能减去势能。那么动能加上势能又是怎样出现的呢？</p>
+<p>把牛顿方程 <span class="tex">m\ddot q+V'(q)=0</span> 乘以 <span class="tex">\dot q</span>，</p>
+<div class="tex">m\ddot q\dot q+V'(q)\dot q=0.</div>
+<p>认一认这两项分别是谁的导数，</p>
+<div class="tex">\frac d{dt}\left(\frac12m\dot q^2+V(q)\right)=0.</div>
+<p>原来加号出现在守恒量里。</p>
+<p>再用第四讲最后的公式验证一次。记动量 <span class="tex">p=\partial L/\partial\dot q</span>。沿驻定轨道有 <span class="tex">\dot p=L_q</span>，因此</p>
+<div class="tex">\frac d{dt}(p\dot q-L)
+=\dot p\dot q+p\ddot q-L_t-L_q\dot q-L_{\dot q}\ddot q=-L_t.</div>
+<p>若 <span class="tex">L</span> 不显含时间，<span class="tex">p\dot q-L</span> 就守恒。本题中 <span class="tex">p=m\dot q</span>，把 <span class="tex">\dot q</span> 换成 <span class="tex">p/m</span>，得到哈密顿函数</p>
 <div class="tex">H(q,p)=\frac{p^2}{2m}+V(q).</div>
-<p>这里 <span class="tex">H</span> 是某时刻的机械能，单位是焦耳。<span class="tex">S</span> 是沿整条轨道累积的作用量，单位是焦耳秒。一个用加号，一个用减号，各自来源清楚。一般拉格朗日量要能局部解出速度，才能这样用动量作新坐标。</p>
-<p>对弹簧再求偏导，<span class="tex">\dot q=H_p=p/m</span>，<span class="tex">\dot p=-H_q=-kq</span>。这两个一阶方程合起来正是原来的二阶方程。相平面中的轨道落在椭圆 <span class="tex">p^2/(2m)+kq^2/2=H</span> 上。</p>
-<h2>5. 把时间读数和相图对起来</h2>
-<p>页末实验取 <span class="tex">m=1,\ q(0)=1,\ p(0)=0</span>。把刚度调为 <span class="tex">4</span>，先预测周期、最大动量和能量。再把周期进度移到 <span class="tex">1/4</span>。</p>
-<p>手算得 <span class="tex">\omega=2</span>，周期为 <span class="tex">\pi</span>，<span class="tex">q(t)=\cos(2t)</span>，<span class="tex">p(t)=-2\sin(2t)</span>。四分之一周期时应读到 <span class="tex">q=0,\ p=-2,\ H=2</span>。横轴是位置，纵轴是动量。滑块显示周期的比例，换了刚度后相同进度对应的物理时间也会改变。</p>
-<h2>练习与核对</h2>
-<p>把势能改成 <span class="tex">V(q)=mgq</span>，规定竖直向上为正，<span class="tex">g&gt;0</span> 为常数。若 <span class="tex">q(0)=q(T)=0</span>，求驻定轨道。它也会因为飞行时间过长而变成鞍点吗？</p>
-<p><strong>核对</strong>　<span class="tex">\ddot q=-g</span>，代入端点得 <span class="tex">q(t)=gt(T-t)/2</span>。因为势能是线性的，二次差值只剩 <span class="tex">\frac m2\int\dot h^2</span>。对每个 <span class="tex">T&gt;0</span> 都是唯一全局极小。弹簧的临界时间不能直接搬到其他势能上。</p>
-<p>延伸阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 2.4.1 至 2.4.3 节</a>。</p>
+<p>这正是刚才算出的机械能。它的单位是焦耳，作用量的单位则是焦耳秒。一般要能从动量局部解出速度，才能这样换变量。</p>
+<p>对于弹簧，<span class="tex">H=p^2/(2m)+kq^2/2</span>。分别对 <span class="tex">p,q</span> 求偏导，得到 <span class="tex">\dot q=H_p=p/m</span> 和 <span class="tex">\dot p=-H_q=-kq</span>。合起来仍然是原来的二阶运动方程。</p>
+<h2>八、自己动手算一下</h2>
+<p>页末实验取 <span class="tex">m=1,\ q(0)=1,\ p(0)=0</span>。把弹簧刚度调到 <span class="tex">4</span>，先不看相图。经过四分之一个周期，位置、动量和机械能各是多少？</p>
+<p>此时 <span class="tex">\omega=2</span>，周期为 <span class="tex">\pi</span>，所以 <span class="tex">q(t)=\cos(2t)</span>，<span class="tex">p(t)=-2\sin(2t)</span>。</p>
+<p>把周期进度调到 <span class="tex">1/4</span>，对应的时刻是 <span class="tex">\pi/4</span>。应当看到 <span class="tex">q=0,\ p=-2,\ H=2</span>。再往前走，位置和动量都在变化，机械能却保持不变。所有这些点落在椭圆 <span class="tex">p^2/2+2q^2=2</span> 上。</p>
+<p>我们已经见过给定两个端点却找不到驻定轨道的例子。最后一讲再问一个问题。<strong>如果一个泛函明明有下界，能保证有某个函数把这个值取到吗？</strong></p>
+<p>参考阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 2.4.1 至 2.4.3 节</a>。</p>
 </article><section class="experiment" id="experiment" data-studio="lab-phase" ><div class="lab-bar"><strong>MathStudio</strong>
    <select aria-label="选择交互实验"><option value="lab-phase">谐振子的相轨道</option></select>
    <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>
-   <nav class="turn"><a href="variation-07.html"><small>← 上一篇</small>测地线与极小曲面：长度、能量和面积</a><a href="variation-09.html"><small>下一篇 →</small>现代变分法：从极小解的存在性到有限元</a></nav></div></main>
+   <nav class="turn"><a href="variation-07.html"><small>← 上一篇</small>测地线与极小曲面</a><a href="variation-09.html"><small>下一篇 →</small>现代变分法：怎样证明极小解存在？</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>欧拉–拉格朗日方程：从能量写出边值问题 · 鸟哥的数学手记</title>
+<title>欧拉–拉格朗日方程 · 鸟哥的数学手记</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
 <link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
 <script defer src="reader.js"></script><script defer src="labs.js"></script></head>
@@ -11,58 +11,148 @@
 <a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
 </nav></header>
 <main class="wrap reading">
-   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动：怎样比较无穷多条曲线</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分：沿哪个方向改动能量会下降</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理：积分为零为什么能推出方程</span></a><a class="item here" href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程：从能量写出边值问题</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分：驻点是谷底、山顶还是鞍点</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分：端点、面积和障碍物</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面：长度、能量和面积</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>驻定作用量：为什么真实轨道未必使作用量最小</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：从极小解的存在性到有限元</span><i>实验</i></a></div></details></aside>
+   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理</span></a><a class="item here" href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分</span></a><a class="item " href="variation-07.html"><em>07</em><span>测地线与极小曲面</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>最小作用量原理</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：怎样证明极小解存在？</span><i>实验</i></a></div></details></aside>
    <div class="course-page"><article>
    <div class="eyebrow"><a href="index.html#variations">变分法九讲</a>　/　04 </div>
-   <h1>欧拉–拉格朗日方程：从能量写出边值问题</h1>
-   <p>如果弦的右半段比左半段更难拉伸，最佳形状还会是抛物线吗？这一讲先推导一条通用方程，再用它解决张力随位置变化的问题。需要链式法则、分部积分和第三讲的基本引理。</p>
-<h2>1. 认清积分里的三个位置</h2>
-<p>考虑固定端点 <span class="tex">u(a)=A,\ u(b)=B</span> 的问题</p>
-<div class="tex">J[u]=\int_a^b L(x,u(x),u'(x))\,dx.</div>
-<p><span class="tex">L(x,y,p)</span> 是一个普通的三元函数。先把位置 <span class="tex">x</span>、高度 <span class="tex">y</span>、斜率 <span class="tex">p</span> 当作独立变量求偏导，再代入 <span class="tex">y=u(x),p=u'(x)</span>。例如</p>
-<div class="tex">L(x,y,p)=\tfrac12(1+x)p^2-y</div>
-<p>有 <span class="tex">L_y=-1</span>，<span class="tex">L_p=(1+x)p</span>。沿着曲线求全导数时，</p>
-<div class="tex">\frac d{dx}L_p(x,u,u')=u'+(1+x)u''.</div>
-<p>如果误把全导数当作偏导数，就会漏掉含 <span class="tex">u''</span> 的项。</p>
-<h2>2. 为什么方程中间有一个负号</h2>
-<p>假定 <span class="tex">L</span> 在相关点的开邻域内二次连续可微，<span class="tex">u\in C^2[a,b]</span>，<span class="tex">\eta\in C^1[a,b]</span> 且两端为零。代入 <span class="tex">u+\varepsilon\eta</span> 后，高度改变量为 <span class="tex">\varepsilon\eta</span>，斜率改变量为 <span class="tex">\varepsilon\eta'</span>。由链式法则，</p>
-<div class="tex">\delta J[u;\eta]=\int_a^b(L_y\eta+L_p\eta')\,dx.</div>
-<p>这里省略的自变量一律是 <span class="tex">(x,u(x),u'(x))</span>。对充分小的闭参数区间，积分核对参数的导数在紧集上连续有界，故可以在积分号下求导。</p>
-<p>把第二项分部积分，</p>
-<div class="tex">\delta J[u;\eta]
-=[L_p\eta]_a^b+\int_a^b
-\left(L_y-\frac d{dx}L_p\right)\eta\,dx .</div>
-<p>负号来自分部积分。固定端点消去边界项，驻定条件与基本引理给出<strong>欧拉–拉格朗日方程</strong></p>
-<div class="tex">\boxed{L_y-\frac d{dx}L_p=0.}</div>
-<p>反过来，把方程代回第一变分即可验证驻定。这里建立的是驻定与方程的等价关系。候选是不是极小解还要另作判断。</p>
-<h2>3. 完整例题：张力随位置变化</h2>
-<p>在 <span class="tex">[0,1]</span> 上取 <span class="tex">L=\frac12(1+x)p^2-y</span>，两端固定为零。由第一节的偏导数得</p>
-<div class="tex">\big((1+x)u'\big)'=-1.</div>
-<p>先保留乘积整体积分，得到 <span class="tex">(1+x)u'=C-x</span>。拆成便于积分的形式，</p>
-<div class="tex">u'=\frac{C+1}{1+x}-1,\qquad
-u=(C+1)\log(1+x)-x+D.</div>
-<p>代入 <span class="tex">u(0)=0</span> 得 <span class="tex">D=0</span>，再由 <span class="tex">u(1)=0</span> 得 <span class="tex">(C+1)\log2=1</span>。所以</p>
-<div class="tex">u_*(x)=\frac{\log(1+x)}{\log2}-x.</div>
-<p>最高点由 <span class="tex">u_*'=0</span> 确定，位于 <span class="tex">x=1/\log2-1\approx0.443</span>，在中点左侧。又因 <span class="tex">u_*''&lt;0</span>，它确实是最高点。这里的对数是自然对数。</p>
-<p>最后核对极小性。任意可行轨迹都能写为 <span class="tex">u_*+h</span>，其中 <span class="tex">h</span> 两端为零。展开平方得</p>
-<div class="tex">J[u_*+h]-J[u_*]=
-\underbrace{\int_0^1((1+x)u_*'h'-h)\,dx}_{\delta J[u_*;h]=0}
-+\frac12\int_0^1(1+x)(h')^2\,dx.</div>
-<p>因为 <span class="tex">1+x\ge1</span>，剩余项非负，等号只在 <span class="tex">h=0</span> 时成立。于是该解是唯一的全局极小解。这个判断用到了积分核的具体结构。</p>
-<h2>4. 两种可以少求一次导数的情形</h2>
-<p><strong>没有显式的 <span class="tex">y</span>。</strong> 若 <span class="tex">L=L(x,p)</span>，则 <span class="tex">L_y=0</span>，立即得到 <span class="tex">L_p=C</span>。例如平面图像的弧长取 <span class="tex">L=\sqrt{1+p^2}</span>。因 <span class="tex">p/\sqrt{1+p^2}</span> 严格递增，<span class="tex">L_p</span> 恒定意味着斜率恒定。任意一条直线段的长度等于两端距离，而任意连接曲线的长度至少为这段距离，故直线段确实最短。</p>
-<p><strong>没有显式的 <span class="tex">x</span>。</strong> 沿满足方程的曲线逐项求导，</p>
+   <h1>欧拉–拉格朗日方程</h1>
+   <p>我们先把前面做过的两道题放在一起。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>要使哪个泛函取极小值</th>
+<th>算出的微分方程</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">\displaystyle E[u]=\int_0^1\frac12(u')^2\,dx</span></td>
+<td><span class="tex">u''=0</span></td>
+</tr>
+<tr>
+<td><span class="tex">\displaystyle J[u]=\int_0^1\left(\frac12(u')^2-u\right)dx</span></td>
+<td><span class="tex">u''=-1</span></td>
+</tr>
+</tbody></table></div>
+<p>只是在积分里面多写了一项 <span class="tex">-u</span>，右边就多出了一个 <span class="tex">-1</span>。</p>
+<p>如果把 <span class="tex">-u</span> 换成 <span class="tex">-2u</span> 呢？如果换成 <span class="tex">u^2</span> 呢？</p>
+<p>我们当然可以每次都把 <span class="tex">u+\varepsilon\eta</span> 代进去，展开，再求导。</p>
+<p><strong>能不能把这个过程只做一次，以后直接从积分里的式子写出微分方程？</strong></p>
+<h2>一、积分里面究竟有哪些变量？</h2>
+<p>举一个稍微复杂一点的例子。</p>
+<div class="tex">J[u]=\int_0^1\left[\frac12(1+x)(u')^2-u\right]dx.</div>
+<p>这个式子里出现了 <span class="tex">x</span>、<span class="tex">u(x)</span> 和 <span class="tex">u'(x)</span>。</p>
+<p>为了看清它们各自起什么作用，我们暂时把 <span class="tex">u(x)</span> 写成 <span class="tex">y</span>，把 <span class="tex">u'(x)</span> 写成 <span class="tex">p</span>。</p>
+<p>这样一来，积分里面就是一个普通的三元函数</p>
+<div class="tex">L(x,y,p)=\frac12(1+x)p^2-y.</div>
+<p>例如，取 <span class="tex">u(x)=x^2</span>。在 <span class="tex">x=1/2</span> 处，函数值为 <span class="tex">1/4</span>，导数为 <span class="tex">1</span>。我们代入的是</p>
+<div class="tex">L\left(\frac12,\frac14,1\right)
+=\frac12\cdot\frac32\cdot1^2-\frac14=\frac12.</div>
+<p>现在把每一点的结果沿着 <span class="tex">x</span> 积分，就得到泛函</p>
+<div class="tex">J[u]=\int_a^bL(x,u(x),u'(x))\,dx.</div>
+<p><span class="tex">L</span> 接收三个数，<span class="tex">J</span> 接收一整个函数。注意区分它们。</p>
+<h2>二、改变 <span class="tex">u</span> 时，哪几个量跟着改变？</h2>
+<p>我们仍然取</p>
+<div class="tex">u_\varepsilon=u+\varepsilon\eta.</div>
+<p>比较的是同一个 <span class="tex">x</span> 处两条曲线的情况。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>原来的量</th>
+<th>改变以后</th>
+<th>对 <span class="tex">\varepsilon</span> 的变化率</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="tex">x</span></td>
+<td><span class="tex">x</span></td>
+<td><span class="tex">0</span></td>
+</tr>
+<tr>
+<td><span class="tex">u(x)</span></td>
+<td><span class="tex">u(x)+\varepsilon\eta(x)</span></td>
+<td><span class="tex">\eta(x)</span></td>
+</tr>
+<tr>
+<td><span class="tex">u'(x)</span></td>
+<td><span class="tex">u'(x)+\varepsilon\eta'(x)</span></td>
+<td><span class="tex">\eta'(x)</span></td>
+</tr>
+</tbody></table></div>
+<p>因此</p>
+<div class="tex">F(\varepsilon)=\int_a^b L(x,u+\varepsilon\eta,u'+\varepsilon\eta')\,dx.</div>
+<p>现在用多元函数的链式法则。高度改变贡献一项，斜率改变又贡献一项。</p>
+<div class="tex">F'(0)=\int_a^b
+\left(\frac{\partial L}{\partial y}\eta
++\frac{\partial L}{\partial p}\eta'\right)dx.</div>
+<p>我们把这两个偏导数简写成 <span class="tex">L_y,L_p</span>，求完偏导后再代入 <span class="tex">(x,u(x),u'(x))</span>。</p>
+<p>本讲假定 <span class="tex">L</span> 在所用各点附近二次连续可微，<span class="tex">u</span> 二次连续可微，<span class="tex">\eta</span> 连续可微。取足够小的闭参数区间，被积函数关于参数的导数在相应紧集上连续有界，因此这里可以在积分号下求导。</p>
+<h2>三、为什么要做分部积分？</h2>
+<p>第一变分等于零，给出</p>
+<div class="tex">\int_a^b(L_y\eta+L_p\eta')\,dx=0.</div>
+<p>能直接用上一讲的基本引理吗？</p>
+<p>看看两项，第一项乘的是 <span class="tex">\eta</span>，第二项乘的是 <span class="tex">\eta'</span>。我们还不能把 <span class="tex">\eta</span> 提出来。</p>
+<p>回忆一下分部积分，</p>
+<div class="tex">\int_a^b L_p\eta'\,dx
+=[L_p\eta]_a^b-\int_a^b\frac d{dx}(L_p)\eta\,dx.</div>
+<p>这就是为什么要做分部积分。我们把 <span class="tex">\eta</span> 上面的导数移到了 <span class="tex">L_p</span> 上。</p>
+<p>两个端点固定，所以 <span class="tex">\eta(a)=\eta(b)=0</span>。现在就有</p>
+<div class="tex">\int_a^b\left(L_y-\frac d{dx}L_p\right)\eta\,dx=0.</div>
+<p>这对每一个允许的 <span class="tex">\eta</span> 都成立。根据上一讲的基本引理，</p>
+<div class="tex">\boxed{\frac{\partial L}{\partial y}
+-\frac d{dx}\left(\frac{\partial L}{\partial p}\right)=0.}</div>
+<p>这就是<strong>欧拉–拉格朗日方程</strong>。</p>
+<p>有些书把 <span class="tex">y,p</span> 直接写成 <span class="tex">u,u'</span>，于是同一个方程又写成</p>
+<div class="tex">\frac{\partial L}{\partial u}
+-\frac d{dx}\left(\frac{\partial L}{\partial u'}\right)=0.</div>
+<h2>四、为什么一个地方是偏导数，另一个地方是普通导数？</h2>
+<p>用前面的例子算一次就清楚了。</p>
+<div class="tex">L(x,y,p)=\frac12(1+x)p^2-y.</div>
+<p>求偏导数时，把 <span class="tex">x,y,p</span> 当作三个独立变量。</p>
+<div class="tex">L_y=-1,\qquad L_p=(1+x)p.</div>
+<p>接下来把 <span class="tex">p</span> 换回 <span class="tex">u'(x)</span>。这时 <span class="tex">(1+x)u'(x)</span> 是一个关于 <span class="tex">x</span> 的函数。对它求导，两个因子都要参与，</p>
+<div class="tex">\frac d{dx}\big((1+x)u'\big)=u'+(1+x)u''.</div>
+<p>如果把 <span class="tex">p</span> 一直当作常数，就会漏掉最后一项。</p>
+<p>代入欧拉–拉格朗日方程，得到</p>
+<div class="tex">-1-\frac d{dx}\big((1+x)u'\big)=0.</div>
+<p>我们先不把括号拆开。整个括号的导数是 <span class="tex">-1</span>，直接积分就有</p>
+<div class="tex">(1+x)u'=C-x.</div>
+<p>所以</p>
+<div class="tex">u'=\frac{C-x}{1+x}=\frac{C+1}{1+x}-1.</div>
+<p>再积分一次，得到</p>
+<div class="tex">u(x)=(C+1)\log(1+x)-x+D.</div>
+<p>仍然规定弦的两端 <span class="tex">u(0)=u(1)=0</span>。左端给出 <span class="tex">D=0</span>，右端给出 <span class="tex">(C+1)\log2=1</span>。因此</p>
+<div class="tex">\boxed{u_*(x)=\frac{\log(1+x)}{\log2}-x.}</div>
+<p>这里 <span class="tex">\log</span> 表示自然对数。</p>
+<p>上一讲的抛物线在正中间最高。现在把张力系数从 <span class="tex">1</span> 换成 <span class="tex">1+x</span>，最高点还在中间吗？</p>
+<p>令 <span class="tex">u_*'=0</span>，得到 <span class="tex">x=1/\log2-1\approx0.443</span>。因为 <span class="tex">u_*''&lt;0</span>，这确实是最高点。右边的张力系数更大，最高点向左偏了一些。</p>
+<h2>五、算出方程的解，题就做完了吗？</h2>
+<p>我们只用到了第一变分等于零。它告诉我们找到了驻点。</p>
+<p>要证明这个驻点确实使泛函最小，仍然可以像第二讲那样，拿任意满足相同端点条件的 <span class="tex">u_*+h</span> 来比较。</p>
+<div class="tex">\begin{aligned}
+J[u_*+h]-J[u_*]
+&amp;=\int_0^1((1+x)u_*'h'-h)\,dx\\
+&amp;\quad+\frac12\int_0^1(1+x)(h')^2\,dx.
+\end{aligned}</div>
+<p>第一行恰好是 <span class="tex">\delta J[u_*;h]</span>，因而等于零。第二行非负，而且只有 <span class="tex">h</span> 恒为零时才能取到零。</p>
+<p>所以这道题的解是唯一的全局极小解。</p>
+<p><strong>现在试着回答开头的问题。</strong> 如果 <span class="tex">L=p^2/2-2y</span>，那么 <span class="tex">L_y=-2</span>，<span class="tex">L_p=p</span>，所以 <span class="tex">u''=-2</span>。若 <span class="tex">L=p^2/2+y^2</span>，则 <span class="tex">L_y=2y</span>，于是 <span class="tex">u''=2u</span>。可以看到，换掉积分里的一项，具体改变的是哪一步。</p>
+<h2>六、什么时候可以少求一次导数？</h2>
+<p>先看 <span class="tex">L=(1+x)p^2/2</span>。这里没有 <span class="tex">y</span>，所以 <span class="tex">L_y=0</span>，方程马上变成</p>
+<div class="tex">\frac d{dx}L_p=0,\qquad L_p=C.</div>
+<p>于是 <span class="tex">(1+x)u'=C</span>。若 <span class="tex">u(0)=0,\ u(1)=1</span>，就有 <span class="tex">u=\log(1+x)/\log2</span>。左端的斜率正好是右端的两倍。</p>
+<p>再看另一种情况。如果 <span class="tex">L</span> 只写成 <span class="tex">L(y,p)</span>，没有显式出现 <span class="tex">x</span>，会有什么好处呢？</p>
+<p>沿着方程的解，用乘积法则算一下，</p>
 <div class="tex">\begin{aligned}
 \frac d{dx}(L-u'L_p)
 &amp;=L_x+L_yu'+L_pu''-u''L_p-u'\frac d{dx}L_p\\
-&amp;=L_x+u'\left(L_y-\frac d{dx}L_p\right)=L_x .
+&amp;=L_x+u'\left(L_y-\frac d{dx}L_p\right)=L_x.
 \end{aligned}</div>
-<p>若 <span class="tex">L_x=0</span>，就有 <span class="tex">L-u'L_p</span> 恒定，这叫 Beltrami 恒等式。第八讲的机械能对应这个量的相反数。第三节的例子中 <span class="tex">L_x=p^2/2</span>，不能直接套用这个守恒式。</p>
-<h2>练习与核对</h2>
-<p>只把第三节的载荷去掉，令 <span class="tex">L=(1+x)p^2/2</span>，再指定 <span class="tex">u(0)=0,\ u(1)=1</span>。求轨迹，并说明哪一段更陡。</p>
-<p><strong>核对</strong>　<span class="tex">(1+x)u'=C</span>，故 <span class="tex">u=\log(1+x)/\log2</span>。左端斜率是右端的两倍。若把张力改为常数 <span class="tex">1</span>，这个方法退化到第一讲的直线解。</p>
-<p>延伸阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 2.3.1、2.3.4 节</a>。</p>
+<p>所以当 <span class="tex">L_x=0</span> 时，<span class="tex">L-u'L_p</span> 是常数。这叫作 Beltrami 恒等式。第八讲会看到，这个常数与机械能有直接的关系。</p>
+<h2>七、我们先思考一个问题</h2>
+<p>在普通微积分里，<span class="tex">f(x)=x^2</span> 和 <span class="tex">g(x)=-x^2</span> 在零点的一阶导数都是零。</p>
+<p>可是，一个取极小值，另一个取极大值。</p>
+<p>如果把泛函 <span class="tex">E[u]</span> 换成 <span class="tex">-E[u]</span>，欧拉–拉格朗日方程会改变吗？原来的极小解又会怎样？</p>
+<p>参考阅读见 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 2.3.1、2.3.4 节</a>。</p>
 </article>
-   <nav class="turn"><a href="variation-03.html"><small>← 上一篇</small>变分法基本引理：积分为零为什么能推出方程</a><a href="variation-05.html"><small>下一篇 →</small>第二变分：驻点是谷底、山顶还是鞍点</a></nav></div></main>
+   <nav class="turn"><a href="variation-03.html"><small>← 上一篇</small>变分法基本引理</a><a href="variation-05.html"><small>下一篇 →</small>第二变分</a></nav></div></main>
 <footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
 </body></html>
