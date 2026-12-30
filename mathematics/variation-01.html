@@ -87,8 +87,24 @@
 <div class="tex">E[u]=\frac12\int_0^1(u'(x))^2\,dx</div>
 <p>取得最小值。</p>
 <p>这就是一个典型的变分法问题。</p>
+<a class="target" id="sec-3"></a>
 <h2>三、什么是泛函？</h2>
-<p>普通函数与泛函有这样的区别：</p>
+<p>刚才我们写了两个式子，<span class="tex">f(x)</span> 和 <span class="tex">E[u]</span>。为什么一个括号里放的是数 <span class="tex">x</span>，另一个括号里放的却是函数 <span class="tex">u</span> 呢？</p>
+<p>在变分法里，<strong>把每一个允许的函数对应到唯一一个实数的映射，叫作实值泛函</strong>。本课中简称为泛函。</p>
+<p>把所有允许的函数组成的集合记作 <span class="tex">\mathcal A</span>，这个定义就可以写成</p>
+<div class="tex">E:\mathcal A\longrightarrow\mathbb R,\qquad u\longmapsto E[u].</div>
+<p>在刚才的例子里，<span class="tex">\mathcal A</span> 就是定义在 <span class="tex">[0,1]</span> 上、满足 <span class="tex">u(0)=0</span> 和 <span class="tex">u(1)=1</span> 的所有连续可微实值函数组成的集合。</p>
+<p>我们取其中一个函数 <span class="tex">u(x)=x^2</span>，看看下面两个问题有什么区别。</p>
+<p><strong>第一个问题，<span class="tex">u</span> 在 <span class="tex">x=1/2</span> 处的函数值是多少？</strong></p>
+<p>把数 <span class="tex">1/2</span> 代入函数 <span class="tex">u</span>，得到</p>
+<div class="tex">u\left(\frac12\right)=\left(\frac12\right)^2=\frac14.</div>
+<p><strong>第二个问题，泛函 <span class="tex">E</span> 在函数 <span class="tex">u</span> 上的值是多少？</strong></p>
+<p>这次给定的是整条曲线 <span class="tex">u(x)=x^2</span>。先求出 <span class="tex">u'(x)=2x</span>，再按 <span class="tex">E</span> 的定义计算，</p>
+<div class="tex">E[u]=\frac12\int_0^1(2x)^2\,dx
+=2\left[\frac{x^3}{3}\right]_0^1=\frac23.</div>
+<p>注意，<span class="tex">u</span> 表示函数本身，<span class="tex">u(x)</span> 表示它在 <span class="tex">x</span> 处的值。这里 <span class="tex">u</span> 接收一个数，而 <span class="tex">E</span> 接收函数 <span class="tex">u</span>。它们的输出都是一个数。</p>
+<p>一定要有积分才叫泛函吗？也不一定。例如，规定 <span class="tex">P[u]=u(1/2)</span>，给它一条曲线，它就返回这条曲线在中点的高度。对刚才的 <span class="tex">u(x)=x^2</span>，有 <span class="tex">P[u]=1/4</span>。这也是一个泛函。</p>
+<p>在上面的例子里，普通函数与泛函有这样的区别：</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -123,7 +139,7 @@
 <td>变分</td>
 </tr>
 </tbody></table></div>
-<p>我们实际计算一下刚才的泛函。</p>
+<p>现在保持泛函 <span class="tex">E</span> 不变，只换输入的函数。</p>
 <p>取三条不同的曲线，它们都经过 <span class="tex">(0,0)</span> 和 <span class="tex">(1,1)</span>。</p>
 <div class="table"><table>
 <thead>
