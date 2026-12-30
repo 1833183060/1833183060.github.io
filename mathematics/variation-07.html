@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测地线与极小曲面：长度、能量和面积 · 鸟哥的数学手记</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="main.css"><script defer src="katex/katex.min.js"></script>
+<script defer src="reader.js"></script><script defer src="labs.js"></script></head>
+<body id="top">
+<header><nav class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的数学手记</a>
+<a href="index.html#courses">课程目录</a><a href="index.html#labs">互动实验</a><a class="outside" href="https://niaoge.xyz/navigation/">网站导航 ↗</a>
+</nav></header>
+<main class="wrap reading">
+   <aside><details open><summary>变分法九讲 · 9 篇</summary><div><a class="item " href="variation-01.html"><em>01</em><span>泛函与扰动：怎样比较无穷多条曲线</span><i>实验</i></a><a class="item " href="variation-02.html"><em>02</em><span>第一变分：沿哪个方向改动能量会下降</span><i>实验</i></a><a class="item " href="variation-03.html"><em>03</em><span>变分法基本引理：积分为零为什么能推出方程</span></a><a class="item " href="variation-04.html"><em>04</em><span>欧拉–拉格朗日方程：从能量写出边值问题</span></a><a class="item " href="variation-05.html"><em>05</em><span>第二变分：驻点是谷底、山顶还是鞍点</span></a><a class="item " href="variation-06.html"><em>06</em><span>约束变分：端点、面积和障碍物</span></a><a class="item here" href="variation-07.html"><em>07</em><span>测地线与极小曲面：长度、能量和面积</span><i>实验</i></a><a class="item " href="variation-08.html"><em>08</em><span>驻定作用量：为什么真实轨道未必使作用量最小</span><i>实验</i></a><a class="item " href="variation-09.html"><em>09</em><span>现代变分法：从极小解的存在性到有限元</span><i>实验</i></a></div></details></aside>
+   <div class="course-page"><article>
+   <div class="eyebrow"><a href="index.html#variations">变分法九讲</a>　/　07 <a class="jump" href="#experiment">动手试试 ↓</a></div>
+   <h1>测地线与极小曲面：长度、能量和面积</h1>
+   <p>在球面上，沿赤道从一点走到另一点有长短两条弧。两条弧局部看都很直，为什么其中一条还能被缩短？要回答这个问题，先分清三个对象，路径的形状、沿路径运动的速度，以及允许比较的路径范围。</p>
+<h2>1. 同一条线，为什么要定义两种泛函</h2>
+<p>令 <span class="tex">\gamma:[0,T]\to\mathbb R^m</span> 为连续分段光滑曲线，<span class="tex">T&gt;0</span>。定义</p>
+<div class="tex">\ell[\gamma]=\int_0^T|\dot\gamma|\,dt,\qquad
+E[\gamma]=\frac12\int_0^T|\dot\gamma|^2\,dt.</div>
+<p>把同一条曲线用保持方向的光滑可逆参数变换重走一次，长度不变，能量可能变。由 Cauchy–Schwarz 不等式，</p>
+<div class="tex">\ell^2\le T\int_0^T|\dot\gamma|^2\,dt=2TE.</div>
+<p>当且仅当速率几乎处处相同才取等号。每条正则光滑曲线都能按弧长重新分配时间，使它以恒定速率走完。因此在允许这样重参数化的同一类路径中，求最短曲线可以转化为在固定时间内求能量最小的曲线。</p>
+<p>平面上固定端点，令变分场 <span class="tex">V</span> 两端为零。分部积分得到 <span class="tex">\delta E=-\int\ddot\gamma\cdot V\,dt</span>。所有分量都可独立变化，故驻定曲线满足 <span class="tex">\ddot\gamma=0</span>。它以恒速沿直线运动。</p>
+<h2>2. 限制在球面上会改变哪一步</h2>
+<p>现在规定 <span class="tex">|\gamma(t)|=1</span>。设 <span class="tex">\gamma_s(t)</span> 是一族球面曲线，<span class="tex">\gamma_0=\gamma</span>，<span class="tex">V=\partial_s\gamma_s|_{s=0}</span>。对 <span class="tex">|\gamma_s|^2=1</span> 求导得 <span class="tex">\gamma\cdot V=0</span>，所以只能沿切向扰动。反过来，任意两端为零的光滑切向场都可用</p>
+<div class="tex">\gamma_s=\frac{\gamma+sV}{|\gamma+sV|}</div>
+<p>实现。因为 <span class="tex">\gamma\cdot V=0</span>，归一化因子在 <span class="tex">s=0</span> 处的一阶导数为零。</p>
+<p>第一变分仍为 <span class="tex">-\int\ddot\gamma\cdot V</span>，它对全部切向场为零只说明加速度的切向分量为零。于是 <span class="tex">\ddot\gamma=\lambda(t)\gamma</span>。对 <span class="tex">\gamma\cdot\gamma=1</span> 求两次导数，</p>
+<div class="tex">\gamma\cdot\dot\gamma=0,\qquad
+\gamma\cdot\ddot\gamma=-|\dot\gamma|^2.</div>
+<p>所以 <span class="tex">\lambda=-|\dot\gamma|^2</span>。又有 <span class="tex">\frac d{dt}|\dot\gamma|^2=2\dot\gamma\cdot\ddot\gamma=0</span>。用单位速率参数 <span class="tex">s</span> 时，方程化为 <span class="tex">\gamma''=-\gamma</span>，解是</p>
+<div class="tex">\gamma(s)=a\cos s+b\sin s,
+\qquad |a|=|b|=1,\quad a\cdot b=0.</div>
+<p>它位于过球心的平面内，正是大圆。一般曲面上把加速度投影到切平面，得到协变加速度 <span class="tex">\nabla_{\dot\gamma}\dot\gamma</span>。它为零就是测地线方程。</p>
+<h2>3. 换成曲面坐标怎样算</h2>
+<p>若曲面由 <span class="tex">X(q^1,q^2)</span> 参数化，记 <span class="tex">g_{ij}=\partial_i X\cdot\partial_j X</span>。下式重复指标求和。根据链式法则，速度为 <span class="tex">\partial_iX\,\dot q^i</span>，故能量积分核为 <span class="tex">\frac12g_{ij}\dot q^i\dot q^j</span>。对 <span class="tex">q^k</span> 应用第四讲的公式，</p>
+<div class="tex">\frac d{dt}(g_{kj}\dot q^j)
+-\frac12\partial_k g_{ij}\dot q^i\dot q^j=0.</div>
+<p>例如半径 <span class="tex">R</span> 的圆柱面 <span class="tex">X=(R\cos\theta,R\sin\theta,z)</span> 给出 <span class="tex">g_{\theta\theta}=R^2,\ g_{zz}=1,\ g_{\theta z}=0</span>。于是 <span class="tex">\ddot\theta=\ddot z=0</span>。展开成平面后就是直线，卷回圆柱面可以是螺旋线。多绕一圈仍满足方程，但给定端点时通常更长。</p>
+<h2>4. 为什么长弧能被局部改短</h2>
+<p>在单位球面取经度 <span class="tex">s\in[0,l]</span>，纬度改为 <span class="tex">\varepsilon h(s)</span>，其中 <span class="tex">h(0)=h(l)=0</span>。路径为</p>
+<div class="tex">(\cos(\varepsilon h)\cos s,\ \cos(\varepsilon h)\sin s,\ \sin(\varepsilon h)).</div>
+<p>直接对 <span class="tex">s</span> 求导，速度平方为 <span class="tex">\cos^2(\varepsilon h)+\varepsilon^2(h')^2</span>。在 <span class="tex">\varepsilon=0</span> 处对长度求二阶导数，利用 <span class="tex">\cos^2 z=1-z^2+O(z^4)</span>，得到</p>
+<div class="tex">\ell''(0)=\int_0^l\big((h')^2-h^2\big)\,ds.</div>
+<p>取 <span class="tex">h(s)=\sin(\pi s/l)</span>，结果是 <span class="tex">(\pi^2/l-l)/2</span>。当 <span class="tex">l&gt;\pi</span>，它为负，且一阶导数为零，故任意小的适当偏离都能缩短弧。<span class="tex">l=\pi</span> 时两端互为对跖点，绕这两个点的连线旋转半圆，能得到一族等长半圆。</p>
+<p>短弧为何确实最短？把起点转到北极，记余纬为 <span class="tex">\theta</span>、经度为 <span class="tex">\varphi</span>。球面的速度平方为 <span class="tex">\dot\theta^2+\sin^2\theta\,\dot\varphi^2</span>。所以任何路径的长度至少是 <span class="tex">\int|\dot\theta|\,dt</span>，进而至少为两端余纬差的绝对值。极点处可用分段取极限处理。沿经线单调走到终点恰取等号。</p>
+<p><strong>实验</strong>　页末把弧长调到 <span class="tex">s/\pi=1</span>。不同经线会合，场长与弦长都为零。改成 <span class="tex">1/2</span> 时，场长为 <span class="tex">1</span>。经度改变一弧度所对应的无穷小位移率为 <span class="tex">|\sin s|</span>，而有限经差 <span class="tex">\delta</span> 对应的弦长为 <span class="tex">2|\sin s|\sin(\delta/2)</span>，这里 <span class="tex">\delta</span> 按弧度代入。它们是两个不同的读数。</p>
+<h2>5. 从曲线升到曲面</h2>
+<p>固定有界光滑平面区域 <span class="tex">D</span> 上方的一圈边界，在所有有相同边界值的光滑图像 <span class="tex">z=u(x,y)</span> 中比较面积。两条坐标切向量为 <span class="tex">(1,0,u_x)</span> 与 <span class="tex">(0,1,u_y)</span>。叉积的长度给出</p>
+<div class="tex">A[u]=\int_D\sqrt{1+|\nabla u|^2}\,dx\,dy.</div>
+<p>取边界上为零的扰动 <span class="tex">\eta</span>，求导并用二维分部积分，</p>
+<div class="tex">\begin{aligned}
+\delta A[u;\eta]
+&amp;=\int_D\frac{\nabla u\cdot\nabla\eta}{\sqrt{1+|\nabla u|^2}}\,dx\,dy\\
+&amp;=-\int_D\eta\,\operatorname{div}
+\left(\frac{\nabla u}{\sqrt{1+|\nabla u|^2}}\right)\,dx\,dy .
+\end{aligned}</div>
+<p>第三讲的小区间换成小圆盘，基本引理照样成立。因此光滑驻定图像满足</p>
+<div class="tex">\operatorname{div}\left(\frac{\nabla u}{\sqrt{1+|\nabla u|^2}}\right)=0 .</div>
+<p>这是极小曲面方程。若 <span class="tex">u=ax+by+c</span>，括号里是常向量，散度为零。还能判断它真的使面积最小吗？令 <span class="tex">F(p)=\sqrt{1+|p|^2}</span>。对任意非零向量 <span class="tex">v</span>，</p>
+<div class="tex">D^2F(p)[v,v]
+=\frac{(1+|p|^2)|v|^2-(p\cdot v)^2}{(1+|p|^2)^{3/2}}&gt;0 .</div>
+<p>因此 <span class="tex">F</span> 严格凸。把切平面不等式 <span class="tex">F(q)\ge F(p)+DF(p)\cdot(q-p)</span> 用在 <span class="tex">p=\nabla u,\ q=\nabla w</span> 上，积分后的线性项正是 <span class="tex">\delta A[u;w-u]=0</span>。故光滑驻定图像在相同边界的图像类中全局最小。这个论证依赖于图像表示，不能直接推广成任意极小曲面都稳定。</p>
+<h2>6. 等周问题中的乘子</h2>
+<p>对一条光滑简单闭曲线，固定所围面积求最短周长。取逆时针方向，以弧长 <span class="tex">s</span> 参数化，外单位法向为 <span class="tex">n</span>，约定圆的曲率 <span class="tex">\kappa=1/R</span>，故切向量满足 <span class="tex">T'=-\kappa n</span>。沿 <span class="tex">V=h n</span> 扰动，有</p>
+<div class="tex">\delta\ell=\oint T\cdot V'\,ds
+=-\oint T'\cdot V\,ds=\oint\kappa h\,ds .</div>
+<p>面积由 <span class="tex">\frac12\oint(x\,dy-y\,dx)</span> 给出。微分后把含 <span class="tex">V'</span> 的项分部积分，得到 <span class="tex">\delta A=\oint(V_x y'-V_y x')\,ds=\oint h\,ds</span>，这里 <span class="tex">V_x,V_y</span> 是两个分量。由于取 <span class="tex">h=1</span> 能改变面积，约束是正则的。乘子法给出 <span class="tex">\oint(\kappa-\lambda)h\,ds=0</span>，故曲率为常数。</p>
+<p>常数不能为零，否则曲线是直线，无法闭合。当 <span class="tex">\kappa</span> 是非零常数时，<span class="tex">n'=\kappa T</span>，所以 <span class="tex">(\gamma-n/\kappa)'=0</span>，曲线是圆。到这里我们只找出了光滑极值候选。</p>
+<h2>7. 不假定最优曲线存在，直接证明等周不等式</h2>
+<p>沿任意一条这样的曲线走半圈，在弧长 <span class="tex">0</span> 和 <span class="tex">\ell/2</span> 处各标一点。选过这两点的直线为 <span class="tex">y</span> 轴。这样就有 <span class="tex">x(0)=x(\ell/2)=x(\ell)=0</span>。把第五讲的不等式分别用在长度均为 <span class="tex">\ell/2</span> 的两段，相加得</p>
+<div class="tex">\int_0^\ell x^2\,ds\le
+\left(\frac{\ell}{2\pi}\right)^2\int_0^\ell (x')^2\,ds.</div>
+<p>由于闭曲线上 <span class="tex">\oint d(xy)=0</span>，面积公式简化成 <span class="tex">A=\int_0^\ell x y'\,ds</span>。依次用 Cauchy–Schwarz 不等式、上式以及 <span class="tex">2ab\le a^2+b^2</span>，得到</p>
+<div class="tex">\begin{aligned}
+A&amp;\le \|x\|_2\|y'\|_2\\
+&amp;\le\frac{\ell}{2\pi}\|x'\|_2\|y'\|_2\\
+&amp;\le\frac{\ell}{4\pi}\int_0^\ell((x')^2+(y')^2)\,ds
+=\frac{\ell^2}{4\pi}.
+\end{aligned}</div>
+<p>这里 <span class="tex">\|v\|_2=(\int_0^\ell v^2\,ds)^{1/2}</span>，最后一步用了单位速率。半径为 <span class="tex">R</span> 的圆恰有 <span class="tex">\ell=2\pi R,\ A=\pi R^2</span>，所以任何给定的正面积都能由圆达到这个周长下界。这一步才完成了全局比较。</p>
+<h2>练习与核对</h2>
+<p>高度函数 <span class="tex">u(x,y)=xy</span> 满足 <span class="tex">\Delta u=0</span>，它的图像也一定满足极小曲面方程吗？</p>
+<p><strong>核对</strong>　代入得到散度 <span class="tex">-2xy/(1+x^2+y^2)^{3/2}</span>，一般不为零。斜率很小时把分母近似为 <span class="tex">1</span> 才会得到 Laplace 方程，不能无条件替换。</p>
+<p>延伸阅读见<a href="https://www.math.toronto.edu/roberth/D46/lecture_mar23.pdf">多伦多大学讲义例 2.11</a>和 Daniel Liberzon <a href="https://liberzon.csl.illinois.edu/teaching/cvoc.pdf">讲义第 2.1.1、2.5.1 节</a>。</p>
+</article><section class="experiment" id="experiment" data-studio="lab-jacobi" ><div class="lab-bar"><strong>MathStudio</strong>
+   <select aria-label="选择交互实验"><option value="lab-jacobi">球面测地线与共轭点</option></select>
+   <a href="https://niaoge.xyz/math-visualizer-web/" target="_blank" rel="noopener">独立打开 ↗</a></div><div class="viewport"></div></section>
+   <nav class="turn"><a href="variation-06.html"><small>← 上一篇</small>约束变分：端点、面积和障碍物</a><a href="variation-08.html"><small>下一篇 →</small>驻定作用量：为什么真实轨道未必使作用量最小</a></nav></div></main>
+<footer class="wrap">数学手记　/　由个人学习笔记与 AI 讨论整理，推导和实验供学习参考。<a href="#top">返回顶部 ↑</a></footer>
+</body></html>
