@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://web.resource.org/cc/"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   preserveAspectRatio="xMinYMin meet"
+   width="4709.2598"
+   height="8557.4805"
+   viewBox="0 0 6912 5185"
+   version="1.0"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.45.1"
+   sodipodi:docname="Biholomorphism illustration.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape"
+   sodipodi:docbase="C:\Documents and Settings\YoungAe Han\Desktop">
+  <metadata
+     id="metadata182">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs180">
+    <clipPath
+       id="clipPath2742">
+      <rect
+         id="rect2563"
+         height="4225.7749"
+         width="5100.2451"
+         y="388.875"
+         x="1026.837" />
+    </clipPath>
+    <clipPath
+       id="ID000000">
+      <rect
+         id="rect11"
+         height="4225.7749"
+         width="5100.2451"
+         y="388.875"
+         x="1026.837" />
+    </clipPath>
+    <marker
+       style="overflow:visible"
+       id="Arrow1Lend"
+       refX="0"
+       refY="0"
+       orient="auto"
+       inkscape:stockid="Arrow1Lend">
+      <path
+         transform="matrix(-0.8,0,0,-0.8,-10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z "
+         id="path3525" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Arrow1Send"
+       refX="0"
+       refY="0"
+       orient="auto"
+       inkscape:stockid="Arrow1Send">
+      <path
+         transform="matrix(-0.2,0,0,-0.2,-1.2,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z "
+         id="path3537" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker4112"
+       refX="0"
+       refY="0"
+       orient="auto"
+       inkscape:stockid="Arrow1Lend">
+      <path
+         transform="matrix(-0.8,0,0,-0.8,-10,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z "
+         id="path4114" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="marker4108"
+       refX="0"
+       refY="0"
+       orient="auto"
+       inkscape:stockid="Arrow1Send">
+      <path
+         transform="matrix(-0.2,0,0,-0.2,-1.2,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z "
+         id="path4110" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     inkscape:window-height="987"
+     inkscape:window-width="851"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     guidetolerance="10.0"
+     gridtolerance="10.0"
+     objecttolerance="10.0"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     id="base"
+     inkscape:zoom="0.07270974"
+     inkscape:cx="1830.904"
+     inkscape:cy="4827.9528"
+     inkscape:window-x="176"
+     inkscape:window-y="3"
+     inkscape:current-layer="g2321"
+     width="4709.26px"
+     height="8557.4805px"
+     showgrid="false" />
+  <desc
+     id="desc4">Matlab Figure Converted by PLOT2SVG written by Juerg Schwizer</desc>
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline17"
+     points="1248.587,4354.256 1248.587,4005.932 1248.587,3657.609 1248.587,3309.285 1248.587,2960.961 1248.587,2612.637 1248.587,2264.314 1248.587,1915.990 1248.587,1567.666 1248.587,1219.342 1248.587,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g19"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline23"
+     points="1248.587,4354.256 1692.087,4354.256 2135.586,4354.256 2579.086,4354.256 3022.586,4354.256 3466.085,4354.256 3909.585,4354.256 4353.084,4354.256 4796.584,4354.256 5240.083,4354.256 5683.583,4354.256 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g25"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline29"
+     points="1692.087,4354.256 1692.087,4005.932 1692.087,3657.609 1692.087,3309.285 1692.087,2960.961 1692.087,2612.637 1692.087,2264.314 1692.087,1915.990 1692.087,1567.666 1692.087,1219.342 1692.087,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g31"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline35"
+     points="1248.587,4005.932 1692.087,4005.932 2135.586,4005.932 2579.086,4005.932 3022.586,4005.932 3466.085,4005.932 3909.585,4005.932 4353.084,4005.932 4796.584,4005.932 5240.083,4005.932 5683.583,4005.932 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g37"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline41"
+     points="2135.586,4354.256 2135.586,4005.932 2135.586,3657.609 2135.586,3309.285 2135.586,2960.961 2135.586,2612.637 2135.586,2264.314 2135.586,1915.990 2135.586,1567.666 2135.586,1219.342 2135.586,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g43"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline47"
+     points="1248.587,3657.609 1692.087,3657.609 2135.586,3657.609 2579.086,3657.609 3022.586,3657.609 3466.085,3657.609 3909.585,3657.609 4353.084,3657.609 4796.584,3657.609 5240.083,3657.609 5683.583,3657.609 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g49"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline53"
+     points="2579.086,4354.256 2579.086,4005.932 2579.086,3657.609 2579.086,3309.285 2579.086,2960.961 2579.086,2612.637 2579.086,2264.314 2579.086,1915.990 2579.086,1567.666 2579.086,1219.342 2579.086,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g55"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline59"
+     points="1248.587,3309.285 1692.087,3309.285 2135.586,3309.285 2579.086,3309.285 3022.586,3309.285 3466.085,3309.285 3909.585,3309.285 4353.084,3309.285 4796.584,3309.285 5240.083,3309.285 5683.583,3309.285 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g61"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline65"
+     points="3022.586,4354.256 3022.586,4005.932 3022.586,3657.609 3022.586,3309.285 3022.586,2960.961 3022.586,2612.637 3022.586,2264.314 3022.586,1915.990 3022.586,1567.666 3022.586,1219.342 3022.586,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g67"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline71"
+     points="1248.587,2960.961 1692.087,2960.961 2135.586,2960.961 2579.086,2960.961 3022.586,2960.961 3466.085,2960.961 3909.585,2960.961 4353.084,2960.961 4796.584,2960.961 5240.083,2960.961 5683.583,2960.961 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g73"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline77"
+     points="3466.085,4354.256 3466.085,4005.932 3466.085,3657.609 3466.085,3309.285 3466.085,2960.961 3466.085,2612.637 3466.085,2264.314 3466.085,1915.990 3466.085,1567.666 3466.085,1219.342 3466.085,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g79"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline83"
+     points="1248.587,2612.637 1692.087,2612.637 2135.586,2612.637 2579.086,2612.637 3022.586,2612.637 3466.085,2612.637 3909.585,2612.637 4353.084,2612.637 4796.584,2612.637 5240.083,2612.637 5683.583,2612.637 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g85"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline89"
+     points="3909.585,4354.256 3909.585,4005.932 3909.585,3657.609 3909.585,3309.285 3909.585,2960.961 3909.585,2612.637 3909.585,2264.314 3909.585,1915.990 3909.585,1567.666 3909.585,1219.342 3909.585,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g91"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline95"
+     points="1248.587,2264.314 1692.087,2264.314 2135.586,2264.314 2579.086,2264.314 3022.586,2264.314 3466.085,2264.314 3909.585,2264.314 4353.084,2264.314 4796.584,2264.314 5240.083,2264.314 5683.583,2264.314 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g97"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline101"
+     points="4353.084,4354.256 4353.084,4005.932 4353.084,3657.609 4353.084,3309.285 4353.084,2960.961 4353.084,2612.637 4353.084,2264.314 4353.084,1915.990 4353.084,1567.666 4353.084,1219.342 4353.084,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g103"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline107"
+     points="1248.587,1915.990 1692.087,1915.990 2135.586,1915.990 2579.086,1915.990 3022.586,1915.990 3466.085,1915.990 3909.585,1915.990 4353.084,1915.990 4796.584,1915.990 5240.083,1915.990 5683.583,1915.990 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g109"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline113"
+     points="4796.584,4354.256 4796.584,4005.932 4796.584,3657.609 4796.584,3309.285 4796.584,2960.961 4796.584,2612.637 4796.584,2264.314 4796.584,1915.990 4796.584,1567.666 4796.584,1219.342 4796.584,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g115"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline119"
+     points="1248.587,1567.666 1692.087,1567.666 2135.586,1567.666 2579.086,1567.666 3022.586,1567.666 3466.085,1567.666 3909.585,1567.666 4353.084,1567.666 4796.584,1567.666 5240.083,1567.666 5683.583,1567.666 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g121"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline125"
+     points="5240.083,4354.256 5240.083,4005.932 5240.083,3657.609 5240.083,3309.285 5240.083,2960.961 5240.083,2612.637 5240.083,2264.314 5240.083,1915.990 5240.083,1567.666 5240.083,1219.342 5240.083,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g127"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline131"
+     points="1248.587,1219.342 1692.087,1219.342 2135.586,1219.342 2579.086,1219.342 3022.586,1219.342 3466.085,1219.342 3909.585,1219.342 4353.084,1219.342 4796.584,1219.342 5240.083,1219.342 5683.583,1219.342 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g133"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline137"
+     points="5683.583,4354.256 5683.583,4005.932 5683.583,3657.609 5683.583,3309.285 5683.583,2960.961 5683.583,2612.637 5683.583,2264.314 5683.583,1915.990 5683.583,1567.666 5683.583,1219.342 5683.583,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g139"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline143"
+     points="1248.587,871.019 1692.087,871.019 2135.586,871.019 2579.086,871.019 3022.586,871.019 3466.085,871.019 3909.585,871.019 4353.084,871.019 4796.584,871.019 5240.083,871.019 5683.583,871.019 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g145"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:none;stroke:#333333;stroke-width:41.31376648;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline149"
+     points="1026.837,4354.256 6012.522,4354.256 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <g
+     id="g151"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:#333333;fill-opacity:1;stroke:none;stroke-width:55.08502579;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     id="polyline155"
+     points="6127.083,4354.256 5897.961,4437.650 5897.961,4270.863 "
+     transform="matrix(1.0992068,0,0,1.0992068,-787.67906,588.08471)" />
+  <polyline
+     style="fill:none;stroke:#333333;stroke-width:41.31376648;stroke-miterlimit:4;stroke-dasharray:none"
+     id="polyline159"
+     points="3466.085,4576.006 3466.085,542.080 "
+     transform="matrix(1.2547034,0,0,1.2547034,-1326.6438,107.84299)" />
+  <g
+     id="g161"
+     transform="matrix(1.0269059,0,0,1.0269059,-901.70332,-275.63612)" />
+  <polyline
+     style="fill:#333333;fill-opacity:1;stroke:none;stroke-width:55.08502579;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     id="polyline165"
+     points="3466.085,427.519 3549.479,656.641 3382.691,656.641 "
+     transform="matrix(1.0992068,0,0,1.0992068,-800.02135,123.88445)" />
+  <text
+     x="455.28757"
+     y="5897.4497"
+     font-size="15.7pt"
+     id="text171"
+     style="font-size:21.57193184px;text-anchor:start;fill:#333333;stroke-width:74.51778412;stroke-miterlimit:4;stroke-dasharray:none;font-family:Helvetica">-1</text>
+  <text
+     x="5330.2637"
+     y="5897.4497"
+     font-size="15.7pt"
+     id="text177"
+     style="font-size:21.57193184px;text-anchor:start;fill:#333333;stroke-width:74.51778412;stroke-miterlimit:4;stroke-dasharray:none;font-family:Helvetica">1</text>
+  <polyline
+     id="polyline2569"
+     points="2145.103,4430.921 2138.981,4353.126 2120.763,4277.246 2090.901,4205.151 2050.127,4138.614 1999.447,4079.276 1940.108,4028.595 1873.572,3987.822 1801.476,3957.959 1725.597,3939.742 1647.802,3933.619 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2571"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2575"
+     points="2145.103,4430.921 2255.207,4430.921 2389.688,4430.921 2553.944,4430.921 2754.566,4430.921 2999.607,4430.921 3298.900,4430.921 3664.458,4430.921 4110.951,4430.921 4656.299,4430.921 5322.389,4430.921 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2577"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2581"
+     points="2255.207,4430.921 2247.729,4335.902 2225.478,4243.222 2189.004,4155.164 2139.203,4073.897 2077.302,4001.420 2004.826,3939.520 1923.558,3889.719 1835.500,3853.244 1742.821,3830.994 1647.802,3823.516 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2583"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2587"
+     points="2138.981,4353.126 2247.729,4335.902 2380.554,4314.864 2542.788,4289.169 2740.940,4257.785 2982.964,4219.452 3278.572,4172.632 3639.630,4115.446 4080.626,4045.599 4619.260,3960.288 5277.149,3856.089 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2589"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2593"
+     points="2389.688,4430.921 2380.554,4314.864 2353.378,4201.665 2308.827,4094.111 2248.000,3994.851 2172.395,3906.328 2083.872,3830.722 1984.611,3769.895 1877.057,3725.345 1763.858,3698.168 1647.802,3689.034 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2595"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2599"
+     points="2120.763,4277.246 2225.478,4243.222 2353.378,4201.665 2509.594,4150.907 2700.397,4088.912 2933.445,4013.190 3218.090,3920.703 3565.756,3807.740 3990.396,3669.766 4509.053,3501.244 5142.542,3295.411 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2601"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2605"
+     points="2553.944,4430.921 2542.788,4289.169 2509.594,4150.907 2455.180,4019.541 2380.886,3898.304 2288.541,3790.182 2180.419,3697.836 2059.182,3623.542 1927.815,3569.128 1789.554,3535.935 1647.802,3524.779 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2607"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2611"
+     points="2090.901,4205.151 2189.004,4155.164 2308.827,4094.111 2455.180,4019.541 2633.936,3928.460 2852.269,3817.214 3118.941,3681.338 3444.656,3515.378 3842.484,3312.674 4328.393,3065.091 4921.883,2762.693 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2613"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2617"
+     points="2754.566,4430.921 2740.940,4257.785 2700.397,4088.912 2633.936,3928.460 2543.193,3780.381 2430.402,3648.320 2298.342,3535.530 2150.262,3444.786 1989.811,3378.325 1820.938,3337.782 1647.802,3324.156 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2619"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2623"
+     points="2050.127,4138.614 2139.203,4073.897 2248.000,3994.851 2380.886,3898.304 2543.193,3780.381 2741.435,3636.350 2983.568,3460.429 3279.311,3245.560 3640.531,2983.118 4081.727,2662.570 4620.605,2271.053 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2625"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2629"
+     points="2999.607,4430.921 2982.964,4219.452 2933.445,4013.190 2852.269,3817.214 2741.435,3636.350 2603.672,3475.050 2442.373,3337.287 2261.508,3226.454 2065.533,3145.278 1859.271,3095.759 1647.802,3079.116 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2631"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2635"
+     points="1999.447,4079.276 2077.302,4001.420 2172.395,3906.328 2288.541,3790.182 2430.402,3648.320 2603.672,3475.050 2815.305,3263.418 3073.793,3004.929 3389.511,2689.211 3775.131,2303.592 4246.127,1832.595 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2637"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2641"
+     points="3298.900,4430.921 3278.572,4172.632 3218.090,3920.703 3118.941,3681.338 2983.568,3460.429 2815.305,3263.418 2618.293,3095.154 2397.385,2959.781 2158.019,2860.633 1906.091,2800.150 1647.802,2779.822 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2643"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2647"
+     points="1940.108,4028.595 2004.826,3939.520 2083.872,3830.722 2180.419,3697.836 2298.342,3535.530 2442.373,3337.287 2618.293,3095.154 2833.163,2799.412 3095.605,2438.191 3416.152,1996.995 3807.670,1458.117 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2649"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2653"
+     points="3664.458,4430.921 3639.630,4115.446 3565.756,3807.740 3444.656,3515.378 3279.311,3245.560 3073.793,3004.929 2833.163,2799.412 2563.345,2634.067 2270.983,2512.967 1963.276,2439.093 1647.802,2414.265 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2655"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2659"
+     points="1873.572,3987.822 1923.558,3889.719 1984.611,3769.895 2059.182,3623.542 2150.262,3444.786 2261.508,3226.454 2397.385,2959.781 2563.345,2634.067 2766.048,2236.239 3013.631,1750.330 3316.029,1156.840 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2661"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2665"
+     points="4110.951,4430.921 4080.626,4045.599 3990.396,3669.766 3842.484,3312.674 3640.531,2983.118 3389.511,2689.211 3095.605,2438.191 2766.048,2236.239 2408.957,2088.326 2033.123,1998.097 1647.802,1967.771 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2667"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2671"
+     points="1801.476,3957.959 1835.500,3853.244 1877.057,3725.345 1927.815,3569.128 1989.811,3378.325 2065.533,3145.278 2158.019,2860.633 2270.983,2512.967 2408.957,2088.326 2577.479,1569.670 2783.312,936.181 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2673"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2677"
+     points="4656.299,4430.921 4619.260,3960.288 4509.053,3501.244 4328.393,3065.091 4081.727,2662.570 3775.131,2303.592 3416.152,1996.995 3013.631,1750.330 2577.479,1569.670 2118.435,1459.463 1647.802,1422.423 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2679"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2683"
+     points="1725.597,3939.742 1742.821,3830.994 1763.858,3698.168 1789.554,3535.935 1820.938,3337.782 1859.271,3095.759 1906.091,2800.150 1963.276,2439.093 2033.123,1998.097 2118.435,1459.463 2222.634,801.574 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2685"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2689"
+     points="5322.389,4430.921 5277.149,3856.089 5142.542,3295.411 4921.883,2762.693 4620.605,2271.053 4246.127,1832.595 3807.670,1458.117 3316.029,1156.840 2783.312,936.181 2222.634,801.574 1647.802,756.334 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2691"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2695"
+     points="1647.802,3933.619 1647.802,3823.516 1647.802,3689.034 1647.802,3524.779 1647.802,3324.156 1647.802,3079.116 1647.802,2779.822 1647.802,2414.265 1647.802,1967.771 1647.802,1422.423 1647.802,756.334 "
+     style="fill:none;stroke:#0080cc;stroke-width:58.70018005;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6914.9532)" />
+  <g
+     id="g2697"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2701"
+     points="1464.073,4430.921 5568.993,4430.921 "
+     style="fill:none;stroke:#333333;stroke-width:41.31376648;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.1522349,0,0,1.1522349,-1121.827,6679.9905)" />
+  <g
+     id="g2703"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2707"
+     points="5689.847,4430.921 5448.139,4518.895 5448.139,4342.946 "
+     style="fill:#333333;fill-opacity:1;stroke:none;stroke-width:55.08502579;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     transform="matrix(1.0992068,0,0,1.0992068,-796.10408,6907.6246)" />
+  <polyline
+     id="polyline2711"
+     points="1647.802,4614.650 1647.802,509.729 "
+     style="fill:none;stroke:#333333;stroke-width:41.31376648;stroke-miterlimit:4;stroke-dasharray:none"
+     transform="matrix(1.1981921,0,0,1.1981921,-1017.8435,6749.2802)" />
+  <g
+     id="g2713"
+     transform="matrix(1.0269059,0,0,1.0269059,-905.72648,5126.5496)" />
+  <polyline
+     id="polyline2717"
+     points="1647.802,388.875 1735.777,630.584 1559.827,630.584 "
+     style="fill:#333333;fill-opacity:1;stroke:none;stroke-width:55.08502579;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+     transform="matrix(1.0992068,0,0,1.0992068,-854.73508,6849.5145)" />
+  <text
+     style="font-size:37.3730278px;text-anchor:start;fill:#333333;stroke-width:74.51778412;stroke-miterlimit:4;stroke-dasharray:none;font-family:Helvetica"
+     x="912.10883"
+     y="12327.581"
+     font-size="27.2pt"
+     id="text2723">e<tspan
+   baseline-shift="super"
+   id="tspan2725"
+   style="stroke-width:74.51778412;stroke-miterlimit:4;stroke-dasharray:none">-1</tspan>
+</text>
+  <text
+     style="font-size:37.3730278px;text-anchor:start;fill:#333333;stroke-width:74.51778412;stroke-miterlimit:4;stroke-dasharray:none;font-family:Helvetica"
+     x="4951.2383"
+     y="12327.581"
+     font-size="27.2pt"
+     id="text2731">e</text>
+  <text
+     xml:space="preserve"
+     style="font-size:9.75066376px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+     x="4990.0527"
+     y="12057.616"
+     id="text3237"><tspan
+       sodipodi:role="line"
+       id="tspan3239"
+       x="4990.0527"
+       y="12057.616">e</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="4781.9307"
+     y="12357.1"
+     id="text3241"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3243"
+       x="4781.9307"
+       y="12357.1">e</tspan></text>
+  <g
+     id="g3253"
+     transform="matrix(1.0347398,0,0,1.0347398,248.22474,1498.0484)">
+    <text
+       sodipodi:linespacing="125%"
+       id="text3245"
+       y="10604.659"
+       x="1042.8064"
+       style="font-size:601.33532715px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       xml:space="preserve"><tspan
+         y="10604.659"
+         x="1042.8064"
+         id="tspan3247"
+         sodipodi:role="line">e</tspan></text>
+    <text
+       sodipodi:linespacing="100%"
+       id="text3249"
+       y="10321.346"
+       x="1352.5258"
+       style="font-size:443.6656189px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:100%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       xml:space="preserve"><tspan
+         y="10321.346"
+         x="1352.5258"
+         id="tspan3251"
+         sodipodi:role="line">-1</tspan></text>
+  </g>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="5241.3608"
+     y="5942.8594"
+     id="text3259"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3261"
+       x="5241.3608"
+       y="5942.8594">1</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="161.19064"
+     y="5950.0693"
+     id="text3263"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3265"
+       x="161.19064"
+       y="5950.0693">-1</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:58.26446152;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;font-family:Arial"
+     x="461.18033"
+     y="7873.9287"
+     id="text3271"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3273"
+       x="461.18033"
+       y="7873.9287">e</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="2577.0569"
+     y="5930.751"
+     id="text3275"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3277"
+       x="2577.0569"
+       y="5930.751">0</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="5633.394"
+     y="12009.683"
+     id="text3283"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3285"
+       x="5633.394"
+       y="12009.683">Re</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="5996.2515"
+     y="5656.7139"
+     id="text3287"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3289"
+       x="5996.2515"
+       y="5656.7139">Re</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="2706.8467"
+     y="507.26141"
+     id="text3291"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3293"
+       x="2706.8467"
+       y="507.26141">Im</tspan></text>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="690.37598"
+     y="7096.0488"
+     id="text3295"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan3297"
+       x="690.37598"
+       y="7096.0488">Im</tspan></text>
+  <g
+     id="g3802"
+     transform="matrix(1.0347398,0,0,1.0347398,3740.6564,-3554.0455)">
+    <text
+       sodipodi:linespacing="125%"
+       id="text3804"
+       y="10604.659"
+       x="1042.8064"
+       style="font-size:601.33532715px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       xml:space="preserve"><tspan
+         y="10604.659"
+         x="1042.8064"
+         id="tspan3806"
+         sodipodi:role="line">e</tspan></text>
+    <text
+       sodipodi:linespacing="100%"
+       id="text3808"
+       y="10342.786"
+       x="1416.8473"
+       style="font-size:443.66564941px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:100%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       xml:space="preserve"><tspan
+         y="10342.786"
+         x="1416.8473"
+         id="tspan3810"
+         sodipodi:role="line">z</tspan></text>
+  </g>
+  <g
+     id="g4116"
+     transform="matrix(6.8324782,0,0,6.8324782,-4873.2133,1940.9444)">
+    <g
+       transform="matrix(1.508625,0,0,1.3873332,1067.2245,35.816085)"
+       style="stroke:#c44b7a;stroke-opacity:1"
+       id="g3451">
+      <path
+         style="fill:none;fill-rule:evenodd;stroke:#dd0f23;stroke-width:8.76191711;stroke-linecap:butt;stroke-linejoin:miter;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+         d="M 152.98896,636.22633 C 214.67352,585.48673 236.00102,497.70795 229.03642,405.24007"
+         id="path2548"
+         sodipodi:nodetypes="cs" />
+      <g
+         style="fill:#dd0f23;fill-opacity:1;stroke:#dd0f23;stroke-opacity:1"
+         id="g2474"
+         transform="matrix(0.6932994,0.7832053,-0.669362,0.6862145,421.36944,141.95659)">
+        <path
+           style="fill:#dd0f23;fill-opacity:1;fill-rule:evenodd;stroke:#dd0f23;stroke-width:2.7380991;marker-start:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+           d="M 147.80099,533.86428 L 130.222,520.9745 L 153.66249,571.95024 L 160.69077,516.28529 L 147.80099,533.86428 z "
+           id="path2480" />
+      </g>
+    </g>
+  </g>
+  <text
+     xml:space="preserve"
+     style="font-size:622.22564697px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+     x="482.7193"
+     y="12388.229"
+     id="text4297"
+     sodipodi:linespacing="125%"><tspan
+       sodipodi:role="line"
+       id="tspan4299"
+       x="482.7193"
+       y="12388.229">0</tspan></text>
+  <g
+     id="g4315"
+     transform="matrix(1.2861288,0,0,1.2861288,-1008.0727,-129.56594)">
+    <g
+       id="g4309">
+      <g
+         id="g2321"
+         transform="matrix(0.7632217,0,0,0.7632217,943.23244,349.81263)">
+        <text
+           xml:space="preserve"
+           style="font-size:634.23706055px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           x="2983.8479"
+           y="966.69348"
+           id="text3267"
+           sodipodi:linespacing="125%"><tspan
+             sodipodi:role="line"
+             id="tspan3269"
+             x="2983.8479"
+             y="966.69348"> π</tspan></text>
+        <text
+           inkscape:transform-center-y="2393.0769"
+           inkscape:transform-center-x="1829.191"
+           sodipodi:linespacing="125%"
+           id="text4301"
+           y="1406.8611"
+           x="3469.8533"
+           style="font-size:634.23706055px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           xml:space="preserve"><tspan
+             y="1406.8611"
+             x="3469.8533"
+             id="tspan4303"
+             sodipodi:role="line">2</tspan></text>
+        <text
+           transform="matrix(1.0627101,0.3175972,-0.4127987,0.8176231,0,0)"
+           inkscape:transform-center-y="2837.1193"
+           inkscape:transform-center-x="2604.9446"
+           sodipodi:linespacing="125%"
+           id="text4305"
+           y="199.74231"
+           x="3135.3281"
+           style="font-size:693.38433838px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+           xml:space="preserve"><tspan
+             y="199.74231"
+             x="3135.3281"
+             id="tspan4307"
+             sodipodi:role="line">/</tspan></text>
+      </g>
+    </g>
+  </g>
+  <g
+     id="g2320"
+     transform="matrix(1.0347398,0,0,1.0347398,-912.89501,401.27095)">
+    <text
+       sodipodi:linespacing="125%"
+       id="text2322"
+       y="10604.659"
+       x="1042.8064"
+       style="font-size:601.33532715px;font-style:italic;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:125%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       xml:space="preserve"><tspan
+         y="10604.659"
+         x="1042.8064"
+         id="tspan2324"
+         sodipodi:role="line">e</tspan></text>
+    <text
+       sodipodi:linespacing="100%"
+       id="text2326"
+       y="10321.346"
+       x="1352.5258"
+       style="font-size:443.6656189px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:start;line-height:100%;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Arial"
+       xml:space="preserve"><tspan
+         y="10321.346"
+         x="1352.5258"
+         id="tspan2328"
+         sodipodi:role="line">-1</tspan></text>
+  </g>
+</svg>

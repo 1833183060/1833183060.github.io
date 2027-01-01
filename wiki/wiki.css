@@ -43,6 +43,11 @@ img{display:block;width:100%;object-fit:contain}
 .cover,.side{float:right;width:224px;margin:0 0 22px 32px}
 .cover img{height:342px}
 .side img{height:166px}
+.illustration{max-width:380px;margin:26px auto}
+.illustration img{max-height:360px}
+.meta a{white-space:nowrap}
+.meta span{overflow-wrap:anywhere}
+.reading{min-width:0}
 figcaption{font-size:14px;line-height:1.65;color:var(--muted);margin:10px auto 0}
 .cover figcaption{text-align:left}
 .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:32px 0}
@@ -57,6 +62,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
 .entry img{width:62px;height:96px}
 .entry span:last-child{margin-left:auto}
 .entry small{display:block;font:italic 18px Georgia,serif;color:var(--muted);margin-top:6px}
+.index h2{font-size:22px;margin-top:34px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px 24px}
+.directory a{font-weight:600;padding-block:6px}
+.directory small{display:block;color:var(--muted);font:italic 16px/1.45 Georgia,serif}
 @media(max-width:900px){
   main{display:block;padding-top:20px}
   aside{position:static;max-height:none;border-bottom:1px solid var(--line);margin-bottom:22px}
