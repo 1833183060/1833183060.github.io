@@ -17,10 +17,17 @@ summary{font-weight:650;cursor:pointer;padding-bottom:11px}
 aside nav{border-left:1px solid var(--line);font-size:15px}
 aside a{display:block;line-height:1.5;padding:5px 5px 5px 15px;margin-left:-1px;border-left:2px solid transparent}
 aside .level3{font-size:14px;color:var(--muted);padding:3px 4px 3px 30px}
+aside .level4{font-size:13px;color:var(--muted);padding:3px 4px 3px 44px}
 aside a[aria-current]{color:var(--teal);font-weight:650;border-color:currentColor;background:#e6f2ee}
 .meta,footer{justify-content:space-between;color:var(--muted)}
 .meta span{font:italic 21px Georgia,serif;color:var(--teal)}
 article{font-size:17px;line-height:1.92;overflow-wrap:anywhere}
+article table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+article th,article td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+article th{color:var(--teal);background:#e6f2ee;white-space:nowrap}
+article tbody tr:nth-child(even){background:#f2f5f0}
+article td:last-child,article th:last-child{text-align:center}
+article td .katex{white-space:nowrap}
 article a,.meta a{color:var(--teal);text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px;text-decoration-color:#afceca}
 article a:hover,.meta a:hover{color:var(--rust);text-decoration-color:currentColor}
 h1,h2,h3{font-family:var(--serif);line-height:1.42;clear:both;text-wrap:pretty}
