@@ -52,6 +52,8 @@ img{display:block;width:100%;object-fit:contain}
 .side img{height:166px}
 .illustration{max-width:380px;margin:26px auto}
 .illustration img{max-height:360px}
+.illustration video{display:block;width:100%;max-height:440px;background:#111}
+.illustration figcaption a{display:inline;cursor:pointer}
 .meta a{white-space:nowrap}
 .meta span{overflow-wrap:anywhere}
 .reading{min-width:0}
