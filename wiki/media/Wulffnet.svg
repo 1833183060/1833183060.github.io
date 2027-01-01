@@ -1,0 +1,36 @@
+<?xml version = "1.0"?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="-90 -90 180 180">
+	<defs>
+		<g id="c">
+			<circle r="15" cy="88"/>
+			<circle r="32" cy="93"/>
+			<circle r="49" cy="99"/>
+			<circle r="74" cy="115"/>
+			<circle r="105" cy="137"/>
+			<circle r="150" cy="174"/>
+			<circle r="230" cy="246"/>
+			<circle r="480" cy="488"/>
+		</g>
+		<clipPath id="clip">
+			<circle r="86"/>
+		</clipPath>
+	</defs>
+	<rect fill="#fff" x="-90" y="-90" width="180" height="180"/>
+	<g stroke="#000" stroke-width="0.25" fill="none">
+		<circle r="86"/>
+		<path d="m0,-86 A87.2,87.2 0 0 0 0,86 A87.2,87.2 180 0 0 0,-86"/>
+		<path d="m0,-86 A91.2,91.2 0 0 0 0,86 A91.2,91.2 180 0 0 0,-86"/>
+		<path d="m0,-86 A99,99 0 0 0 0,86 A99,99 180 0 0 0,-86"/>
+		<path d="m0,-86 A112,112 0 0 0 0,86 A112,112 180 0 0 0,-86"/>
+		<path d="m0,-86 A132,132 0 0 0 0,86 A132,132 180 0 0 0,-86"/>
+		<path d="m0,-86 A172,172 0 0 0 0,86 A172,172 180 0 0 0,-86"/>
+		<path d="m0,-86 A245,245 0 0 0 0,86 A245,245 180 0 0 0,-86"/>
+		<path d="m0,-86 A470,470 0 0 0 0,86 A470,470 180 0 0 0,-86"/>
+		
+		<use xlink:href="#c" clip-path="url(#clip)"/>
+		<use xlink:href="#c" transform="rotate(180)" clip-path="url(#clip)"/>
+		
+		<path d="m-86,0 H86"/>
+		<path d="m0,-86 V86"/>
+	</g>
+</svg>
