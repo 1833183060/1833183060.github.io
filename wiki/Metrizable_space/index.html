@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可度量化空间 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Metrizable_space/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E6%80%A7%E8%B4%A8">性质</a>
+<a class="level2" href="#%E5%BA%A6%E9%87%8F%E5%8C%96%E5%AE%9A%E7%90%86">度量化定理</a>
+<a class="level2" href="#%E4%BE%8B%E5%AD%90">例子</a>
+<a class="level3" href="#%E5%B1%80%E9%83%A8%E5%8F%AF%E5%BA%A6%E9%87%8F%E5%8C%96%E5%8D%B4%E4%B8%8D%E5%8F%AF%E5%BA%A6%E9%87%8F%E5%8C%96">局部可度量化却不可度量化</a>
+<a class="level2" href="#%E5%8F%82%E8%A7%81">参见</a>
+<a class="level2" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Metrizable space</span><a href="https://en.wikipedia.org/wiki/Metrizable_space">英文原文 ↗</a></div>
+<article><h1>可度量化空间</h1><p>在拓扑学及相关数学领域中，<strong>可度量化空间</strong>是与某个度量空间同胚的拓扑空间。换句话说，如果存在一个度量 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>:</mo><mi>X</mi><mo>×</mo><mi>X</mi><mo>→</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d:X\times X\to[0,\infty)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">∞</span><span class="mclose">)</span></span></span></span>，使 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal">d</span></span></span></span> 诱导的拓扑恰好是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>，就称拓扑空间 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>τ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X,\tau)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mclose">)</span></span></span></span> 可度量化。[1][2] 给出拓扑空间可度量化的充分条件的定理称为度量化定理。</p>
+<h2 id="性质">性质</h2>
+<p>可度量化空间具有度量空间的一切拓扑性质。例如，它们是豪斯多夫空间、仿紧空间，因而也是正规空间和吉洪诺夫空间，并且满足第一可数性。</p>
+<p>度量本身的某些性质却未必随之保留，例如完备性。其他与度量相关的结构也有类似情形。比如，给一个可度量化空间选取不同的相容度量，即使所得度量空间同胚，压缩映射的集合也可能不同。</p>
+<h2 id="度量化定理">度量化定理</h2>
+<p>较早得到广泛承认的结果之一是<strong>乌雷松度量化定理</strong>。它断言，每个满足第二可数公理的正则豪斯多夫空间都可度量化。例如，每个第二可数的豪斯多夫流形都可度量化。</p>
+<p>从历史上说，上述形式的定理实际上由吉洪诺夫于 1926 年证明。乌雷松身后于 1925 年发表的论文证明的是，每个第二可数的正规豪斯多夫空间都可度量化。</p>
+<p>逆命题不成立。度量空间未必第二可数，例如赋予离散度量的不可数集合。[3] 下面的永田–斯米尔诺夫度量化定理则给出了充要条件。</p>
+<p>乌雷松定理有一些直接的推论。例如，紧豪斯多夫空间可度量化，当且仅当它第二可数。</p>
+<p>乌雷松定理还可以改述为，一个拓扑空间可分且可度量化，当且仅当它正则、豪斯多夫且第二可数。<strong>永田–斯米尔诺夫度量化定理</strong>将这个结果推广到不可分的情形。一个拓扑空间可度量化，当且仅当它正则、豪斯多夫且有一组 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> 局部有限基。所谓 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> 局部有限基，就是一组可以写成可数多个局部有限开集族之并的拓扑基。与此密切相关的结果还有宾度量化定理。</p>
+<p>可分且可度量化的空间也恰好是与希尔伯特立方体 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><msup><mo stretchy="false">]</mo><mi mathvariant="double-struck">N</mi></msup></mrow><annotation encoding="application/x-tex">[0,1]^{\mathbb N}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0952229999999998em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.845223em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathbb mtight">N</span></span></span></span></span></span></span></span></span></span></span></span> 的某个子空间同胚的空间。这里每个单位闭区间都取从实直线继承的子空间拓扑，可数无穷多个区间的积则取乘积拓扑。</p>
+<p>若每一点都有可度量化的邻域，就称空间<strong>局部可度量化</strong>。斯米尔诺夫证明，局部可度量化空间可度量化，当且仅当它豪斯多夫且仿紧。特别地，在要求流形具有豪斯多夫性质的约定下，流形可度量化当且仅当它仿紧。</p>
+<h2 id="例子">例子</h2>
+<p>设 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">H</mi></mrow><annotation encoding="application/x-tex">\mathcal H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathcal" style="margin-right:0.00965em;">H</span></span></span></span> 为可分希尔伯特空间。赋予强算子拓扑后，其酉算子群 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">U</mi><mo stretchy="false">(</mo><mi mathvariant="script">H</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb U(\mathcal H)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbb">U</span><span class="mopen">(</span><span class="mord mathcal" style="margin-right:0.00965em;">H</span><span class="mclose">)</span></span></span></span> 可度量化，见文献 [4] 的命题 II.1。</p>
+<p>非正规空间不可能可度量化。重要的反例包括以下两类。</p>
+<ul>
+<li>代数几何中常见的带扎里斯基拓扑的代数簇和环谱。例如，仿射直线上的扎里斯基拓扑不能由度量诱导。</li>
+<li>所有从实直线 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68889em;vertical-align:0em;"></span><span class="mord mathbb">R</span></span></span></span> 到自身的函数组成的拓扑向量空间，取逐点收敛拓扑。</li>
+</ul>
+<blockquote>
+<p><strong>译注</strong>　用扎里斯基拓扑举例时需要限定对象。例如，域的谱只有一个点，当然可以度量化。</p>
+</blockquote>
+<p>带下限拓扑的实直线不可度量化。通常的距离函数诱导的是实直线的通常拓扑，不能给出下限拓扑。这个空间具有豪斯多夫性、仿紧性和第一可数性。</p>
+<h3 id="局部可度量化却不可度量化">局部可度量化却不可度量化</h3>
+<p>双原点直线（又称虫眼直线）是一个非豪斯多夫流形。这里采用允许流形不具豪斯多夫性的约定。每一点附近都有同胚于欧氏开集的邻域，因而它局部可度量化，也局部豪斯多夫。整个空间却既不豪斯多夫，也不可度量化。它还是局部正则的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:-0.13889em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 空间，但不是半正则空间。</p>
+<p>长直线也局部可度量化而整体不可度量化。从某种意义上说，它实在太长了。</p>
+<h2 id="参见">参见</h2>
+<ul>
+<li>阿波罗尼斯度量</li>
+<li>宾度量化定理，给出可度量化的判别条件。</li>
+<li>可度量化拓扑向量空间，其拓扑可以由度量定义。</li>
+<li>摩尔空间</li>
+<li>永田–斯米尔诺夫度量化定理，给出可度量化的判别条件。</li>
+<li>一致可化性，即一个拓扑空间可以由一致结构诱导其拓扑，等价地，可以用一族伪度量定义这个拓扑。</li>
+</ul>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>[1] Jonathan Simon，<a href="http://homepage.math.uiowa.edu/~jsimon/COURSES/M132Fall07/MetrizationTheorem_v5.pdf">Metrization Theorems</a>（PDF），原条目于 2016 年 6 月 16 日查阅。</li>
+<li>[2] James Munkres（1999），<em>Topology</em>，第 2 版，Pearson，第 119 页。</li>
+<li>[3] Mitya Boyarchenko（2010 年秋），<a href="https://web.archive.org/web/20110925003841/http://www.math.lsa.umich.edu/~mityab/teaching/m395f10/10_counterexamples.pdf">Math 395 – Honors Analysis I，10. Some counterexamples in topology</a>（PDF），2011 年 9 月 25 日存档，原条目于 2012 年 8 月 8 日查阅。</li>
+<li>[4] Karl-Hermann Neeb，On a theorem of S. Banach，<em>J. Lie Theory</em> 第 7 卷（1997）第 2 期，第 293–300 页。</li>
+</ul>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Metrizable_space">Metrizable space</a>（<a href="https://en.wikipedia.org/w/index.php?title=Metrizable_space&oldid=1392117984">原文版本 1392117984</a>，<a href="https://en.wikipedia.org/w/index.php?title=Metrizable_space&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了部分术语、公式排版和条件说明。原文及非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。书目沿用原条目。</p>
+<p>原条目还收录了 PlanetMath 的《Metrizable》中的材料，采用知识共享署名–相同方式共享许可。</p>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
