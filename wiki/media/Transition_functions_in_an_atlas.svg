@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 595 375" style="enable-background:new 0 0 595 375;" width="595" height="375" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#fff;stroke:#000;stroke-width:2;}
+	.st1{clip-path:url(#XMLID_7_);fill:#724695;stroke:#000;}
+	.st2{clip-path:url(#XMLID_8_);fill:#724695;stroke:#000;}
+	.st3{clip-path:url(#XMLID_9_);fill:#724695;stroke:#000;}
+	.st4{fill:none;stroke:#000;stroke-width:2;}
+</style>
+<path class="st0" d="M222.7,130.9c-47.3-5.5-121,1.1-129.8,2.8s-146,24.4-59.7,149.7C73.5,342,165.7,360.8,216,368.5
+	c21.5,3.3,58.6-19.9,61.3-62.4c0.8-11.9,9.2-99.8-9.4-141.4C262.3,151.9,255.8,134.8,222.7,130.9z"/>
+<g>
+	<defs>
+		<circle id="XMLID_4_" cx="127" cy="215" r="51"/>
+	</defs>
+	<use xlink:href="#XMLID_4_"  style="overflow:visible;fill:#E0A39A;"/>
+	<clipPath id="XMLID_6_">
+		<use xlink:href="#XMLID_4_"  style="overflow:visible;"/>
+	</clipPath>
+	<use xlink:href="#XMLID_4_"  style="overflow:visible;fill:none;stroke:#000;"/>
+</g>
+<g>
+	<defs>
+		<circle id="XMLID_1_" cx="417" cy="55" r="51"/>
+	</defs>
+	<use xlink:href="#XMLID_1_"  style="overflow:visible;fill:#fff;"/>
+	<clipPath id="XMLID_7_">
+		<use xlink:href="#XMLID_1_"  style="overflow:visible;"/>
+	</clipPath>
+	<circle class="st1" cx="480" cy="81" r="51"/>
+	<use xlink:href="#XMLID_1_"  style="overflow:visible;fill:none;stroke:#000;"/>
+</g>
+<g>
+	<defs>
+		<circle id="XMLID_2_" cx="536" cy="281" r="51"/>
+	</defs>
+	<use xlink:href="#XMLID_2_"  style="overflow:visible;fill:#fff;"/>
+	<clipPath id="XMLID_8_">
+		<use xlink:href="#XMLID_2_"  style="overflow:visible;"/>
+	</clipPath>
+	<circle class="st2" cx="472" cy="256" r="51"/>
+	<use xlink:href="#XMLID_2_"  style="overflow:visible;fill:none;stroke:#000;"/>
+</g>
+<g>
+	<defs>
+		<circle id="XMLID_3_" cx="191" cy="240" r="51"/>
+	</defs>
+	<use xlink:href="#XMLID_3_"  style="overflow:visible;fill:#1D71B8;"/>
+	<clipPath id="XMLID_9_">
+		<use xlink:href="#XMLID_3_"  style="overflow:visible;"/>
+	</clipPath>
+	<circle class="st3" cx="127" cy="215" r="51"/>
+	<use xlink:href="#XMLID_3_"  style="overflow:visible;fill:none;stroke:#000;"/>
+</g>
+<g>
+	<g>
+		<path class="st4" d="M160.2,153.6c23-34.5,86.9-86.2,167.6-91.8"/>
+		<g>
+			<polygon points="324.8,66.6 342,61.3 324.5,57.4 			"/>
+		</g>
+	</g>
+</g>
+<g>
+	<g>
+		<path class="st4" d="M465.4,90.2c24.3,24.3,59.7,54.9,56.1,116.5"/>
+		<g>
+			<polygon points="517.1,203.1 520,220.8 526.3,204 			"/>
+		</g>
+	</g>
+</g>
+<g>
+	<g>
+		<path class="st4" d="M242.9,287.1c93.8,53.7,153.9,42.3,216.5,28.1"/>
+		<g>
+			<polygon points="457.4,320.5 473.3,312.2 455.4,311.4 			"/>
+		</g>
+	</g>
+</g>
+</svg>

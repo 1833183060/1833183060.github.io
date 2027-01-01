@@ -1,0 +1,1238 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?><svg width="312.30165866999806" height="328.90408965100045" viewBox="143.7962490452852 66.59975932710682 312.30165866999806 328.90408965100045" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+<desc>Produced by GNUPLOT 4.4 patchlevel 2 </desc>
+
+<defs>
+
+	<circle id="gpDot" r="0.5" stroke-width="0.5"/>
+	<path id="gpPt0" stroke-width="0.222" stroke="currentColor" d="M-1,0 h2 M0,-1 v2"/>
+	<path id="gpPt1" stroke-width="0.222" stroke="currentColor" d="M-1,-1 L1,1 M1,-1 L-1,1"/>
+	<path id="gpPt2" stroke-width="0.222" stroke="currentColor" d="M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1"/>
+	<rect id="gpPt3" stroke-width="0.222" stroke="currentColor" x="-1" y="-1" width="2" height="2"/>
+	<rect id="gpPt4" stroke-width="0.222" stroke="currentColor" fill="currentColor" x="-1" y="-1" width="2" height="2"/>
+	<circle id="gpPt5" stroke-width="0.222" stroke="currentColor" cx="0" cy="0" r="1"/>
+	<use xlink:href="#gpPt5" id="gpPt6" fill="currentColor" stroke="none"/>
+	<path id="gpPt7" stroke-width="0.222" stroke="currentColor" d="M0,-1.33 L-1.33,0.67 L1.33,0.67 z"/>
+	<use xlink:href="#gpPt7" id="gpPt8" fill="currentColor" stroke="none"/>
+	<use xlink:href="#gpPt7" id="gpPt9" stroke="currentColor" transform="rotate(180)"/>
+	<use xlink:href="#gpPt9" id="gpPt10" fill="currentColor" stroke="none"/>
+	<use xlink:href="#gpPt3" id="gpPt11" stroke="currentColor" transform="rotate(45)"/>
+	<use xlink:href="#gpPt11" id="gpPt12" fill="currentColor" stroke="none"/>
+</defs>
+<g style="fill:none; color:white; stroke:currentColor; stroke-width:1.00; stroke-linecap:butt; stroke-linejoin:miter">
+</g>
+<g style="fill:none; color:black; stroke:currentColor; stroke-width:1.00; stroke-linecap:butt; stroke-linejoin:miter">
+</g>
+	<a xlink:title="Plot #1">
+<g style="fill:none; color:red; stroke:currentColor; stroke-width:1.00; stroke-linecap:butt; stroke-linejoin:miter">
+</g>
+	</a>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="328.6,214.9 333.0,218.2 300.3,216.3 300.3,213.3 "/>
+	</g>
+<g style="fill:none; color:black; stroke:currentColor; stroke-width:1.00; stroke-linecap:butt; stroke-linejoin:miter">
+	<path d="M328.6,214.9 L300.3,213.3 L300.3,216.3 L333.0,218.2 L328.6,214.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="300.3,213.3 300.3,216.3 267.7,218.3 272.0,215.0 "/>
+	</g>
+	<path d="M300.3,213.3 L272.0,215.0 L267.7,218.3 L300.3,216.3 L300.3,213.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="355.6,219.9 364.2,224.0 333.0,218.2 328.6,214.9 "/>
+	</g>
+	<path d="M355.6,219.9 L328.6,214.9 L333.0,218.2 L364.2,224.0 L355.6,219.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="272.0,215.0 267.7,218.3 236.4,224.2 244.9,220.1 "/>
+	</g>
+	<path d="M272.0,215.0 L244.9,220.1 L236.4,224.2 L267.7,218.3 L272.0,215.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="380.2,228.0 392.5,233.3 364.2,224.0 355.6,219.9 "/>
+	</g>
+	<path d="M380.2,228.0 L355.6,219.9 L364.2,224.0 L392.5,233.3 L380.2,228.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="244.9,220.1 236.4,224.2 208.0,233.6 220.2,228.2 "/>
+	</g>
+	<path d="M244.9,220.1 L220.2,228.2 L208.0,233.6 L236.4,224.2 L244.9,220.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="401.3,238.8 416.9,245.8 392.5,233.3 380.2,228.0 "/>
+	</g>
+	<path d="M401.3,238.8 L380.2,228.0 L392.5,233.3 L416.9,245.8 L401.3,238.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="220.2,228.2 208.0,233.6 183.5,246.1 199.0,239.1 "/>
+	</g>
+	<path d="M220.2,228.2 L199.0,239.1 L183.5,246.1 L208.0,233.6 L220.2,228.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="325.3,208.6 328.6,214.9 300.3,213.3 300.2,207.1 "/>
+	</g>
+	<path d="M325.3,208.6 L300.2,207.1 L300.3,213.3 L328.6,214.9 L325.3,208.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="300.2,207.1 300.3,213.3 272.0,215.0 275.2,208.7 "/>
+	</g>
+	<path d="M300.2,207.1 L275.2,208.7 L272.0,215.0 L300.3,213.3 L300.2,207.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="349.3,213.0 355.6,219.9 328.6,214.9 325.3,208.6 "/>
+	</g>
+	<path d="M349.3,213.0 L325.3,208.6 L328.6,214.9 L355.6,219.9 L349.3,213.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="275.2,208.7 272.0,215.0 244.9,220.1 251.1,213.2 "/>
+	</g>
+	<path d="M275.2,208.7 L251.1,213.2 L244.9,220.1 L272.0,215.0 L275.2,208.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="418.0,252.0 436.1,260.9 416.9,245.8 401.3,238.8 "/>
+	</g>
+	<path d="M418.0,252.0 L401.3,238.8 L416.9,245.8 L436.1,260.9 L418.0,252.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="199.0,239.1 183.5,246.1 164.2,261.3 182.3,252.3 "/>
+	</g>
+	<path d="M199.0,239.1 L182.3,252.3 L164.2,261.3 L183.5,246.1 L199.0,239.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="371.1,220.2 380.2,228.0 355.6,219.9 349.3,213.0 "/>
+	</g>
+	<path d="M371.1,220.2 L349.3,213.0 L355.6,219.9 L380.2,228.0 L371.1,220.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="251.1,213.2 244.9,220.1 220.2,228.2 229.3,220.4 "/>
+	</g>
+	<path d="M251.1,213.2 L229.3,220.4 L220.2,228.2 L244.9,220.1 L251.1,213.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="389.8,229.8 401.3,238.8 380.2,228.0 371.1,220.2 "/>
+	</g>
+	<path d="M389.8,229.8 L371.1,220.2 L380.2,228.0 L401.3,238.8 L389.8,229.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="229.3,220.4 220.2,228.2 199.0,239.1 210.5,230.0 "/>
+	</g>
+	<path d="M229.3,220.4 L210.5,230.0 L199.0,239.1 L220.2,228.2 L229.3,220.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="429.5,266.8 449.4,278.0 436.1,260.9 418.0,252.0 "/>
+	</g>
+	<path d="M429.5,266.8 L418.0,252.0 L436.1,260.9 L449.4,278.0 L429.5,266.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="182.3,252.3 164.2,261.3 150.7,278.4 170.6,267.1 "/>
+	</g>
+	<path d="M182.3,252.3 L170.6,267.1 L150.7,278.4 L164.2,261.3 L182.3,252.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="323.1,199.6 325.3,208.6 300.2,207.1 300.2,198.2 "/>
+	</g>
+	<path d="M323.1,199.6 L300.2,198.2 L300.2,207.1 L325.3,208.6 L323.1,199.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="300.2,198.2 300.2,207.1 275.2,208.7 277.3,199.6 "/>
+	</g>
+	<path d="M300.2,198.2 L277.3,199.6 L275.2,208.7 L300.2,207.1 L300.2,198.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="344.9,203.6 349.3,213.0 325.3,208.6 323.1,199.6 "/>
+	</g>
+	<path d="M344.9,203.6 L323.1,199.6 L325.3,208.6 L349.3,213.0 L344.9,203.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="277.3,199.6 275.2,208.7 251.1,213.2 255.4,203.7 "/>
+	</g>
+	<path d="M277.3,199.6 L255.4,203.7 L251.1,213.2 L275.2,208.7 L277.3,199.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="404.6,241.4 418.0,252.0 401.3,238.8 389.8,229.8 "/>
+	</g>
+	<path d="M404.6,241.4 L389.8,229.8 L401.3,238.8 L418.0,252.0 L404.6,241.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="210.5,230.0 199.0,239.1 182.3,252.3 195.6,241.7 "/>
+	</g>
+	<path d="M210.5,230.0 L195.6,241.7 L182.3,252.3 L199.0,239.1 L210.5,230.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="364.8,210.1 371.1,220.2 349.3,213.0 344.9,203.6 "/>
+	</g>
+	<path d="M364.8,210.1 L344.9,203.6 L349.3,213.0 L371.1,220.2 L364.8,210.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="435.3,282.7 456.1,296.4 449.4,278.0 429.5,266.8 "/>
+	</g>
+	<path d="M435.3,282.7 L429.5,266.8 L449.4,278.0 L456.1,296.4 L435.3,282.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="255.4,203.7 251.1,213.2 229.3,220.4 235.5,210.3 "/>
+	</g>
+	<path d="M255.4,203.7 L235.5,210.3 L229.3,220.4 L251.1,213.2 L255.4,203.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="170.6,267.1 150.7,278.4 143.8,296.8 164.6,283.0 "/>
+	</g>
+	<path d="M170.6,267.1 L164.6,283.0 L143.8,296.8 L150.7,278.4 L170.6,267.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="414.8,254.6 429.5,266.8 418.0,252.0 404.6,241.4 "/>
+	</g>
+	<path d="M414.8,254.6 L404.6,241.4 L418.0,252.0 L429.5,266.8 L414.8,254.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="195.6,241.7 182.3,252.3 170.6,267.1 185.3,254.9 "/>
+	</g>
+	<path d="M195.6,241.7 L185.3,254.9 L170.6,267.1 L182.3,252.3 L195.6,241.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="381.9,218.9 389.8,229.8 371.1,220.2 364.8,210.1 "/>
+	</g>
+	<path d="M381.9,218.9 L364.8,210.1 L371.1,220.2 L389.8,229.8 L381.9,218.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="235.5,210.3 229.3,220.4 210.5,230.0 218.4,219.1 "/>
+	</g>
+	<path d="M235.5,210.3 L218.4,219.1 L210.5,230.0 L229.3,220.4 L235.5,210.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="321.8,188.1 323.1,199.6 300.2,198.2 300.2,186.8 "/>
+	</g>
+	<path d="M321.8,188.1 L300.2,186.8 L300.2,198.2 L323.1,199.6 L321.8,188.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="300.2,186.8 300.2,198.2 277.3,199.6 278.6,188.1 "/>
+	</g>
+	<path d="M300.2,186.8 L278.6,188.1 L277.3,199.6 L300.2,198.2 L300.2,186.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="435.3,298.9 456.1,315.1 456.1,296.4 435.3,282.7 "/>
+	</g>
+	<path d="M435.3,298.9 L435.3,282.7 L456.1,296.4 L456.1,315.1 L435.3,298.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="164.6,283.0 143.8,296.8 143.8,315.5 164.6,299.3 "/>
+	</g>
+	<path d="M164.6,283.0 L164.6,299.3 L143.8,315.5 L143.8,296.8 L164.6,283.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="342.4,191.9 344.9,203.6 323.1,199.6 321.8,188.1 "/>
+	</g>
+	<path d="M342.4,191.9 L321.8,188.1 L323.1,199.6 L344.9,203.6 L342.4,191.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="278.6,188.1 277.3,199.6 255.4,203.7 258.0,192.0 "/>
+	</g>
+	<path d="M278.6,188.1 L258.0,192.0 L255.4,203.7 L277.3,199.6 L278.6,188.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="395.3,229.5 404.6,241.4 389.8,229.8 381.9,218.9 "/>
+	</g>
+	<path d="M395.3,229.5 L381.9,218.9 L389.8,229.8 L404.6,241.4 L395.3,229.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="218.4,219.1 210.5,230.0 195.6,241.7 204.8,229.7 "/>
+	</g>
+	<path d="M218.4,219.1 L204.8,229.7 L195.6,241.7 L210.5,230.0 L218.4,219.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="419.9,268.6 435.3,282.7 429.5,266.8 414.8,254.6 "/>
+	</g>
+	<path d="M419.9,268.6 L414.8,254.6 L429.5,266.8 L435.3,282.7 L419.9,268.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="185.3,254.9 170.6,267.1 164.6,283.0 180.0,268.9 "/>
+	</g>
+	<path d="M185.3,254.9 L180.0,268.9 L164.6,283.0 L170.6,267.1 L185.3,254.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="361.2,198.0 364.8,210.1 344.9,203.6 342.4,191.9 "/>
+	</g>
+	<path d="M361.2,198.0 L342.4,191.9 L344.9,203.6 L364.8,210.1 L361.2,198.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="258.0,192.0 255.4,203.7 235.5,210.3 239.1,198.2 "/>
+	</g>
+	<path d="M258.0,192.0 L239.1,198.2 L235.5,210.3 L255.4,203.7 L258.0,192.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="404.7,241.5 414.8,254.6 404.6,241.4 395.3,229.5 "/>
+	</g>
+	<path d="M404.7,241.5 L395.3,229.5 L404.6,241.4 L414.8,254.6 L404.7,241.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="204.8,229.7 195.6,241.7 185.3,254.9 195.4,241.7 "/>
+	</g>
+	<path d="M204.8,229.7 L195.4,241.7 L185.3,254.9 L195.6,241.7 L204.8,229.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="429.3,314.8 449.2,333.4 456.1,315.1 435.3,298.9 "/>
+	</g>
+	<path d="M429.3,314.8 L435.3,298.9 L456.1,315.1 L449.2,333.4 L429.3,314.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="377.3,206.3 381.9,218.9 364.8,210.1 361.2,198.0 "/>
+	</g>
+	<path d="M377.3,206.3 L361.2,198.0 L364.8,210.1 L381.9,218.9 L377.3,206.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="164.6,299.3 143.8,315.5 150.5,333.8 170.4,315.1 "/>
+	</g>
+	<path d="M164.6,299.3 L170.4,315.1 L150.5,333.8 L143.8,315.5 L164.6,299.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="239.1,198.2 235.5,210.3 218.4,219.1 223.0,206.5 "/>
+	</g>
+	<path d="M239.1,198.2 L223.0,206.5 L218.4,219.1 L235.5,210.3 L239.1,198.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="321.3,174.2 321.8,188.1 300.2,186.8 300.2,173.0 "/>
+	</g>
+	<path d="M321.3,174.2 L300.2,173.0 L300.2,186.8 L321.8,188.1 L321.3,174.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="419.9,283.0 435.3,298.9 435.3,282.7 419.9,268.6 "/>
+	</g>
+	<path d="M419.9,283.0 L419.9,268.6 L435.3,282.7 L435.3,298.9 L419.9,283.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="300.2,173.0 300.2,186.8 278.6,188.1 279.0,174.3 "/>
+	</g>
+	<path d="M300.2,173.0 L279.0,174.3 L278.6,188.1 L300.2,186.8 L300.2,173.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="180.0,268.9 164.6,283.0 164.6,299.3 180.0,283.3 "/>
+	</g>
+	<path d="M180.0,268.9 L180.0,283.3 L164.6,299.3 L164.6,283.0 L180.0,268.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="341.6,177.9 342.4,191.9 321.8,188.1 321.3,174.2 "/>
+	</g>
+	<path d="M341.6,177.9 L321.3,174.2 L321.8,188.1 L342.4,191.9 L341.6,177.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="279.0,174.3 278.6,188.1 258.0,192.0 258.8,178.1 "/>
+	</g>
+	<path d="M279.0,174.3 L258.8,178.1 L258.0,192.0 L278.6,188.1 L279.0,174.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="390.0,216.3 395.3,229.5 381.9,218.9 377.3,206.3 "/>
+	</g>
+	<path d="M390.0,216.3 L377.3,206.3 L381.9,218.9 L395.3,229.5 L390.0,216.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="223.0,206.5 218.4,219.1 204.8,229.7 210.2,216.5 "/>
+	</g>
+	<path d="M223.0,206.5 L210.2,216.5 L204.8,229.7 L218.4,219.1 L223.0,206.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="409.4,254.3 419.9,268.6 414.8,254.6 404.7,241.5 "/>
+	</g>
+	<path d="M409.4,254.3 L404.7,241.5 L414.8,254.6 L419.9,268.6 L409.4,254.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="195.4,241.7 185.3,254.9 180.0,268.9 190.6,254.6 "/>
+	</g>
+	<path d="M195.4,241.7 L190.6,254.6 L180.0,268.9 L185.3,254.9 L195.4,241.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="360.0,184.0 361.2,198.0 342.4,191.9 341.6,177.9 "/>
+	</g>
+	<path d="M360.0,184.0 L341.6,177.9 L342.4,191.9 L361.2,198.0 L360.0,184.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="258.8,178.1 258.0,192.0 239.1,198.2 240.3,184.1 "/>
+	</g>
+	<path d="M258.8,178.1 L240.3,184.1 L239.1,198.2 L258.0,192.0 L258.8,178.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="417.6,329.6 435.7,350.6 449.2,333.4 429.3,314.8 "/>
+	</g>
+	<path d="M417.6,329.6 L429.3,314.8 L449.2,333.4 L435.7,350.6 L417.6,329.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="170.4,315.1 150.5,333.8 163.8,350.9 181.9,330.0 "/>
+	</g>
+	<path d="M170.4,315.1 L181.9,330.0 L163.8,350.9 L150.5,333.8 L170.4,315.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="414.6,297.1 429.3,314.8 435.3,298.9 419.9,283.0 "/>
+	</g>
+	<path d="M414.6,297.1 L419.9,283.0 L435.3,298.9 L429.3,314.8 L414.6,297.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="180.0,283.3 164.6,299.3 170.4,315.1 185.1,297.4 "/>
+	</g>
+	<path d="M180.0,283.3 L185.1,297.4 L170.4,315.1 L164.6,299.3 L180.0,283.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="398.7,227.6 404.7,241.5 395.3,229.5 390.0,216.3 "/>
+	</g>
+	<path d="M398.7,227.6 L390.0,216.3 L395.3,229.5 L404.7,241.5 L398.7,227.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="210.2,216.5 204.8,229.7 195.4,241.7 201.3,227.9 "/>
+	</g>
+	<path d="M210.2,216.5 L201.3,227.9 L195.4,241.7 L204.8,229.7 L210.2,216.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="375.7,192.1 377.3,206.3 361.2,198.0 360.0,184.0 "/>
+	</g>
+	<path d="M375.7,192.1 L360.0,184.0 L361.2,198.0 L377.3,206.3 L375.7,192.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="240.3,184.1 239.1,198.2 223.0,206.5 224.5,192.3 "/>
+	</g>
+	<path d="M240.3,184.1 L224.5,192.3 L223.0,206.5 L239.1,198.2 L240.3,184.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="321.8,158.1 321.3,174.2 300.2,173.0 300.2,156.8 "/>
+	</g>
+	<path d="M321.8,158.1 L300.2,156.8 L300.2,173.0 L321.3,174.2 L321.8,158.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="300.2,156.8 300.2,173.0 279.0,174.3 278.6,158.2 "/>
+	</g>
+	<path d="M300.2,156.8 L278.6,158.2 L279.0,174.3 L300.2,173.0 L300.2,156.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="409.3,267.4 419.9,283.0 419.9,268.6 409.4,254.3 "/>
+	</g>
+	<path d="M409.3,267.4 L409.4,254.3 L419.9,268.6 L419.9,283.0 L409.3,267.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="190.6,254.6 180.0,268.9 180.0,283.3 190.5,267.7 "/>
+	</g>
+	<path d="M190.6,254.6 L190.5,267.7 L180.0,283.3 L180.0,268.9 L190.6,254.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="400.9,342.8 416.4,365.7 435.7,350.6 417.6,329.6 "/>
+	</g>
+	<path d="M400.9,342.8 L417.6,329.6 L435.7,350.6 L416.4,365.7 L400.9,342.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="181.9,330.0 163.8,350.9 183.0,366.1 198.6,343.1 "/>
+	</g>
+	<path d="M181.9,330.0 L198.6,343.1 L183.0,366.1 L163.8,350.9 L181.9,330.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="342.4,161.9 341.6,177.9 321.3,174.2 321.8,158.1 "/>
+	</g>
+	<path d="M342.4,161.9 L321.8,158.1 L321.3,174.2 L341.6,177.9 L342.4,161.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="278.6,158.2 279.0,174.3 258.8,178.1 258.0,162.0 "/>
+	</g>
+	<path d="M278.6,158.2 L258.0,162.0 L258.8,178.1 L279.0,174.3 L278.6,158.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="404.3,310.3 417.6,329.6 429.3,314.8 414.6,297.1 "/>
+	</g>
+	<path d="M404.3,310.3 L414.6,297.1 L429.3,314.8 L417.6,329.6 L404.3,310.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="185.1,297.4 170.4,315.1 181.9,330.0 195.3,310.5 "/>
+	</g>
+	<path d="M185.1,297.4 L195.3,310.5 L181.9,330.0 L170.4,315.1 L185.1,297.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="388.2,201.9 390.0,216.3 377.3,206.3 375.7,192.1 "/>
+	</g>
+	<path d="M388.2,201.9 L375.7,192.1 L377.3,206.3 L390.0,216.3 L388.2,201.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="224.5,192.3 223.0,206.5 210.2,216.5 211.9,202.1 "/>
+	</g>
+	<path d="M224.5,192.3 L211.9,202.1 L210.2,216.5 L223.0,206.5 L224.5,192.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="403.2,239.7 409.4,254.3 404.7,241.5 398.7,227.6 "/>
+	</g>
+	<path d="M403.2,239.7 L398.7,227.6 L404.7,241.5 L409.4,254.3 L403.2,239.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="201.3,227.9 195.4,241.7 190.6,254.6 196.7,240.0 "/>
+	</g>
+	<path d="M201.3,227.9 L196.7,240.0 L190.6,254.6 L195.4,241.7 L201.3,227.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="361.2,168.1 360.0,184.0 341.6,177.9 342.4,161.9 "/>
+	</g>
+	<path d="M361.2,168.1 L342.4,161.9 L341.6,177.9 L360.0,184.0 L361.2,168.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="258.0,162.0 258.8,178.1 240.3,184.1 239.1,168.2 "/>
+	</g>
+	<path d="M258.0,162.0 L239.1,168.2 L240.3,184.1 L258.8,178.1 L258.0,162.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="404.5,280.3 414.6,297.1 419.9,283.0 409.3,267.4 "/>
+	</g>
+	<path d="M404.5,280.3 L409.3,267.4 L419.9,283.0 L414.6,297.1 L404.5,280.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="190.5,267.7 180.0,283.3 185.1,297.4 195.2,280.5 "/>
+	</g>
+	<path d="M190.5,267.7 L195.2,280.5 L185.1,297.4 L180.0,283.3 L190.5,267.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="379.7,353.7 391.9,378.3 416.4,365.7 400.9,342.8 "/>
+	</g>
+	<path d="M379.7,353.7 L400.9,342.8 L416.4,365.7 L391.9,378.3 L379.7,353.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="198.6,343.1 183.0,366.1 207.4,378.6 219.7,353.9 "/>
+	</g>
+	<path d="M198.6,343.1 L219.7,353.9 L207.4,378.6 L183.0,366.1 L198.6,343.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="323.1,139.7 321.8,158.1 300.2,156.8 300.2,138.3 "/>
+	</g>
+	<path d="M323.1,139.7 L300.2,138.3 L300.2,156.8 L321.8,158.1 L323.1,139.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="300.2,138.3 300.2,156.8 278.6,158.2 277.3,139.7 "/>
+	</g>
+	<path d="M300.2,138.3 L277.3,139.7 L278.6,158.2 L300.2,156.8 L300.2,138.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="377.3,176.3 375.7,192.1 360.0,184.0 361.2,168.1 "/>
+	</g>
+	<path d="M377.3,176.3 L361.2,168.1 L360.0,184.0 L375.7,192.1 L377.3,176.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="239.1,168.2 240.3,184.1 224.5,192.3 223.0,176.5 "/>
+	</g>
+	<path d="M239.1,168.2 L223.0,176.5 L224.5,192.3 L240.3,184.1 L239.1,168.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="396.8,213.0 398.7,227.6 390.0,216.3 388.2,201.9 "/>
+	</g>
+	<path d="M396.8,213.0 L388.2,201.9 L390.0,216.3 L398.7,227.6 L396.8,213.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="389.4,321.9 400.9,342.8 417.6,329.6 404.3,310.3 "/>
+	</g>
+	<path d="M389.4,321.9 L404.3,310.3 L417.6,329.6 L400.9,342.8 L389.4,321.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="211.9,202.1 210.2,216.5 201.3,227.9 203.3,213.2 "/>
+	</g>
+	<path d="M211.9,202.1 L203.3,213.2 L201.3,227.9 L210.2,216.5 L211.9,202.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="195.3,310.5 181.9,330.0 198.6,343.1 210.1,322.2 "/>
+	</g>
+	<path d="M195.3,310.5 L210.1,322.2 L198.6,343.1 L181.9,330.0 L195.3,310.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="403.2,252.1 409.3,267.4 409.4,254.3 403.2,239.7 "/>
+	</g>
+	<path d="M403.2,252.1 L403.2,239.7 L409.4,254.3 L409.3,267.4 L403.2,252.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="196.7,240.0 190.6,254.6 190.5,267.7 196.7,252.4 "/>
+	</g>
+	<path d="M196.7,240.0 L196.7,252.4 L190.5,267.7 L190.6,254.6 L196.7,240.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="344.9,143.7 342.4,161.9 321.8,158.1 323.1,139.7 "/>
+	</g>
+	<path d="M344.9,143.7 L323.1,139.7 L321.8,158.1 L342.4,161.9 L344.9,143.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="277.3,139.7 278.6,158.2 258.0,162.0 255.4,143.8 "/>
+	</g>
+	<path d="M277.3,139.7 L255.4,143.8 L258.0,162.0 L278.6,158.2 L277.3,139.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="355.0,361.8 363.5,387.7 391.9,378.3 379.7,353.7 "/>
+	</g>
+	<path d="M355.0,361.8 L379.7,353.7 L391.9,378.3 L363.5,387.7 L355.0,361.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="219.7,353.9 207.4,378.6 235.7,387.9 244.3,362.0 "/>
+	</g>
+	<path d="M219.7,353.9 L244.3,362.0 L235.7,387.9 L207.4,378.6 L219.7,353.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="395.1,292.3 404.3,310.3 414.6,297.1 404.5,280.3 "/>
+	</g>
+	<path d="M395.1,292.3 L404.5,280.3 L414.6,297.1 L404.3,310.3 L395.1,292.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="195.2,280.5 185.1,297.4 195.3,310.5 204.6,292.5 "/>
+	</g>
+	<path d="M195.2,280.5 L204.6,292.5 L195.3,310.5 L185.1,297.4 L195.2,280.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="327.9,366.9 332.2,393.5 363.5,387.7 355.0,361.8 "/>
+	</g>
+	<path d="M327.9,366.9 L355.0,361.8 L363.5,387.7 L332.2,393.5 L327.9,366.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="244.3,362.0 235.7,387.9 266.9,393.6 271.3,367.0 "/>
+	</g>
+	<path d="M244.3,362.0 L271.3,367.0 L266.9,393.6 L235.7,387.9 L244.3,362.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="390.0,186.3 388.2,201.9 375.7,192.1 377.3,176.3 "/>
+	</g>
+	<path d="M390.0,186.3 L377.3,176.3 L375.7,192.1 L388.2,201.9 L390.0,186.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="364.8,150.2 361.2,168.1 342.4,161.9 344.9,143.7 "/>
+	</g>
+	<path d="M364.8,150.2 L344.9,143.7 L342.4,161.9 L361.2,168.1 L364.8,150.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="223.0,176.5 224.5,192.3 211.9,202.1 210.2,186.6 "/>
+	</g>
+	<path d="M223.0,176.5 L210.2,186.6 L211.9,202.1 L224.5,192.3 L223.0,176.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="370.6,331.6 379.7,353.7 400.9,342.8 389.4,321.9 "/>
+	</g>
+	<path d="M370.6,331.6 L389.4,321.9 L400.9,342.8 L379.7,353.7 L370.6,331.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="255.4,143.8 258.0,162.0 239.1,168.2 235.5,150.4 "/>
+	</g>
+	<path d="M255.4,143.8 L235.5,150.4 L239.1,168.2 L258.0,162.0 L255.4,143.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="210.1,322.2 198.6,343.1 219.7,353.9 228.8,331.8 "/>
+	</g>
+	<path d="M210.1,322.2 L228.8,331.8 L219.7,353.9 L198.6,343.1 L210.1,322.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="271.3,367.0 266.9,393.6 299.6,395.5 299.6,368.6 "/>
+	</g>
+	<path d="M271.3,367.0 L299.6,368.6 L299.6,395.5 L266.9,393.6 L271.3,367.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb( 58,  46, 230)" points="299.6,368.6 299.6,395.5 332.2,393.5 327.9,366.9 "/>
+	</g>
+	<path d="M299.6,368.6 L327.9,366.9 L332.2,393.5 L299.6,395.5 L299.6,368.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="401.2,224.8 403.2,239.7 398.7,227.6 396.8,213.0 "/>
+	</g>
+	<path d="M401.2,224.8 L396.8,213.0 L398.7,227.6 L403.2,239.7 L401.2,224.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="203.3,213.2 201.3,227.9 196.7,240.0 198.8,225.1 "/>
+	</g>
+	<path d="M203.3,213.2 L198.8,225.1 L196.7,240.0 L201.3,227.9 L203.3,213.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="325.3,118.7 323.1,139.7 300.2,138.3 300.2,117.3 "/>
+	</g>
+	<path d="M325.3,118.7 L300.2,117.3 L300.2,138.3 L323.1,139.7 L325.3,118.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="300.2,117.3 300.2,138.3 277.3,139.7 275.2,118.8 "/>
+	</g>
+	<path d="M300.2,117.3 L275.2,118.8 L277.3,139.7 L300.2,138.3 L300.2,117.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="398.6,264.2 404.5,280.3 409.3,267.4 403.2,252.1 "/>
+	</g>
+	<path d="M398.6,264.2 L403.2,252.1 L409.3,267.4 L404.5,280.3 L398.6,264.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="196.7,252.4 190.5,267.7 195.2,280.5 201.2,264.5 "/>
+	</g>
+	<path d="M196.7,252.4 L201.2,264.5 L195.2,280.5 L190.5,267.7 L196.7,252.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="348.8,338.8 355.0,361.8 379.7,353.7 370.6,331.6 "/>
+	</g>
+	<path d="M348.8,338.8 L370.6,331.6 L379.7,353.7 L355.0,361.8 L348.8,338.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="228.8,331.8 219.7,353.9 244.3,362.0 250.6,338.9 "/>
+	</g>
+	<path d="M228.8,331.8 L250.6,338.9 L244.3,362.0 L219.7,353.9 L228.8,331.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="381.5,302.9 389.4,321.9 404.3,310.3 395.1,292.3 "/>
+	</g>
+	<path d="M381.5,302.9 L395.1,292.3 L404.3,310.3 L389.4,321.9 L381.5,302.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="204.6,292.5 195.3,310.5 210.1,322.2 218.0,303.1 "/>
+	</g>
+	<path d="M204.6,292.5 L218.0,303.1 L210.1,322.2 L195.3,310.5 L204.6,292.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="381.9,159.0 377.3,176.3 361.2,168.1 364.8,150.2 "/>
+	</g>
+	<path d="M381.9,159.0 L364.8,150.2 L361.2,168.1 L377.3,176.3 L381.9,159.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="235.5,150.4 239.1,168.2 223.0,176.5 218.4,159.2 "/>
+	</g>
+	<path d="M235.5,150.4 L218.4,159.2 L223.0,176.5 L239.1,168.2 L235.5,150.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="349.3,123.2 344.9,143.7 323.1,139.7 325.3,118.7 "/>
+	</g>
+	<path d="M349.3,123.2 L325.3,118.7 L323.1,139.7 L344.9,143.7 L349.3,123.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="275.2,118.8 277.3,139.7 255.4,143.8 251.1,123.3 "/>
+	</g>
+	<path d="M275.2,118.8 L251.1,123.3 L255.4,143.8 L277.3,139.7 L275.2,118.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="398.7,197.6 396.8,213.0 388.2,201.9 390.0,186.3 "/>
+	</g>
+	<path d="M398.7,197.6 L390.0,186.3 L388.2,201.9 L396.8,213.0 L398.7,197.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="210.2,186.6 211.9,202.1 203.3,213.2 201.3,197.9 "/>
+	</g>
+	<path d="M210.2,186.6 L201.3,197.9 L203.3,213.2 L211.9,202.1 L210.2,186.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="324.7,343.3 327.9,366.9 355.0,361.8 348.8,338.8 "/>
+	</g>
+	<path d="M324.7,343.3 L348.8,338.8 L355.0,361.8 L327.9,366.9 L324.7,343.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="250.6,338.9 244.3,362.0 271.3,367.0 274.6,343.4 "/>
+	</g>
+	<path d="M250.6,338.9 L274.6,343.4 L271.3,367.0 L244.3,362.0 L250.6,338.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="299.7,344.8 299.6,368.6 327.9,366.9 324.7,343.3 "/>
+	</g>
+	<path d="M299.7,344.8 L324.7,343.3 L327.9,366.9 L299.6,368.6 L299.7,344.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(118,  46, 230)" points="274.6,343.4 271.3,367.0 299.6,368.6 299.7,344.8 "/>
+	</g>
+	<path d="M274.6,343.4 L299.7,344.8 L299.6,368.6 L271.3,367.0 L274.6,343.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="401.1,237.0 403.2,252.1 403.2,239.7 401.2,224.8 "/>
+	</g>
+	<path d="M401.1,237.0 L401.2,224.8 L403.2,239.7 L403.2,252.1 L401.1,237.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="198.8,225.1 196.7,240.0 196.7,252.4 198.7,237.3 "/>
+	</g>
+	<path d="M198.8,225.1 L198.7,237.3 L196.7,252.4 L196.7,240.0 L198.8,225.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="371.1,130.3 364.8,150.2 344.9,143.7 349.3,123.2 "/>
+	</g>
+	<path d="M371.1,130.3 L349.3,123.2 L344.9,143.7 L364.8,150.2 L371.1,130.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="364.4,311.7 370.6,331.6 389.4,321.9 381.5,302.9 "/>
+	</g>
+	<path d="M364.4,311.7 L381.5,302.9 L389.4,321.9 L370.6,331.6 L364.4,311.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="251.1,123.3 255.4,143.8 235.5,150.4 229.3,130.5 "/>
+	</g>
+	<path d="M251.1,123.3 L229.3,130.5 L235.5,150.4 L255.4,143.8 L251.1,123.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="389.7,275.5 395.1,292.3 404.5,280.3 398.6,264.2 "/>
+	</g>
+	<path d="M389.7,275.5 L398.6,264.2 L404.5,280.3 L395.1,292.3 L389.7,275.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="218.0,303.1 210.1,322.2 228.8,331.8 235.1,311.9 "/>
+	</g>
+	<path d="M218.0,303.1 L235.1,311.9 L228.8,331.8 L210.1,322.2 L218.0,303.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="201.2,264.5 195.2,280.5 204.6,292.5 209.9,275.8 "/>
+	</g>
+	<path d="M201.2,264.5 L209.9,275.8 L204.6,292.5 L195.2,280.5 L201.2,264.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="328.6,95.1 325.3,118.7 300.2,117.3 300.3,93.5 "/>
+	</g>
+	<path d="M328.6,95.1 L300.3,93.5 L300.2,117.3 L325.3,118.7 L328.6,95.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="300.3,93.5 300.2,117.3 275.2,118.8 272.0,95.2 "/>
+	</g>
+	<path d="M300.3,93.5 L272.0,95.2 L275.2,118.8 L300.2,117.3 L300.3,93.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="395.3,169.6 390.0,186.3 377.3,176.3 381.9,159.0 "/>
+	</g>
+	<path d="M395.3,169.6 L381.9,159.0 L377.3,176.3 L390.0,186.3 L395.3,169.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="218.4,159.2 223.0,176.5 210.2,186.6 204.8,169.8 "/>
+	</g>
+	<path d="M218.4,159.2 L204.8,169.8 L210.2,186.6 L223.0,176.5 L218.4,159.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="355.6,100.1 349.3,123.2 325.3,118.7 328.6,95.1 "/>
+	</g>
+	<path d="M355.6,100.1 L328.6,95.1 L325.3,118.7 L349.3,123.2 L355.6,100.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="272.0,95.2 275.2,118.8 251.1,123.3 244.9,100.3 "/>
+	</g>
+	<path d="M272.0,95.2 L244.9,100.3 L251.1,123.3 L275.2,118.8 L272.0,95.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="344.5,318.3 348.8,338.8 370.6,331.6 364.4,311.7 "/>
+	</g>
+	<path d="M344.5,318.3 L364.4,311.7 L370.6,331.6 L348.8,338.8 L344.5,318.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="235.1,311.9 228.8,331.8 250.6,338.9 255.0,318.4 "/>
+	</g>
+	<path d="M235.1,311.9 L255.0,318.4 L250.6,338.9 L228.8,331.8 L235.1,311.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="403.2,209.7 401.2,224.8 396.8,213.0 398.7,197.6 "/>
+	</g>
+	<path d="M403.2,209.7 L398.7,197.6 L396.8,213.0 L401.2,224.8 L403.2,209.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="201.3,197.9 203.3,213.2 198.8,225.1 196.7,210.0 "/>
+	</g>
+	<path d="M201.3,197.9 L196.7,210.0 L198.8,225.1 L203.3,213.2 L201.3,197.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="389.8,139.9 381.9,159.0 364.8,150.2 371.1,130.3 "/>
+	</g>
+	<path d="M389.8,139.9 L371.1,130.3 L364.8,150.2 L381.9,159.0 L389.8,139.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="396.6,248.9 398.6,264.2 403.2,252.1 401.1,237.0 "/>
+	</g>
+	<path d="M396.6,248.9 L401.1,237.0 L403.2,252.1 L398.6,264.2 L396.6,248.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="229.3,130.5 235.5,150.4 218.4,159.2 210.5,140.2 "/>
+	</g>
+	<path d="M229.3,130.5 L210.5,140.2 L218.4,159.2 L235.5,150.4 L229.3,130.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="198.7,237.3 196.7,252.4 201.2,264.5 203.1,249.1 "/>
+	</g>
+	<path d="M198.7,237.3 L203.1,249.1 L201.2,264.5 L196.7,252.4 L198.7,237.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="376.9,285.6 381.5,302.9 395.1,292.3 389.7,275.5 "/>
+	</g>
+	<path d="M376.9,285.6 L389.7,275.5 L395.1,292.3 L381.5,302.9 L376.9,285.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="209.9,275.8 204.6,292.5 218.0,303.1 222.6,285.8 "/>
+	</g>
+	<path d="M209.9,275.8 L222.6,285.8 L218.0,303.1 L204.6,292.5 L209.9,275.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="333.0,68.5 328.6,95.1 300.3,93.5 300.3,66.6 "/>
+	</g>
+	<path d="M333.0,68.5 L300.3,66.6 L300.3,93.5 L328.6,95.1 L333.0,68.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="300.3,66.6 300.3,93.5 272.0,95.2 267.7,68.6 "/>
+	</g>
+	<path d="M300.3,66.6 L267.7,68.6 L272.0,95.2 L300.3,93.5 L300.3,66.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="322.6,322.4 324.7,343.3 348.8,338.8 344.5,318.3 "/>
+	</g>
+	<path d="M322.6,322.4 L344.5,318.3 L348.8,338.8 L324.7,343.3 L322.6,322.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="255.0,318.4 250.6,338.9 274.6,343.4 276.8,322.4 "/>
+	</g>
+	<path d="M255.0,318.4 L276.8,322.4 L274.6,343.4 L250.6,338.9 L255.0,318.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="276.8,322.4 274.6,343.4 299.7,344.8 299.7,323.8 "/>
+	</g>
+	<path d="M276.8,322.4 L299.7,323.8 L299.7,344.8 L274.6,343.4 L276.8,322.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(179,  46, 230)" points="299.7,323.8 299.7,344.8 324.7,343.3 322.6,322.4 "/>
+	</g>
+	<path d="M299.7,323.8 L322.6,322.4 L324.7,343.3 L299.7,344.8 L299.7,323.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="380.2,108.2 371.1,130.3 349.3,123.2 355.6,100.1 "/>
+	</g>
+	<path d="M380.2,108.2 L355.6,100.1 L349.3,123.2 L371.1,130.3 L380.2,108.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="244.9,100.3 251.1,123.3 229.3,130.5 220.2,108.4 "/>
+	</g>
+	<path d="M244.9,100.3 L220.2,108.4 L229.3,130.5 L251.1,123.3 L244.9,100.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="404.7,181.6 398.7,197.6 390.0,186.3 395.3,169.6 "/>
+	</g>
+	<path d="M404.7,181.6 L395.3,169.6 L390.0,186.3 L398.7,197.6 L404.7,181.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="204.8,169.8 210.2,186.6 201.3,197.9 195.4,181.8 "/>
+	</g>
+	<path d="M204.8,169.8 L195.4,181.8 L201.3,197.9 L210.2,186.6 L204.8,169.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="364.2,74.2 355.6,100.1 328.6,95.1 333.0,68.5 "/>
+	</g>
+	<path d="M364.2,74.2 L333.0,68.5 L328.6,95.1 L355.6,100.1 L364.2,74.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="267.7,68.6 272.0,95.2 244.9,100.3 236.4,74.4 "/>
+	</g>
+	<path d="M267.7,68.6 L236.4,74.4 L244.9,100.3 L272.0,95.2 L267.7,68.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="360.8,293.9 364.4,311.7 381.5,302.9 376.9,285.6 "/>
+	</g>
+	<path d="M360.8,293.9 L376.9,285.6 L381.5,302.9 L364.4,311.7 L360.8,293.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="222.6,285.8 218.0,303.1 235.1,311.9 238.7,294.0 "/>
+	</g>
+	<path d="M222.6,285.8 L238.7,294.0 L235.1,311.9 L218.0,303.1 L222.6,285.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="403.2,222.1 401.1,237.0 401.2,224.8 403.2,209.7 "/>
+	</g>
+	<path d="M403.2,222.1 L403.2,209.7 L401.2,224.8 L401.1,237.0 L403.2,222.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="196.7,210.0 198.8,225.1 198.7,237.3 196.7,222.4 "/>
+	</g>
+	<path d="M196.7,210.0 L196.7,222.4 L198.7,237.3 L198.8,225.1 L196.7,210.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="388.0,260.0 389.7,275.5 398.6,264.2 396.6,248.9 "/>
+	</g>
+	<path d="M388.0,260.0 L396.6,248.9 L398.6,264.2 L389.7,275.5 L388.0,260.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="203.1,249.1 201.2,264.5 209.9,275.8 211.7,260.2 "/>
+	</g>
+	<path d="M203.1,249.1 L211.7,260.2 L209.9,275.8 L201.2,264.5 L203.1,249.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="404.6,151.6 395.3,169.6 381.9,159.0 389.8,139.9 "/>
+	</g>
+	<path d="M404.6,151.6 L389.8,139.9 L381.9,159.0 L395.3,169.6 L404.6,151.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="210.5,140.2 218.4,159.2 204.8,169.8 195.6,151.8 "/>
+	</g>
+	<path d="M210.5,140.2 L195.6,151.8 L204.8,169.8 L218.4,159.2 L210.5,140.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="341.9,300.1 344.5,318.3 364.4,311.7 360.8,293.9 "/>
+	</g>
+	<path d="M341.9,300.1 L360.8,293.9 L364.4,311.7 L344.5,318.3 L341.9,300.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="238.7,294.0 235.1,311.9 255.0,318.4 257.5,300.2 "/>
+	</g>
+	<path d="M238.7,294.0 L257.5,300.2 L255.0,318.4 L235.1,311.9 L238.7,294.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="401.3,119.0 389.8,139.9 371.1,130.3 380.2,108.2 "/>
+	</g>
+	<path d="M401.3,119.0 L380.2,108.2 L371.1,130.3 L389.8,139.9 L401.3,119.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="220.2,108.4 229.3,130.5 210.5,140.2 199.0,119.3 "/>
+	</g>
+	<path d="M220.2,108.4 L199.0,119.3 L210.5,140.2 L229.3,130.5 L220.2,108.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="392.5,83.5 380.2,108.2 355.6,100.1 364.2,74.2 "/>
+	</g>
+	<path d="M392.5,83.5 L364.2,74.2 L355.6,100.1 L380.2,108.2 L392.5,83.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="236.4,74.4 244.9,100.3 220.2,108.4 208.0,83.8 "/>
+	</g>
+	<path d="M236.4,74.4 L208.0,83.8 L220.2,108.4 L244.9,100.3 L236.4,74.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="409.4,194.4 403.2,209.7 398.7,197.6 404.7,181.6 "/>
+	</g>
+	<path d="M409.4,194.4 L404.7,181.6 L398.7,197.6 L403.2,209.7 L409.4,194.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="195.4,181.8 201.3,197.9 196.7,210.0 190.6,194.7 "/>
+	</g>
+	<path d="M195.4,181.8 L190.6,194.7 L196.7,210.0 L201.3,197.9 L195.4,181.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="321.3,303.9 322.6,322.4 344.5,318.3 341.9,300.1 "/>
+	</g>
+	<path d="M321.3,303.9 L341.9,300.1 L344.5,318.3 L322.6,322.4 L321.3,303.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="257.5,300.2 255.0,318.4 276.8,322.4 278.1,304.0 "/>
+	</g>
+	<path d="M257.5,300.2 L278.1,304.0 L276.8,322.4 L255.0,318.4 L257.5,300.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="278.1,304.0 276.8,322.4 299.7,323.8 299.7,305.3 "/>
+	</g>
+	<path d="M278.1,304.0 L299.7,305.3 L299.7,323.8 L276.8,322.4 L278.1,304.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 219)" points="299.7,305.3 299.7,323.8 322.6,322.4 321.3,303.9 "/>
+	</g>
+	<path d="M299.7,305.3 L321.3,303.9 L322.6,322.4 L299.7,323.8 L299.7,305.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="375.4,269.8 376.9,285.6 389.7,275.5 388.0,260.0 "/>
+	</g>
+	<path d="M375.4,269.8 L388.0,260.0 L389.7,275.5 L376.9,285.6 L375.4,269.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="211.7,260.2 209.9,275.8 222.6,285.8 224.2,270.0 "/>
+	</g>
+	<path d="M211.7,260.2 L224.2,270.0 L222.6,285.8 L209.9,275.8 L211.7,260.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="398.6,234.2 396.6,248.9 401.1,237.0 403.2,222.1 "/>
+	</g>
+	<path d="M398.6,234.2 L403.2,222.1 L401.1,237.0 L396.6,248.9 L398.6,234.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="196.7,222.4 198.7,237.3 203.1,249.1 201.2,234.5 "/>
+	</g>
+	<path d="M196.7,222.4 L201.2,234.5 L203.1,249.1 L198.7,237.3 L196.7,222.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="414.8,164.7 404.7,181.6 395.3,169.6 404.6,151.6 "/>
+	</g>
+	<path d="M414.8,164.7 L404.6,151.6 L395.3,169.6 L404.7,181.6 L414.8,164.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="195.6,151.8 204.8,169.8 195.4,181.8 185.3,165.0 "/>
+	</g>
+	<path d="M195.6,151.8 L185.3,165.0 L195.4,181.8 L204.8,169.8 L195.6,151.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="418.0,132.1 404.6,151.6 389.8,139.9 401.3,119.0 "/>
+	</g>
+	<path d="M418.0,132.1 L401.3,119.0 L389.8,139.9 L404.6,151.6 L418.0,132.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="416.9,96.0 401.3,119.0 380.2,108.2 392.5,83.5 "/>
+	</g>
+	<path d="M416.9,96.0 L392.5,83.5 L380.2,108.2 L401.3,119.0 L416.9,96.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="199.0,119.3 210.5,140.2 195.6,151.8 182.3,132.5 "/>
+	</g>
+	<path d="M199.0,119.3 L182.3,132.5 L195.6,151.8 L210.5,140.2 L199.0,119.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="208.0,83.8 220.2,108.4 199.0,119.3 183.5,96.4 "/>
+	</g>
+	<path d="M208.0,83.8 L183.5,96.4 L199.0,119.3 L220.2,108.4 L208.0,83.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="359.6,278.0 360.8,293.9 376.9,285.6 375.4,269.8 "/>
+	</g>
+	<path d="M359.6,278.0 L375.4,269.8 L376.9,285.6 L360.8,293.9 L359.6,278.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="224.2,270.0 222.6,285.8 238.7,294.0 239.9,278.1 "/>
+	</g>
+	<path d="M224.2,270.0 L239.9,278.1 L238.7,294.0 L222.6,285.8 L224.2,270.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="409.3,207.5 403.2,222.1 403.2,209.7 409.4,194.4 "/>
+	</g>
+	<path d="M409.3,207.5 L409.4,194.4 L403.2,209.7 L403.2,222.1 L409.3,207.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="190.6,194.7 196.7,210.0 196.7,222.4 190.5,207.8 "/>
+	</g>
+	<path d="M190.6,194.7 L190.5,207.8 L196.7,222.4 L196.7,210.0 L190.6,194.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="389.7,245.6 388.0,260.0 396.6,248.9 398.6,234.2 "/>
+	</g>
+	<path d="M389.7,245.6 L398.6,234.2 L396.6,248.9 L388.0,260.0 L389.7,245.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="201.2,234.5 203.1,249.1 211.7,260.2 209.9,245.8 "/>
+	</g>
+	<path d="M201.2,234.5 L209.9,245.8 L211.7,260.2 L203.1,249.1 L201.2,234.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="341.1,284.0 341.9,300.1 360.8,293.9 359.6,278.0 "/>
+	</g>
+	<path d="M341.1,284.0 L359.6,278.0 L360.8,293.9 L341.9,300.1 L341.1,284.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="239.9,278.1 238.7,294.0 257.5,300.2 258.3,284.2 "/>
+	</g>
+	<path d="M239.9,278.1 L258.3,284.2 L257.5,300.2 L238.7,294.0 L239.9,278.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="419.9,178.8 409.4,194.4 404.7,181.6 414.8,164.7 "/>
+	</g>
+	<path d="M419.9,178.8 L414.8,164.7 L404.7,181.6 L409.4,194.4 L419.9,178.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="320.9,287.8 321.3,303.9 341.9,300.1 341.1,284.0 "/>
+	</g>
+	<path d="M320.9,287.8 L341.1,284.0 L341.9,300.1 L321.3,303.9 L320.9,287.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="185.3,165.0 195.4,181.8 190.6,194.7 180.0,179.1 "/>
+	</g>
+	<path d="M185.3,165.0 L180.0,179.1 L190.6,194.7 L195.4,181.8 L185.3,165.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="258.3,284.2 257.5,300.2 278.1,304.0 278.6,287.9 "/>
+	</g>
+	<path d="M258.3,284.2 L278.6,287.9 L278.1,304.0 L257.5,300.2 L258.3,284.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="278.6,287.9 278.1,304.0 299.7,305.3 299.7,289.1 "/>
+	</g>
+	<path d="M278.6,287.9 L299.7,289.1 L299.7,305.3 L278.1,304.0 L278.6,287.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46, 159)" points="299.7,289.1 299.7,305.3 321.3,303.9 320.9,287.8 "/>
+	</g>
+	<path d="M299.7,289.1 L320.9,287.8 L321.3,303.9 L299.7,305.3 L299.7,289.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="376.9,255.6 375.4,269.8 388.0,260.0 389.7,245.6 "/>
+	</g>
+	<path d="M376.9,255.6 L389.7,245.6 L388.0,260.0 L375.4,269.8 L376.9,255.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="429.5,147.0 414.8,164.7 404.6,151.6 418.0,132.1 "/>
+	</g>
+	<path d="M429.5,147.0 L418.0,132.1 L404.6,151.6 L414.8,164.7 L429.5,147.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="209.9,245.8 211.7,260.2 224.2,270.0 222.6,255.8 "/>
+	</g>
+	<path d="M209.9,245.8 L222.6,255.8 L224.2,270.0 L211.7,260.2 L209.9,245.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="182.3,132.5 195.6,151.8 185.3,165.0 170.6,147.3 "/>
+	</g>
+	<path d="M182.3,132.5 L170.6,147.3 L185.3,165.0 L195.6,151.8 L182.3,132.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="436.1,111.2 418.0,132.1 401.3,119.0 416.9,96.0 "/>
+	</g>
+	<path d="M436.1,111.2 L416.9,96.0 L401.3,119.0 L418.0,132.1 L436.1,111.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="183.5,96.4 199.0,119.3 182.3,132.5 164.2,111.5 "/>
+	</g>
+	<path d="M183.5,96.4 L164.2,111.5 L182.3,132.5 L199.0,119.3 L183.5,96.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="404.5,220.4 398.6,234.2 403.2,222.1 409.3,207.5 "/>
+	</g>
+	<path d="M404.5,220.4 L409.3,207.5 L403.2,222.1 L398.6,234.2 L404.5,220.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="190.5,207.8 196.7,222.4 201.2,234.5 195.2,220.6 "/>
+	</g>
+	<path d="M190.5,207.8 L195.2,220.6 L201.2,234.5 L196.7,222.4 L190.5,207.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="360.8,263.9 359.6,278.0 375.4,269.8 376.9,255.6 "/>
+	</g>
+	<path d="M360.8,263.9 L376.9,255.6 L375.4,269.8 L359.6,278.0 L360.8,263.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="222.6,255.8 224.2,270.0 239.9,278.1 238.7,264.1 "/>
+	</g>
+	<path d="M222.6,255.8 L238.7,264.1 L239.9,278.1 L224.2,270.0 L222.6,255.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="419.9,193.2 409.3,207.5 409.4,194.4 419.9,178.8 "/>
+	</g>
+	<path d="M419.9,193.2 L419.9,178.8 L409.4,194.4 L409.3,207.5 L419.9,193.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="180.0,179.1 190.6,194.7 190.5,207.8 180.0,193.5 "/>
+	</g>
+	<path d="M180.0,179.1 L180.0,193.5 L190.5,207.8 L190.6,194.7 L180.0,179.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="395.1,232.4 389.7,245.6 398.6,234.2 404.5,220.4 "/>
+	</g>
+	<path d="M395.1,232.4 L404.5,220.4 L398.6,234.2 L389.7,245.6 L395.1,232.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="195.2,220.6 201.2,234.5 209.9,245.8 204.6,232.6 "/>
+	</g>
+	<path d="M195.2,220.6 L204.6,232.6 L209.9,245.8 L201.2,234.5 L195.2,220.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="341.9,270.1 341.1,284.0 359.6,278.0 360.8,263.9 "/>
+	</g>
+	<path d="M341.9,270.1 L360.8,263.9 L359.6,278.0 L341.1,284.0 L341.9,270.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="238.7,264.1 239.9,278.1 258.3,284.2 257.5,270.2 "/>
+	</g>
+	<path d="M238.7,264.1 L257.5,270.2 L258.3,284.2 L239.9,278.1 L238.7,264.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="435.3,162.8 419.9,178.8 414.8,164.7 429.5,147.0 "/>
+	</g>
+	<path d="M435.3,162.8 L429.5,147.0 L414.8,164.7 L419.9,178.8 L435.3,162.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="170.6,147.3 185.3,165.0 180.0,179.1 164.6,163.2 "/>
+	</g>
+	<path d="M170.6,147.3 L164.6,163.2 L180.0,179.1 L185.3,165.0 L170.6,147.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="449.4,128.3 429.5,147.0 418.0,132.1 436.1,111.2 "/>
+	</g>
+	<path d="M449.4,128.3 L436.1,111.2 L418.0,132.1 L429.5,147.0 L449.4,128.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="164.2,111.5 182.3,132.5 170.6,147.3 150.7,128.7 "/>
+	</g>
+	<path d="M164.2,111.5 L150.7,128.7 L170.6,147.3 L182.3,132.5 L164.2,111.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="321.3,274.0 320.9,287.8 341.1,284.0 341.9,270.1 "/>
+	</g>
+	<path d="M321.3,274.0 L341.9,270.1 L341.1,284.0 L320.9,287.8 L321.3,274.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="257.5,270.2 258.3,284.2 278.6,287.9 278.1,274.0 "/>
+	</g>
+	<path d="M257.5,270.2 L278.1,274.0 L278.6,287.9 L258.3,284.2 L257.5,270.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="278.1,274.0 278.6,287.9 299.7,289.1 299.7,275.3 "/>
+	</g>
+	<path d="M278.1,274.0 L299.7,275.3 L299.7,289.1 L278.6,287.9 L278.1,274.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  46,  98)" points="299.7,275.3 299.7,289.1 320.9,287.8 321.3,274.0 "/>
+	</g>
+	<path d="M299.7,275.3 L321.3,274.0 L320.9,287.8 L299.7,289.1 L299.7,275.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="381.5,243.0 376.9,255.6 389.7,245.6 395.1,232.4 "/>
+	</g>
+	<path d="M381.5,243.0 L395.1,232.4 L389.7,245.6 L376.9,255.6 L381.5,243.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="204.6,232.6 209.9,245.8 222.6,255.8 218.0,243.2 "/>
+	</g>
+	<path d="M204.6,232.6 L218.0,243.2 L222.6,255.8 L209.9,245.8 L204.6,232.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="414.6,207.2 404.5,220.4 409.3,207.5 419.9,193.2 "/>
+	</g>
+	<path d="M414.6,207.2 L419.9,193.2 L409.3,207.5 L404.5,220.4 L414.6,207.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="180.0,193.5 190.5,207.8 195.2,220.6 185.1,207.5 "/>
+	</g>
+	<path d="M180.0,193.5 L185.1,207.5 L195.2,220.6 L190.5,207.8 L180.0,193.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="435.3,179.1 419.9,193.2 419.9,178.8 435.3,162.8 "/>
+	</g>
+	<path d="M435.3,179.1 L435.3,162.8 L419.9,178.8 L419.9,193.2 L435.3,179.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="364.4,251.8 360.8,263.9 376.9,255.6 381.5,243.0 "/>
+	</g>
+	<path d="M364.4,251.8 L381.5,243.0 L376.9,255.6 L360.8,263.9 L364.4,251.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="164.6,163.2 180.0,179.1 180.0,193.5 164.6,179.4 "/>
+	</g>
+	<path d="M164.6,163.2 L164.6,179.4 L180.0,193.5 L180.0,179.1 L164.6,163.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="218.0,243.2 222.6,255.8 238.7,264.1 235.1,252.0 "/>
+	</g>
+	<path d="M218.0,243.2 L235.1,252.0 L238.7,264.1 L222.6,255.8 L218.0,243.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="456.1,146.6 435.3,162.8 429.5,147.0 449.4,128.3 "/>
+	</g>
+	<path d="M456.1,146.6 L449.4,128.3 L429.5,147.0 L435.3,162.8 L456.1,146.6 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="150.7,128.7 170.6,147.3 164.6,163.2 143.8,147.0 "/>
+	</g>
+	<path d="M150.7,128.7 L143.8,147.0 L164.6,163.2 L170.6,147.3 L150.7,128.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="404.3,220.4 395.1,232.4 404.5,220.4 414.6,207.2 "/>
+	</g>
+	<path d="M404.3,220.4 L414.6,207.2 L404.5,220.4 L395.1,232.4 L404.3,220.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="185.1,207.5 195.2,220.6 204.6,232.6 195.3,220.7 "/>
+	</g>
+	<path d="M185.1,207.5 L195.3,220.7 L204.6,232.6 L195.2,220.6 L185.1,207.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="344.5,258.4 341.9,270.1 360.8,263.9 364.4,251.8 "/>
+	</g>
+	<path d="M344.5,258.4 L364.4,251.8 L360.8,263.9 L341.9,270.1 L344.5,258.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="235.1,252.0 238.7,264.1 257.5,270.2 255.0,258.5 "/>
+	</g>
+	<path d="M235.1,252.0 L255.0,258.5 L257.5,270.2 L238.7,264.1 L235.1,252.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="322.6,262.5 321.3,274.0 341.9,270.1 344.5,258.4 "/>
+	</g>
+	<path d="M322.6,262.5 L344.5,258.4 L341.9,270.1 L321.3,274.0 L322.6,262.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="255.0,258.5 257.5,270.2 278.1,274.0 276.8,262.5 "/>
+	</g>
+	<path d="M255.0,258.5 L276.8,262.5 L278.1,274.0 L257.5,270.2 L255.0,258.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="276.8,262.5 278.1,274.0 299.7,275.3 299.7,263.9 "/>
+	</g>
+	<path d="M276.8,262.5 L299.7,263.9 L299.7,275.3 L278.1,274.0 L276.8,262.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230,  54,  46)" points="299.7,263.9 299.7,275.3 321.3,274.0 322.6,262.5 "/>
+	</g>
+	<path d="M299.7,263.9 L322.6,262.5 L321.3,274.0 L299.7,275.3 L299.7,263.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="429.3,195.0 414.6,207.2 419.9,193.2 435.3,179.1 "/>
+	</g>
+	<path d="M429.3,195.0 L435.3,179.1 L419.9,193.2 L414.6,207.2 L429.3,195.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="164.6,179.4 180.0,193.5 185.1,207.5 170.4,195.3 "/>
+	</g>
+	<path d="M164.6,179.4 L170.4,195.3 L185.1,207.5 L180.0,193.5 L164.6,179.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="389.4,232.1 381.5,243.0 395.1,232.4 404.3,220.4 "/>
+	</g>
+	<path d="M389.4,232.1 L404.3,220.4 L395.1,232.4 L381.5,243.0 L389.4,232.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="195.3,220.7 204.6,232.6 218.0,243.2 210.1,232.3 "/>
+	</g>
+	<path d="M195.3,220.7 L210.1,232.3 L218.0,243.2 L204.6,232.6 L195.3,220.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="456.1,165.3 435.3,179.1 435.3,162.8 456.1,146.6 "/>
+	</g>
+	<path d="M456.1,165.3 L456.1,146.6 L435.3,162.8 L435.3,179.1 L456.1,165.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="143.8,147.0 164.6,163.2 164.6,179.4 143.8,165.7 "/>
+	</g>
+	<path d="M143.8,147.0 L143.8,165.7 L164.6,179.4 L164.6,163.2 L143.8,147.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="370.6,241.7 364.4,251.8 381.5,243.0 389.4,232.1 "/>
+	</g>
+	<path d="M370.6,241.7 L389.4,232.1 L381.5,243.0 L364.4,251.8 L370.6,241.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="210.1,232.3 218.0,243.2 235.1,252.0 228.8,241.9 "/>
+	</g>
+	<path d="M210.1,232.3 L228.8,241.9 L235.1,252.0 L218.0,243.2 L210.1,232.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="417.6,209.8 404.3,220.4 414.6,207.2 429.3,195.0 "/>
+	</g>
+	<path d="M417.6,209.8 L429.3,195.0 L414.6,207.2 L404.3,220.4 L417.6,209.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="170.4,195.3 185.1,207.5 195.3,220.7 181.9,210.1 "/>
+	</g>
+	<path d="M170.4,195.3 L181.9,210.1 L195.3,220.7 L185.1,207.5 L170.4,195.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="348.8,248.9 344.5,258.4 364.4,251.8 370.6,241.7 "/>
+	</g>
+	<path d="M348.8,248.9 L370.6,241.7 L364.4,251.8 L344.5,258.4 L348.8,248.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="228.8,241.9 235.1,252.0 255.0,258.5 250.6,249.1 "/>
+	</g>
+	<path d="M228.8,241.9 L250.6,249.1 L255.0,258.5 L235.1,252.0 L228.8,241.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="324.7,253.4 322.6,262.5 344.5,258.4 348.8,248.9 "/>
+	</g>
+	<path d="M324.7,253.4 L348.8,248.9 L344.5,258.4 L322.6,262.5 L324.7,253.4 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="250.6,249.1 255.0,258.5 276.8,262.5 274.6,253.5 "/>
+	</g>
+	<path d="M250.6,249.1 L274.6,253.5 L276.8,262.5 L255.0,258.5 L250.6,249.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="299.7,255.0 299.7,263.9 322.6,262.5 324.7,253.4 "/>
+	</g>
+	<path d="M299.7,255.0 L324.7,253.4 L322.6,262.5 L299.7,263.9 L299.7,255.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 115,  46)" points="274.6,253.5 276.8,262.5 299.7,263.9 299.7,255.0 "/>
+	</g>
+	<path d="M274.6,253.5 L299.7,255.0 L299.7,263.9 L276.8,262.5 L274.6,253.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="449.2,183.7 429.3,195.0 435.3,179.1 456.1,165.3 "/>
+	</g>
+	<path d="M449.2,183.7 L456.1,165.3 L435.3,179.1 L429.3,195.0 L449.2,183.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="143.8,165.7 164.6,179.4 170.4,195.3 150.5,184.1 "/>
+	</g>
+	<path d="M143.8,165.7 L150.5,184.1 L170.4,195.3 L164.6,179.4 L143.8,165.7 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="400.9,223.0 389.4,232.1 404.3,220.4 417.6,209.8 "/>
+	</g>
+	<path d="M400.9,223.0 L417.6,209.8 L404.3,220.4 L389.4,232.1 L400.9,223.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="181.9,210.1 195.3,220.7 210.1,232.3 198.6,223.3 "/>
+	</g>
+	<path d="M181.9,210.1 L198.6,223.3 L210.1,232.3 L195.3,220.7 L181.9,210.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="379.7,233.9 370.6,241.7 389.4,232.1 400.9,223.0 "/>
+	</g>
+	<path d="M379.7,233.9 L400.9,223.0 L389.4,232.1 L370.6,241.7 L379.7,233.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="198.6,223.3 210.1,232.3 228.8,241.9 219.7,234.1 "/>
+	</g>
+	<path d="M198.6,223.3 L219.7,234.1 L228.8,241.9 L210.1,232.3 L198.6,223.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="435.7,200.8 417.6,209.8 429.3,195.0 449.2,183.7 "/>
+	</g>
+	<path d="M435.7,200.8 L449.2,183.7 L429.3,195.0 L417.6,209.8 L435.7,200.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="150.5,184.1 170.4,195.3 181.9,210.1 163.8,201.2 "/>
+	</g>
+	<path d="M150.5,184.1 L163.8,201.2 L181.9,210.1 L170.4,195.3 L150.5,184.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="355.0,242.0 348.8,248.9 370.6,241.7 379.7,233.9 "/>
+	</g>
+	<path d="M355.0,242.0 L379.7,233.9 L370.6,241.7 L348.8,248.9 L355.0,242.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="219.7,234.1 228.8,241.9 250.6,249.1 244.3,242.2 "/>
+	</g>
+	<path d="M219.7,234.1 L244.3,242.2 L250.6,249.1 L228.8,241.9 L219.7,234.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="327.9,247.1 324.7,253.4 348.8,248.9 355.0,242.0 "/>
+	</g>
+	<path d="M327.9,247.1 L355.0,242.0 L348.8,248.9 L324.7,253.4 L327.9,247.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="244.3,242.2 250.6,249.1 274.6,253.5 271.3,247.2 "/>
+	</g>
+	<path d="M244.3,242.2 L271.3,247.2 L274.6,253.5 L250.6,249.1 L244.3,242.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="299.6,248.8 299.7,255.0 324.7,253.4 327.9,247.1 "/>
+	</g>
+	<path d="M299.6,248.8 L327.9,247.1 L324.7,253.4 L299.7,255.0 L299.6,248.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(230, 175,  46)" points="271.3,247.2 274.6,253.5 299.7,255.0 299.6,248.8 "/>
+	</g>
+	<path d="M271.3,247.2 L299.6,248.8 L299.7,255.0 L274.6,253.5 L271.3,247.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="416.4,216.0 400.9,223.0 417.6,209.8 435.7,200.8 "/>
+	</g>
+	<path d="M416.4,216.0 L435.7,200.8 L417.6,209.8 L400.9,223.0 L416.4,216.0 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="163.8,201.2 181.9,210.1 198.6,223.3 183.0,216.3 "/>
+	</g>
+	<path d="M163.8,201.2 L183.0,216.3 L198.6,223.3 L181.9,210.1 L163.8,201.2 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="391.9,228.5 379.7,233.9 400.9,223.0 416.4,216.0 "/>
+	</g>
+	<path d="M391.9,228.5 L416.4,216.0 L400.9,223.0 L379.7,233.9 L391.9,228.5 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="183.0,216.3 198.6,223.3 219.7,234.1 207.4,228.8 "/>
+	</g>
+	<path d="M183.0,216.3 L207.4,228.8 L219.7,234.1 L198.6,223.3 L183.0,216.3 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="363.5,237.9 355.0,242.0 379.7,233.9 391.9,228.5 "/>
+	</g>
+	<path d="M363.5,237.9 L391.9,228.5 L379.7,233.9 L355.0,242.0 L363.5,237.9 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="207.4,228.8 219.7,234.1 244.3,242.2 235.7,238.1 "/>
+	</g>
+	<path d="M207.4,228.8 L235.7,238.1 L244.3,242.2 L219.7,234.1 L207.4,228.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="332.2,243.8 327.9,247.1 355.0,242.0 363.5,237.9 "/>
+	</g>
+	<path d="M332.2,243.8 L363.5,237.9 L355.0,242.0 L327.9,247.1 L332.2,243.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="235.7,238.1 244.3,242.2 271.3,247.2 266.9,243.9 "/>
+	</g>
+	<path d="M235.7,238.1 L266.9,243.9 L271.3,247.2 L244.3,242.2 L235.7,238.1 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="299.6,245.8 299.6,248.8 327.9,247.1 332.2,243.8 "/>
+	</g>
+	<path d="M299.6,245.8 L332.2,243.8 L327.9,247.1 L299.6,248.8 L299.6,245.8 "/>
+	<g style="stroke:none; shape-rendering:crispEdges">
+		<polygon fill="rgb(223, 230,  46)" points="266.9,243.9 271.3,247.2 299.6,248.8 299.6,245.8 "/>
+	</g>
+	<path d="M266.9,243.9 L299.6,245.8 L299.6,248.8 L271.3,247.2 L266.9,243.9 "/>
+	<g transform="translate(182.5,426.3)" style="stroke:none; fill:black; font-family:Arial; font-size:12.00pt; text-anchor:middle">
+		<text/>
+	</g>
+	<g transform="translate(503.6,377.3)" style="stroke:none; fill:black; font-family:Arial; font-size:12.00pt; text-anchor:middle">
+		<text/>
+	</g>
+</g>
+</svg>
