@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" viewBox="-160 -89 320 240">
+ <title>3 utilities problem moebius</title>
+ <desc>Connecting three utilities directly to three houses on a real projective plane can be done without crossing, as drawn by CMG Lee.</desc>
+ <defs>
+  <filter id="filter_shade">
+   <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+   <feMorphology operator="dilate" radius="2"/>
+   <feComposite  operator="out" in="SourceAlpha"/>
+   <feBlend in2="SourceGraphic" mode="multiply"/>
+  </filter>
+  <radialGradient id="grad_half" cx="70%" cy="80%" r="90%" fx="50%" fy="50%">
+   <stop offset="67%" stop-color="#f8f8f8"/>
+   <stop offset="90%" stop-color="#cccccc"/>
+   <stop offset="95%" stop-color="#999999"/>
+  </radialGradient>
+  <g id="house">
+   <path d="M 0,-20 L 20,0 H 16 V 20 H -16 V 0 H -20 Z"      fill="#000000"/>
+   <path d="M -10,2 H -4 V 18 H -10 Z M 2,2 H 10 V 12 H 2 Z" fill="#999999"/>
+  </g>
+  <circle id="utility" cx="0" cy="0" r="20" fill="#000000"/>
+  <g id="water">
+   <use xlink:href="#utility"/>
+   <path d="M -16,-4 c 16,-12 16,12 32,-5 c -16,12 -16,-12 -32,5
+            m   0, 7 c 16,-12 16,12 32,-5 c -16,12 -16,-12 -32,5
+            m   0, 7 c 16,-12 16,12 32,-5 c -16,12 -16,-12 -32,5" fill="#6699ff"/>
+  </g>
+  <g id="gas">
+   <use xlink:href="#utility"/>
+   <path d="M 0,16 C -24,4 12,-8 -4,-18 Q 22,0 0,16" fill="#ff3333"/>
+   <path d="M 0,16 Q -8,8 0,-2 Q 8,8 0,16" fill="#ff9999"/>
+  </g>
+  <g id="elec">
+   <use xlink:href="#utility"/>
+   <path d="M -4,-14 H 6 L 2,-4 H 12 L -4,16 L 0,2 H -8 Z" fill="#ffcc00"/>
+  </g>
+ </defs>
+ <circle cx="0" cy="0" r="99999" fill="#ffffff"/>
+ <g id="moebius" fill="#f8f8f8" stroke="#cccccc" filter="url(#filter_shade)">
+  <use xlink:href="#half" fill="url(#grad_half)" transform="scale(-1,1)"/>
+  <path id="half" d="M 0,-25 C 50,-25 30,-80 -40,-85 H 40 Q 155,-85 155,0 V 70 Q 155,148 40,148 H -1"/>
+ </g>
+ <mask id="clip_moebius"><use xlink:href="#moebius"/></mask>
+ <g fill="none" stroke-width="1.5" stroke-linecap="round" mask="url(#clip_moebius)">
+  <g stroke="#3333ff">
+   <path d="M -100,100 Q -157, 60         -100,0" stroke-width="6"/>
+   <path d="M -100,100 Q  -30, 90            0,0" stroke-width="3"/>
+   <path d="M -100,100 Q  -50,-70 -17,-80 M 30,-86 Q 60,-86 100,0"/>
+  </g>
+  <g stroke="#ff0000">
+   <path d="M    0,100 C -112,200 -200,50 -100,0" stroke-width="6"/>
+   <path d="M    0,100 V                     0,0" stroke-width="3"/>
+   <path d="M    0,100 C  112,200  200,50  100,0"/>
+  </g>
+  <g stroke="#ff9900">
+   <path d="M  100,100 Q   50,-88 -10,-88 M -40,-88 Q -70,-88 -100,0" stroke-width="6"/>
+   <path d="M  100,100 Q   30, 90            0,0" stroke-width="3"/>
+   <path d="M  100,100 Q  157, 60          100,0"/>
+  </g>
+  <use xlink:href="#house" transform="translate(-100,  0)"/>
+  <use xlink:href="#house" transform="translate(   0,  0)"/>
+  <use xlink:href="#house" transform="translate( 100,  0)"/>
+  <use xlink:href="#water" transform="translate(-100,100)"/>
+  <use xlink:href="#gas"   transform="translate(   0,100)"/>
+  <use xlink:href="#elec"  transform="translate( 100,100)"/>
+ </g>
+</svg>
