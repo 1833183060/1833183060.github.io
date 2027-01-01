@@ -1,0 +1,78 @@
+:root{--ink:#142f36;--teal:#006d74;--rust:#a53c22;--line:#d4dfda;--muted:#52686a;--paper:#fbfaf6;--serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid var(--line)}
+header nav,main,footer{width:min(1150px,91%);margin:auto}
+header nav,footer,.brand,.meta,.entry{display:flex;align-items:center;gap:26px;font-size:15px}
+header nav{height:74px}
+.brand{margin-right:auto;font:bold 22px var(--serif);gap:10px}
+.brand svg{width:37px;fill:none;stroke:var(--teal);stroke-width:2}
+.brand circle{fill:var(--rust);stroke:none}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--rust)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main{display:grid;grid-template-columns:218px minmax(0,824px);gap:clamp(44px,6vw,84px);padding:42px 0 64px}
+aside{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:thin;align-self:start;scrollbar-color:#bccdc9 transparent}
+summary{font-weight:650;cursor:pointer;padding-bottom:11px}
+aside nav{border-left:1px solid var(--line);font-size:15px}
+aside a{display:block;line-height:1.5;padding:5px 5px 5px 15px;margin-left:-1px;border-left:2px solid transparent}
+aside .level3{font-size:14px;color:var(--muted);padding:3px 4px 3px 30px}
+aside a[aria-current]{color:var(--teal);font-weight:650;border-color:currentColor;background:#e6f2ee}
+.meta,footer{justify-content:space-between;color:var(--muted)}
+.meta span{font:italic 21px Georgia,serif;color:var(--teal)}
+article{font-size:17px;line-height:1.92;overflow-wrap:anywhere}
+article a,.meta a{color:var(--teal);text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px;text-decoration-color:#afceca}
+article a:hover,.meta a:hover{color:var(--rust);text-decoration-color:currentColor}
+h1,h2,h3{font-family:var(--serif);line-height:1.42;clear:both;text-wrap:pretty}
+h1{font-size:clamp(36px,4vw,46px);margin:6px 0 0;letter-spacing:.04em;border-bottom:2px solid var(--ink);padding-bottom:13px}
+h2{font-size:29px;margin:1.65em 0 .5em;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{font-size:23px;margin:1.5em 0 .55em}
+[id]{scroll-margin-top:24px}
+li:target{background:#e6f2ee}
+p{margin:1em 0}
+blockquote{color:var(--muted);font-size:15px;margin:1.5em 0;border-left:3px solid #8ab5ac;padding-left:1em}
+blockquote strong{color:var(--teal)}
+h1+blockquote{margin:14px 0 24px;border:0;padding:0;font-size:14px}
+h1+blockquote p{margin:0}
+ul,ol{padding-left:1.55em}
+li+li{margin-top:.6em}
+li::marker{color:var(--teal)}
+figure{margin:0;text-align:center}
+figure a{display:block;cursor:zoom-in}
+img{display:block;width:100%;object-fit:contain}
+.cover,.side{float:right;width:224px;margin:0 0 22px 32px}
+.cover img{height:342px}
+.side img{height:166px}
+figcaption{font-size:14px;line-height:1.65;color:var(--muted);margin:10px auto 0}
+.cover figcaption{text-align:left}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:32px 0}
+.gallery img{aspect-ratio:1}
+.katex{font-size:1.1em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.45em 0;margin:.6em auto}
+#参见~ul,#注释~ol,#来源与许可~p{font-size:15px}
+#参见~ul:has(+h3),#参见+h3+ul{columns:2}
+footer{border-top:1px solid var(--line);padding:22px 0 36px}
+.index{display:block;max-width:824px;min-height:65vh}
+.entry{font:bold 25px var(--serif);padding:20px 8px;border-bottom:1px solid var(--line)}
+.entry img{width:62px;height:96px}
+.entry span:last-child{margin-left:auto}
+.entry small{display:block;font:italic 18px Georgia,serif;color:var(--muted);margin-top:6px}
+@media(max-width:900px){
+  main{display:block;padding-top:20px}
+  aside{position:static;max-height:none;border-bottom:1px solid var(--line);margin-bottom:22px}
+  aside nav{margin-bottom:14px;columns:2}
+}
+@media(max-width:620px){
+  header nav{height:60px;gap:14px;font-size:13px}
+  .brand{font-size:18px;gap:4px}
+  .brand svg{width:28px}
+  article{font-size:16px}
+  h2{font-size:25px}
+  h3{font-size:21px}
+  .cover,.side{float:none;width:100%;max-width:300px;margin:20px auto}
+  .cover img{height:252px}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:22px}
+  .gallery figure:last-child{grid-column:1/-1;width:48%;justify-self:center}
+  aside nav{columns:1}
+  .katex-display{font-size:.94em}
+}
