@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拓扑学 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Topology/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E7%A0%94%E7%A9%B6%E5%8A%A8%E6%9C%BA">研究动机</a>
+<a class="level2" href="#%E5%8E%86%E5%8F%B2">历史</a>
+<a class="level2" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5">基本概念</a>
+<a class="level3" href="#%E9%9B%86%E5%90%88%E4%B8%8A%E7%9A%84%E6%8B%93%E6%89%91">集合上的拓扑</a>
+<a class="level3" href="#%E8%BF%9E%E7%BB%AD%E5%87%BD%E6%95%B0%E4%B8%8E%E5%90%8C%E8%83%9A">连续函数与同胚</a>
+<a class="level3" href="#%E6%B5%81%E5%BD%A2">流形</a>
+<a class="level2" href="#%E5%88%86%E6%94%AF">分支</a>
+<a class="level3" href="#%E4%B8%80%E8%88%AC%E6%8B%93%E6%89%91%E5%AD%A6">一般拓扑学</a>
+<a class="level3" href="#%E4%BB%A3%E6%95%B0%E6%8B%93%E6%89%91%E5%AD%A6">代数拓扑学</a>
+<a class="level3" href="#%E5%BE%AE%E5%88%86%E6%8B%93%E6%89%91%E5%AD%A6">微分拓扑学</a>
+<a class="level3" href="#%E5%87%A0%E4%BD%95%E6%8B%93%E6%89%91%E5%AD%A6">几何拓扑学</a>
+<a class="level3" href="#%E6%8E%A8%E5%B9%BF">推广</a>
+<a class="level2" href="#%E5%BA%94%E7%94%A8">应用</a>
+<a class="level3" href="#%E7%94%9F%E7%89%A9%E5%AD%A6">生物学</a>
+<a class="level3" href="#%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6">计算机科学</a>
+<a class="level3" href="#%E7%89%A9%E7%90%86%E5%AD%A6">物理学</a>
+<a class="level3" href="#%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%AD%A6">机器人学</a>
+<a class="level3" href="#%E6%B8%B8%E6%88%8F%E4%B8%8E%E7%9B%8A%E6%99%BA%E9%A2%98">游戏与益智题</a>
+<a class="level3" href="#%E7%BA%A4%E7%BB%B4%E8%89%BA%E6%9C%AF">纤维艺术</a>
+<a class="level2" href="#%E7%A0%94%E7%A9%B6%E8%B5%84%E6%BA%90">研究资源</a>
+<a class="level3" href="#%E4%B8%BB%E8%A6%81%E6%9C%9F%E5%88%8A">主要期刊</a>
+<a class="level3" href="#%E4%B8%BB%E8%A6%81%E4%B9%A6%E7%B1%8D">主要书籍</a>
+<a class="level2" href="#%E5%8F%A6%E8%A7%81">另见</a>
+<a class="level2" href="#%E6%B3%A8%E9%87%8A">注释</a>
+<a class="level2" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a>
+<a class="level2" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB">延伸阅读</a>
+<a class="level2" href="#%E5%A4%96%E9%83%A8%E9%93%BE%E6%8E%A5">外部链接</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Topology</span><a href="https://en.wikipedia.org/wiki/Topology">英文原文 ↗</a></div>
+<article><h1>拓扑学</h1><p><strong>拓扑学</strong>（topology）一词源于希腊语 τόπος（地方、位置）和 λόγος（研究）。这门数学分支研究几何对象在连续变形下保持不变的性质。直观地说，可以拉伸、扭转、揉皱、弯曲，但不能封住或开出一个洞，不能撕开、粘合，也不能让物体穿过自身。</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Torus_knot_2.stl">英文条目所用的三维纽结模型</a>配有关于八字结的说明。八字结是素结，在亚历山大–布里格斯记号中写作 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>4</mn><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">4_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.79444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>。</p>
+<p>拓扑空间是配备了某种结构的集合，这种结构叫作拓扑。借助它可以定义子空间的连续变形，更一般地，可以定义各种连续性。欧氏空间以及更一般的度量空间都是拓扑空间的例子，因为任何距离或度量都确定一个拓扑。拓扑学中常研究<a href="../Homeomorphism/">同胚</a>与同伦。在同胚下不变的性质称为拓扑性质。基本例子包括维数、紧致性和连通性。维数区分直线和<a href="../Surface_(topology)/">曲面</a>，紧致性区分直线和圆周，连通性区分一个圆周和两个互不相交的圆周。</p>
+<blockquote>
+<p>译注　开头的直观描述接近环境同痕。一般的同伦允许变形途中出现自交和压缩。同伦等价比同胚弱，例如直线和一点同伦等价，但它们的维数和紧致性都不同。</p>
+</blockquote>
+<p>拓扑学的基本思想可以追溯到戈特弗里德·威廉·莱布尼茨。他在 17 世纪就设想过位置几何学（geometria situs）和位置分析学（analysis situs）。莱昂哈德·欧拉关于柯尼斯堡七桥问题的结果和多面体公式，可以说是这个领域最早的定理。约翰·本尼迪克特·利斯廷在 19 世纪引入了“拓扑学”这一术语，拓扑空间的概念则到 20 世纪初的几十年间才逐渐形成。</p>
+<h2 id="研究动机">研究动机</h2>
+<div class="illustration"><figure><a href="../media/Mobius_strip.jpg"><img src="../media/Mobius_strip.jpg" alt="莫比乌斯带"></a><figcaption>莫比乌斯带只有一面，边界只有一个分支，是拓扑学研究的对象之一。</figcaption></figure></div>
+<p>拓扑学源于一个观察。有些几何问题只取决于各个部分怎样连接，物体的精确形状无关紧要。例如正方形的边界与圆周有许多共同性质。从拓扑角度看，两者都是一维的，都把平面分成内部和外部两部分。</p>
+<p>在拓扑学最早的几篇论文之一中，欧拉证明，不可能在柯尼斯堡城（今加里宁格勒）找到一条路线，使人恰好走过每一座桥一次。<a href="#note-1">¹</a> 结论与桥的长度、桥与桥之间的距离无关，关键只在于哪些桥连接了哪些岛或河岸。柯尼斯堡七桥问题由此引出了数学的一个分支，即图论。<a href="#note-2">²</a></p>
+<p>代数拓扑中有一个类似的例子。毛球定理说，要把一个毛球上的毛都梳得平贴球面，总得留下一个发旋。<a href="#note-3">³</a> 许多人一听就觉得可信，尽管换成严格的说法，未必立即认得出是同一件事。二维球面上不存在处处非零的连续切向量场。和七桥问题一样，结论与球的精确形状无关。只要表面光滑、封闭且没有把手，团块的外形可以很不规则。</p>
+<p>要研究这类与具体形状无关的问题，就得说清楚它们究竟依赖哪些性质。同胚的概念由此产生。只要桥梁网络与柯尼斯堡的网络同胚，就同样不可能每座桥恰好走一次。对任何与球面同胚的光滑曲面，毛球定理也都成立。</p>
+<div class="gallery"><figure><a href="../media/Topology_joke.jpg"><img src="../media/Topology_joke.jpg" alt="从杯子到甜甜圈的陶瓷模型"></a><figcaption>基南·克雷恩和亨利·塞格曼制作的陶瓷模型，展示咖啡杯怎样连续变成甜甜圈。</figcaption></figure><figure><a href="../media/Mug_and_Torus_morph.gif"><img src="../media/Mug_and_Torus_morph.gif" alt="杯子与环面的连续变形"></a><figcaption>杯把上的洞对应甜甜圈中央的洞。</figcaption></figure></div>
+<p>直观地说，如果一个空间可以不经剪切或粘合连续变成另一个，两者就同胚。著名的“拓扑学家的早餐”笑话说，拓扑学家分不清咖啡杯和甜甜圈。<a href="#note-4">⁴</a> 拿一个柔软的甜甜圈状环体，在上面按出一个凹坑，逐渐把坑扩大，同时把中间的洞缩小，让它成为杯把上的洞，就做出了咖啡杯。<a href="#note-5">⁵</a></p>
+<p>同胚可以看作最基本的拓扑等价关系。另一种是同伦等价。粗略地说，如果能从同一个较大的空间出发，以两种方式把它连续收缩到两个对象上，并在各自收缩过程中保持目标对象不动，那么这两个对象同伦等价。</p>
+<h2 id="历史">历史</h2>
+<div class="illustration"><figure><a href="../media/Konigsberg_bridges.png"><img src="../media/Konigsberg_bridges.png" alt="柯尼斯堡七桥示意图"></a><figcaption>欧拉解决了柯尼斯堡七桥问题。</figcaption></figure></div>
+<p>拓扑学作为一门界定明确的数学学科形成于 20 世纪初，一些零散成果却可以向前追溯几个世纪。<a href="#note-6">⁶</a> 欧拉研究的若干几何问题就在其中。他在 1736 年关于柯尼斯堡七桥的论文被视为拓扑学最早的实际应用之一。<a href="#note-6">⁶</a> 1750 年 11 月 14 日，欧拉写信告诉一位朋友，他意识到了多面体的棱的重要性。由此产生了多面体公式</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>−</mo><mi>E</mi><mo>+</mo><mi>F</mi><mo>=</mo><mn>2</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">V-E+F=2,</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.76666em;vertical-align:-0.08333em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.8388800000000001em;vertical-align:-0.19444em;"></span><span class="mord">2</span><span class="mpunct">,</span></span></span></span></span>
+<p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo separator="true">,</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">V,E,F</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8777699999999999em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span></span></span></span> 分别表示顶点数、棱数和面数。这里考虑的是边界与球面同胚的多面体，例如凸多面体。有些学者把这一结果看作拓扑学的第一条定理，以它为拓扑学诞生的标志。<a href="#note-7">⁷</a></p>
+<p>奥古斯丁-路易·柯西、路德维希·施莱夫利、约翰·本尼迪克特·利斯廷、<a href="../Bernhard_Riemann/">伯恩哈德·黎曼</a>和恩里科·贝蒂又作出了进一步贡献。<a href="#note-8">⁸</a> 利斯廷在 1847 年用母语德文写成的《拓扑学初探》中引入了 Topologie 一词。这个词首次见诸印刷之前，他在通信中已使用了十年。<a href="#note-9">⁹</a> 1883 年，《自然》刊登利斯廷的讣告，使用了英语形式 topology，用它把研究性质的几何学与主要研究数量关系的普通几何学区别开来。<a href="#note-10">¹⁰</a></p>
+<p>亨利·庞加莱修正并综合了前人的工作，又大大扩展了研究范围。他在 1895 年发表开创性的论文《位置分析》，引入今天所谓同伦和同调的概念。两者如今都属于代数拓扑。<a href="#note-8">⁸</a></p>
+<p>下表列出闭连通二维流形的拓扑特征。<a href="#note-8">⁸</a> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi></mrow><annotation encoding="application/x-tex">\chi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal">χ</span></span></span></span> 为欧拉示性数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">b_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.84444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathnormal">i</span></span></span></span> 个贝蒂数，最后一列为一维整系数同调的挠系数。<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> 表示把手个数，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">c</span></span></span></span> 表示交叉帽个数。</p>
+<p><strong>可定向曲面</strong></p>
+<table>
+<thead>
+<tr>
+<th>曲面</th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi></mrow><annotation encoding="application/x-tex">\chi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal">χ</span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b_0,b_1,b_2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></th>
+<th>挠系数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>球面</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td>无</td>
+</tr>
+<tr>
+<td>环面</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,2,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td>无</td>
+</tr>
+<tr>
+<td>双环面</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,4,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td>无</td>
+</tr>
+<tr>
+<td><a href="../Genus_(mathematics)/">亏格</a> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> 的曲面</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>2</mn><mi>g</mi></mrow><annotation encoding="application/x-tex">2-2g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.8388800000000001em;vertical-align:-0.19444em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mi>g</mi><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,2g,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td>
+<td>无</td>
+</tr>
+</tbody></table>
+<p><strong>不可定向曲面</strong></p>
+<p>记 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn><mi>g</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">k=2g+c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.8388800000000001em;vertical-align:-0.19444em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">c</span></span></span></span>，其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span></span></span></span>。</p>
+<table>
+<thead>
+<tr>
+<th>曲面</th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>χ</mi></mrow><annotation encoding="application/x-tex">\chi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal">χ</span></span></span></span></th>
+<th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b_0,b_1,b_2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></th>
+<th>挠系数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../Real_projective_plane/">实射影平面</a></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span></td>
+</tr>
+<tr>
+<td><a href="../Klein_bottle/">克莱因瓶</a></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,1,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span></td>
+</tr>
+<tr>
+<td>球面加 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">c</span></span></span></span> 个交叉帽</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">2-c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">c</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,c-1,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span></td>
+</tr>
+<tr>
+<td>球面加 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> 个把手和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">c</span></span></span></span> 个交叉帽</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">2-k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.72777em;vertical-align:-0.08333em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,k-1,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span></td>
+</tr>
+</tbody></table>
+<p>20 世纪，拓扑学在基础理论和对其他数学领域的应用方面都有重要进展。1906 年，莫里斯·弗雷歇综合了格奥尔格·康托尔、维托·沃尔泰拉、切萨雷·阿尔泽拉、雅克·阿达马、朱利奥·阿斯科利等人关于函数空间的研究，引入了度量空间。<a href="#note-11">¹¹</a> 今天，度量空间被看作一般拓扑空间的特例。同一个<a href="../Metrizable_space/">可度量化空间</a>可能有许多不同的度量给出原有拓扑。1914 年，费利克斯·豪斯多夫创造了“拓扑空间”这个术语，所定义的是今天的<a href="../Hausdorff_space/">豪斯多夫空间</a>。<a href="#note-12">¹²</a> 现在通用的拓扑空间概念稍为宽泛，由卡齐米日·库拉托夫斯基于 1922 年给出。<a href="#note-13">¹³</a></p>
+<p>现代拓扑学在很大程度上依赖康托尔在 19 世纪后期发展起来的集合论思想。除了奠定集合论的基础，康托尔还在研究傅里叶级数时考察了欧氏空间中的点集。后来的发展见下文的一般拓扑学和代数拓扑学。</p>
+<p>2022 年，丹尼斯·沙利文获得阿贝尔奖，以表彰他对广义的拓扑学作出的开创性贡献，尤其是代数、几何和动力系统方面的贡献。<a href="#note-14">¹⁴</a></p>
+<h2 id="基本概念">基本概念</h2>
+<h3 id="集合上的拓扑">集合上的拓扑</h3>
+<p>“拓扑”也指这门学科的一个核心数学概念。非正式地说，拓扑描述一个集合中各元素在空间上的相互关系。同一个集合可以有不同的拓扑。例如实直线、<a href="../Complex_plane/">复平面</a>和康托尔集的基数相同，选定双射以后，可以把它们看成同一集合配上三种不同拓扑。</p>
+<p>严格地说，设 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> 是集合，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> 是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> 的一族子集。如果满足以下条件，就称 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> 是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> 上的拓扑。<a href="#note-15">¹⁵</a></p>
+<ul>
+<li>空集和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> 都属于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>。</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> 中任意多个成员的并仍属于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>。</li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> 中有限多个成员的交仍属于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>。</li>
+</ul>
+<p>这时，二元组 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>τ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X,\tau)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mclose">)</span></span></span></span> 叫作拓扑空间。也可以用 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>τ</mi></msub></mrow><annotation encoding="application/x-tex">X_\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.151392em;"><span style="top:-2.5500000000000003em;margin-left:-0.07847em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1132em;">τ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 表示赋予特定拓扑 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> 的集合 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span>。</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span> 的成员叫作 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> 中的开集。如果一个子集的补集属于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span>，即补集是开集，就称该子集为闭集。一个子集可能只开不闭，只闭不开，既开又闭（开闭集），也可能既不开又不闭。空集和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> 本身总是既开又闭。含有点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">x</span></span></span></span> 的开集称为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">x</span></span></span></span> 的开邻域。凡包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">x</span></span></span></span> 的某个开邻域的子集，都称为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">x</span></span></span></span> 的邻域。</p>
+<h3 id="连续函数与同胚">连续函数与同胚</h3>
+<div class="illustration"><figure><a href="../media/Spot_the_cow.gif"><img src="../media/Spot_the_cow.gif" alt="奶牛模型变为球面"></a><figcaption>同胚的另一个例子。图中奶牛模型的表面可以连续变成球面。</figcaption></figure></div>
+<p>一个拓扑空间到另一个拓扑空间的函数或映射，如果使每个开集的原像都是开集，就称为连续函数。对于实数到实数的函数，当两边都取标准拓扑时，这个定义与微积分中的连续性定义等价。若连续函数既是单射又是满射，且逆函数也连续，就称它为同胚，并说定义域与值域同胚。换句话说，点之间的双射自然地给出了两边开集之间的对应。两个同胚空间具有完全相同的拓扑性质，因而在拓扑上视为相同。立方体的表面与球面同胚，咖啡杯的表面与甜甜圈的表面也同胚。但球面与甜甜圈的表面不同胚。</p>
+<h3 id="流形">流形</h3>
+<p>拓扑空间可以千奇百怪，但拓扑学的许多领域都集中研究一类更为熟悉的空间，称为流形。流形在每一点附近都像欧氏空间。确切地说，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">n</span></span></span></span> 维无边界流形的每一点都有一个邻域同胚于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">n</span></span></span></span> 维欧氏空间。直线和圆周都是一维流形，平面上有一个交叉点的 8 字形却不是。二维流形又叫曲面。平面、球面和环面都可以在三维空间中无自交地实现，克莱因瓶和实射影平面则做不到。</p>
+<h2 id="分支">分支</h2>
+<h3 id="一般拓扑学">一般拓扑学</h3>
+<p>一般拓扑学研究拓扑学使用的基本集合论定义和构造。<a href="#note-16">¹⁶</a><a href="#note-17">¹⁷</a> 它是微分拓扑、几何拓扑、代数拓扑等大多数其他分支的基础，也叫点集拓扑学。</p>
+<p>基本研究对象是拓扑空间，即赋予拓扑的集合。拓扑是一族称为开集的子集，对有限交和任意并（无论有限或无限）封闭。用开集就能定义连续性、紧致性、连通性等基本概念。直观上，连续函数把邻近的点映到邻近的点。紧集可以用有限多个任意小的集合覆盖。连通集无法拆成互相分离的两块。“邻近”“任意小”和“分离”都可以用开集精确表述。同一集合上可以定义多种拓扑。改变开集族就改变了拓扑，哪些函数连续、哪些子集紧致或连通也可能随之改变。</p>
+<blockquote>
+<p>译注　紧致性的准确定义是每个开覆盖都有有限子覆盖。在度量空间中，能对每个正半径用有限多个该半径的球覆盖，称为全有界。开区间 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 就是全有界而不紧致的例子。</p>
+</blockquote>
+<p>度量空间是重要的一类拓扑空间，其中任意两点间的距离由一个叫作度量的函数给出。在度量空间中，开集是开球的并。以 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">x</span></span></span></span> 为中心、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span> 为半径的开球由与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">x</span></span></span></span> 距离小于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span> 的所有点组成。实直线、复平面、实或复赋范向量空间、欧氏空间等许多常见空间的拓扑都可以由度量定义。有了度量，许多证明就简化了。</p>
+<h3 id="代数拓扑学">代数拓扑学</h3>
+<p>代数拓扑学用代数工具研究拓扑空间。<a href="#note-18">¹⁸</a> 基本目标是寻找代数不变量，借此把拓扑空间按同胚分类，或者更常见地，按同伦等价分类。</p>
+<p>最重要的不变量包括同伦群、同调和上同调。</p>
+<p>代数拓扑学主要用代数方法研究拓扑问题，有时也可以反过来用拓扑解决代数问题。例如，借助代数拓扑可以简便地证明，自由群的任意子群仍然是自由群。</p>
+<h3 id="微分拓扑学">微分拓扑学</h3>
+<p>微分拓扑学研究可微流形上的可微函数。<a href="#note-19">¹⁹</a> 它与微分几何密切相关，两者共同构成可微流形的几何理论。</p>
+<p>具体来说，微分拓扑学考察那些只需流形具有光滑结构就能定义的性质与结构。单有光滑结构的流形有较大的变形自由。增加几何结构后，微分拓扑中原本允许的某些等价关系和变形就可能受到阻碍。例如，体积和黎曼曲率是能区分同一光滑流形上不同几何结构的不变量。有些流形可以光滑地“摊平”，但摊平时可能要扭曲空间，改变曲率或体积。</p>
+<h3 id="几何拓扑学">几何拓扑学</h3>
+<p>几何拓扑学主要研究低维流形，即二、三、四维流形及其与几何的相互作用，同时也涉及一部分高维拓扑。<a href="#note-20">²⁰</a> 研究课题包括<a href="../Orientability/">可定向性</a>、把手分解、局部平坦性、揉皱现象，以及平面和高维的舍恩弗利斯定理。</p>
+<p>在高维拓扑中，示性类是基本不变量，手术理论是关键理论之一。</p>
+<p>低维拓扑有很强的几何色彩。二维的<a href="../Uniformization_theorem/">一致化定理</a>说明，曲面可以赋予常曲率度量，相应的几何有三种，即正曲率的球面几何、零曲率的平坦几何和负曲率的双曲几何。三维的几何化猜想如今已成为定理。按这一理论，闭可定向三维流形可以沿合适的球面和环面分解，所得各部分的内部各有八种标准几何之一。</p>
+<p>二维拓扑可以从单复变几何来研究，因为<a href="../Riemann_surface/">黎曼曲面</a>就是复曲线。固定定向后，曲面上度量的每个共形类都对应唯一的相容复结构，一致化定理又给出其中的常曲率代表。四维拓扑也可以从两个复变量的几何，即复曲面的角度研究，不过并非每个四维流形都容许复结构。</p>
+<h3 id="推广">推广</h3>
+<p>有时需要拓扑学的工具，手头却没有可供使用的点集。在无点拓扑学里，人们把开集构成的格作为理论的基本对象。<a href="#note-21">²¹</a> 格罗滕迪克拓扑则是一般范畴上的结构。它使人们能在这些范畴上定义层，进而建立一般的上同调理论。<a href="#note-22">²²</a></p>
+<h2 id="应用">应用</h2>
+<h3 id="生物学">生物学</h3>
+<p>拓扑学已用于研究多种生物系统，包括分子和纳米结构，例如膜状物体，由此发展出分子拓扑学和分子纳米拓扑学。回路拓扑和纽结理论还广泛用于对折叠后的蛋白质及核酸的拓扑结构进行分类和比较。回路拓扑根据分子链内部的接触和链的交叉两两之间怎样排列，对折叠的分子链分类。纽结理论是拓扑学的一个分支，在生物学中可以用来研究某些酶对 DNA 的影响。这些酶能使 DNA 发生切断、扭转和重接，可能形成纽结，产生电泳迁移变慢等可观察的效应。<a href="#note-23">²³</a></p>
+<h3 id="计算机科学">计算机科学</h3>
+<p>拓扑数据分析用代数拓扑的方法判定一个集合的大尺度结构，例如辨别点云大体呈球面状还是环面状。主要步骤如下。</p>
+<ul>
+<li>用一族单纯复形代替数据点集，以衡量邻近程度的参数作为指标。</li>
+<li>用代数拓扑，特别是持续同调理论，分析这些复形。<a href="#note-24">²⁴</a></li>
+<li>把数据集的持续同调编码为条形码。每个区间记录某个同调类存续的参数范围，在给定参数处数出仍存在的条带，就得到该尺度的相应贝蒂数。<a href="#note-24">²⁴</a></li>
+</ul>
+<p>程序设计语言语义学的若干分支，例如域理论，也借助拓扑学作形式化描述。在萨姆森·艾布拉姆斯基和迈克尔·B. 斯迈思工作的基础上，史蒂夫·维克斯从开集构成的海廷代数以及某些情形下的布尔代数来刻画空间。开集对应半可判定的性质，等价地说，就是能够通过有限观察得到确认的性质。<a href="#note-25">²⁵</a></p>
+<h3 id="物理学">物理学</h3>
+<p>拓扑学与凝聚态物理、<a href="#note-26">²⁶</a> 量子场论、量子计算、物理宇宙学和光子学等领域都有联系。</p>
+<p>在机械工程和材料科学中，人们关心固体的力学性质怎样依赖拓扑结构。材料的电学和力学性质都受分子及基本单元的排列方式和网络结构影响。<a href="#note-27">²⁷</a> 人们研究揉皱结构的抗压强度，想弄清这些内部大多是空隙的结构为何有很高的强度重量比。<a href="#note-28">²⁸</a> 在接触力学中，刚度和摩擦怎样依赖表面结构的维数也是一个重要问题，研究成果可用于多体物理。</p>
+<p>拓扑量子场论（也称拓扑场论，简称 TQFT）是一种计算拓扑不变量的量子场论。它由物理学家提出，也很有数学价值。它与纽结理论、代数拓扑中的四维流形理论、代数几何中的<a href="../Moduli_space/">模空间</a>理论等都有联系。唐纳森、琼斯、威滕和孔采维奇都曾凭借与拓扑场论有关的工作获得菲尔兹奖。</p>
+<p>卡拉比–丘流形的拓扑分类对弦论意义重大，因为不同的流形上能存在不同类型的弦。<a href="#note-29">²⁹</a></p>
+<p>拓扑光子学把拓扑学引入材料物理，用来研究光的传播。<a href="#note-30">³⁰</a></p>
+<p>在拓扑量子计算机中，量子比特的信息编码在适当连续变形下保持不变的拓扑性质里。<a href="#note-31">³¹</a></p>
+<p>在宇宙学中，可以用拓扑描述宇宙的整体形状。<a href="#note-32">³²</a> 这一研究领域通常叫作时空拓扑学。</p>
+<p>在凝聚态物理中，拓扑物理的一项重要应用是实现受保护、能抵抗背向散射的单向流。人们最初在电子系统中通过著名的量子霍尔效应发现这一现象，后来又把它推广到光子学等物理领域。<a href="#note-33">³³</a> 戴维·索利斯、邓肯·霍尔丹和迈克尔·科斯特利茨因研究物质的拓扑相和拓扑相变而获得 2016 年诺贝尔物理学奖。<a href="#note-34">³⁴</a></p>
+<h3 id="机器人学">机器人学</h3>
+<p>机器人的各种可能位姿可用一个称为构型空间的流形描述。<a href="#note-35">³⁵</a> 运动规划要在构型空间的两点之间寻找路径。这些路径描述机器人的关节和其他部件怎样运动才能达到目标位姿。<a href="#note-36">³⁶</a></p>
+<h3 id="游戏与益智题">游戏与益智题</h3>
+<p>解环类益智玩具的设计利用了玩具形状及其各个部件的拓扑性质。<a href="#note-37">³⁷</a><a href="#note-38">³⁸</a><a href="#note-39">³⁹</a></p>
+<h3 id="纤维艺术">纤维艺术</h3>
+<p>在由多个单元拼成的作品中，要用一根线连续连接各块，可以安排好先后次序，使路线绕过每一块，途中不断线，每条边恰好经过一次。这是欧拉道路的一个应用。<a href="#note-40">⁴⁰</a></p>
+<h2 id="研究资源">研究资源</h2>
+<h3 id="主要期刊">主要期刊</h3>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Geometry_%26_Topology">Geometry &amp; Topology</a> 由 Mathematical Sciences Publishers 出版，专门刊载几何、拓扑及其应用方面的数学研究。</li>
+<li><a href="https://en.wikipedia.org/wiki/Journal_of_Topology">Journal of Topology</a> 刊登拓扑、几何和相邻数学领域中具有重要意义的高质量论文。</li>
+</ul>
+<h3 id="主要书籍">主要书籍</h3>
+<ul>
+<li>James R. Munkres，《拓扑学》（Topology），第 2 版，Prentice Hall，新泽西州上萨德尔里弗，2000 年，ISBN 978-0-13-181629-9。</li>
+<li>Stephen Willard，《一般拓扑学》（General Topology），Dover 数学丛书，纽约州米尼奥拉，2016 年，ISBN 978-0-486-43479-7。</li>
+<li>M. A. Armstrong，《基础拓扑学》（Basic Topology），数学本科生教材丛书，纽约，Springer-Verlag，1983 年，ISBN 978-0-387-90839-7。</li>
+<li>John L. Kelley，《一般拓扑学》（General Topology），Springer，1979 年，ISBN 0-387-90125-6。</li>
+</ul>
+<h2 id="另见">另见</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Characterizations_of_the_category_of_topological_spaces">拓扑空间范畴的刻画</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Equivariant_topology">等变拓扑学</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_algebraic_topology_topics">代数拓扑课题列表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_examples_in_general_topology">一般拓扑学例子列表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_general_topology_topics">一般拓扑学课题列表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_geometric_topology_topics">几何拓扑课题列表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_topology_topics">拓扑学课题列表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_publications_in_mathematics#Topology">拓扑学出版物</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Topoisomer">拓扑异构体</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Topology_glossary">拓扑学术语表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Topological_Galois_theory">拓扑伽罗瓦理论</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Topological_geometry">拓扑几何学</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Topological_order">拓扑序</a></li>
+</ul>
+<h2 id="注释">注释</h2>
+<ol>
+<li id="note-1"><p>Euler, Leonhard (1736). <a href="https://www.cantab.net/users/michael.behrend/repubs/maze_maths/pages/euler.html">Solutio problematis ad geometriam situs pertinentis</a>. Commentarii Academiae Scientarum Imperialis Petropolitanae. 8: 128–140. 原文存档于 29 June 2025. 查阅于 29 June 2025.</p>
+</li>
+<li id="note-2"><p>Shields, Rob (1 July 2012). &quot;Cultural Topology: The Seven Bridges of Königsburg, 1736&quot;. Theory, Culture &amp; Society. 29 (4–5): 43–57. <a href="https://doi.org/10.1177/0263276412451161">doi:10.1177/0263276412451161</a>. ISSN 0263-2764. 原文存档于 29 June 2025. 查阅于 29 June 2025.</p>
+</li>
+<li id="note-3"><p>Eisenberg, Murray; Guy, Robert (1 August 1979). &quot;A Proof of the Hairy Ball Theorem&quot;. The American Mathematical Monthly. 86 (7): 571–574. <a href="https://doi.org/10.1080/00029890.1979.11994857">doi:10.1080/00029890.1979.11994857</a>. ISSN 0002-9890.</p>
+</li>
+<li id="note-4"><p>Roux, Mariëtte Le; Hood, Marlowe (4 October 2016). <a href="https://phys.org/news/2016-10-coffee-donut-topology.html">咖啡杯何时是甜甜圈？拓扑学的解释</a>. phys.org. 原文存档于 29 June 2025. 查阅于 29 June 2025.</p>
+</li>
+<li id="note-5"><p>Hubbard, John H.; West, Beverly H. (1995). Differential Equations: A Dynamical Systems Approach. Part II: Higher-Dimensional Systems. Texts in Applied Mathematics. Vol. 18. Springer. p. 204. ISBN 978-0-387-94377-0.</p>
+</li>
+<li id="note-6"><p>Croom 1989, p. 7</p>
+</li>
+<li id="note-7"><p>Richeson 2008, p. 63; Aleksandrov 1969, p. 204</p>
+</li>
+<li id="note-8"><p>Richeson (2008)</p>
+</li>
+<li id="note-9"><p>Listing, Johann Benedict (1848). Vorstudien zur Topologie （《拓扑学初探》，德文）. Göttingen: Vandenhoeck und Ruprecht. p. 67.</p>
+</li>
+<li id="note-10"><p>Tait, Peter Guthrie (1 February 1883). &quot;Johann Benedict Listing (obituary)&quot;. Nature. 27 (692): 316–317. Bibcode:1883Natur..27..316P. <a href="https://doi.org/10.1038/027316a0">doi:10.1038/027316a0</a>.</p>
+</li>
+<li id="note-11"><p>Fréchet, Maurice (1906). Sur quelques points du calcul fonctionnel. OCLC 8897542.</p>
+</li>
+<li id="note-12"><p>Hausdorff, Felix (2002). Grundzüge der Mengenlehre （《集合论基础》）. Gesammelte Werke（德文）. Vol. II. Leipzig: Veit. pp. 91–576.</p>
+</li>
+<li id="note-13"><p>Croom 1989, p. 129</p>
+</li>
+<li id="note-14"><p><a href="https://abelprize.no/citation/citation-dennis-parnell-sullivan">2022 年阿贝尔奖颁奖词</a>. The Norwegian Academy of Science and Letters. 原文存档于 14 April 2022. 查阅于 23 March 2022.</p>
+</li>
+<li id="note-15"><p>Mendelson, Bert (1975). Introduction to Topology (3rd ed.). Dover Publications. p. 71. ISBN 978-0-486-13509-0.</p>
+</li>
+<li id="note-16"><p>Munkres, James R. Topology. Vol. 2. Upper Saddle River: Prentice Hall, 2000.</p>
+</li>
+<li id="note-17"><p>Adams, Colin Conrad, and Robert David Franzosa. Introduction to topology: pure and applied. Pearson Prentice Hall, 2008.</p>
+</li>
+<li id="note-18"><p>Allen Hatcher, Algebraic topology. <a href="https://web.archive.org/web/20120206155217/http://www.math.cornell.edu/~hatcher/AT/ATpage.html">2012 年 2 月 6 日存档</a> (2002) Cambridge University Press, xii+544 pp. ISBN 0-521-79160-X, 0-521-79540-0.</p>
+</li>
+<li id="note-19"><p>Lee, John M. (2006). Introduction to Smooth Manifolds. Springer-Verlag. ISBN 978-0-387-95448-6.</p>
+</li>
+<li id="note-20"><p>R. B. Sher and R. J. Daverman (2002), Handbook of Geometric Topology, North-Holland. ISBN 0-444-82432-4</p>
+</li>
+<li id="note-21"><p>Johnstone, Peter T. (1983). &quot;The point of pointless topology&quot;. Bulletin of the American Mathematical Society. 8 (1): 41–53. <a href="https://doi.org/10.1090/s0273-0979-1983-15080-2">doi:10.1090/s0273-0979-1983-15080-2</a>. 原文存档于 27 February 2021. 查阅于 13 January 2014.</p>
+</li>
+<li id="note-22"><p>Artin, Michael (1962). Grothendieck topologies. Cambridge, MA: Harvard University, Dept. of Mathematics. Zbl 0208.48701.</p>
+</li>
+<li id="note-23"><p>Adams, Colin (2004). The Knot Book: An Elementary Introduction to the Mathematical Theory of Knots. American Mathematical Society. ISBN 978-0-8218-3678-1.</p>
+</li>
+<li id="note-24"><p>Gunnar Carlsson (April 2009). &quot;Topology and data&quot; (PDF). Bulletin of the American Mathematical Society. New Series. 46 (2): 255–308. Bibcode:2009BAMaS..46..255C. <a href="https://doi.org/10.1090/S0273-0979-09-01249-X">doi:10.1090/S0273-0979-09-01249-X</a>. PDF 存档于 20 March 2009. 查阅于 30 December 2013.</p>
+</li>
+<li id="note-25"><p>Vickers, Steve (1996). Topology via Logic. Cambridge Tracts in Theoretical Computer Science. Cambridge University Press. ISBN 978-0-521-57651-2.</p>
+</li>
+<li id="note-26"><p><a href="https://www.nobelprize.org/nobel_prizes/physics/laureates/2016/press.html">2016 年诺贝尔物理学奖</a>. Nobel Foundation. 4 October 2016. 原文存档于 6 October 2016. 查阅于 12 October 2016.</p>
+</li>
+<li id="note-27"><p>Stephenson, C.; et., al. (2017). &quot;Topological properties of a self-assembled electrical network via ab initio calculation&quot;. Sci. Rep. 7 41621. Bibcode:2017NatSR...741621S. <a href="https://doi.org/10.1038/srep41621">doi:10.1038/srep41621</a>. PMC 5290745. PMID 28155863.</p>
+</li>
+<li id="note-28"><p>Cambou, Anne Dominique; Narayanan, Menon (2011). &quot;Three-dimensional structure of a sheet crumpled into a ball&quot;. Proceedings of the National Academy of Sciences of the United States of America. 108 (36): 14741–14745. arXiv:1203.5826. Bibcode:2011PNAS..10814741C. <a href="https://doi.org/10.1073/pnas.1019192108">doi:10.1073/pnas.1019192108</a>. PMC 3169141. PMID 21873249.</p>
+</li>
+<li id="note-29"><p>Yau, S. &amp; Nadis, S.; The Shape of Inner Space, Basic Books, 2010.</p>
+</li>
+<li id="note-30"><p><a href="https://shvets.aep.cornell.edu/pti/">拓扑光子学，Shvets 研究组</a>. shvets.aep.cornell.edu. 查阅于 17 September 2026.</p>
+</li>
+<li id="note-31"><p>Kitaev, Alexei (9 July 1997). &quot;Fault-tolerant quantum computation by anyons&quot;. Annals of Physics. 303 (1): 2–30. arXiv:quant-ph/9707021v1. Bibcode:2003AnPhy.303....2K. <a href="https://doi.org/10.1016/S0003-4916(02)00018-0">doi:10.1016/S0003-4916(02)00018-0</a>. S2CID 11199664.</p>
+</li>
+<li id="note-32"><p>The Shape of Space: How to Visualize Surfaces and Three-dimensional Manifolds 2nd ed (Marcel Dekker, 1985, ISBN 0-8247-7437-X)</p>
+</li>
+<li id="note-33"><p>Haldane, F. D. M.; Raghu, S. (10 January 2008). &quot;Possible Realization of Directional Optical Waveguides in Photonic Crystals with Broken Time-Reversal Symmetry&quot;. Physical Review Letters. 100 (1) 013904. arXiv:cond-mat/0503588. Bibcode:2008PhRvL.100a3904H. <a href="https://doi.org/10.1103/PhysRevLett.100.013904">doi:10.1103/PhysRevLett.100.013904</a>. ISSN 0031-9007. PMID 18232766. S2CID 44745453.</p>
+</li>
+<li id="note-34"><p>Gibney, Elizabeth; Castelvecchi, Davide (1 October 2016). &quot;Physics of 2D exotic matter wins Nobel&quot;. Nature. 538 (7623): 18. Bibcode:2016Natur.538...18G. <a href="https://doi.org/10.1038/nature.2016.20722">doi:10.1038/nature.2016.20722</a>. ISSN 1476-4687. PMID 27708331. 原文存档于 19 January 2025. 查阅于 29 June 2025.</p>
+</li>
+<li id="note-35"><p>John J. Craig, Introduction to Robotics: Mechanics and Control, 3rd Ed. Prentice-Hall, 2004</p>
+</li>
+<li id="note-36"><p>Farber, Michael (2008). Invitation to Topological Robotics. European Mathematical Society. ISBN 978-3-03719-054-8.</p>
+</li>
+<li id="note-37"><p>Horak, Mathew (2006). &quot;Disentangling Topological Puzzles by Using Knot Theory&quot;. Mathematics Magazine. 79 (5): 368–375. <a href="https://doi.org/10.2307/27642974">doi:10.2307/27642974</a>. JSTOR 27642974.</p>
+</li>
+<li id="note-38"><p><a href="https://web.archive.org/web/20221101044934/https://sma.epfl.ch/~ojangure/Notes.pdf">一道拓扑难题，2022 年 11 月 1 日存档</a>, Inta Bertuccioni, December 2003.</p>
+</li>
+<li id="note-39"><p><a href="https://www.futilitycloset.com/2012/06/23/the-figure-8-puzzle/">八字形谜题</a>，2017 年 5 月 25 日存档, Science and Math, June 2012.</p>
+</li>
+<li id="note-40"><p>Eckman, Edie (2012). Connect the shapes crochet motifs: creative techniques for joining motifs of all shapes. Storey Publishing. ISBN 978-1-60342-973-3.</p>
+</li>
+</ol>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li><p>Aleksandrov, P.S. (1969) [1956]. &quot;Chapter XVIII Topology&quot;. In Aleksandrov, A.D.; Kolmogorov, A.N.; Lavrent&#39;ev, M.A. (eds.). Mathematics / Its Content, Methods and Meaning (2nd ed.). The M.I.T. Press.</p>
+</li>
+<li><p>Croom, Fred H. (1989). Principles of Topology. Saunders College Publishing. ISBN 978-0-03-029804-2.</p>
+</li>
+<li><p>Richeson, D. (2008). Euler&#39;s Gem: The Polyhedron Formula and the Birth of Topology. Princeton University Press.</p>
+</li>
+</ul>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul>
+<li><p>Ryszard Engelking, General Topology, Heldermann Verlag, Sigma Series in Pure Mathematics, December 1989, ISBN 3-88538-006-4.</p>
+</li>
+<li><p>Bourbaki; Elements of Mathematics: General Topology, Addison–Wesley (1966).</p>
+</li>
+<li><p>Breitenberger, E. (2006). &quot;Johann Benedict Listing&quot;. In James, I.M. (ed.). History of Topology. North Holland. ISBN 978-0-444-82375-5.</p>
+</li>
+<li><p>Kelley, John L. (1975) [1955]. General Topology. Graduate Texts in Mathematics. Vol. 27 (2nd ed.). New York: Springer-Verlag. ISBN 978-0-387-90125-1. OCLC 1365153.</p>
+</li>
+<li><p>Brown, Ronald (2006). Topology and Groupoids. Booksurge. ISBN 978-1-4196-2722-4. 从几何动机讲解一般拓扑学，展示如何用群胚讨论范坎彭定理、<a href="../Covering_space/">覆盖空间</a>和轨道空间。</p>
+</li>
+<li><p>Wacław Sierpiński, General Topology, Dover Publications, 2000, ISBN 0-486-41148-6</p>
+</li>
+<li><p>Pickover, Clifford A. (2006). The Möbius Strip: Dr. August Möbius&#39;s Marvelous Band in Mathematics, Games, Literature, Art, Technology, and Cosmology. Thunder&#39;s Mouth Press. ISBN 978-1-56025-826-1. 面向大众介绍拓扑与几何。</p>
+</li>
+<li><p>Gemignani, Michael C. (1990) [1967]. Elementary Topology (2nd ed.). Dover Publications Inc. ISBN 978-0-486-66522-1.</p>
+</li>
+<li><p>Hocking, John; Young, Gail (1988). Topology (Revised ed.). Dover Publications. ISBN 978-0486656762.</p>
+</li>
+</ul>
+<h2 id="外部链接">外部链接</h2>
+<ul>
+<li><a href="https://www.encyclopediaofmath.org/index.php?title=Topology,_general">一般拓扑学</a>，《数学百科全书》，EMS Press，2001 [1994]。</li>
+<li>Viro、Ivanov、Netsvetaev 和 Kharlamov，<a href="http://www.pdmi.ras.ru/~olegviro/topoman/index.html">《初等拓扑学入门》</a>。</li>
+<li>几何中心的<a href="http://www.geom.uiuc.edu/zoo/">拓扑动物园</a>。</li>
+<li><a href="https://web.archive.org/web/20240428164301/http://at.yorku.ca/index.html">拓扑图集</a>，2024 年 4 月 28 日存档。</li>
+<li>Aisling McCluskey 和 Brian McMaster，<a href="https://web.archive.org/web/20110805165214/http://at.yorku.ca/i/a/a/b/23.htm">拓扑学课程讲义</a>，拓扑图集，2011 年 8 月 5 日存档。</li>
+<li><a href="https://web.archive.org/web/20090713073050/http://www.ornl.gov/sci/ortep/topology/defs.txt">拓扑学术语表</a></li>
+<li>哈斯勒·惠特尼的历史文章<a href="https://link.springer.com/chapter/10.1007/978-1-4612-2972-8_1">《1935 年的莫斯科，拓扑学走向美国》</a>。</li>
+</ul>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Topology">Topology</a>（<a href="https://en.wikipedia.org/w/index.php?title=Topology&oldid=1394325450">原文版本 1394325450</a>，<a href="https://en.wikipedia.org/w/index.php?title=Topology&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了部分术语、公式排版和条件说明。原文及非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。书目沿用原条目。</p>
+<p>以下插图来自维基共享资源，原样转载。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:M%C3%B6bius_strip.jpg">莫比乌斯带</a>，David Benbennick，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Topology_joke.jpg">从杯子到甜甜圈的陶瓷模型</a>，Keenan Crane 和 Henry Segerman，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mug_and_Torus_morph.gif">杯子与环面的连续变形</a>，Lucas Vieira，公有领域。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Konigsberg_bridges.png">柯尼斯堡七桥示意图</a>，Bogdan Giuşcă，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Spot_the_cow.gif">奶牛模型变为球面</a>，Keenan Crane 原作，Nepluno 制作动图，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+</ul>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
