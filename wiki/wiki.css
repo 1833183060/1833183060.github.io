@@ -50,7 +50,7 @@ img{display:block;width:100%;object-fit:contain}
 .reading{min-width:0}
 figcaption{font-size:14px;line-height:1.65;color:var(--muted);margin:10px auto 0}
 .cover figcaption{text-align:left}
-.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:32px 0}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;margin:32px 0}
 .gallery img{aspect-ratio:1}
 .katex{font-size:1.1em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:.45em 0;margin:.6em auto}
@@ -80,8 +80,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
   h3{font-size:21px}
   .cover,.side{float:none;width:100%;max-width:300px;margin:20px auto}
   .cover img{height:252px}
-  .gallery{grid-template-columns:repeat(2,1fr);gap:22px}
-  .gallery figure:last-child{grid-column:1/-1;width:48%;justify-self:center}
+  .gallery{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);gap:22px}
+  .gallery figure:last-child:nth-child(odd){grid-column:1/-1;width:48%;justify-self:center}
   aside nav{columns:1}
   .katex-display{font-size:.94em}
 }
