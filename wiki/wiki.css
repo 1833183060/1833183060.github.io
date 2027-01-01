@@ -92,3 +92,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px}
   aside nav{columns:1}
   .katex-display{font-size:.94em}
 }
+@media(max-width:410px){
+  article table{font-size:14px}
+  article td,article th{padding:9px 3px}
+}
