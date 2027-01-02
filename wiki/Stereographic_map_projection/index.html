@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>球极投影地图 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Stereographic_map_projection/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E5%8E%86%E5%8F%B2">历史</a>
+<a class="level2" href="#%E5%85%AC%E5%BC%8F">公式</a>
+<a class="level2" href="#%E6%80%A7%E8%B4%A8">性质</a>
+<a class="level2" href="#%E6%B4%BE%E7%94%9F%E6%8A%95%E5%BD%B1">派生投影</a>
+<a class="level2" href="#%E6%B3%A8%E9%87%8A">注释</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Stereographic map projection</span><a href="https://en.wikipedia.org/wiki/Stereographic_map_projection">英文原文 ↗</a></div>
+<article><h1>球极投影地图</h1><div class="gallery"><figure><a href="../media/Stereographic_projection_SW.JPG"><img src="../media/Stereographic_projection_SW.JPG" alt="南纬三十度以北的世界地图"></a><figcaption>用球极投影绘制的南纬 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">30^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">3</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span> 以北的世界地图，经纬网间隔为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mn>5</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">15^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">1</span><span class="mord"><span class="mord">5</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>。</figcaption></figure><figure><a href="../media/wiki-122-1.svg"><img src="../media/wiki-122-1.svg" alt="用蒂索变形椭圆显示球极投影的变形"></a><figcaption>带有蒂索变形椭圆的球极投影。各处的小圆保持圆形，大小随位置变化。</figcaption></figure></div>
+<p><strong>球极投影</strong>又称<strong>星盘投影</strong>或<strong>等角方位投影</strong>，是一种从古代就开始使用的等角地图投影。与正射投影和心射投影一样，<a href="../Stereographic_projection/">球极投影</a>属于方位投影。在球面上，它也是一种透视投影。</p>
+<p>对于椭球面，直接按透视方法定义的球极投影不具有等角性。为了保持方位投影和等角投影的性质，需要加以调整。<a href="https://en.wikipedia.org/wiki/Universal_polar_stereographic_coordinate_system">通用极地球极投影坐标系</a>采用的就是其中一种椭球面实现。</p>
+<h2 id="历史">历史</h2>
+<div class="illustration"><figure><a href="../media/Mercator_World_Map.jpg"><img src="../media/Mercator_World_Map.jpg" alt="墨卡托的东西半球世界地图"></a><figcaption>鲁莫尔德·墨卡托于 1587 年绘制的世界地图。两幅半球图都采用赤道式球极投影。</figcaption></figure></div>
+<p>古埃及人可能已经知道极地式球极投影。不过，人们常把它的发明归于喜帕恰斯，据说他是最早使用这种投影的希腊人。公元 4 世纪，希腊数学家亚历山大里亚的塞翁用过斜轴式球极投影。11 世纪，阿拉伯天文学家扎尔卡利用过赤道式球极投影。现存最早的文字描述见托勒密的《星盘论》（Planisphaerium），书中把它称为星盘投影。</p>
+<p>起初，球极投影只用于绘制星图。直到 1507 年，洛林圣迪耶的瓦尔特·卢德才绘出目前已知最早的地表球极投影地图。鲁莫尔德·墨卡托在 1595 年的地图集中使用赤道式球极投影后，这种投影在制图学中越来越流行。<a href="#note-1">¹</a> 整个 17 世纪都经常用到这种投影，尤其是用赤道式绘制东半球和西半球地图。<a href="#note-2">²</a></p>
+<p>埃德蒙·哈雷出于对星图的兴趣，于 1695 年首次发表了这种地图投影具有等角性的数学证明。<a href="#note-3">³</a> 他采用了当时刚刚建立的微积分方法，他的朋友艾萨克·牛顿是微积分的创立者之一。</p>
+<h2 id="公式">公式</h2>
+<p>在球面模型中，以北极为地图中心的球极投影通常用极坐标表示为</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.2500em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>r</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>2</mn><mi>R</mi><mi>tan</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mi>π</mi><mn>4</mn></mfrac><mo>−</mo><mfrac><mi>φ</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>θ</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>λ</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned} r &amp;= 2 R \tan\left(\frac{\pi}{4} - \frac{\varphi}{2}\right) \\ \theta &amp;= \lambda \end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3.636em;vertical-align:-1.568em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.068em;"><span style="top:-4.068em;"><span class="pstrut" style="height:3.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span><span style="top:-2.242em;"><span class="pstrut" style="height:3.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.568em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.068em;"><span style="top:-4.068em;"><span class="pstrut" style="height:3.15em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mop">tan</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.10756em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1075599999999999em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">φ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span></span></span><span style="top:-2.242em;"><span class="pstrut" style="height:3.15em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mord mathnormal">λ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.568em;"><span></span></span></span></span></span></span></span></span></span></span></span>
+<p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> 为球的半径，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">\varphi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal">φ</span></span></span></span> 和 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal">λ</span></span></span></span> 分别为纬度和经度。</p>
+<p>当制图区域在两个方向上的跨度都超过几百千米时，通常用球面模拟地球。对于较小区域的地图，如果要求更高的精度，就需要采用椭球面模型。<a href="#note-1">¹</a></p>
+<p>椭球面上的极地式球极投影采用等角纬度。椭球面上的横轴式和斜轴式球极投影有多种形式。一种方法通过一个共形辅助球面作两次投影，其他方法则不必经过这一步。</p>
+<p>横轴式或斜轴式球极投影的例子包括米勒扁化球极投影<a href="#note-4">⁴</a> 和<a href="https://en.wikipedia.org/wiki/Roussilhe_oblique_stereographic_projection">鲁西耶斜轴球极投影</a>。<a href="#note-2">²</a></p>
+<h2 id="性质">性质</h2>
+<p>作为方位投影，球面上的球极投影能准确表示经过地图中心点的各条大圆之间的相对方向。作为等角投影，它在每个有定义的点都保持角度。此外，在球面模型中，球极投影还有一项独特的性质，即球面上的小圆都映成广义圆。</p>
+<div class="illustration"><figure><a href="../media/Stereographic_projection_in_3D.svg"><img src="../media/Stereographic_projection_in_3D.svg" alt="从球面一点向切平面作透视投影"></a><figcaption>球极投影几何作法的三维示意图。</figcaption></figure></div>
+<p>球面上的球极投影等价于一种透视投影，视点位于地球上与地图中心点正好相对的点。</p>
+<blockquote>
+<p>译注：这里的广义圆包括直线。原条目所说的“小圆都映成圆”需要区分是否经过视点。经过视点的圆去掉视点后投影成直线，其余的圆才投影成通常的圆。另见<a href="../Stereographic_projection/">球极投影</a>。</p>
+</blockquote>
+<p>当 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi></mrow><annotation encoding="application/x-tex">\varphi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.19444em;"></span><span class="mord mathnormal">φ</span></span></span></span> 趋于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-\pi/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mord">/2</span></span></span></span> 时，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span></span></span></span> 的表达式趋于无穷大，因此球极投影的整幅地图无限大。若地图以北极为中心，就无法在图上画出南极。不过，只要把地图边界扩展得足够远，就可以画出任意接近南极的点。<a href="#note-1">¹</a></p>
+<h2 id="派生投影">派生投影</h2>
+<p>高尔球极圆柱投影中各条纬线的间距，与横轴式球极投影的中央经线上相应纬线的间距相同。</p>
+<p>构造 GS50 投影时，先把斜轴式球极投影的结果放到<a href="../Complex_plane/">复平面</a>上，再对其上的点施以十次多项式变换。</p>
+<div class="illustration"><figure><a href="../media/Comparison_azimuthal_projections.svg"><img src="../media/Comparison_azimuthal_projections.svg" alt="球极投影与其他方位投影的对照"></a><figcaption>以北纬 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">9</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span> 为中心，按相同比例尺比较球极投影和其他几种方位投影。按投影视点的高度排列，单位为地球半径。点击图片可查看细节。</figcaption></figure></div>
+<h2 id="注释">注释</h2>
+<ol>
+<li id="note-1">John P. Snyder（1987），<a href="https://pubs.usgs.gov/pp/1395/report.pdf#page=166">Map Projections—A Working Manual</a>，美国地质调查局 Professional Paper 第 1395 号，第 154–163 页。原条目在这里也列出了下条书目的 ISBN 0-226-76746-9。</li>
+<li id="note-2">John P. Snyder（1993），Flattening the Earth: Two Thousand Years of Map Projections，芝加哥、伦敦，芝加哥大学出版社，第 169 页。ISBN 0-226-76746-9。</li>
+<li id="note-3">Timothy Feeman（2002），Portraits of the Earth: A Mathematician Looks at Maps，美国数学会。</li>
+<li id="note-4">William H. Sprinsky、John P. Snyder（1986），“The Miller Oblated Stereographic Projection for Africa, Europe, Asia and Australasia”，The American Cartographer 13（3），253–261。<a href="https://doi.org/10.1559/152304086783899908">doi:10.1559/152304086783899908</a>。</li>
+</ol>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Stereographic_map_projection">Stereographic map projection</a>（<a href="https://en.wikipedia.org/w/index.php?title=Stereographic_map_projection&oldid=1350648661">原文版本 1350648661</a>，<a href="https://en.wikipedia.org/w/index.php?title=Stereographic_map_projection&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+<p>以下插图来自维基共享资源，原样转载。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Stereographic_projection_SW.JPG">南纬三十度以北的世界地图</a>，Strebe，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Stereographic_with_Tissot%27s_Indicatrices_of_Distortion.svg">用蒂索变形椭圆显示球极投影的变形</a>，Justin Kunimune，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mercator_World_Map.jpg">墨卡托的东西半球世界地图</a>，鲁莫尔德·墨卡托制图，维基共享资源列出 Julian Sargent，公有领域。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Stereographic_projection_in_3D.svg">从球面一点向切平面作透视投影</a>，原作英文维基百科的 Mark.Howison，本版 CheChe，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Comparison_azimuthal_projections.svg">球极投影与其他方位投影的对照</a>，Cmglee，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+</ul>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>

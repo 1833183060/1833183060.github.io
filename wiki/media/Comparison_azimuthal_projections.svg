@@ -1,0 +1,1411 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+""" To recover the Python script to generate this SVG, delete the line above -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" viewBox="0 0 2610 870">
+ <title>Comparison azimuthal projections</title>
+ <desc>Comparison of some azimuthal projections of the world map centred on the North Pole, ordered by mean altitudes in Earth radii, by CMG Lee based on information on http://www.progonos.com/furuti/MapProj/Normal/ProjAz/projAz.html . Circles denote latitudes of multiples of 15-degrees (dashed lines represent the southern hemisphere). In the SVG file, hover over a circle to show its latitude in a tooltip.</desc>
+ <style type="text/css">
+  #main { fill:none; stroke:none; stroke-linejoin:round; stroke-width:3; }
+  text  { font-size:30px; font-family:Helvetica,Arial,sans-serif; text-anchor:middle; pointer-events:none; }
+  .active { cursor:crosshair; }
+ </style>
+ <defs>
+  <radialGradient id="grad_earth" cx="50%" cy="25%" fx="50%" fy="33%" r="50%">
+   <stop offset="10%" stop-color="#ccffff"/>
+   <stop offset="90%" stop-color="#66ccff"/>
+  </radialGradient>
+  <linearGradient id="grad_mask_linear" x1="0%" x2="100%" y1="0%" y2="0%">
+   <stop offset="5%"  stop-color="#000000"/>
+   <stop offset="25%" stop-color="#ffffff"/>
+   <stop offset="75%" stop-color="#ffffff"/>
+   <stop offset="95%" stop-color="#000000"/>
+  </linearGradient>
+
+  <mask id="mask_circles"><rect x="-290" y="-270" width="580" height="610" fill="url(#grad_mask_linear)"/></mask>
+  <mask id="mask_rays"   ><rect x="-250" y="-95"  width="500" height="200" fill="url(#grad_mask_linear)"/></mask>
+
+  <circle id="spot" cx="0" cy="0" r="5" stroke="#000000"/>
+  <path id="arrow" d="M 15,-5 L 0,0 L 15,5"/>
+<!-- BEGIN_DYNAMIC_SVG { -->
+  <g id="common">
+   <circle cx="0" cy="0" r="64" fill="url(#grad_earth)"/>
+   <path d="M -60,0 H 60 M -42,-45 H 42 M -42,45 H 42 M 0,-63 V 63 A 45,63 0 1 1 0.1,63" stroke="#ffffff" stroke-opacity="0.5"/>
+  </g>
+ </defs>
+ <circle cx="0" cy="0" r="99999" fill="#ffffff"/>
+ <g id="main">
+ <g transform="translate(100,0)">
+  <text x="0" y="65" fill="#000000"><tspan>Orthographic</tspan><tspan x="0" dy="1em" font-style="italic">at infinity</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-61,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-62,-16) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(61,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(62,-16) rotate(270)"/>
+    </g>
+    <path d="M -62,-16 L 0,-63710 L 62,-16" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-55,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-55,-32) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(55,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(55,-32) rotate(270)"/>
+    </g>
+    <path d="M -55,-32 L 0,-63710 L 55,-32" stroke="#cccccc"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-45,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(45,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(270)"/>
+    </g>
+    <path d="M -45,-45 L 0,-63710 L 45,-45" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-32,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(32,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(270)"/>
+    </g>
+    <path d="M -32,-55 L 0,-63710 L 32,-55" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-16,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(16,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(270)"/>
+    </g>
+    <path d="M -16,-62 L 0,-63710 L 16,-62" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+    </g>
+    <path d="M -0,-64 L 0,-63710 L 0,-64" stroke="#ff0000"/>
+   <path d="M -61,-64 H 61 M -63.71,-0 A 63.71,64 0 0 1 64,-0" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-64,-0)" fill="#000000"/>
+   <use xlink:href="#spot" transform="translate(64,-0)" fill="#000000"/>
+  </g>
+  <g transform="translate(0,320)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -15,-22 C -17,-27 -9,-20 -13,-27 -9,-29 -12,-30 -6,-32 -2,-34 -9,-33 -3,-40 2,-36 -6,-32 -2,-30 -3,-36 19,-30 8,-38 8,-47 11,-43 9,-38 18,-48 17,-39 20,-44 25,-43 19,-47 24,-47 25,-43 26,-38 30,-40 23,-46 31,-38 29,-46 38,-48 42,-39 45,-40 43,-45 45,-44 48,-41 49,-40 50,-34 52,-36 51,-38 49,-39 49,-40 53,-35 51,-38 52,-35 49,-32 54,-31 53,-30 51,-24 57,-21 59,-17 60,-17 62,-12 59,-8 59,1 57,-9 57,5 54,18 54,10 52,16 59,13 54,10 58,6 61,8 59,16 58,22 55,25 47,27 48,30 60,22 59,16 61,14 59,22 56,30 56,25 50,34 52,25 49,30 47,30 41,30 36,38 37,43 34,51 39,49 35,53 34,53 36,53 29,55 17,61 9,61 8,58 10,52 30,41 29,45 40,39 38,38 39,34 48,31 45,25 43,23 42,34 38,30 41,22 43,23 44,19 40,19 41,21 38,20 38,20 39,22 39,23 32,24 39,27 38,30 33,34 42,31 35,35 20,34 28,37 34,36 30,41 37,39 29,40 37,35 22,37 21,44 20,47 14,52 12,45 21,41 19,40 14,40 13,37 23,34 18,29 21,25 18,33 23,29 31,22 20,23 20,17 18,18 28,32 19,26 19,30 13,27 16,23 16,19 11,14 21,9 25,12 21,4 22,2 25,-2 12,-1 22,-3 16,-3 16,-7 10,-10 8,-14 14,-11 10,-14 7,-16 9,-21 3,-19 -7,-25 -5,-17 -15,-22  M -24,-28 C -27,-13 -22,-33 -15,-17 -16,-7 -23,-13 -21,-4 -27,8 -21,7 -18,3 -13,9 -28,11 -19,11 -23,18 -23,8 -23,16 -30,7 -34,11 -30,19 -34,20 -33,26 -30,21 -27,26 -24,9 -22,24 -19,30 -21,33 -20,38 -31,32 -10,37 -31,30 -20,34 -32,31 -25,36 -36,34 -26,35 -33,33 -36,34 -36,30 -39,33 -48,27 -45,35 -48,32 -49,29 -45,31 -51,24 -52,10 -60,20 -54,25 -50,33 -58,22 -52,32 -54,33 -51,36 -50,39 -42,44 -47,42 -37,50 -31,56 -30,55 -26,58 -24,59 -8,63 -11,62 -11,62 -16,60 -15,60 -15,57 -16,56 -23,53 -22,51 -24,45 -29,44 -23,44 -30,38 -31,37 -26,36 -32,32 -28,32 -28,26 -25,28 -24,28 -25,21 -34,25 -35,31 -41,35 -33,31 -43,42 -51,35 -49,39 -53,35 -53,35 -50,39 -50,38 -51,36 -52,36 -52,36 -56,28 -55,28 -57,21 -59,18 -60,7 -58,10 -58,8 -57,5 -55,1 -58,4 -58,6 -59,6 -58,-0 -54,0 -52,-5 -42,-14 -51,0 -30,-14 -23,-20 -28,-21 -24,-28  M 5,-50 C -7,-57 12,-58 13,-61 16,-61 12,-59 17,-59 21,-58 20,-58 18,-60 28,-56 25,-56 28,-55 37,-48 28,-53 39,-45 38,-41 35,-44 33,-41 26,-43 26,-51 17,-50 13,-51 13,-44 5,-50  M 7,-63 C 11,-62 16,-61 18,-61 25,-58 19,-61 25,-58 24,-58 15,-62 19,-60 17,-61 15,-61 12,-62 10,-63 10,-61 4,-62 1,-63 11,-62 7,-63  M 60,17 C 60,13 59,17 56,17 55,18 53,19 54,20 55,24 56,20 56,22 57,23 58,21 58,19 58,19 59,18 60,17  M 11,-46 C 10,-48 11,-50 12,-50 13,-52 17,-51 22,-48 20,-47 12,-51 12,-45 7,-43 7,-47 11,-46  M 30,-56 C 29,-54 35,-52 31,-52 34,-48 36,-51 35,-52 32,-54 41,-48 33,-53 36,-52 31,-55 30,-56  M 31,-56 C 33,-54 31,-56 35,-53 39,-50 36,-53 37,-52 35,-52 37,-52 34,-54 33,-54 37,-52 31,-56  M 37,-52 C 38,-50 39,-50 40,-49 42,-48 44,-46 46,-44 45,-45 40,-49 39,-50 35,-53 41,-49 37,-52  M -20,-3 C -21,-4 -13,-1 -15,-0 -14,7 -16,7 -18,-1 -21,2 -16,3 -22,5 -26,0 -21,0 -20,-3  M -14,-46 C -15,-46 -16,-45 -16,-44 -13,-44 -11,-39 -9,-43 -10,-45 -11,-42 -14,-46  M -16,-50 C -18,-51 -17,-47 -20,-46 -22,-47 -16,-41 -16,-47 -18,-47 -16,-48 -16,-50  M -15,9 C -16,17 -11,17 -20,23 -27,8 -18,23 -18,13 -21,7 -17,5 -15,9  M 11,34 C 11,28 12,31 16,34 21,35 15,36 14,39 13,33 14,35 11,34  M -41,-42 C -43,-39 -47,-37 -46,-39 -46,-40 -46,-38 -41,-42  M -8,14 C -17,10 -1,3 2,9 3,31 -9,21 -9,30 -17,29 -10,19 -8,14  M 33,-48 C 33,-47 30,-49 31,-48 30,-49 31,-49 33,-48  M 43,-42 C 41,-44 40,-45 41,-42 44,-41 43,-41 43,-42  M 8,-47 C 7,-47 5,-50 5,-48 6,-42 11,-50 8,-47  M 40,-49 C 44,-45 45,-44 48,-41 46,-43 41,-47 40,-49  M -46,40 C -43,42 -39,46 -41,44 -43,41 -46,38 -46,40  M 48,-41 C 47,-43 54,-33 55,-32 53,-35 52,-36 48,-41  M -51,30 C -50,29 -43,42 -46,38 -50,31 -47,35 -51,30  M 11,38 C 13,37 12,36 11,34 9,33 9,39 11,38  M 0,26 C 2,25 4,24 5,26 2,30 1,28 0,26  M -5,5 C -4,7 -14,11 -16,7 -15,5 -9,2 -5,5  M 61,-18 C 60,-19 60,-18 60,-16 61,-15 61,-17 61,-18  M 8,6 C 12,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,4 20,3 22,6 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="61" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="61" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="55" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="55" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="45" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="45" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="32" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="32" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="16" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="16" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="45" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="45" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(280,0)">
+  <text x="0" y="65" fill="#000000"><tspan>at GEO</tspan><tspan x="0" dy="1em" font-style="italic">5.62 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-54,-64) rotate(-81)"/>
+     <use xlink:href="#arrow" transform="translate(-62,-16) rotate(-81)"/>
+     <use xlink:href="#arrow" transform="translate(54,-64) rotate(261)"/>
+     <use xlink:href="#arrow" transform="translate(62,-16) rotate(261)"/>
+    </g>
+    <path d="M -62,-16 L 0,-422 L 62,-16" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-51,-64) rotate(-82)"/>
+     <use xlink:href="#arrow" transform="translate(-55,-32) rotate(-82)"/>
+     <use xlink:href="#arrow" transform="translate(51,-64) rotate(262)"/>
+     <use xlink:href="#arrow" transform="translate(55,-32) rotate(262)"/>
+    </g>
+    <path d="M -55,-32 L 0,-422 L 55,-32" stroke="#cccccc"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-43,-64) rotate(-83)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(-83)"/>
+     <use xlink:href="#arrow" transform="translate(43,-64) rotate(263)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(263)"/>
+    </g>
+    <path d="M -45,-45 L 0,-422 L 45,-45" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-31,-64) rotate(-85)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(-85)"/>
+     <use xlink:href="#arrow" transform="translate(31,-64) rotate(265)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(265)"/>
+    </g>
+    <path d="M -32,-55 L 0,-422 L 32,-55" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-16,-64) rotate(-87)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(-87)"/>
+     <use xlink:href="#arrow" transform="translate(16,-64) rotate(267)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(267)"/>
+    </g>
+    <path d="M -16,-62 L 0,-422 L 16,-62" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+    </g>
+    <path d="M -0,-64 L 0,-422 L 0,-64" stroke="#ff0000"/>
+   <path d="M -54,-64 H 54 M -62.98,-10 A 63.71,64 0 0 1 63,-10" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-63,-10)" fill="#000000"/>
+   <use xlink:href="#spot" transform="translate(63,-10)" fill="#000000"/>
+  </g>
+  <g transform="translate(0,320)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -15,-21 C -17,-26 -9,-20 -12,-27 -9,-28 -11,-29 -6,-32 -2,-33 -8,-32 -3,-38 2,-35 -6,-32 -2,-29 -3,-35 18,-29 7,-36 8,-45 11,-41 9,-37 16,-45 17,-38 19,-41 23,-41 17,-44 22,-43 23,-41 25,-36 29,-37 21,-43 30,-36 27,-43 33,-43 38,-36 40,-36 38,-39 39,-38 41,-36 42,-35 45,-31 45,-31 44,-33 43,-34 42,-34 46,-30 44,-33 46,-30 44,-29 48,-27 47,-27 47,-22 51,-19 52,-15 52,-15 53,-10 53,-8 53,1 52,-8 52,4 49,17 49,9 48,15 53,11 49,9 53,5 54,7 52,15 51,20 49,22 44,25 44,27 51,18 52,15 53,12 50,18 48,26 46,20 40,27 42,20 39,24 37,24 32,24 28,30 30,34 27,41 32,40 30,46 29,44 31,45 26,48 14,51 8,54 7,52 9,48 28,38 27,41 37,36 35,35 36,32 44,28 42,23 40,22 39,31 36,28 39,21 40,22 41,18 38,18 38,20 37,19 37,19 37,21 37,22 30,23 37,26 36,28 31,32 39,29 33,33 20,33 27,35 32,34 28,38 34,36 28,37 35,33 21,35 19,42 19,44 13,48 11,42 20,39 18,38 14,39 12,36 22,33 18,28 21,25 17,32 22,28 30,21 20,23 20,17 18,18 27,30 19,25 18,30 12,27 15,23 16,19 11,14 21,9 24,12 21,4 22,2 25,-2 12,-1 22,-3 16,-3 16,-7 10,-10 8,-13 14,-11 10,-14 7,-15 9,-21 3,-18 -7,-25 -5,-17 -15,-21  M -24,-27 C -27,-13 -21,-32 -15,-17 -15,-7 -22,-13 -21,-4 -27,8 -20,7 -18,3 -13,8 -27,10 -19,11 -22,17 -22,8 -23,15 -29,7 -33,11 -30,18 -33,20 -31,25 -29,20 -26,25 -24,9 -21,24 -18,29 -20,32 -19,37 -30,31 -10,36 -29,29 -20,33 -31,29 -24,35 -34,32 -25,33 -31,31 -34,32 -34,28 -37,31 -44,24 -41,32 -43,29 -44,26 -41,29 -47,22 -48,9 -52,17 -48,22 -45,29 -51,19 -46,28 -46,29 -44,32 -43,33 -38,39 -41,37 -33,44 -26,47 -26,48 -22,49 -20,50 -7,53 -9,52 -9,51 -13,49 -12,49 -12,46 -13,45 -18,42 -17,41 -19,35 -23,34 -18,34 -23,30 -24,29 -20,28 -25,25 -21,25 -21,20 -19,21 -18,21 -18,16 -26,19 -27,24 -32,27 -25,24 -35,34 -42,29 -40,32 -44,29 -46,30 -43,33 -43,33 -45,31 -45,31 -45,31 -49,24 -49,24 -51,19 -52,16 -53,7 -52,9 -52,7 -52,4 -50,1 -53,4 -52,5 -53,6 -53,-0 -50,0 -49,-4 -40,-13 -47,0 -29,-14 -23,-19 -28,-21 -24,-27  M 4,-39 C -5,-45 9,-47 11,-51 13,-50 10,-47 14,-48 17,-47 17,-48 15,-49 23,-47 20,-46 23,-45 30,-39 23,-43 31,-36 30,-32 28,-35 26,-32 20,-33 20,-40 13,-39 10,-40 10,-34 4,-39  M 6,-53 C 10,-53 14,-52 15,-52 21,-49 16,-52 22,-49 20,-49 13,-52 16,-50 14,-51 12,-51 10,-51 8,-53 9,-51 3,-52 1,-52 9,-52 6,-53  M 50,14 C 49,11 48,14 45,14 44,14 42,15 43,16 45,20 45,16 46,18 47,19 47,17 48,16 48,16 48,15 50,14  M 10,-44 C 9,-45 10,-46 12,-47 12,-48 16,-47 20,-44 19,-44 11,-48 11,-43 6,-41 6,-44 10,-44  M 26,-48 C 26,-48 30,-45 28,-46 31,-43 31,-45 30,-45 27,-47 35,-42 29,-46 31,-45 27,-47 26,-48  M 26,-47 C 28,-47 26,-47 30,-45 33,-42 30,-44 31,-43 29,-43 31,-44 28,-45 28,-46 31,-44 26,-47  M 32,-44 C 33,-44 34,-43 35,-42 36,-41 38,-39 39,-37 38,-38 33,-41 33,-42 30,-46 35,-42 32,-44  M -20,-2 C -21,-4 -13,-1 -15,-0 -14,6 -16,7 -18,-1 -20,2 -16,3 -21,5 -26,0 -21,0 -20,-2  M -11,-35 C -11,-35 -13,-35 -12,-34 -10,-34 -8,-30 -7,-33 -7,-35 -8,-33 -11,-35  M -12,-39 C -14,-40 -14,-36 -15,-36 -17,-36 -12,-31 -12,-36 -14,-36 -13,-38 -12,-39  M -15,9 C -16,17 -11,17 -19,23 -27,8 -18,22 -18,13 -20,7 -17,5 -15,9  M 11,33 C 10,27 12,31 15,33 20,34 14,35 13,37 13,32 13,34 11,33  M -37,-38 C -39,-36 -42,-33 -41,-34 -41,-36 -41,-34 -37,-38  M -8,13 C -17,10 -1,3 2,9 3,31 -9,21 -9,29 -16,28 -10,19 -8,13  M 30,-44 C 30,-43 27,-45 28,-44 27,-45 28,-45 30,-44  M 39,-38 C 37,-39 36,-40 37,-38 39,-37 39,-37 39,-38  M 6,-37 C 5,-36 4,-39 4,-37 5,-32 9,-39 6,-37  M 33,-41 C 37,-38 38,-37 40,-35 38,-35 34,-39 33,-41  M -41,35 C -39,38 -35,41 -37,39 -39,37 -41,34 -41,35  M 40,-35 C 39,-36 46,-29 47,-28 46,-30 44,-31 40,-35  M -46,27 C -45,26 -39,38 -41,34 -45,28 -42,32 -46,27  M 11,37 C 12,36 12,34 11,33 8,32 9,37 11,37  M 0,26 C 2,25 4,24 5,26 2,29 1,27 0,26  M -5,5 C -4,7 -14,11 -16,7 -15,4 -9,2 -5,5  M 52,-16 C 52,-17 52,-16 53,-14 53,-13 53,-15 52,-16  M 8,6 C 12,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 16,4 20,2 22,6 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="54" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="54" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="51" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="51" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="43" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="43" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="31" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="31" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="16" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="16" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="43" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="43" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(460,0)">
+  <text x="0" y="65" fill="#000000"><tspan>at MEO</tspan><tspan x="0" dy="1em" font-style="italic">1 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-35,-64) rotate(-61)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(-61)"/>
+     <use xlink:href="#arrow" transform="translate(35,-64) rotate(241)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(241)"/>
+    </g>
+    <path d="M -45,-45 L 0,-127 L 45,-45" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-28,-64) rotate(-66)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(-66)"/>
+     <use xlink:href="#arrow" transform="translate(28,-64) rotate(246)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(246)"/>
+    </g>
+    <path d="M -32,-55 L 0,-127 L 32,-55" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-16,-64) rotate(-76)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(-76)"/>
+     <use xlink:href="#arrow" transform="translate(16,-64) rotate(256)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(256)"/>
+    </g>
+    <path d="M -16,-62 L 0,-127 L 16,-62" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+    </g>
+    <path d="M -0,-64 L 0,-127 L 0,-64" stroke="#ff0000"/>
+   <path d="M -35,-64 H 35 M -55.17,-32 A 63.71,64 0 0 1 55,-32" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-55,-32)" fill="#000000"/>
+   <use xlink:href="#spot" transform="translate(55,-32)" fill="#000000"/>
+  </g>
+  <g transform="translate(0,320)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -14,-20 C -15,-24 -9,-19 -11,-24 -8,-26 -10,-26 -5,-28 -2,-29 -7,-29 -2,-33 2,-30 -5,-28 -2,-27 -2,-30 16,-25 6,-31 6,-35 9,-33 8,-32 12,-34 14,-31 15,-33 18,-32 13,-34 17,-33 18,-32 20,-29 22,-29 16,-33 23,-28 20,-31 22,-28 27,-25 27,-24 24,-25 25,-24 26,-22 26,-22 29,-20 28,-20 26,-20 27,-21 25,-20 28,-18 26,-20 28,-19 30,-20 30,-17 31,-18 33,-16 33,-12 34,-10 33,-10 31,-6 36,-5 36,1 36,-6 37,3 35,12 36,7 35,11 35,8 36,7 36,3 35,5 34,10 32,13 33,15 32,18 31,19 30,11 34,10 34,8 28,10 29,16 25,11 21,14 22,11 20,12 19,12 16,12 14,15 15,18 15,22 18,22 18,28 16,24 18,27 16,31 8,29 5,35 5,36 7,36 21,29 20,31 26,26 26,26 27,24 31,20 32,18 32,17 29,23 28,22 31,17 32,17 33,14 31,15 31,16 30,16 30,16 30,17 30,18 26,20 29,21 28,22 25,26 29,22 26,25 17,28 21,28 25,26 21,29 25,27 21,29 27,25 17,29 15,33 14,34 9,35 9,34 16,31 15,31 11,32 11,31 18,28 16,25 18,22 15,28 19,24 26,19 18,21 18,16 17,17 23,25 17,23 16,26 11,24 14,21 15,17 11,13 20,9 22,11 20,4 21,1 23,-2 12,-1 21,-3 15,-2 15,-7 10,-9 8,-13 13,-11 10,-14 7,-15 9,-20 3,-18 -6,-23 -5,-16 -14,-20  M -21,-23 C -24,-12 -18,-27 -14,-16 -15,-7 -21,-12 -20,-4 -25,7 -19,7 -17,3 -13,8 -25,10 -18,11 -20,16 -21,8 -21,14 -27,6 -29,10 -26,16 -28,17 -26,21 -25,18 -22,22 -22,8 -19,21 -16,25 -18,27 -16,30 -24,25 -9,31 -24,24 -17,28 -25,24 -20,28 -26,25 -21,27 -25,25 -26,25 -27,23 -28,23 -32,18 -29,22 -30,20 -32,19 -30,21 -33,16 -36,7 -32,10 -33,15 -30,20 -33,12 -30,18 -28,17 -28,20 -27,21 -25,26 -25,23 -20,28 -16,28 -16,30 -13,29 -11,29 -4,31 -5,29 -5,28 -7,27 -6,26 -6,24 -7,23 -10,22 -9,21 -9,17 -12,17 -9,17 -11,14 -12,14 -10,13 -12,12 -10,12 -10,9 -9,10 -8,10 -9,7 -12,9 -13,11 -16,14 -12,11 -19,18 -23,16 -22,18 -25,17 -27,18 -25,19 -27,20 -28,20 -28,20 -28,19 -31,15 -31,16 -33,12 -34,11 -36,4 -36,6 -36,5 -37,3 -37,1 -36,2 -36,3 -36,4 -37,-0 -37,0 -36,-3 -33,-11 -36,0 -26,-12 -21,-18 -24,-18 -21,-23  M 2,-19 C -3,-23 5,-25 6,-28 7,-28 5,-25 7,-26 9,-26 9,-26 8,-27 13,-26 11,-25 13,-25 16,-21 12,-23 16,-19 15,-16 14,-18 13,-16 10,-16 11,-21 7,-19 5,-20 5,-17 2,-19  M 3,-30 C 6,-30 8,-30 9,-30 12,-28 10,-31 13,-29 11,-27 7,-30 9,-28 8,-28 7,-28 6,-29 5,-30 5,-28 2,-29 1,-29 5,-29 3,-30  M 28,8 C 26,6 26,7 23,7 23,7 22,8 22,8 24,10 24,8 25,10 25,10 26,9 26,9 26,9 26,8 28,8  M 8,-35 C 7,-35 8,-36 9,-35 9,-36 12,-35 15,-33 14,-34 8,-36 9,-34 5,-34 5,-35 8,-35  M 16,-30 C 17,-31 19,-29 19,-31 21,-30 20,-29 19,-29 17,-30 22,-26 18,-29 19,-28 16,-29 16,-30  M 16,-28 C 17,-28 16,-28 18,-27 19,-24 17,-26 18,-25 16,-24 19,-26 16,-26 16,-26 18,-26 16,-28  M 19,-27 C 21,-27 21,-27 21,-26 22,-25 22,-23 23,-22 22,-22 19,-23 19,-25 18,-27 21,-25 19,-27  M -19,-2 C -20,-4 -13,-1 -14,-0 -14,6 -15,7 -17,-1 -20,2 -15,2 -20,5 -24,0 -20,0 -19,-2  M -5,-17 C -6,-17 -6,-17 -6,-17 -5,-16 -4,-14 -3,-16 -4,-17 -4,-16 -5,-17  M -6,-19 C -7,-20 -7,-18 -8,-18 -8,-18 -6,-15 -6,-18 -7,-18 -6,-19 -6,-19  M -14,9 C -15,16 -11,16 -18,21 -25,7 -16,20 -17,12 -19,7 -16,5 -14,9  M 10,29 C 10,25 11,27 13,28 17,29 12,30 11,31 11,28 12,29 10,29  M -25,-26 C -27,-24 -29,-22 -28,-23 -27,-23 -28,-23 -25,-26  M -8,13 C -16,10 -1,3 2,9 3,28 -9,20 -8,27 -15,25 -10,18 -8,13  M 21,-30 C 21,-30 19,-31 20,-31 19,-31 19,-31 21,-30  M 26,-25 C 25,-26 24,-27 25,-26 26,-24 26,-25 26,-25  M 3,-18 C 3,-18 2,-19 2,-18 2,-15 4,-19 3,-18  M 19,-23 C 21,-22 22,-21 23,-20 22,-20 19,-22 19,-23  M -27,23 C -26,25 -23,27 -25,26 -26,25 -28,23 -27,23  M 23,-20 C 23,-21 29,-18 29,-17 27,-18 25,-18 23,-20  M -31,18 C -32,19 -26,25 -28,23 -31,19 -29,22 -31,18  M 9,31 C 11,31 10,30 10,29 7,29 7,32 9,31  M 0,24 C 2,23 4,23 5,24 2,27 1,25 0,24  M -5,5 C -4,7 -13,11 -15,7 -14,4 -9,2 -5,5  M 32,-10 C 33,-11 33,-10 33,-9 33,-8 32,-9 32,-10  M 8,6 C 12,11 9,8 9,10 5,10 7,9 8,6  M 14,-2 C 16,-1 16,4 19,2 21,6 13,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="35" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="35" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="28" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="28" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="16" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="16" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="35" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="35" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(640,0)">
+  <text x="0" y="65" fill="#000000"><tspan>LEO (ISS)</tspan><tspan x="0" dy="1em" font-style="italic">0.05 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-10,-64) rotate(-18)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(-18)"/>
+     <use xlink:href="#arrow" transform="translate(10,-64) rotate(198)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(198)"/>
+    </g>
+    <path d="M -16,-62 L 0,-67 L 16,-62" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(-90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(270)"/>
+    </g>
+    <path d="M -0,-64 L 0,-67 L 0,-64" stroke="#ff0000"/>
+   <path d="M -10,-64 H 10 M -19.43,-61 A 63.71,64 0 0 1 19,-61" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-19,-61)" fill="#000000"/>
+   <use xlink:href="#spot" transform="translate(19,-61)" fill="#000000"/>
+  </g>
+  <g transform="translate(0,320)" mask="url(#mask_circles)">
+
+    <g class="active">
+     <circle cx="0" cy="0" r="10" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="10" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(960,0)">
+  <text x="0" y="65" fill="#000000"><tspan>Gnomonic</tspan><tspan x="0" dy="1em" font-style="italic">&#8722;1 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-238,-64) rotate(15)"/>
+     <use xlink:href="#arrow" transform="translate(-62,-16) rotate(15)"/>
+     <use xlink:href="#arrow" transform="translate(238,-64) rotate(165)"/>
+     <use xlink:href="#arrow" transform="translate(62,-16) rotate(165)"/>
+    </g>
+    <path d="M -238,-64 L 0,0 L 238,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-110,-64) rotate(30)"/>
+     <use xlink:href="#arrow" transform="translate(-55,-32) rotate(30)"/>
+     <use xlink:href="#arrow" transform="translate(110,-64) rotate(150)"/>
+     <use xlink:href="#arrow" transform="translate(55,-32) rotate(150)"/>
+    </g>
+    <path d="M -110,-64 L 0,0 L 110,-64" stroke="#cccccc"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-64,-64) rotate(45)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(45)"/>
+     <use xlink:href="#arrow" transform="translate(64,-64) rotate(135)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(135)"/>
+    </g>
+    <path d="M -64,-64 L 0,0 L 64,-64" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-37,-64) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(37,-64) rotate(120)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(120)"/>
+    </g>
+    <path d="M -37,-64 L 0,0 L 37,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-17,-64) rotate(75)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(75)"/>
+     <use xlink:href="#arrow" transform="translate(17,-64) rotate(105)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(105)"/>
+    </g>
+    <path d="M -17,-64 L 0,0 L 17,-64" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+    </g>
+    <path d="M -0,-64 L 0,0 L 0,-64" stroke="#ff0000"/>
+   <path d="M -238,-64 H 238 M -63.71,-0 A 63.71,64 0 1 1 64,-0" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-64,-0)" fill="#ffffff"/>
+   <use xlink:href="#spot" transform="translate(64,-0)" fill="#ffffff"/>
+  </g>
+  <g transform="translate(0,535)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -16,-24 C -20,-31 -10,-21 -14,-31 -10,-33 -13,-34 -7,-38 -2,-40 -10,-39 -3,-51 2,-43 -7,-38 -2,-34 -3,-43 22,-35 9,-47 13,-72 15,-60 12,-49 30,-82 24,-53 32,-68 40,-70 30,-77 43,-83 40,-70 38,-56 49,-64 39,-79 50,-61 58,-91 138,-179 101,-94 138,-122 195,-203 223,-218 306,-264 295,-242 172,-118 338,-236 710,-537 286,-224 2293,-1880 592,-387 710,-537 331,-220 124,-82 266,-150 173,-99 109,-51 212,-79 228,-65 312,-91 491,-95 164,-23 165,2 132,-21 133,11 122,41 104,19 103,32 201,43 104,19 151,14 217,30 211,59 275,106 168,77 91,52 102,64 470,171 211,59 303,69 470,171 570,312 457,202 413,281 450,217 427,260 422,268 400,300 346,361 328,378 277,417 313,390 387,592 273,419 716,1051 142,267 132,482 41,277 20,149 17,92 49,68 53,81 86,84 71,71 67,59 109,70 78,43 67,36 80,64 58,46 60,33 67,36 65,28 56,27 58,30 52,27 52,27 54,30 57,34 40,31 59,41 58,46 51,52 72,53 57,56 26,43 41,55 53,56 49,68 67,71 47,63 64,60 29,50 32,69 34,81 25,94 18,65 30,59 26,56 19,54 16,47 30,45 21,34 25,29 22,41 28,35 39,28 23,27 22,19 19,20 38,42 22,30 23,37 14,31 17,26 17,20 12,15 23,10 27,14 23,5 24,2 27,-2 12,-1 24,-4 16,-3 17,-8 10,-10 9,-14 15,-12 11,-15 8,-16 10,-23 4,-19 -8,-28 -6,-18 -16,-24  M -30,-34 C -31,-15 -28,-42 -16,-18 -16,-8 -25,-14 -23,-5 -30,9 -22,8 -19,4 -13,9 -32,12 -20,12 -25,20 -24,9 -26,17 -34,8 -41,14 -37,23 -43,26 -43,35 -36,25 -33,32 -27,10 -25,28 -22,35 -27,41 -27,52 -44,46 -13,46 -42,41 -26,44 -45,43 -35,50 -56,53 -36,47 -48,48 -56,53 -54,44 -67,56 -97,53 -101,78 -112,75 -104,62 -87,60 -109,51 -92,17 -467,152 -143,67 -137,90 -244,91 -196,118 -908,559 -230,164 -359,277 -143,148 -320,290 -208,280 -1500,2688 -170,319 -2428,5318 -185,464 -67,496 -87,492 -89,492 -131,482 -120,486 -129,483 -135,481 -200,458 -193,461 -237,440 -279,415 -232,443 -305,396 -319,385 -292,406 -353,354 -328,377 -366,341 -330,376 -325,380 -380,325 -401,298 -374,332 -382,323 -365,342 -357,350 -410,287 -390,313 -417,276 -966,626 -395,306 -478,365 -274,193 -338,236 -438,303 -324,161 -229,114 -212,79 -222,69 -189,23 -159,27 -149,20 -130,11 -106,2 -146,10 -141,13 -154,16 -145,-0 -99,0 -93,-9 -58,-19 -84,1 -35,-16 -27,-22 -34,-26 -30,-34  M 45,-498 C -60,-496 98,-490 103,-489 124,-484 103,-489 139,-480 171,-470 165,-472 145,-479 223,-447 202,-457 227,-445 304,-397 236,-441 326,-379 342,-364 314,-389 316,-387 256,-429 227,-446 160,-474 122,-485 141,-480 45,-498  M 56,-497 C 90,-492 128,-483 141,-480 198,-459 1349,-4337 200,-458 191,-462 120,-485 150,-477 137,-481 117,-486 95,-491 76,-494 84,-493 31,-499 9,-500 87,-492 56,-497  M 481,138 C 489,107 480,139 478,147 476,154 472,165 468,177 458,201 472,165 465,183 465,184 470,171 474,158 474,158 478,145 481,138  M 17,-70 C 16,-74 18,-82 21,-85 24,-95 33,-97 38,-84 34,-80 20,-91 17,-66 9,-59 10,-69 17,-70  M 236,-446 C 110,-200 156,-233 103,-169 96,-135 149,-212 156,-233 190,-327 274,-323 214,-341 312,-449 451,-798 236,-446  M 1500,-2688 C 547,-899 1500,-2688 1746,-2607 311,-392 280,-414 292,-406 278,-415 4766,-6664 265,-424 260,-427 288,-409 1500,-2688  M 430,-604 C 255,-336 327,-421 393,-474 491,-556 1275,-1335 1820,-1723 354,-353 314,-389 307,-395 695,-1065 1622,-1962 430,-604  M -22,-3 C -23,-5 -13,-1 -15,-0 -14,7 -17,8 -18,-2 -22,3 -16,3 -23,6 -29,0 -23,0 -22,-3  M -147,-478 C -154,-476 -169,-471 -169,-470 -141,-480 -131,-483 -99,-490 -104,-489 -121,-485 -147,-478  M -152,-476 C -166,-472 -175,-468 -197,-460 -211,-453 -178,-467 -161,-473 -183,-465 -160,-474 -152,-476  M -16,10 C -17,18 -12,18 -22,27 -30,9 -20,25 -19,14 -22,8 -18,6 -16,10  M 14,41 C 12,32 15,37 20,42 27,46 19,46 18,51 16,40 17,43 14,41  M -108,-112 C -112,-102 -137,-106 -139,-117 -171,-150 -128,-104 -108,-112  M -9,14 C -18,11 -1,3 2,9 3,36 -10,23 -11,35 -20,34 -11,20 -9,14  M 86,-125 C 77,-109 71,-116 70,-109 71,-116 78,-124 86,-125  M 141,-138 C 127,-134 129,-143 112,-115 139,-129 124,-118 141,-138  M 82,-493 C 71,-495 52,-497 55,-497 72,-495 112,-487 82,-493  M 318,-386 C 349,-358 356,-351 379,-327 367,-339 328,-377 318,-386  M -155,135 C -141,138 -131,154 -127,134 -124,118 -137,114 -155,135  M 379,-327 C 370,-336 417,-260 558,-328 966,-626 410,-286 379,-327  M -138,80 C -114,67 -141,138 -137,114 -137,85 -123,92 -138,80  M 14,49 C 16,47 15,44 14,41 10,39 12,50 14,49  M 0,29 C 2,27 5,26 6,29 2,34 1,31 0,29  M -5,5 C -4,7 -15,12 -17,8 -15,5 -9,2 -5,5  M 488,-146 C 367,-118 381,-113 324,-86 547,-136 725,-201 488,-146  M 8,6 C 13,12 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,5 22,3 24,7 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="238" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="238" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="110" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="110" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="64" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="64" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="37" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="37" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="17" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="17" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="64" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="64" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(1480,0)">
+  <text x="0" y="65" fill="#000000"><tspan>Stereographic</tspan><tspan x="0" dy="1em" font-style="italic">&#8722;2 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-968,-64) rotate(8)"/>
+     <use xlink:href="#arrow" transform="translate(-16,62) rotate(8)"/>
+     <use xlink:href="#arrow" transform="translate(968,-64) rotate(172)"/>
+     <use xlink:href="#arrow" transform="translate(16,62) rotate(172)"/>
+    </g>
+    <path d="M -968,-64 L 0,64 L 968,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-476,-64) rotate(15)"/>
+     <use xlink:href="#arrow" transform="translate(-32,55) rotate(15)"/>
+     <use xlink:href="#arrow" transform="translate(476,-64) rotate(165)"/>
+     <use xlink:href="#arrow" transform="translate(32,55) rotate(165)"/>
+    </g>
+    <path d="M -476,-64 L 0,64 L 476,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#0000ff">
+     <use xlink:href="#arrow" transform="translate(-308,-64) rotate(22)"/>
+     <use xlink:href="#arrow" transform="translate(-45,45) rotate(22)"/>
+     <use xlink:href="#arrow" transform="translate(308,-64) rotate(158)"/>
+     <use xlink:href="#arrow" transform="translate(45,45) rotate(158)"/>
+    </g>
+    <path d="M -308,-64 L 0,64 L 308,-64" stroke="#0000ff" stroke-dasharray="10,10"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-221,-64) rotate(30)"/>
+     <use xlink:href="#arrow" transform="translate(-55,32) rotate(30)"/>
+     <use xlink:href="#arrow" transform="translate(221,-64) rotate(150)"/>
+     <use xlink:href="#arrow" transform="translate(55,32) rotate(150)"/>
+    </g>
+    <path d="M -221,-64 L 0,64 L 221,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-166,-64) rotate(38)"/>
+     <use xlink:href="#arrow" transform="translate(-62,16) rotate(38)"/>
+     <use xlink:href="#arrow" transform="translate(166,-64) rotate(142)"/>
+     <use xlink:href="#arrow" transform="translate(62,16) rotate(142)"/>
+    </g>
+    <path d="M -166,-64 L 0,64 L 166,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#009900">
+     <use xlink:href="#arrow" transform="translate(-127,-64) rotate(45)"/>
+     <use xlink:href="#arrow" transform="translate(-64,-0) rotate(45)"/>
+     <use xlink:href="#arrow" transform="translate(127,-64) rotate(135)"/>
+     <use xlink:href="#arrow" transform="translate(64,-0) rotate(135)"/>
+    </g>
+    <path d="M -127,-64 L 0,64 L 127,-64" stroke="#009900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-98,-64) rotate(52)"/>
+     <use xlink:href="#arrow" transform="translate(-62,-16) rotate(52)"/>
+     <use xlink:href="#arrow" transform="translate(98,-64) rotate(128)"/>
+     <use xlink:href="#arrow" transform="translate(62,-16) rotate(128)"/>
+    </g>
+    <path d="M -98,-64 L 0,64 L 98,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-74,-64) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(-55,-32) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(74,-64) rotate(120)"/>
+     <use xlink:href="#arrow" transform="translate(55,-32) rotate(120)"/>
+    </g>
+    <path d="M -74,-64 L 0,64 L 74,-64" stroke="#cccccc"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-53,-64) rotate(68)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(68)"/>
+     <use xlink:href="#arrow" transform="translate(53,-64) rotate(112)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(112)"/>
+    </g>
+    <path d="M -53,-64 L 0,64 L 53,-64" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-34,-64) rotate(75)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(75)"/>
+     <use xlink:href="#arrow" transform="translate(34,-64) rotate(105)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(105)"/>
+    </g>
+    <path d="M -34,-64 L 0,64 L 34,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-17,-64) rotate(83)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(83)"/>
+     <use xlink:href="#arrow" transform="translate(17,-64) rotate(97)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(97)"/>
+    </g>
+    <path d="M -17,-64 L 0,64 L 17,-64" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+    </g>
+    <path d="M -0,-64 L 0,64 L 0,-64" stroke="#ff0000"/>
+   <path d="M -968,-64 H 968 M -0.05,64 A 63.71,64 0 1 1 0,64" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-0,64)" fill="#ffffff"/>
+   <use xlink:href="#spot" transform="translate(0,64)" fill="#ffffff"/>
+  </g>
+  <g transform="translate(0,535)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -16,-23 C -19,-29 -9,-20 -13,-29 -9,-31 -12,-32 -6,-35 -2,-37 -9,-36 -3,-45 2,-39 -6,-35 -2,-32 -3,-39 20,-32 8,-42 10,-57 13,-50 10,-43 22,-61 20,-45 25,-54 30,-54 23,-58 31,-60 30,-54 31,-46 38,-49 28,-58 39,-47 39,-61 59,-76 60,-55 68,-60 70,-74 74,-73 83,-71 83,-68 78,-53 90,-63 95,-72 84,-66 96,-79 98,-64 95,-72 91,-60 70,-46 90,-51 81,-46 69,-32 90,-34 94,-27 101,-29 127,-25 87,-12 87,1 80,-12 80,7 75,25 71,13 69,22 92,20 71,13 84,8 95,13 92,26 96,37 83,38 62,36 65,40 121,44 92,26 101,23 133,49 101,55 156,69 149,101 176,85 172,105 182,115 205,153 168,175 135,155 96,144 97,120 64,98 82,125 68,100 48,91 37,135 15,101 11,84 12,66 37,51 37,57 55,53 50,49 49,43 67,43 57,32 52,28 55,44 46,36 49,27 52,28 52,23 47,22 48,24 44,23 44,23 45,25 47,28 35,27 47,33 46,36 40,41 53,39 44,43 23,38 34,44 41,44 37,51 47,50 36,49 47,44 25,42 25,54 25,60 18,67 14,53 25,48 22,47 16,46 14,42 26,39 20,31 23,27 20,37 25,31 34,25 22,25 21,18 19,19 32,36 21,28 21,33 13,29 17,25 17,20 12,14 22,10 26,13 22,5 23,2 26,-2 12,-1 23,-3 16,-3 16,-8 10,-10 8,-14 14,-12 10,-15 7,-16 10,-22 4,-19 -7,-26 -6,-17 -16,-23  M -27,-31 C -29,-14 -25,-37 -16,-18 -16,-7 -24,-14 -22,-5 -29,8 -21,7 -18,4 -13,9 -30,11 -19,12 -24,19 -23,8 -25,17 -32,7 -37,12 -33,21 -38,23 -37,30 -32,23 -30,29 -26,9 -23,26 -20,32 -24,37 -23,44 -37,38 -11,41 -35,34 -23,39 -38,36 -29,42 -44,41 -30,40 -39,39 -44,41 -43,36 -50,42 -65,36 -62,48 -67,45 -66,39 -59,41 -69,32 -66,12 -106,35 -78,36 -73,48 -94,35 -83,50 -102,63 -83,59 -88,68 -65,67 -82,74 -63,85 -61,109 -50,94 -52,115 -50,126 -18,132 -25,143 -27,151 -41,152 -40,162 -49,183 -53,187 -80,183 -83,199 -122,226 -133,198 -122,234 -169,219 -177,213 -181,251 -213,213 -217,250 -278,259 -260,296 -263,307 -355,303 -272,203 -222,197 -177,149 -223,209 -126,123 -133,93 -120,97 -116,77 -101,66 -101,78 -91,70 -86,61 -90,63 -93,64 -96,48 -89,44 -90,34 -93,29 -91,11 -85,15 -84,11 -79,7 -72,1 -83,6 -82,8 -85,9 -83,-0 -70,0 -67,-6 -49,-16 -63,0 -32,-15 -25,-21 -31,-23 -27,-31  M 23,-256 C -24,-201 37,-184 31,-149 38,-149 37,-178 47,-163 56,-155 53,-152 46,-151 67,-135 69,-156 74,-145 107,-140 86,-160 123,-143 147,-156 133,-165 153,-187 134,-225 94,-185 78,-229 58,-231 83,-283 23,-256  M 16,-141 C 24,-133 35,-131 36,-124 56,-131 37,-120 52,-118 56,-135 32,-129 44,-139 40,-141 35,-147 28,-146 21,-134 26,-155 10,-152 3,-152 25,-143 16,-141  M 148,42 C 164,36 163,47 185,57 189,61 198,69 186,70 164,72 177,62 162,64 154,61 155,56 157,52 157,52 158,48 148,42  M 13,-56 C 12,-58 13,-62 16,-63 17,-67 23,-67 28,-61 25,-60 15,-66 14,-53 8,-50 8,-56 13,-56  M 52,-99 C 47,-85 57,-85 48,-79 51,-71 57,-82 57,-85 54,-93 71,-84 58,-92 65,-93 58,-103 52,-99  M 61,-109 C 62,-102 61,-109 69,-104 85,-107 76,-112 80,-111 85,-127 74,-103 74,-119 71,-116 76,-108 61,-109  M 68,-95 C 66,-87 69,-89 73,-88 77,-88 85,-89 90,-85 96,-96 89,-109 81,-104 66,-101 79,-96 68,-95  M -21,-3 C -22,-5 -13,-1 -15,-0 -14,7 -16,8 -18,-1 -21,2 -16,3 -22,5 -27,0 -22,0 -21,-3  M -83,-269 C -86,-266 -93,-260 -98,-273 -84,-285 -92,-339 -62,-308 -62,-290 -77,-310 -83,-269  M -74,-233 C -77,-219 -92,-247 -103,-240 -106,-227 -113,-298 -85,-252 -96,-245 -81,-241 -74,-233  M -15,10 C -17,18 -12,18 -21,25 -29,8 -19,24 -18,14 -21,7 -17,6 -15,10  M 12,37 C 11,30 13,34 17,38 24,40 16,41 15,44 14,36 15,38 12,37  M -59,-61 C -63,-57 -70,-54 -69,-58 -73,-64 -68,-55 -59,-61  M -8,14 C -17,11 -1,3 2,9 3,34 -10,22 -10,32 -18,31 -11,20 -8,14  M 48,-70 C 46,-66 42,-69 43,-67 42,-69 45,-71 48,-70  M 66,-65 C 62,-66 62,-68 61,-62 67,-62 64,-61 66,-65  M 46,-275 C 40,-280 27,-261 31,-278 48,-334 57,-248 46,-275  M 92,-112 C 99,-102 100,-98 106,-92 109,-101 97,-112 92,-112  M -71,62 C -66,65 -61,71 -62,66 -64,61 -69,58 -71,62  M 106,-92 C 102,-92 95,-59 100,-59 101,-66 111,-77 106,-92  M -75,43 C -69,40 -66,65 -69,58 -74,46 -68,51 -75,43  M 12,43 C 14,42 13,39 12,37 9,36 10,44 12,43  M 0,27 C 2,26 4,25 5,27 2,32 1,29 0,27  M -5,5 C -4,7 -14,12 -16,8 -15,5 -9,2 -5,5  M 108,-32 C 103,-33 104,-31 102,-27 110,-27 113,-31 108,-32  M 8,6 C 13,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,4 21,3 23,7 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="968" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="968" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>75&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="476" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="476" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>60&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="308" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="308" stroke="#0000ff" stroke-dasharray="10,10"/>
+     <title>45&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="221" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="221" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>30&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="166" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="166" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>15&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="127" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="127" stroke="#009900"/>
+     <title>0&#176;</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="98" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="98" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="74" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="74" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="53" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="53" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="34" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="34" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="17" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="17" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="308" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="127" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="53" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="308" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="127" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="53" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(1880,0)">
+  <text x="0" y="65" fill="#000000"><tspan>Twilight (Clarke)</tspan><tspan x="0" dy="1em" font-style="italic">&#8722;2.4 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#0000ff">
+     <use xlink:href="#arrow" transform="translate(-156,-64) rotate(44)"/>
+     <use xlink:href="#arrow" transform="translate(-45,45) rotate(44)"/>
+     <use xlink:href="#arrow" transform="translate(156,-64) rotate(136)"/>
+     <use xlink:href="#arrow" transform="translate(45,45) rotate(136)"/>
+    </g>
+    <path d="M -156,-64 L 0,89 L 156,-64" stroke="#0000ff" stroke-dasharray="10,10"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-147,-64) rotate(46)"/>
+     <use xlink:href="#arrow" transform="translate(-55,32) rotate(46)"/>
+     <use xlink:href="#arrow" transform="translate(147,-64) rotate(134)"/>
+     <use xlink:href="#arrow" transform="translate(55,32) rotate(134)"/>
+    </g>
+    <path d="M -147,-64 L 0,89 L 147,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-129,-64) rotate(50)"/>
+     <use xlink:href="#arrow" transform="translate(-62,16) rotate(50)"/>
+     <use xlink:href="#arrow" transform="translate(129,-64) rotate(130)"/>
+     <use xlink:href="#arrow" transform="translate(62,16) rotate(130)"/>
+    </g>
+    <path d="M -129,-64 L 0,89 L 129,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#009900">
+     <use xlink:href="#arrow" transform="translate(-109,-64) rotate(54)"/>
+     <use xlink:href="#arrow" transform="translate(-64,-0) rotate(54)"/>
+     <use xlink:href="#arrow" transform="translate(109,-64) rotate(126)"/>
+     <use xlink:href="#arrow" transform="translate(64,-0) rotate(126)"/>
+    </g>
+    <path d="M -109,-64 L 0,89 L 109,-64" stroke="#009900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-89,-64) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(-62,-16) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(89,-64) rotate(120)"/>
+     <use xlink:href="#arrow" transform="translate(62,-16) rotate(120)"/>
+    </g>
+    <path d="M -89,-64 L 0,89 L 89,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-70,-64) rotate(65)"/>
+     <use xlink:href="#arrow" transform="translate(-55,-32) rotate(65)"/>
+     <use xlink:href="#arrow" transform="translate(70,-64) rotate(115)"/>
+     <use xlink:href="#arrow" transform="translate(55,-32) rotate(115)"/>
+    </g>
+    <path d="M -70,-64 L 0,89 L 70,-64" stroke="#cccccc"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-51,-64) rotate(71)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(71)"/>
+     <use xlink:href="#arrow" transform="translate(51,-64) rotate(109)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(109)"/>
+    </g>
+    <path d="M -51,-64 L 0,89 L 51,-64" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-34,-64) rotate(78)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(78)"/>
+     <use xlink:href="#arrow" transform="translate(34,-64) rotate(102)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(102)"/>
+    </g>
+    <path d="M -34,-64 L 0,89 L 34,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-17,-64) rotate(84)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(84)"/>
+     <use xlink:href="#arrow" transform="translate(17,-64) rotate(96)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(96)"/>
+    </g>
+    <path d="M -17,-64 L 0,89 L 17,-64" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+    </g>
+    <path d="M -0,-64 L 0,89 L 0,-64" stroke="#ff0000"/>
+   <path d="M -156,-64 H 156 M -44.59,46 A 63.71,64 0 1 1 45,46" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-45,46)" fill="#000000"/>
+   <use xlink:href="#spot" transform="translate(45,46)" fill="#000000"/>
+  </g>
+  <g transform="translate(0,535)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -15,-22 C -18,-29 -9,-20 -13,-28 -9,-30 -12,-32 -6,-34 -2,-36 -9,-36 -3,-44 2,-38 -6,-34 -2,-31 -3,-38 20,-32 8,-41 10,-55 13,-49 10,-42 21,-58 20,-44 24,-52 29,-52 22,-56 29,-57 29,-52 30,-44 36,-47 27,-56 37,-45 37,-58 54,-70 56,-52 63,-55 64,-66 67,-65 74,-63 75,-61 71,-49 80,-56 83,-63 75,-59 83,-68 86,-56 83,-63 81,-54 65,-43 81,-46 74,-42 65,-31 83,-31 86,-24 90,-26 108,-21 80,-11 81,1 75,-12 75,6 70,24 67,12 66,20 84,18 67,12 79,7 87,12 84,24 87,33 76,35 59,34 62,38 103,38 84,24 91,21 111,40 89,49 120,53 112,76 126,61 122,74 123,78 123,92 105,109 94,108 73,110 78,97 56,86 66,102 59,87 44,82 31,112 14,91 10,78 12,63 36,49 36,55 52,50 47,47 47,42 63,40 55,30 51,27 53,42 44,35 47,26 51,27 51,22 45,22 46,24 43,23 43,23 44,25 45,27 35,26 45,32 44,35 39,40 51,37 42,41 22,37 33,43 40,42 36,49 45,48 35,47 45,42 24,41 24,52 24,57 17,64 14,51 24,47 21,45 16,45 14,41 25,38 19,31 22,27 19,36 24,31 34,24 21,25 21,18 19,19 32,35 20,28 20,33 13,28 16,25 16,19 12,14 22,10 26,13 22,5 23,2 26,-2 12,-1 23,-3 16,-3 16,-8 10,-10 8,-14 14,-12 10,-15 7,-16 10,-22 4,-19 -7,-26 -6,-17 -15,-22  M -26,-30 C -29,-14 -24,-36 -16,-17 -16,-7 -24,-14 -22,-5 -28,8 -21,7 -18,3 -13,9 -29,11 -19,11 -24,18 -23,8 -25,16 -31,7 -37,12 -33,20 -37,22 -36,29 -32,22 -29,29 -25,9 -23,26 -20,32 -23,36 -23,43 -36,37 -11,40 -34,34 -22,38 -37,35 -29,41 -42,40 -30,39 -38,38 -42,40 -42,35 -47,40 -61,34 -59,45 -63,42 -63,37 -56,39 -65,31 -63,12 -94,31 -72,34 -68,44 -85,32 -76,46 -89,55 -75,53 -78,60 -60,62 -73,66 -57,77 -52,94 -45,84 -45,99 -42,106 -15,112 -21,118 -22,121 -33,121 -31,126 -36,134 -38,135 -57,130 -56,135 -73,135 -84,125 -71,136 -95,123 -99,119 -91,127 -110,110 -102,118 -112,104 -100,114 -98,115 -110,94 -125,93 -117,103 -114,96 -114,107 -95,93 -104,73 -97,78 -97,64 -88,57 -87,67 -80,61 -77,55 -80,56 -82,57 -86,43 -81,40 -83,31 -85,26 -84,10 -79,14 -78,10 -74,6 -69,1 -78,5 -77,7 -79,8 -78,-0 -66,0 -64,-6 -47,-16 -61,0 -32,-15 -25,-21 -31,-23 -26,-30  M 14,-153 C -17,-142 27,-135 25,-120 31,-120 28,-133 37,-126 44,-121 42,-120 36,-120 55,-109 53,-120 58,-114 81,-106 64,-120 90,-105 100,-106 91,-113 96,-117 79,-132 65,-128 48,-143 37,-146 44,-149 14,-153  M 13,-117 C 20,-112 29,-110 31,-106 47,-108 32,-103 44,-101 46,-111 27,-109 36,-114 33,-115 29,-119 23,-119 17,-113 21,-124 8,-123 2,-123 21,-118 13,-117  M 119,34 C 127,28 126,37 134,41 135,43 136,48 132,50 123,54 130,46 123,49 120,47 121,44 122,41 122,41 124,38 119,34  M 13,-54 C 12,-56 13,-59 15,-60 16,-64 21,-64 26,-58 24,-57 14,-63 14,-52 7,-49 8,-54 13,-54  M 46,-88 C 42,-77 51,-76 44,-73 47,-66 52,-74 51,-76 48,-83 63,-74 52,-82 57,-82 51,-90 46,-88  M 52,-94 C 54,-89 52,-94 60,-89 71,-90 64,-94 67,-93 69,-103 63,-88 62,-99 59,-98 65,-92 52,-94  M 59,-84 C 59,-78 61,-79 65,-78 68,-77 74,-77 78,-74 81,-81 74,-91 69,-88 58,-88 68,-83 59,-84  M -21,-3 C -22,-5 -13,-1 -15,-0 -14,7 -16,8 -18,-1 -21,2 -16,3 -22,5 -27,0 -22,0 -21,-3  M -46,-148 C -48,-148 -52,-146 -53,-146 -44,-150 -40,-150 -31,-153 -32,-152 -38,-151 -46,-148  M -46,-144 C -50,-141 -54,-144 -61,-141 -64,-138 -55,-146 -50,-146 -56,-143 -49,-145 -46,-144  M -15,10 C -16,18 -11,18 -21,25 -28,8 -19,24 -18,14 -21,7 -17,6 -15,10  M 12,37 C 11,29 13,34 17,37 23,39 16,40 15,43 14,36 15,38 12,37  M -55,-57 C -58,-53 -65,-50 -64,-53 -66,-58 -63,-51 -55,-57  M -8,14 C -17,11 -1,3 2,9 3,33 -10,22 -10,32 -18,31 -11,20 -8,14  M 45,-65 C 44,-62 39,-65 40,-63 39,-65 42,-66 45,-65  M 61,-60 C 58,-61 57,-63 56,-57 62,-57 59,-56 61,-60  M 25,-153 C 22,-154 16,-153 17,-154 22,-154 34,-149 25,-153  M 76,-92 C 82,-84 83,-82 88,-76 89,-82 79,-91 76,-92  M -65,56 C -61,60 -56,65 -58,61 -59,56 -64,53 -65,56  M 88,-76 C 85,-77 84,-52 88,-51 88,-57 93,-65 88,-76  M -69,40 C -65,38 -61,60 -64,53 -68,42 -63,48 -69,40  M 12,42 C 14,41 13,39 12,37 9,36 10,43 12,42  M 0,27 C 2,26 4,25 5,27 2,31 1,29 0,27  M -5,5 C -4,7 -14,12 -16,8 -15,5 -9,2 -5,5  M 95,-29 C 92,-30 93,-27 92,-24 97,-24 99,-27 95,-29  M 8,6 C 13,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,4 21,3 23,7 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="156" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="156" stroke="#0000ff" stroke-dasharray="10,10"/>
+     <title>45&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="147" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="147" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>30&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="129" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="129" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>15&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="109" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="109" stroke="#009900"/>
+     <title>0&#176;</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="89" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="89" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="70" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="70" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="51" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="51" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="34" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="34" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="17" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="17" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="156" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="109" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="51" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="156" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="109" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="51" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(2190,0)">
+  <text x="0" y="65" fill="#000000"><tspan>James</tspan><tspan x="0" dy="1em" font-style="italic">&#8722;2.5 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-138,-64) rotate(49)"/>
+     <use xlink:href="#arrow" transform="translate(-55,32) rotate(49)"/>
+     <use xlink:href="#arrow" transform="translate(138,-64) rotate(131)"/>
+     <use xlink:href="#arrow" transform="translate(55,32) rotate(131)"/>
+    </g>
+    <path d="M -138,-64 L 0,96 L 138,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-124,-64) rotate(52)"/>
+     <use xlink:href="#arrow" transform="translate(-62,16) rotate(52)"/>
+     <use xlink:href="#arrow" transform="translate(124,-64) rotate(128)"/>
+     <use xlink:href="#arrow" transform="translate(62,16) rotate(128)"/>
+    </g>
+    <path d="M -124,-64 L 0,96 L 124,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#009900">
+     <use xlink:href="#arrow" transform="translate(-106,-64) rotate(56)"/>
+     <use xlink:href="#arrow" transform="translate(-64,-0) rotate(56)"/>
+     <use xlink:href="#arrow" transform="translate(106,-64) rotate(124)"/>
+     <use xlink:href="#arrow" transform="translate(64,-0) rotate(124)"/>
+    </g>
+    <path d="M -106,-64 L 0,96 L 106,-64" stroke="#009900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-87,-64) rotate(61)"/>
+     <use xlink:href="#arrow" transform="translate(-62,-16) rotate(61)"/>
+     <use xlink:href="#arrow" transform="translate(87,-64) rotate(119)"/>
+     <use xlink:href="#arrow" transform="translate(62,-16) rotate(119)"/>
+    </g>
+    <path d="M -87,-64 L 0,96 L 87,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-69,-64) rotate(67)"/>
+     <use xlink:href="#arrow" transform="translate(-55,-32) rotate(67)"/>
+     <use xlink:href="#arrow" transform="translate(69,-64) rotate(113)"/>
+     <use xlink:href="#arrow" transform="translate(55,-32) rotate(113)"/>
+    </g>
+    <path d="M -69,-64 L 0,96 L 69,-64" stroke="#cccccc"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-51,-64) rotate(72)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(72)"/>
+     <use xlink:href="#arrow" transform="translate(51,-64) rotate(108)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(108)"/>
+    </g>
+    <path d="M -51,-64 L 0,96 L 51,-64" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-34,-64) rotate(78)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(78)"/>
+     <use xlink:href="#arrow" transform="translate(34,-64) rotate(102)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(102)"/>
+    </g>
+    <path d="M -34,-64 L 0,96 L 34,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-17,-64) rotate(84)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(84)"/>
+     <use xlink:href="#arrow" transform="translate(17,-64) rotate(96)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(96)"/>
+    </g>
+    <path d="M -17,-64 L 0,96 L 17,-64" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+    </g>
+    <path d="M -0,-64 L 0,96 L 0,-64" stroke="#ff0000"/>
+   <path d="M -138,-64 H 138 M -47.49,42 A 63.71,64 0 1 1 47,42" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-47,42)" fill="#000000"/>
+   <use xlink:href="#spot" transform="translate(47,42)" fill="#000000"/>
+  </g>
+  <g transform="translate(0,535)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -15,-22 C -18,-29 -9,-20 -13,-28 -9,-30 -12,-31 -6,-34 -2,-36 -9,-35 -3,-43 2,-38 -6,-34 -2,-31 -3,-38 20,-32 8,-41 10,-55 12,-48 10,-42 21,-58 19,-44 24,-51 29,-51 22,-56 29,-57 29,-51 30,-44 36,-47 27,-56 37,-45 37,-58 53,-68 55,-51 62,-54 62,-65 66,-64 72,-62 73,-60 70,-48 78,-55 81,-61 74,-58 81,-66 84,-55 81,-61 79,-52 64,-43 80,-45 73,-42 65,-30 81,-30 84,-24 89,-26 105,-20 79,-11 80,1 74,-11 74,6 70,24 66,12 65,20 83,18 66,12 77,7 85,12 83,23 85,33 75,34 59,33 61,38 100,37 83,23 89,20 107,39 87,48 115,51 106,72 120,58 115,70 116,73 113,85 97,102 89,102 70,105 75,93 55,84 64,98 58,85 43,81 30,109 13,89 10,77 12,63 35,49 35,54 51,50 47,46 47,41 62,40 54,30 50,27 52,41 44,35 47,26 50,27 50,22 45,22 46,24 43,22 43,22 44,25 45,27 35,26 45,32 44,35 39,40 50,37 42,41 22,37 32,43 40,42 35,49 45,47 34,47 45,42 24,41 24,52 24,57 17,63 14,51 24,46 21,45 16,45 14,41 25,38 19,31 22,27 19,36 24,31 34,24 21,25 21,18 19,19 31,35 20,28 20,33 13,28 16,24 16,19 12,14 22,10 26,13 22,5 23,2 26,-2 12,-1 23,-3 16,-3 16,-8 10,-10 8,-14 14,-12 10,-15 7,-16 10,-22 4,-19 -7,-26 -6,-17 -15,-22  M -26,-30 C -29,-14 -24,-36 -16,-17 -16,-7 -24,-14 -22,-5 -28,8 -21,7 -18,3 -13,9 -29,11 -19,11 -24,18 -23,8 -24,16 -31,7 -37,12 -33,20 -37,22 -36,29 -32,22 -29,28 -25,9 -23,25 -20,32 -23,36 -22,43 -35,37 -11,40 -34,33 -22,38 -36,34 -28,41 -42,40 -29,39 -38,38 -42,40 -42,34 -47,40 -61,33 -58,45 -62,42 -62,36 -56,39 -65,30 -63,12 -92,30 -71,33 -67,44 -83,31 -74,45 -87,53 -74,52 -76,59 -59,61 -71,64 -55,75 -51,91 -44,83 -44,96 -41,102 -15,108 -20,114 -21,117 -32,117 -30,121 -34,127 -36,128 -53,123 -53,127 -67,125 -78,116 -66,126 -87,113 -91,110 -83,115 -100,101 -92,106 -100,93 -89,102 -87,102 -96,82 -113,84 -107,94 -107,90 -104,97 -91,89 -100,70 -93,75 -94,62 -86,56 -84,65 -78,60 -76,53 -78,55 -80,56 -84,42 -79,40 -81,30 -83,26 -82,10 -78,13 -77,10 -73,6 -68,1 -77,5 -76,7 -78,8 -77,-0 -66,0 -63,-6 -47,-15 -60,0 -32,-15 -25,-21 -31,-23 -26,-30  M 13,-141 C -16,-134 26,-128 24,-116 30,-116 27,-126 35,-120 42,-116 40,-115 35,-115 53,-105 51,-115 56,-109 78,-101 61,-114 86,-99 94,-100 86,-106 89,-109 73,-122 61,-121 45,-133 34,-136 40,-137 13,-141  M 13,-113 C 20,-108 28,-107 30,-103 45,-105 31,-100 43,-98 44,-107 26,-106 35,-110 32,-111 27,-115 22,-115 17,-110 20,-119 7,-118 2,-118 20,-114 13,-113  M 114,33 C 122,27 120,35 127,39 127,41 128,45 125,47 118,52 124,43 118,46 115,45 116,42 117,39 117,39 118,36 114,33  M 13,-54 C 12,-56 13,-59 15,-60 16,-63 21,-63 26,-58 24,-57 14,-62 14,-51 7,-48 8,-54 13,-54  M 45,-86 C 42,-76 50,-75 44,-72 46,-65 51,-73 50,-75 47,-82 62,-73 50,-80 56,-80 50,-88 45,-86  M 51,-91 C 53,-87 51,-91 58,-87 69,-87 62,-91 65,-90 66,-99 61,-86 60,-96 58,-95 63,-89 51,-91  M 58,-82 C 58,-76 60,-77 63,-76 66,-75 72,-75 76,-72 78,-78 71,-88 67,-86 56,-86 67,-80 58,-82  M -21,-3 C -22,-5 -13,-1 -15,-0 -14,7 -16,8 -18,-1 -21,2 -16,3 -22,5 -27,0 -22,0 -21,-3  M -42,-136 C -44,-135 -48,-134 -48,-134 -40,-137 -36,-135 -28,-139 -30,-139 -34,-137 -42,-136  M -43,-134 C -46,-132 -50,-133 -56,-130 -60,-128 -50,-132 -46,-135 -52,-132 -45,-134 -43,-134  M -15,10 C -16,18 -11,18 -21,25 -28,8 -19,24 -18,13 -21,7 -17,6 -15,10  M 12,37 C 11,29 13,34 17,37 23,39 16,40 15,43 14,36 15,38 12,37  M -54,-56 C -58,-52 -64,-50 -63,-53 -65,-57 -62,-50 -54,-56  M -8,14 C -17,11 -1,3 2,9 3,33 -10,22 -10,32 -18,31 -11,20 -8,14  M 44,-64 C 43,-61 39,-64 40,-62 39,-64 41,-65 44,-64  M 60,-59 C 57,-60 56,-62 55,-57 61,-57 59,-55 60,-59  M 23,-141 C 20,-141 15,-141 16,-142 20,-139 32,-138 23,-141  M 73,-89 C 79,-81 80,-79 86,-74 86,-79 76,-88 73,-89  M -64,56 C -60,59 -55,64 -57,60 -59,55 -63,52 -64,56  M 86,-74 C 82,-75 82,-51 86,-50 86,-56 91,-63 86,-74  M -68,40 C -64,37 -60,59 -63,52 -68,42 -62,47 -68,40  M 12,42 C 14,41 13,39 12,37 9,35 10,43 12,42  M 0,27 C 2,26 4,25 5,27 2,31 1,29 0,27  M -5,5 C -4,7 -14,12 -16,8 -15,5 -9,2 -5,5  M 93,-28 C 90,-29 91,-27 90,-24 95,-24 97,-27 93,-28  M 8,6 C 13,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,4 21,3 23,7 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="138" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="138" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>30&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="124" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="124" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>15&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="106" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="106" stroke="#009900"/>
+     <title>0&#176;</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="87" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="87" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="69" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="69" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="51" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="51" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="34" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="34" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="17" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="17" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="106" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="51" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="106" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="51" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(2470,0)">
+  <text x="0" y="65" fill="#000000"><tspan>La Hire</tspan><tspan x="0" dy="1em" font-style="italic">&#8722;2.7071067812 R</tspan><tspan dy="0.1em" font-style="italic">E</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-124,-64) rotate(54)"/>
+     <use xlink:href="#arrow" transform="translate(-55,32) rotate(54)"/>
+     <use xlink:href="#arrow" transform="translate(124,-64) rotate(126)"/>
+     <use xlink:href="#arrow" transform="translate(55,32) rotate(126)"/>
+    </g>
+    <path d="M -124,-64 L 0,109 L 124,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-115,-64) rotate(56)"/>
+     <use xlink:href="#arrow" transform="translate(-62,16) rotate(56)"/>
+     <use xlink:href="#arrow" transform="translate(115,-64) rotate(124)"/>
+     <use xlink:href="#arrow" transform="translate(62,16) rotate(124)"/>
+    </g>
+    <path d="M -115,-64 L 0,109 L 115,-64" stroke="#cccccc" stroke-dasharray="10,10"/>
+    <g fill="#009900">
+     <use xlink:href="#arrow" transform="translate(-101,-64) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(-64,-0) rotate(60)"/>
+     <use xlink:href="#arrow" transform="translate(101,-64) rotate(120)"/>
+     <use xlink:href="#arrow" transform="translate(64,-0) rotate(120)"/>
+    </g>
+    <path d="M -101,-64 L 0,109 L 101,-64" stroke="#009900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-85,-64) rotate(64)"/>
+     <use xlink:href="#arrow" transform="translate(-62,-16) rotate(64)"/>
+     <use xlink:href="#arrow" transform="translate(85,-64) rotate(116)"/>
+     <use xlink:href="#arrow" transform="translate(62,-16) rotate(116)"/>
+    </g>
+    <path d="M -85,-64 L 0,109 L 85,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-68,-64) rotate(69)"/>
+     <use xlink:href="#arrow" transform="translate(-55,-32) rotate(69)"/>
+     <use xlink:href="#arrow" transform="translate(68,-64) rotate(111)"/>
+     <use xlink:href="#arrow" transform="translate(55,-32) rotate(111)"/>
+    </g>
+    <path d="M -68,-64 L 0,109 L 68,-64" stroke="#cccccc"/>
+    <g fill="#cc9900">
+     <use xlink:href="#arrow" transform="translate(-51,-64) rotate(74)"/>
+     <use xlink:href="#arrow" transform="translate(-45,-45) rotate(74)"/>
+     <use xlink:href="#arrow" transform="translate(51,-64) rotate(106)"/>
+     <use xlink:href="#arrow" transform="translate(45,-45) rotate(106)"/>
+    </g>
+    <path d="M -51,-64 L 0,109 L 51,-64" stroke="#cc9900"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-34,-64) rotate(79)"/>
+     <use xlink:href="#arrow" transform="translate(-32,-55) rotate(79)"/>
+     <use xlink:href="#arrow" transform="translate(34,-64) rotate(101)"/>
+     <use xlink:href="#arrow" transform="translate(32,-55) rotate(101)"/>
+    </g>
+    <path d="M -34,-64 L 0,109 L 34,-64" stroke="#cccccc"/>
+    <g fill="#cccccc">
+     <use xlink:href="#arrow" transform="translate(-17,-64) rotate(84)"/>
+     <use xlink:href="#arrow" transform="translate(-16,-62) rotate(84)"/>
+     <use xlink:href="#arrow" transform="translate(17,-64) rotate(96)"/>
+     <use xlink:href="#arrow" transform="translate(16,-62) rotate(96)"/>
+    </g>
+    <path d="M -17,-64 L 0,109 L 17,-64" stroke="#cccccc"/>
+    <g fill="#ff0000">
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(-0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+     <use xlink:href="#arrow" transform="translate(0,-64) rotate(90)"/>
+    </g>
+    <path d="M -0,-64 L 0,109 L 0,-64" stroke="#ff0000"/>
+   <path d="M -124,-64 H 124 M -51.63,37 A 63.71,64 0 1 1 52,37" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(-52,37)" fill="#000000"/>
+   <use xlink:href="#spot" transform="translate(52,37)" fill="#000000"/>
+  </g>
+  <g transform="translate(0,535)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -15,-22 C -18,-28 -9,-20 -13,-28 -9,-30 -12,-31 -6,-34 -2,-36 -9,-35 -3,-43 2,-38 -6,-34 -2,-31 -3,-38 20,-31 8,-41 10,-54 12,-48 10,-42 21,-57 19,-44 24,-51 29,-51 22,-55 29,-56 29,-51 29,-43 35,-46 27,-55 36,-44 36,-57 51,-66 54,-50 60,-53 60,-63 63,-62 69,-60 70,-58 68,-47 75,-52 77,-58 71,-56 77,-63 80,-52 77,-58 76,-50 63,-42 77,-43 71,-41 63,-30 79,-29 82,-23 86,-25 100,-19 77,-11 78,1 72,-11 73,6 68,23 65,12 64,20 80,17 65,12 76,7 83,11 80,22 82,32 73,33 58,33 60,37 95,35 80,22 86,20 101,37 83,46 106,47 98,67 109,52 104,63 104,66 100,75 86,90 80,92 65,97 70,87 52,80 60,92 55,81 41,78 28,103 13,86 10,75 11,62 35,48 35,53 50,49 46,46 46,41 61,39 54,30 50,27 51,41 43,34 47,25 50,27 50,21 45,21 46,23 43,22 43,22 44,24 44,26 34,26 44,31 43,34 38,39 49,37 41,40 22,37 32,42 39,41 35,48 44,47 34,46 44,42 24,41 24,51 24,56 16,62 14,51 24,46 21,45 16,45 14,40 25,38 19,31 22,27 19,36 24,31 33,24 21,25 20,18 18,18 31,35 20,28 20,33 13,28 16,24 16,19 12,14 22,10 26,13 22,5 23,2 26,-2 12,-1 23,-3 16,-3 16,-8 10,-10 8,-14 14,-12 10,-15 7,-16 10,-22 4,-19 -7,-26 -6,-17 -15,-22  M -26,-30 C -29,-14 -24,-36 -15,-17 -16,-7 -24,-14 -22,-5 -28,8 -21,7 -18,3 -13,9 -29,11 -19,11 -23,18 -23,8 -24,16 -31,7 -36,12 -33,20 -37,22 -36,29 -32,22 -29,28 -25,9 -23,25 -20,31 -23,35 -22,43 -35,36 -11,40 -34,33 -22,37 -36,34 -28,40 -41,39 -29,38 -37,37 -41,39 -41,34 -46,39 -59,33 -57,44 -61,41 -61,36 -55,38 -63,30 -62,11 -89,29 -70,32 -65,43 -81,30 -72,44 -83,51 -71,51 -73,57 -57,59 -68,62 -53,72 -49,87 -43,80 -42,91 -39,97 -14,103 -19,107 -20,109 -30,109 -28,112 -31,116 -33,116 -49,111 -48,114 -59,110 -69,103 -58,110 -76,98 -79,95 -71,99 -87,87 -79,90 -84,78 -74,85 -72,85 -79,67 -95,71 -92,81 -95,80 -89,84 -84,82 -93,65 -87,70 -89,59 -82,53 -80,62 -75,57 -73,52 -75,52 -77,53 -81,40 -77,38 -79,29 -81,25 -80,10 -76,13 -75,10 -72,6 -67,1 -75,5 -74,7 -76,8 -75,-0 -65,0 -62,-6 -47,-15 -59,0 -32,-15 -24,-21 -30,-23 -26,-30  M 11,-124 C -15,-121 23,-117 23,-108 28,-108 24,-116 32,-111 39,-108 37,-107 33,-108 49,-99 47,-106 52,-102 72,-93 56,-105 78,-91 84,-90 77,-96 79,-96 64,-107 56,-109 40,-118 30,-121 35,-118 11,-124  M 12,-106 C 19,-103 27,-101 29,-98 43,-99 30,-96 41,-93 42,-100 25,-101 33,-104 30,-105 26,-107 21,-108 16,-104 19,-111 7,-111 2,-111 19,-107 12,-106  M 107,31 C 113,25 111,32 115,36 116,37 116,41 114,43 108,48 113,40 109,43 107,42 108,39 109,36 109,36 110,33 107,31  M 13,-53 C 12,-55 13,-58 15,-59 16,-62 21,-62 26,-57 24,-56 14,-61 13,-51 7,-48 7,-53 13,-53  M 44,-83 C 40,-74 48,-72 42,-70 45,-63 49,-70 48,-72 46,-79 59,-70 49,-77 54,-77 48,-84 44,-83  M 49,-87 C 51,-83 49,-87 56,-83 65,-82 58,-86 61,-85 62,-92 59,-82 56,-90 54,-90 59,-85 49,-87  M 56,-78 C 56,-73 58,-74 60,-73 63,-72 68,-72 72,-68 74,-74 67,-83 63,-81 54,-82 63,-77 56,-78  M -21,-3 C -22,-5 -13,-1 -15,-0 -14,7 -16,8 -18,-1 -21,2 -16,3 -22,5 -27,0 -22,0 -21,-3  M -36,-118 C -38,-118 -42,-117 -42,-116 -35,-118 -31,-114 -24,-119 -26,-120 -29,-117 -36,-118  M -38,-119 C -41,-117 -44,-117 -49,-114 -53,-113 -43,-113 -40,-118 -45,-116 -40,-118 -38,-119  M -15,10 C -16,18 -11,18 -21,24 -28,8 -19,23 -18,13 -21,7 -17,6 -15,10  M 12,36 C 11,29 13,33 17,37 23,39 16,40 15,43 14,35 15,37 12,36  M -53,-55 C -56,-51 -62,-48 -61,-51 -63,-55 -60,-49 -53,-55  M -8,14 C -17,10 -1,3 2,9 3,33 -10,22 -10,32 -18,31 -11,20 -8,14  M 43,-62 C 42,-59 38,-63 39,-61 38,-63 40,-64 43,-62  M 58,-57 C 55,-58 54,-60 54,-55 59,-55 57,-54 58,-57  M 20,-122 C 18,-122 13,-124 14,-123 17,-118 28,-121 20,-122  M 69,-84 C 75,-77 76,-75 81,-70 81,-74 72,-83 69,-84  M -62,54 C -58,57 -53,62 -55,58 -57,54 -61,51 -62,54  M 81,-70 C 78,-71 79,-49 82,-48 82,-53 86,-60 81,-70  M -67,39 C -63,37 -58,57 -61,51 -66,41 -61,46 -67,39  M 12,41 C 14,40 13,38 12,36 9,35 10,42 12,41  M 0,27 C 2,26 4,25 5,27 2,31 1,29 0,27  M -5,5 C -4,7 -14,12 -16,8 -15,5 -9,2 -5,5  M 90,-27 C 87,-28 88,-26 86,-23 91,-23 92,-26 90,-27  M 8,6 C 13,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,4 21,3 23,7 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="124" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="124" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>30&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="115" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="115" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>15&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="101" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="101" stroke="#009900"/>
+     <title>0&#176;</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="85" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="85" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="68" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="68" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="51" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="51" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="34" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="34" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="17" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="17" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="101" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="51" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="101" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="51" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+  <g fill="#000000">
+   <text x="470"  y="25">Near-side general perspective</text>
+   <text x="2190" y="25" >Far-side general perspective</text>
+  </g>
+  <g stroke="#000000">
+   <path d="M  210,45 v -10 h 500 v 10"/>
+   <path d="M 1720,45 v -10 h 880 v 10"/>
+  </g>
+ <g transform="translate(490,0)">
+  <text x="0" y="435" fill="#000000"><tspan>Azimuthal equidistant</tspan></text>
+  <g transform="translate(0,640)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -15,-22 C -18,-28 -9,-20 -13,-28 -9,-30 -12,-31 -6,-34 -2,-36 -9,-35 -3,-43 2,-38 -6,-34 -2,-31 -3,-38 20,-31 8,-41 9,-53 12,-47 10,-42 20,-56 19,-43 23,-50 28,-50 21,-54 28,-55 28,-50 29,-43 35,-46 26,-54 36,-44 35,-56 51,-65 53,-49 59,-52 59,-62 62,-61 68,-59 69,-57 67,-46 74,-52 76,-58 70,-55 76,-63 79,-52 76,-58 75,-50 62,-41 76,-43 70,-40 62,-29 77,-29 80,-23 84,-25 99,-19 76,-11 77,1 71,-11 71,6 67,23 64,12 63,20 79,17 64,12 74,7 81,11 79,22 81,31 72,33 57,32 59,36 95,34 79,22 85,19 100,37 82,45 108,48 101,68 114,55 110,67 111,71 113,85 96,100 85,98 66,99 70,87 52,79 60,92 55,80 41,77 28,102 13,85 10,74 11,61 35,48 34,53 49,48 46,45 46,40 60,38 53,29 49,26 51,40 43,34 46,25 49,26 49,21 44,21 45,23 42,22 42,22 43,24 44,26 34,26 44,31 43,34 38,39 49,36 41,40 22,36 32,42 39,41 35,48 44,46 34,46 44,41 24,40 23,50 23,55 16,61 14,50 24,45 21,44 16,44 14,40 25,37 19,30 22,26 19,35 24,31 33,24 21,24 20,17 18,18 31,35 20,27 20,32 13,28 16,24 16,19 12,14 22,10 26,13 22,5 23,2 26,-2 12,-1 23,-3 16,-3 16,-8 10,-10 8,-14 14,-12 10,-15 7,-16 10,-22 3,-19 -7,-26 -6,-17 -15,-22  M -26,-30 C -28,-14 -24,-35 -15,-17 -16,-7 -24,-14 -22,-5 -28,8 -21,7 -18,3 -13,9 -29,11 -19,11 -23,18 -23,8 -24,16 -31,7 -36,12 -32,20 -36,22 -36,29 -31,22 -29,28 -25,9 -23,25 -20,31 -23,35 -22,42 -35,36 -11,39 -34,33 -22,37 -36,34 -28,40 -41,39 -29,38 -37,37 -41,39 -41,34 -46,39 -59,32 -56,43 -60,40 -60,35 -54,37 -62,29 -61,11 -87,28 -69,32 -64,42 -79,30 -71,43 -82,50 -70,50 -72,56 -56,58 -67,61 -53,71 -48,86 -42,78 -41,90 -38,96 -14,102 -19,107 -20,110 -30,110 -28,114 -32,121 -34,121 -51,117 -51,122 -67,125 -77,114 -66,127 -89,115 -93,112 -88,122 -105,106 -101,116 -116,108 -106,120 -105,122 -126,108 -124,92 -111,98 -104,88 -109,102 -86,84 -94,66 -87,70 -88,58 -81,53 -79,62 -74,57 -72,51 -74,52 -76,53 -80,40 -76,38 -77,29 -79,25 -79,10 -75,13 -74,10 -71,6 -66,1 -74,5 -73,7 -75,8 -74,-0 -64,0 -62,-6 -46,-15 -59,0 -31,-15 -24,-21 -30,-23 -26,-30  M 13,-141 C -15,-128 24,-122 23,-109 28,-109 25,-120 33,-114 40,-109 38,-108 33,-109 49,-99 48,-108 53,-103 73,-96 58,-108 81,-94 90,-96 82,-102 87,-107 73,-122 59,-116 44,-131 33,-133 42,-142 13,-141  M 12,-106 C 19,-102 27,-101 29,-97 42,-98 29,-95 40,-92 42,-100 25,-100 33,-104 30,-105 26,-108 21,-108 16,-103 19,-112 7,-111 2,-111 19,-107 12,-106  M 108,31 C 115,25 114,33 120,37 121,39 123,43 119,45 111,49 117,41 111,44 108,43 109,40 110,37 110,37 112,34 108,31  M 12,-52 C 11,-54 13,-57 15,-58 16,-61 21,-61 25,-56 23,-55 14,-60 13,-50 7,-48 7,-53 12,-52  M 43,-81 C 40,-73 48,-71 42,-69 44,-62 49,-69 48,-71 45,-77 59,-69 48,-76 53,-76 47,-83 43,-81  M 48,-86 C 50,-82 48,-86 55,-82 65,-82 58,-86 61,-85 62,-93 58,-81 56,-90 54,-89 59,-84 48,-86  M 55,-77 C 55,-72 57,-73 60,-72 63,-71 68,-71 71,-68 74,-74 67,-83 63,-81 53,-81 63,-76 55,-77  M -21,-3 C -22,-5 -13,-1 -15,-0 -14,7 -16,8 -18,-1 -21,2 -16,3 -22,5 -27,0 -22,0 -21,-3  M -43,-139 C -45,-139 -49,-137 -50,-139 -42,-142 -41,-150 -30,-148 -31,-145 -37,-147 -43,-139  M -42,-132 C -45,-129 -50,-134 -56,-131 -59,-127 -54,-142 -46,-136 -52,-133 -45,-134 -42,-132  M -15,10 C -16,17 -11,18 -21,24 -28,8 -19,23 -18,13 -21,7 -17,6 -15,10  M 12,36 C 11,29 13,33 17,36 23,38 16,39 15,42 14,35 15,37 12,36  M -52,-54 C -55,-50 -61,-47 -60,-50 -62,-54 -59,-48 -52,-54  M -8,14 C -17,10 -1,3 2,9 3,33 -10,22 -10,32 -18,30 -10,20 -8,14  M 42,-62 C 41,-59 38,-62 38,-60 38,-62 40,-63 42,-62  M 57,-56 C 54,-57 53,-59 53,-54 58,-54 56,-53 57,-56  M 24,-144 C 21,-145 15,-142 16,-145 22,-153 32,-137 24,-144  M 69,-84 C 75,-77 76,-75 80,-69 81,-74 72,-83 69,-84  M -61,53 C -57,56 -52,61 -54,57 -56,53 -60,50 -61,53  M 80,-69 C 78,-71 78,-49 81,-48 81,-53 85,-59 80,-69  M -66,38 C -62,36 -57,56 -60,50 -65,40 -60,45 -66,38  M 12,41 C 14,40 13,38 12,36 9,35 10,42 12,41  M 0,27 C 2,26 4,25 5,27 2,31 1,29 0,27  M -5,5 C -4,7 -14,12 -16,8 -15,5 -9,2 -5,5  M 88,-26 C 85,-28 86,-26 85,-23 90,-22 91,-25 88,-26  M 8,6 C 13,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,4 21,3 23,7 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="200" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="200" stroke="#9900cc" stroke-dasharray="10,10"/>
+     <title>90&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="183" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="183" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>75&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="167" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="167" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>60&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="150" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="150" stroke="#0000ff" stroke-dasharray="10,10"/>
+     <title>45&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="133" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="133" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>30&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="117" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="117" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>15&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="100" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="100" stroke="#009900"/>
+     <title>0&#176;</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="83" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="83" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="67" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="67" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="50" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="50" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="33" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="33" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="17" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="17" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="200" dy="0.9em" fill="#9900cc">90&#176;S</text>
+    <text x="0" y="150" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="100" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="50" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="200" dy="0.9em" fill="#9900cc">90&#176;S</text>
+    <text x="0" y="150" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="100" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="50" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+ <g transform="translate(140,0)">
+  <text x="0" y="435" fill="#000000"><tspan>Lambert</tspan><tspan x="0" dy="1em">azimuthal</tspan><tspan x="0" dy="1em">equal-area</tspan></text>
+  <g transform="translate(0,640)" mask="url(#mask_circles)">
+   <path fill="#00ff00" d="M -15,-22 C -18,-28 -9,-20 -13,-28 -9,-30 -12,-31 -6,-34 -2,-35 -9,-35 -3,-42 2,-37 -6,-34 -2,-31 -3,-37 19,-31 8,-40 9,-52 12,-46 10,-41 20,-54 19,-42 23,-49 27,-48 21,-52 27,-53 27,-48 28,-42 34,-44 25,-52 35,-42 34,-53 47,-61 50,-47 55,-49 55,-57 58,-56 63,-54 64,-52 62,-43 68,-47 69,-52 65,-50 69,-57 72,-47 69,-52 69,-46 58,-39 70,-39 65,-37 59,-28 72,-27 75,-21 78,-23 89,-17 71,-10 72,1 67,-10 68,6 64,22 62,11 60,19 74,16 62,11 70,7 76,10 74,21 75,29 67,31 54,31 56,35 85,31 74,21 79,18 89,32 75,41 93,41 86,58 96,46 92,56 93,59 91,68 78,82 71,82 57,85 62,77 47,72 53,81 49,73 38,71 25,91 12,79 9,70 11,59 33,46 33,51 47,46 44,43 44,39 57,36 51,28 47,25 48,38 42,33 45,24 47,25 48,21 43,21 44,23 41,22 41,22 42,23 43,25 33,25 43,30 42,33 37,38 47,35 39,39 21,36 31,40 37,40 33,46 42,44 32,44 42,39 23,40 23,49 23,53 16,59 13,49 23,44 20,43 15,43 14,39 24,37 19,30 22,26 19,35 24,30 33,23 21,24 20,17 18,18 30,34 20,27 20,32 13,28 16,24 16,19 12,14 22,9 25,13 22,5 23,2 26,-2 12,-1 23,-3 16,-3 16,-7 10,-10 8,-14 14,-12 10,-15 7,-16 9,-22 3,-19 -7,-26 -5,-17 -15,-22  M -26,-29 C -28,-14 -23,-35 -15,-17 -16,-7 -23,-13 -22,-5 -28,8 -21,7 -18,3 -13,9 -29,11 -19,11 -23,18 -23,8 -24,16 -31,7 -36,12 -32,20 -36,21 -35,28 -31,22 -28,28 -25,9 -22,25 -19,31 -22,35 -22,41 -34,35 -11,39 -33,32 -21,37 -35,33 -27,39 -40,37 -28,37 -36,36 -40,37 -40,33 -44,37 -56,31 -53,41 -57,38 -57,33 -51,36 -59,28 -59,11 -80,26 -65,30 -60,40 -74,28 -66,40 -74,46 -65,46 -66,51 -53,54 -62,56 -49,66 -43,78 -39,72 -37,82 -34,86 -12,91 -17,94 -17,96 -26,96 -24,98 -27,102 -29,103 -43,98 -42,101 -54,100 -63,93 -53,102 -71,92 -74,89 -69,96 -83,83 -78,90 -88,82 -80,91 -79,92 -93,80 -96,71 -88,78 -85,72 -86,80 -74,72 -82,57 -77,62 -78,52 -73,48 -71,55 -68,52 -66,47 -68,47 -70,48 -73,36 -70,35 -72,27 -74,23 -74,9 -71,12 -70,9 -67,6 -63,1 -70,5 -69,7 -71,7 -70,-0 -61,0 -59,-5 -45,-15 -57,0 -31,-15 -24,-20 -30,-22 -26,-29  M 10,-114 C -13,-107 21,-103 20,-96 24,-95 21,-102 28,-98 34,-95 33,-94 29,-95 43,-87 41,-93 46,-89 63,-82 49,-92 69,-80 75,-80 69,-85 71,-87 59,-98 49,-97 36,-107 27,-109 33,-112 10,-114  M 11,-94 C 17,-91 24,-90 26,-87 38,-87 27,-85 36,-83 37,-89 22,-89 29,-91 26,-92 23,-95 18,-95 14,-92 17,-98 6,-98 2,-98 17,-94 11,-94  M 94,27 C 99,22 98,28 102,31 102,33 103,36 100,38 95,42 100,35 96,38 94,37 95,34 96,32 96,32 97,29 94,27  M 12,-51 C 11,-53 12,-55 14,-56 15,-59 20,-59 24,-54 23,-53 13,-58 13,-49 7,-46 7,-51 12,-51  M 39,-75 C 37,-68 44,-66 39,-64 42,-59 45,-64 44,-66 41,-71 54,-63 44,-70 48,-70 43,-76 39,-75  M 43,-78 C 45,-75 43,-78 50,-74 58,-73 52,-77 54,-76 55,-81 52,-73 50,-80 48,-79 53,-75 43,-78  M 50,-70 C 50,-66 52,-67 54,-66 57,-65 61,-64 65,-61 66,-66 59,-73 56,-72 48,-74 57,-69 50,-70  M -21,-3 C -22,-5 -13,-1 -15,-0 -14,7 -16,7 -18,-1 -21,2 -16,3 -22,5 -27,0 -22,0 -21,-3  M -34,-111 C -36,-110 -39,-109 -40,-110 -33,-112 -31,-116 -23,-116 -24,-114 -29,-115 -34,-111  M -34,-108 C -37,-105 -40,-107 -45,-105 -48,-103 -42,-111 -37,-109 -42,-107 -36,-108 -34,-108  M -15,10 C -16,17 -11,18 -20,24 -28,8 -18,23 -18,13 -21,7 -17,5 -15,10  M 12,36 C 11,29 13,33 17,36 22,38 16,39 14,41 14,35 15,37 12,36  M -49,-51 C -52,-47 -58,-45 -57,-47 -58,-51 -56,-46 -49,-51  M -8,14 C -17,10 -1,3 2,9 3,33 -9,22 -10,31 -18,30 -10,20 -8,14  M 40,-58 C 39,-56 36,-58 36,-57 36,-58 37,-59 40,-58  M 54,-53 C 51,-54 50,-55 50,-51 54,-51 53,-50 54,-53  M 19,-114 C 17,-115 12,-114 13,-115 17,-118 26,-111 19,-114  M 61,-74 C 66,-68 67,-66 71,-62 71,-66 63,-73 61,-74  M -57,50 C -54,53 -49,57 -51,54 -53,50 -56,47 -57,50  M 71,-62 C 69,-63 71,-45 74,-43 73,-48 76,-53 71,-62  M -62,36 C -58,34 -54,53 -56,47 -61,38 -57,43 -62,36  M 12,40 C 14,39 13,38 12,36 9,35 10,41 12,40  M 0,27 C 2,26 4,25 5,27 2,31 1,29 0,27  M -5,5 C -4,7 -14,12 -16,7 -15,5 -9,2 -5,5  M 81,-24 C 78,-25 79,-23 79,-21 82,-20 83,-23 81,-24  M 8,6 C 13,11 9,8 10,10 5,10 7,9 8,6  M 14,-2 C 17,-1 17,4 21,3 23,7 14,3 14,-2"/>
+    <g class="active">
+     <circle cx="0" cy="0" r="127" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="127" stroke="#9900cc" stroke-dasharray="10,10"/>
+     <title>90&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="126" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="126" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>75&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="123" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="123" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>60&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="118" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="118" stroke="#0000ff" stroke-dasharray="10,10"/>
+     <title>45&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="110" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="110" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>30&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="101" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="101" stroke="#cccccc" stroke-dasharray="10,10"/>
+     <title>15&#176;S</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="90" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="90" stroke="#009900"/>
+     <title>0&#176;</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="78" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="78" stroke="#cccccc"/>
+     <title>15&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="64" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="64" stroke="#cccccc"/>
+     <title>30&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="49" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="49" stroke="#cc9900"/>
+     <title>45&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="33" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="33" stroke="#cccccc"/>
+     <title>60&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="17" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="17" stroke="#cccccc"/>
+     <title>75&#176;N</title>
+    </g>
+    <g class="active">
+     <circle cx="0" cy="0" r="1" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="1" stroke="#ff0000"/>
+     <title>90&#176;N</title>
+    </g>
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+    <text x="0" y="142" dy="0.9em" fill="#9900cc">90&#176;S</text>
+    <text x="0" y="118" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="90" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="49" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+    <text x="0" y="142" dy="0.9em" fill="#9900cc">90&#176;S</text>
+    <text x="0" y="118" dy="0.9em" fill="#0000ff">45&#176;S</text>
+    <text x="0" y="90" dy="0.9em" fill="#009900">0&#176;</text>
+    <text x="0" y="49" dy="0.9em" fill="#cc9900">45&#176;N</text>
+    <text x="0" y="0" dy="0.9em" fill="#ff0000">90&#176;N</text>
+  </g>
+ </g>
+  <rect x="5" y="400" width="695" height="473" rx="9" ry="9" stroke="#999999" stroke-width="1"/>
+ </g>
+<!-- } END_DYNAMIC_SVG -->
+</svg>
+<!-- Please retain this and other comments, which contain Python code to generate this SVG. """
+import re, math
+outs            = []
+out_plots       = []
+out_comparisons = []
+map_rotation    = -25
+radius_earth    = 63.71
+altitude_lahire = round((-2 - 0.5 ** 0.5) * 1e10) * 1e-10
+plots = [
+ {'label':'Orthographic'      , 'altitude':            999 , 'offset_x': 100 , 'offset_y':320},
+#{'label':'at Moon surface'   , 'altitude':             59 , 'offset_x': 280 , 'offset_y':320},
+ {'label':'at GEO'            , 'altitude':           5.62 , 'offset_x': 280 , 'offset_y':320},
+#{'label':'MEO (GPS)'         , 'altitude':           3.17 , 'offset_x': 460 , 'offset_y':320},
+ {'label':'at MEO'            , 'altitude':              1 , 'offset_x': 460 , 'offset_y':320},
+ {'label':'LEO (ISS)'         , 'altitude':           0.05 , 'offset_x': 640 , 'offset_y':320},
+ {'label':'Gnomonic'          , 'altitude':             -1 , 'offset_x': 960 , 'offset_y':535},
+ {'label':'Stereographic'     , 'altitude':             -2 , 'offset_x':1480 , 'offset_y':535},
+ {'label':'Twilight (Clarke)' , 'altitude':           -2.4 , 'offset_x':1880 , 'offset_y':535},
+ {'label':'James'             , 'altitude':           -2.5 , 'offset_x':2190 , 'offset_y':535},
+ {'label':'La Hire'           , 'altitude':altitude_lahire , 'offset_x':2470 , 'offset_y':535} ]
+comparisons = [
+ {'id':0,'offset_x':490,'offset_y':640,'label_y':435,'label':'Azimuthal equidistant',          'func':lambda x:math.radians(90 - x) * radius_earth},
+ {'id':1,'offset_x':140,'offset_y':640,'label_y':435,'label':'Lambert\nazimuthal\nequal-area', 'func':lambda x:2 * math.cos(math.radians(90 + x) / 2) * radius_earth} ]
+latitudes = [
+ {'deg':-90 , 'colour':'#9900cc'},  #cc0000
+ {'deg':-75 , 'colour':'#cccccc'},  #cc3300
+ {'deg':-60 , 'colour':'#cccccc'},  #993300
+ {'deg':-45 , 'colour':'#0000ff'},  #996600
+ {'deg':-30 , 'colour':'#cccccc'},  #666600
+ {'deg':-15 , 'colour':'#cccccc'},  #339900
+ {'deg':  0 , 'colour':'#009900'},  #009900
+ {'deg': 15 , 'colour':'#cccccc'},  #009933
+ {'deg': 30 , 'colour':'#cccccc'},  #006666
+ {'deg': 45 , 'colour':'#cc9900'},  #006699
+ {'deg': 60 , 'colour':'#cccccc'},  #0033cc
+ {'deg': 75 , 'colour':'#cccccc'},  #0033ff
+ {'deg': 90 , 'colour':'#ff0000'} ] #0000ff
+map_xysss = [[tuple([int(coord) for coord in coords.split(',')]) for coords in shape.split(' ')] for shape in '''
+-2,-15 0,-10 0,-14 2,-14 1,-15 4,-15 6,-15 3,-16 7,-18 8,-15 4,-15 5,-13 6,-16 14,-9 11,-15 14,-20 14,-17 12,-15 19,-19 16,-14 19,-16 21,-15 19,-18 22,-17 21,-15 20,-12 23,-12 21,-17 23,-11 25,-16 33,-17 31,-10 34,-10 36,-14 37,-13 39,-11 39,-10 36,-6 40,-7 42,-9 39,-9 43,-11 42,-6 42,-9 40,-6 33,-5 39,-3 36,-3 31,0 37,3 37,6 39,6 44,11 33,10 31,15 31,9 28,16 23,22 24,17 22,20 29,22 24,17 29,17 31,20 28,24 27,28 23,27 17,24 17,26 32,32 28,24 31,24 34,34 25,34 35,40 28,47 36,44 32,48 32,50 30,56 20,59 16,56 8,53 12,49 6,42 7,49 7,43 2,39 -8,47 -11,37 -10,32 -7,27 5,26 4,28 11,29 10,27 11,25 17,27 16,22 15,20 13,26 11,22 14,19 15,20 16,18 14,17 14,18 13,17 13,17 13,18 13,19 9,17 12,21 11,22 8,23 13,24 9,24 2,19 5,23 8,24 5,26 9,27 5,25 10,25 2,21 0,25 -1,27 -5,28 -4,23 1,23 0,22 -2,21 -2,19 3,20 2,16 4,15 1,18 4,17 9,16 4,14 5,11 4,11 6,20 3,15 2,17 0,14 2,13 3,11 2,8 7,8 8,10 8,6 9,5 11,4 5,2 10,3 7,2 8,0 6,-2 6,-4 8,-2 7,-4 6,-5 8,-7 5,-7 2,-12 1,-8 -2,-12
+-9,-11 -3,-19 -3,-10 -5,-6 -7,-10 -8,-6 -13,-2 -10,-1 -8,-2 -7,1 -14,-1 -10,1 -13,3 -11,-1 -13,2 -14,-3 -17,-2 -17,2 -19,2 -20,5 -17,3 -17,6 -12,-1 -14,6 -14,9 -16,10 -17,13 -21,8 -12,14 -20,7 -16,11 -21,7 -19,11 -24,8 -19,10 -22,8 -24,8 -23,6 -26,7 -30,2 -31,7 -32,5 -31,3 -29,5 -31,0 -27,-7 -41,-5 -34,0 -34,5 -38,-3 -37,4 -43,5 -38,7 -40,9 -34,13 -39,12 -35,19 -36,26 -32,24 -34,29 -34,32 -25,39 -28,40 -29,41 -33,39 -33,41 -36,43 -37,43 -43,38 -44,40 -51,38 -53,32 -51,39 -58,30 -59,28 -59,33 -63,23 -63,28 -68,22 -66,29 -66,30 -72,20 -68,14 -64,19 -59,16 -64,21 -51,18 -51,9 -49,12 -47,7 -43,6 -44,10 -41,9 -39,7 -40,7 -41,7 -40,1 -38,1 -37,-3 -37,-5 -34,-11 -33,-9 -32,-10 -30,-11 -27,-12 -31,-12 -31,-11 -32,-11 -30,-14 -26,-12 -24,-14 -16,-15 -24,-11 -10,-12 -6,-13 -8,-15 -5,-17
+18,-55 33,-45 30,-40 32,-39 33,-44 35,-40 37,-37 36,-37 34,-38 39,-31 40,-35 41,-32 48,-25 44,-33 51,-23 55,-22 53,-26 56,-27 53,-36 46,-36 43,-45 39,-48 44,-50 32,-55
+27,-38 30,-36 30,-34 36,-32 30,-33 34,-30 36,-33 29,-36 33,-36 32,-37 31,-39 29,-40 26,-39 29,-42 24,-44 22,-45 28,-40 25,-41
+42,32 40,35 42,38 42,39 42,41 40,41 36,41 40,39 37,39 36,38 37,37 38,36 38,36 39,35 38,33
+15,-20 16,-21 17,-21 18,-22 20,-21 21,-18 20,-18 17,-22 15,-18 12,-18 13,-20 15,-19
+30,-22 33,-20 30,-20 30,-17 33,-19 33,-20 33,-23 37,-17 34,-22 36,-21 35,-25 33,-25
+36,-24 36,-26 38,-23 42,-21 40,-24 41,-23 43,-26 39,-22 40,-26 39,-26 40,-23 36,-26
+36,-19 37,-19 38,-18 39,-17 41,-16 42,-14 44,-16 43,-21 41,-21 37,-23 40,-19 37,-21
+-8,-6 -5,-3 -6,-3 -7,0 -8,0 -7,-4 -9,-3 -7,-2 -10,-2 -11,-5 -9,-4 -8,-5
+8,-65 6,-65 6,-66 10,-66 12,-69 16,-66 15,-65 13,-67 9,-65
+6,-61 5,-64 2,-64 0,-63 5,-68 7,-64 4,-64 7,-63 8,-62
+-10,4 -8,5 -13,6 -13,-2 -12,6 -10,2 -10,-1 -8,-1 -8,1
+-1,14 -1,16 0,18 2,20 -1,19 -2,20 -1,17 -1,18 -2,17
+-13,-31 -16,-31 -15,-32 -15,-34 -15,-31 -11,-32
+-9,1 -1,1 -1,4 -5,14 -8,7 -10,11 -13,9 -8,6 -6,4
+28,-16 27,-18 27,-17 27,-18 28,-18 29,-17
+33,-13 33,-14 32,-12 34,-11 33,-11 34,-12
+36,-55 33,-55 34,-56 38,-58 39,-50 37,-54
+45,-17 45,-16 46,-13 47,-15 45,-20 44,-21
+-34,12 -33,15 -33,13 -33,11 -34,9 -35,10
+45,-14 41,-5 42,-4 43,-6 46,-8 46,-13
+-32,3 -34,12 -34,9 -34,4 -33,7 -34,3
+-2,19 -2,18 -2,17 -3,16 -4,19 -3,19
+-4,11 -3,11 -3,12 -5,13 -5,12 -5,11
+-3,2 -8,2 -8,0 -7,-1 -4,-1 -3,1
+40,5 40,6 39,7 41,8 42,7 41,6
+3,7 2,5 2,6 0,5 1,5 2,4
+7,3 6,5 8,5 8,7 5,4 6,2
+'''.strip().split('\n')]
+map_latlongsss = [[(90 - 2 * (coords[0] ** 2 + coords[1] ** 2) ** 0.5, math.degrees(math.atan2(coords[1], coords[0])))
+                   for coords in shapess] for shapess in map_xysss]
+
+def join(list, separator = ''): return separator.join(list).strip('\n')
+def make_map(func):
+ out_shapes = []
+ for shapess in map_latlongsss:
+  out_coords = []
+  for coords in shapess:
+   angle  = math.radians(map_rotation + coords[1])
+   radius = func(coords[0])
+   out_coords.append('%.0f,%.0f' % (radius * math.cos(angle), radius * math.sin(angle)))
+  out_shapes.append('M %s C %s' % (out_coords[-1], join(out_coords, ' ')))
+ return '   <path fill="#00ff00" d="%s"/>' % (join(out_shapes, '  '))
+def make_circle(radius_circle, stroke, latitude_deg):
+  return ('''
+    <g class="active">
+     <circle cx="0" cy="0" r="%.0f" stroke-width="12" stroke-opacity="0" stroke="#ffffff"/>
+     <circle transform="rotate(90)" cx="0" cy="0" r="%.0f" %s/>
+     <title>%s&#176;%s</title>
+    </g>''' % (max(radius_circle, 1), max(radius_circle, 1), stroke, abs(latitude_deg),
+               '' if (latitude_deg == 0) else ('N' if (latitude_deg > 0) else 'S')))
+
+## Main plots
+for plot in plots:
+ print plot['label']
+ out_rays          = []
+ out_circles       = []
+ out_circle_labels = []
+ radius_circle_max = 0
+ altitude        = plot['altitude']
+ altitude_radius = altitude * radius_earth
+ if (altitude == -2): ## stereographic
+  latitude_min_rad = math.pi / -2.001 ## Leave slight gap else arc is not drawn
+ elif (altitude > 0 or altitude < -2):
+  latitude_min_rad  = math.asin(1.0 / (1 + altitude))
+  latitude_min_fill = '#000000'
+ else:
+  latitude_min_rad  = math.asin(1 + altitude)
+  latitude_min_fill = '#ffffff'
+ if (altitude > -1):
+  latitude_min_arc = '0 0 1'
+ else:
+  latitude_min_arc = '0 1 1'
+ if (altitude == -1): ## gnomonic
+    func = lambda latitude_deg:( altitude_radius * radius_earth *  math.cos(math.radians(latitude_deg)) /
+                                (altitude_radius - radius_earth * (math.sin(math.radians(latitude_deg)) - 1))
+                               ) if (latitude_deg > 0) else 500
+ else:
+    func = lambda latitude_deg:( altitude_radius * radius_earth *  math.cos(math.radians(latitude_deg)) /
+                                (altitude_radius - radius_earth * (math.sin(math.radians(latitude_deg)) - 1)))
+ for latitude in latitudes:
+  colour       = latitude['colour']
+  latitude_deg = latitude['deg']
+  latitude_rad = math.radians(latitude_deg)
+  if (latitude_rad > latitude_min_rad):
+   radius_circle = func(latitude_deg)
+   if (radius_circle >= 0):
+    arrow_x   = radius_earth * math.cos(latitude_rad)
+    arrow_y   = radius_earth * math.sin(latitude_rad)
+    arrow_deg = math.degrees(math.atan((arrow_y - altitude_radius - radius_earth) / arrow_x))
+    label_altitude = '%s R</tspan><tspan dy="0.1em" font-style="italic">E' % (
+                     str(altitude).replace('-', '&#8722;') if (altitude < 999) else 'infinite')
+    label_latitude = '%d&#176;%s' % (
+     abs(latitude_deg), '' if (latitude_deg == 0) else ('N' if (latitude_deg > 0) else 'S'))
+    stroke = 'stroke="%s"%s' % (
+     colour, ' stroke-dasharray="10,10"' if (latitude_deg < 0) else '')
+    fill   = 'fill="%s"' % (colour)
+    out_rays.append('''
+    <g %s>
+     <use xlink:href="#arrow" transform="translate(%.0f,%.0f) rotate(%.0f)"/>
+     <use xlink:href="#arrow" transform="translate(%.0f,%.0f) rotate(%.0f)"/>
+     <use xlink:href="#arrow" transform="translate(%.0f,%.0f) rotate(%.0f)"/>
+     <use xlink:href="#arrow" transform="translate(%.0f,%.0f) rotate(%.0f)"/>
+    </g>
+    <path d="M %.0f,%.0f L 0,%.0f L %.0f,%.0f" %s/>''' %
+     (fill, -radius_circle, -radius_earth, arrow_deg, -arrow_x, -arrow_y, arrow_deg,
+      radius_circle, -radius_earth, 180 - arrow_deg, arrow_x, -arrow_y, 180 - arrow_deg,
+      -radius_circle if (altitude < 0) else -arrow_x,
+      -radius_earth  if (altitude < 0) else -arrow_y,
+      -altitude_radius - radius_earth,
+       radius_circle if (altitude < 0) else  arrow_x,
+      -radius_earth  if (altitude < 0) else -arrow_y,
+      stroke))
+    out_circles.append(make_circle(radius_circle, stroke, latitude_deg))
+    if (latitude_deg % 45 == 0):
+     out_circle_labels.append('''
+    <text x="0" y="%.0f" dy="0.9em" %s>%s</text>''' %
+      (radius_circle, fill, label_latitude))
+    if (radius_circle_max < radius_circle):
+     radius_circle_max = radius_circle
+ latitude_min_x = math.cos(latitude_min_rad) * radius_earth
+ latitude_min_y = math.sin(latitude_min_rad) * radius_earth
+ out_map        = make_map(func) if (altitude != 0.05) else '' ## LEO
+ out_plots.append('''
+ <g transform="translate(%d,0)">
+  <text x="0" y="65" fill="#000000"><tspan>%s</tspan><tspan x="0" dy="1em" font-style="italic">%s</tspan></text>
+  <g transform="translate(0,195)" mask="url(#mask_rays)">
+   <use xlink:href="#common"/>
+%s
+   <path d="M %.0f,%.0f H %.0f M %.2f,%.0f A %.2f,%.0f %s %.0f,%.0f" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+   <use xlink:href="#spot" transform="translate(%.0f,%.0f)" fill="%s"/>
+   <use xlink:href="#spot" transform="translate(%.0f,%.0f)" fill="%s"/>
+  </g>
+  <g transform="translate(0,%d)" mask="url(#mask_circles)">
+%s
+%s
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+%s
+  </g>
+%s
+  </g>
+ </g>''' %
+  (plot['offset_x'], plot['label'], label_altitude, join(out_rays),
+   -radius_circle_max, -radius_earth, radius_circle_max,
+   -latitude_min_x, -latitude_min_y, radius_earth, radius_earth, latitude_min_arc, latitude_min_x, -latitude_min_y,
+   -latitude_min_x, -latitude_min_y, latitude_min_fill, latitude_min_x, -latitude_min_y, latitude_min_fill,
+   plot['offset_y'], out_map, join(out_circles), join(out_circle_labels), join(out_circle_labels)))
+
+## Comparisons
+for comparison in comparisons:
+ print comparison['label']
+ func = comparison['func']
+ out_circles       = []
+ out_circle_labels = []
+ for latitude in latitudes:
+  colour         = latitude['colour']
+  latitude_deg   = latitude['deg']
+  radius_circle  = func(latitude_deg)
+  label_latitude = '%d&#176;%s' % (
+   abs(latitude_deg), '' if (latitude_deg == 0) else ('N' if (latitude_deg > 0) else 'S'))
+  stroke = 'stroke="%s"%s' % (colour, ' stroke-dasharray="10,10"' if (latitude_deg < 0) else '')
+  fill   = 'fill="%s"' % (colour)
+  out_circles.append(make_circle(radius_circle, stroke, latitude_deg))
+  if (latitude_deg % 45 == 0):
+   out_circle_labels.append('''
+    <text x="0" y="%.0f" dy="0.9em" %s>%s</text>''' %
+    (radius_circle if (latitude_deg > -90 or comparison['id'] != 1) else (radius_circle + 15),
+     fill, label_latitude))
+ out_comparisons.append('''
+ <g transform="translate(%d,0)">
+  <text x="0" y="%d" fill="#000000"><tspan>%s</tspan></text>
+  <g transform="translate(0,%d)" mask="url(#mask_circles)">
+%s
+%s
+  <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="10">
+%s
+  </g>
+%s
+  </g>
+ </g>''' %
+  (comparison['offset_x'], comparison['label_y'], re.sub('\n', '</tspan><tspan x="0" dy="1em">', comparison['label']),
+   comparison['offset_y'], make_map(func), join(out_circles), join(out_circle_labels), join(out_circle_labels)))
+
+## Compile into outs
+outs.append('''
+  <g id="common">
+   <circle cx="0" cy="0" r="%.0f" fill="url(#grad_earth)"/>
+   <path d="M -60,0 H 60 M -42,-45 H 42 M -42,45 H 42 M 0,-63 V 63 A 45,63 0 1 1 0.1,63" stroke="#ffffff" stroke-opacity="0.5"/>
+  </g>
+ </defs>
+ <circle cx="0" cy="0" r="99999" fill="#ffffff"/>
+ <g id="main">
+%s
+  <g fill="#000000">
+   <text x="470"  y="25">Near-side general perspective</text>
+   <text x="2190" y="25" >Far-side general perspective</text>
+  </g>
+  <g stroke="#000000">
+   <path d="M  210,45 v -10 h 500 v 10"/>
+   <path d="M 1720,45 v -10 h 880 v 10"/>
+  </g>
+%s
+  <rect x="5" y="400" width="695" height="473" rx="9" ry="9" stroke="#999999" stroke-width="1"/>
+ </g>''' % (radius_earth, join(out_plots), join(out_comparisons)))
+
+## Code to compile everything into a .svg file follows...
+double_dash = '-' + '-' ## because SVG comments cannot have 2 consecutive '-'s
+myself      = open(__file__, 'r').read() ## the contents of this very file
+file_out    = open(re.sub(r'\..*?$','',__file__) + '.svg', 'w') ## *.* -> *.svg
+try: ## use try/finally so that file is closed even if write fails
+ file_out.write(
+  '''<?xml version="1.0" encoding="utf-8"?><!%s
+%s''' % (double_dash,
+         re.sub(r'(BEGIN[_]DYNAMIC_SVG.*\n?)[\s\S]*(\n.*END[_]DYNAMIC_SVG)',
+                r'\1\n%s\2' % (''.join(outs).strip('\n')),
+                myself))) ## replace dynamic SVG block with contents of "outs"
+finally:
+ file_out.close()
+## SVG-Python near-polyglot framework by CMG Lee (Oct 2014) -->

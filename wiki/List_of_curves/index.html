@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲线列表 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/List_of_curves/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E6%95%B0%E5%AD%A6%EF%BC%88%E5%87%A0%E4%BD%95%E5%AD%A6%EF%BC%89">数学（几何学）</a>
+<a class="level3" href="#%E4%BB%A3%E6%95%B0%E6%9B%B2%E7%BA%BF">代数曲线</a>
+<a class="level4" href="#%E6%9C%89%E7%90%86%E6%9B%B2%E7%BA%BF">有理曲线</a>
+<a class="level5" href="#%E4%B8%80%E6%AC%A1">一次</a>
+<a class="level5" href="#%E4%BA%8C%E6%AC%A1">二次</a>
+<a class="level5" href="#%E4%B8%89%E6%AC%A1">三次</a>
+<a class="level5" href="#%E5%9B%9B%E6%AC%A1">四次</a>
+<a class="level5" href="#%E4%BA%94%E6%AC%A1">五次</a>
+<a class="level5" href="#%E5%85%AD%E6%AC%A1">六次</a>
+<a class="level5" href="#%E6%AC%A1%E6%95%B0%E5%8F%AF%E5%8F%98%E7%9A%84%E6%9B%B2%E7%BA%BF%E6%97%8F">次数可变的曲线族</a>
+<a class="level4" href="#%E4%BA%8F%E6%A0%BC%E4%B8%BA%E4%B8%80%E7%9A%84%E6%9B%B2%E7%BA%BF">亏格为一的曲线</a>
+<a class="level4" href="#%E4%BA%8F%E6%A0%BC%E5%A4%A7%E4%BA%8E%E4%B8%80%E7%9A%84%E6%9B%B2%E7%BA%BF">亏格大于一的曲线</a>
+<a class="level4" href="#%E4%BA%8F%E6%A0%BC%E5%8F%AF%E5%8F%98%E7%9A%84%E6%9B%B2%E7%BA%BF%E6%97%8F">亏格可变的曲线族</a>
+<a class="level3" href="#%E8%B6%85%E8%B6%8A%E6%9B%B2%E7%BA%BF">超越曲线</a>
+<a class="level3" href="#%E5%88%86%E6%AE%B5%E6%9E%84%E9%80%A0%E7%9A%84%E6%9B%B2%E7%BA%BF">分段构造的曲线</a>
+<a class="level3" href="#%E5%88%86%E5%BD%A2%E6%9B%B2%E7%BA%BF">分形曲线</a>
+<a class="level3" href="#%E7%A9%BA%E9%97%B4%E6%9B%B2%E7%BA%BF%E4%B8%8E%E5%BC%82%E9%9D%A2%E6%9B%B2%E7%BA%BF">空间曲线与异面曲线</a>
+<a class="level3" href="#%E7%94%B1%E5%85%B6%E4%BB%96%E6%9B%B2%E7%BA%BF%E7%94%9F%E6%88%90%E7%9A%84%E6%9B%B2%E7%BA%BF">由其他曲线生成的曲线</a>
+<a class="level2" href="#%E5%BA%94%E7%94%A8%E6%95%B0%E5%AD%A6%E3%80%81%E7%BB%9F%E8%AE%A1%E5%AD%A6%E3%80%81%E7%89%A9%E7%90%86%E5%AD%A6%E4%B8%8E%E5%B7%A5%E7%A8%8B%E5%AD%A6">应用数学、统计学、物理学与工程学</a>
+<a class="level2" href="#%E7%BB%8F%E6%B5%8E%E5%AD%A6%E4%B8%8E%E5%95%86%E4%B8%9A">经济学与商业</a>
+<a class="level2" href="#%E5%8C%BB%E5%AD%A6%E4%B8%8E%E7%94%9F%E7%89%A9%E5%AD%A6">医学与生物学</a>
+<a class="level2" href="#%E5%BF%83%E7%90%86%E5%AD%A6">心理学</a>
+<a class="level2" href="#%E7%94%9F%E6%80%81%E5%AD%A6">生态学</a>
+<a class="level2" href="#%E5%8F%82%E8%A7%81">参见</a>
+<a class="level2" href="#%E5%A4%96%E9%83%A8%E9%93%BE%E6%8E%A5">外部链接</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>List of curves</span><a href="https://en.wikipedia.org/wiki/List_of_curves">英文原文 ↗</a></div>
+<article><h1>曲线列表</h1><p>本表汇集了各领域中有关曲线的维基百科条目，涉及数学（包括几何学、统计学和应用数学）、物理学、工程学、经济学、医学、生物学、心理学和生态学等。</p>
+<blockquote>
+<p>译注：分类沿用原表。同一族曲线在不同参数下可能有不同的次数和亏格，个别曲线也会在多个类别下出现。以下分组便于查找，不能据此推断每个成员都有该组标题所列的性质。例如，光滑平面三次曲线的亏格为一，有结点的不可约平面三次曲线的几何亏格则为零。</p>
+</blockquote>
+<h2 id="数学（几何学）">数学（几何学）</h2>
+<h3 id="代数曲线">代数曲线</h3>
+<h4 id="有理曲线">有理曲线</h4>
+<p>这里按定义曲线的多项式的次数细分有理曲线。关于一般定义，参见<a href="../Algebraic_curve/">代数曲线</a>。</p>
+<h5 id="一次">一次</h5>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Line_%28mathematics%29">直线</a></li>
+</ul>
+<h5 id="二次">二次</h5>
+<p>二次平面曲线称为<a href="https://en.wikipedia.org/wiki/Conic_section">圆锥曲线</a>，包括以下几种。</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Circle">圆</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Unit_circle">单位圆</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Ellipse">椭圆</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Parabola">抛物线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hyperbola">双曲线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Unit_hyperbola">单位双曲线</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="三次">三次</h5>
+<p>三次平面曲线的例子有以下几种。</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Cubic_parabola">三次抛物线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Folium_of_Descartes">笛卡儿叶形线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cissoid_of_Diocles">戴奥克利斯蔓叶线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Conchoid_of_de_Sluze">德斯吕兹蚌线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Right_strophoid">直蔓叶线</a>（Right strophoid）</li>
+<li><a href="https://en.wikipedia.org/wiki/Semicubical_parabola">半立方抛物线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Serpentine_curve">蛇形线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Trident_curve">三叉戟曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Trisectrix_of_Maclaurin">麦克劳林三等分角线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Tschirnhausen_cubic">奇恩豪斯三次曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Witch_of_Agnesi">阿涅西曲线</a></li>
+</ul>
+<h5 id="四次">四次</h5>
+<p>四次平面曲线的例子有以下几种。</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Ampersand_curve">与号曲线</a>（Ampersand curve）</li>
+<li><a href="https://en.wikipedia.org/wiki/Bean_curve">豆形曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bicorn">双角线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bow_curve">弓形曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bullet-nose_curve">弹头曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cartesian_oval">笛卡儿卵形线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Conchoid_of_D%C3%BCrer">丢勒蚌线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cruciform_curve">十字形曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Deltoid_curve">三尖瓣线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Devil's_curve">魔鬼曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hippopede">马绊线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Kampyle_of_Eudoxus">欧多克索斯曲线</a>（Kampyle of Eudoxus）</li>
+<li><a href="https://en.wikipedia.org/wiki/Kappa_curve">卡帕曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lemniscate">双纽线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Lemniscate_of_Booth">布思双纽线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lemniscate_of_Gerono">杰罗诺双纽线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lemniscate_of_Bernoulli">伯努利双纽线</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Lima%C3%A7on">蜗形线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Cardioid">心形线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lima%C3%A7on_trisectrix">蜗形三等分角线</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Ovals_of_Cassini">卡西尼卵形线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Squircle">圆角方形曲线</a>（Squircle）</li>
+<li><a href="https://en.wikipedia.org/wiki/Three-leaved_clover">三叶草曲线</a></li>
+</ul>
+<h5 id="五次">五次</h5>
+<p>原表在这一项下未列出具体曲线。</p>
+<h5 id="六次">六次</h5>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Astroid">星形线</a></li>
+<li>阿特里夫塔洛伊德曲线（Atriphtaloid）</li>
+<li><a href="https://en.wikipedia.org/wiki/Nephroid">肾形线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Quadrifolium">四叶草曲线</a></li>
+</ul>
+<h5 id="次数可变的曲线族">次数可变的曲线族</h5>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Epicycloid">外摆线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Epispiral">外螺线</a>（Epispiral）</li>
+<li><a href="https://en.wikipedia.org/wiki/Epitrochoid">外旋轮线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hypocycloid">内摆线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hypotrochoid">内旋轮线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lissajous_curve">利萨如曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Poinsot's_spirals">潘索螺线</a></li>
+<li><a href="../Rational_normal_curve/">有理正规曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rose_%28mathematics%29">玫瑰线</a></li>
+</ul>
+<h4 id="亏格为一的曲线">亏格为一的曲线</h4>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bicuspid_curve">双尖点曲线</a>（Bicuspid curve）</li>
+<li><a href="https://en.wikipedia.org/wiki/Cassinoide">卡西尼形线</a>（Cassinoide）</li>
+<li><a href="https://en.wikipedia.org/wiki/Cubic_curve">三次曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Elliptic_curve">椭圆曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Watt's_curve">瓦特曲线</a></li>
+</ul>
+<h4 id="亏格大于一的曲线">亏格大于一的曲线</h4>
+<ul>
+<li><a href="../Bolza_surface/">博尔扎曲面</a>（亏格为 2）</li>
+<li><a href="../Klein_quartic/">克莱因四次曲线</a>（亏格为 3）</li>
+<li><a href="../Bring's_curve/">布林曲线</a>（亏格为 4）</li>
+<li><a href="../MacBeath_surface/">麦克比思曲面</a>（亏格为 7）</li>
+<li><a href="https://en.wikipedia.org/wiki/Butterfly_curve_%28algebraic%29">代数蝴蝶曲线</a>（亏格为 7）</li>
+</ul>
+<h4 id="亏格可变的曲线族">亏格可变的曲线族</h4>
+<ul>
+<li><a href="../Polynomial_lemniscate/">多项式双纽线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Fermat_curve">费马曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Sinusoidal_spiral">正弦螺线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Superellipse">超椭圆</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hurwitz_surface">赫尔维茨曲面</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Elkies_trinomial_curves">埃尔基斯三项式曲线</a></li>
+<li><a href="../Hyperelliptic_curve/">超椭圆曲线</a></li>
+<li><a href="../Modular_curve/">经典模曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cassini_oval">卡西尼卵形线</a></li>
+</ul>
+<h3 id="超越曲线">超越曲线</h3>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bowditch_curve">鲍迪奇曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Brachistochrone">最速降线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Butterfly_curve_%28transcendental%29">超越蝴蝶曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Catenary">悬链线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cl%C3%A9lies">克莱莉曲线</a>（Clélies）</li>
+<li><a href="https://en.wikipedia.org/wiki/Cochleoid">蜗牛线</a>（Cochleoid）</li>
+<li><a href="https://en.wikipedia.org/wiki/Cycloid">摆线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Horopter">双眼单视轨迹</a>（Horopter）</li>
+<li><a href="https://en.wikipedia.org/wiki/Isochrone_curve">等时线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Tautochrone">惠更斯等时线</a>（等时降线）</li>
+<li><a href="https://web.archive.org/web/20041114002246/http://www.mathcurve.com/courbes2d/isochron/isochrone%20leibniz">莱布尼茨等时线</a></li>
+<li><a href="https://web.archive.org/web/20041113201905/http://www.mathcurve.com/courbes2d/isochron/isochrone%20varignon">瓦里尼翁等时线</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Lam%C3%A9_curve">拉梅曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pursuit_curve">追踪曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rhumb_line">恒向线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Sinusoid">正弦曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Spiral">螺线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Archimedean_spiral">阿基米德螺线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cornu_spiral">科尔尼螺线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cotes'_spiral">科茨螺线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Fermat's_spiral">费马螺线</a></li>
+<li><a href="http://www.mathcurve.com/courbes2d/galilee/galilee.shtml">伽利略螺线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hyperbolic_spiral">双曲螺线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lituus_%28mathematics%29">连锁螺线</a>（Lituus）</li>
+<li><a href="https://en.wikipedia.org/wiki/Logarithmic_spiral">对数螺线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Trigonometric_integral#Nielsen's_spiral">尼尔森螺线</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Syntractrix">合曳物线</a>（Syntractrix）</li>
+<li><a href="https://en.wikipedia.org/wiki/Tractrix">曳物线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Trochoid">旋轮线</a></li>
+</ul>
+<h3 id="分段构造的曲线">分段构造的曲线</h3>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/B%C3%A9zier_curve">贝塞尔曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Loess_curve">局部回归曲线</a>（LOESS）</li>
+<li><a href="https://en.wikipedia.org/wiki/Lowess">局部加权散点平滑</a>（LOWESS）</li>
+<li><a href="https://en.wikipedia.org/wiki/Ogee">反曲线</a>（Ogee）</li>
+<li><a href="https://en.wikipedia.org/wiki/Polygonal_chain">折线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Maurer_rose">毛雷尔玫瑰线</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Reuleaux_triangle">勒洛三角形</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Stadium_%28geometry%29">体育场形曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Spline_%28mathematics%29">样条曲线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/B-spline">B 样条</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Nonuniform_rational_B-spline">非均匀有理 B 样条</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="分形曲线">分形曲线</h3>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Blancmange_curve">高木函数曲线</a>（Blancmange curve）</li>
+<li><a href="https://en.wikipedia.org/wiki/De_Rham_curve">德拉姆曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Dragon_curve">龙形曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Koch_snowflake">科赫曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/L%C3%A9vy_C_curve">莱维 C 曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_curve">谢尔宾斯基曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Space-filling_curve">空间填充曲线</a>（皮亚诺曲线）</li>
+</ul>
+<p>另见<a href="https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension">按豪斯多夫维数排列的分形列表</a>。</p>
+<h3 id="空间曲线与异面曲线">空间曲线与异面曲线</h3>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Conchospiral">圆锥螺旋线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Helix">螺旋线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Hemihelix">半螺旋线</a>，一种多次出现卷须反转的准螺旋形状</li>
+<li><a href="https://en.wikipedia.org/wiki/Tendril_perversion">卷须反转</a>，即两段旋向相反的螺旋线背靠背相接时的过渡</li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Seiffert's_spiral">塞弗特螺线</a>（<a href="http://mathworld.wolfram.com/SeiffertsSphericalSpiral.html">补充资料</a>）</li>
+<li><a href="http://mathworld.wolfram.com/Slinky.html">弹簧玩具螺线</a>（Slinky spiral）</li>
+<li>空间心形线（Space cardioid）</li>
+<li><a href="../Twisted_cubic/">扭三次曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Viviani's_curve">维维亚尼曲线</a></li>
+</ul>
+<h3 id="由其他曲线生成的曲线">由其他曲线生成的曲线</h3>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Caustic_%28mathematics%29">焦散线</a>，包括反射焦散线和折射焦散线</li>
+<li><a href="https://en.wikipedia.org/wiki/Cissoid">蔓叶线</a>（Cissoid）</li>
+<li><a href="https://en.wikipedia.org/wiki/Conchoid_%28mathematics%29">蚌线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Evolute">渐屈线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Glissette">滑迹线</a>（Glissette）</li>
+<li><a href="https://en.wikipedia.org/wiki/Inverse_curve">反演曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Involute">渐开线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Isoptic">等视角曲线</a>，包括直角等视角曲线</li>
+<li><a href="https://en.wikipedia.org/wiki/Negative_pedal_curve">负垂足曲线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Fish_curve">鱼形曲线</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Orthotomic">对称点轨迹</a>（Orthotomic）</li>
+<li><a href="https://en.wikipedia.org/wiki/Parallel_curve">平行曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pedal_curve">垂足曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Evolute#Radial_curve">径向曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Roulette_%28curve%29">滚迹线</a>（Roulette）</li>
+<li><a href="https://en.wikipedia.org/wiki/Strophoid">斯特罗福伊德曲线</a>（Strophoid）</li>
+</ul>
+<h2 id="应用数学、统计学、物理学与工程学">应用数学、统计学、物理学与工程学</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bathtub_curve">浴盆曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bell_curve">钟形曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Calibration_curve">校准曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Curve_of_growth">增长曲线</a>（天文学）</li>
+<li><a href="https://en.wikipedia.org/wiki/Fletcher%E2%80%93Munson_curve">弗莱彻–芒森等响曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Galaxy_rotation_curve">星系自转曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Gompertz_function">龚珀兹曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Growth_curve_%28statistics%29">生长曲线</a>（统计学）</li>
+<li><a href="https://en.wikipedia.org/wiki/Kruithof_curve">克鲁伊特霍夫曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Light_curve">光变曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Logistic_curve">逻辑斯蒂曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Paschen_curve">帕邢曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Robinson%E2%80%93Dadson_curves">罗宾逊–达德森等响曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Stress%E2%80%93strain_curve">应力–应变曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Space-filling_curve">空间填充曲线</a></li>
+</ul>
+<h2 id="经济学与商业">经济学与商业</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Contract_curve">契约曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cost_curve">成本曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Demand_curve">需求曲线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Aggregate_demand_curve">总需求曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Compensated_demand_curve">补偿需求曲线</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Duck_curve">鸭子曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Engel_curve">恩格尔曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hubbert_curve">哈伯特曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Indifference_curve">无差异曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/J_curve">J 曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Kuznets_curve">库兹涅茨曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Laffer_curve">拉弗曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lorenz_curve">洛伦兹曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Phillips_curve">菲利普斯曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Supply_curve">供给曲线</a><ul>
+<li><a href="https://en.wikipedia.org/wiki/Aggregate_supply_curve">总供给曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Backward_bending_supply_curve_of_labor">向后弯曲的劳动供给曲线</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="医学与生物学">医学与生物学</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Cardiac_function_curve">心功能曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Dose%E2%80%93response_curve">剂量–反应曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Growth_curve_%28biology%29">生长曲线</a>（生物学）</li>
+<li><a href="https://en.wikipedia.org/wiki/Oxygen%E2%80%93hemoglobin_dissociation_curve">氧合血红蛋白解离曲线</a></li>
+</ul>
+<h2 id="心理学">心理学</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Forgetting_curve">遗忘曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Learning_curve">学习曲线</a></li>
+</ul>
+<h2 id="生态学">生态学</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Species%E2%80%93area_curve">物种–面积曲线</a></li>
+</ul>
+<h2 id="参见">参见</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Gallery_of_curves">曲线图集</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_curves_topics">曲线主题列表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_spirals">螺线列表</a></li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_surfaces">曲面列表</a></li>
+<li><a href="../Riemann_surface/">黎曼曲面</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Spherical_curve">球面曲线</a></li>
+</ul>
+<h2 id="外部链接">外部链接</h2>
+<ul>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Curves/">著名曲线索引</a></li>
+<li><a href="http://www.2dcurves.com/">二维曲线</a></li>
+<li><a href="http://xahlee.info/SpecialPlaneCurves_dir/specialPlaneCurves.html">特殊平面曲线图解词典</a></li>
+<li><a href="https://web.archive.org/web/20110606113358/http://www.math.hmc.edu/~gu/math142/mellon/curves_and_surfaces/all.html">哈维穆德学院的曲线与曲面索引</a></li>
+<li><a href="https://web.archive.org/web/20021011081334/http://curvebank.calstatela.edu/home/home.htm">美国国家曲线库</a></li>
+<li><a href="https://books.google.com/books?id=yUxtAAAAMAAJ&q=Circular+cubic">阿尔弗雷德·巴纳德·巴塞特《三次与四次曲线初等论》</a>（1901 年，Google 图书在线版）</li>
+</ul>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/List_of_curves">List of curves</a>（<a href="https://en.wikipedia.org/w/index.php?title=List_of_curves&oldid=1378824427">原文版本 1378824427</a>，<a href="https://en.wikipedia.org/w/index.php?title=List_of_curves&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
