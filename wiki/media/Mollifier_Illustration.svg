@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="diagram" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 500 158" style="enable-background:new 0 0 500 158;" width="500" height="158" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#000;stroke-width:2;}
+	.st1{fill:none;stroke:#1D71B8;stroke-width:3;}
+	.st2{fill:#1170B7;}
+	.st3{font-family:'Liberation Sans';}
+	.st4{font-size:22px;}
+</style>
+<g>
+	<g>
+		<line class="st0" x1="0" y1="125.4" x2="481" y2="125.4"/>
+		<g>
+			<polygon points="495.1,125.4 475.2,133.5 479.9,125.4 475.2,117.2    "/>
+		</g>
+	</g>
+</g>
+<path class="st1" d="M0,125.4c0,0,53.1,0,66.6,0c53.9,0,51.8-59.5,164.8-60.6c117.1-1.1,107.3,60.6,165.8,60.6c20.2,0,65.3,0,65.3,0  "/>
+<g>
+	<g>
+		<line class="st0" x1="232.4" y1="19.8" x2="232.4" y2="139.9"/>
+		<g>
+			<polygon points="232.4,5.7 224.2,25.6 232.4,20.9 240.5,25.6    "/>
+		</g>
+	</g>
+</g>
+<ellipse class="st2" cx="399" cy="125" rx="2" ry="3"/>
+<ellipse class="st2" cx="67" cy="125" rx="2" ry="3"/>
+<text transform="matrix(1 0 0 1 57 152)" class="st3 st4">−1</text>
+<text transform="matrix(1 0 0 1 392 152)" class="st3 st4">1</text>
+</svg>
