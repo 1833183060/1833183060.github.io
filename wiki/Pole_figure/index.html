@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极图 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Pole_figure/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E5%AE%9A%E4%B9%89">定义</a>
+<a class="level2" href="#%E7%90%83%E6%9E%81%E6%8A%95%E5%BD%B1">球极投影</a>
+<a class="level2" href="#%E6%9E%81%E5%9B%BE%E4%B8%AD%E7%9A%84%E5%87%A0%E4%BD%95%E5%85%B3%E7%B3%BB">极图中的几何关系</a>
+<a class="level2" href="#%E5%BA%94%E7%94%A8">应用</a>
+<a class="level3" href="#%E6%99%B6%E4%BD%93%E7%9A%84%E6%99%B6%E9%9D%A2">晶体的晶面</a>
+<a class="level3" href="#%E7%BB%87%E6%9E%84">织构</a>
+<a class="level3" href="#%E8%A1%8D%E5%B0%84%E5%9B%BE%E6%A0%B7">衍射图样</a>
+<a class="level2" href="#%E6%B3%A8%E9%87%8A">注释</a>
+<a class="level2" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a>
+<a class="level2" href="#%E5%A4%96%E9%83%A8%E9%93%BE%E6%8E%A5">外部链接</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Pole figure</span><a href="https://en.wikipedia.org/wiki/Pole_figure">英文原文 ↗</a></div>
+<article><h1>极图</h1><p><strong>极图</strong>（pole figure）是表示物体在空间中取向的一种图。例如，在<a href="https://en.wikipedia.org/wiki/Crystallography">晶体学</a>和<a href="https://en.wikipedia.org/wiki/Materials_science">材料科学</a>的<a href="https://en.wikipedia.org/wiki/Texture_%28crystalline%29">织构</a>分析中，人们用<a href="../Stereographic_projection/">球极投影</a>形式的极图表示晶格平面的取向分布。</p>
+<h2 id="定义">定义</h2>
+<div class="illustration"><figure><a href="../media/Figure_de_poles_definition-EN.svg"><img src="../media/Figure_de_poles_definition-EN.svg" alt="立方体的面极"></a><figcaption>立方体各个面的极点。</figcaption></figure></div>
+<p>设有一个物体，其上固定着一组<a href="https://en.wikipedia.org/wiki/Basis_%28linear_algebra%29">基</a>。物体在空间中的取向，可以用将空间的参考基变换为物体上这组基的三次<a href="https://en.wikipedia.org/wiki/Rotation">旋转</a>来确定。这三次旋转的角度就是<a href="https://en.wikipedia.org/wiki/Euler_angles">欧拉角</a>。</p>
+<p>考虑物体上的一个<a href="https://en.wikipedia.org/wiki/Plane_%28mathematics%29">平面</a>，它的取向可以用一条法线来表示。作一个球，使球心位于该平面上，则有以下关系。</p>
+<ul>
+<li>球面与平面的<a href="https://en.wikipedia.org/wiki/Intersection_%28set_theory%29">交集</a>是一个圆，称为<strong>迹线</strong>。</li>
+<li>过球心的法线与球面的交点称为<strong>极点</strong>。法线与球面有两个对跖的交点，作图时通常按约定选取其中一个。</li>
+</ul>
+<p>单凭一个极点，无法完全确定物体的取向。物体绕相应的法线旋转时，这个极点保持不动。如果给出物体上两个不平行平面的极点，并明确各极点所对应的有向法线，就可以完全确定物体的取向。</p>
+<h2 id="球极投影">球极投影</h2>
+<div class="illustration"><figure><a href="../media/Pole_figure_and_stereographic_projection.svg"><img src="../media/Pole_figure_and_stereographic_projection.svg" alt="极点的球极投影"></a><figcaption>把一个极点作球极投影。</figcaption></figure></div>
+<p>用球极投影把上半球映到一个平面上。</p>
+<p>考虑参考基的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose">)</span></span></span></span> 平面。它在球面上的迹线就是球的<a href="https://en.wikipedia.org/wiki/Equator">赤道</a>。过南极和所要表示的极点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 作一条直线，取这条直线与投影平面的交点。</p>
+<p>可以选取任何平行于赤道面且不经过南极的平面作为<a href="https://en.wikipedia.org/wiki/Projection_plane">投影平面</a>。根据<a href="https://en.wikipedia.org/wiki/Similar_triangles">相似三角形</a>的性质，所得图形只相差一个缩放因子。通常把投影平面取在北极处，即取球面在北极的切平面。</p>
+<p><strong>定义。</strong> 把用来表示物体空间取向的各个极点作球极投影，所得的图就是极图。</p>
+<h2 id="极图中的几何关系">极图中的几何关系</h2>
+<div class="illustration"><figure><a href="../media/Abaque_wulff.svg"><img src="../media/Abaque_wulff.svg" alt="间隔为十度的吴氏网"></a><figcaption>角度间隔为 10° 的吴氏网。</figcaption></figure></div>
+<div class="illustration"><figure><a href="../media/Abaque_wulff_pole_et_trace.png"><img src="../media/Abaque_wulff_pole_et_trace.png" alt="吴氏网上的极点和迹线"></a><figcaption>吴氏网以及一个平面的极点和迹线。</figcaption></figure></div>
+<div class="illustration"><figure><a href="../media/DiamondPoleFigure111.png"><img src="../media/DiamondPoleFigure111.png" alt="金刚石晶格的极图"></a><figcaption>沿［111］ 方向观察的金刚石晶格的极图。</figcaption></figure></div>
+<p>读极图时可以借助<a href="../Stereographic_projection/#%E5%90%B4%E6%B0%8F%E7%BD%91">吴氏网</a>（Wulff net）。</p>
+<p>平面迹线的球极投影通常是一段圆弧，特殊情形下也可以是直线段。吴氏网中有一族圆弧，分别对应于一组共用同一根轴的平面，这根轴位于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mclose">)</span></span></span></span> 平面内。</p>
+<p>如果把一个平面的极点和迹线画在同一张图上，可以这样读图。</p>
+<ul>
+<li>转动吴氏网，使该平面的迹线与网上的一条弧重合。</li>
+<li>极点也位于一条网弧上，这条弧与迹线之间沿相应刻度量得的角距离为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">9</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>。</li>
+</ul>
+<p>考虑一根轴 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span> 及属于这一晶带的各个平面。也就是说，所有这些平面都包含 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span>，它们的公共交集就是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span>。设过球心且垂直于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">Δ</span></span></span></span> 的平面为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span>。上述各平面经过球心的法线都在 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 内。因此，同一晶带中各个平面的极点都落在与晶带轴垂直的平面 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 的迹线上。</p>
+<h2 id="应用">应用</h2>
+<h3 id="晶体的晶面">晶体的晶面</h3>
+<p>晶体的结构常用其各晶面的极图表示。</p>
+<p>先选定一个平面作为赤道面，通常取 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>001</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(001)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">001</span><span class="mclose">)</span></span></span></span> 面或 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>011</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(011)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">011</span><span class="mclose">)</span></span></span></span> 面。它的极点投影在图的中心。然后在图上标出其他晶面的极点，并在每个极点旁注明相应的<a href="https://en.wikipedia.org/wiki/Miller_indices">米勒指数</a>。有时还沿相应的迹线把同一晶带的各极点连接起来。</p>
+<h3 id="织构">织构</h3>
+<div class="illustration"><figure><a href="../media/MAUD-MTEX-TiAl-hasylab-2003-Liss.png"><img src="../media/MAUD-MTEX-TiAl-hasylab-2003-Liss.png" alt="钛铝合金的晶体织构极图"></a><figcaption>用高能 X 射线测得的 α₂–γ 双相合金中 γ-TiAl 的晶体织构极图。</figcaption></figure></div>
+<p>上图给出了高能 X 射线测量的实例。<a href="#note-1">¹</a> 在材料科学中，「织构」指晶体学上的择优取向。如果多晶材料具有织构，就意味着晶轴的方向并非随机分布，更确切地说，并非均匀分布。多晶材料由许多不同的晶体或晶粒组成，大多数金属、陶瓷和矿物都属于这一类。</p>
+<p>绘制极图时，先选定一个晶体方向，例如 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>100</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(100)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">100</span><span class="mclose">)</span></span></span></span> 面的法线方向。再以材料中的一组方向为参照，对每个晶粒画出这个方向，图上相应的点就称为极点。例如，对于轧制金属，通常选取轧制方向、横向和轧制面的法线方向作为材料的参考方向。</p>
+<p>如果涉及的晶粒很多，通常就画出极点密度的<a href="https://en.wikipedia.org/wiki/Contour_plot">等值线图</a>，不再逐个标出极点。</p>
+<p>为完整表征织构，英文原文提出要绘制两张极图，所选的两个晶面不平行，衍射角也不同，因而在相同波长和衍射级次下具有不同的晶面间距。</p>
+<p><strong>译注</strong>　由两个已知对应关系的有向极点确定单个晶粒的取向，与从多晶材料的极点密度反推出全部晶粒的取向分布，是两个不同的问题。一般情况下，有限张极图不足以唯一确定取向分布函数。参见 <a href="https://mtex-toolbox.github.io/PoleFigureExport.html">MTEX 的极图数据说明</a>。</p>
+<h3 id="衍射图样">衍射图样</h3>
+<div class="illustration"><figure><a href="../media/wiki-126-6.png"><img src="../media/wiki-126-6.png" alt="极图与衍射图的关系"></a><figcaption>极图与衍射图。</figcaption></figure></div>
+<p>考虑单晶在垂直于入射束的平面上形成的衍射图样，例如用<a href="https://en.wikipedia.org/wiki/Laue_method">劳厄法</a>得到的 <a href="https://en.wikipedia.org/wiki/X-ray_diffraction">X 射线衍射</a>图样，或在<a href="https://en.wikipedia.org/wiki/Transmission_electron_microscope">透射电子显微镜</a>中得到的电子衍射图样。衍射图上可以看到一个个斑点。</p>
+<p>斑点的位置由<a href="https://en.wikipedia.org/wiki/Bragg's_law">布拉格定律</a>和衍射几何关系决定，由此可以求出相应晶面的取向。</p>
+<p>如果知道光学系统的参数，特别是晶体与照相底片之间的距离，就能从衍射图构造出球极投影图，即把衍射图样转换为极图。</p>
+<h2 id="注释">注释</h2>
+<ol>
+<li id="note-1">K. D. Liss、A. Bartels、A. Schreyer、H. Clemens（2003），High energy X-rays: A tool for advanced bulk investigations in materials science and physics，Textures Microstruct. 35 (3/4)，219–252 页。<a href="https://doi.org/10.1080/07303300310001634952">doi:10.1080/07303300310001634952</a>。</li>
+</ol>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>U. F. Kocks、C. Tomé、H.-R. Wenk 编（1998），Texture and Anisotropy，英国剑桥，剑桥大学出版社。ISBN 0-521-79420-X。</li>
+<li>Val Randle、Olaf Engler（2000），Macrotexture, Microtexture &amp; Orientation Mapping，荷兰阿姆斯特丹，Gordon &amp; Breach。ISBN 90-5699-224-4。</li>
+<li>Adam Morawiec（2003），Orientations and Rotations，Springer。ISBN 3-540-40734-0。</li>
+<li>Piotr Ozga，<a href="http://www.labosoft.com.pl/pf_convention.pdf">Pole Figures: Registration and Plot Conventions</a>。</li>
+</ul>
+<h2 id="外部链接">外部链接</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/File:Abaque_wulff_2_degres.pdf">间隔 2° 的吴氏网</a>（PDF，1 页，272 KB）</li>
+<li><a href="http://www.texture.de">texture.de</a></li>
+<li><a href="http://mimp.materials.cmu.edu">卡内基梅隆大学材料微观结构与性质网站</a></li>
+<li><a href="https://mtex-toolbox.github.io/">MTEX</a>，用于织构分析的 MATLAB 工具箱。</li>
+<li><a href="https://web.archive.org/web/20060923231002/http://aluminium.matter.org.uk/content/html/eng/default.asp?catid=100&pageid=1039432491">aluMATTER 演示极图绘制过程的分步动画</a></li>
+<li><a href="http://www.if.tugraz.at/amd/stereopole/">StereoPol</a>，用于绘图和标定指数。</li>
+</ul>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Pole_figure">Pole figure</a>（<a href="https://en.wikipedia.org/w/index.php?title=Pole_figure&oldid=1377370578">原文版本 1377370578</a>，<a href="https://en.wikipedia.org/w/index.php?title=Pole_figure&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+<p>以下插图来自维基共享资源，原样转载。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Figure_de_poles_definition-EN.svg">立方体的面极</a>，Cdang 原作，EllieBellie25 改绘，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Pole_figure_and_stereographic_projection.svg">极点的球极投影</a>，Dorian Depriester 原作，EllieBellie25 改绘，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Abaque_wulff.svg">间隔为十度的吴氏网</a>，Life of Riley 原作，Cdang 矢量化，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Abaque_wulff_pole_et_trace.png">吴氏网上的极点和迹线</a>，Christophe Dang Ngoc Chan（cdang），<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:DiamondPoleFigure111.png">金刚石晶格的极图</a>，Klaus-Dieter Liss（kdliss），<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:MAUD-MTEX-TiAl-hasylab-2003-Liss.png">钛铝合金的晶体织构极图</a>，Klaus-Dieter Liss，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Figure_de_p%C3%B4le_et_figure_de_diffraction.png">极图与衍射图的关系</a>，Christophe Dang Ngoc Chan（cdang），<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+</ul>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
