@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://web.resource.org/cc/"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   preserveAspectRatio="xMinYMin meet"
+   width="560"
+   height="560"
+   viewBox="0 0 560 420"
+   version="1.0"
+   id="svg2557"
+   sodipodi:version="0.32"
+   inkscape:version="0.45.1"
+   sodipodi:docname="Diffeomorphism_of_a_square.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape"
+   sodipodi:docbase="C:\Documents and Settings\olegalex\Desktop">
+  <metadata
+     id="metadata2813">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs2811" />
+  <sodipodi:namedview
+     inkscape:window-height="579"
+     inkscape:window-width="748"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     guidetolerance="10.0"
+     gridtolerance="10.0"
+     objecttolerance="10.0"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     id="base"
+     inkscape:zoom="0.29642857"
+     inkscape:cx="280"
+     inkscape:cy="318.01533"
+     inkscape:window-x="248"
+     inkscape:window-y="163"
+     inkscape:current-layer="g2408" />
+  <desc
+     id="desc2559">Matlab Figure Converted by PLOT2SVG written by Juerg Schwizer</desc>
+  <g
+     id="g2563"
+     transform="matrix(1.7580218,0,0,1.7580218,-229.6747,-74.724218)">
+    <clipPath
+       id="ID000000">
+      <rect
+         x="72.800003"
+         y="31.5"
+         width="434"
+         height="342.29999"
+         id="rect2566" />
+    </clipPath>
+    <g
+       id="g2568">
+      <g
+         clip-path="url(#ID000000)"
+         id="g2570"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,358.241 134.209,341.863 134.209,325.485 134.209,309.107 134.209,292.729 134.209,276.351 134.209,259.973 134.209,243.595 134.209,227.217 134.209,210.839 134.209,194.461 134.209,178.083 134.209,161.705 134.209,145.327 134.209,128.949 134.209,112.571 134.209,96.193 134.209,79.815 134.209,63.437 134.209,47.059 "
+           id="polyline2572"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2574"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2576"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,358.241 150.587,358.241 166.965,358.241 183.343,358.241 199.721,358.241 216.099,358.241 232.477,358.241 248.855,358.241 265.233,358.241 281.611,358.241 297.989,358.241 314.367,358.241 330.745,358.241 347.123,358.241 363.501,358.241 379.879,358.241 396.257,358.241 412.635,358.241 429.013,358.241 445.391,358.241 "
+           id="polyline2578"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2580"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2582"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="150.587,358.241 152.529,343.780 154.232,329.508 155.543,315.321 156.324,301.083 156.489,286.640 156.025,271.841 155.010,256.570 153.600,240.764 151.990,224.429 150.373,207.624 148.909,190.443 147.707,172.985 146.836,155.334 146.333,137.547 146.226,119.656 146.549,101.670 147.344,83.581 148.670,65.379 150.587,47.059 "
+           id="polyline2584"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2586"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2588"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,341.863 152.529,343.780 170.731,345.106 188.820,345.901 206.806,346.224 224.697,346.117 242.484,345.614 260.135,344.743 277.593,343.541 294.774,342.077 311.579,340.460 327.914,338.850 343.720,337.440 358.991,336.425 373.790,335.961 388.233,336.126 402.471,336.907 416.658,338.218 430.930,339.921 445.391,341.863 "
+           id="polyline2590"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2592"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2594"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="166.965,358.241 170.731,345.106 174.217,332.371 177.123,319.899 179.133,307.494 179.981,294.908 179.512,281.864 177.751,268.086 174.925,253.353 171.429,237.543 167.736,220.674 164.283,202.892 161.398,184.408 159.278,165.436 158.025,146.141 157.698,126.623 158.357,106.925 160.079,87.067 162.942,67.082 166.965,47.059 "
+           id="polyline2596"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2598"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2600"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,325.485 154.232,329.508 174.217,332.371 194.075,334.093 213.773,334.752 233.291,334.425 252.586,333.172 271.558,331.052 290.042,328.167 307.824,324.714 324.693,321.021 340.503,317.525 355.236,314.699 369.014,312.938 382.058,312.469 394.644,313.317 407.049,315.327 419.521,318.233 432.256,321.719 445.391,325.485 "
+           id="polyline2602"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2604"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2606"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="183.343,358.241 188.820,345.901 194.075,334.093 198.667,322.662 202.105,311.403 203.932,300.071 203.818,288.380 201.662,276.006 197.657,262.596 192.305,247.831 186.330,231.527 180.515,213.713 175.517,194.625 171.766,174.598 169.490,153.942 168.800,132.872 169.788,111.517 172.551,89.973 177.129,68.393 183.343,47.059 "
+           id="polyline2608"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2610"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2612"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,309.107 155.543,315.321 177.123,319.899 198.667,322.662 220.022,323.650 241.092,322.960 261.748,320.684 281.775,316.933 300.863,311.935 318.677,306.120 334.981,300.145 349.746,294.793 363.156,290.788 375.530,288.632 387.221,288.518 398.553,290.345 409.812,293.783 421.243,298.375 433.051,303.630 445.391,309.107 "
+           id="polyline2614"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2616"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2618"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="199.721,358.241 206.806,346.224 213.773,334.752 220.022,323.650 224.882,312.732 227.714,301.826 228.037,290.756 225.642,279.281 220.677,267.041 213.674,253.564 205.513,238.389 197.269,221.257 189.965,202.241 184.354,181.696 180.867,160.068 179.718,137.732 181.047,114.955 184.956,91.983 191.367,69.174 199.721,47.059 "
+           id="polyline2620"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2622"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2624"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,292.729 156.324,301.083 179.133,307.494 202.105,311.403 224.882,312.732 247.218,311.583 268.846,308.096 289.391,302.485 308.407,295.181 325.539,286.937 340.714,278.776 354.191,271.773 366.431,266.808 377.906,264.413 388.976,264.736 399.882,267.568 410.800,272.428 421.902,278.677 433.374,285.644 445.391,292.729 "
+           id="polyline2626"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2628"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2630"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="216.099,358.241 224.697,346.117 233.291,334.425 241.092,322.960 247.218,311.583 250.856,300.259 251.417,289.008 248.659,277.780 242.750,266.310 234.267,254.053 224.182,240.294 213.750,224.408 204.284,206.151 196.868,185.748 192.191,163.706 190.624,140.564 192.379,116.782 197.542,92.831 205.810,69.339 216.099,47.059 "
+           id="polyline2632"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2634"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2636"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,276.351 156.489,286.640 179.981,294.908 203.932,300.071 227.714,301.826 250.856,300.259 272.898,295.582 293.301,288.166 311.558,278.700 327.444,268.268 341.203,258.183 353.460,249.700 364.930,243.791 376.158,241.033 387.409,241.594 398.733,245.232 410.110,251.358 421.575,259.159 433.267,267.753 445.391,276.351 "
+           id="polyline2638"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2640"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2642"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="232.477,358.241 242.484,345.614 252.586,333.172 261.748,320.684 268.846,308.096 272.898,295.582 273.276,283.438 269.814,271.864 262.796,260.734 252.911,249.476 241.205,237.157 229.026,222.803 217.853,205.797 209.012,186.126 203.442,164.267 201.694,140.887 204.070,116.668 210.586,92.362 220.609,68.875 232.477,47.059 "
+           id="polyline2644"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2646"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2648"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,259.973 156.025,271.841 179.512,281.864 203.818,288.380 228.037,290.756 251.417,289.008 273.276,283.438 292.947,274.597 309.953,263.424 324.307,251.245 336.626,239.539 347.884,229.654 359.014,222.636 370.588,219.174 382.732,219.552 395.246,223.604 407.834,230.702 420.322,239.864 432.764,249.966 445.391,259.973 "
+           id="polyline2650"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2652"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2654"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="248.855,358.241 260.135,344.743 271.558,331.052 281.775,316.933 289.391,302.485 293.301,288.166 292.947,274.597 288.352,262.241 280.016,251.102 268.788,240.577 255.798,229.550 242.428,216.741 230.209,201.202 220.586,182.664 214.670,161.509 213.169,138.492 216.444,114.512 224.364,90.601 235.880,67.860 248.855,47.059 "
+           id="polyline2656"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2658"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2660"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,243.595 155.010,256.570 177.751,268.086 201.662,276.006 225.642,279.281 248.659,277.780 269.814,271.864 288.352,262.241 303.891,250.022 316.700,236.652 327.727,223.662 338.252,212.434 349.391,204.098 361.747,199.503 375.316,199.149 389.635,203.059 404.083,210.675 418.202,220.892 431.893,232.315 445.391,243.595 "
+           id="polyline2662"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2664"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2666"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="265.233,358.241 277.593,343.541 290.042,328.167 300.863,311.935 308.407,295.181 311.558,278.700 309.953,263.424 303.891,250.022 294.126,238.589 281.692,228.488 267.809,218.452 253.861,206.976 241.348,192.866 231.716,175.646 226.140,155.600 225.409,133.527 229.854,110.507 239.097,87.775 251.686,66.450 265.233,47.059 "
+           id="polyline2668"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2670"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2672"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,227.217 153.600,240.764 174.925,253.353 197.657,262.596 220.677,267.041 242.750,266.310 262.796,260.734 280.016,251.102 294.126,238.589 305.602,224.641 315.638,210.758 325.739,198.324 337.172,188.559 350.574,182.497 365.850,180.892 382.331,184.043 399.085,191.587 415.317,202.408 430.691,214.857 445.391,227.217 "
+           id="polyline2674"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2676"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2678"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="281.611,358.241 294.774,342.077 307.824,324.714 318.677,306.120 325.539,286.937 327.444,268.268 324.307,251.245 316.700,236.652 305.602,224.641 292.224,214.565 277.885,205.074 263.962,194.542 251.873,181.638 242.974,165.761 238.397,147.117 238.886,126.524 244.619,105.155 254.907,84.279 268.021,64.840 281.611,47.059 "
+           id="polyline2680"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2682"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2684"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,210.839 151.990,224.429 171.429,237.543 192.305,247.831 213.674,253.564 234.267,254.053 252.911,249.476 268.788,240.577 281.692,228.488 292.224,214.565 301.715,200.226 311.791,186.848 323.802,175.750 338.395,168.143 355.418,165.006 374.087,166.911 393.270,173.773 411.864,184.626 429.227,197.676 445.391,210.839 "
+           id="polyline2686"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2688"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2690"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="297.989,358.241 311.579,340.460 324.693,321.021 334.981,300.145 340.714,278.776 341.203,258.183 336.626,239.539 327.727,223.662 315.638,210.758 301.715,200.226 287.376,190.735 273.998,180.659 262.900,168.648 255.293,154.055 252.156,137.032 254.061,118.363 260.923,99.180 271.776,80.586 284.826,63.223 297.989,47.059 "
+           id="polyline2692"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2694"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2696"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,194.461 150.373,207.624 167.736,220.674 186.330,231.527 205.513,238.389 224.182,240.294 241.205,237.157 255.798,229.550 267.809,218.452 277.885,205.074 287.376,190.735 297.908,176.812 310.812,164.723 326.689,155.824 345.333,151.247 365.926,151.736 387.295,157.469 408.171,167.757 427.610,180.871 445.391,194.461 "
+           id="polyline2698"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2700"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2702"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="314.367,358.241 327.914,338.850 340.503,317.525 349.746,294.793 354.191,271.773 353.460,249.700 347.884,229.654 338.252,212.434 325.739,198.324 311.791,186.848 297.908,176.812 285.474,166.711 275.709,155.278 269.647,141.876 268.042,126.600 271.193,110.119 278.737,93.365 289.558,77.133 302.007,61.759 314.367,47.059 "
+           id="polyline2704"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2706"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2708"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,178.083 148.909,190.443 164.283,202.892 180.515,213.713 197.269,221.257 213.750,224.408 229.026,222.803 242.428,216.741 253.861,206.976 263.962,194.542 273.998,180.659 285.474,166.711 299.584,154.198 316.804,144.566 336.850,138.990 358.923,138.259 381.943,142.704 404.675,151.947 426.000,164.536 445.391,178.083 "
+           id="polyline2710"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2712"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2714"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="330.745,358.241 343.720,337.440 355.236,314.699 363.156,290.788 366.431,266.808 364.930,243.791 359.014,222.636 349.391,204.098 337.172,188.559 323.802,175.750 310.812,164.723 299.584,154.198 291.248,143.059 286.653,130.703 286.299,117.134 290.209,102.815 297.825,88.367 308.042,74.248 319.465,60.557 330.745,47.059 "
+           id="polyline2716"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2718"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2720"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,161.705 147.707,172.985 161.398,184.408 175.517,194.625 189.965,202.241 204.284,206.151 217.853,205.797 230.209,201.202 241.348,192.866 251.873,181.638 262.900,168.648 275.709,155.278 291.248,143.059 309.786,133.436 330.941,127.520 353.958,126.019 377.938,129.294 401.849,137.214 424.590,148.730 445.391,161.705 "
+           id="polyline2722"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2724"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2726"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="347.123,358.241 358.991,336.425 369.014,312.938 375.530,288.632 377.906,264.413 376.158,241.033 370.588,219.174 361.747,199.503 350.574,182.497 338.395,168.143 326.689,155.824 316.804,144.566 309.786,133.436 306.324,121.862 306.702,109.718 310.754,97.204 317.852,84.616 327.014,72.128 337.116,59.686 347.123,47.059 "
+           id="polyline2728"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2730"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2732"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,145.327 146.836,155.334 159.278,165.436 171.766,174.598 184.354,181.696 196.868,185.748 209.012,186.126 220.586,182.664 231.716,175.646 242.974,165.761 255.293,154.055 269.647,141.876 286.653,130.703 306.324,121.862 328.183,116.292 351.563,114.544 375.782,116.920 400.088,123.436 423.575,133.459 445.391,145.327 "
+           id="polyline2734"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2736"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2738"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="363.501,358.241 373.790,335.961 382.058,312.469 387.221,288.518 388.976,264.736 387.409,241.594 382.732,219.552 375.316,199.149 365.850,180.892 355.418,165.006 345.333,151.247 336.850,138.990 330.941,127.520 328.183,116.292 328.744,105.041 332.382,93.717 338.508,82.340 346.309,70.875 354.903,59.183 363.501,47.059 "
+           id="polyline2740"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2742"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2744"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,128.949 146.333,137.547 158.025,146.141 169.490,153.942 180.867,160.068 192.191,163.706 203.442,164.267 214.670,161.509 226.140,155.600 238.397,147.117 252.156,137.032 268.042,126.600 286.299,117.134 306.702,109.718 328.744,105.041 351.886,103.474 375.668,105.229 399.619,110.392 423.111,118.660 445.391,128.949 "
+           id="polyline2746"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2748"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2750"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="379.879,358.241 388.233,336.126 394.644,313.317 398.553,290.345 399.882,267.568 398.733,245.232 395.246,223.604 389.635,203.059 382.331,184.043 374.087,166.911 365.926,151.736 358.923,138.259 353.958,126.019 351.563,114.544 351.886,103.474 354.718,92.568 359.578,81.650 365.827,70.548 372.794,59.076 379.879,47.059 "
+           id="polyline2752"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2754"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2756"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,112.571 146.226,119.656 157.698,126.623 168.800,132.872 179.718,137.732 190.624,140.564 201.694,140.887 213.169,138.492 225.409,133.527 238.886,126.524 254.061,118.363 271.193,110.119 290.209,102.815 310.754,97.204 332.382,93.717 354.718,92.568 377.495,93.897 400.467,97.806 423.276,104.217 445.391,112.571 "
+           id="polyline2758"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2760"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2762"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="396.257,358.241 402.471,336.907 407.049,315.327 409.812,293.783 410.800,272.428 410.110,251.358 407.834,230.702 404.083,210.675 399.085,191.587 393.270,173.773 387.295,157.469 381.943,142.704 377.938,129.294 375.782,116.920 375.668,105.229 377.495,93.897 380.933,82.638 385.525,71.207 390.780,59.399 396.257,47.059 "
+           id="polyline2764"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2766"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2768"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,96.193 146.549,101.670 158.357,106.925 169.788,111.517 181.047,114.955 192.379,116.782 204.070,116.668 216.444,114.512 229.854,110.507 244.619,105.155 260.923,99.180 278.737,93.365 297.825,88.367 317.852,84.616 338.508,82.340 359.578,81.650 380.933,82.638 402.477,85.401 424.057,89.979 445.391,96.193 "
+           id="polyline2770"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2772"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2774"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="412.635,358.241 416.658,338.218 419.521,318.233 421.243,298.375 421.902,278.677 421.575,259.159 420.322,239.864 418.202,220.892 415.317,202.408 411.864,184.626 408.171,167.757 404.675,151.947 401.849,137.214 400.088,123.436 399.619,110.392 400.467,97.806 402.477,85.401 405.383,72.929 408.869,60.194 412.635,47.059 "
+           id="polyline2776"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2778"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2780"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,79.815 147.344,83.581 160.079,87.067 172.551,89.973 184.956,91.983 197.542,92.831 210.586,92.362 224.364,90.601 239.097,87.775 254.907,84.279 271.776,80.586 289.558,77.133 308.042,74.248 327.014,72.128 346.309,70.875 365.827,70.548 385.525,71.207 405.383,72.929 425.368,75.792 445.391,79.815 "
+           id="polyline2782"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2784"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2786"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="429.013,358.241 430.930,339.921 432.256,321.719 433.051,303.630 433.374,285.644 433.267,267.753 432.764,249.966 431.893,232.315 430.691,214.857 429.227,197.676 427.610,180.871 426.000,164.536 424.590,148.730 423.575,133.459 423.111,118.660 423.276,104.217 424.057,89.979 425.368,75.792 427.071,61.520 429.013,47.059 "
+           id="polyline2788"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2790"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2792"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,63.437 148.670,65.379 162.942,67.082 177.129,68.393 191.367,69.174 205.810,69.339 220.609,68.875 235.880,67.860 251.686,66.450 268.021,64.840 284.826,63.223 302.007,61.759 319.465,60.557 337.116,59.686 354.903,59.183 372.794,59.076 390.780,59.399 408.869,60.194 427.071,61.520 445.391,63.437 "
+           id="polyline2794"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2796"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2798"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="445.391,358.241 445.391,341.863 445.391,325.485 445.391,309.107 445.391,292.729 445.391,276.351 445.391,259.973 445.391,243.595 445.391,227.217 445.391,210.839 445.391,194.461 445.391,178.083 445.391,161.705 445.391,145.327 445.391,128.949 445.391,112.571 445.391,96.193 445.391,79.815 445.391,63.437 445.391,47.059 "
+           id="polyline2800"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2802"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         clip-path="url(#ID000000)"
+         id="g2804"
+         style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round">
+        <polyline
+           points="134.209,47.059 150.587,47.059 166.965,47.059 183.343,47.059 199.721,47.059 216.099,47.059 232.477,47.059 248.855,47.059 265.233,47.059 281.611,47.059 297.989,47.059 314.367,47.059 330.745,47.059 347.123,47.059 363.501,47.059 379.879,47.059 396.257,47.059 412.635,47.059 429.013,47.059 445.391,47.059 "
+           id="polyline2806"
+           style="fill:none;stroke:#0080cc;stroke-width:3.98174812;stroke-dasharray:none;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4" />
+        <g
+           id="g2808"
+           style="stroke:#0080cc;stroke-opacity:1;stroke-width:3.98174812;stroke-miterlimit:4;stroke-dasharray:none;stroke-linecap:round" />
+      </g>
+      <g
+         transform="matrix(2.8709136,0,0,2.8709136,44.040328,-486.12677)"
+         id="g2408">
+        <clipPath
+           id="clipPath2524">
+          <rect
+             id="rect2411"
+             height="342.29999"
+             width="171.14999"
+             y="31.5"
+             x="204.22501" />
+        </clipPath>
+        <polyline
+           style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1.2pt;stroke-dasharray:none;stroke-opacity:1"
+           id="polyline2415"
+           points="204.225,31.500 375.375,31.500 375.375,31.500 204.225,31.500 " />
+        <polyline
+           style="fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1.2pt;stroke-dasharray:none;stroke-opacity:1"
+           id="polyline2417"
+           points="204.225,373.800 204.225,373.800 204.225,31.500 204.225,31.500 " />
+      </g>
+    </g>
+  </g>
+</svg>
