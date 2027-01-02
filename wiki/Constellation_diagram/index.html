@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星座图 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Constellation_diagram/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E5%A6%82%E4%BD%95%E8%A7%A3%E8%AF%BB%E6%98%9F%E5%BA%A7%E5%9B%BE">如何解读星座图</a>
+<a class="level2" href="#%E5%8F%82%E8%A7%81">参见</a>
+<a class="level2" href="#%E6%B3%A8%E9%87%8A">注释</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Constellation diagram</span><a href="https://en.wikipedia.org/wiki/Constellation_diagram">英文原文 ↗</a></div>
+<article><h1>星座图</h1><div class="illustration"><figure><a href="../media/8PSK_Gray_Coded.svg"><img src="../media/8PSK_Gray_Coded.svg" alt="八相移键控的星座图"></a><figcaption>八相移键控（8-PSK）用 8 个符号中的一个来编码信息，每个符号表示 3 比特数据。各符号对应的正弦载波相移分别为 0°、45°、90°、135°、180°、225°、270° 和 315°。</figcaption></figure></div>
+<p><strong>星座图</strong>是表示数字<a href="https://en.wikipedia.org/wiki/Modulation">调制</a>信号的一种图，例如可以用它表示<a href="https://en.wikipedia.org/wiki/Quadrature_amplitude_modulation">正交振幅调制</a>或<a href="https://en.wikipedia.org/wiki/Phase-shift_keying">相移键控</a>信号。<a href="#note-1">¹</a> 它把各个<a href="https://en.wikipedia.org/wiki/Symbol_%28data%29">符号</a>采样时刻的信号值画在<a href="../Complex_plane/">复平面</a>上，得到一幅二维<a href="https://en.wikipedia.org/wiki/Scatter_diagram">散点图</a>。与<a href="https://en.wikipedia.org/wiki/Phasor_diagram">相量图</a>类似，从水平轴正方向逆时针量到某一点的辐角表示载波相对于参考相位的相移。该点到原点的距离反映信号的<a href="https://en.wikipedia.org/wiki/Amplitude">振幅</a>，其平方则与功率有关。若用颜色表示样本密度，也可以把它看成 <a href="../In-phase_and_quadrature_components/#I%2FQ%20%E6%95%B0%E6%8D%AE">I/Q 数据</a>的<a href="https://en.wikipedia.org/wiki/Heat_map">热图</a>。</p>
+<p>在<a href="https://en.wikipedia.org/wiki/Digital_modulation">数字调制</a>系统中，信息以一系列样本的形式传输，每个样本占据一个等长的时隙。在这里讨论的理想符号模型中，每个时隙的载波振幅和<a href="https://en.wikipedia.org/wiki/Phase_%28waves%29">相位</a>偏移保持不变，只能从有限多个组合中取值。因此，每个样本都编码了有限符号集中的一个符号，每个符号又代表一个或多个二进制数字（<a href="https://en.wikipedia.org/wiki/Binary_digit">比特</a>）。每个符号由不同的载波振幅与相位组合表示，所以在星座图上对应一个点，称为<strong>星座点</strong>。星座图用一组点表示系统可发送的所有符号。对于<a href="https://en.wikipedia.org/wiki/Frequency_modulation">调频</a>或<a href="https://en.wikipedia.org/wiki/Phase_modulation">调相</a>的恒包络信号，振幅不变，因而各点落在以原点为圆心的圆上。</p>
+<p>表示各个符号的载波可以用两路波形按不同比例相加得到。其中一路是<a href="https://en.wikipedia.org/wiki/Cosine">余弦波</a>，称为 I 载波或同相载波。另一路与 I 载波相差 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">9</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>，是<a href="https://en.wikipedia.org/wiki/Sine">正弦波</a>，称为 Q 载波或正交载波。于是每个符号都能用一个<a href="https://en.wikipedia.org/wiki/Complex_number">复数</a>表示。可以把星座图看成一个复平面，水平实轴表示 I 分量，竖直虚轴表示 Q 分量。<a href="https://en.wikipedia.org/wiki/Coherent_detector">相干检波器</a>能够独立地解调这两路载波。用两路独立调制的正交载波来传递信息，正是正交调制的基础。在纯调相中，调制符号的相位直接给出载波的相位偏移，因此用这种图来表示特别直观。</p>
+<p><strong>信号空间图</strong>是一幅理想星座图，标明每个符号应当落在的位置。信号经过<a href="https://en.wikipedia.org/wiki/Communication_channel">通信信道</a>后，由于叠加了<a href="https://en.wikipedia.org/wiki/Electronic_noise">电子噪声</a>或发生<a href="https://en.wikipedia.org/wiki/Distortion">失真</a>，解调器接收到的振幅和相位可能偏离该符号的正确值。画在星座图上，接收样本所对应的点也就偏离了理想位置。<a href="https://en.wikipedia.org/wiki/Vector_signal_analyzer">矢量信号分析仪</a>是一种<a href="https://en.wikipedia.org/wiki/Electronic_test_instrument">电子测试仪器</a>，能够对数字信号采样，将接收到的每个符号画成一个点，从而显示信号的星座图。结果在每个理想符号位置周围都会形成一团点云。通过实测星座图，可以辨认信号中干扰和失真的类型。</p>
+<h2 id="如何解读星座图">如何解读星座图</h2>
+<div class="gallery"><figure><a href="../media/16QAM_Gray_Coded.svg"><img src="../media/16QAM_Gray_Coded.svg" alt="矩形排列的十六点星座图"></a><figcaption>矩形 16-QAM 的理想星座图。</figcaption></figure><figure><a href="../media/FDD_16-QAM.png"><img src="../media/FDD_16-QAM.png" alt="接收端的十六点星座图"></a><figcaption>叠加噪声后，接收端测得的星座图。</figcaption></figure><figure><a href="../media/Different_views_showing_a_QAM_4096_constellation_diagram.jpg"><img src="../media/Different_views_showing_a_QAM_4096_constellation_diagram.jpg" alt="4096-QAM 星座图的不同视图"></a><figcaption>频谱分析软件以不同视图显示 4096-QAM 星座图。</figcaption></figure></div>
+<p>星座点的个数就是每次采样能传送的符号所组成的“字母表”的大小，因此决定了每个符号能传送多少比特。星座点数通常为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span></span></span></span> 的幂。例如，一幅有四个点的图表示一种可以分别编码两比特的全部四种组合（00、01、10、11）的调制方式，所以每个符号能传送两比特。一般地，有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 个星座点的调制方式在按等长二进制码一一映射时，每个符号传送 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>N</mi></mrow><annotation encoding="application/x-tex">\log_2 N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.93858em;vertical-align:-0.24414em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.20696799999999996em;"><span style="top:-2.4558600000000004em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.24414em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 比特。</p>
+<p>信号经过信道后由<a href="https://en.wikipedia.org/wiki/Demodulator">解调器</a>解码。解调器的任务是把每个样本判为一个符号。对于给定的符号，所有会被判成该符号的样本值构成平面上围绕相应星座点的一个区域。如果噪声使样本点落入另一个符号的区域，解调器就会把它误认为那个符号，产生一次符号错误。</p>
+<p>许多解调器选取与接收样本的<a href="https://en.wikipedia.org/wiki/Euclidean_distance">欧几里得距离</a>最近的星座点，作为实际发送符号的估计。在各向同性加性高斯噪声模型下，这就是<a href="https://en.wikipedia.org/wiki/Maximum_likelihood">最大似然</a>检测。在星座图上，作相邻星座点连线的垂直平分线，取相应的线段或射线，就能划出各个判决区域。</p>
+<p>从某个星座点沿着朝向相邻点的方向移动，到达判决边界所需的加性噪声或失真的幅度，恰为两点距离的一半。越过边界便可能产生符号错误。因此，星座点相距越远，调制的抗噪能力越强。实际系统设计希望在给定功率等限制下，让引发符号错误所需的最小扰动尽可能大。常见的规则星座会使各点到最近邻的距离相等。</p>
+<p>在接收端用矢量信号分析仪显示星座图，可以分析接收信号的质量。有些失真会在图上形成特征鲜明的图案。</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Gaussian_noise">高斯噪声</a>使样本随机散布在每个星座点周围，形成一团点云。</li>
+<li>非相干单频干扰使样本围绕每个星座点形成圆圈。</li>
+<li><a href="https://en.wikipedia.org/wiki/Phase_noise">相位噪声</a>使星座点沿以原点为圆心的圆弧散开。</li>
+<li>放大器的增益压缩使角上的星座点向中心移动。</li>
+</ul>
+<p>星座图显示的现象与一维信号的<a href="https://en.wikipedia.org/wiki/Eye_pattern">眼图</a>所显示的现象类似。眼图可以用于观察调制信号在一个维度上的定时<a href="https://en.wikipedia.org/wiki/Jitter">抖动</a>。</p>
+<h2 id="参见">参见</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Error_vector_magnitude">误差矢量幅度</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Eye_diagram">眼图</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Modulation_error_ratio">调制误差比</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Quadrature_amplitude_modulation">正交振幅调制</a></li>
+</ul>
+<h2 id="注释">注释</h2>
+<ol>
+<li id="note-1">Andrew S. Tanenbaum（2011），Computer Networks，Prentice Hall，131–132 页。ISBN 978-0-13-212695-3。</li>
+</ol>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Constellation_diagram">Constellation diagram</a>（<a href="https://en.wikipedia.org/w/index.php?title=Constellation_diagram&oldid=1279051979">原文版本 1279051979</a>，<a href="https://en.wikipedia.org/w/index.php?title=Constellation_diagram&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+<p>以下插图来自维基共享资源，原样转载。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:8PSK_Gray_Coded.svg">八相移键控的星座图</a>，Splash，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:16QAM_Gray_Coded.svg">矩形排列的十六点星座图</a>，Splash，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:FDD_16-QAM.png">接收端的十六点星座图</a>，Dipl-Ingo，著作权人允许任何用途，包括再分发、商业使用和修改（Copyrighted free use）。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Different_views_showing_a_QAM_4096_constellation_diagram.jpg">4096-QAM 星座图的不同视图</a>，Sunlight123，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+</ul>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>

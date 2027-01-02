@@ -1,0 +1,8 @@
+<svg width="172mm" height="176mm" version="1.1" viewBox="0 0 172 176" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><rect width="172" height="176" fill="#fff"/><rect x="182" y="29" width="227" height="165" fill="#fff"/><text x="80" y="7" font-family="Times" font-style="italic" font-size="10px">Q<tspan x="168" y="97">I</tspan></text>
+ <g font-family="Courier" font-size="8px" text-anchor="middle" font-weight="bold"><text x="22" y="25">0000</text><text x="62" y="25">0100</text><text x="102" y="25">1100</text><text x="142" y="25">1000</text><text x="22" y="65">0001</text><text x="62" y="65">0101</text><text x="102" y="65">1101</text><text x="142" y="65">1001</text><text x="22" y="128">0011</text><text x="62" y="128">0111</text><text x="102" y="128">1111</text><text x="142" y="128">1011</text><text x="22" y="168">0010</text><text x="62" y="168">0110</text><text x="102" y="168">1110</text><text x="142" y="168">1010</text></g>
+ <g id="a" fill="#bee" stroke="#000"><circle cx="22" cy="34" r="7"/><circle cx="62" cy="34" r="7"/><circle cx="102" cy="34" r="7"/><circle cx="142" cy="34" r="7"/></g>
+ <use transform="translate(0 40)" xlink:href="#a"/>
+ <use transform="translate(0 80)" xlink:href="#a"/>
+ <use transform="translate(0 120)" xlink:href="#a"/>
+ <g id="b"><path d="m162 94h-160" fill="none" stroke="#000"/><path d="m122 91v6m20-6v6m-40-6v6m-60-6v6m20-6v6m-40-6v6" fill="none" stroke="#000" stroke-width=".4"/><path d="m159 97 8-3-8-3 2 3"/></g>
+ <use transform="rotate(-90 82 94)" xlink:href="#b"/></svg>

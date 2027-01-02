@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>环形计数器 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Ring_counter/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E7%BA%A6%E7%BF%B0%E9%80%8A%E8%AE%A1%E6%95%B0%E5%99%A8%E4%B8%8E%E8%8E%AB%E6%AF%94%E4%B9%8C%E6%96%AF%E8%AE%A1%E6%95%B0%E5%99%A8">约翰逊计数器与莫比乌斯计数器</a>
+<a class="level2" href="#%E5%85%B1%E5%90%8C%E6%80%A7%E8%B4%A8">共同性质</a>
+<a class="level2" href="#%E9%80%BB%E8%BE%91%E5%9B%BE">逻辑图</a>
+<a class="level3" href="#%E7%9B%B4%E7%8E%AF%E5%BD%A2%E8%AE%A1%E6%95%B0%E5%99%A8%E7%9A%84%E6%8E%A5%E6%B3%95">直环形计数器的接法</a>
+<a class="level3" href="#%E7%BA%A6%E7%BF%B0%E9%80%8A%E8%AE%A1%E6%95%B0%E5%99%A8%E7%9A%84%E6%8E%A5%E6%B3%95">约翰逊计数器的接法</a>
+<a class="level2" href="#%E7%8E%AF%E5%BD%A2%E8%AE%A1%E6%95%B0%E5%99%A8%E7%9A%84%E7%8A%B6%E6%80%81%E5%BA%8F%E5%88%97">环形计数器的状态序列</a>
+<a class="level3" href="#%E7%9B%B4%E7%8E%AF%E5%BD%A2%E8%AE%A1%E6%95%B0%E5%99%A8%E7%9A%84%E5%BA%8F%E5%88%97">直环形计数器的序列</a>
+<a class="level3" href="#%E7%BA%A6%E7%BF%B0%E9%80%8A%E8%AE%A1%E6%95%B0%E5%99%A8%E7%9A%84%E5%BA%8F%E5%88%97">约翰逊计数器的序列</a>
+<a class="level2" href="#%E5%BA%94%E7%94%A8">应用</a>
+<a class="level3" href="#%E7%9B%B4%E7%8E%AF%E5%BD%A2%E8%AE%A1%E6%95%B0%E5%99%A8%E7%9A%84%E5%BA%94%E7%94%A8">直环形计数器的应用</a>
+<a class="level3" href="#%E7%BA%A6%E7%BF%B0%E9%80%8A%E8%AE%A1%E6%95%B0%E5%99%A8%E7%9A%84%E5%BA%94%E7%94%A8">约翰逊计数器的应用</a>
+<a class="level2" href="#%E5%8E%86%E5%8F%B2">历史</a>
+<a class="level2" href="#%E5%8F%82%E8%A7%81">参见</a>
+<a class="level2" href="#%E6%B3%A8%E9%87%8A">注释</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Ring counter</span><a href="https://en.wikipedia.org/wiki/Ring_counter">英文原文 ↗</a></div>
+<article><h1>环形计数器</h1><p><strong>环形计数器</strong>是一种<a href="https://en.wikipedia.org/wiki/Counter_%28digital%29">计数器</a>。它由若干<a href="https://en.wikipedia.org/wiki/Flip-flop_%28electronics%29">触发器</a>连接成<a href="https://en.wikipedia.org/wiki/Shift_register">移位寄存器</a>，最后一级触发器的输出反馈到第一级的输入，构成闭环。</p>
+<p>环形计数器有两类。<strong>直环形计数器</strong>又称<a href="https://en.wikipedia.org/wiki/One-hot">独热</a>计数器，把移位寄存器末级的输出接到首级的输入，使单个 1（或单个 0）沿环路循环移位。</p>
+<h2 id="约翰逊计数器与莫比乌斯计数器">约翰逊计数器与莫比乌斯计数器</h2>
+<p>另一类是<strong>约翰逊计数器</strong>（Johnson counter），又称扭环形计数器、尾端反接环形计数器（switch-tail ring）<a href="#note-1">¹</a>、步进环形计数器（walking ring counter）<a href="#note-1">¹</a>或<a href="../M%C3%B6bius_strip/">莫比乌斯</a>计数器。它把移位寄存器末级的反相输出接到首级的输入，使一串 1 和紧随其后的一串 0 沿环路循环移动。</p>
+<h2 id="共同性质">共同性质</h2>
+<p>在逐级传递进位的<a href="https://en.wikipedia.org/wiki/Binary_counter">二进制计数器</a>中，传播延迟随位数增加而增长。采用直接反馈的环形计数器每一步的信号传播路径长度与位数无关，因而可以在较高的时钟频率下工作。</p>
+<p>环形计数器的<a href="https://en.wikipedia.org/wiki/Modulus_%28digital_counter%29">模数</a>通常小于二进制计数器的模数。若有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 个触发器，二进制计数器有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">2^N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8413309999999999em;vertical-align:0em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413309999999999em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span></span></span></span></span></span></span> 个状态，直环形计数器的正常循环有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 个状态，约翰逊计数器的正常循环有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi></mrow><annotation encoding="application/x-tex">2N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 个状态。</p>
+<h2 id="逻辑图">逻辑图</h2>
+<h3 id="直环形计数器的接法">直环形计数器的接法</h3>
+<p>直环形计数器是一个循环移位寄存器，如下图所示。复位时将一个触发器置位，其余全部清零，就得到了初始的独热位型。也可以把末级以外所有触发器输出的反相信号相与，用所得结果驱动首级，使计数器能自行初始化。这样，只要末级以外的各级都没有 1，首级的输入就是 1。<a href="#note-2">²</a> 不过，新增的传播延迟会降低整个计数器的最高时钟频率。</p>
+<div class="illustration"><figure><a href="../media/Overbeck_Counter_4bit.svg"><img src="../media/Overbeck_Counter_4bit.svg" alt="4 位直环形计数器"></a><figcaption>用四个 D 触发器组成的 4 位直环形计数器，图中画出了同步时钟线和复位线。</figcaption></figure></div>
+<h3 id="约翰逊计数器的接法">约翰逊计数器的接法</h3>
+<p>约翰逊计数器以<a href="https://en.wikipedia.org/wiki/Robert_Royce_Johnson">罗伯特·罗伊斯·约翰逊</a>命名。它也是循环移位寄存器，但将末级输出反相，如下图所示。这种计数器可以从全零状态自行启动。它产生的是一种<a href="https://en.wikipedia.org/wiki/Gray_code">格雷码</a>，相邻状态只相差一位，即<a href="https://en.wikipedia.org/wiki/Hamming_distance">汉明距离</a>为 1。在需要异步采样位型时，这一性质很有用。<a href="#note-3">³</a></p>
+<div class="illustration"><figure><a href="../media/Johnson_Counter_4bit.svg"><img src="../media/Johnson_Counter_4bit.svg" alt="4 位约翰逊计数器"></a><figcaption>用四个 D 触发器组成的 4 位约翰逊计数器，图中画出了同步时钟线和复位线。</figcaption></figure></div>
+<h2 id="环形计数器的状态序列">环形计数器的状态序列</h2>
+<h3 id="直环形计数器的序列">直环形计数器的序列</h3>
+<p><strong>4 位直环形计数器</strong></p>
+<div style="position:relative;overflow-x:auto"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>Q₀</th>
+<th>Q₁</th>
+<th>Q₂</th>
+<th>Q₃</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>10 位直环形计数器</strong>（<a href="https://en.wikipedia.org/wiki/1-of-10_code">十取一码</a>）</p>
+<div style="position:relative;overflow-x:auto"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>Q₀</th>
+<th>Q₁</th>
+<th>Q₂</th>
+<th>Q₃</th>
+<th>Q₄</th>
+<th>Q₅</th>
+<th>Q₆</th>
+<th>Q₇</th>
+<th>Q₈</th>
+<th>Q₉</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table>
+</div>
+<h3 id="约翰逊计数器的序列">约翰逊计数器的序列</h3>
+<p>5 位约翰逊计数器产生的编码与表示十进制数字的利鲍–克雷格码（Libaw–Craig code）完全相同。后者源自一种「无须计数的十进制编码轴角数字转换器」。<a href="#note-4">⁴</a><a href="#note-5">⁵</a></p>
+<p><strong>4 位约翰逊计数器</strong></p>
+<div style="position:relative;overflow-x:auto"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>Q₀</th>
+<th>Q₁</th>
+<th>Q₂</th>
+<th>Q₃</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>5 位约翰逊计数器</strong>（利鲍–克雷格码）</p>
+<div style="position:relative;overflow-x:auto"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>Q₀</th>
+<th>Q₁</th>
+<th>Q₂</th>
+<th>Q₃</th>
+<th>Q₄</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="应用">应用</h2>
+<p>在较大的<a href="https://en.wikipedia.org/wiki/Finite-state_machine">有限状态机</a>中，环形计数器常用来依次产生各个状态。</p>
+<p>在每个触发器的输入端加一个多路选择器，选取左邻或右邻触发器的输出，就能实现双向环形计数器。<a href="#note-6">⁶</a> 代价是传播延迟增加，电路也更复杂。</p>
+<h3 id="直环形计数器的应用">直环形计数器的应用</h3>
+<p>需要用独热码表示计数器状态时，例如在某些顺序控制器中，通常采用直环形计数器。它常用来产生独热信号，使周期性控制过程中的每个状态分别启用某项特定操作。</p>
+<h3 id="约翰逊计数器的应用">约翰逊计数器的应用</h3>
+<p>约翰逊计数器常用来产生状态数为偶数的循环。这些状态天然构成格雷码，因而异步采样时可以避免多位同时翻转所造成的毛刺。<a href="#note-7">⁷</a> 一个约翰逊计数器配上几个电阻，就能产生无毛刺的近似正弦波。计数器级数一旦确定，输出频率就只取决于时钟频率。<a href="#note-8">⁸</a> 还可以从约翰逊计数器译出独热码，每个状态只需一个逻辑门。<a href="#note-9">⁹</a></p>
+<h2 id="历史">历史</h2>
+<p>数字计算问世以前，人们在<a href="https://en.wikipedia.org/wiki/Geiger_counter">盖革计数器</a>中用环形计数器作预分频器，把放射性衰变发出 α、β 粒子所产生的脉冲频率降到较易处理的范围。<a href="#note-10">¹⁰</a> 早在 1940 年以前，人们就已把五状态环形计数器与二分频器组合起来，制成按十进制分频的计数装置，分频比为 10 的幂。<a href="https://en.wikipedia.org/wiki/C._E._Wynn-Williams">C. E. 温–威廉斯</a>等人就曾研制这类装置。<a href="#note-10">¹⁰</a> 其他早期用途包括在密码分析中统计特定模式的出现次数，<a href="#note-11">¹¹</a> 例如<a href="https://en.wikipedia.org/wiki/Heath_Robinson_%28codebreaking_machine%29">希思·罗宾逊机</a>和<a href="https://en.wikipedia.org/wiki/Colossus_computer">巨像计算机</a>中的计数装置，以及在计算机和计算器中充当十进制运算的累加器。后者可采用<a href="https://en.wikipedia.org/wiki/Bi-quinary_coded_decimal">二五混合编码</a>（如巨像计算机），也可采用十状态独热码（如 <a href="https://en.wikipedia.org/wiki/ENIAC">ENIAC</a>）。</p>
+<p>早期环形计数器每级只用一个有源器件（电子管或晶体管），靠全局反馈抑制独热状态以外的状态。<a href="https://en.wikipedia.org/wiki/NCR_Voyix">美国国家收银机公司</a>的罗伯特·E. 马马（Robert E. Mumma）在 1941 年提交的专利申请就是一例。<a href="#note-12">¹²</a> <a href="https://en.wikipedia.org/wiki/Wilcox_P._Overbeck">威尔科克斯·P. 奥弗贝克</a>发明了在单个电子管内使用多个阳极的方案。<a href="#note-13">¹³</a><a href="#note-14">¹⁴</a> 为纪念他的贡献，环形计数器有时也称为奥弗贝克环。</p>
+<p>ENIAC 采用以十状态独热环形计数器为基础的十进制运算。后来，<a href="https://en.wikipedia.org/wiki/J._Presper_Eckert">J. 普雷斯珀·埃克特</a>和<a href="https://en.wikipedia.org/wiki/John_Mauchly">约翰·莫奇利</a>的 ENIAC 技术专利被判无效。专利局审查过的在先技术包括马马在国家收银机公司（NCR）和奥弗贝克在<a href="https://en.wikipedia.org/wiki/MIT">麻省理工学院</a>的工作。<a href="#note-15">¹⁵</a></p>
+<p>到 20 世纪 50 年代，已出现每级采用一个双管触发器或双三极管触发器的环形计数器。<a href="#note-16">¹⁶</a></p>
+<p>罗伯特·罗伊斯·约翰逊开发了多种基于移位寄存器的计数器，希望用尽可能简单的反馈逻辑实现不同的状态数。他在 1953 年提出专利申请。<a href="#note-17">¹⁷</a> 约翰逊计数器是其中最简单的一种。</p>
+<h2 id="参见">参见</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Counter_%28digital%29">数字计数器</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ring_oscillator">环形振荡器</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Linear-feedback_shift_register">线性反馈移位寄存器</a></li>
+</ul>
+<h2 id="注释">注释</h2>
+<ol>
+<li id="note-1">Don Lancaster（1974），TTL Cookbook，Prentice Hall Computer Publishing。ISBN 0672210355。</li>
+<li id="note-2">Brian Holdsworth、Clive Woods（2002），<a href="https://books.google.com/books?id=o7enSwSVvgYC&pg=PA192">Digital Logic Design</a>，第 4 版，Newnes Books / Elsevier Science，191–192 页，全书 519 页。ISBN 0-7506-4588-2（原条目标有 ISBN 错误提示）。原条目于 2020 年 4 月 19 日查阅。</li>
+<li id="note-3">Volnei A. Pedroni（2013），<a href="https://books.google.com/books?id=SSkTDgAAQBAJ&pg=PA50">Finite State Machines in Hardware: Theory and Design</a>，MIT Press，50 页。ISBN 978-0-26201966-8。</li>
+<li id="note-4">William H. Libaw、Leonard J. Craig（1953 年 10 月〔9 月〕），<a href="https://www.researchgate.net/publication/224112055">A Photoelectric Decimal-Coded Shaft Digitizer</a>，Transactions of the I.R.E. Professional Group on Electronic Computers，EC-2 (3)，1–4 页，共 4 页。<a href="https://doi.org/10.1109/IREPGELC.1953.5407731">doi:10.1109/IREPGELC.1953.5407731</a>，<a href="https://search.worldcat.org/issn/2168-1759">eISSN 2168-1759</a>，<a href="https://search.worldcat.org/issn/2168-1740">ISSN 2168-1740</a>。原条目于 2020 年 5 月 26 日查阅。</li>
+<li id="note-5">E. Alexander Powell（1968 年 6 月），〈特别适用于模数转换的编码〉，载 <a href="https://dspace.lib.cranfield.ac.uk/bitstream/handle/1826/9559/COA_Memo_156_June_1968.pdf">A short note on useful codes for Fluidic Control Circuits</a>（PDF），英国克兰菲尔德航空学院生产工程系，10 页，全文 18 页。<a href="https://api.semanticscholar.org/CorpusID:215864694">S2CID 215864694</a>，CoA Memo 156。<a href="https://web.archive.org/web/20201215124905/https://dspace.lib.cranfield.ac.uk/bitstream/handle/1826/9559/COA_Memo_156_June_1968.pdf">PDF 存档</a>，2020 年 12 月 15 日，原条目同日查阅。注意，文中把格利克森码称作改进格雷码，并把理查德·W. 汉明的名字拼错了。</li>
+<li id="note-6">Mircea R. Stan（1997），<a href="http://www.acsel-lab.com/arithmetic/arith13/papers/ARITH13_Stan.pdf">Synchronous up/down counter with clock period independent of counter size</a>（PDF），Proceedings 13th IEEE Symposium on Computer Arithmetic，274–281 页。</li>
+<li id="note-7">Cornelius van Holten（1982 年 8 月），<a href="https://worldradiohistory.com/hd2/IDX-UK/Technology/Technology-All-Eras/Archive-Wireless-World-IDX/80s/Wireless-World-1982-08-OCR-Page-0024.pdf">Digital dividers with symmetrical outputs</a>（PDF，作者用带受控反馈的约翰逊计数器，对时钟脉冲作偶数和奇数分频并得到对称输出），Wireless World，88 卷 1559 期，英国萨里郡萨顿，IPC Business Press Ltd.，43–46 页，共 4 页。<a href="https://search.worldcat.org/issn/0043-6062">ISSN 0043-6062</a>。<a href="https://web.archive.org/web/20210221205532/https://worldradiohistory.com/hd2/IDX-UK/Technology/Technology-All-Eras/Archive-Wireless-World-IDX/80s/Wireless-World-1982-08-OCR-Page-0024.pdf">PDF 存档</a>，2021 年 2 月 21 日，原条目于 2 月 20 日查阅。</li>
+<li id="note-8">Don Lancaster（1976），<a href="https://www.tinaja.com/ebooks/tvtcb.pdf">TV Typewriter Cookbook</a>（<a href="https://en.wikipedia.org/wiki/TV_Typewriter">电视打字机</a>），180–181 页。</li>
+<li id="note-9">Gideon Langholz、Abraham Kandel、Joe L. Mott（1998），<a href="https://books.google.com/books?id=4sX9fTGRo7QC&pg=PA525">Foundations of Digital Logic Design</a>，World Scientific，525–526 页。ISBN 978-9-81023110-1。</li>
+<li id="note-10">Wilfrid Bennett Lewis（1942），<a href="https://books.google.com/books?id=5B5CDAAAQBAJ&pg=PA90">Electrical Counting: With Special Reference to Counting Alpha and Beta Particles</a>，剑桥大学出版社，90 页。ISBN 9781316611760（原条目提示此 ISBN 与所列年代不符）。</li>
+<li id="note-11">B. Jack Copeland（2010），Colossus: The Secrets of Bletchley Park&#39;s Code-breaking Computers，牛津大学出版社，123–128 页。ISBN 978-0-19957814-6。</li>
+<li id="note-12">Robert E. Mumma，<a href="https://patents.google.com/patent/US2405096">Electronic accumulation</a>，美国专利 2405096，1941 年申请。</li>
+<li id="note-13">Wilcox P. Overbeck，<a href="https://patents.google.com/patent/US2427533">Electronic switching device</a>，美国专利 2427533，1943 年申请。</li>
+<li id="note-14"><a href="http://daytoncodebreakers.org/depth/42_res_rpt/">Dayton Codebreakers: 1942 Research Report</a>，提到「奥弗贝克先生的新型高速计数器，1942 年 1 月 8 日」。</li>
+<li id="note-15">Brian Randall（2014），<a href="https://books.google.com/books?id=AsvSBQAAQBAJ&pg=PA652">The Origins of Digital Computers: Supplementary Bibliography</a>，载 Nicholas Metropolis 编，History of Computing in the Twentieth Century，Elsevier，651–652 页。ISBN 9781483296685。</li>
+<li id="note-16">William Alfred Higinbotham，<a href="https://patents.google.com/patent/US2536808A/en">Fast impulse circuits</a>，美国专利 2536808，1949 年申请。</li>
+<li id="note-17">Robert Royce Johnson，<a href="https://patents.google.com/patent/US3030581A/en">Electronic counter</a>，美国专利 3030581，1953 年申请。</li>
+</ol>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Ring_counter">Ring counter</a>（<a href="https://en.wikipedia.org/w/index.php?title=Ring_counter&oldid=1388150753">原文版本 1388150753</a>，<a href="https://en.wikipedia.org/w/index.php?title=Ring_counter&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+<p>以下插图来自维基共享资源，原样转载。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Overbeck_Counter_4bit.svg">4 位直环形计数器</a>，Tauwasser，<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Johnson_Counter_4bit.svg">4 位约翰逊计数器</a>，Tauwasser，<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>。</li>
+</ul>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
