@@ -1,0 +1,1744 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5e -->
+
+<!-- CreationDate: Wed Nov  7 18:29:36 2018 -->
+
+<!-- Magnification: 1.050 -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="437.83691"
+   height="336.9079"
+   viewBox="-330 156 5787.1495 4526.4201"
+   id="svg3593"
+   version="1.1"
+   inkscape:version="0.48.5 r10040"
+   sodipodi:docname="moebius-str.svg">
+  <metadata
+     id="metadata4161">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs4159" />
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1332"
+     inkscape:window-height="568"
+     id="namedview4157"
+     showgrid="false"
+     units="mm"
+     fit-margin-top="2"
+     fit-margin-left="2"
+     fit-margin-right="2"
+     fit-margin-bottom="2"
+     inkscape:zoom="1.0774458"
+     inkscape:cx="218.91846"
+     inkscape:cy="168.45395"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg3593" />
+  <g
+     style="fill:none;stroke-width:0.025in"
+     id="g3595"
+     transform="translate(40.209704,86.209976)">
+    <!-- Line -->
+    <polygon
+       points="1292,407 1447,349 1599,299 1764,263 1930,228 2108,203 2288,187 2471,178 2665,174 2855,187 3034,209 3215,239 3415,276 3595,330 3783,387 3964,457 4123,540 4291,628 4437,718 4582,823 4720,933 4855,1053 4957,1186 5053,1307 5144,1449 5214,1586 5277,1735 5325,1881 5351,2036 5366,2190 5357,2341 5341,2493 5309,2645 5252,2795 5189,2950 5103,3103 5007,3236 4896,3379 4772,3516 4629,3633 4490,3754 4322,3867 4157,3972 3969,4071 3786,4153 3596,4229 3393,4296 3183,4353 2967,4404 2754,4445 2545,4477 2339,4487 2129,4490 1916,4487 1706,4473 1503,4454 1318,4413 1122,4369 943,4318 775,4261 611,4187 466,4118 323,4035 199,3946 88,3851 -16,3750 -101,3649 -169,3538 -232,3427 -277,3307 -305,3198 -314,3090 -314,2970 -302,2852 -274,2738 -242,2656 -178,2535 -57,2281 29,2098 99,1918 161,1761 221,1615 287,1434 342,1273 377,1177 377,1177 434,1086 511,975 593,876 688,787 787,699 895,613 1019,543 1149,467 "
+       style="fill:#ffe0e0;stroke:#ffffff;stroke-width:8;stroke-linecap:butt;stroke-linejoin:miter"
+       id="polygon3597" />
+    <!-- Line -->
+    <polygon
+       points="1528,1552 1687,1527 1845,1514 1997,1505 2153,1499 2305,1502 2446,1508 2601,1530 2731,1549 2877,1572 3001,1601 3122,1635 3246,1676 3357,1721 3456,1769 3558,1823 3655,1874 3729,1927 3808,1988 3865,2045 3928,2109 3980,2172 4014,2233 4043,2299 4069,2356 4075,2429 4081,2481 4081,2538 4075,2608 4055,2659 4039,2707 4020,2748 4002,2783 3961,2844 3922,2885 3871,2935 3808,2983 3748,3027 3665,3068 3586,3110 3522,3139 3415,3170 3325,3195 3227,3228 3138,3240 3027,3259 2925,3266 2805,3278 2697,3278 2576,3281 2459,3272 2342,3262 2224,3250 2100,3235 1974,3202 1865,3175 1723,3139 1612,3101 1495,3059 1386,3008 1266,2955 1164,2897 1060,2834 955,2764 862,2688 776,2618 679,2532 605,2456 539,2367 472,2275 412,2184 370,2092 332,2001 347,1991 347,1991 382,1969 502,1896 633,1826 766,1763 918,1706 1064,1657 1223,1616 1372,1582 "
+       style="fill:#ffffff;stroke:#ffffff;stroke-width:8;stroke-linecap:butt;stroke-linejoin:miter"
+       id="polygon3599" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3117,2939 2976,2890 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3601" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2359,2356 3117,2939 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:62, 31, 10, 31"
+       id="polyline3603" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3264,1869 3116,1895 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3605" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3264,1869 3161,1979 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3607" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2359,2356 3264,1869 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:62, 31, 10, 31"
+       id="polyline3609" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3117,2939 3034,2815 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3611" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2359,1451 2313,1594 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3613" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2359,1451 2405,1594 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3615" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2359,2356 2359,1451 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:62, 31, 10, 31"
+       id="polyline3617" />
+    <!-- Line -->
+    <!--  spline  -->
+    <polyline
+       points="2396,2356 2396,2355 2395,2353 2395,2348 2394,2346 2394,2345 2393,2344 2393,2342 2391,2339 2389,2335 2386,2332 2385,2331 2384,2330 2383,2329 2380,2326 2376,2324 2375,2323 2374,2323 2373,2322 2370,2321 2366,2320 2363,2319 2361,2319 2359,2319 2358,2319 2355,2320 2351,2320 2349,2321 2348,2321 2346,2322 2344,2322 2341,2324 2338,2326 2334,2329 2333,2330 2332,2331 2331,2332 2329,2335 2327,2339 2326,2340 2326,2341 2325,2342 2324,2345 2323,2349 2322,2352 2322,2354 2322,2356 2322,2358 2323,2361 2323,2365 2324,2368 2324,2369 2325,2370 2325,2372 2327,2375 2329,2379 2331,2382 2332,2383 2333,2384 2334,2385 2338,2388 2341,2390 2343,2391 2345,2392 2348,2393 2352,2394 2354,2395 2356,2395 2359,2395 2360,2395 2362,2394 2367,2394 2369,2393 2370,2393 2371,2392 2373,2392 2376,2390 2380,2388 2383,2385 2384,2384 2385,2383 2386,2382 2389,2379 2391,2375 2392,2374 2393,2372 2394,2369 2395,2365 2396,2362 2396,2359 2396,2356 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:bevel"
+       id="polyline3619" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3421,3171 3508,3140 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3621" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3508,3140 3590,3106 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3623" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3590,3106 3667,3068 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3625" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3667,3068 3737,3027 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3627" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3737,3027 3803,2983 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3629" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3803,2983 3862,2937 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3631" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3862,2937 3916,2888 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3633" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3916,2888 3960,2836 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3635" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3960,2836 4001,2782 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3637" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4001,2782 4032,2725 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3639" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4032,2725 4056,2668 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3641" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4056,2668 4073,2608 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3643" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4073,2608 4083,2546 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3645" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4083,2546 4085,2486 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3647" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4085,2486 4078,2423 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3649" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4078,2423 4064,2359 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3651" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4064,2359 4041,2296 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3653" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4041,2296 4010,2233 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3655" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4010,2233 3970,2170 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3657" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3970,2170 3922,2108 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3659" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3922,2108 3866,2046 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3661" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3866,2046 3801,1987 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3663" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3801,1987 3728,1928 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3665" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3728,1928 3647,1872 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3667" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3647,1872 3558,1819 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3669" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3558,1819 3461,1769 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3671" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3461,1769 3357,1722 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3673" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3357,1722 3246,1678 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3675" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3246,1678 3127,1638 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3677" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3127,1638 3002,1603 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3679" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3002,1603 2872,1572 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3681" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2872,1572 2735,1546 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3683" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2735,1546 2594,1526 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3685" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2594,1526 2449,1511 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3687" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2449,1511 2301,1502 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3689" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2301,1502 2149,1499 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3691" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2149,1499 1995,1501 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3693" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1995,1501 1838,1511 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3695" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1838,1511 1682,1527 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3697" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1682,1527 1524,1550 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3699" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1524,1550 1369,1580 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3701" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1369,1580 1214,1616 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3703" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1214,1616 1062,1659 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3705" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1062,1659 914,1709 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3707" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="914,1709 770,1766 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3709" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="770,1766 633,1829 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3711" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="633,1829 500,1898 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3713" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="500,1898 374,1974 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3715" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="374,1974 338,1999 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3717" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-182,2535 -235,2642 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3719" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-235,2642 -276,2752 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3721" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-276,2752 -304,2865 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3723" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-304,2865 -318,2978 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3725" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-318,2978 -317,3092 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3727" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-317,3092 -303,3206 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3729" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-303,3206 -274,3320 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3731" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-274,3320 -230,3432 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3733" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-230,3432 -174,3542 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3735" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-174,3542 -102,3649 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3737" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-102,3649 -16,3753 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3739" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-16,3753 83,3851 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3741" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="83,3851 196,3947 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3743" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="196,3947 322,4036 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3745" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="322,4036 460,4119 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3747" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="460,4119 611,4195 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3749" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="611,4195 771,4263 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3751" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="771,4263 942,4324 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3753" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="942,4324 1122,4376 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3755" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1122,4376 1310,4420 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3757" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1310,4420 1505,4454 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3759" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1505,4454 1707,4478 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3761" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1707,4478 1914,4492 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3763" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1914,4492 2124,4497 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3765" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2124,4497 2337,4491 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3767" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2337,4491 2548,4474 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3769" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2548,4474 2762,4447 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3771" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2762,4447 2975,4409 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3773" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2975,4409 3186,4361 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3775" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3186,4361 3393,4303 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3777" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3393,4303 3595,4235 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3779" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3595,4235 3791,4157 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3781" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3791,4157 3980,4070 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3783" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3980,4070 4161,3974 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3785" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4161,3974 4332,3869 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3787" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4332,3869 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3789" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4332,3869 4492,3756 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3791" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4492,3756 4642,3636 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3793" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4642,3636 4780,3510 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3795" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4780,3510 4903,3377 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3797" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4903,3377 5014,3239 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3799" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5014,3239 5110,3095 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3801" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5110,3095 5192,2948 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3803" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5192,2948 5258,2798 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3805" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5258,2798 5308,2646 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3807" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5308,2646 5343,2492 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3809" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5343,2492 5362,2338 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3811" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5362,2338 5365,2183 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3813" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5365,2183 5352,2030 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3815" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5352,2030 5324,1878 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3817" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5324,1878 5280,1729 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3819" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5280,1729 5222,1583 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3821" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5222,1583 5148,1441 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3823" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5148,1441 5061,1304 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3825" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="5061,1304 4961,1173 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3827" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4961,1173 4848,1047 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3829" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4848,1047 4723,928 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3831" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4723,928 4587,817 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3833" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4587,817 4441,713 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3835" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4441,713 4286,617 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3837" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4286,617 4123,531 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3839" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4123,531 3953,452 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3841" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3953,452 3777,383 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3843" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3777,383 3596,324 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3845" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3596,324 3412,274 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3847" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3412,274 3224,234 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3849" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3224,234 3035,203 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3851" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3035,203 2846,182 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3853" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2846,182 2658,171 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3855" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2658,171 2471,169 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3857" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2471,169 2289,177 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3859" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2289,177 2108,193 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3861" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2108,193 1932,219 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3863" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1932,219 1762,253 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3865" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1762,253 1598,293 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3867" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1598,293 1441,344 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3869" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1441,344 1292,401 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3871" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1292,401 1152,465 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3873" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1152,465 1021,535 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3875" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1021,535 899,611 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3877" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="899,611 787,692 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3879" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="787,692 686,779 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3881" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="686,779 595,868 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3883" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="595,868 516,962 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3885" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="516,962 448,1059 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3887" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="448,1059 390,1158 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3889" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="390,1158 345,1260 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3891" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="345,1260 310,1362 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3893" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="310,1362 287,1466 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3895" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="287,1466 275,1570 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3897" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="275,1570 274,1674 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3899" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="274,1674 281,1777 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3901" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="281,1777 301,1879 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3903" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="301,1879 329,1980 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3905" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="329,1980 368,2079 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3907" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="368,2079 415,2175 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3909" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="415,2175 471,2269 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3911" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="471,2269 535,2360 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3913" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="535,2360 607,2447 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3915" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="607,2447 686,2531 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3917" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="686,2531 771,2612 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3919" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="771,2612 862,2688 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3921" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="862,2688 959,2760 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3923" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="959,2760 1061,2828 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3925" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1061,2828 1167,2890 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3927" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1167,2890 1276,2949 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3929" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1276,2949 1390,3003 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3931" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1390,3003 1505,3051 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3933" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1505,3051 1623,3096 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3935" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1623,3096 1742,3135 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3937" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1742,3135 1863,3170 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3939" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1863,3170 1984,3199 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3941" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1984,3199 2106,3225 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3943" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2106,3225 2226,3245 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3945" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2226,3245 2347,3260 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3947" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2347,3260 2464,3271 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3949" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2464,3271 2581,3277 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3951" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2581,3277 2697,3279 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3953" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2697,3279 2811,3276 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3955" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2811,3276 2921,3268 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3957" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2921,3268 3029,3257 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3959" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3029,3257 3133,3241 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3961" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3133,3241 3233,3222 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3963" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3233,3222 3329,3198 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3965" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3329,3198 3421,3171 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3967" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3421,3171 4332,3869 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3969" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3508,3140 4492,3756 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3971" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3590,3106 4642,3636 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3973" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3667,3068 4780,3510 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3975" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3737,3027 4903,3377 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3977" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3803,2983 5014,3239 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3979" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3862,2937 5110,3095 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3981" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3916,2888 5192,2948 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3983" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3960,2836 5258,2798 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3985" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4001,2782 5308,2646 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3987" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4032,2725 5343,2492 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3989" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4056,2668 5362,2338 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3991" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4073,2608 5365,2183 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3993" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4083,2546 5352,2030 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3995" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4085,2486 5324,1878 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3997" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4078,2423 5280,1729 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline3999" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4064,2359 5222,1583 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4001" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4041,2296 5148,1441 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4003" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4010,2233 5061,1304 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4005" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3970,2170 4961,1173 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4007" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3922,2108 4848,1047 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4009" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3866,2046 4723,928 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4011" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3801,1987 4587,817 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4013" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3728,1928 4441,713 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4015" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3647,1872 4286,617 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4017" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3558,1819 4123,531 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4019" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3461,1769 3953,452 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4021" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3357,1722 3777,383 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4023" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3246,1678 3596,324 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4025" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3127,1638 3412,274 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4027" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3002,1603 3224,234 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4029" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2872,1572 3035,203 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4031" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2735,1546 2846,182 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4033" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2594,1526 2658,171 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4035" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2449,1511 2471,169 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4037" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2301,1502 2289,177 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4039" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2149,1499 2108,193 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4041" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1995,1501 1932,219 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4043" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1838,1511 1762,253 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4045" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1682,1527 1598,293 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4047" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1524,1550 1441,344 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4049" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1369,1580 1292,401 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4051" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1214,1616 1152,465 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4053" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1062,1659 1021,535 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4055" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="914,1709 899,611 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4057" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="770,1766 787,692 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4059" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="633,1829 686,779 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4061" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="500,1898 595,868 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4063" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="374,1974 516,962 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4065" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="296,1853 448,1059 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4067" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="274,1635 390,1158 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4069" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="146,1914 209,1708 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4071" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="300,1407 345,1260 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4073" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="33,2129 110,1917 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4075" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="185,1710 310,1362 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4077" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-82,2353 287,1466 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4079" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-182,2535 275,1570 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4081" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-235,2642 274,1674 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4083" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-276,2752 281,1777 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4085" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-304,2865 301,1879 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4087" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-318,2978 329,1980 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4089" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-317,3092 368,2079 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4091" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-303,3206 415,2175 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4093" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-274,3320 471,2269 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4095" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-230,3432 535,2360 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4097" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-174,3542 607,2447 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4099" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-102,3649 686,2531 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4101" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="-16,3753 771,2612 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4103" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="83,3851 862,2688 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4105" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="196,3947 959,2760 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4107" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="322,4036 1061,2828 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4109" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="460,4119 1167,2890 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4111" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="611,4195 1276,2949 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4113" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="771,4263 1390,3003 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4115" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="942,4324 1505,3051 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4117" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1122,4376 1623,3096 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4119" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1310,4420 1742,3135 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4121" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1505,4454 1863,3170 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4123" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1707,4478 1984,3199 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4125" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="1914,4492 2106,3225 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4127" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2124,4497 2226,3245 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4129" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2337,4491 2347,3260 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4131" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2548,4474 2464,3271 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4133" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2762,4447 2581,3277 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4135" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="2975,4409 2697,3279 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4137" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3186,4361 2811,3276 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4139" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3393,4303 2921,3268 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4141" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3595,4235 3029,3257 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4143" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3791,4157 3133,3241 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4145" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3980,4070 3233,3222 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4147" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4161,3974 3329,3198 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4149" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="4332,3869 "
+       style="stroke:#000000;stroke-width:8;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4151" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="3876,3520 3999,3449 4114,3373 4219,3292 4316,3206 4404,3116 4481,3023 4548,2925 4604,2826 4650,2725 4684,2621 4707,2516 4719,2410 4719,2304 4707,2198 4684,2093 4650,1989 4604,1888 4548,1788 4481,1691 4404,1598 4316,1508 4219,1422 4114,1341 3999,1265 3876,1194 3746,1129 3610,1069 3467,1016 3319,970 3166,930 3009,898 2849,872 2687,853 2523,841 2359,839 2195,841 2031,853 1869,872 1709,898 1552,930 1399,970 1251,1016 1108,1069 972,1129 843,1194 719,1265 604,1341 499,1422 402,1508 303,1612 "
+       style="stroke:#ff0000;stroke-width:16;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4153" />
+    <!-- Line -->
+    <!--  polyline  -->
+    <polyline
+       points="114,1888 68,1989 34,2093 11,2198 0,2304 0,2410 11,2516 34,2621 68,2725 114,2826 170,2925 237,3023 314,3116 402,3206 499,3292 604,3373 719,3449 843,3520 972,3585 1108,3645 1251,3698 1399,3744 1552,3784 1709,3816 1869,3842 2031,3861 2195,3872 2359,3875 2523,3872 2687,3861 2849,3842 3009,3816 3166,3784 3319,3744 3467,3698 3610,3645 3746,3585 3876,3520 "
+       style="stroke:#ff0000;stroke-width:16;stroke-linecap:butt;stroke-linejoin:round"
+       id="polyline4155" />
+  </g>
+</svg>
