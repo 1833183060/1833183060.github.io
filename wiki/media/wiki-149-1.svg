@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="480" height="480" viewBox="-30 -30 60 60" style="shape-rendering:geometricPrecision;" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .null {fill:#FFFFFF; stroke:#00CC00; stroke-width:0.5;}
+    .lZ {stroke:#FFFF00; stroke-width:1; fill:none;}
+    .pZ {fill:#FFFF99;stroke:none;}
+    .l0 {stroke:#FF0000; stroke-width:1; fill:none;}
+    .p0 {fill:#FF9999;stroke:none;}
+    .l1 {stroke:#0000FF; stroke-width:1; fill:none;}
+    .p1 {fill:#9999FF;stroke:none;}
+    .l-1 {stroke:#FF00FF; stroke-width:1; fill:none;}
+    .p-1 {fill:#FF99FF;stroke:none;}
+    .l2 {stroke:#AA5500; stroke-width:0.75; fill:none;}
+    .p2 {fill:#DDBB99;stroke:none;}
+    .l-2 {stroke:#00FFFF; stroke-width:0.75; fill:none;}
+    .p-2 {fill:#99FFFF;stroke:none;}
+   ]]>
+  </style>
+ </defs>
+ <g>
+    <circle class="pZ" cx="0" cy="-12" r="5" />
+    <circle class="pZ" cx="0" cy="-24" r="5" />
+    <circle class="pZ" cx="0" cy="24" r="5" />
+    <circle class="pZ" cx="0" cy="12" r="5" />
+
+    <circle class="p0" cx="12" cy="0" r="5" />
+    <circle class="p0" cx="24" cy="0" r="5" />
+    <circle class="p0" cx="-24" cy="0" r="5" />
+    <circle class="p0" cx="-12" cy="0" r="5" />
+ 
+    <circle class="p1" cx="12" cy="-12" r="5" />
+    <circle class="p1" cx="24" cy="-24" r="5" />
+    <circle class="p1" cx="-24" cy="24" r="5" />
+    <circle class="p1" cx="-12" cy="12" r="5" />
+
+    <circle class="p-1" cx="12" cy="12" r="5" />
+    <circle class="p-1" cx="24" cy="24" r="5" />
+    <circle class="p-1" cx="-24" cy="-24" r="5" />
+    <circle class="p-1" cx="-12" cy="-12" r="5" />
+
+    <circle class="p2" cx="12" cy="-24" r="5" />
+    <circle class="p2" cx="24" cy="12" r="5" />
+    <circle class="p2" cx="-24" cy="-12" r="5" />
+    <circle class="p2" cx="-12" cy="24" r="5" />
+    <path class="l2" d="M30,0 L15,30 M0,30 L-30,15 M-30,0 L-15,-30 M0,-30 L30,-15"/>
+
+    <circle class="p-2" cx="12" cy="24" r="5" />
+    <circle class="p-2" cx="24" cy="-12" r="5" />
+    <circle class="p-2" cx="-24" cy="12" r="5" />
+    <circle class="p-2" cx="-12" cy="-24" r="5" />
+    <path class="l-2" d="M30,0 L15,-30 M0,-30 L-30,-15 M-30,0 L-15,30 M0,30 L30,15"/>
+
+    <line class="lZ" x1="0" y1="-30" x2="0" y2="30"/>
+    <line class="l0" x1="30" y1="0" x2="-30" y2="0"/>
+    <line class="l1" x1="30" y1="-30" x2="-30" y2="30"/>
+    <line class="l-1" x1="30" y1="30" x2="-30" y2="-30"/>
+
+    <circle class="null" cx="0" cy="0" r="3" />
+    <line class="l2" x1="15" y1="-30" x2="-15" y2="30"/>
+    <line class="l2" x1="30" y1="15" x2="-30" y2="-15"/>
+    <line class="l-2" x1="15" y1="30" x2="-15" y2="-30"/>
+    <line class="l-2" x1="30" y1="-15" x2="-30" y2="15"/>
+
+  </g>
+</svg>
