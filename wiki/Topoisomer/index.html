@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拓扑异构体 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Topoisomer/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E5%8F%82%E8%A7%81">参见</a>
+<a class="level2" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Topoisomer</span><a href="https://en.wikipedia.org/wiki/Topoisomer">英文原文 ↗</a></div>
+<article><h1>拓扑异构体</h1><p><strong>拓扑异构体</strong>（topoisomers 或 topological isomers）是分子式相同、化学键的立体连接关系也相同，但拓扑结构不同的分子。可以打结的 DNA 和索烃都是存在拓扑异构体的分子实例。</p>
+<p>给定一个闭环 DNA 分子，不同超螺旋状态的拓扑异构体各有相应的环绕数。称作拓扑异构酶的一类酶可以使 DNA 拓扑异构体相互转化。原条目还提到，涉及拓扑异构酶与嵌入剂的琼脂糖凝胶电泳可以区分环绕数不同的拓扑异构体。</p>
+<div class="illustration"><figure><a href="../media/DNA_Topoisomers.png"><img src="../media/DNA_Topoisomers.png" alt="闭环 DNA 的三种拓扑异构体"></a><figcaption>闭环 DNA 分子的三种拓扑异构体。从左至右依次为负超螺旋、松弛状态和正超螺旋。</figcaption></figure></div>
+<h2 id="参见">参见</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Mechanically_interlocked_molecular_architectures">机械互锁分子结构</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Catenane">索烃</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rotaxane">轮烷</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Molecular_knot">分子结</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Molecular_Borromean_rings">分子博罗米安环</a></li>
+</ul>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Theresa Chang，<a href="https://web.archive.org/web/20051109122455/http://www.organicdivision.org/essays_2000/chang.pdf">New Molecular Topologies Beyond Catenanes and Rotaxanes</a>，美国化学会，2000 年。</li>
+</ul>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Topoisomer">Topoisomer</a>（<a href="https://en.wikipedia.org/w/index.php?title=Topoisomer&oldid=1165781318">原文版本 1165781318</a>，<a href="https://en.wikipedia.org/w/index.php?title=Topoisomer&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+<p>以下插图来自维基共享资源，原样转载。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:DNA_Topoisomers.png">闭环 DNA 的三种拓扑异构体</a>，Fdardel，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
+</ul>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
