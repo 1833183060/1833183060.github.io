@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+""" To recover the Python script to generate this SVG, delete the line above -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" viewBox="0 0 540 720">
+ <title>annuli with same area around unit regular polygons</title>
+ <desc>The area bounded by the circumcircle and incircle of all unit convex regular polygons is &#960;/4, as drawn by CMG Lee.</desc>
+ <defs>
+<!-- BEGIN_DYNAMIC_DEFS -->
+
+<!--   END_DYNAMIC_DEFS -->
+ </defs>
+ <circle cx="0" cy="0" r="99999" fill="#ffffff"/>
+ <g font-family="Helvetica,Arial,sans-serif" font-size="36" text-anchor="middle" fill="#000000" stroke-width="3" stroke-linejoin="bevel">
+<!-- BEGIN_DYNAMIC_MAIN -->
+  <g transform="translate(130,75)">
+   <circle cx="0" cy="0" r="57.735" fill="#66ccff" stroke="#0099ff"/>
+   <circle cx="0" cy="0" r="28.868" fill="#ffffff" stroke="#0099ff"/>
+   <path d="M 50.000,28.868 L 0.000,-57.735 L -50.000,28.868 Z" fill="none" stroke="#000000"/>
+   <text x="0" y="24">1</text>
+   <text x="0" y="99"
+    ><tspan font-style="italic">n</tspan><tspan>=3,&#8201;</tspan
+    ><tspan font-style="italic">A</tspan><tspan>=</tspan
+    ><tspan font-style="italic">&#960;/</tspan><tspan>4</tspan></text>
+  </g>
+  <g transform="translate(395,75)">
+   <circle cx="0" cy="0" r="70.711" fill="#66ccff" stroke="#0099ff"/>
+   <circle cx="0" cy="0" r="50.000" fill="#ffffff" stroke="#0099ff"/>
+   <path d="M 50.000,50.000 L 50.000,-50.000 L -50.000,-50.000 L -50.000,50.000 Z" fill="none" stroke="#000000"/>
+   <text x="0" y="45">1</text>
+   <text x="0" y="99"
+    ><tspan font-style="italic">n</tspan><tspan>=4,&#8201;</tspan
+    ><tspan font-style="italic">A</tspan><tspan>=</tspan
+    ><tspan font-style="italic">&#960;/</tspan><tspan>4</tspan></text>
+  </g>
+  <g transform="translate(130,285)">
+   <circle cx="0" cy="0" r="85.065" fill="#66ccff" stroke="#0099ff"/>
+   <circle cx="0" cy="0" r="68.819" fill="#ffffff" stroke="#0099ff"/>
+   <path d="M 50.000,68.819 L 80.902,-26.287 L 0.000,-85.065 L -80.902,-26.287 L -50.000,68.819 Z" fill="none" stroke="#000000"/>
+   <text x="0" y="64">1</text>
+   <text x="0" y="128"
+    ><tspan font-style="italic">n</tspan><tspan>=5,&#8201;</tspan
+    ><tspan font-style="italic">A</tspan><tspan>=</tspan
+    ><tspan font-style="italic">&#960;/</tspan><tspan>4</tspan></text>
+  </g>
+  <g transform="translate(395,285)">
+   <circle cx="0" cy="0" r="100.000" fill="#66ccff" stroke="#0099ff"/>
+   <circle cx="0" cy="0" r="86.603" fill="#ffffff" stroke="#0099ff"/>
+   <path d="M 50.000,86.603 L 100.000,0.000 L 50.000,-86.603 L -50.000,-86.603 L -100.000,-0.000 L -50.000,86.603 Z" fill="none" stroke="#000000"/>
+   <text x="0" y="82">1</text>
+   <text x="0" y="128"
+    ><tspan font-style="italic">n</tspan><tspan>=6,&#8201;</tspan
+    ><tspan font-style="italic">A</tspan><tspan>=</tspan
+    ><tspan font-style="italic">&#960;/</tspan><tspan>4</tspan></text>
+  </g>
+  <g transform="translate(130,555)">
+   <circle cx="0" cy="0" r="115.238" fill="#66ccff" stroke="#0099ff"/>
+   <circle cx="0" cy="0" r="103.826" fill="#ffffff" stroke="#0099ff"/>
+   <path d="M 50.000,103.826 L 112.349,25.643 L 90.097,-71.850 L 0.000,-115.238 L -90.097,-71.850 L -112.349,25.643 L -50.000,103.826 Z" fill="none" stroke="#000000"/>
+   <text x="0" y="99">1</text>
+   <text x="0" y="159"
+    ><tspan font-style="italic">n</tspan><tspan>=7,&#8201;</tspan
+    ><tspan font-style="italic">A</tspan><tspan>=</tspan
+    ><tspan font-style="italic">&#960;/</tspan><tspan>4</tspan></text>
+  </g>
+  <g transform="translate(395,555)">
+   <circle cx="0" cy="0" r="130.656" fill="#66ccff" stroke="#0099ff"/>
+   <circle cx="0" cy="0" r="120.711" fill="#ffffff" stroke="#0099ff"/>
+   <path d="M 50.000,120.711 L 120.711,50.000 L 120.711,-50.000 L 50.000,-120.711 L -50.000,-120.711 L -120.711,-50.000 L -120.711,50.000 L -50.000,120.711 Z" fill="none" stroke="#000000"/>
+   <text x="0" y="116">1</text>
+   <text x="0" y="159"
+    ><tspan font-style="italic">n</tspan><tspan>=8,&#8201;</tspan
+    ><tspan font-style="italic">A</tspan><tspan>=</tspan
+    ><tspan font-style="italic">&#960;/</tspan><tspan>4</tspan></text>
+  </g>
+<!--   END_DYNAMIC_MAIN -->
+ </g>
+</svg>
+<!-- Please retain this and other comments, which contain Python code to generate this SVG. """
+import re, math
+def fmt(string): ## string.format(**vars()) using tags {expression!format} by CMG Lee
+ def f(tag): i_sep = tag.rfind('!'); return (re.sub('\.0$', '', str(eval(tag[1:-1])))
+  if (i_sep < 0) else ('{:%s}' % tag[i_sep + 1:-1]).format(eval(tag[1:i_sep])))
+ return (re.sub(r'(?<!{){[^{}]+}', lambda m:f(m.group()), string)
+         .replace('{{', '{').replace('}}', '}'))
+def append(obj, string): return obj.append(fmt(string))
+
+(out_defs, out_mains) = ([], [])
+figures = [None, None, None, '130,75', '395,75', '130,285', '395,285', '130,555', '395,555']
+s       = 100
+for (n, translate) in enumerate(figures):
+ if translate is not None:
+  r        = s / (2 * math.sin(math.pi / n))
+  a        = s / (2 * math.tan(math.pi / n))
+  vertices = ['%.3f,%.3f' % (r * math.sin(rad), r * math.cos(rad))
+              for i in range(n) for rad in [2 * math.pi * (i + 0.5) / n]]
+  print(n, r, a, vertices)
+  append(out_mains, '''\
+  <g transform="translate({translate})">
+   <circle cx="0" cy="0" r="{r!.3f}" fill="#66ccff" stroke="#0099ff"/>
+   <circle cx="0" cy="0" r="{a!.3f}" fill="#ffffff" stroke="#0099ff"/>
+   <path d="M {' L '.join(vertices)} Z" fill="none" stroke="#000000"/>
+   <text x="0" y="{a                                                  -  5!.0f}">1</text>
+   <text x="0" y="{s / (2 * math.sin(math.pi / (((n + 1) // 2) * 2))) + 28!.0f}"
+    ><tspan font-style="italic">n</tspan><tspan>={n},&#8201;</tspan
+    ><tspan font-style="italic">A</tspan><tspan>=</tspan
+    ><tspan font-style="italic">&#960;/</tspan><tspan>4</tspan></text>
+  </g>''')
+
+out_p = fmt('width="100%" height="100%" viewBox="0 0 540 720"')
+
+## Compile everything into an .svg file
+myself   = open(__file__, 'r').read() ## the contents of this very file
+file_out = open(__file__[:__file__.rfind('.')] + '.svg', 'w') ## *.* -> *.svg
+try: ## use try/finally so that file is closed even if write fails
+ file_out.write('''<?xml version="1.0" encoding="utf-8"?><!%s%s
+%s%s%s\n%s%s\n%s%s''' % ('-', '-', ## because SVG comments cannot have 2 consecutive '-'s
+  myself[:myself.find('width',myself.find('<svg'))], ## assume width specified before height/viewBox
+  out_p, ## replace SVG width/height/viewBox with {out_p} & dynamic SVG blocks with {out*s} contents
+  myself[myself.find ('>',myself.find('<svg')):
+         myself.find ('\n',myself.find('BEGIN_'+'DYNAMIC_DEFS'))], '\n'.join(out_defs),
+  myself[myself.rfind('\n',0,myself.find('END_'+'DYNAMIC_DEFS')):
+         myself.find ('\n',myself.find('BEGIN_'+'DYNAMIC_MAIN'))], '\n'.join(out_mains),
+  myself[myself.rfind('\n',0,myself.find('END_'+'DYNAMIC_MAIN')):]))
+finally:
+ file_out.close()
+
+## SVG-Python near-polyglot framework version 3 by CMG Lee (March 2018) -->
