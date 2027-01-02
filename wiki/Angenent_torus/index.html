@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安格嫩特环面 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Angenent_torus/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E5%8E%86%E5%8F%B2">历史</a>
+<a class="level2" href="#%E5%AD%98%E5%9C%A8%E6%80%A7">存在性</a>
+<a class="level2" href="#%E5%BA%94%E7%94%A8">应用</a>
+<a class="level2" href="#%E7%9B%B8%E5%85%B3%E5%BD%A2%E7%8A%B6">相关形状</a>
+<a class="level2" href="#%E6%B3%A8%E9%87%8A">注释</a>
+<a class="level2" href="#%E5%A4%96%E9%83%A8%E9%93%BE%E6%8E%A5">外部链接</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Angenent torus</span><a href="https://en.wikipedia.org/wiki/Angenent_torus">英文原文 ↗</a></div>
+<article><h1>安格嫩特环面</h1><p>在微分几何中，<strong>安格嫩特环面</strong>是<a href="../Torus/">环面</a>在三维欧氏空间中的一个光滑嵌入。它有一个特点，在平均曲率流的作用下演化时，始终保持自相似。一维的曲线缩短流会使每一条嵌入的平面简单闭曲线在收缩成一点的过程中逐渐趋于圆形。安格嫩特环面的存在表明，在二维的平均曲率流下，嵌入曲面坍缩时能形成更复杂的奇点。</p>
+<h2 id="历史">历史</h2>
+<p>这个环面以西格德·安格嫩特的名字命名。他于 1992 年发表了这个环面的存在性证明。<a href="#note-1">¹</a> 早在 1990 年，格哈德·惠斯肯就写道，马修·格雷森曾告诉他，数值计算提供了支持这种环面存在的证据。<a href="#note-2">²</a><a href="#note-3">³</a></p>
+<h2 id="存在性">存在性</h2>
+<p>为了证明这种环面存在，安格嫩特先假定它是旋转曲面。任何旋转曲面都可以用它的截线来描述。这是一条位于半平面上的曲线，半平面的边界直线就是曲面的旋转轴。沿着惠斯肯的思路，<a href="#note-2">²</a> 安格嫩特在半平面内部定义了一个<a href="../Riemannian_manifold/">黎曼度量</a>。这个度量的测地线恰好对应于这样一些旋转曲面的截线，它们生成的曲面在演化中保持自相似，经过一个单位时间就坍缩到原点。这个度量随位置变化很大，却具有反射对称性。对称轴是从原点出发、垂直于半平面边界的那条射线。<a href="#note-1">¹</a></p>
+<p>安格嫩特从对称轴上距原点远近不同的点出发，考察垂直穿过对称轴的测地线如何延伸。他利用介值定理找到了一条在第二个交点处也垂直穿过对称轴的测地线。这段测地线与其镜像首尾相接，构成了半平面上相对于上述度量的一条简单闭测地线。把这条闭测地线绕半平面的边界旋转，就得到安格嫩特环面。</p>
+<p>其他测地线也能生成在平均曲率流下保持自相似的旋转曲面，包括球面、圆柱面、平面，以及有多处自交的浸入拓扑球面。对于最后一类曲面，安格嫩特当时给出了数值证据，尚无严格证明。<a href="#note-1">¹</a> 克利尼和默勒在 2014 年证明，完备、光滑、嵌入而且在平均曲率流下自相似收缩的旋转曲面，只可能是平面、圆柱面、球面或拓扑环面。他们进一步猜想，在这样的环面中，安格嫩特环面是唯一的。<a href="#note-4">⁴</a></p>
+<blockquote>
+<p>译注：关于后来的进展，Drugan 与 Kleene 构造了<a href="https://arxiv.org/abs/1306.2383">无穷多个具有旋转对称性的浸入自收缩解</a>，其中包括球面型的解。Xiuqing Duan 在 <a href="https://arxiv.org/abs/2612.01802v1">2026 年 12 月的预印本</a>中给出了三维欧氏空间中上述唯一性猜想的证明，所讨论的是固定中心和尺度、相差正交变换视为相同的闭嵌入旋转环面。</p>
+</blockquote>
+<h2 id="应用">应用</h2>
+<p>利用安格嫩特环面，还能证明平均曲率流会产生某些其他类型的奇点。例如，考虑一个哑铃形曲面，其两端各包围一大块空间，中间由细圆柱形的“颈”连接。假设能在颈部外面套上一个与曲面不相交的安格嫩特环面。在平均曲率流的作用下，这两个旋转曲面会一直保持不相交，直到其中一个出现奇点。如果哑铃两端足够大，就可以由此推出，在套住颈部的环面坍缩之前，颈部必定先收缩断开，使两端的球体彼此分离。<a href="#note-1">¹</a><a href="#note-5">⁵</a></p>
+<h2 id="相关形状">相关形状</h2>
+<p>任何在平均曲率流下自相似收缩的形状都给出一个古老解，也就是能向过去无限延伸的解。逆命题不成立。安格嫩特在发表环面构造的同一篇论文中还描述了安格嫩特卵形线。这些曲线并不自相似，却是平面上除了圆以外仅有的能给出曲线缩短流古老解的简单闭曲线。<a href="#note-1">¹</a><a href="#note-6">⁶</a></p>
+<h2 id="注释">注释</h2>
+<ol>
+<li id="note-1">Sigurd B. Angenent（1992），<a href="https://www.math.wisc.edu/~angenent/preprints/1989Gregynog/Gregynog.pdf">Shrinking doughnuts</a>（PDF），载 Nonlinear Diffusion Equations and Their Equilibrium States, 3（格雷吉诺格，1989），Progress in Nonlinear Differential Equations and Their Applications 第 7 卷，波士顿，Birkhäuser，第 21–38 页。<a href="https://mathscinet.ams.org/mathscinet-getitem?mr=1167827">MR 1167827</a>。</li>
+<li id="note-2">Gerhard Huisken（1990），<a href="https://projecteuclid.org/euclid.jdg/1214444099">Asymptotic behavior for singularities of the mean curvature flow</a>，Journal of Differential Geometry 31（1），285–299。<a href="https://doi.org/10.4310/jdg/1214444099">doi:10.4310/jdg/1214444099</a>，<a href="https://hdl.handle.net/11858%2F00-001M-0000-0013-5CFE-3">机构存档</a>，MR 1030675。</li>
+<li id="note-3">Carlo Mantegazza（2011），<a href="https://books.google.com/books?id=l2muz9qOAosC&pg=PA14">Lecture Notes on Mean Curvature Flow</a>，Progress in Mathematics 第 290 卷，巴塞尔，Birkhäuser/Springer，第 14 页。<a href="https://doi.org/10.1007/978-3-0348-0145-4">doi:10.1007/978-3-0348-0145-4</a>，ISBN 978-3-0348-0144-7，MR 2815949。</li>
+<li id="note-4">Stephen Kleene、Niels Martin Møller（2014），“Self-shrinkers with a rotational symmetry”，Transactions of the American Mathematical Society 366（8），3943–3963。<a href="https://arxiv.org/abs/1008.1609">arXiv:1008.1609</a>，<a href="https://doi.org/10.1090/S0002-9947-2014-05721-8">doi:10.1090/S0002-9947-2014-05721-8</a>，MR 3206448。</li>
+<li id="note-5">Klaus Ecker（2004），<a href="https://books.google.com/books?id=aujSBwAAQBAJ&pg=PA29">Regularity Theory for Mean Curvature Flow</a>，Progress in Nonlinear Differential Equations and Their Applications 第 57 卷，波士顿，Birkhäuser，第 29 页。<a href="https://doi.org/10.1007/978-0-8176-8210-1">doi:10.1007/978-0-8176-8210-1</a>，ISBN 0-8176-3243-3，MR 2024995。</li>
+<li id="note-6">Panagiota Daskalopoulos、Richard Hamilton、Natasa Sesum（2010），“Classification of compact ancient solutions to the curve shortening flow”，Journal of Differential Geometry 84（3），455–464。<a href="https://arxiv.org/abs/0806.1757">arXiv:0806.1757</a>，<a href="https://scixplorer.org/abs/2008arXiv0806.1757D">Bibcode:2008arXiv0806.1757D</a>，<a href="https://doi.org/10.4310/jdg/1279114297">doi:10.4310/jdg/1279114297</a>，MR 2669361。</li>
+</ol>
+<h2 id="外部链接">外部链接</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=1R4doxn1spU">安格嫩特环面</a>，蔚山科学技术院数学科学系 Dongsun Lee 制作的可视化演示。</li>
+</ul>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Angenent_torus">Angenent torus</a>（<a href="https://en.wikipedia.org/w/index.php?title=Angenent_torus&oldid=1365510149">原文版本 1365510149</a>，<a href="https://en.wikipedia.org/w/index.php?title=Angenent_torus&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
