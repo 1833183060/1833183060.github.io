@@ -1,0 +1,322 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5d -->
+<!-- CreationDate: Sat Nov 12 19:57:39 2011 -->
+<!-- Magnification: 1.050 -->
+<svg	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="7.0in" height="4.4in"
+	viewBox="1223 677 8418 5244">
+<g style="stroke-width:.025in; fill:none">
+<!-- Line -->
+<polyline points="1653,4960
+2125,4960
+3070,4015
+3543,4015
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="3543,4960
+4015,4960
+4960,4015
+5433,4015
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="5433,4960
+5905,4960
+6850,4015
+7322,4015
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="7322,4960
+7795,4960
+8740,4015
+9212,4015
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Circle -->
+<circle cx="2362" cy="4724" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Circle -->
+<circle cx="2834" cy="4251" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Circle -->
+<circle cx="4251" cy="4724" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Circle -->
+<circle cx="4724" cy="4251" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Circle -->
+<circle cx="6141" cy="4724" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Circle -->
+<circle cx="6614" cy="4251" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Circle -->
+<circle cx="8031" cy="4724" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Circle -->
+<circle cx="8503" cy="4251" r="106"
+ style="fill:#ffffff;stroke:#0000ff;stroke-width:0;"/>
+<!-- Line -->
+<polyline points="1653,4015
+2598,4015
+3070,4488
+3543,4488
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="1653,4488
+2125,4488
+2598,4960
+3543,4960
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="3543,4015
+4488,4015
+4960,4488
+5433,4488
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="3543,4488
+4015,4488
+4488,4960
+5433,4960
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="5433,4015
+6377,4015
+6850,4488
+7322,4488
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="5433,4488
+5905,4488
+6377,4960
+7322,4960
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="7322,4015
+8267,4015
+8740,4488
+9212,4488
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="7322,4488
+7795,4488
+8267,4960
+9212,4960
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="1653,2362
+2598,2598
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:round;
+"/>
+<!-- Line -->
+<polyline points="1653,1889
+4488,2598
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:round;
+"/>
+<!-- Line -->
+<polyline points="1653,1417
+6377,2598
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:round;
+"/>
+<!-- Line -->
+<polyline points="2598,1181
+8267,2598
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:round;
+"/>
+<!-- Line -->
+<polyline points="4488,1181
+9212,2362
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:round;
+"/>
+<!-- Line -->
+<polyline points="6377,1181
+9212,1889
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:round;
+"/>
+<!-- Line -->
+<polyline points="8267,1181
+9212,1417
+" style="stroke:#0000ff;stroke-width:63;
+stroke-linejoin:miter; stroke-linecap:round;
+"/>
+<!-- Line: box -->
+<rect x="1653" y="3779" width="1889" height="1417" rx="0" 
+style="stroke:#000000;stroke-width:8;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line: box -->
+<rect x="3543" y="3779" width="1889" height="1417" rx="0" 
+style="stroke:#000000;stroke-width:8;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line: box -->
+<rect x="5433" y="3779" width="1889" height="1417" rx="0" 
+style="stroke:#000000;stroke-width:8;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line: box -->
+<rect x="7322" y="3779" width="1889" height="1417" rx="0" 
+style="stroke:#000000;stroke-width:8;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="1653,2125
+1653,2140
+" style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 1653 2125 - 1653 1842-->
+<polygon points="1748 2172
+1653 1857
+1559 2172
+1653 2109
+1748 2172
+
+" style="stroke:#000000;stroke-width:8;stroke-miterlimit:8;
+fill:#000000;"/>
+<!-- Line -->
+<polyline points="5196,1181
+5417,1181
+" style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 5196 1181 - 5716 1181-->
+<polygon points="5386 1275
+5701 1181
+5386 1086
+5449 1181
+5386 1275
+
+" style="stroke:#000000;stroke-width:8;stroke-miterlimit:8;
+fill:#000000;"/>
+<!-- Line -->
+<polyline points="5196,2598
+5417,2598
+" style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 5196 2598 - 5716 2598-->
+<polygon points="5386 2692
+5701 2598
+5386 2503
+5449 2598
+5386 2692
+
+" style="stroke:#000000;stroke-width:8;stroke-miterlimit:8;
+fill:#000000;"/>
+<!-- Line -->
+<polyline points="3543,1181
+3543,2598
+" style="stroke:#000000;stroke-width:8;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="5433,1181
+5433,2598
+" style="stroke:#000000;stroke-width:8;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="7322,1181
+7322,2598
+" style="stroke:#000000;stroke-width:8;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="9212,2125
+9212,2140
+" style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Arrowhead on XXXpoint 9212 2125 - 9212 1842-->
+<polygon points="9307 2172
+9212 1857
+9118 2172
+9212 2109
+9307 2172
+
+" style="stroke:#000000;stroke-width:8;stroke-miterlimit:8;
+fill:#000000;"/>
+<!-- Line: box -->
+<rect x="1653" y="1181" width="7559" height="1417" rx="0" 
+style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="1653,5291
+1653,5527
+3543,5527
+3543,5291
+" style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="1653,3779
+1653,5196
+" style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Line -->
+<polyline points="9212,3779
+9212,5196
+" style="stroke:#000000;stroke-width:32;
+stroke-linejoin:miter; stroke-linecap:butt;
+"/>
+<!-- Text -->
+<text xml:space="preserve" x="2692" y="5811" fill="#000000"  font-family="Times,Symbol" font-style="normal" font-weight="normal" font-size="202" text-anchor="middle">&#963;</text>
+<!-- Text -->
+<text xml:space="preserve" x="2787" y="5905" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="126" text-anchor="middle">2</text>
+<!-- Text -->
+<text xml:space="preserve" x="2456" y="5811" fill="#000000"  font-family="Times,Symbol" font-style="normal" font-weight="normal" font-size="202" text-anchor="middle">&#963;</text>
+<!-- Text -->
+<text xml:space="preserve" x="2551" y="5905" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="126" text-anchor="middle">1</text>
+<!-- Text -->
+<text xml:space="preserve" x="1417" y="2125" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="252" text-anchor="end">a</text>
+<!-- Text -->
+<text xml:space="preserve" x="5433" y="944" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="252" text-anchor="middle">b</text>
+<!-- Text -->
+<text xml:space="preserve" x="5433" y="3070" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="252" text-anchor="middle">b</text>
+<!-- Text -->
+<text xml:space="preserve" x="9448" y="2125" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="252" text-anchor="start">a</text>
+<!-- Text -->
+<text xml:space="preserve" x="2456" y="4299" fill="#000000"  font-family="Times,Symbol" font-style="normal" font-weight="normal" font-size="202" text-anchor="middle">&#963;</text>
+<!-- Text -->
+<text xml:space="preserve" x="1984" y="4771" fill="#000000"  font-family="Times,Symbol" font-style="normal" font-weight="normal" font-size="202" text-anchor="middle">&#963;</text>
+<!-- Text -->
+<text xml:space="preserve" x="2551" y="4393" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="126" text-anchor="middle">2</text>
+<!-- Text -->
+<text xml:space="preserve" x="2078" y="4866" fill="#000000"  font-family="Times" font-style="normal" font-weight="normal" font-size="126" text-anchor="middle">1</text>
+</g>
+</svg>
