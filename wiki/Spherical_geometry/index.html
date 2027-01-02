@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>球面几何 · 鸟哥的 Wiki</title>
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://niaoge.xyz/wiki/Spherical_geometry/">
+<link rel="stylesheet" href="../../mathematics/katex/katex.min.css">
+<link rel="stylesheet" href="../wiki.css">
+</head>
+<body id="top">
+<header><nav>
+<a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="9" ry="18" transform="rotate(-45 20 20)"/><circle cx="20" cy="20" r="3"/></svg>鸟哥的 Wiki</a>
+<a href="/mathematics/">数学手记</a><a href="/navigation/">网站导航 ↗</a>
+</nav></header>
+<main>
+<aside><details open><summary>本页目录</summary>
+<nav><a href="#top">概述</a><a class="level2" href="#%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86">基本原理</a>
+<a class="level2" href="#%E4%B8%8E%E7%9B%B8%E8%BF%91%E5%87%A0%E4%BD%95%E7%9A%84%E5%85%B3%E7%B3%BB">与相近几何的关系</a>
+<a class="level2" href="#%E5%8E%86%E5%8F%B2">历史</a>
+<a class="level3" href="#%E5%8F%A4%E5%B8%8C%E8%85%8A">古希腊</a>
+<a class="level3" href="#%E4%BC%8A%E6%96%AF%E5%85%B0%E4%B8%96%E7%95%8C">伊斯兰世界</a>
+<a class="level3" href="#%E6%AC%A7%E6%8B%89%E7%9A%84%E5%B7%A5%E4%BD%9C">欧拉的工作</a>
+<a class="level2" href="#%E6%80%A7%E8%B4%A8">性质</a>
+<a class="level2" href="#%E4%B8%8E%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97%E5%85%AC%E8%AE%BE%E7%9A%84%E5%85%B3%E7%B3%BB">与欧几里得公设的关系</a>
+<a class="level2" href="#%E5%8F%82%E8%A7%81">参见</a>
+<a class="level2" href="#%E8%A1%A5%E6%B3%A8">补注</a>
+<a class="level2" href="#%E6%B3%A8%E9%87%8A">注释</a>
+<a class="level2" href="#%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a>
+<a class="level2" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB">延伸阅读</a>
+<a class="level2" href="#%E5%A4%96%E9%83%A8%E9%93%BE%E6%8E%A5">外部链接</a>
+<a class="level2" href="#%E6%9D%A5%E6%BA%90%E4%B8%8E%E8%AE%B8%E5%8F%AF">来源与许可</a></nav></details></aside>
+<div class="reading">
+<div class="meta"><span>Spherical geometry</span><a href="https://en.wikipedia.org/wiki/Spherical_geometry">英文原文 ↗</a></div>
+<article><h1>球面几何</h1><p><strong>球面几何</strong>（spherical geometry，又称 spherics，源自<a href="https://en.wikipedia.org/wiki/Ancient_Greek_language">古希腊语</a> σφαιρικά）研究二维<a href="https://en.wikipedia.org/wiki/Sphere">球面</a><a href="#%E8%A1%A5%E6%B3%A8">注 a</a>上的<a href="https://en.wikipedia.org/wiki/Geometry">几何</a>，也研究更高维空间里 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathnormal">n</span></span></span></span> 维<a href="https://en.wikipedia.org/wiki/N-sphere">球面</a>上的几何。</p>
+<div class="illustration"><figure><a href="../media/Spherical_triangle_3d.png"><img src="../media/Spherical_triangle_3d.png" alt="球面三角形"></a><figcaption>一个球面和画在上面的球面三角形。</figcaption></figure></div>
+<div class="illustration"><figure><a href="../media/Triangles_(spherical_geometry).jpg"><img src="../media/Triangles_(spherical_geometry).jpg" alt="球面上大小不同的三角形"></a><figcaption>球面三角形的内角和不等于 180°。尽管球面是弯曲的，平面欧几里得几何的规律在局部仍能给出很好的近似。地球表面一个很小的三角形，内角和只比 180° 略大一点。</figcaption></figure></div>
+<p>由于球面几何在<a href="https://en.wikipedia.org/wiki/Astronomy">天文学</a>、<a href="https://en.wikipedia.org/wiki/Navigation">导航</a>和<a href="https://en.wikipedia.org/wiki/Geodesy">大地测量学</a>中有实际用途，人们很早就开始研究它。球面几何及其用于度量的工具<a href="https://en.wikipedia.org/wiki/Spherical_trigonometry">球面三角学</a>，在很多方面与欧几里得平面几何和<a href="https://en.wikipedia.org/wiki/Trigonometry">三角学</a>相似，但也有一些重要区别。</p>
+<p>研究球面可以采用外在的观点，把它看成嵌入三维<a href="https://en.wikipedia.org/wiki/Euclidean_space">欧几里得空间</a>的曲面，这是<a href="https://en.wikipedia.org/wiki/Solid_geometry">立体几何</a>的一部分。也可以采用内蕴的观点，只用涉及球面自身的方法，无须借助任何周围空间。</p>
+<h2 id="基本原理">基本原理</h2>
+<p>在平面<a href="https://en.wikipedia.org/wiki/Euclidean_geometry">欧几里得几何</a>中，基本概念是<a href="https://en.wikipedia.org/wiki/Point_%28geometry%29">点</a>和<a href="https://en.wikipedia.org/wiki/Line_%28mathematics%29">直线</a>。在球面几何中，基本概念是点和<a href="https://en.wikipedia.org/wiki/Great_circle">大圆</a>。球面上两个不同的大圆交于一对对跖点，这与<a href="https://en.wikipedia.org/wiki/Elliptic_geometry">椭圆几何</a>中共面直线的相交情形不同。</p>
+<p>从外在的三维观点看，大圆是球面与任意一个过球心的平面的交线。从内蕴观点看，大圆是一条<a href="../Riemannian_manifold/#%E6%B5%8B%E5%9C%B0%E7%BA%BF">测地线</a>。只要大圆上两点足够接近，连接它们的短弧就是两点间的最短路径。还可以采用同样属于内蕴方法的公理化观点，仿照欧几里得的平面几何公理，把「大圆」作为一个不加定义的术语，用公设规定大圆和同样不加定义的「点」之间的基本关系。这与欧几里得把点和直线作为原始概念、再用公理规定其关系的方法相同。</p>
+<p>大圆在球面几何中的逻辑地位，在许多方面与直线在欧几里得几何中的地位相同。例如，球面三角形的各边就取自大圆。这种联系超出了类比的范围。球面几何、平面几何和其他多种几何，都可以纳入以距离测量为基础的几何理论，在其中把「直线」理解为局部最短的路径，即测地线。这样定义直线以后，许多关于点与这类「直线」的命题在各种几何中都成立，理论也很容易推广到高维，参见<a href="../Riemannian_geometry/">黎曼几何</a>。</p>
+<p>不过，由于球面几何的应用和教学与立体几何紧密相连，而且推广后的直线失去了平面直线的一些重要性质，球面几何通常不用「直线」指称球面本身上的任何对象。如果把球面几何作为立体几何的一部分来研究，就要用到周围空间中的点、直线和平面，含义都取欧几里得几何中的通常含义。</p>
+<p>球面几何中，<a href="https://en.wikipedia.org/wiki/Angle">角</a>由相交的大圆弧定义。由此得到的球面三角学在许多方面不同于普通三角学。例如，通常的非退化球面<a href="https://en.wikipedia.org/wiki/Triangle">三角形</a>的内角和大于 180°。</p>
+<h2 id="与相近几何的关系">与相近几何的关系</h2>
+<p>由于球面与平面具有不同的几何性质，内蕴球面几何具有<a href="https://en.wikipedia.org/wiki/Non-Euclidean_geometry">非欧几何</a>的一些特征，有时也被称为非欧几何。不过，人们曾长期追问，<a href="https://en.wikipedia.org/wiki/Parallel_postulate">平行公设</a>是否能从欧几里得平面几何的其余公理中推出。单靠球面几何并不足以解决这个古老的问题，因为采用球面模型还需要修改其他公理。与球面几何密切相关的椭圆几何和<a href="https://en.wikipedia.org/wiki/Hyperbolic_geometry">双曲几何</a>分别以不同的方式改变了平行公设。其中，双曲几何的模型表明，在通常的中性几何公理体系下，平行公设不能由其余公理推出。</p>
+<p>这些几何的原理都可以推广到任意维数。</p>
+<p>与球面几何密切相关的一种重要几何是<a href="../Real_projective_plane/">实射影平面</a>的几何。把球面上的每对<a href="https://en.wikipedia.org/wiki/Antipodal_point">对跖点</a>（即正相对的两点）视为同一点，就得到了实射影平面。局部看，射影平面具有球面几何的全部性质，但整体性质不同。特别地，实射影平面<a href="../Orientability/">不可定向</a>，也称单侧曲面。在三维空间中，球面可以不自交地画出，实射影平面却做不到这一点。</p>
+<p>球面几何的概念也可用于长<a href="https://en.wikipedia.org/wiki/Spheroid">旋转椭球面</a>，只是某些公式需要略作修改。</p>
+<h2 id="历史">历史</h2>
+<h3 id="古希腊">古希腊</h3>
+<p>生活于公元前 4 世纪末的<a href="https://en.wikipedia.org/wiki/Autolycus_of_Pitane">皮塔内的奥托吕科斯</a>所著的《论旋转的球》（Περὶ κινουμένης σφαίρας，Peri kinoumenes sphairas），是流传至今最早的古希腊数学著作之一。<a href="#note-1">¹</a></p>
+<p>早期的<a href="https://en.wikipedia.org/wiki/Greek_mathematics">希腊数学家</a>已经研究球面三角学。例如，希腊天文学家兼数学家<a href="https://en.wikipedia.org/wiki/Theodosius_of_Bithynia">比提尼亚的狄奥多西</a>写过讨论球面几何的《<a href="https://en.wikipedia.org/wiki/Theodosius'_Spherics">球面学</a>》。<a href="#note-2">²</a> <a href="https://en.wikipedia.org/wiki/Menelaus_of_Alexandria">亚历山大的梅涅劳斯</a>也写过一部关于球面三角学的《球面学》（Sphaerica），并提出了<a href="https://en.wikipedia.org/wiki/Menelaus'_theorem">梅涅劳斯定理</a>。<a href="#note-3">³</a><a href="#note-4">⁴</a></p>
+<h3 id="伊斯兰世界">伊斯兰世界</h3>
+<p>另见<a href="https://en.wikipedia.org/wiki/Mathematics_in_medieval_Islam">中世纪伊斯兰数学</a>。</p>
+<p>伊斯兰数学家<a href="https://en.wikipedia.org/wiki/Al-Jayyani">贾亚尼</a>所著的《球面未知弧之书》被认为是第一部专门论述球面三角学的著作。书中给出了直角球面三角形的公式、一般的正弦定理，以及利用极三角形求解球面三角形的方法。<a href="#note-5">⁵</a></p>
+<p><a href="https://en.wikipedia.org/wiki/Regiomontanus">雷吉奥蒙塔努斯</a>约于 1463 年写成的《论三角形》，是欧洲第一部专门研究三角学的著作。不过，一个世纪后，<a href="https://en.wikipedia.org/wiki/Gerolamo_Cardano">杰罗拉莫·卡尔达诺</a>指出，书中有关球面三角学的许多材料取自 12 世纪<a href="https://en.wikipedia.org/wiki/Al-Andalus">安达卢斯</a>学者<a href="https://en.wikipedia.org/wiki/Jabir_ibn_Aflah">贾比尔·伊本·阿弗拉赫</a>的著作。<a href="#note-6">⁶</a></p>
+<h3 id="欧拉的工作">欧拉的工作</h3>
+<p><a href="https://en.wikipedia.org/wiki/Leonhard_Euler">莱昂哈德·欧拉</a>发表了一系列关于球面几何的重要论文。</p>
+<ul>
+<li>L. Euler，〈用极大极小法推导球面三角学原理〉（Principes de la trigonométrie sphérique tirés de la méthode des plus grands et des plus petits），Mémoires de l&#39;Académie des Sciences de Berlin 9（1753），1755 年，233–257 页。《欧拉全集》第 1 辑第 27 卷，277–308 页。</li>
+<li>L. Euler，〈用极大极小法推导旋转椭球面三角学基础〉（Eléments de la trigonométrie sphéroïdique tirés de la méthode des plus grands et des plus petits），Mémoires de l&#39;Académie des Sciences de Berlin 9（1754），1755 年，258–293 页。《欧拉全集》第 1 辑第 27 卷，309–339 页。</li>
+<li>L. Euler，〈论球面上的可求长曲线〉（De curva rectificabili in superficie sphaerica），Novi Commentarii academiae scientiarum Petropolitanae 15，1771 年，195–216 页。《欧拉全集》第 1 辑第 28 卷，142–160 页。</li>
+<li>L. Euler，〈论立体角的度量〉（De mensura angulorum solidorum），Acta academiae scientiarum imperialis Petropolitinae 2，1781 年，31–54 页。《欧拉全集》第 1 辑第 26 卷，204–223 页。</li>
+<li>L. Euler，〈亚历山大的帕普斯某一问题的作图解法〉（Problematis cuiusdam Pappi Alexandrini constructio），Acta academiae scientiarum imperialis Petropolitinae 4，1783 年，91–96 页。《欧拉全集》第 1 辑第 26 卷，237–242 页。</li>
+<li>L. Euler，〈若干几何与球面问题〉（Geometrica et sphaerica quaedam），Mémoires de l&#39;Académie des Sciences de Saint-Pétersbourg 5，1815 年，96–114 页。《欧拉全集》第 1 辑第 26 卷，344–358 页。</li>
+<li>L. Euler，〈从第一原理简明推导一般球面三角学〉（Trigonometria sphaerica universa, ex primis principiis breviter et dilucide derivata），Acta academiae scientiarum imperialis Petropolitinae 3，1782 年，72–86 页。《欧拉全集》第 1 辑第 26 卷，224–236 页。</li>
+<li>L. Euler，〈关于球面三角形面积的若干探讨〉（Variae speculationes super area triangulorum sphaericorum），Nova Acta academiae scientiarum imperialis Petropolitinae 10，1797 年，47–62 页。《欧拉全集》第 1 辑第 29 卷，253–266 页。</li>
+</ul>
+<h2 id="性质">性质</h2>
+<p>球面几何具有以下性质。<a href="#note-7">⁷</a></p>
+<ul>
+<li>任意两个不同的大圆交于同一直径的两个端点，这两个点称为对跖点。</li>
+<li>任意两个不同且不互为对跖点的点，唯一确定一个大圆。</li>
+<li>角度有自然的度量单位，可以用一整周作基准。长度和面积也有自然的度量单位，分别以大圆的周长和球面的面积为基准。</li>
+<li>每个大圆都对应一对称为它的两极的对跖点。所有与该大圆垂直的大圆都经过这两点。由此可见，按球面距离度量，大圆本身也是一个圆，即到某个中心的距离为定值的点的轨迹。任选一极作圆心即可。</li>
+<li>每个点都对应一个唯一的大圆，称为该点的极圆。过球心作垂直于经过给定点的直径的平面，它与球面的交线就是这个大圆。</li>
+</ul>
+<p>不互为对跖点的两个不同点，在它们确定的大圆上划出两段弧。因此，不在同一大圆上的三个点并不唯一确定一个三角形。不过，若只取大圆劣弧作为边，并取通常的凸球面三角形，就有以下性质。</p>
+<ul>
+<li>三角形的内角和大于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span> 而小于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>54</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">540^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">54</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>。确切地说，若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> 是三角形所围面积占整个球面面积的比例，内角和就是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><msup><mn>0</mn><mo>∘</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">180^\circ(1+4f)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mclose">)</span></span></span></span>。</li>
+<li>三角形的面积与内角和超出 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span> 的量成正比。</li>
+<li>内角和相等的两个三角形面积相等。</li>
+<li>三角形的面积有上界。</li>
+<li>先后关于两个相交大圆作反射，其复合（乘积）可以看作绕两个交点所在直径的旋转。任选一个交点作为旋转的极点都可以。</li>
+<li>两个三角形全等，当且仅当可以通过有限次这样的反射把一个三角形变到另一个上。</li>
+<li>对应角分别相等的两个三角形全等。换句话说，同一球面上所有相似的三角形都全等。</li>
+</ul>
+<h2 id="与欧几里得公设的关系">与欧几里得公设的关系</h2>
+<p>若把「直线」解释为大圆，按照英文原文采用的<a href="https://en.wikipedia.org/wiki/Euclid's_postulates">欧几里得五条公设</a>的表述，球面几何只满足其中两条，即第二公设「可以沿直线连续延长一条有限直线」和第四公设「所有直角彼此相等」。其余三条在这种解释下不成立。<a href="#note-8">⁸</a></p>
+<ul>
+<li>第一公设在这里被表述为「任意两点之间有唯一一条连接它们的线段」。球面上两点之间的最短路未必唯一，例如地球仪上的南北两极可以由许多条经线半圆连接。</li>
+<li>第三公设要求能以任意给定的半径作圆，但球面上不存在球面半径任意大的圆。</li>
+<li>第五公设即平行公设。给定一个大圆，无论选哪一个圆外点，都无法过该点作出一个永远不与已知大圆相交的大圆。</li>
+</ul>
+<p><strong>译注</strong>　<a href="https://mathcs.clarku.edu/~djoyce/elements/bookI/bookI.html">《几何原本》第 1 卷</a>的第一公设只明说可以从任一点向任一点作直线，没有明说唯一性。上述反例说明的是加入唯一性后的命题不成立。对第二公设，沿大圆继续延长最终会回到原处。</p>
+<p>在通常的中性几何中，与平行公设等价的一个命题是「存在内角和等于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span> 的三角形」。球面上没有这样的非退化三角形。这一点也可以直接从球面三角形的内角和公式 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><msup><mn>0</mn><mo>∘</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>4</mn><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">180^\circ(1+4f)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mclose">)</span></span></span></span> 看出。这里 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> 是三角形所围面积占整个球面面积的比例，只要 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f&gt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">0</span></span></span></span>，内角和就超过 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">180^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.674115em;vertical-align:0em;"></span><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span>。</p>
+<h2 id="参见">参见</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Spherical_astronomy">球面天文学</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Spherical_conic">球面二次曲线</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Spherical_distance">球面距离</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Spherical_polyhedron">球面多面体</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Spherics">球面学</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Half-side_formula">半边公式</a></li>
+<li><a href="https://en.wikipedia.org/wiki/L%C3%A9n%C3%A1rt_sphere">莱纳特球</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Versor">单位四元数</a></li>
+</ul>
+<h2 id="补注">补注</h2>
+<p><strong>a</strong>　这里的「球面」只指二维表面。这个表面和它包围的三维内部合起来则称为「<a href="https://en.wikipedia.org/wiki/Ball_%28mathematics%29">球体</a>」或「实心球」。</p>
+<h2 id="注释">注释</h2>
+<ol>
+<li id="note-1">B. A. Rosenfeld（1988），A history of non-Euclidean geometry: evolution of the concept of a geometric space，纽约，Springer-Verlag，2 页。ISBN 0-387-96458-4。</li>
+<li id="note-2"><a href="http://www.encyclopedia.com/doc/1G2-2830904281.html">比提尼亚的狄奥多西词条</a>，HighBeam Research。原条目于 2015 年 3 月 25 日查阅。</li>
+<li id="note-3">John J. O&#39;Connor、Edmund F. Robertson，<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Menelaus.html">亚历山大的梅涅劳斯</a>，圣安德鲁斯大学 MacTutor 数学史档案。</li>
+<li id="note-4"><a href="http://www.encyclopedia.com/topic/Menelaus_of_Alexandria.aspx#1">亚历山大的梅涅劳斯的生平、资料与图片</a>，HighBeam Research。原条目于 2015 年 3 月 25 日查阅。</li>
+<li id="note-5"><a href="http://www-groups.dcs.st-and.ac.uk/~history/Biographies/Al-Jayyani.html">圣安德鲁斯大学数学与计算科学学院的贾亚尼传记</a>（<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Jayyani/">现址</a>）。</li>
+<li id="note-6">Victor J. Katz 编，<a href="https://web.archive.org/web/20161001214903/http://press.princeton.edu/chapters/i8583.html">普林斯顿大学出版社</a>，<a href="http://press.princeton.edu/chapters/i8583.html">原文</a>于 2016 年 10 月 1 日存档，原条目于 2009 年 3 月 1 日查阅。</li>
+<li id="note-7">Meserve（1983），281–282 页。</li>
+<li id="note-8">Timothy Gowers（2002），Mathematics: A Very Short Introduction，牛津大学出版社，94、98 页。</li>
+</ol>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li>Bruce E. Meserve（1983，初版 1959），Fundamental Concepts of Geometry，Dover。ISBN 0-486-63415-9。</li>
+</ul>
+<h2 id="延伸阅读">延伸阅读</h2>
+<ul>
+<li>Athanase Papadopoulos（2015），Euler, la géométrie sphérique et le calcul des variations，载 X. Hascher 与 A. Papadopoulos 主编的 Leonhard Euler : Mathématicien, physicien et théoricien de la musique，巴黎，CNRS Éditions。ISBN 978-2-271-08331-9。</li>
+<li>Glen Van Brummelen（2013），<a href="https://books.google.com/books?id=0BCCz8Sx5wkC">Heavenly Mathematics: The Forgotten Art of Spherical Trigonometry</a>，普林斯顿大学出版社。ISBN 9780691148922。原条目于 2014 年 12 月 31 日查阅。</li>
+<li>Roshdi Rashed、Athanase Papadopoulos（2017），Menelaus&#39; Spherics: Early Translation and al-Mahani&#39;/alHarawi&#39;s version。依据阿拉伯文手稿编校的梅涅劳斯《球面学》，附历史和数学评注。De Gruyter，Scientia Graeco-Arabica 系列第 21 卷。ISBN 978-3-11-057142-4。</li>
+</ul>
+<h2 id="外部链接">外部链接</h2>
+<ul>
+<li><a href="http://math.rice.edu/~pcmi/sphere/">球面的几何</a>，莱斯大学，<a href="https://web.archive.org/web/20110621044840/http://math.rice.edu/~pcmi/sphere/">互联网档案馆 2011 年 6 月 21 日存档</a>。</li>
+<li>Eric W. Weisstein，<a href="https://mathworld.wolfram.com/SphericalGeometry.html">Spherical Geometry</a>，MathWorld。</li>
+<li><a href="https://sourceforge.net/projects/sphaerica/">Sphaerica，在球面上作图的几何软件</a></li>
+</ul>
+<h2 id="来源与许可">来源与许可</h2>
+<p>本文译自英文维基百科贡献者编写的 <a href="https://en.wikipedia.org/wiki/Spherical_geometry">Spherical geometry</a>（<a href="https://en.wikipedia.org/w/index.php?title=Spherical_geometry&oldid=1370875316">原文版本 1370875316</a>，<a href="https://en.wikipedia.org/w/index.php?title=Spherical_geometry&action=history">编辑历史</a>）。本站使用 AI 翻译和校订，调整了术语、公式排版及部分条件说明。原文和非官方中文译文按 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 提供。</p>
+<p>以下插图来自维基共享资源，原样转载。</p>
+<ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Spherical_triangle_3d.png">球面三角形</a>，DemonDeLuxe（Dominique Toussaint），<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Triangles_%28spherical_geometry%29.jpg">球面上大小不同的三角形</a>，Lars H. Rohwedder、Sarregouset，<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+</ul>
+</article>
+</div>
+</main><script>
+const menu = document.querySelector('details');
+const compact = matchMedia('(max-width: 900px)');
+const resize = () => menu.open = !compact.matches;
+resize();
+compact.addEventListener('change', resize);
+menu.onclick = e => { if(compact.matches && e.target.closest('a')) menu.open = false };
+const items = [...menu.querySelectorAll('a')];
+const targets = items.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+let current;
+function mark() {
+  const index = targets.findLastIndex(t => t.getBoundingClientRect().top <= 90);
+  const active = items[Math.max(0,index)];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current','location');
+  current = active;
+  if (!compact.matches) {
+    const box = menu.parentElement;
+    const y = active.offsetTop - box.scrollTop;
+    if (y < 0 || y + active.offsetHeight > box.clientHeight) box.scrollTop = active.offsetTop - box.clientHeight / 2;
+  }
+}
+mark();
+addEventListener('scroll',mark,{passive:true});
+</script>
+<footer><a href="../">Wiki 目录</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>

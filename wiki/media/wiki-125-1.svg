@@ -1,0 +1,249 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: fig2dev Version 3.2 Patchlevel 5d -->
+<!-- CreationDate: Tue Jan 11 18:56:38 2011 -->
+<!-- Magnification: 1.000 -->
+<svg	xmlns="http://www.w3.org/2000/svg"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	width="10.3in" height="8.7in"
+	viewBox="-390 765 12337 10425">
+<g style="stroke-width:.025in; fill:none">
+<!-- Circle -->
+<circle cx="6000" cy="6000" r="4500"
+ style="stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="10500" cy="6000" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="6000" cy="1500" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="6000" cy="10500" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="3300" cy="2400" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="3300" cy="9600" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="2400" cy="3300" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="2400" cy="8700" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="2025" cy="3900" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="2025" cy="8100" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Circle -->
+<circle cx="1500" cy="6000" r="75"
+ style="fill:#000000;stroke:#000000;stroke-width:30;"/>
+<!-- Line -->
+<polyline points="6300,11025
+6675,11025
+" style="stroke:#000000;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+fill:#000000;
+"/>
+<!-- Line -->
+<polyline points="2925,10350
+3300,10350
+" style="stroke:#000000;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+fill:#000000;
+"/>
+<!-- Line -->
+<polyline points="1575,9450
+1950,9450
+" style="stroke:#000000;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+fill:#000000;
+"/>
+<!-- Line -->
+<polyline points="750,8550
+1125,8550
+" style="stroke:#000000;stroke-width:30;
+stroke-linejoin:miter; stroke-linecap:butt;
+fill:#000000;
+"/>
+<!-- Line -->
+<polygon points="463,5925
+467,5916
+473,5907
+481,5898
+489,5889
+498,5881
+507,5873
+516,5867
+525,5863
+531,5860
+537,5858
+543,5856
+550,5856
+558,5856
+566,5857
+575,5859
+584,5863
+593,5867
+603,5873
+614,5880
+625,5888
+635,5895
+646,5904
+658,5914
+671,5925
+684,5937
+698,5950
+713,5963
+727,5975
+741,5988
+754,6000
+767,6011
+779,6021
+790,6030
+800,6038
+811,6045
+822,6052
+832,6058
+841,6062
+850,6066
+859,6068
+867,6069
+875,6069
+882,6069
+888,6067
+894,6065
+900,6063
+909,6058
+918,6052
+927,6044
+936,6036
+944,6027
+952,6018
+958,6009
+963,6000
+966,5993
+968,5986
+970,5978
+971,5971
+972,5962
+971,5954
+970,5947
+968,5939
+966,5932
+963,5925
+958,5916
+952,5907
+944,5898
+936,5889
+927,5881
+918,5873
+909,5867
+900,5863
+894,5860
+888,5858
+882,5856
+875,5856
+867,5856
+859,5857
+850,5859
+841,5863
+832,5867
+822,5873
+811,5880
+800,5888
+790,5895
+779,5904
+767,5914
+754,5925
+741,5937
+727,5950
+712,5963
+698,5975
+684,5988
+671,6000
+658,6011
+646,6021
+635,6030
+625,6038
+614,6045
+603,6052
+593,6058
+584,6062
+575,6066
+566,6068
+558,6069
+550,6069
+543,6069
+537,6067
+531,6065
+525,6063
+516,6058
+507,6052
+498,6045
+489,6038
+481,6030
+473,6023
+467,6017
+463,6013
+458,6008
+454,6004
+452,6000
+451,5996
+450,5992
+450,5988
+450,5983
+450,5977
+451,5969
+452,5961
+453,5952
+456,5943
+459,5934
+463,5925
+" style="stroke:#000000;stroke-width:30;
+stroke-linejoin:bevel; stroke-linecap:butt;
+"/>
+<!-- Text -->
+<text xml:space="preserve" x="10875" y="6150" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="5550" y="1200" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="2400" y="1875" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="1275" y="2850" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="750" y="3825" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="5550" y="11175" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="11625" y="6150" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">0</text>
+<!-- Text -->
+<text xml:space="preserve" x="6300" y="1200" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">1</text>
+<!-- Text -->
+<text xml:space="preserve" x="3150" y="1875" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">2</text>
+<!-- Text -->
+<text xml:space="preserve" x="6750" y="11175" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">1</text>
+<!-- Text -->
+<text xml:space="preserve" x="2100" y="10500" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="3375" y="10500" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">2</text>
+<!-- Text -->
+<text xml:space="preserve" x="825" y="9600" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="2025" y="2850" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">3</text>
+<!-- Text -->
+<text xml:space="preserve" x="2025" y="9600" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">3</text>
+<!-- Text -->
+<text xml:space="preserve" x="-75" y="8700" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+<!-- Text -->
+<text xml:space="preserve" x="1500" y="3825" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">4</text>
+<!-- Text -->
+<text xml:space="preserve" x="1275" y="8700" fill="#000000"  font-family="Times" font-style="normal" font-weight="bold" font-size="432" text-anchor="start">4</text>
+<!-- Text -->
+<text xml:space="preserve" x="-375" y="6150" fill="#000000"  font-family="Times" font-style="italic" font-weight="bold" font-size="432" text-anchor="start">t =</text>
+</g>
+</svg>
