@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" version="1.0"
+   width="1600px" height="1125px" viewBox="-1300,-1500,3200,2250">
+  <rect x="-1300" y="-1500" width="3200" height="2250" style="stroke:none;fill:#ffffff;" />
+
+  <g id="grid" style="stroke:#999999; stroke-width:4;">
+    <line x1="-1300" y1="-1350" x2="1900"  y2="-1350" />
+    <line x1="-1300" y1="-1200" x2="1900"  y2="-1200" />
+    <line x1="-1300" y1="-1050" x2="1900"  y2="-1050" />
+    <line x1="-1300" y1="-900"  x2="1900"  y2="-900"  />
+    <line x1="-1300" y1="-750"  x2="1900"  y2="-750"  />
+    <line x1="-1300" y1="-600"  x2="1900"  y2="-600"  />
+    <line x1="-1300" y1="-450"  x2="1900"  y2="-450"  />
+    <line x1="-1300" y1="-300"  x2="1900"  y2="-300"  />
+    <line x1="-1300" y1="-150"  x2="1900"  y2="-150"  />
+    <line x1="-1300" y1="0"     x2="1900"  y2="0"     />
+    <line x1="-1300" y1="150"   x2="1900"  y2="150"   />
+    <line x1="-1300" y1="300"   x2="1900"  y2="300"   />
+    <line x1="-1300" y1="450"   x2="1900"  y2="450"   />
+    <line x1="-1300" y1="600"   x2="1900"  y2="600"   />
+
+    <line x1="-1200" y1="750" x2="-1200" y2="-1500" />
+    <line x1="-1000" y1="750" x2="-1000" y2="-1500" />
+    <line x1="-800"  y1="750" x2="-800"  y2="-1500" />
+    <line x1="-600"  y1="750" x2="-600"  y2="-1500" />
+    <line x1="-400"  y1="750" x2="-400"  y2="-1500" />
+    <line x1="-200"  y1="750" x2="-200"  y2="-1500" />
+    <line x1="0"     y1="750" x2="0"     y2="-1500" />
+    <line x1="200"   y1="750" x2="200"   y2="-1500" />
+    <line x1="400"   y1="750" x2="400"   y2="-1500" />
+    <line x1="600"   y1="750" x2="600"   y2="-1500" />
+    <line x1="800"   y1="750" x2="800"   y2="-1500" />
+    <line x1="1000"  y1="750" x2="1000"  y2="-1500" />
+    <line x1="1200"  y1="750" x2="1200"  y2="-1500" />
+    <line x1="1400"  y1="750" x2="1400"  y2="-1500" />
+    <line x1="1600"  y1="750" x2="1600"  y2="-1500" />
+    <line x1="1800"  y1="750" x2="1800"  y2="-1500" />
+    <line x1="2000"  y1="750" x2="2000"  y2="-1500" />
+    <line x1="2200"  y1="750" x2="2200"  y2="-1500" />
+    <line x1="2400"  y1="750" x2="2400"  y2="-1500" />
+  </g>
+  <g id="achsen" style="stroke:#000000; stroke-width:8; fill:none;">
+    <line id="xachse" x1="-1300"   y1="0"  x2="1871" y2="0" />
+    <polygon id="xpfeil" points="1870,-20 1900,0 1870,20" style="fill:#000000; stroke:none;" />
+   	<line id="yachse" x1="0"  y1="750" x2="0" y2="-1471" />
+    <polygon id="ypfeil"  points="-20,-1470 0,-1500 20,-1470" style="fill:#000000; stroke:#000000;" />
+  </g>
+
+  <g style="font-family:Arial, sans-serif; font-size:60px; font-weight:bold; stroke:none; fill:#000000;">
+    <text transform="translate(-30,-10)" style="text-anchor:end;"><!--  
+    --><tspan x="0" y="-1350">9</tspan><!--  
+    --><tspan x="0" y="-1200">8</tspan><!--  
+    --><tspan x="0" y="-1050">7</tspan><!--  
+    --><tspan x="0" y="-900" >6</tspan><!--  
+    --><tspan x="0" y="-750" >5</tspan><!--  
+    --><tspan x="0" y="-600" >4</tspan><!--  
+    --><tspan x="0" y="-450" >3</tspan><!--  
+    --><tspan x="0" y="-300" >2</tspan><!--  
+    --><tspan x="0" y="-150" >1</tspan><!--  
+    --><tspan x="0" y="150" >-1</tspan><!--  
+    --><tspan x="0" y="300" >-2</tspan><!--  
+    --><tspan x="0" y="450" >-3</tspan><!--  
+    --><tspan x="0" y="600" >-4</tspan><!--  
+    --></text>
+    <text transform="translate(30,80)" style="text-anchor:end;"><!--  
+    --><tspan x="-1200" y="0">-1,2</tspan><!--  
+    --><tspan x="-1000" y="0">-1,0</tspan><!--  
+    --><tspan x="-800"  y="0">-0,8</tspan><!--  
+    --><tspan x="-600"  y="0">-0,6</tspan><!--  
+    --><tspan x="-400"  y="0">-0,4</tspan><!--  
+    --><tspan x="-200"  y="0">-0,2</tspan><!--  
+    --><tspan x="200"   y="0">0,2</tspan><!--  
+    --><tspan x="400"   y="0">0,4</tspan><!--  
+    --><tspan x="600"   y="0">0,6</tspan><!--  
+    --><tspan x="800"   y="0">0,8</tspan><!--  
+    --><tspan x="1000"  y="0">1,0</tspan><!--  
+    --><tspan x="1200"  y="0">1,2</tspan><!--  
+    --><tspan x="1400"  y="0">1,4</tspan><!--  
+    --><tspan x="1600"  y="0">1,6</tspan><!--  
+    --><tspan x="1800"  y="0">1,8</tspan><!--  
+    --></text>
+  </g>
+  <g style="font-family:Arial, sans-serif; font-size:90px;  stroke:none;">
+    <text style="fill:#000000; text-anchor:end;"   x="-850" y="-450">f(x)</text>
+    <text style="fill:#FF0000; text-anchor:end;"   x="-300" y="-450">f'(x)</text>
+    <text style="fill:#0000FF; text-anchor:start;" x="780"  y="-450">f"(x)</text>
+  </g>
+  <g transform="translate(30,-30)" style="font-family:Arial, sans-serif; font-size:70px; font-weight:bold; stroke:none; fill:#00CC00; text-anchor:start;">
+    <text  x="0"    y="-1200">HP</text>
+    <text  x="556"  y="-1046">WP</text>
+    <text  x="1111" y="-891" >TP</text>
+  </g>
+  <g id="graph" style="stroke-width:10; fill:none; ">
+     <path id="d0fx" d="M -1444.4,1721.0 C -110.9,-4924.3  1222.1,2832.9  2555.6,-3812.3" style="stroke:#000000;" />
+     <path id="d1fx" d="M -667,-1600 Q 556,2433  1778,-1600" style="stroke:#ff0000;" />
+
+    <polyline id="hpl" style="stroke:#ff0000; stroke-dasharray:10 40;" points="0,750  0,-1500" />
+    <polyline id="tpl" style="stroke:#ff0000; stroke-dasharray:10 40;" points="1111,750  1111,-1500" />
+
+    <polyline id="d2fx" style="stroke:#0000ff;" points="-1320,5064  2000,-3900" />
+    <polyline id="wpl"   style="stroke:#0000ff; stroke-dasharray:10 40;" points="556,750  556,-1500" />
+  </g>
+  <g id="hp" transform="translate(0,-1200)"   style="stroke-width:8; fill:none; stroke:#00CC00;"><path d="M -30,-30 L 30,30 M -30,30 L 30,-30" /></g>
+  <g id="wp" transform="translate(556,-1046)" style="stroke-width:8; fill:none; stroke:#00CC00;"><path d="M -30,-30 L 30,30 M -30,30 L 30,-30" /></g>
+  <g id="tp" transform="translate(1111,-891)" style="stroke-width:8; fill:none; stroke:#00CC00;"><path d="M -30,-30 L 30,30 M -30,30 L 30,-30" /></g>
+</svg>

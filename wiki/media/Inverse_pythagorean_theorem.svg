@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%" viewBox="-110 -118 220 220">
+ <title>inverse pythagorean theorem</title>
+ <desc>Comparison of the inverse Pythagorean theorem with the Pythagorean theorem by CMG Lee.</desc>
+ <circle cx="0" cy="0" r="9999" fill="#ffffff"/>
+ <g font-family="Helvetica,Arial,sans-serif" font-size="24" text-anchor="middle" fill="#000000" stroke="none">
+  <g fill="none">
+   <path d="M 28,-96 V 0 M 18,0 v -10 h 10" stroke="#ff0000"/>
+   <path d="M 28,-96 L 100,0 H -100 Z m -8,6 l 6,8 l 8,-6" stroke="#000000"/>
+   <path d="M -100,0 H 100" stroke="#3333ff"/>
+  </g>
+  <text transform="translate(-100,  0)" x="0" y="1.7ex"><tspan>A</tspan></text>
+  <text transform="translate( 100,  0)" x="0" y="1.7ex"><tspan>B</tspan></text>
+  <text transform="translate(  28,  0)" x="0" y="1.7ex" fill="#ff0000"><tspan>D</tspan></text>
+  <text transform="translate(  28,-96)" x="0" y="-0.2ex"><tspan>C</tspan></text>
+  <text transform="translate(   0,  0)" x="0" y="4.2ex"
+   ><tspan x="-6ex" dy="-1ex">1</tspan><tspan x="-6ex">___</tspan><tspan x="-6ex" dy="2ex"><tspan font-style="italic" fill="#ff0000">CD</tspan><tspan dx="0.1ex">&#178;</tspan></tspan><tspan x="-3ex" dy="-1ex"> =&#160;</tspan
+   ><tspan  x="0ex" dy="-1ex">1</tspan><tspan  x="0ex">___</tspan><tspan  x="0ex" dy="2ex"><tspan font-style="italic"               >AC</tspan><tspan dx="0.1ex">&#178;</tspan></tspan><tspan  x="3ex" dy="-1ex"> +&#160;</tspan
+   ><tspan  x="6ex" dy="-1ex">1</tspan><tspan  x="6ex">___</tspan><tspan  x="6ex" dy="2ex"><tspan font-style="italic"               >BC</tspan><tspan dx="0.1ex">&#178;</tspan></tspan></text>
+  <text transform="translate(   0,   0)" x="0" y="7.7ex"
+   ><tspan x="-6ex"><tspan font-style="italic" fill="#3333ff">AB</tspan><tspan dx="0.1ex">&#178;</tspan></tspan><tspan x="-3ex">=</tspan
+   ><tspan  x="0ex"><tspan font-style="italic"               >AC</tspan><tspan dx="0.1ex">&#178;</tspan></tspan><tspan  x="3ex">+</tspan
+   ><tspan  x="6ex"><tspan font-style="italic"               >BC</tspan><tspan dx="0.1ex">&#178;</tspan></tspan></text>
+ </g>
+</svg>
