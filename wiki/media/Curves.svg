@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   version="1.0"
+   width="200"
+   height="200"
+   id="svg2">
+  <defs
+     id="defs4" />
+  <g
+     id="layer1">
+    <path
+       d="M 182.53968,49.206349 C 181.66671,46.587435 177.69541,51.8848 175.13228,52.910053 C 143.63216,65.5101 149.07607,90.524938 160.84656,117.98942 C 166.4519,131.06855 192.95699,128.36851 159.25926,138.62434 C 139.81296,144.54278 149.78857,177.27524 127.51323,166.13757 C 125.01902,164.89046 122.92769,162.96296 120.63492,161.37566"
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="path2162" />
+    <path
+       d="M 44.973545,36.507937 C 44.973545,33.495271 30.15873,39.745986 30.15873,57.671958 C 30.15873,85.372497 37.887197,79.478097 45.502646,94.708995 C 45.691064,95.085832 33.008283,135.93374 32.275132,141.79894 C 27.896177,176.83059 31.40799,184.12698 63.492063,184.12698 C 88.15361,184.12698 91.746495,137.88545 87.301587,120.10582 C 84.512986,108.95141 83.340015,117.54627 99.470899,112.16931 C 135.41622,100.18754 93.817907,82.355913 84.126984,74.603175 C 80.626123,71.802486 101.97653,48.008276 91.005291,37.037037 C 87.826073,33.857819 76.026226,24.033011 73.015873,23.280423 C 71.189005,22.823706 73.707803,33.889572 67.195767,32.804233 C 58.370616,31.333374 62.347536,39.461153 56.613757,42.328042 C 52.885722,44.19206 49.55238,41.432802 48.677249,39.68254 C 47.855898,38.039839 46.943021,37.689622 44.973545,36.507937 z "
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="path2166" />
+    <text
+       x="42.335766"
+       y="22.627737"
+       style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text2168"
+       xml:space="preserve"><tspan
+         x="42.335766"
+         y="22.627737"
+         id="tspan2170">A</tspan></text>
+    <text
+       x="155.83942"
+       y="33.576641"
+       style="font-size:12px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       id="text2172"
+       xml:space="preserve"><tspan
+         x="155.83942"
+         y="33.576641"
+         id="tspan2174">B</tspan></text>
+  </g>
+</svg>
